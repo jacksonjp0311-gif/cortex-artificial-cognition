@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#020611" />
+  <title>CORTEX // Anatomical Cybernetic Brain Simulator</title>
+  <style>
+    :root {
+      --bg:#020611; --panel:rgba(3,13,26,.94); --cyan:#45dcff; --blue:#397cff;
+      --violet:#a764ff; --green:#55ffa0; --text:#d9f6ff; --muted:#7292a8;
+      --rail:252px; --card:468px;
+    }
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--text)}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;user-select:none;background:radial-gradient(circle at 43% 42%,rgba(17,99,170,.14),transparent 36%),radial-gradient(circle at 76% 32%,rgba(110,56,190,.08),transparent 27%),#020611}
+    body:before{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;background:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.011) 1px,transparent 1px);background-size:100% 4px,48px 48px;opacity:.42;mix-blend-mode:screen}
+    body:after{content:"";position:fixed;inset:0;z-index:21;pointer-events:none;background:radial-gradient(circle at 46% 45%,transparent 39%,rgba(0,0,0,.66) 100%)}
+    #app{position:fixed;inset:0}
+    #scene-stage{position:fixed;left:var(--rail);right:var(--card);top:78px;bottom:74px;z-index:1;overflow:hidden;border-radius:18px;pointer-events:auto}
+    #scene-stage:before{content:"";position:absolute;inset:3% 0 2%;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(28,132,255,.15),transparent 61%);filter:blur(14px)}
+    #scene{position:absolute;inset:0;cursor:grab}
+    #scene:active{cursor:grabbing}
+    canvas{display:block;width:100%;height:100%}
+    .hud-frame{position:fixed;inset:14px;z-index:12;pointer-events:none;border:1px solid rgba(72,220,255,.16);clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px),0 20px);box-shadow:inset 0 0 70px rgba(44,122,255,.035),0 0 28px rgba(44,122,255,.055)}
+    .hud-frame:before,.hud-frame:after{content:"";position:absolute;top:-1px;width:110px;height:6px;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 16px rgba(72,220,255,.55)}
+    .hud-frame:before{left:16px}.hud-frame:after{right:16px;transform:scaleX(-1)}
+    .topbar{position:fixed;top:24px;left:30px;right:34px;height:58px;z-index:15;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+    .brand{display:flex;gap:13px;align-items:center}.brand-mark{width:38px;height:38px;border:1px solid rgba(72,220,255,.56);display:grid;place-items:center;transform:rotate(45deg);box-shadow:0 0 20px rgba(72,220,255,.2),inset 0 0 14px rgba(72,220,255,.12)}
+    .brand-mark span{transform:rotate(-45deg);font-weight:800;color:var(--cyan);text-shadow:0 0 9px var(--cyan)}
+    .brand-title{font-size:18px;font-weight:800;letter-spacing:.22em}.brand-sub{margin-top:5px;font-size:10px;letter-spacing:.22em;color:var(--muted)}
+    .system-status{display:flex;align-items:center;gap:10px;color:#7895a8;font:10px/1 ui-monospace,monospace;letter-spacing:.15em}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:blink 1.7s ease-in-out infinite}@keyframes blink{50%{opacity:.35;transform:scale(.72)}}
+    .left-rail{position:fixed;top:96px;left:18px;bottom:106px;width:210px;z-index:15;display:flex;flex-direction:column;pointer-events:auto}
+    .rail-label,.tiny-label{font:10px/1 ui-monospace,monospace;letter-spacing:.2em;color:#67889f;text-transform:uppercase}
+    .region-list{margin-top:12px;display:grid;gap:6px;overflow:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(72,220,255,.3) transparent}
+    .region-btn{border:1px solid rgba(72,220,255,.15);background:linear-gradient(90deg,rgba(8,23,41,.82),rgba(4,10,20,.45));color:#7f9daf;padding:13px 11px;text-align:left;cursor:pointer;font:10px/1.3 ui-monospace,monospace;letter-spacing:.08em;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);transition:.18s ease}
+    .region-btn:hover{color:var(--cyan);border-color:rgba(72,220,255,.52);transform:translateX(3px);box-shadow:inset 3px 0 0 var(--cyan)}
+    .region-btn.active{color:var(--green);border-color:rgba(84,255,155,.64);box-shadow:inset 3px 0 0 var(--green),0 0 17px rgba(84,255,155,.08);background:linear-gradient(90deg,rgba(15,49,42,.8),rgba(4,10,20,.5))}
+    .region-btn .index{display:inline-block;width:28px;color:#405b6b}
+    .region-card{position:fixed;z-index:16;top:86px;right:18px;width:430px;min-height:600px;pointer-events:auto;border:1px solid rgba(72,220,255,.38);background:linear-gradient(135deg,rgba(24,72,108,.14),transparent 42%),linear-gradient(180deg,rgba(5,18,35,.96),rgba(2,8,17,.9));box-shadow:0 0 45px rgba(33,119,255,.12),inset 0 0 42px rgba(72,220,255,.03);backdrop-filter:blur(14px);clip-path:polygon(17px 0,100% 0,100% calc(100% - 17px),calc(100% - 17px) 100%,0 100%,0 17px);transition:border-color .25s,box-shadow .25s}
+    .region-card.active{border-color:rgba(84,255,155,.52);box-shadow:0 0 50px rgba(43,255,155,.13),inset 0 0 45px rgba(84,255,155,.03)}
+    .region-card:after{content:"";position:absolute;top:0;left:24px;width:72px;height:3px;background:var(--cyan);box-shadow:0 0 11px var(--cyan)}
+    .card-head{padding:28px 28px 18px;border-bottom:1px solid rgba(72,220,255,.13)}.card-kicker{color:var(--green);font:10px/1 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase}.card-title{margin:11px 0 7px;font-size:26px;line-height:1.06;font-weight:700;text-shadow:0 0 15px rgba(72,220,255,.25)}.card-subtitle{color:#7397ad;font-size:12px;letter-spacing:.09em}.close-card{position:absolute;top:14px;right:16px;width:34px;height:34px;border:1px solid rgba(72,220,255,.2);color:#6f90a4;background:rgba(4,13,24,.55);cursor:pointer;font-size:18px}.close-card:hover{color:var(--cyan);border-color:var(--cyan)}
+    .card-body{padding:20px 28px 26px}.description{margin:0 0 20px;color:#9dbaca;font-size:14px;line-height:1.72;min-height:98px}.metric{margin:16px 0}.metric-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:10px/1 ui-monospace,monospace;color:#7395a9;letter-spacing:.12em}.metric-value{color:var(--cyan)}.metric-track{height:6px;background:rgba(72,220,255,.08);overflow:hidden}.metric-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green));box-shadow:0 0 11px rgba(72,220,255,.58);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+    .connections-title{margin-top:20px}.connection-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;min-height:36px}.tag{padding:6px 9px;border:1px solid rgba(84,255,155,.2);color:#7fc3a7;font:9px/1 ui-monospace,monospace;letter-spacing:.08em;background:rgba(84,255,155,.04)}.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.action-btn{border:1px solid rgba(72,220,255,.26);background:rgba(10,33,53,.56);color:#94b8cc;padding:12px;cursor:pointer;font:10px/1 ui-monospace,monospace;letter-spacing:.13em}.action-btn:hover{color:var(--green);border-color:rgba(84,255,155,.6)}
+    #link-layer{position:fixed;inset:0;z-index:13;pointer-events:none;overflow:visible}#hud-link{fill:none;stroke:rgba(84,255,155,.72);stroke-width:1.05;filter:drop-shadow(0 0 5px rgba(84,255,155,.75));stroke-dasharray:5 6;animation:dash 1s linear infinite;opacity:0}#hud-node{fill:var(--green);filter:drop-shadow(0 0 7px var(--green));opacity:0}@keyframes dash{to{stroke-dashoffset:-11}}
+    .control-dock{position:fixed;left:calc(var(--rail) + (100vw - var(--rail) - var(--card))/2);bottom:22px;transform:translateX(-50%);z-index:16;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px;max-width:860px;border:1px solid rgba(72,220,255,.17);background:rgba(3,10,20,.82);backdrop-filter:blur(12px);pointer-events:auto;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%,0 11px)}
+    .control-btn{min-width:106px;padding:12px 12px;border:1px solid rgba(72,220,255,.17);background:rgba(9,26,42,.65);color:#6f90a3;cursor:pointer;font:10px/1 ui-monospace,monospace;letter-spacing:.11em;transition:.18s}.control-btn:hover{color:var(--cyan);border-color:rgba(72,220,255,.52);transform:translateY(-2px)}.control-btn.active{color:var(--green);border-color:rgba(84,255,155,.48);box-shadow:inset 0 -2px 0 var(--green),0 0 16px rgba(84,255,155,.07)}
+    .readout{position:fixed;left:22px;bottom:28px;z-index:15;color:#567487;font:9px/1.6 ui-monospace,monospace;letter-spacing:.11em;pointer-events:none}.readout strong{color:var(--cyan);font-weight:500}.asset-credit{position:fixed;right:32px;bottom:18px;z-index:15;color:#405e72;font:8px/1.35 ui-monospace,monospace;letter-spacing:.1em;text-align:right;pointer-events:none}
+    .toast{position:fixed;top:86px;left:calc(var(--rail) + (100vw - var(--rail) - var(--card))/2);transform:translate(-50%,-8px);z-index:40;padding:11px 16px;border:1px solid rgba(72,220,255,.34);background:rgba(3,13,25,.94);color:#a4cddd;font:10px/1 ui-monospace,monospace;letter-spacing:.13em;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .loading{position:fixed;left:var(--rail);right:var(--card);top:76px;bottom:74px;z-index:50;display:grid;place-items:center;transition:opacity .55s;background:radial-gradient(circle,rgba(5,23,42,.8),rgba(2,6,17,.92) 62%,transparent)}.loading.done{opacity:0;pointer-events:none}.loader-core{width:220px;text-align:center;color:var(--cyan);font:9px/1.8 ui-monospace,monospace;letter-spacing:.18em}.loader-ring{width:68px;height:68px;margin:0 auto 16px;border:1px solid rgba(72,220,255,.2);border-top-color:var(--cyan);border-right-color:var(--violet);border-radius:50%;animation:spin 1s linear infinite;box-shadow:0 0 22px rgba(72,220,255,.16)}@keyframes spin{to{transform:rotate(360deg)}}.load-bar{height:3px;margin-top:12px;background:rgba(72,220,255,.1);overflow:hidden}.load-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green));transition:width .25s}.load-note{margin-top:8px;color:#5f8196;font-size:7px;letter-spacing:.12em}
+    .error-panel{position:fixed;left:var(--rail);right:var(--card);top:76px;bottom:74px;z-index:100;display:none;place-items:center;padding:30px;background:#020611}.error-box{max-width:620px;border:1px solid rgba(255,92,136,.48);padding:25px;background:rgba(30,4,15,.65);color:#ffbdd0;user-select:text}.error-box h2{margin-top:0;color:#ff6b96}.error-box code{color:#80e8ff}
+    @media(max-width:1280px){:root{--rail:220px;--card:410px}.region-card{right:16px;width:388px}.left-rail{width:185px}.control-btn{min-width:96px;padding:11px 9px}}
+    @media(max-width:780px){:root{--rail:0px;--card:0px}.hud-frame{inset:7px}.topbar{top:15px;left:17px;right:17px}.brand-sub,.system-status span:not(.status-dot){display:none}.left-rail{top:78px;left:10px;bottom:155px;width:136px}.region-btn{font-size:7px;padding:8px 6px}.region-card{top:auto;left:10px;right:10px;bottom:76px;width:auto;min-height:0;max-height:42vh;overflow:auto}.card-head{padding:14px 17px 11px}.card-title{font-size:18px}.card-body{padding:12px 17px 15px}.description{min-height:0;margin-bottom:10px}.control-dock{left:10px;right:10px;bottom:12px;transform:none;overflow-x:auto;justify-content:flex-start}.control-btn{min-width:80px}.readout,.asset-credit,#link-layer{display:none}#scene-stage{left:0;right:0;top:66px;bottom:68px}.loading,.error-panel{left:0;right:0;top:66px;bottom:68px}.toast{left:50%}}
+  </style>
+</head>
+<body>
+<div id="app">
+  <div id="scene-stage"><div id="scene" aria-label="Interactive anatomical cybernetic brain"></div></div>
+  <div class="hud-frame"></div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark"><span>Ψ</span></div><div><div class="brand-title">CORTEX // NEURAL INTERFACE</div><div class="brand-sub">REAL ANATOMICAL MESH · CYBERNETIC FUNCTION MAP · BUILD 05</div></div></div>
+    <div class="system-status"><i class="status-dot"></i><span id="system-status-text">ANATOMICAL FIELD INITIALIZING</span></div>
+  </header>
+  <aside class="left-rail"><div class="rail-label">Neural Regions // Select</div><div class="region-list" id="region-list"></div></aside>
+  <svg id="link-layer" aria-hidden="true"><path id="hud-link" d=""/><circle id="hud-node" r="3.5" cx="0" cy="0"/></svg>
+  <section class="region-card" id="region-card" aria-live="polite">
+    <button class="close-card" id="close-card" aria-label="Clear active region">×</button>
+    <div class="card-head"><div class="card-kicker" id="card-kicker">ANATOMICAL CORE ONLINE</div><h1 class="card-title" id="card-title">Human Brain Atlas</h1><div class="card-subtitle" id="card-subtitle">ROTATE · INSPECT · ACTIVATE</div></div>
+    <div class="card-body">
+      <p class="description" id="card-description">Drag to rotate the real anatomical mesh. Scroll to zoom. Select a functional region or click directly on the brain. Activated anatomy turns green while its cortical geometry remains visible. Use the expanded bottom dock for isolate mode, hemisphere focus, and scanner FX.</p>
+      <div class="metric"><div class="metric-row"><span>NEURAL LOAD</span><span class="metric-value" id="load-value">--</span></div><div class="metric-track"><div class="metric-fill" id="load-fill"></div></div></div>
+      <div class="metric"><div class="metric-row"><span>SYNAPTIC COHERENCE</span><span class="metric-value" id="coherence-value">--</span></div><div class="metric-track"><div class="metric-fill" id="coherence-fill"></div></div></div>
+      <div class="metric"><div class="metric-row"><span>RESPONSE LATENCY</span><span class="metric-value" id="latency-value">--</span></div><div class="metric-track"><div class="metric-fill" id="latency-fill"></div></div></div>
+      <div class="tiny-label connections-title">Active Interlinks</div><div class="connection-tags" id="connection-tags"><span class="tag">NO REGION ACTIVE</span></div>
+      <div class="card-actions"><button class="action-btn" id="focus-btn">FOCUS REGION</button><button class="action-btn" id="recenter-btn">RECENTER CORE</button></div>
+    </div>
+  </section>
+  <nav class="control-dock" aria-label="Brain controls"><button class="control-btn active" id="spin-btn">AUTO SPIN</button><button class="control-btn" id="wire-btn">WIREFRAME [W]</button><button class="control-btn" id="slice-btn">X-RAY [X]</button><button class="control-btn" id="sound-btn">PULSE AUDIO</button><button class="control-btn" id="isolate-btn">ISOLATE [I]</button><button class="control-btn active" id="both-btn">BOTH HEMI</button><button class="control-btn" id="left-btn">LEFT HEMI</button><button class="control-btn" id="right-btn">RIGHT HEMI</button><button class="control-btn active" id="scan-btn">SCAN FX</button><button class="control-btn" id="reset-btn">RESET [R]</button></nav>
+  <div class="readout">POINTER: <strong id="pointer-readout">-- / --</strong><br/>FIELD FPS: <strong id="fps-readout">60</strong><br/>MODE: <strong id="mode-readout">ANATOMY</strong></div>
+  <div class="asset-credit">ANATOMY: Z-ANATOMY / BODYPARTS3D<br/>CC BY-SA 4.0 · EDUCATIONAL VISUALIZATION</div>
+  <div class="toast" id="toast"></div>
+  <div class="loading" id="loading"><div class="loader-core"><div class="loader-ring"></div>LOADING REAL ANATOMICAL MESH<div class="load-bar"><div class="load-fill" id="load-progress"></div></div><div class="load-note" id="load-note">CONNECTING TO ATLAS SOURCE</div></div></div>
+  <div class="error-panel" id="error-panel"><div class="error-box"><h2>Anatomical mesh could not load</h2><p>This build intentionally uses a real 3D brain mesh instead of a generated sphere. It needs an internet connection for the Three.js engine and the 4.4 MB atlas model.</p><p>Open the folder and run <code>Launch-CyberBrain.cmd</code>, then refresh the browser. If a network filter blocks jsDelivr or GitHub, allow those domains.</p></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.137.5/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+(() => {
+  'use strict';
+  const T = window.THREE;
+  const loading = document.getElementById('loading');
+  const errorPanel = document.getElementById('error-panel');
+  if (!T || !T.OrbitControls || !T.GLTFLoader || !T.DRACOLoader) {
+    loading.style.display='none'; errorPanel.style.display='grid'; return;
+  }
+
+  const REGION_DATA = [
+    {id:'prefrontal',name:'Prefrontal Cortex',subtitle:'DECISION MAKING & EXECUTIVE FUNCTION',description:'Coordinates planning, working memory, inhibition, judgment, and goal-directed behavior. The highlighted mesh follows frontal cortical anatomy rather than a floating marker.',load:87,coherence:94,latency:18,links:['motor','broca','hippocampus','amygdala']},
+    {id:'motor',name:'Motor Cortex',subtitle:'VOLUNTARY MOTION CONTROL',description:'The precentral and paracentral motor territories generate voluntary movement commands and distribute coordinated output toward the body.',load:72,coherence:91,latency:12,links:['prefrontal','somatosensory','cerebellum']},
+    {id:'somatosensory',name:'Somatosensory Cortex',subtitle:'TOUCH & BODY-STATE MAPPING',description:'Postcentral cortical territories map touch, pressure, temperature, and body-position signals into a spatial model of the body.',load:64,coherence:89,latency:16,links:['motor','parietal','thalamic']},
+    {id:'parietal',name:'Parietal Association',subtitle:'SPATIAL INTEGRATION & ATTENTION',description:'Parietal association cortex integrates multi-sensory signals into spatial awareness, attention, body schema, and object-location relationships.',load:69,coherence:86,latency:24,links:['somatosensory','visual','prefrontal']},
+    {id:'visual',name:'Visual Cortex',subtitle:'VISION & PATTERN EXTRACTION',description:'Occipital cortical anatomy processes visual features, orientation, motion, color, and higher-order patterns.',load:82,coherence:93,latency:14,links:['parietal','hippocampus','prefrontal']},
+    {id:'auditory',name:'Auditory Cortex',subtitle:'SOUND & TEMPORAL ANALYSIS',description:'Superior and transverse temporal territories decode pitch, rhythm, speech components, and spatial audio timing.',load:58,coherence:88,latency:21,links:['broca','hippocampus','prefrontal']},
+    {id:'broca',name:'Language Production',subtitle:'SPEECH PLANNING & SYMBOLIC OUTPUT',description:'Left inferior frontal language territories organize speech production, sequencing, and expressive symbolic output.',load:76,coherence:90,latency:19,links:['prefrontal','auditory','motor']},
+    {id:'hippocampus',name:'Hippocampal System',subtitle:'MEMORY ENCODING & CONTEXT',description:'Hippocampal and parahippocampal structures form contextual and episodic memory traces and bind distributed features.',load:91,coherence:84,latency:29,links:['prefrontal','visual','auditory','amygdala'],internal:true},
+    {id:'amygdala',name:'Amygdala Complex',subtitle:'SALIENCE & THREAT TAGGING',description:'Amygdalar structures assign emotional and survival relevance to incoming patterns and modulate learning priority.',load:79,coherence:81,latency:9,links:['prefrontal','hippocampus','thalamic'],internal:true},
+    {id:'cerebellum',name:'Cerebellum',subtitle:'TIMING, PREDICTION & ERROR CORRECTION',description:'The real cerebellar mesh fine-tunes motion, timing, balance, prediction, and error correction through dense recurrent circuitry.',load:67,coherence:96,latency:7,links:['motor','somatosensory','prefrontal']},
+    {id:'thalamic',name:'Thalamic Relay',subtitle:'SENSORY ROUTING & GATING',description:'Thalamic anatomy routes and gates distributed sensory signals while regulating access to cortical processing networks.',load:74,coherence:92,latency:11,links:['somatosensory','amygdala','prefrontal'],internal:true}
+  ];
+  const regionById = Object.fromEntries(REGION_DATA.map(r=>[r.id,r]));
+  const norm = s => String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const has = (s,parts) => parts.some(p=>s.includes(p));
+
+  function matchRegion(id,m){
+    const label=norm(m.label), region=norm(m.region), cat=norm(m.cat), text=`${label} ${region}`;
+    const motor=has(text,['precentral gyrus','precentral lobule','paracentral lobule','primary motor']);
+    const sensory=has(text,['postcentral gyrus','postcentral sulcus','primary somatosensory']);
+    const language=m.side==='left' && has(text,['pars opercularis','pars triangularis','inferior frontal gyrus','broca']);
+    switch(id){
+      case 'motor': return m.cat==='cortex' && motor;
+      case 'somatosensory': return m.cat==='cortex' && sensory;
+      case 'broca': return m.cat==='cortex' && language;
+      case 'prefrontal': return m.cat==='cortex' && has(text,['frontal lobe','frontal gyrus','frontal pole','orbitofrontal','orbital gyrus']) && !motor && !language;
+      case 'parietal': return m.cat==='cortex' && has(text,['parietal lobe','angular gyrus','supramarginal gyrus','precuneus']) && !sensory;
+      case 'visual': return m.cat==='cortex' && has(text,['occipital lobe','calcarine','cuneus','lingual gyrus','occipital gyrus','visual cortex']);
+      case 'auditory': return m.cat==='cortex' && has(text,['transverse temporal','heschl','superior temporal gyrus','planum temporale','auditory']);
+      case 'hippocampus': return has(text,['hippocamp','parahippocamp','dentate gyrus','subiculum']);
+      case 'amygdala': return has(text,['amygdal']);
+      case 'cerebellum': return m.cat==='cerebellum' || has(text,['cerebellum','cerebellar']);
+      case 'thalamic': return has(text,['thalam']) || (m.cat==='diencephalon' && has(text,['diencephalon']));
+      default:return false;
+    }
+  }
+  function inferRegion(m){
+    const order=['amygdala','hippocampus','motor','somatosensory','broca','visual','auditory','cerebellum','thalamic','prefrontal','parietal'];
+    for(const id of order) if(matchRegion(id,m)) return id;
+    const t=norm(`${m.label} ${m.region}`);
+    if(t.includes('frontal')) return 'prefrontal';
+    if(t.includes('parietal')) return 'parietal';
+    if(t.includes('occipital')) return 'visual';
+    if(t.includes('temporal')) return 'auditory';
+    return null;
+  }
+
+  const sceneHost=document.getElementById('scene');
+  const scene=new T.Scene(); scene.fog=new T.FogExp2(0x020611,.035);
+  const camera=new T.PerspectiveCamera(40,1,.01,100); camera.position.set(4.25,1.25,6.35);
+  const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.65)); renderer.setClearColor(0x020611,0); renderer.outputEncoding=T.sRGBEncoding; renderer.toneMapping=T.LinearToneMapping; renderer.toneMappingExposure=.98; sceneHost.appendChild(renderer.domElement);
+  const controls=new T.OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.dampingFactor=.055; controls.rotateSpeed=.46; controls.zoomSpeed=.75; controls.panSpeed=.42; controls.minDistance=3.4; controls.maxDistance=14; controls.target.set(0,-.12,0); controls.autoRotate=true; controls.autoRotateSpeed=.42;
+  scene.add(new T.HemisphereLight(0x9fdcff,0x07101d,.58));
+  const key=new T.DirectionalLight(0xffffff,1.12); key.position.set(5,7,8); scene.add(key);
+  const fill=new T.DirectionalLight(0x4ecfff,.42); fill.position.set(-5,1,4); scene.add(fill);
+  const rim=new T.DirectionalLight(0xaa66ff,.78); rim.position.set(-4,3,-8); scene.add(rim);
+  const under=new T.PointLight(0x1f62ff,.7,16); under.position.set(0,-5,3); scene.add(under);
+  const root=new T.Group(); root.rotation.y=-.12; scene.add(root);
+  const model=new T.Group(); root.add(model);
+
+  const grid=new T.GridHelper(26,26,0x143a5f,0x081829); grid.position.y=-2.78; grid.material.transparent=true; grid.material.opacity=.20; scene.add(grid);
+  const particles=[]; for(let i=0;i<520;i++){const r=8+Math.random()*20,a=Math.random()*Math.PI*2,u=Math.random()*2-1;particles.push(r*Math.sqrt(1-u*u)*Math.cos(a),r*u*.65,r*Math.sqrt(1-u*u)*Math.sin(a));}
+  const pg=new T.BufferGeometry(); pg.setAttribute('position',new T.Float32BufferAttribute(particles,3)); const starField=new T.Points(pg,new T.PointsMaterial({color:0x4c86b7,size:.025,transparent:true,opacity:.45,depthWrite:false})); scene.add(starField);
+  const scannerGroup=new T.Group(); root.add(scannerGroup); [3.05,3.38].forEach((r,i)=>{const ring=new T.Mesh(new T.TorusGeometry(r,.008,5,180),new T.MeshBasicMaterial({color:i?0xa764ff:0x45dcff,transparent:true,opacity:.17,blending:T.AdditiveBlending,depthWrite:false}));ring.rotation.x=Math.PI/2+(i?-.13:.09);ring.rotation.z=i*.5;scannerGroup.add(ring);});
+
+  const meshes=[]; let modelReady=false, selected=null, selectedMeshes=[], hoverMesh=null, wire=false, xray=false, sound=false, audioCtx=null, spin=true, isolateMode=false, hemiMode='both', scanFx=true, cameraTween=null, resumeSpinAt=0, pointerMoved=false;
+  const raycaster=new T.Raycaster(), pointer=new T.Vector2(5,5), pointerDown=new T.Vector2();
+  const basePalette={cortex:{left:0x0d7f9f,right:0x594a9f,median:0x247fa8},cerebellum:0x7357aa,brainstem:0x287ba1,white_matter:0x86dfff,deep_grey:0x9c6cff,diencephalon:0x736dff,ventricles:0x45dcff,tracts:0x7dceff,other:0x4b7899};
+  const hiddenCats=new Set(['arteries','veins_sinuses','cranial_nerves','meninges_dura','tracts']);
+  const internalCats=new Set(['white_matter','deep_grey','diencephalon','ventricles']);
+  const extractMeta=o=>{let ex=o.userData||{};if(ex.bx_cat==null&&o.parent)ex=o.parent.userData||ex;return{id:ex.bx_id??null,cat:ex.bx_cat||'other',side:ex.bx_side||'median',label:ex.bx_label||o.name||'Anatomical structure',region:ex.bx_region||'',core:ex.bx_core===1||ex.bx_core===true};};
+  const colorFor=m=>{if(m.cat==='cortex'){const c=basePalette.cortex[m.side]||basePalette.cortex.median;return new T.Color(c);}return new T.Color(basePalette[m.cat]||basePalette.other);};
+
+  function setTarget(mesh,color,opacity,visible=true){mesh.userData.targetColor.copy(color);mesh.userData.targetOpacity=opacity;mesh.userData.targetVisible=visible;mesh.visible=visible||mesh.material.opacity>.01;}
+  function applyVisualState(){
+    if(!modelReady)return;
+    const activeInternal=selected&&selected.internal;
+    const green=new T.Color(0x55ffa0);
+    for(const mesh of meshes){
+      const m=mesh.userData.meta, matched=selected&&matchRegion(selected.id,m);
+      let visible=!hiddenCats.has(m.cat), opacity=0;
+      const hemiVisible = hemiMode==='both' || m.side==='median' || m.side===hemiMode;
+      visible = visible && hemiVisible;
+      if(m.cat==='cortex') opacity=(xray||activeInternal)?0.24:0.84;
+      else if(m.cat==='cerebellum') opacity=.88;
+      else if(m.cat==='brainstem') opacity=.84;
+      else if(internalCats.has(m.cat)) opacity=xray?0.28:0;
+      else opacity=.15;
+      if(isolateMode && selected){
+        if(matched){ visible = hemiVisible; opacity = 1; }
+        else if(m.cat==='cortex' || m.cat==='cerebellum' || m.cat==='brainstem'){ opacity = 0.06; }
+        else { visible = false; opacity = 0; }
+      }
+      if(matched){visible=true;opacity=1;}
+      if(!hemiVisible && !matched){ visible=false; opacity=0; }
+      const c=matched?green:mesh.userData.baseColor;
+      setTarget(mesh,c,opacity,visible);
+      mesh.material.wireframe=wire;
+      mesh.material.depthWrite=opacity>.35;
+    }
+    scannerGroup.visible = scanFx;
+    starField.visible = scanFx;
+  }
+
+  const MODEL_URLS=['https://cdn.jsdelivr.net/gh/itayinbarr/brainproject@main/brain-atlas/models/brain.glb','https://raw.githubusercontent.com/itayinbarr/brainproject/main/brain-atlas/models/brain.glb'];
+  const draco=new T.DRACOLoader(); draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+  const gltfLoader=new T.GLTFLoader(); gltfLoader.setDRACOLoader(draco);
+  function loadModel(index=0){
+    document.getElementById('load-note').textContent=index?'PRIMARY SOURCE BLOCKED · TRYING FALLBACK':'STREAMING 4.4 MB ANATOMICAL ATLAS';
+    gltfLoader.load(MODEL_URLS[index],gltf=>{
+      model.add(gltf.scene); gltf.scene.updateMatrixWorld(true);
+      const coreBox=new T.Box3(); let hasCore=false;
+      gltf.scene.traverse(o=>{if(!o.isMesh)return;const m=extractMeta(o);if(m.core){coreBox.expandByObject(o);hasCore=true;}});
+      if(!hasCore)coreBox.setFromObject(gltf.scene);
+      const center=coreBox.getCenter(new T.Vector3()); gltf.scene.position.sub(center);
+      const radius=coreBox.getBoundingSphere(new T.Sphere()).radius||1; model.scale.setScalar(2.62/radius); model.rotation.y=Math.PI;
+      gltf.scene.traverse(o=>{
+        if(!o.isMesh)return; const m=extractMeta(o), base=colorFor(m);
+        const mat=new T.MeshStandardMaterial({color:base.clone(),emissive:base.clone().multiplyScalar(.12),roughness:.66,metalness:.04,transparent:true,opacity:.01,side:T.FrontSide,depthWrite:true});
+        o.material=mat; o.castShadow=false; o.receiveShadow=false;
+        o.userData={meta:m,baseColor:base.clone(),targetColor:base.clone(),targetOpacity:0,targetVisible:true,hover:0}; meshes.push(o);
+      });
+      modelReady=true; applyVisualState(); document.getElementById('system-status-text').textContent='ANATOMICAL FIELD ONLINE'; document.getElementById('load-progress').style.width='100%'; document.getElementById('load-note').textContent=`${meshes.length} ANATOMICAL MESHES REGISTERED`;
+      setTimeout(()=>loading.classList.add('done'),420); setTimeout(()=>selectRegion('prefrontal',false),900);
+    },xhr=>{if(xhr.total){document.getElementById('load-progress').style.width=Math.min(96,(xhr.loaded/xhr.total)*100)+'%';}},err=>{console.warn('Model source failed',MODEL_URLS[index],err);if(index+1<MODEL_URLS.length)loadModel(index+1);else{loading.style.display='none';errorPanel.style.display='grid';}});
+  }
+
+  const regionList=document.getElementById('region-list');
+  REGION_DATA.forEach((d,i)=>{const b=document.createElement('button');b.className='region-btn';b.dataset.id=d.id;b.innerHTML=`<span class="index">${String(i+1).padStart(2,'0')}</span>${d.name.toUpperCase()}`;b.addEventListener('click',()=>selectRegion(d.id,true));regionList.appendChild(b);});
+  const card=document.getElementById('region-card'),cardKicker=document.getElementById('card-kicker'),cardTitle=document.getElementById('card-title'),cardSubtitle=document.getElementById('card-subtitle'),cardDescription=document.getElementById('card-description');
+  const loadValue=document.getElementById('load-value'),coherenceValue=document.getElementById('coherence-value'),latencyValue=document.getElementById('latency-value'),loadFill=document.getElementById('load-fill'),coherenceFill=document.getElementById('coherence-fill'),latencyFill=document.getElementById('latency-fill'),connectionTags=document.getElementById('connection-tags');
+  const hudLink=document.getElementById('hud-link'),hudNode=document.getElementById('hud-node'),toast=document.getElementById('toast');
+  function showToast(t){toast.textContent=t;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),1450);}
+  function playPulse(){if(!sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const now=audioCtx.currentTime,g=audioCtx.createGain();g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.045,now+.02);g.gain.exponentialRampToValueAtTime(.0001,now+.42);g.connect(audioCtx.destination);[92,184,276].forEach((f,i)=>{const o=audioCtx.createOscillator();o.type=i?'triangle':'sine';o.frequency.value=f;const lg=audioCtx.createGain();lg.gain.value=1/(i+1.5);o.connect(lg).connect(g);o.start(now+i*.012);o.stop(now+.45);});}catch(e){sound=false;}}
+  function updateCard(d){card.classList.add('active');cardKicker.textContent='REGION ACTIVATED // ANATOMICAL LOCK';cardTitle.textContent=d.name;cardSubtitle.textContent=d.subtitle;cardDescription.textContent=d.description;loadValue.textContent=d.load+'%';coherenceValue.textContent=d.coherence+'%';latencyValue.textContent=d.latency+' MS';requestAnimationFrame(()=>{loadFill.style.width=d.load+'%';coherenceFill.style.width=d.coherence+'%';latencyFill.style.width=Math.max(12,100-d.latency*2.4)+'%';});connectionTags.innerHTML=d.links.map(id=>`<span class="tag">${regionById[id].name.toUpperCase()}</span>`).join('');document.querySelectorAll('.region-btn').forEach(b=>b.classList.toggle('active',b.dataset.id===d.id));}
+  function resetCard(){card.classList.remove('active');cardKicker.textContent='ANATOMICAL CORE ONLINE';cardTitle.textContent='Human Brain Atlas';cardSubtitle.textContent='ROTATE · INSPECT · ACTIVATE';cardDescription.textContent='Drag to rotate the real anatomical mesh. Scroll to zoom. Select a functional region or click directly on the brain. Activated anatomy turns green while its cortical geometry remains visible. Use the expanded bottom dock for isolate mode, hemisphere focus, and scanner FX.';loadValue.textContent=coherenceValue.textContent=latencyValue.textContent='--';loadFill.style.width=coherenceFill.style.width=latencyFill.style.width='0';connectionTags.innerHTML='<span class="tag">NO REGION ACTIVE</span>';document.querySelectorAll('.region-btn').forEach(b=>b.classList.remove('active'));hudLink.style.opacity=0;hudNode.style.opacity=0;}
+  function selectRegion(id,focus=false){if(!modelReady){showToast('ANATOMICAL MESH STILL LOADING');return;}const d=regionById[id];if(!d)return;selected=d;selectedMeshes=meshes.filter(m=>matchRegion(id,m.userData.meta));applyVisualState();updateCard(d);playPulse();showToast(`${d.name.toUpperCase()} // ${selectedMeshes.length} MESHES ACTIVE`);controls.autoRotate=false;resumeSpinAt=performance.now()+5200;if(focus)focusSelected();}
+  function clearSelection(){selected=null;selectedMeshes=[];applyVisualState();resetCard();}
+  function focusSelected(){if(!selectedMeshes.length){showToast('SELECT A REGION FIRST');return;}const box=new T.Box3();selectedMeshes.forEach(m=>box.expandByObject(m));const c=box.getCenter(new T.Vector3()),r=box.getBoundingSphere(new T.Sphere()).radius;const dir=camera.position.clone().sub(controls.target).normalize();cameraTween={start:performance.now(),duration:780,fromPos:camera.position.clone(),toPos:c.clone().add(dir.multiplyScalar(Math.max(3.3,r*3.0+1.1))),fromTarget:controls.target.clone(),toTarget:c};controls.autoRotate=false;resumeSpinAt=performance.now()+6500;}
+  function resetView(){cameraTween={start:performance.now(),duration:900,fromPos:camera.position.clone(),toPos:new T.Vector3(4.25,1.25,6.35),fromTarget:controls.target.clone(),toTarget:new T.Vector3(0,-.12,0)};root.rotation.y=-.12;showToast('ANATOMICAL CORE RECENTERED');}
+  function toggleWire(){wire=!wire;document.getElementById('wire-btn').classList.toggle('active',wire);applyVisualState();document.getElementById('mode-readout').textContent=wire?'WIREFRAME':(xray?'X-RAY':'ANATOMY');showToast(wire?'WIREFRAME ENABLED':'WIREFRAME DISABLED');}
+  function toggleXray(){xray=!xray;document.getElementById('slice-btn').classList.toggle('active',xray);applyVisualState();document.getElementById('mode-readout').textContent=xray?'X-RAY':(wire?'WIREFRAME':'ANATOMY');showToast(xray?'INTERNAL ANATOMY EXPOSED':'CORTICAL SURFACE RESTORED');}
+  function toggleSpin(){spin=!spin;controls.autoRotate=spin;document.getElementById('spin-btn').classList.toggle('active',spin);showToast(spin?'AUTO SPIN ENGAGED':'AUTO SPIN PAUSED');}
+  function toggleIsolate(){if(!selected){showToast('SELECT A REGION FIRST');return;}isolateMode=!isolateMode;document.getElementById('isolate-btn').classList.toggle('active',isolateMode);applyVisualState();showToast(isolateMode?'ISOLATE MODE ENABLED':'ISOLATE MODE DISABLED');}
+  function setHemisphere(mode){hemiMode=mode;document.getElementById('both-btn').classList.toggle('active',mode==='both');document.getElementById('left-btn').classList.toggle('active',mode==='left');document.getElementById('right-btn').classList.toggle('active',mode==='right');applyVisualState();showToast(mode==='both'?'BOTH HEMISPHERES ONLINE':(mode==='left'?'LEFT HEMISPHERE FOCUS':'RIGHT HEMISPHERE FOCUS'));}
+  function toggleScanFx(){scanFx=!scanFx;document.getElementById('scan-btn').classList.toggle('active',scanFx);applyVisualState();showToast(scanFx?'SCANNER FX ONLINE':'SCANNER FX HIDDEN');}
+  document.getElementById('focus-btn').addEventListener('click',focusSelected);document.getElementById('recenter-btn').addEventListener('click',resetView);document.getElementById('close-card').addEventListener('click',clearSelection);document.getElementById('wire-btn').addEventListener('click',toggleWire);document.getElementById('slice-btn').addEventListener('click',toggleXray);document.getElementById('spin-btn').addEventListener('click',toggleSpin);document.getElementById('reset-btn').addEventListener('click',resetView);document.getElementById('sound-btn').addEventListener('click',()=>{sound=!sound;document.getElementById('sound-btn').classList.toggle('active',sound);if(sound)playPulse();showToast(sound?'PULSE AUDIO ONLINE':'PULSE AUDIO MUTED');});document.getElementById('isolate-btn').addEventListener('click',toggleIsolate);document.getElementById('both-btn').addEventListener('click',()=>setHemisphere('both'));document.getElementById('left-btn').addEventListener('click',()=>setHemisphere('left'));document.getElementById('right-btn').addEventListener('click',()=>setHemisphere('right'));document.getElementById('scan-btn').addEventListener('click',toggleScanFx);
+  controls.addEventListener('start',()=>{controls.autoRotate=false;});controls.addEventListener('end',()=>{resumeSpinAt=performance.now()+3800;});
+  renderer.domElement.addEventListener('pointerdown',e=>{pointerDown.set(e.clientX,e.clientY);pointerMoved=false;});
+  renderer.domElement.addEventListener('pointermove',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;document.getElementById('pointer-readout').textContent=`${Math.round(e.clientX)} / ${Math.round(e.clientY)}`;if(Math.hypot(e.clientX-pointerDown.x,e.clientY-pointerDown.y)>6)pointerMoved=true;});
+  renderer.domElement.addEventListener('pointerup',()=>{if(!pointerMoved&&hoverMesh){const id=inferRegion(hoverMesh.userData.meta);if(id)selectRegion(id,false);else showToast(hoverMesh.userData.meta.label.toUpperCase());}});renderer.domElement.addEventListener('pointerleave',()=>{pointer.set(5,5);hoverMesh=null;});
+  window.addEventListener('keydown',e=>{if(e.target&&/input|textarea|select/i.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='w')toggleWire();if(k==='x')toggleXray();if(k==='r')resetView();if(k==='i')toggleIsolate();if(k==='s')toggleScanFx();if(k==='b')setHemisphere('both');if(k==='l')setHemisphere('left');if(k==='h')setHemisphere('right');if(k==='escape')clearSelection();if(e.code==='Space'){e.preventDefault();toggleSpin();}if(/^[0-9]$/.test(k)){const i=k==='0'?9:Number(k)-1;if(REGION_DATA[i])selectRegion(REGION_DATA[i].id,true);}});
+  function updateHover(){if(!modelReady)return;raycaster.setFromCamera(pointer,camera);const candidates=meshes.filter(m=>m.visible&&m.material.opacity>.16);const hit=raycaster.intersectObjects(candidates,false)[0];hoverMesh=hit?hit.object:null;renderer.domElement.style.cursor=hoverMesh?'pointer':'grab';for(const m of meshes)m.userData.hover+=(((m===hoverMesh)?1:0)-m.userData.hover)*.18;}
+  function updateMaterials(t){for(const m of meshes){const mat=m.material;mat.color.lerp(m.userData.targetColor,.13);mat.emissive.copy(mat.color).multiplyScalar(.11+m.userData.hover*.35+(selected&&matchRegion(selected.id,m.userData.meta)?(.16+.08*Math.sin(t*4.8)):0));mat.opacity+=(m.userData.targetOpacity-mat.opacity)*.13;if(!m.userData.targetVisible&&mat.opacity<.012)m.visible=false;}}
+  function updateCameraTween(now){if(!cameraTween)return;const t=Math.min(1,(now-cameraTween.start)/cameraTween.duration),e=1-Math.pow(1-t,3);camera.position.lerpVectors(cameraTween.fromPos,cameraTween.toPos,e);controls.target.lerpVectors(cameraTween.fromTarget,cameraTween.toTarget,e);if(t>=1)cameraTween=null;}
+  function updateHudLink(){if(!selectedMeshes.length||innerWidth<=780)return;const box=new T.Box3();selectedMeshes.forEach(m=>box.expandByObject(m));const world=box.getCenter(new T.Vector3()),p=world.clone().project(camera),stage=renderer.domElement.getBoundingClientRect();const x=stage.left+(p.x*.5+.5)*stage.width,y=stage.top+(-p.y*.5+.5)*stage.height,rect=card.getBoundingClientRect(),endX=rect.left,endY=Math.min(rect.bottom-40,Math.max(rect.top+76,y)),elbow=x+Math.max(40,(endX-x)*.45);hudLink.setAttribute('d',`M ${x.toFixed(1)} ${y.toFixed(1)} L ${elbow.toFixed(1)} ${y.toFixed(1)} L ${(endX-25).toFixed(1)} ${endY.toFixed(1)} L ${endX.toFixed(1)} ${endY.toFixed(1)}`);hudNode.setAttribute('cx',x.toFixed(1));hudNode.setAttribute('cy',y.toFixed(1));hudLink.style.opacity=1;hudNode.style.opacity=1;}
+  function resize(){const r=document.getElementById('scene-stage').getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(r.width,r.height,false);}addEventListener('resize',resize);resize();
+  let last=performance.now(),frames=0,fpsStamp=last;function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.05);last=now;if(spin&&!cameraTween&&now>resumeSpinAt)controls.autoRotate=true;if(!spin)controls.autoRotate=false;controls.update();updateCameraTween(now);updateHover();updateMaterials(now/1000);scannerGroup.children[0].rotation.z+=dt*.05;scannerGroup.children[1].rotation.z-=dt*.035;starField.rotation.y+=dt*.0025;grid.position.z=(now*.00016)%1;updateHudLink();renderer.render(scene,camera);frames++;if(now-fpsStamp>=500){document.getElementById('fps-readout').textContent=String(Math.round(frames*1000/(now-fpsStamp)));frames=0;fpsStamp=now;}}
+  loadModel();requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+﻿# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.cache
+
+# Local server artifacts
+__pycache__/
+*.pyc
+
+# Node artifacts, if introduced later
+node_modules/
+dist/
+.cache/
+
+# PowerShell temporary files
+*.ps1xml.tmp
