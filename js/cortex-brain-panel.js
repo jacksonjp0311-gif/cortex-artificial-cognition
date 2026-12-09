@@ -442,6 +442,7 @@
     toggleSpin() { this.spin = !this.spin; if (this.controls) this.controls.autoRotate = this.spin; return this.spin; }
     toggleScanFx() { this.scanFx = !this.scanFx; this.applyVisualState(); return this.scanFx; }
     setHemi(mode) { this.hemi = mode; this.applyVisualState(); }
+    setProcessing(active) { this.processing = !!active; }
 
     resize() {
       if (!this.initialized || !this.stageEl || !this.renderer || !this.camera) return;
@@ -476,12 +477,15 @@
         if (t >= 1) this.cameraTween = null;
       }
 
-      // Advanced scanner FX animation
+      // Advanced scanner FX animation (accelerates smoothly during live harness processing)
       if (this.scanFx && this.ringCyan && this.ringOrange && this.scanRing) {
-        this.scanPhase += 0.014;
-        this.ringCyan.rotation.z += 0.004;
-        this.ringOrange.rotation.z -= 0.0035;
+        const mult = this.processing ? 3.8 : 1.0;
+        this.scanPhase += 0.014 * mult;
+        this.ringCyan.rotation.z += 0.004 * mult;
+        this.ringOrange.rotation.z -= 0.0035 * mult;
         this.scanRing.position.y = Math.sin(this.scanPhase) * 1.65;
+        this.scanRing.material.color.setHex(this.processing ? 0xff7b2e : 0x36e5ff);
+        this.scanRing.material.opacity = this.processing ? 0.65 : 0.36;
         const rScale = 0.72 + Math.cos(this.scanPhase) * 0.28;
         this.scanRing.scale.setScalar(rScale);
       }

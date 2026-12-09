@@ -148,6 +148,217 @@ def parse_live_completion(res: dict[str, Any], prompt: str, elapsed_ms: float) -
     }
 
 
+def parse_openai_logprobs(choice: dict[str, Any]) -> list[dict[str, Any]]:
+    lp_obj = choice.get("logprobs") or {}
+    content_lps = lp_obj.get("content") or []
+    steps = []
+    for idx, item in enumerate(content_lps):
+        tok = str(item.get("token", ""))
+        lp = float(item.get("logprob", 0.0))
+        prob = math.exp(lp) if lp > -700 else 0.0
+        top_raw = item.get("top_logprobs") or []
+        candidates = []
+        top_mass = 0.0
+        entropy_lb = 0.0
+        for c in top_raw:
+            clp = float(c.get("logprob", 0.0))
+            cp = math.exp(clp) if clp > -700 else 0.0
+            top_mass += cp
+            if cp > 0.0:
+                entropy_lb -= cp * math.log2(cp)
+            candidates.append(
+                {
+                    "id": int(c.get("id", idx)),
+                    "token": str(c.get("token", "")),
+                    "logprob": round(clp, 6),
+                    "prob": round(cp, 6),
+                }
+            )
+        if not candidates:
+            candidates.append({"id": idx, "token": tok, "logprob": round(lp, 6), "prob": round(prob, 6)})
+            top_mass = prob
+            entropy_lb = -prob * math.log2(prob) if prob > 0 else 0.0
+        margin = candidates[0]["prob"] - candidates[1]["prob"] if len(candidates) >= 2 else prob
+        steps.append(
+            {
+                "step": idx,
+                "token_id": int(item.get("id", idx)),
+                "token": tok,
+                "logprob": round(lp, 6),
+                "prob": round(prob, 6),
+                "entropy_top10_bits": round(entropy_lb, 6),
+                "top10_mass": round(min(1.0, top_mass), 6),
+                "residual_tail_mass": round(max(0.0, 1.0 - top_mass), 6),
+                "top1_top2_margin": round(margin, 6),
+                "top_candidates": candidates,
+            }
+        )
+    return steps
+
+
+def http_json_headers(
+    url: str,
+    payload: dict[str, Any],
+    headers: dict[str, str],
+    timeout: float = 60.0,
+) -> Any:
+    body = json.dumps(payload).encode("utf-8")
+    req_headers = {"Content-Type": "application/json", **headers}
+    req = urllib.request.Request(url, data=body, headers=req_headers, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def handle_harness_chat(req: dict[str, Any]) -> dict[str, Any]:
+    provider = str(req.get("provider", "local_qwen4")).strip().lower()
+    messages = req.get("messages") or []
+    if not isinstance(messages, list) or not messages:
+        raise ValueError("messages must be a non-empty list")
+
+    api_key = str(req.get("api_key", "")).strip()
+    model = str(req.get("model", "")).strip()
+    base_url = str(req.get("base_url", "")).strip().rstrip("/")
+    max_tokens = max(8, min(int(req.get("max_tokens", 128)), 512))
+    temperature = max(0.0, min(float(req.get("temperature", 0.2)), 1.5))
+
+    t0 = time.perf_counter()
+
+    if provider == "local_qwen4":
+        # Format concise prompt for llama-server /completion to guarantee real top-10 logprobs
+        chat_lines = []
+        for m in messages[-8:]:
+            role = str(m.get("role", "user")).capitalize()
+            content = str(m.get("content", "")).strip()
+            if content:
+                chat_lines.append(f"{role}: {content}")
+        chat_lines.append("Assistant:")
+        prompt_str = "\n".join(chat_lines)
+        res = http_json(
+            f"{LLAMA_SERVER_URL}/completion",
+            {
+                "prompt": prompt_str,
+                "n_predict": max_tokens,
+                "temperature": temperature,
+                "seed": 42,
+                "n_probs": 10,
+                "stop": ["\nUser:", "\nSystem:"],
+                "cache_prompt": False,
+            },
+            timeout=90.0,
+        )
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        parsed = parse_live_completion(res, prompt_str, elapsed_ms)
+        return {
+            "provider": "local_qwen4",
+            "model": "Qwen4-35B-A3B-Q4_K_M (Local 127.0.0.1:8082)",
+            "provenance": "LIVE_LOCAL_QWEN4_LOGPROBS",
+            "reply": parsed["generated_text"].strip(),
+            "generated_steps": parsed["generated_steps"],
+            "latency_ms": parsed["latency_ms"],
+            "predicted_per_second": parsed["predicted_per_second"],
+            "output_sha256": parsed["output_sha256"],
+            "has_logprobs": len(parsed["generated_steps"]) > 0,
+        }
+
+    if provider == "openai_compatible":
+        if not api_key:
+            raise ValueError("API key is required for OpenAI-compatible provider")
+        endpoint = (base_url or "https://api.openai.com/v1") + "/chat/completions"
+        mdl = model or "gpt-4o-mini"
+        payload: dict[str, Any] = {
+            "model": mdl,
+            "messages": messages[-12:],
+            "max_tokens": max_tokens,
+            "temperature": temperature,
+            "logprobs": True,
+            "top_logprobs": 5,
+        }
+        try:
+            res = http_json_headers(endpoint, payload, {"Authorization": f"Bearer {api_key}"}, timeout=60.0)
+        except urllib.error.HTTPError:
+            # Retry without logprobs if provider doesn't support them
+            payload.pop("logprobs", None)
+            payload.pop("top_logprobs", None)
+            res = http_json_headers(endpoint, payload, {"Authorization": f"Bearer {api_key}"}, timeout=60.0)
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        choice = (res.get("choices") or [{}])[0]
+        reply = str((choice.get("message") or {}).get("content", "")).strip()
+        steps = parse_openai_logprobs(choice)
+        return {
+            "provider": "openai_compatible",
+            "model": res.get("model") or mdl,
+            "provenance": "LIVE_EXTERNAL_API_BYOK",
+            "reply": reply,
+            "generated_steps": steps,
+            "latency_ms": round(elapsed_ms, 2),
+            "predicted_per_second": round((len(steps) / (elapsed_ms / 1000.0)) if steps and elapsed_ms > 0 else 0.0, 2),
+            "output_sha256": sha256_bytes(reply.encode("utf-8")),
+            "has_logprobs": len(steps) > 0,
+        }
+
+    if provider == "gemini":
+        if not api_key:
+            raise ValueError("API key is required for Gemini provider")
+        mdl = model or "gemini-2.5-flash"
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{mdl}:generateContent?key={api_key}"
+        contents = []
+        for m in messages[-12:]:
+            role = "model" if m.get("role") == "assistant" else "user"
+            contents.append({"role": role, "parts": [{"text": str(m.get("content", ""))}]})
+        res = http_json_headers(
+            endpoint,
+            {"contents": contents, "generationConfig": {"maxOutputTokens": max_tokens, "temperature": temperature}},
+            {},
+            timeout=60.0,
+        )
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        parts = (((res.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
+        reply = "".join(str(p.get("text", "")) for p in parts).strip()
+        return {
+            "provider": "gemini",
+            "model": mdl,
+            "provenance": "LIVE_EXTERNAL_API_BYOK",
+            "reply": reply,
+            "generated_steps": [],
+            "latency_ms": round(elapsed_ms, 2),
+            "predicted_per_second": 0.0,
+            "output_sha256": sha256_bytes(reply.encode("utf-8")),
+            "has_logprobs": False,
+        }
+
+    if provider == "anthropic":
+        if not api_key:
+            raise ValueError("API key is required for Anthropic provider")
+        mdl = model or "claude-3-5-sonnet-latest"
+        endpoint = (base_url or "https://api.anthropic.com") + "/v1/messages"
+        anth_msgs = [
+            {"role": "assistant" if m.get("role") == "assistant" else "user", "content": str(m.get("content", ""))}
+            for m in messages[-12:]
+        ]
+        res = http_json_headers(
+            endpoint,
+            {"model": mdl, "max_tokens": max_tokens, "temperature": temperature, "messages": anth_msgs},
+            {"x-api-key": api_key, "anthropic-version": "2023-06-01"},
+            timeout=60.0,
+        )
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        blocks = res.get("content") or []
+        reply = "".join(str(b.get("text", "")) for b in blocks if b.get("type") == "text").strip()
+        return {
+            "provider": "anthropic",
+            "model": res.get("model") or mdl,
+            "provenance": "LIVE_EXTERNAL_API_BYOK",
+            "reply": reply,
+            "generated_steps": [],
+            "latency_ms": round(elapsed_ms, 2),
+            "predicted_per_second": 0.0,
+            "output_sha256": sha256_bytes(reply.encode("utf-8")),
+            "has_logprobs": False,
+        }
+
+    raise ValueError(f"Unsupported provider: {provider}")
+
+
 class CortexRequestHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=str(REPO_ROOT), **kwargs)
@@ -229,16 +440,31 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = self.path.split("?", 1)[0]
-        if path != "/api/live/infer":
+        if path not in ("/api/live/infer", "/api/harness/chat"):
             self._send_json({"error": "Not found"}, status=404)
             return
 
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            raw = self.rfile.read(min(length, 65536))
+            raw = self.rfile.read(min(length, 131072))
             req = json.loads(raw.decode("utf-8"))
         except Exception as exc:
             self._send_json({"error": f"Invalid JSON payload: {exc}"}, status=400)
+            return
+
+        if path == "/api/harness/chat":
+            try:
+                result = handle_harness_chat(req)
+                self._send_json(result)
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="replace")[:300]
+                self._send_json({"error": f"Provider HTTP {exc.code}: {err_body}"}, status=502)
+            except urllib.error.URLError as exc:
+                self._send_json({"error": f"Provider unreachable: {exc}"}, status=503)
+            except Exception as exc:
+                self._send_json({"error": f"Harness error: {exc}"}, status=500)
             return
 
         prompt = str(req.get("prompt", "")).strip()

@@ -135,6 +135,49 @@ body {
   background: rgba(255, 123, 46, 0.1);
 }
 
+.header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.process-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid rgba(74, 245, 159, 0.35);
+  background: rgba(6, 20, 16, 0.85);
+  color: var(--green);
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.12em;
+}
+
+.process-pill.active {
+  border-color: var(--orange);
+  background: rgba(42, 16, 5, 0.92);
+  color: var(--orange);
+  box-shadow: 0 0 18px rgba(255, 123, 46, 0.25);
+}
+
+.process-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.process-pill.active .process-dot {
+  animation: pulseDot 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes pulseDot {
+  from { opacity: 0.35; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1.25); }
+}
+
 .provenance-badge {
   display: inline-flex;
   align-items: center;
@@ -174,9 +217,214 @@ body {
 /* Main 3-Column Graph Workspace */
 .graph-grid {
   display: grid;
-  grid-template-columns: 270px minmax(0, 1fr) 390px;
+  grid-template-columns: 330px minmax(0, 1fr) 365px;
   gap: 14px;
   align-items: start;
+}
+
+/* Interactive AI Harness */
+.harness-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.provider-chip {
+  padding: 4px 7px;
+  border: 1px solid rgba(54, 229, 255, 0.35);
+  background: rgba(8, 22, 36, 0.85);
+  color: var(--cyan);
+  font: 9px/1 var(--mono);
+  letter-spacing: 0.1em;
+}
+
+.key-drawer {
+  display: none;
+  padding: 10px;
+  border: 1px solid rgba(255, 123, 46, 0.45);
+  background: rgba(18, 8, 4, 0.88);
+  margin-bottom: 4px;
+}
+
+.key-drawer.open {
+  display: block;
+}
+
+.key-field {
+  margin-bottom: 7px;
+}
+
+.key-field label {
+  display: block;
+  font: 9px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.key-input {
+  width: 100%;
+  padding: 7px 8px;
+  background: #04070e;
+  border: 1px solid rgba(54, 229, 255, 0.28);
+  color: var(--text);
+  font: 11px/1.2 var(--mono);
+}
+
+.pipeline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 8px;
+  background: rgba(3, 7, 14, 0.9);
+  border: 1px solid rgba(54, 229, 255, 0.14);
+  font: 9px/1 var(--mono);
+  color: #536f82;
+}
+
+.pipe-step {
+  padding: 3px 5px;
+  border: 1px solid transparent;
+  transition: 0.18s ease;
+}
+
+.pipe-step.active {
+  color: var(--orange);
+  border-color: rgba(255, 123, 46, 0.6);
+  background: rgba(255, 123, 46, 0.14);
+}
+
+.pipe-step.done {
+  color: var(--cyan);
+  border-color: rgba(54, 229, 255, 0.35);
+}
+
+.chat-thread {
+  height: 310px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background: rgba(2, 5, 11, 0.92);
+  border: 1px solid rgba(54, 229, 255, 0.14);
+}
+
+.chat-msg {
+  padding: 8px 10px;
+  border: 1px solid rgba(54, 229, 255, 0.16);
+  background: rgba(7, 16, 28, 0.8);
+  font-size: 12px;
+  line-height: 1.48;
+  word-wrap: break-word;
+}
+
+.chat-msg.user {
+  border-color: rgba(54, 229, 255, 0.42);
+  background: rgba(8, 28, 44, 0.72);
+  align-self: flex-end;
+  max-width: 92%;
+}
+
+.chat-msg.assistant {
+  border-color: rgba(255, 123, 46, 0.38);
+  background: rgba(22, 12, 8, 0.78);
+  align-self: flex-start;
+  max-width: 96%;
+}
+
+.chat-msg.system {
+  border-color: rgba(54, 229, 255, 0.2);
+  background: rgba(5, 11, 20, 0.75);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chat-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 9px/1 var(--mono);
+  color: var(--cyan);
+  margin-bottom: 5px;
+  letter-spacing: 0.08em;
+}
+
+.chat-msg.assistant .chat-meta {
+  color: var(--orange);
+}
+
+.chat-body {
+  white-space: pre-wrap;
+}
+
+.chat-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chat-input {
+  width: 100%;
+  padding: 8px 9px;
+  background: #04070e;
+  border: 1px solid rgba(54, 229, 255, 0.3);
+  color: var(--text);
+  font: 12px/1.4 var(--sans);
+  resize: vertical;
+  min-height: 48px;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+
+.chat-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Collapsible Panels (Recorded Runs & Layer Selector) */
+details.collapsible-panel summary.collapsible-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+details.collapsible-panel summary.collapsible-summary::-webkit-details-marker {
+  display: none;
+}
+
+details.collapsible-panel[open] summary.collapsible-summary {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(54, 229, 255, 0.14);
+}
+
+/* Live Telemetry Event Stream */
+.event-stream {
+  max-height: 92px;
+  overflow-y: auto;
+  font: 10px/1.55 var(--mono);
+  color: #8ab2c9;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.event-line strong {
+  color: var(--cyan);
+}
+
+.event-line.live strong {
+  color: var(--orange);
 }
 
 .panel {
