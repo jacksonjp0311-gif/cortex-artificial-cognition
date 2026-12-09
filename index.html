@@ -20,58 +20,121 @@
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
-      <button class="tab-btn active" data-view="view-graph">Computational Graph</button>
+      <button class="tab-btn active" data-view="view-graph">Command Dashboard</button>
       <button class="tab-btn" data-view="view-brain">Anatomical Brain (Ref)</button>
       <button class="tab-btn" data-view="view-compare">Side-by-Side Compare</button>
       <button class="tab-btn" data-view="view-alignment">Alignment Lab</button>
       <button class="tab-btn" data-view="view-ledger">Evidence Ledger</button>
     </nav>
 
-    <div class="provenance-badge" id="provenance-badge" title="Data source verification status">
-      <span class="provenance-dot"></span>
-      <span id="provenance-text">LOADING VERIFIED CAPTURE...</span>
+    <div class="header-right">
+      <div class="process-pill" id="process-pill"><span class="process-dot"></span><span id="process-pill-text">SYSTEM READY</span></div>
+      <div class="provenance-badge" id="provenance-badge" title="Data source verification status">
+        <span class="provenance-dot"></span>
+        <span id="provenance-text">LOADING VERIFIED CAPTURE...</span>
+      </div>
     </div>
   </header>
 
-  <!-- VIEW 1: 3D COMPUTATIONAL GRAPH & REAL TELEMETRY -->
+  <!-- VIEW 1: COMPLETE COMMAND DASHBOARD (HARNESS + DUAL 3D STAGE + TELEMETRY) -->
   <main id="view-graph" class="view active">
     <div class="graph-grid">
-      <!-- Left Rail -->
+      <!-- Left Rail: Interactive AI Harness + Collapsed Recorded Runs + Layer Selector -->
       <aside class="left-stack">
-        <section class="panel">
+        <!-- Interactive AI Messaging Harness -->
+        <section class="panel harness-panel">
           <div class="panel-header">
-            <span class="panel-title">Recorded Runs (N=20)</span>
-            <button class="btn orange" id="toggle-live-btn" type="button">Live Mode</button>
+            <span class="panel-title">AI Interactive Harness</span>
+            <div class="ctrl-group">
+              <span class="provider-chip" id="active-provider-chip">LOCAL QWEN4</span>
+              <button class="btn orange" id="toggle-key-btn" type="button">⚙ API Key</button>
+            </div>
           </div>
-          <div class="prompt-list" id="prompt-list" role="listbox" aria-label="Recorded prompt runs"></div>
 
-          <div class="live-drawer" id="live-drawer">
-            <div class="panel-title" style="color: var(--orange); margin-bottom: 6px;">
-              Live Qwen4 Output Telemetry (127.0.0.1:8082)
+          <!-- BYOK API Key & Provider Drawer (Collapsed by default) -->
+          <div class="key-drawer" id="key-drawer">
+            <div class="key-field">
+              <label for="provider-select">Provider</label>
+              <select id="provider-select" class="cortex-select" style="width:100%;font-size:11px;padding:6px;">
+                <option value="local_qwen4">Local Qwen4-35B (127.0.0.1:8082 · Logprobs)</option>
+                <option value="openai_compatible">OpenAI-Compatible (OpenAI / OpenRouter / Groq)</option>
+                <option value="gemini">Google Gemini API (BYOK)</option>
+                <option value="anthropic">Anthropic Claude API (BYOK)</option>
+              </select>
             </div>
-            <textarea class="live-input" id="live-prompt-input" placeholder="Enter a benign research prompt (e.g., What is 23 times 7?)"></textarea>
-            <div style="display:flex; gap:6px; align-items:center; justify-content:space-between;">
-              <button class="btn orange" id="run-live-btn" type="button">Run Live Inference</button>
-              <button class="btn" id="return-replay-btn" type="button">Return to Replay</button>
+            <div class="key-field" id="key-input-group" style="display:none;">
+              <label for="api-key-input">API Key (Stored Locally in Browser Only)</label>
+              <input id="api-key-input" type="password" class="key-input" placeholder="sk-... / AIza... / sk-ant-..." autocomplete="off" />
             </div>
-            <div id="live-status" class="hover-readout" style="margin-top:6px;">
-              Streams real output probabilities from the running Qwen4 server without reloading a second model.
+            <div class="key-field" id="model-input-group" style="display:none;">
+              <label for="model-id-input">Model ID</label>
+              <input id="model-id-input" type="text" class="key-input" placeholder="e.g. gpt-4o-mini, gemini-2.5-flash" />
+            </div>
+            <div class="key-field" id="baseurl-input-group" style="display:none;">
+              <label for="base-url-input">Base URL (OpenAI-Compatible)</label>
+              <input id="base-url-input" type="text" class="key-input" placeholder="https://api.openai.com/v1" />
+            </div>
+            <div style="display:flex;gap:6px;margin-top:8px;justify-content:space-between;align-items:center;">
+              <div style="display:flex;gap:6px;">
+                <button class="btn active" id="save-key-btn" type="button">Save Config</button>
+                <button class="btn" id="clear-key-btn" type="button">Clear Key</button>
+              </div>
+              <span id="key-status-note" class="panel-meta">NO KEY REQUIRED</span>
+            </div>
+          </div>
+
+          <!-- Live Processing Pipeline Stages -->
+          <div class="pipeline-bar" id="pipeline-bar">
+            <span class="pipe-step" data-step="encode">1. ENCODE</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step" data-step="forward">2. FORWARD</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step" data-step="decode">3. DECODE</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step" data-step="lock">4. TELEMETRY</span>
+          </div>
+
+          <!-- Messaging Thread -->
+          <div class="chat-thread" id="chat-thread" aria-live="polite">
+            <div class="chat-msg system">
+              <div class="chat-meta">CORTEX HARNESS · READY</div>
+              <div class="chat-body">Send a message to watch local Qwen4-35B (or your BYOK model) process in real time alongside the 3D computational lattice and anatomical reference.</div>
+            </div>
+          </div>
+
+          <!-- Message Composer -->
+          <div class="chat-composer">
+            <textarea id="chat-input" class="chat-input" rows="2" placeholder="Send message to AI harness... (Enter to send)"></textarea>
+            <div class="chat-actions">
+              <button class="btn" id="clear-chat-btn" type="button">Clear</button>
+              <button class="btn" id="return-replay-btn" type="button">Replay Mode</button>
+              <button class="btn orange" id="send-chat-btn" type="button">Send ▶</button>
             </div>
           </div>
         </section>
 
-        <section class="panel">
-          <div class="panel-header">
-            <span class="panel-title">Layer Selector (0–39)</span>
-            <span class="panel-meta" id="layer-count-meta">40 × [4, 2048]</span>
-          </div>
-          <div class="layer-list" id="layer-list" role="listbox" aria-label="Transformer layers"></div>
-        </section>
+        <!-- Recorded Runs (COLLAPSED BY DEFAULT) -->
+        <details class="panel collapsible-panel" id="recorded-runs-details">
+          <summary class="collapsible-summary">
+            <span class="panel-title">▸ Recorded Runs (N=20 · Aperture)</span>
+            <span class="panel-meta" id="collapsed-run-badge">P01</span>
+          </summary>
+          <div class="prompt-list" id="prompt-list" role="listbox" aria-label="Recorded prompt runs" style="margin-top:10px;"></div>
+        </details>
+
+        <!-- Layer Selector (COLLAPSED BY DEFAULT to keep dashboard crisp, 1-click expand) -->
+        <details class="panel collapsible-panel" id="layer-selector-details">
+          <summary class="collapsible-summary">
+            <span class="panel-title">▸ Layer Selector (L00–L39)</span>
+            <span class="panel-meta" id="layer-count-meta">L00 · [4, 2048]</span>
+          </summary>
+          <div class="layer-list" id="layer-list" role="listbox" aria-label="Transformer layers" style="margin-top:10px;"></div>
+        </details>
       </aside>
 
-      <!-- Center Stage -->
+      <!-- Center Stage: Dual 3D Visual Stage (Computational Graph + Brain Ref) + Heatmap + Process Log -->
       <section class="center-stack">
-        <div class="stage-grid" id="stage-grid">
+        <div class="stage-grid dual" id="stage-grid">
           <div class="stage-wrap">
             <div id="graph-3d" aria-label="Interactive 3D computational graph of Qwen4 layers"></div>
             <div class="stage-overlay-top">
@@ -84,7 +147,7 @@
           <div class="stage-wrap dual-brain-pane" id="dual-brain-pane">
             <div id="dual-brain-3d" aria-label="Integrated 3D anatomical brain educational reference"></div>
             <div class="stage-overlay-top">
-              <div class="stage-chip orange-chip">ANATOMICAL BRAIN REF · UNMAPPED TO QWEN4</div>
+              <div class="stage-chip orange-chip">BRAIN REF · UNMAPPED TO QWEN4</div>
               <div class="stage-chip" id="dual-brain-status">INITIALIZING...</div>
             </div>
           </div>
@@ -97,7 +160,7 @@
             <button class="btn" id="next-layer-btn" type="button">Next ▶</button>
             <button class="btn active" id="spin-3d-btn" type="button">Auto Spin</button>
             <button class="btn" id="reset-3d-btn" type="button">Reset View</button>
-            <button class="btn orange" id="dual-brain-btn" type="button">Dual: + Brain Ref</button>
+            <button class="btn orange active" id="dual-brain-btn" type="button">Dual: Graph + Brain</button>
           </div>
           <div class="ctrl-group">
             <button class="btn orange" id="verify-replay-btn" type="button">Verify Replay SHA-256</button>
@@ -109,15 +172,45 @@
             <span class="panel-title">Activation Energy Heatmap (40 Layers × 64 Bins · 4 Channels × 16)</span>
             <span class="panel-meta">REAL APERTURE FLOAT32 RMS</span>
           </div>
-          <canvas id="heatmap-canvas" class="data-canvas" width="768" height="190"></canvas>
+          <canvas id="heatmap-canvas" class="data-canvas" width="768" height="170"></canvas>
           <div class="hover-readout" id="heatmap-readout">
             Hover over any cell to inspect exact layer, residual channel (C0–C3), dimension slice, and RMS energy. Click to select layer.
           </div>
         </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Live Telemetry Event Stream</span>
+            <span class="panel-meta">MEASURED RECEIPTS ONLY</span>
+          </div>
+          <div class="event-stream" id="event-stream"></div>
+        </section>
       </section>
 
-      <!-- Right Inspector Rail -->
+      <!-- Right Inspector Rail: Token Distribution + Layer Traceability -->
       <aside class="right-stack">
+        <section class="panel" id="prob-panel">
+          <div class="panel-header">
+            <span class="panel-title">Token Timeline & Output Distribution</span>
+            <div class="ctrl-group">
+              <button class="btn" id="play-tok-btn" type="button">▶ Play</button>
+              <button class="btn" id="prev-tok-btn" type="button">◀</button>
+              <button class="btn" id="next-tok-btn" type="button">▶</button>
+            </div>
+          </div>
+          <div class="panel-meta" style="margin-bottom:5px;">GENERATED TOKENS (CLICK ANY TOKEN TO INSPECT TOP-10 PROBABILITIES)</div>
+          <div class="token-strip" id="token-strip"></div>
+
+          <div class="stat-grid" style="margin-bottom:8px;">
+            <div class="stat-box"><div class="stat-label">Top-10 Entropy (LB)</div><div class="stat-val" id="tok-entropy">--</div></div>
+            <div class="stat-box"><div class="stat-label">Top-1 / Top-2 Margin</div><div class="stat-val orange" id="tok-margin">--</div></div>
+            <div class="stat-box"><div class="stat-label">Chosen Prob</div><div class="stat-val" id="tok-prob">--</div></div>
+            <div class="stat-box"><div class="stat-label">Residual Tail Mass</div><div class="stat-val" id="tok-tail">--</div></div>
+          </div>
+
+          <div class="prob-list" id="prob-list"></div>
+        </section>
+
         <section class="panel" id="layer-inspector">
           <div class="panel-header">
             <span class="panel-title">Layer Traceability Inspector</span>
@@ -139,28 +232,6 @@
             <strong>Source:</strong> --<br/>
             <strong>SHA-256:</strong> --
           </div>
-        </section>
-
-        <section class="panel" id="prob-panel">
-          <div class="panel-header">
-            <span class="panel-title">Token Timeline & Output Distribution</span>
-            <div class="ctrl-group">
-              <button class="btn" id="play-tok-btn" type="button">▶ Play</button>
-              <button class="btn" id="prev-tok-btn" type="button">◀</button>
-              <button class="btn" id="next-tok-btn" type="button">▶</button>
-            </div>
-          </div>
-          <div class="panel-meta" style="margin-bottom:5px;">PROMPT TOKENS (CYAN-DIM) → GENERATED TOKENS (CLICK TO INSPECT)</div>
-          <div class="token-strip" id="token-strip"></div>
-
-          <div class="stat-grid" style="margin-bottom:8px;">
-            <div class="stat-box"><div class="stat-label">Top-10 Entropy (LB)</div><div class="stat-val" id="tok-entropy">--</div></div>
-            <div class="stat-box"><div class="stat-label">Top-1 / Top-2 Margin</div><div class="stat-val orange" id="tok-margin">--</div></div>
-            <div class="stat-box"><div class="stat-label">Chosen Prob</div><div class="stat-val" id="tok-prob">--</div></div>
-            <div class="stat-box"><div class="stat-label">Residual Tail Mass</div><div class="stat-val" id="tok-tail">--</div></div>
-          </div>
-
-          <div class="prob-list" id="prob-list"></div>
         </section>
       </aside>
     </div>

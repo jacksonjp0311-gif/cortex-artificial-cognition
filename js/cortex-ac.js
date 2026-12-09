@@ -17,6 +17,14 @@
     autoSpin: true,
     compareA: 2, // p03 (math)
     compareB: 0, // p01 (factual)
+    processing: false,
+    chatMessages: [],
+    providerConfig: {
+      provider: 'local_qwen4',
+      apiKey: '',
+      model: '',
+      baseUrl: '',
+    },
   };
 
   // Three.js handles
@@ -27,7 +35,8 @@
   const pulseParticles = [];
   let mainBrainAtlas = null;
   let dualBrainAtlas = null;
-  let dualMode = false;
+  let dualMode = true;
+  let processingSweepTimer = null;
 
   const $ = (id) => document.getElementById(id);
 
@@ -341,18 +350,20 @@
 
   function animate3D() {
     requestAnimationFrame(animate3D);
+    const mult = state.processing ? 4.2 : 1.0;
     if (controls) controls.update();
-    if (activeRing) activeRing.rotation.x += 0.014;
-    if (activeRingInner) activeRingInner.rotation.x -= 0.02;
-    if (starField) starField.rotation.y += 0.0004;
+    if (activeRing) activeRing.rotation.x += 0.014 * mult;
+    if (activeRingInner) activeRingInner.rotation.x -= 0.02 * mult;
+    if (starField) starField.rotation.y += 0.0004 * mult;
 
     // Animate photonic data pulses flowing along the 4 residual curves
     for (const p of pulseParticles) {
-      p.t = (p.t + p.speed) % 1;
+      p.t = (p.t + p.speed * mult) % 1;
       const curve = channelCurves[p.channel];
       if (curve) {
         const pt = curve.getPointAt(p.t);
         p.mesh.position.copy(pt);
+        p.mesh.scale.setScalar(state.processing ? 1.45 : 1.0);
       }
     }
 
@@ -682,6 +693,10 @@
   function selectRun(idx) {
     state.runIndex = idx;
     state.tokenStep = 0;
+    const badge = $('collapsed-run-badge');
+    if (badge && state.telemetry) {
+      badge.textContent = state.telemetry.runs[idx].prompt_id.toUpperCase();
+    }
     updateProvenanceBadge();
     renderPromptList();
     renderLayerList();
@@ -693,10 +708,204 @@
 
   function selectLayer(li) {
     state.layerIndex = (li + 40) % 40;
+    const meta = $('layer-count-meta');
+    if (meta) meta.textContent = `L${String(state.layerIndex).padStart(2, '0')} · [4, 2048]`;
     renderLayerList();
     renderLayerInspector();
     renderHeatmap();
     update3DForRun();
+  }
+
+  /* ===================== INTERACTIVE HARNESS + BYOK + LIVE PROCESS ===================== */
+  function logEvent(tag, msg, isLive = false) {
+    const stream = $('event-stream');
+    if (!stream) return;
+    const ts = new Date().toLocaleTimeString([], { hour12: false });
+    const div = document.createElement('div');
+    div.className = 'event-line' + (isLive ? ' live' : '');
+    div.innerHTML = `[${ts}] <strong>${escapeHtml(tag)}</strong> · ${escapeHtml(msg)}`;
+    stream.prepend(div);
+    while (stream.children.length > 24) stream.removeChild(stream.lastChild);
+  }
+
+  function setPipelineStage(stage) {
+    const order = ['encode', 'forward', 'decode', 'lock'];
+    const idx = order.indexOf(stage);
+    document.querySelectorAll('.pipe-step').forEach((el) => {
+      const sIdx = order.indexOf(el.dataset.step);
+      el.classList.remove('active', 'done');
+      if (idx >= 0) {
+        if (sIdx < idx) el.classList.add('done');
+        else if (sIdx === idx) el.classList.add('active');
+      }
+    });
+  }
+
+  function setProcessingVisual(active, label = 'SYSTEM READY') {
+    state.processing = !!active;
+    const pill = $('process-pill');
+    const txt = $('process-pill-text');
+    if (pill) pill.classList.toggle('active', active);
+    if (txt) txt.textContent = label;
+    if (dualBrainAtlas) dualBrainAtlas.setProcessing(active);
+    if (mainBrainAtlas) mainBrainAtlas.setProcessing(active);
+
+    clearInterval(processingSweepTimer);
+    if (active) {
+      processingSweepTimer = setInterval(() => {
+        selectLayer((state.layerIndex + 2) % 40);
+      }, 120);
+    }
+  }
+
+  function loadProviderConfig() {
+    try {
+      const raw = localStorage.getItem('cortex_ac_provider_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state.providerConfig = { ...state.providerConfig, ...parsed };
+      }
+    } catch (_) {}
+    syncProviderUI();
+  }
+
+  function syncProviderUI() {
+    const cfg = state.providerConfig;
+    const sel = $('provider-select');
+    if (sel) sel.value = cfg.provider;
+    if ($('api-key-input')) $('api-key-input').value = cfg.apiKey || '';
+    if ($('model-id-input')) $('model-id-input').value = cfg.model || '';
+    if ($('base-url-input')) $('base-url-input').value = cfg.baseUrl || '';
+
+    const needsKey = cfg.provider !== 'local_qwen4';
+    if ($('key-input-group')) $('key-input-group').style.display = needsKey ? 'block' : 'none';
+    if ($('model-input-group')) $('model-input-group').style.display = needsKey ? 'block' : 'none';
+    if ($('baseurl-input-group')) $('baseurl-input-group').style.display = cfg.provider === 'openai_compatible' ? 'block' : 'none';
+
+    const chipMap = {
+      local_qwen4: 'LOCAL QWEN4',
+      openai_compatible: 'OPENAI / BYOK',
+      gemini: 'GEMINI / BYOK',
+      anthropic: 'CLAUDE / BYOK',
+    };
+    if ($('active-provider-chip')) $('active-provider-chip').textContent = chipMap[cfg.provider] || 'LOCAL QWEN4';
+    if ($('key-status-note')) {
+      $('key-status-note').textContent = !needsKey
+        ? 'NO KEY REQUIRED'
+        : cfg.apiKey
+          ? `KEY READY (${cfg.apiKey.slice(0, 4)}••••)`
+          : 'ENTER API KEY';
+    }
+  }
+
+  function appendChatBubble(role, text, metaText, stepsData = null) {
+    const thread = $('chat-thread');
+    if (!thread) return;
+    const msg = document.createElement('div');
+    msg.className = `chat-msg ${role}`;
+    msg.innerHTML = `
+      <div class="chat-meta"><span>${escapeHtml(role.toUpperCase())}</span><span>${escapeHtml(metaText)}</span></div>
+      <div class="chat-body">${escapeHtml(text)}</div>
+    `;
+    if (stepsData && stepsData.length) {
+      const inspectBtn = document.createElement('button');
+      inspectBtn.type = 'button';
+      inspectBtn.className = 'btn';
+      inspectBtn.style.marginTop = '6px';
+      inspectBtn.style.padding = '4px 8px';
+      inspectBtn.textContent = `Inspect ${stepsData.length} Token Distributions`;
+      inspectBtn.addEventListener('click', () => {
+        state.liveRun = {
+          prompt: text.slice(0, 48),
+          generated_steps: stepsData,
+          latency_ms: metaText,
+        };
+        state.tokenStep = 0;
+        renderTokenTimeline();
+        showToast('LOADED TOKEN PROBABILITY DISTRIBUTION');
+      });
+      msg.appendChild(inspectBtn);
+    }
+    thread.appendChild(msg);
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  async function sendHarnessMessage() {
+    const input = $('chat-input');
+    const text = (input?.value || '').trim();
+    if (!text || state.processing) return;
+
+    const cfg = state.providerConfig;
+    if (cfg.provider !== 'local_qwen4' && !cfg.apiKey) {
+      $('key-drawer')?.classList.add('open');
+      showToast('ADD YOUR API KEY IN ⚙ API KEY FIRST');
+      return;
+    }
+
+    input.value = '';
+    state.chatMessages.push({ role: 'user', content: text });
+    appendChatBubble('user', text, new Date().toLocaleTimeString([], { hour12: false }));
+
+    setPipelineStage('encode');
+    setProcessingVisual(true, `PROCESSING · ${cfg.provider.toUpperCase()}`);
+    logEvent('HARNESS_TX', `Sent ${text.length} chars to ${cfg.provider}`, true);
+
+    const forwardTimer = setTimeout(() => setPipelineStage('forward'), 180);
+    const decodeTimer = setTimeout(() => setPipelineStage('decode'), 520);
+
+    try {
+      const res = await fetch('/api/harness/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          provider: cfg.provider,
+          api_key: cfg.apiKey,
+          model: cfg.model,
+          base_url: cfg.baseUrl,
+          messages: state.chatMessages,
+          max_tokens: 96,
+          temperature: 0.2,
+        }),
+      });
+      const data = await res.json();
+      clearTimeout(forwardTimer);
+      clearTimeout(decodeTimer);
+      if (!res.ok) throw new Error(data.error || 'Harness inference failed');
+
+      setPipelineStage('lock');
+      state.chatMessages.push({ role: 'assistant', content: data.reply });
+
+      const meta = `${data.latency_ms} ms${data.predicted_per_second ? ` · ${data.predicted_per_second} tok/s` : ''} · ${data.output_sha256.slice(0, 8)}`;
+      appendChatBubble('assistant', data.reply || '(empty response)', meta, data.generated_steps);
+
+      state.liveRun = {
+        prompt: text,
+        generated_text: data.reply,
+        generated_steps: data.generated_steps || [],
+        latency_ms: data.latency_ms,
+        output_sha256: data.output_sha256,
+        provider: data.provider,
+      };
+      state.tokenStep = 0;
+      updateProvenanceBadge();
+      renderLayerInspector();
+      renderTokenTimeline();
+      logEvent(
+        'HARNESS_RX',
+        `${data.model} · ${data.latency_ms} ms · ${data.generated_steps?.length || 0} logprob steps · SHA ${data.output_sha256.slice(0, 10)}`,
+        true
+      );
+      showToast(`RESPONSE RECEIVED · ${data.latency_ms} MS`);
+    } catch (err) {
+      clearTimeout(forwardTimer);
+      clearTimeout(decodeTimer);
+      setPipelineStage('');
+      appendChatBubble('system', `Error: ${err.message}`, 'FAILED');
+      logEvent('HARNESS_ERR', err.message, true);
+      showToast('HARNESS REQUEST FAILED');
+    } finally {
+      setProcessingVisual(false, 'SYSTEM READY');
+    }
   }
 
   /* ===================== SIDE-BY-SIDE COMPARE ===================== */
@@ -1072,44 +1281,64 @@
       }
     });
 
-    // Live Mode Drawer
-    $('toggle-live-btn').addEventListener('click', () => {
-      $('live-drawer').classList.toggle('open');
+    // Interactive AI Harness & BYOK Key Controls
+    $('toggle-key-btn')?.addEventListener('click', () => {
+      $('key-drawer')?.classList.toggle('open');
     });
 
-    $('return-replay-btn').addEventListener('click', () => {
-      state.liveRun = null;
-      selectRun(state.runIndex);
-      showToast('RETURNED TO VERIFIED RECORDED REPLAY');
+    $('provider-select')?.addEventListener('change', (e) => {
+      state.providerConfig.provider = e.target.value;
+      syncProviderUI();
     });
 
-    $('run-live-btn').addEventListener('click', async () => {
-      const prompt = $('live-prompt-input').value.trim();
-      if (!prompt) {
-        showToast('ENTER A PROMPT FIRST');
-        return;
-      }
-      $('live-status').textContent = 'Querying running Qwen4 llama-server (127.0.0.1:8082)...';
+    $('save-key-btn')?.addEventListener('click', () => {
+      state.providerConfig.provider = $('provider-select').value;
+      state.providerConfig.apiKey = ($('api-key-input')?.value || '').trim();
+      state.providerConfig.model = ($('model-id-input')?.value || '').trim();
+      state.providerConfig.baseUrl = ($('base-url-input')?.value || '').trim();
       try {
-        const res = await fetch('/api/live/infer', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt, n_predict: 20, temperature: 0.0 }),
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Live inference failed');
-        state.liveRun = data;
-        state.tokenStep = 0;
-        updateProvenanceBadge();
-        renderPromptList();
-        renderLayerInspector();
-        renderTokenTimeline();
-        $('live-status').innerHTML = `<strong>Live OK (${data.latency_ms} ms, ${data.predicted_per_second} tok/s)</strong> · SHA-256 ${data.output_sha256.slice(0, 12)}`;
-        showToast('LIVE OUTPUT TELEMETRY STREAMED');
-      } catch (err) {
-        $('live-status').textContent = `Error: ${err.message}`;
-        showToast('LIVE SERVER UNREACHABLE');
+        localStorage.setItem('cortex_ac_provider_v1', JSON.stringify(state.providerConfig));
+      } catch (_) {}
+      syncProviderUI();
+      $('key-drawer')?.classList.remove('open');
+      logEvent('CONFIG', `Provider set to ${state.providerConfig.provider}`);
+      showToast(`PROVIDER SAVED: ${state.providerConfig.provider.toUpperCase()}`);
+    });
+
+    $('clear-key-btn')?.addEventListener('click', () => {
+      state.providerConfig.apiKey = '';
+      if ($('api-key-input')) $('api-key-input').value = '';
+      try {
+        localStorage.setItem('cortex_ac_provider_v1', JSON.stringify(state.providerConfig));
+      } catch (_) {}
+      syncProviderUI();
+      showToast('API KEY CLEARED');
+    });
+
+    $('send-chat-btn')?.addEventListener('click', sendHarnessMessage);
+    $('chat-input')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendHarnessMessage();
       }
+    });
+
+    $('clear-chat-btn')?.addEventListener('click', () => {
+      state.chatMessages = [];
+      const thread = $('chat-thread');
+      if (thread) {
+        thread.innerHTML = '<div class="chat-msg system"><div class="chat-meta">CORTEX HARNESS · CLEARED</div><div class="chat-body">Conversation cleared. Ready for new messages.</div></div>';
+      }
+      setPipelineStage('');
+      showToast('CONVERSATION CLEARED');
+    });
+
+    $('return-replay-btn')?.addEventListener('click', () => {
+      state.liveRun = null;
+      setPipelineStage('');
+      selectRun(state.runIndex);
+      logEvent('REPLAY', `Restored verified Aperture replay (${state.telemetry.runs[state.runIndex].prompt_id})`);
+      showToast('RETURNED TO VERIFIED RECORDED REPLAY');
     });
   }
 
@@ -1119,6 +1348,21 @@
     init3D();
     initHeatmapInteraction();
     initControls();
+    loadProviderConfig();
+
+    // Boot integrated Dual-Stage 3D Brain Ref automatically on desktop
+    if (dualMode && window.IntegratedBrainAtlas && $('dual-brain-3d')) {
+      dualBrainAtlas = new window.IntegratedBrainAtlas({
+        stageEl: $('dual-brain-3d'),
+        statusEl: $('dual-brain-status'),
+        onToast: showToast,
+      });
+      dualBrainAtlas.init();
+      requestAnimationFrame(() => {
+        resize3D();
+        dualBrainAtlas.resize();
+      });
+    }
 
     try {
       const [telemetry, alignment, ledger] = await Promise.all([
@@ -1133,6 +1377,7 @@
       initCompareSelectors();
       selectRun(0);
       renderLedger();
+      logEvent('BOOT', `Loaded 20 verified Qwen4 runs (SHA-256 ${(telemetry._verified_sha256 || '').slice(0, 12)})`);
     } catch (err) {
       $('provenance-text').textContent = 'DATA LOAD ERROR';
       showToast(`LOAD ERROR: ${err.message}`);
