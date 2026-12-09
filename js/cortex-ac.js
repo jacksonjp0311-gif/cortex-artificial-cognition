@@ -5,6 +5,8 @@
     telemetry: null,
     alignment: null,
     probing: null,
+    logitLens: null,
+    liveCaptured40: null,
     ledger: null,
     health: null,
     runIndex: 0,
@@ -428,9 +430,13 @@
     wavePackets.push({ mesh, progress: 0 });
   }
 
+  function getActiveGeometryRun() {
+    return state.liveCaptured40 || state.telemetry.runs[state.runIndex];
+  }
+
   function update3DForRun() {
     if (!state.telemetry || !layerMeshes.length) return;
-    const run = state.telemetry.runs[state.runIndex];
+    const run = getActiveGeometryRun();
     const allChL2 = run.layers.flatMap((l) => l.channel_l2);
     const minL2 = Math.min(...allChL2);
     const maxL2 = Math.max(...allChL2);
@@ -564,7 +570,7 @@
   }
 
   function renderLayerList() {
-    const run = state.telemetry.runs[state.runIndex];
+    const run = getActiveGeometryRun();
     const host = $('layer-list');
     host.innerHTML = '';
     const maxL2 = Math.max(...run.layers.map((l) => l.l2_norm), 1e-6);
@@ -587,13 +593,30 @@
   }
 
   function renderLayerInspector() {
-    const run = state.telemetry.runs[state.runIndex];
+    const run = getActiveGeometryRun();
     const lr = run.layers[state.layerIndex];
-    $('stage-run-chip').textContent = state.liveRun
-      ? `LIVE OUTPUT ONLY · ${state.liveRun.prompt.slice(0, 38)}`
-      : `RUN: ${run.prompt_id.toUpperCase()} · ${run.prompt.slice(0, 46)}`;
-    $('stage-layer-chip').textContent = `LAYER: L${String(lr.layer).padStart(2, '0')} · ${lr.native_name}`;
+    $('stage-run-chip').textContent = state.liveCaptured40
+      ? `LIVE 40L CAPTURE · ${state.liveCaptured40.prompt.slice(0, 30)}`
+      : state.liveRun
+        ? `LIVE OUTPUT · ${state.liveRun.prompt.slice(0, 32)}`
+        : `${run.prompt_id.toUpperCase()} · ${run.prompt.slice(0, 32)}`;
+    $('stage-layer-chip').textContent = `QWEN4 · L${String(lr.layer).padStart(2, '0')} · ${lr.native_name}`;
     $('inspector-alias').textContent = `${lr.native_name} → ${lr.alias}`;
+
+    // Real GGUF Logit Lens HUD readout for selected layer
+    const llHud = $('logit-lens-hud');
+    if (llHud && state.logitLens?.logit_lens_n20 && !state.liveCaptured40) {
+      const llEntry = state.logitLens.logit_lens_n20[run.prompt_id]?.[state.layerIndex];
+      if (llEntry) {
+        const top3 = llEntry.top5
+          .slice(0, 3)
+          .map((t) => `${formatTok(t.token)}(${(t.prob * 100).toFixed(1)}%)`)
+          .join(' · ');
+        llHud.textContent = `LOGIT LENS L${String(lr.layer).padStart(2, '0')}: ${top3} · KL=${llEntry.kl_to_l39_bits.toFixed(1)}b`;
+      }
+    } else if (llHud && state.liveCaptured40) {
+      llHud.textContent = `LIVE 40L L${String(lr.layer).padStart(2, '0')}: L2=${lr.l2_norm.toFixed(1)} · CH1=${lr.channel_l2[1].toFixed(1)}`;
+    }
 
     $('stat-l2').textContent = lr.l2_norm.toFixed(3);
     $('stat-rms').textContent = lr.rms.toFixed(4);
@@ -623,7 +646,7 @@
   }
 
   function renderHeatmap() {
-    const run = state.telemetry.runs[state.runIndex];
+    const run = getActiveGeometryRun();
     const canvas = $('heatmap-canvas');
     const ctx = canvas.getContext('2d');
     const W = canvas.width;
@@ -766,6 +789,7 @@
   }
 
   function selectRun(idx) {
+    state.liveCaptured40 = null;
     state.runIndex = idx;
     state.tokenStep = 0;
     const badge = $('collapsed-run-badge');
@@ -1422,6 +1446,33 @@
         }
       }
     }
+
+    // v0.3.0 Exact Causal 4-Channel Ablation Table
+    if (state.logitLens?.causal_channel_ablation_n120) {
+      const notes = {
+        C0: 'Highest KL divergence & confidence collapse (+5.90b)',
+        C1: 'Highest Top-1 flip rate (20.0%) · Dominant L2 carrier',
+        C2: 'Lowest causal perturbation (3.3% flips) despite 97.5% probe',
+        C3: 'Primary L00 entry channel · Moderate readout impact',
+      };
+      const abBody = document.querySelector('#causal-ablation-table tbody');
+      if (abBody) {
+        abBody.innerHTML = state.logitLens.causal_channel_ablation_n120.channels
+          .map(
+            (r) => `
+          <tr>
+            <td style="color:var(--cyan);font-weight:700;">Ablate ${r.ablated_channel}</td>
+            <td style="color:${r.top1_flip_rate >= 0.15 ? 'var(--orange)' : 'var(--text)'};font-weight:700;">${(r.top1_flip_rate * 100).toFixed(1)}%</td>
+            <td>${r.top1_flips_count} / ${r.n_prompts}</td>
+            <td style="color:${r.mean_kl_bits >= 1.0 ? 'var(--orange)' : 'var(--cyan)'};font-weight:700;">${r.mean_kl_bits.toFixed(3)} b</td>
+            <td>${r.median_kl_bits.toFixed(3)} b</td>
+            <td>+${r.mean_entropy_delta_bits.toFixed(3)} b</td>
+            <td>${notes[r.ablated_channel] || ''}</td>
+          </tr>`
+          )
+          .join('');
+      }
+    }
   }
 
   function renderPCA() {
@@ -1713,10 +1764,47 @@
 
     $('return-replay-btn')?.addEventListener('click', () => {
       state.liveRun = null;
+      state.liveCaptured40 = null;
       setPipelineStage('');
       selectRun(state.runIndex);
       logEvent('REPLAY', `Restored verified Aperture replay (${state.telemetry.runs[state.runIndex].prompt_id})`);
       showToast('RETURNED TO VERIFIED RECORDED REPLAY');
+    });
+
+    $('capture-40-btn')?.addEventListener('click', async () => {
+      const prompt =
+        ($('chat-input')?.value || '').trim() ||
+        state.liveRun?.prompt ||
+        state.chatMessages.slice().reverse().find((m) => m.role === 'user')?.content ||
+        '';
+      if (!prompt) {
+        showToast('TYPE OR SEND A PROMPT FIRST');
+        return;
+      }
+      setProcessingVisual(true, 'APERTURE 40L CAPTURE...');
+      logEvent('APERTURE_TX', `Capturing 40 layers for "${prompt.slice(0, 42)}"`, true);
+      showToast('RUNNING APERTURE 40-LAYER CAPTURE...');
+      try {
+        const res = await fetch('/api/capture/prompt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Capture failed');
+        state.liveCaptured40 = data;
+        update3DForRun();
+        renderLayerList();
+        renderLayerInspector();
+        renderHeatmap();
+        logEvent('APERTURE_RX', `Hot-loaded 40 real float32 layers in ${data.capture_ms} ms`, true);
+        showToast(`40 LAYERS CAPTURED (${(data.capture_ms / 1000).toFixed(1)}s)`);
+      } catch (err) {
+        logEvent('APERTURE_ERR', err.message, true);
+        showToast(`CAPTURE ERROR: ${err.message}`);
+      } finally {
+        setProcessingVisual(false, 'READY');
+      }
     });
 
     $('export-session-btn')?.addEventListener('click', async () => {
@@ -1763,15 +1851,17 @@
     }
 
     try {
-      const [telemetry, alignment, probing, ledger] = await Promise.all([
+      const [telemetry, alignment, probing, logitLens, ledger] = await Promise.all([
         fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json'),
         fetchJsonWithFallback('/api/alignment', 'data/alignment_results.json'),
         fetchJsonWithFallback('/api/probing', 'data/probing_v020.json').catch(() => null),
+        fetchJsonWithFallback('/api/logit_lens', 'data/logit_lens_and_ablation.json').catch(() => null),
         fetchJsonWithFallback('/api/ledger', 'evidence/evidence_ledger.json'),
       ]);
       state.telemetry = telemetry;
       state.alignment = alignment;
       state.probing = probing;
+      state.logitLens = logitLens;
       state.ledger = ledger;
 
       initCompareSelectors();

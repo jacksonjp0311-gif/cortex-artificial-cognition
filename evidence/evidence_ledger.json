@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.evidence_ledger.v0.1.0",
   "project": "CORTEX \u2014 Artificial Cognition v0.1.0",
-  "chain_head_sha256": "1fc27162b4f59ed8813782c3e0ca6b696ced5dc1a97443b7901515c19cbf0c19",
+  "chain_head_sha256": "aa7e0b7b35cf4f2637fbabdae8afc462365587203f6bbefb3cabe1acfcc98d05",
   "entries": [
     {
       "index": 0,
@@ -158,6 +158,33 @@
         "compute_ms": 73561.44
       },
       "entry_hash": "1fc27162b4f59ed8813782c3e0ca6b696ced5dc1a97443b7901515c19cbf0c19"
+    },
+    {
+      "index": 6,
+      "timestamp_utc": "2026-12-09T18:55:47.113733+00:00",
+      "stage": "gguf_logit_lens_and_causal_ablation_v030",
+      "status": "PASS",
+      "prev_hash": "1fc27162b4f59ed8813782c3e0ca6b696ced5dc1a97443b7901515c19cbf0c19",
+      "payload": {
+        "file": "data/logit_lens_and_ablation.json",
+        "sha256": "d85c035ddd682e939a6fb2cf03546c9de408747d0e420aa7c41ffec92dd11367",
+        "logit_lens_prompts": 20,
+        "causal_ablation_prompts": 120,
+        "channel_flip_rates": {
+          "C0": 0.0917,
+          "C1": 0.2,
+          "C2": 0.0333,
+          "C3": 0.0667
+        },
+        "channel_mean_kl_bits": {
+          "C0": 1.1557,
+          "C1": 0.7107,
+          "C2": 0.1316,
+          "C3": 0.4179
+        },
+        "compute_ms": 99565.11
+      },
+      "entry_hash": "aa7e0b7b35cf4f2637fbabdae8afc462365587203f6bbefb3cabe1acfcc98d05"
     }
   ]
 }

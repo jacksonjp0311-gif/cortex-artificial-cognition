@@ -145,6 +145,10 @@ class TestCortexLocalServer(unittest.TestCase):
         self.assertEqual(probing["corpus"]["verified_npy_files"], 4800)
         self.assertEqual(len(probing["domain_probe_6way_full"]), 40)
 
+        ll = self._get_json("/api/logit_lens")
+        self.assertEqual(len(ll["logit_lens_n20"]), 20)
+        self.assertEqual(len(ll["causal_channel_ablation_n120"]["channels"]), 4)
+
         ledger = self._get_json("/api/ledger")
         self.assertTrue(ledger["_chain_valid"])
 
