@@ -982,6 +982,57 @@ body {
   color: var(--text);
 }
 
+.coinflip-alert {
+  display: none;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(217, 107, 39, 0.55);
+  background: rgba(44, 18, 7, 0.72);
+  color: #f6bd94;
+  font: 11px/1.35 var(--mono);
+  margin-bottom: 8px;
+}
+
+.coinflip-alert.show {
+  display: block;
+}
+
+.auto-fork-results {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.af-card {
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: rgba(5, 10, 18, 0.88);
+  font: 11px/1.4 var(--mono);
+}
+
+.af-card.best {
+  border-color: rgba(60, 212, 138, 0.55);
+  background: rgba(8, 24, 18, 0.62);
+}
+
+.af-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.af-reply {
+  color: var(--text-soft);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+
 @media (max-width: 1180px) {
   .pred-split {
     grid-template-columns: minmax(0, 1fr);
