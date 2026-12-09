@@ -46,9 +46,17 @@ Full receipts, shapes, hashes, latency, and resource numbers are recorded in [ev
 
 ---
 
-## Quick Start (Windows)
+## Quick Start (Windows — One-Click Install)
 
 Double-click or run from PowerShell:
+
+```powershell
+.\Install-Cortex-AC.cmd
+```
+
+This one-click installer automatically creates **Desktop** and **Start Menu** shortcuts (`CORTEX — Artificial Cognition.lnk`) with the custom [assets/cortex-icon.ico](assets/cortex-icon.ico) emblem and launches the local research workbench on `http://127.0.0.1:8765`.
+
+To launch directly without reinstalling shortcuts:
 
 ```powershell
 .\Launch-Cortex-AC.cmd
