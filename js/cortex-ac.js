@@ -96,9 +96,9 @@
   function cyanOrangeThree(t) {
     const T = window.THREE;
     const clamped = Math.max(0, Math.min(1, t));
-    const cLow = new T.Color(0x0f5675);
-    const cMid = new T.Color(0x36e5ff);
-    const cHigh = new T.Color(0xff7b2e);
+    const cLow = new T.Color(0x083449);
+    const cMid = new T.Color(0x1c9bb8);
+    const cHigh = new T.Color(0xc8551a);
     if (clamped < 0.55) {
       return cLow.clone().lerp(cMid, clamped / 0.55);
     }
@@ -145,7 +145,7 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 0.82;
     renderer.setSize(w, h, false);
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
@@ -159,14 +159,14 @@
     controls.minDistance = 5;
     controls.maxDistance = 32;
 
-    scene.add(new T.HemisphereLight(0x88e6ff, 0x050810, 0.75));
-    const key = new T.DirectionalLight(0x36e5ff, 1.25);
+    scene.add(new T.HemisphereLight(0x52a8c2, 0x04070d, 0.48));
+    const key = new T.DirectionalLight(0x28b6d4, 0.78);
     key.position.set(10, 14, 12);
     scene.add(key);
-    const rim = new T.DirectionalLight(0xff7b2e, 1.05);
+    const rim = new T.DirectionalLight(0xc85a20, 0.65);
     rim.position.set(-10, -6, -10);
     scene.add(rim);
-    const coreLight = new T.PointLight(0x36e5ff, 1.1, 22);
+    const coreLight = new T.PointLight(0x2299b8, 0.55, 22);
     coreLight.position.set(0, 2.5, 4);
     scene.add(coreLight);
 
@@ -270,9 +270,9 @@
       const pts = curve.getPoints(180);
       const geo = new T.BufferGeometry().setFromPoints(pts);
       const mat = new T.LineBasicMaterial({
-        color: c % 2 === 0 ? 0x36e5ff : 0xff7b2e,
+        color: c % 2 === 0 ? 0x1d9bb8 : 0xc2561c,
         transparent: true,
-        opacity: 0.38,
+        opacity: 0.22,
         blending: T.AdditiveBlending,
       });
       const line = new T.Line(geo, mat);
@@ -282,9 +282,9 @@
       // 6 luminous pulses traveling along each channel highway
       for (let p = 0; p < 6; p++) {
         const pMat = new T.MeshBasicMaterial({
-          color: c % 2 === 0 ? 0x7ef3ff : 0xff9f5c,
+          color: c % 2 === 0 ? 0x28b8d6 : 0xcf6326,
           transparent: true,
-          opacity: 0.9,
+          opacity: 0.52,
           blending: T.AdditiveBlending,
         });
         const pMesh = new T.Mesh(pulseGeo, pMat);
@@ -300,15 +300,15 @@
 
     // Dual counter-rotating active layer telemetry rings (orange outer + cyan inner)
     activeRing = new T.Mesh(
-      new T.TorusGeometry(radius + 0.42, 0.036, 12, 72),
-      new T.MeshBasicMaterial({ color: 0xff7b2e, transparent: true, opacity: 0.92, blending: T.AdditiveBlending })
+      new T.TorusGeometry(radius + 0.42, 0.032, 12, 72),
+      new T.MeshBasicMaterial({ color: 0xcf5d1e, transparent: true, opacity: 0.58, blending: T.AdditiveBlending })
     );
     activeRing.rotation.y = Math.PI / 2;
     networkGroup.add(activeRing);
 
     activeRingInner = new T.Mesh(
-      new T.TorusGeometry(radius + 0.24, 0.018, 10, 64),
-      new T.MeshBasicMaterial({ color: 0x36e5ff, transparent: true, opacity: 0.65, blending: T.AdditiveBlending })
+      new T.TorusGeometry(radius + 0.24, 0.016, 10, 64),
+      new T.MeshBasicMaterial({ color: 0x22a6c4, transparent: true, opacity: 0.38, blending: T.AdditiveBlending })
     );
     activeRingInner.rotation.y = Math.PI / 2;
     networkGroup.add(activeRingInner);
@@ -395,7 +395,7 @@
       const x = -9.75 + wp.progress * 19.5;
       wp.mesh.position.x = x;
       wp.mesh.scale.setScalar(1.0 + Math.sin(wp.progress * Math.PI) * 0.35);
-      wp.mesh.material.opacity = Math.max(0, (1 - wp.progress) * 0.9);
+      wp.mesh.material.opacity = Math.max(0, (1 - wp.progress) * 0.52);
       if (wp.progress >= 1.0) {
         networkGroup.remove(wp.mesh);
         wp.mesh.geometry.dispose();
@@ -413,11 +413,11 @@
     const normEnt = Math.max(0, Math.min(1, entropyBits / 2.5));
     const col = cyanOrangeThree(normEnt);
     const mesh = new T.Mesh(
-      new T.TorusGeometry(2.05, 0.045, 10, 56),
+      new T.TorusGeometry(2.05, 0.038, 10, 56),
       new T.MeshBasicMaterial({
         color: col,
         transparent: true,
-        opacity: 0.9,
+        opacity: 0.52,
         blending: T.AdditiveBlending,
         depthWrite: false,
       })
@@ -445,7 +445,7 @@
         mesh.scale.setScalar(scale);
         const col = cyanOrangeThree(norm);
         mesh.material.color.copy(col);
-        mesh.material.emissive.copy(col).multiplyScalar(isSelected ? 0.85 : 0.28);
+        mesh.material.emissive.copy(col).multiplyScalar(isSelected ? 0.42 : 0.14);
 
         // Update radial L2 energy spike length & color
         const spike = channelSpikes[li]?.[c];
@@ -456,7 +456,7 @@
           pos.setXYZ(1, x, y * mult, z * mult);
           pos.needsUpdate = true;
           spike.material.color.copy(col);
-          spike.material.opacity = isSelected ? 0.95 : 0.25 + norm * 0.5;
+          spike.material.opacity = isSelected ? 0.55 : 0.12 + norm * 0.28;
         }
       });
     });

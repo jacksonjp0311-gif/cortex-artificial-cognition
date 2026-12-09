@@ -108,7 +108,7 @@
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
       this.renderer.outputEncoding = T.sRGBEncoding;
       this.renderer.toneMapping = T.ACESFilmicToneMapping;
-      this.renderer.toneMappingExposure = 1.12;
+      this.renderer.toneMappingExposure = 0.78;
       this.renderer.setSize(w, h, false);
       this.renderer.domElement.style.width = '100%';
       this.renderer.domElement.style.height = '100%';
@@ -123,18 +123,18 @@
       this.controls.autoRotate = this.spin;
       this.controls.autoRotateSpeed = 0.52;
 
-      // High-contrast obsidian / cyan / orange lighting rig
-      this.scene.add(new T.HemisphereLight(0x8be9ff, 0x060b14, 0.65));
-      const key = new T.DirectionalLight(0xeefaff, 1.15);
+      // Restrained obsidian / cyan / orange lighting rig
+      this.scene.add(new T.HemisphereLight(0x52a6c2, 0x05080f, 0.42));
+      const key = new T.DirectionalLight(0xc2e6f2, 0.72);
       key.position.set(5, 7, 8);
       this.scene.add(key);
-      const cyanRim = new T.DirectionalLight(0x36e5ff, 0.85);
+      const cyanRim = new T.DirectionalLight(0x219bb8, 0.52);
       cyanRim.position.set(-6, 2, 5);
       this.scene.add(cyanRim);
-      const orangeRim = new T.DirectionalLight(0xff7b2e, 0.88);
+      const orangeRim = new T.DirectionalLight(0xc85a20, 0.54);
       orangeRim.position.set(-4, 3, -7);
       this.scene.add(orangeRim);
-      const under = new T.PointLight(0x1f8fff, 0.75, 16);
+      const under = new T.PointLight(0x1664b8, 0.42, 16);
       under.position.set(0, -4.5, 2.5);
       this.scene.add(under);
 
@@ -170,15 +170,15 @@
       this.fxGroup = new T.Group();
       this.root.add(this.fxGroup);
       this.ringCyan = new T.Mesh(
-        new T.TorusGeometry(2.95, 0.011, 8, 160),
-        new T.MeshBasicMaterial({ color: 0x36e5ff, transparent: true, opacity: 0.28, blending: T.AdditiveBlending, depthWrite: false })
+        new T.TorusGeometry(2.95, 0.01, 8, 160),
+        new T.MeshBasicMaterial({ color: 0x1d9bb8, transparent: true, opacity: 0.18, blending: T.AdditiveBlending, depthWrite: false })
       );
       this.ringCyan.rotation.x = Math.PI / 2 + 0.14;
       this.fxGroup.add(this.ringCyan);
 
       this.ringOrange = new T.Mesh(
-        new T.TorusGeometry(3.26, 0.011, 8, 160),
-        new T.MeshBasicMaterial({ color: 0xff7b2e, transparent: true, opacity: 0.24, blending: T.AdditiveBlending, depthWrite: false })
+        new T.TorusGeometry(3.26, 0.01, 8, 160),
+        new T.MeshBasicMaterial({ color: 0xc2561c, transparent: true, opacity: 0.15, blending: T.AdditiveBlending, depthWrite: false })
       );
       this.ringOrange.rotation.x = Math.PI / 2 - 0.18;
       this.ringOrange.rotation.z = 0.45;
@@ -186,8 +186,8 @@
 
       // Animated axial scanner ring sweeping through the cortex
       this.scanRing = new T.Mesh(
-        new T.TorusGeometry(2.45, 0.018, 10, 128),
-        new T.MeshBasicMaterial({ color: 0x36e5ff, transparent: true, opacity: 0.36, blending: T.AdditiveBlending, depthWrite: false })
+        new T.TorusGeometry(2.45, 0.014, 10, 128),
+        new T.MeshBasicMaterial({ color: 0x1f9cb8, transparent: true, opacity: 0.22, blending: T.AdditiveBlending, depthWrite: false })
       );
       this.scanRing.rotation.x = Math.PI / 2;
       this.fxGroup.add(this.scanRing);
@@ -196,17 +196,17 @@
       this.coreGlow = new T.Mesh(
         new T.SphereGeometry(0.62, 24, 24),
         new T.MeshBasicMaterial({
-          color: 0x36e5ff,
+          color: 0x1c8da8,
           transparent: true,
-          opacity: 0.14,
+          opacity: 0.08,
           blending: T.AdditiveBlending,
           depthWrite: false,
         })
       );
       this.fxGroup.add(this.coreGlow);
 
-      // 18 luminous 3D cortical surface Bezier arcs + traveling energy pulse nodes
-      const arcPulseGeo = new T.SphereGeometry(0.055, 10, 10);
+      // 18 restrained 3D cortical surface Bezier arcs + traveling energy pulse nodes
+      const arcPulseGeo = new T.SphereGeometry(0.048, 10, 10);
       for (let i = 0; i < 18; i++) {
         const a1 = (i / 18) * Math.PI * 2;
         const a2 = a1 + 0.9 + (i % 3) * 0.45;
@@ -225,20 +225,20 @@
         const lineGeo = new T.BufferGeometry().setFromPoints(pts);
         const isOrange = i % 3 === 0;
         const lineMat = new T.LineBasicMaterial({
-          color: isOrange ? 0xff7b2e : 0x36e5ff,
+          color: isOrange ? 0xb8501a : 0x1a8ba6,
           transparent: true,
-          opacity: 0.12,
+          opacity: 0.06,
           blending: T.AdditiveBlending,
           depthWrite: false,
         });
         const line = new T.Line(lineGeo, lineMat);
         this.fxGroup.add(line);
-        this.surfaceArcs.push({ line, mat: lineMat, baseColor: isOrange ? 0xff7b2e : 0x36e5ff });
+        this.surfaceArcs.push({ line, mat: lineMat, baseColor: isOrange ? 0xb8501a : 0x1a8ba6 });
 
         const pMat = new T.MeshBasicMaterial({
-          color: isOrange ? 0xffa666 : 0x7ef5ff,
+          color: isOrange ? 0xcf6022 : 0x26b2cf,
           transparent: true,
-          opacity: 0.55,
+          opacity: 0.28,
           blending: T.AdditiveBlending,
           depthWrite: false,
         });
@@ -299,14 +299,14 @@
     colorFor(m) {
       const T = window.THREE;
       if (m.cat === 'cortex') {
-        if (m.side === 'left') return new T.Color(0x117fa3);
-        if (m.side === 'right') return new T.Color(0x27578a);
-        return new T.Color(0x1e749b);
+        if (m.side === 'left') return new T.Color(0x0b526b);
+        if (m.side === 'right') return new T.Color(0x18395c);
+        return new T.Color(0x134a66);
       }
-      if (m.cat === 'cerebellum') return new T.Color(0x3a6494);
-      if (m.cat === 'brainstem') return new T.Color(0x1f6d8c);
-      if (m.cat === 'deep_grey' || m.cat === 'diencephalon') return new T.Color(0x36b7d9);
-      return new T.Color(0x285675);
+      if (m.cat === 'cerebellum') return new T.Color(0x244263);
+      if (m.cat === 'brainstem') return new T.Color(0x14485e);
+      if (m.cat === 'deep_grey' || m.cat === 'diencephalon') return new T.Color(0x217a94);
+      return new T.Color(0x1b3b52);
     }
 
     loadModel(index = 0) {
@@ -386,9 +386,9 @@
       const hiddenCats = new Set(['arteries', 'veins_sinuses', 'cranial_nerves', 'meninges_dura', 'tracts']);
       const internalCats = new Set(['white_matter', 'deep_grey', 'diencephalon', 'ventricles']);
       const activeInternal = this.selected && this.selected.internal;
-      const highlightColor = new T.Color(0xff7b2e);
-      const thermalLow = new T.Color(0x0c4c72);
-      const thermalHigh = new T.Color(0xff7b2e);
+      const highlightColor = new T.Color(0xc8561c);
+      const thermalLow = new T.Color(0x08334d);
+      const thermalHigh = new T.Color(0xc2541a);
 
       for (const mesh of this.meshes) {
         const m = mesh.userData.meta;
@@ -548,7 +548,7 @@
       // Smoothly interpolate mesh colors & opacities
       for (const mesh of this.meshes) {
         mesh.material.color.lerp(mesh.userData.targetColor, 0.14);
-        mesh.material.emissive.lerp(mesh.userData.targetColor.clone().multiplyScalar(0.22), 0.14);
+        mesh.material.emissive.lerp(mesh.userData.targetColor.clone().multiplyScalar(0.11), 0.14);
         mesh.material.opacity += (mesh.userData.targetOpacity - mesh.material.opacity) * 0.14;
         if (!mesh.userData.targetVisible && mesh.material.opacity < 0.015) {
           mesh.visible = false;
@@ -574,26 +574,26 @@
         this.ringCyan.rotation.z += 0.004 * mult;
         this.ringOrange.rotation.z -= 0.0035 * mult;
         this.scanRing.position.y = Math.sin(this.scanPhase) * 1.65;
-        this.scanRing.material.color.setHex(activeFactor > 0.25 && highEnt ? 0xff7b2e : 0x36e5ff);
-        this.scanRing.material.opacity = Math.min(0.85, 0.32 + activeFactor * 0.32);
+        this.scanRing.material.color.setHex(activeFactor > 0.25 && highEnt ? 0xc8561c : 0x1f9cb8);
+        this.scanRing.material.opacity = Math.min(0.48, 0.18 + activeFactor * 0.2);
         const rScale = 0.72 + Math.cos(this.scanPhase) * 0.28;
         this.scanRing.scale.setScalar(rScale);
 
         if (this.coreGlow) {
           const coreScale = 0.85 + Math.sin(this.scanPhase * 1.6) * 0.12 + activeFactor * 0.35;
           this.coreGlow.scale.setScalar(coreScale);
-          this.coreGlow.material.color.setHex(highEnt && activeFactor > 0.2 ? 0xff7b2e : 0x36e5ff);
-          this.coreGlow.material.opacity = Math.min(0.55, 0.12 + activeFactor * 0.22);
+          this.coreGlow.material.color.setHex(highEnt && activeFactor > 0.2 ? 0xc2541a : 0x1c8da8);
+          this.coreGlow.material.opacity = Math.min(0.26, 0.06 + activeFactor * 0.12);
         }
 
         for (const arc of this.surfaceArcs) {
-          arc.mat.opacity = Math.min(0.68, 0.1 + activeFactor * 0.32);
+          arc.mat.opacity = Math.min(0.34, 0.05 + activeFactor * 0.16);
         }
         for (const p of this.arcPulses) {
           p.t = (p.t + p.speed * mult) % 1;
           p.mesh.position.copy(p.curve.getPointAt(p.t));
-          p.mesh.scale.setScalar(0.85 + activeFactor * 0.65);
-          p.mat.opacity = Math.min(1.0, 0.45 + activeFactor * 0.45);
+          p.mesh.scale.setScalar(0.8 + activeFactor * 0.45);
+          p.mat.opacity = Math.min(0.62, 0.24 + activeFactor * 0.26);
         }
       }
 
