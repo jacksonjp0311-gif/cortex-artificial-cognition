@@ -936,6 +936,108 @@ def handle_auto_fork_optimize(req: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def handle_guarded_chat(req: dict[str, Any]) -> dict[str, Any]:
+    """
+    CORTEX v1.0.0 Guarded Auto-Heal Mode:
+    Runs baseline local Qwen4 generation (KV-cached), checks deterministic verifiers
+    (MATH / CODE / COUNT) and opening high-entropy hesitation switches, and automatically
+    triggers KV-cached Top-3 counterfactual Auto-Fork + promotion when an error or
+    high-entropy semantic divergence is detected.
+    """
+    messages = req.get("messages") or []
+    if not isinstance(messages, list) or not messages:
+        raise ValueError("messages must be a non-empty list")
+
+    last_user_prompt = ""
+    for m in reversed(messages):
+        if m.get("role") == "user":
+            last_user_prompt = str(m.get("content", ""))
+            break
+
+    max_tokens = max(16, min(int(req.get("max_tokens", 64)), 256))
+    t0 = time.perf_counter()
+
+    base = handle_harness_chat(
+        {
+            "provider": "local_qwen4",
+            "messages": messages,
+            "max_tokens": max_tokens,
+            "temperature": 0.0,
+        }
+    )
+    base_steps = base.get("generated_steps") or []
+    base_reply = base.get("reply", "")
+    base_verif = verify_branch_claims(base_reply, last_user_prompt)
+
+    has_verif_error = (base_verif["math_failed"] > 0) or (base_verif["count_failed"] > 0)
+    opening_switch = any(
+        (float(s.get("entropy_top10_bits", 0.0)) >= 2.15 and float(s.get("top1_top2_margin", 1.0)) < 0.22)
+        for s in base_steps[:3]
+    )
+
+    intercepted = False
+    intercept_reason = "BASELINE_CLEAN"
+    final_reply = base_reply
+    final_steps = base_steps
+    final_verif = base_verif
+    auto_fork_data = None
+
+    if (has_verif_error or opening_switch) and len(base_steps) >= 2:
+        auto_fork_data = handle_auto_fork_optimize(
+            {
+                "messages": messages,
+                "baseline_steps": base_steps,
+                "max_branches": 3,
+                "lookahead_tokens": min(48, max_tokens),
+                "entropy_threshold": 1.8,
+            }
+        )
+        branches = auto_fork_data.get("branches") or []
+        best_br = next((b for b in branches if b.get("recommended_lowest_entropy")), None)
+        fc = auto_fork_data.get("fork_classification") or {}
+
+        # Strictly verifier-gated promotion: never overwrite a clean baseline purely on lower
+        # downstream entropy (memorized templates can have lower entropy than calibrated answers).
+        if best_br and not best_br.get("is_baseline_choice"):
+            best_v = best_br.get("verification") or {}
+            better_verif = (
+                has_verif_error
+                and best_v.get("count_failed", 0) == 0
+                and best_v.get("math_failed", 0) == 0
+            )
+            verif_upgrade = (
+                best_v.get("count_failed", 0) == 0
+                and best_v.get("math_failed", 0) == 0
+                and float(best_v.get("score_bonus", 0.0)) > float(base_verif.get("score_bonus", 0.0)) + 0.5
+            )
+            if better_verif or verif_upgrade:
+                intercepted = True
+                intercept_reason = "VERIFIER_RESCUE" if better_verif else "VERIFIER_UPGRADE"
+                final_reply = best_br["reply"]
+                final_steps = best_br["steps"]
+                final_verif = best_v
+            elif fc.get("fork_type") == "SEMANTIC_DIVERGENCE":
+                intercept_reason = "SEMANTIC_DIVERGENCE_ADVISORY"
+
+    total_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+    return {
+        "schema_version": "cortex.guarded_chat.v1.0.0",
+        "provider": "local_qwen4",
+        "model": base["model"],
+        "intercepted": intercepted,
+        "intercept_reason": intercept_reason,
+        "baseline_reply": base_reply,
+        "baseline_verification": base_verif,
+        "reply": final_reply,
+        "verification": final_verif,
+        "generated_steps": final_steps,
+        "latency_ms": total_ms,
+        "baseline_latency_ms": base["latency_ms"],
+        "output_sha256": sha256_bytes(final_reply.encode("utf-8")),
+        "auto_fork": auto_fork_data,
+    }
+
+
 class CortexRequestHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=str(REPO_ROOT), **kwargs)
@@ -972,7 +1074,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "0.7.0",
+                    "version": "1.0.0",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1020,6 +1122,26 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 return
             doc = json.loads(ll_path.read_text(encoding="utf-8"))
             doc["_verified_sha256"] = file_sha256_cached(ll_path)
+            self._send_json(doc)
+            return
+
+        if path == "/api/frontier":
+            fr_path = DATA_DIR / "frontier_v100.json"
+            if not fr_path.exists():
+                self._send_json({"error": "frontier_v100.json not found"}, status=404)
+                return
+            doc = json.loads(fr_path.read_text(encoding="utf-8"))
+            doc["_verified_sha256"] = file_sha256_cached(fr_path)
+            self._send_json(doc)
+            return
+
+        if path == "/api/guarded_benchmark":
+            gb_path = DATA_DIR / "guarded_benchmark_v100.json"
+            if not gb_path.exists():
+                self._send_json({"error": "guarded_benchmark_v100.json not found"}, status=404)
+                return
+            doc = json.loads(gb_path.read_text(encoding="utf-8"))
+            doc["_verified_sha256"] = file_sha256_cached(gb_path)
             self._send_json(doc)
             return
 
@@ -1164,6 +1286,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/harness/chat",
             "/api/harness/stream",
             "/api/harness/auto_fork",
+            "/api/harness/guarded",
             "/api/session/export",
             "/api/capture/prompt",
         ):
@@ -1180,6 +1303,17 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             req = json.loads(text)
         except Exception as exc:
             self._send_json({"error": f"Invalid JSON payload: {exc}"}, status=400)
+            return
+
+        if path == "/api/harness/guarded":
+            try:
+                self._send_json(handle_guarded_chat(req))
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except urllib.error.URLError as exc:
+                self._send_json({"error": f"Local llama-server unreachable: {exc}"}, status=503)
+            except Exception as exc:
+                self._send_json({"error": f"Guarded chat error: {exc}"}, status=500)
             return
 
         if path == "/api/harness/auto_fork":

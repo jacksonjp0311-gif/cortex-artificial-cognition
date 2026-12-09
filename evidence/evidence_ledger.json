@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.evidence_ledger.v0.1.0",
   "project": "CORTEX \u2014 Artificial Cognition v0.1.0",
-  "chain_head_sha256": "aa7e0b7b35cf4f2637fbabdae8afc462365587203f6bbefb3cabe1acfcc98d05",
+  "chain_head_sha256": "be3071460ade34075f79b8909694a6019193da4205f51ffb20fdfa0e7cd7475c",
   "entries": [
     {
       "index": 0,
@@ -185,6 +185,24 @@
         "compute_ms": 99565.11
       },
       "entry_hash": "aa7e0b7b35cf4f2637fbabdae8afc462365587203f6bbefb3cabe1acfcc98d05"
+    },
+    {
+      "index": 7,
+      "timestamp_utc": "2026-12-09T22:42:45.655873+00:00",
+      "stage": "frontier_v100_cinema_rosetta_steering",
+      "status": "PASS",
+      "prev_hash": "aa7e0b7b35cf4f2637fbabdae8afc462365587203f6bbefb3cabe1acfcc98d05",
+      "payload": {
+        "file": "data/frontier_v100.json",
+        "sha256": "d38cf46a5d1e91885bae877d1314944d086f7f8db358d3048aa38f9970c37cdc",
+        "cinema_4d_frames": 12,
+        "rosetta_n_prompts": 120,
+        "rosetta_zero_shot_top1_agreement": 0.925,
+        "rosetta_zero_shot_top5_agreement": 0.95,
+        "rosetta_shuffled_null_top1": 0.925,
+        "compute_ms": 91770.89
+      },
+      "entry_hash": "be3071460ade34075f79b8909694a6019193da4205f51ffb20fdfa0e7cd7475c"
     }
   ]
 }

@@ -136,7 +136,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "0.7.0")
+        self.assertEqual(health["version"], "1.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         replay1 = self._get_json("/api/replay")
@@ -154,6 +154,18 @@ class TestCortexLocalServer(unittest.TestCase):
         ll = self._get_json("/api/logit_lens")
         self.assertEqual(len(ll["logit_lens_n20"]), 20)
         self.assertEqual(len(ll["causal_channel_ablation_n120"]["channels"]), 4)
+
+        frontier = self._get_json("/api/frontier")
+        self.assertEqual(frontier["thought_cinema_4d"]["n_frames"], 12)
+        self.assertEqual(len(frontier["rosetta_stone"]["depths"]), 3)
+        self.assertEqual(len(frontier["handoff_and_steering"]["l25_to_l39_channel_handoff"]["r2_matrix"]), 4)
+        self.assertEqual(len(frontier["handoff_and_steering"]["calibration_steering_heldout"]["by_channel"]), 4)
+
+        bench = self._get_json("/api/guarded_benchmark")
+        self.assertEqual(bench["n_prompts"], 24)
+        self.assertGreaterEqual(bench["rescued_count"], 3)
+        self.assertEqual(bench["regressed_count"], 0)
+        self.assertGreater(bench["guarded_accuracy"], bench["baseline_accuracy"])
 
         ledger = self._get_json("/api/ledger")
         self.assertTrue(ledger["_chain_valid"])

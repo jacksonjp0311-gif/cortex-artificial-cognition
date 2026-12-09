@@ -6,7 +6,13 @@
     alignment: null,
     probing: null,
     logitLens: null,
+    frontier: null,
+    guardedBench: null,
     liveCaptured40: null,
+    cinemaPlaying: false,
+    cinemaFrameIndex: 0,
+    cinemaTimer: null,
+    guardedMode: false,
     ledger: null,
     health: null,
     runIndex: 0,
@@ -489,6 +495,9 @@
   }
 
   function getActiveGeometryRun() {
+    if (state.cinemaPlaying && state.frontier?.thought_cinema_4d?.frames?.length) {
+      return state.frontier.thought_cinema_4d.frames[state.cinemaFrameIndex];
+    }
     return state.liveCaptured40 || state.telemetry.runs[state.runIndex];
   }
 
@@ -660,18 +669,51 @@
   function renderLayerInspector() {
     const run = getActiveGeometryRun();
     const lr = run.layers[state.layerIndex];
-    $('stage-run-chip').textContent = state.liveCaptured40
-      ? `LIVE 40L CAPTURE · ${state.liveCaptured40.prompt.slice(0, 30)}`
-      : state.liveRun
-        ? `LIVE OUTPUT · ${state.liveRun.prompt.slice(0, 32)}`
-        : `${run.prompt_id.toUpperCase()} · ${run.prompt.slice(0, 32)}`;
-    $('stage-layer-chip').textContent = `QWEN4 · L${String(lr.layer).padStart(2, '0')} · ${lr.native_name}`;
-    $('inspector-alias').textContent = `${lr.native_name} → ${lr.alias}`;
+    const isCinema = state.cinemaPlaying && !!run.frame_id;
+    $('stage-run-chip').textContent = isCinema
+      ? `4D CINEMA ${run.frame_id.toUpperCase()} "${run.added_piece}" · LOCK L${run.lock_in_layer}`
+      : state.liveCaptured40
+        ? `LIVE 40L CAPTURE · ${state.liveCaptured40.prompt.slice(0, 30)}`
+        : state.liveRun
+          ? `LIVE OUTPUT · ${state.liveRun.prompt.slice(0, 32)}`
+          : `${run.prompt_id.toUpperCase()} · ${run.prompt.slice(0, 32)}`;
+    $('stage-layer-chip').textContent = `QWEN4 · L${String(lr.layer).padStart(2, '0')} · ${lr.native_name || 'l_last-' + lr.layer}`;
+    $('inspector-alias').textContent = `${lr.native_name || 'l_last-' + lr.layer} → ${lr.alias || 'l_out-' + lr.layer}`;
 
     // Real GGUF Logit Lens HUD readout + Floating 3D Callout for selected layer
     const llHud = $('logit-lens-hud');
     const ll3d = $('ll-3d-callout');
-    if (state.logitLens?.logit_lens_n20 && !state.liveCaptured40) {
+    if (isCinema && lr.top3) {
+      if ($('stage-run-chip')) {
+        $('stage-run-chip').textContent = `4D CINEMA · ${run.frame_id.toUpperCase()} "${run.added_piece}" · C1=${(run.l39_c1_l2 || 0).toFixed(1)}`;
+      }
+      if ($('layer-slider')) $('layer-slider').value = String(state.layerIndex);
+      if ($('scrubber-label')) $('scrubber-label').textContent = `LAYER L${String(state.layerIndex).padStart(2, '0')} / 39`;
+      const top3 = lr.top3.map((t) => `${formatTok(t.token)}(${(t.prob * 100).toFixed(1)}%)`).join(' · ');
+      if (llHud) llHud.textContent = `4D CINEMA ${run.frame_id} L${String(lr.layer).padStart(2, '0')}: ${top3} · KL=${lr.kl_to_l39_bits.toFixed(1)}b`;
+      if (ll3d) {
+        const lockPct = Math.round(Math.max(2, Math.min(100, Math.exp(-lr.kl_to_l39_bits / 6.5) * 100)));
+        ll3d.innerHTML = `
+          <div class="ll-3d-top">
+            <span>4D ${run.frame_id.toUpperCase()} · L${String(lr.layer).padStart(2, '0')}</span>
+            <span>LOCK ${lockPct}%</span>
+          </div>
+          <div class="ll-3d-lock-track"><div class="ll-3d-lock-fill" style="width:${lockPct}%"></div></div>
+          <div class="ll-3d-words">
+            ${lr.top3
+              .map(
+                (t, i) => `
+              <div class="ll-3d-row ${i === 0 ? 'top1' : ''}">
+                <span>#${i + 1} ${escapeHtml(formatTok(t.token))}</span>
+                <span>${(t.prob * 100).toFixed(1)}%</span>
+              </div>`
+              )
+              .join('')}
+          </div>
+        `;
+        ll3d.classList.add('show');
+      }
+    } else if (state.logitLens?.logit_lens_n20 && !state.liveCaptured40) {
       const llEntry = state.logitLens.logit_lens_n20[run.prompt_id]?.[state.layerIndex];
       if (llEntry) {
         const top3 = llEntry.top5
@@ -711,11 +753,11 @@
     }
 
     $('stat-l2').textContent = lr.l2_norm.toFixed(3);
-    $('stat-rms').textContent = lr.rms.toFixed(4);
+    $('stat-rms').textContent = lr.rms != null ? lr.rms.toFixed(4) : '--';
     $('stat-cos').textContent = lr.cos_to_prev_layer == null ? 'BASE' : lr.cos_to_prev_layer.toFixed(5);
     $('stat-delta').textContent = lr.residual_delta_ratio == null ? 'BASE' : lr.residual_delta_ratio.toFixed(5);
-    $('stat-meanstd').textContent = `${lr.mean.toFixed(4)} / ${lr.std.toFixed(3)}`;
-    $('stat-kurt').textContent = `${lr.excess_kurtosis.toFixed(1)} / ${(lr.near_zero_frac * 100).toFixed(1)}%`;
+    $('stat-meanstd').textContent = lr.mean != null ? `${lr.mean.toFixed(4)} / ${lr.std.toFixed(3)}` : '--';
+    $('stat-kurt').textContent = lr.excess_kurtosis != null ? `${lr.excess_kurtosis.toFixed(1)} / ${(lr.near_zero_frac * 100).toFixed(1)}%` : '--';
 
     const chHost = $('channel-bars');
     chHost.innerHTML = lr.channel_l2
@@ -724,17 +766,19 @@
       <div class="ch-card">
         <div style="color:var(--muted)">CH ${c}</div>
         <div style="color:${c % 2 === 0 ? 'var(--cyan)' : 'var(--orange)'};font-weight:700;">${v.toFixed(2)}</div>
-        <div style="color:var(--muted);font-size:9px;">rms ${lr.channel_rms[c].toFixed(3)}</div>
+        <div style="color:var(--muted);font-size:9px;">${lr.channel_rms ? 'rms ' + lr.channel_rms[c].toFixed(3) : 'L2'}</div>
       </div>`
       )
       .join('');
 
-    $('trace-box').innerHTML = `
+    $('trace-box').innerHTML = lr.sha256
+      ? `
       <strong>Tensor:</strong> ${lr.native_name} (alias ${lr.alias}) · shape [${lr.shape.join(', ')}] · ${lr.dtype}<br/>
       <strong>Range:</strong> min ${lr.min.toFixed(3)} · max ${lr.max.toFixed(3)}<br/>
       <strong>Source:</strong> aperture-all/${lr.source_file}<br/>
       <strong>SHA-256:</strong> ${lr.sha256}
-    `;
+    `
+      : `<strong>4D Cinema Frame:</strong> ${run.frame_id} · "${escapeHtml(run.cumulative_text || '')}"<br/><strong>Lock-In Layer:</strong> L${run.lock_in_layer} · <strong>L39 Next:</strong> ${escapeHtml(formatTok(run.l39_top1_token || ''))}`;
   }
 
   function renderHeatmap() {
@@ -747,21 +791,41 @@
     ctx.fillRect(0, 0, W, H);
 
     const rows = 40;
-    const cols = 64;
-    const cellW = W / cols;
-    const cellH = H / rows;
+    const hasBins = Array.isArray(run.heatmap_64) && run.heatmap_64.length === rows;
+    if (hasBins) {
+      const cols = 64;
+      const cellW = W / cols;
+      const cellH = H / rows;
 
-    const flat = run.heatmap_64.flat();
-    const minV = Math.min(...flat);
-    const maxV = Math.max(...flat);
-    const logMax = Math.log1p(maxV - minV) || 1;
+      const flat = run.heatmap_64.flat();
+      const minV = Math.min(...flat);
+      const maxV = Math.max(...flat);
+      const logMax = Math.log1p(maxV - minV) || 1;
 
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const v = run.heatmap_64[r][c];
-        const t = Math.log1p(Math.max(0, v - minV)) / logMax;
-        ctx.fillStyle = cyanOrangeColor(t);
-        ctx.fillRect(c * cellW, r * cellH, Math.ceil(cellW), Math.ceil(cellH));
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const v = run.heatmap_64[r][c];
+          const t = Math.log1p(Math.max(0, v - minV)) / logMax;
+          ctx.fillStyle = cyanOrangeColor(t);
+          ctx.fillRect(c * cellW, r * cellH, Math.ceil(cellW), Math.ceil(cellH));
+        }
+      }
+    } else if (Array.isArray(run.layers) && run.layers.length === rows) {
+      // 4D Cinema frame fallback: render 40x4 real channel_l2 energy map
+      const cols = 4;
+      const cellW = W / cols;
+      const cellH = H / rows;
+      const flat = run.layers.flatMap((l) => l.channel_l2 || []);
+      const minV = Math.min(...flat);
+      const maxV = Math.max(...flat);
+      const span = Math.max(1e-6, maxV - minV);
+      for (let r = 0; r < rows; r++) {
+        const chs = run.layers[r].channel_l2 || [0, 0, 0, 0];
+        for (let c = 0; c < cols; c++) {
+          const t = (chs[c] - minV) / span;
+          ctx.fillStyle = cyanOrangeColor(t);
+          ctx.fillRect(c * cellW, r * cellH, Math.ceil(cellW), Math.ceil(cellH));
+        }
       }
     }
 
@@ -1418,7 +1482,88 @@
     input.value = '';
     state.chatMessages.push({ role: 'user', content: text });
     appendChatBubble('user', text, new Date().toLocaleTimeString([], { hour12: false }));
-    await streamHarnessReply(text, '', null);
+    if (state.guardedMode && cfg.provider === 'local_qwen4') {
+      await runGuardedChatReply(text);
+    } else {
+      await streamHarnessReply(text, '', null);
+    }
+  }
+
+  async function runGuardedChatReply(userText) {
+    setPipelineStage('encode');
+    setProcessingVisual(true, '⚡ GUARDED AUTO-HEAL...');
+    logEvent('GUARDED_TX', `Guarded verification pass on "${userText.slice(0, 42)}"`, true);
+    try {
+      setPipelineStage('forward');
+      const res = await fetch('/api/harness/guarded', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: state.chatMessages, max_tokens: 64 }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Guarded inference failed');
+      setPipelineStage('lock');
+
+      state.chatMessages.push({ role: 'assistant', content: data.reply });
+      const tag = data.intercepted
+        ? `⚡ GUARDED INTERCEPT (${data.intercept_reason}) · ${data.latency_ms} ms`
+        : `⚡ GUARDED CLEAN ✓ · ${data.latency_ms} ms`;
+
+      const thread = $('chat-thread');
+      const bubble = document.createElement('div');
+      bubble.className = 'chat-msg assistant';
+      const diffHtml = data.intercepted
+        ? `<div class="trace-box" style="margin-top:8px;border-color:rgba(217,107,39,0.5);"><strong>Intercepted Raw Baseline:</strong> ${escapeHtml(data.baseline_reply)}</div>`
+        : '';
+      bubble.innerHTML = `
+        <div class="chat-meta"><span style="color:${data.intercepted ? 'var(--orange)' : 'var(--green)'};">${escapeHtml(tag)}</span></div>
+        <div class="chat-body">${escapeHtml(data.reply)}</div>
+        ${diffHtml}
+      `;
+      const foot = document.createElement('div');
+      foot.className = 'msg-telemetry-bar';
+      const badges = (data.verification?.badges || []).join(' · ') || 'VERIFIED';
+      foot.innerHTML = `<span>${data.generated_steps.length} tok · ${escapeHtml(badges)}</span>`;
+      const inspBtn = document.createElement('button');
+      inspBtn.type = 'button';
+      inspBtn.className = 'link-btn';
+      inspBtn.textContent = 'Inspect Tokens ▸';
+      inspBtn.addEventListener('click', () => {
+        state.liveRun = {
+          prompt: userText,
+          generated_text: data.reply,
+          generated_steps: data.generated_steps,
+          latency_ms: data.latency_ms,
+          output_sha256: data.output_sha256,
+        };
+        state.tokenStep = 0;
+        renderTokenTimeline();
+        setStageMode('predictor');
+      });
+      foot.appendChild(inspBtn);
+      bubble.appendChild(foot);
+      thread.appendChild(bubble);
+      thread.scrollTop = thread.scrollHeight;
+
+      state.liveRun = {
+        prompt: userText,
+        generated_text: data.reply,
+        generated_steps: data.generated_steps,
+        latency_ms: data.latency_ms,
+        output_sha256: data.output_sha256,
+      };
+      state.tokenStep = 0;
+      updateProvenanceBadge();
+      renderTokenTimeline();
+      spawnWavePacket(data.intercepted ? 2.4 : 0.4);
+      logEvent('GUARDED_RX', `${tag} · ${data.generated_steps.length} tok`, true);
+      showToast(data.intercepted ? '⚡ HALLUCINATION INTERCEPTED & HEALED' : '⚡ GUARDED PASS CLEAN');
+    } catch (err) {
+      appendChatBubble('system', `Guarded Error: ${err.message}`, 'FAILED');
+      showToast('GUARDED MODE ERROR');
+    } finally {
+      setProcessingVisual(false, 'READY');
+    }
   }
 
   async function streamHarnessReply(userText, assistantPrefix = '', forkBanner = null) {
@@ -1920,6 +2065,99 @@
         );
       }
     }
+
+    // v1.0.0 Frontier Suite: Rosetta Stone, Guarded Benchmark, L25->L39 Handoff, Calibration Steering
+    if (state.frontier) {
+      const ros = state.frontier.rosetta_stone;
+      if (ros) {
+        const zs = ros.zero_shot_cross_model_decoding;
+        const rSum = $('rosetta-summary');
+        if (rSum) {
+          rSum.innerHTML = `
+            <strong>Zero-Shot Cross-Model Decoding (Qwen3.6 L39 → Translated Qwen4 L39 → Qwen4 Head, N=${zs.n_heldout_prompts}):</strong><br/>
+            Top-1 Agreement: <strong style="color:var(--cyan);">${(zs.top1_agreement_rate * 100).toFixed(1)}%</strong> (${zs.top1_agreement_count}/${zs.n_heldout_prompts}) vs Shuffled Null ${(zs.shuffled_null_top1_rate * 100).toFixed(1)}% ·
+            Top-5 Agreement: <strong style="color:var(--orange);">${(zs.top5_agreement_rate * 100).toFixed(1)}%</strong> · Median KL: ${zs.median_kl_bits.toFixed(2)}b
+          `;
+        }
+        const rBody = document.querySelector('#rosetta-table tbody');
+        if (rBody) {
+          rBody.innerHTML = ros.depths
+            .map(
+              (d) => `
+            <tr>
+              <td>L${String(d.layer).padStart(2, '0')}</td>
+              <td style="color:var(--cyan);font-weight:700;">${d.linear_cka.toFixed(4)}</td>
+              <td>${d.null_cka_mean.toFixed(4)}</td>
+              <td>${d.q4_to_q36_cv5_cosine.toFixed(4)}</td>
+              <td style="color:var(--orange);font-weight:700;">${d.q36_to_q4_cv5_cosine.toFixed(4)}</td>
+            </tr>`
+            )
+            .join('');
+        }
+      }
+
+      const hs = state.frontier.handoff_and_steering;
+      if (hs) {
+        const hBody = document.querySelector('#handoff-table tbody');
+        if (hBody) {
+          hBody.innerHTML = hs.l25_to_l39_channel_handoff.r2_matrix
+            .map(
+              (row, a) => `
+            <tr>
+              <td style="color:var(--cyan);font-weight:700;">L25 C${a}</td>
+              ${row
+                .map((v) => `<td style="${v >= 0.45 ? 'color:var(--orange);font-weight:700;' : ''}">${v.toFixed(3)}</td>`)
+                .join('')}
+            </tr>`
+            )
+            .join('');
+        }
+        const sBody = document.querySelector('#steering-table tbody');
+        if (sBody) {
+          sBody.innerHTML = hs.calibration_steering_heldout.by_channel
+            .map((ch) => {
+              const sw = Object.fromEntries(ch.sweep.map((x) => [String(x.alpha), x]));
+              return `
+              <tr>
+                <td style="color:var(--cyan);font-weight:700;">${ch.channel}</td>
+                <td>${(sw['-1.0']?.mean_kl_bits ?? 0).toFixed(3)}b</td>
+                <td>${(sw['1.0']?.mean_kl_bits ?? 0).toFixed(3)}b</td>
+                <td style="color:var(--orange);font-weight:700;">${(sw['2.0']?.mean_kl_bits ?? 0).toFixed(3)}b</td>
+                <td>${((sw['2.0']?.top1_flip_rate ?? 0) * 100).toFixed(0)}%</td>
+                <td>${(sw['2.0']?.mean_entropy_delta_bits ?? 0) >= 0 ? '+' : ''}${(sw['2.0']?.mean_entropy_delta_bits ?? 0).toFixed(3)}b</td>
+              </tr>`;
+            })
+            .join('');
+        }
+      }
+    }
+
+    if (state.guardedBench) {
+      const gb = state.guardedBench;
+      const gSum = $('guarded-bench-summary');
+      if (gSum) {
+        gSum.innerHTML = `
+          <strong>Raw Qwen4:</strong> ${(gb.baseline_accuracy * 100).toFixed(1)}% →
+          <strong style="color:var(--green);">CORTEX Guarded Auto-Heal:</strong> ${(gb.guarded_accuracy * 100).toFixed(1)}%
+          (<strong>${gb.accuracy_gain >= 0 ? '+' : ''}${(gb.accuracy_gain * 100).toFixed(1)}%</strong> · Rescued ${gb.rescued_count}, Regressed ${gb.regressed_count} · Intercepted ${gb.intercepted_count}/${gb.n_prompts})
+        `;
+      }
+      const gBody = document.querySelector('#guarded-bench-table tbody');
+      if (gBody) {
+        gBody.innerHTML = Object.entries(gb.by_category || {})
+          .map(
+            ([cat, s]) => `
+          <tr>
+            <td style="color:var(--cyan);text-transform:uppercase;">${cat.replace('_', ' ')}</td>
+            <td>${(s.baseline_acc * 100).toFixed(1)}%</td>
+            <td style="color:var(--green);font-weight:700;">${(s.guarded_acc * 100).toFixed(1)}%</td>
+            <td style="color:var(--orange);font-weight:700;">+${s.rescued}</td>
+            <td>${s.regressed}</td>
+          </tr>`
+          )
+          .join('');
+      }
+    }
   }
 
   function renderPCA() {
@@ -2112,6 +2350,45 @@
     $('drawer-backdrop')?.addEventListener('click', closeInspector);
     $('open-inspector-link')?.addEventListener('click', () => openInspector(false));
     $('open-runs-btn')?.addEventListener('click', () => openInspector(true));
+
+    // Guarded Auto-Heal Mode Toggle
+    $('guarded-mode-btn')?.addEventListener('click', (e) => {
+      state.guardedMode = !state.guardedMode;
+      e.currentTarget.classList.toggle('orange', state.guardedMode);
+      e.currentTarget.classList.toggle('active', state.guardedMode);
+      e.currentTarget.textContent = state.guardedMode ? '⚡ Guarded: ON' : '⚡ Guarded: OFF';
+      showToast(state.guardedMode ? '⚡ GUARDED AUTO-HEAL ENABLED' : 'GUARDED MODE OFF (DIRECT STREAM)');
+    });
+
+    // 4D Spatiotemporal Thought-Cinema Player (12 verified frames x 40 layers)
+    $('cinema-4d-btn')?.addEventListener('click', (e) => {
+      const frames = state.frontier?.thought_cinema_4d?.frames;
+      if (!frames || !frames.length) {
+        showToast('4D CINEMA DATA NOT LOADED');
+        return;
+      }
+      state.cinemaPlaying = !state.cinemaPlaying;
+      e.currentTarget.classList.toggle('active', state.cinemaPlaying);
+      e.currentTarget.textContent = state.cinemaPlaying ? '⏸ Stop 4D' : '▶ 4D Cinema';
+      clearInterval(state.cinemaTimer);
+      if (state.cinemaPlaying) {
+        setStageMode('graph');
+        state.layerIndex = 37; // Show crystallization lock-in layer by default
+        const stepFrame = () => {
+          update3DForRun();
+          renderLayerInspector();
+          renderHeatmap();
+          spawnWavePacket(frames[state.cinemaFrameIndex].l39_entropy_bits || 0.8);
+          state.cinemaFrameIndex = (state.cinemaFrameIndex + 1) % frames.length;
+        };
+        stepFrame();
+        state.cinemaTimer = setInterval(stepFrame, 950);
+        showToast('4D SPATIOTEMPORAL THOUGHT-CINEMA PLAYING');
+      } else {
+        selectRun(state.runIndex);
+        showToast('RETURNED TO RECORDED RUN');
+      }
+    });
 
     $('play-layers-btn')?.addEventListener('click', () => {
       state.playingLayers = !state.playingLayers;
@@ -2320,17 +2597,21 @@
     setStageMode('graph');
 
     try {
-      const [telemetry, alignment, probing, logitLens, ledger] = await Promise.all([
+      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, ledger] = await Promise.all([
         fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json'),
         fetchJsonWithFallback('/api/alignment', 'data/alignment_results.json'),
         fetchJsonWithFallback('/api/probing', 'data/probing_v020.json').catch(() => null),
         fetchJsonWithFallback('/api/logit_lens', 'data/logit_lens_and_ablation.json').catch(() => null),
+        fetchJsonWithFallback('/api/frontier', 'data/frontier_v100.json').catch(() => null),
+        fetchJsonWithFallback('/api/guarded_benchmark', 'data/guarded_benchmark_v100.json').catch(() => null),
         fetchJsonWithFallback('/api/ledger', 'evidence/evidence_ledger.json'),
       ]);
       state.telemetry = telemetry;
       state.alignment = alignment;
       state.probing = probing;
       state.logitLens = logitLens;
+      state.frontier = frontier;
+      state.guardedBench = guardedBench;
       state.ledger = ledger;
 
       initCompareSelectors();
