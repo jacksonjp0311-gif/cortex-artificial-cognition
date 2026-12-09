@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
   <title>CORTEX — Artificial Cognition v0.1.0</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico" />
   <link rel="stylesheet" href="css/cortex-ac.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark"><span>Ψ</span></div>
+      <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX Icon" class="brand-icon" /></div>
       <div>
         <div class="brand-title">CORTEX // ARTIFICIAL COGNITION</div>
         <div class="brand-sub">v0.1.0 · QWEN4-35B-A3B REAL TELEMETRY · LOCAL RESEARCH WORKBENCH</div>
@@ -19,10 +21,10 @@
 
     <nav class="nav-tabs" aria-label="Primary Views">
       <button class="tab-btn active" data-view="view-graph">Computational Graph</button>
+      <button class="tab-btn" data-view="view-brain">Anatomical Brain (Ref)</button>
       <button class="tab-btn" data-view="view-compare">Side-by-Side Compare</button>
       <button class="tab-btn" data-view="view-alignment">Alignment Lab</button>
       <button class="tab-btn" data-view="view-ledger">Evidence Ledger</button>
-      <a class="tab-link ref-atlas" href="atlas.html">Anatomical Atlas (Ref)</a>
     </nav>
 
     <div class="provenance-badge" id="provenance-badge" title="Data source verification status">
@@ -69,21 +71,33 @@
 
       <!-- Center Stage -->
       <section class="center-stack">
-        <div class="stage-wrap">
-          <div id="graph-3d" aria-label="Interactive 3D computational graph of Qwen4 layers"></div>
-          <div class="stage-overlay-top">
-            <div class="stage-chip" id="stage-run-chip">RUN: --</div>
-            <div class="stage-chip" id="stage-layer-chip">LAYER: L00 · l_last-0</div>
+        <div class="stage-grid" id="stage-grid">
+          <div class="stage-wrap">
+            <div id="graph-3d" aria-label="Interactive 3D computational graph of Qwen4 layers"></div>
+            <div class="stage-overlay-top">
+              <div class="stage-chip" id="stage-run-chip">RUN: --</div>
+              <div class="stage-chip" id="stage-layer-chip">LAYER: L00 · l_last-0</div>
+            </div>
+            <div class="stage-hover-tip" id="graph-hover-tip"></div>
+          </div>
+
+          <div class="stage-wrap dual-brain-pane" id="dual-brain-pane">
+            <div id="dual-brain-3d" aria-label="Integrated 3D anatomical brain educational reference"></div>
+            <div class="stage-overlay-top">
+              <div class="stage-chip orange-chip">ANATOMICAL BRAIN REF · UNMAPPED TO QWEN4</div>
+              <div class="stage-chip" id="dual-brain-status">INITIALIZING...</div>
+            </div>
           </div>
         </div>
 
         <div class="stage-controls">
           <div class="ctrl-group">
-            <button class="btn" id="play-layers-btn" type="button">▶ Play Layer Sweep</button>
+            <button class="btn" id="play-layers-btn" type="button">▶ Play Sweep</button>
             <button class="btn" id="prev-layer-btn" type="button">◀ Prev</button>
             <button class="btn" id="next-layer-btn" type="button">Next ▶</button>
             <button class="btn active" id="spin-3d-btn" type="button">Auto Spin</button>
             <button class="btn" id="reset-3d-btn" type="button">Reset View</button>
+            <button class="btn orange" id="dual-brain-btn" type="button">Dual: + Brain Ref</button>
           </div>
           <div class="ctrl-group">
             <button class="btn orange" id="verify-replay-btn" type="button">Verify Replay SHA-256</button>
@@ -151,6 +165,56 @@
       </aside>
     </div>
   </main>
+
+  <!-- VIEW 1B: INTEGRATED 3D ANATOMICAL BRAIN REFERENCE -->
+  <section id="view-brain" class="view">
+    <div class="notice-box">
+      <strong>Integrated 3D Anatomical Brain (Educational Reference Only):</strong> Real Draco-compressed anatomical cortical & subcortical geometry
+      (Z-Anatomy / BodyParts3D, CC BY-SA 4.0) rendered with CORTEX photonic scan shaders inside the unified workbench.
+      <strong>Strict non-claim lock:</strong> No Qwen4 layer, residual channel, or activation is mapped to any biological brain region.
+      <a href="atlas.html" style="color:var(--cyan);margin-left:8px;">Open Legacy Standalone Atlas ↗</a>
+    </div>
+
+    <div class="brain-grid">
+      <aside class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Anatomical Regions (11)</span>
+          <span class="panel-meta">CLICK TO LOCK</span>
+        </div>
+        <div class="brain-region-list" id="brain-region-list"></div>
+      </aside>
+
+      <section class="center-stack">
+        <div class="stage-wrap brain-stage-wrap">
+          <div id="main-brain-3d" aria-label="Interactive 3D anatomical brain mesh"></div>
+          <div class="stage-overlay-top">
+            <div class="stage-chip orange-chip">EDUCATIONAL ANATOMICAL REF · NO QWEN MAPPING</div>
+            <div class="stage-chip" id="main-brain-status">LOADING 3D ATLAS...</div>
+          </div>
+        </div>
+
+        <div class="stage-controls">
+          <div class="ctrl-group">
+            <button class="btn active" id="brain-spin-btn" type="button">Auto Spin</button>
+            <button class="btn" id="brain-wire-btn" type="button">Wireframe</button>
+            <button class="btn" id="brain-xray-btn" type="button">X-Ray</button>
+            <button class="btn" id="brain-isolate-btn" type="button">Isolate</button>
+            <button class="btn active" id="brain-scan-btn" type="button">Scan FX</button>
+          </div>
+          <div class="ctrl-group">
+            <button class="btn active" id="brain-hemi-both" type="button">Both Hemi</button>
+            <button class="btn" id="brain-hemi-left" type="button">Left</button>
+            <button class="btn" id="brain-hemi-right" type="button">Right</button>
+            <button class="btn orange" id="brain-reset-btn" type="button">Reset Camera</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel" id="brain-region-info">
+        <div class="panel-title">Select a region to inspect</div>
+      </aside>
+    </div>
+  </section>
 
   <!-- VIEW 2: SIDE-BY-SIDE RUN COMPARISON -->
   <section id="view-compare" class="view">
@@ -338,6 +402,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="js/cortex-brain-panel.js"></script>
   <script src="js/cortex-ac.js"></script>
 </body>
 </html>

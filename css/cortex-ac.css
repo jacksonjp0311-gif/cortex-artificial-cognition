@@ -61,22 +61,22 @@ body {
   gap: 12px;
 }
 
-.brand-mark {
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgba(54, 229, 255, 0.55);
-  display: grid;
-  place-items: center;
-  transform: rotate(45deg);
-  box-shadow: 0 0 18px rgba(54, 229, 255, 0.18), inset 0 0 10px rgba(54, 229, 255, 0.1);
+.brand-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(54, 229, 255, 0.45);
+  box-shadow: 0 0 18px rgba(54, 229, 255, 0.25), 0 0 8px rgba(255, 123, 46, 0.16);
   flex-shrink: 0;
+  background: #03050a;
 }
 
-.brand-mark span {
-  transform: rotate(-45deg);
-  font-weight: 800;
-  color: var(--cyan);
-  font-size: 15px;
+.brand-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .brand-title {
@@ -349,22 +349,83 @@ body {
   gap: 12px;
 }
 
+.stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.stage-grid.dual {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dual-brain-pane {
+  display: none;
+}
+
+.stage-grid.dual .dual-brain-pane {
+  display: block;
+}
+
 .stage-wrap {
   position: relative;
   height: 460px;
   background: #020307;
   border: 1px solid var(--panel-border);
   overflow: hidden;
+  box-shadow: inset 0 0 42px rgba(54, 229, 255, 0.05);
 }
 
-#graph-3d {
+#graph-3d, #dual-brain-3d, #main-brain-3d {
   width: 100%;
   height: 100%;
   cursor: grab;
 }
 
-#graph-3d:active {
+#graph-3d:active, #dual-brain-3d:active, #main-brain-3d:active {
   cursor: grabbing;
+}
+
+.orange-chip {
+  border-color: rgba(255, 123, 46, 0.55) !important;
+  color: #ffb27d !important;
+  background: rgba(34, 12, 4, 0.88) !important;
+}
+
+.stage-hover-tip {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  padding: 5px 9px;
+  background: rgba(3, 8, 16, 0.9);
+  border: 1px solid rgba(54, 229, 255, 0.4);
+  color: var(--cyan);
+  font: 10px/1.2 var(--mono);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.stage-hover-tip.show {
+  opacity: 1;
+}
+
+/* Integrated Anatomical Brain Tab */
+.brain-grid {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 340px;
+  gap: 14px;
+  align-items: start;
+}
+
+.brain-stage-wrap {
+  height: 540px;
+}
+
+.brain-region-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .stage-overlay-top {
@@ -754,10 +815,12 @@ table.data-table th {
   }
   .graph-grid,
   .two-col,
-  .right-stack {
+  .right-stack,
+  .stage-grid.dual,
+  .brain-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .stage-wrap {
+  .stage-wrap, .brain-stage-wrap {
     height: 320px;
     width: 100%;
     max-width: 100%;
