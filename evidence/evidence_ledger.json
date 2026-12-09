@@ -1,0 +1,142 @@
+{
+  "schema_version": "cortex.evidence_ledger.v0.1.0",
+  "project": "CORTEX \u2014 Artificial Cognition v0.1.0",
+  "chain_head_sha256": "e3bc6796477b64504cad10e02ba67cfe630a6f779ed3d49cc13c3ac4e8491f16",
+  "entries": [
+    {
+      "index": 0,
+      "timestamp_utc": "2026-12-09T17:53:29.695979+00:00",
+      "stage": "hardware_and_runtime_snapshot",
+      "status": "VERIFIED",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "payload": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python_version": "3.12.10",
+        "llama_server_url": "http://127.0.0.1:8082",
+        "llama_server_health": {
+          "status": "ok"
+        },
+        "llama_server_model_path": "C:\\Users\\jacks\\PEGASUS\\models\\Qwen4-35B-A3B-Q4_K_M\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+        "llama_server_n_ctx": 65536,
+        "existing_model_preserved": true,
+        "mcp_registrations_modified": false
+      },
+      "entry_hash": "12c71dcc8dbf0dda0af8fb0138e2f484281a5d214d459792a19219995efa8d14"
+    },
+    {
+      "index": 1,
+      "timestamp_utc": "2026-12-09T17:53:29.695979+00:00",
+      "stage": "aperture_capture_verification",
+      "status": "PASS",
+      "prev_hash": "12c71dcc8dbf0dda0af8fb0138e2f484281a5d214d459792a19219995efa8d14",
+      "payload": {
+        "qwen4_capture_dir": "C:\\Users\\jacks\\Documents\\Codex\\2026-12-06\\here-is-the-prompt-you-can\\work\\aperture-all",
+        "qwen4_file_count": 800,
+        "qwen4_shape_per_file": [
+          4,
+          2048
+        ],
+        "qwen4_dtype": "float32",
+        "qwen4_aggregate_sha256": "dcd78b583f6b9a0dfdea7f03272f89d64090c74d0e3d7495491e79e1619bf110",
+        "qwen4_matches_published_reference": true,
+        "qwen36_capture_dir": "C:\\Users\\jacks\\Documents\\Codex\\2026-12-06\\here-is-the-prompt-you-can\\work\\aperture-q3",
+        "qwen36_file_count": 60,
+        "qwen36_aggregate_sha256": "d1d3a46e186ead8f87caafb9ae8c12eed468f40da7d2b7b5160fbc90b8e0e393",
+        "verification_ms": 965.26
+      },
+      "entry_hash": "e585417632a40cbf1333f640ef22307fd095bef899908f851a1b95a038c8f497"
+    },
+    {
+      "index": 2,
+      "timestamp_utc": "2026-12-09T17:53:29.695979+00:00",
+      "stage": "capture_vs_unmodified_parity",
+      "status": "PASS",
+      "prev_hash": "e585417632a40cbf1333f640ef22307fd095bef899908f851a1b95a038c8f497",
+      "payload": {
+        "tested_prompts": [
+          "p01",
+          "p03",
+          "p17"
+        ],
+        "all_exact_match": true,
+        "checks": [
+          {
+            "prompt_id": "p01",
+            "prompt": "What is the capital of Kenya?",
+            "unmodified_output": "\n\nThe capital of Kenya is **Nairobi**.\n\nLocated in south-central Kenya, Nairobi serves as",
+            "captured_output": "\n\nThe capital of Kenya is **Nairobi**.\n\nLocated in south-central Kenya, Nairobi serves as",
+            "exact_output_match": true,
+            "unmodified_sha256": "8c91b6fc099667cae71a0cf906ff12a0039983fdc132b92c0aa4a7e964fd748f",
+            "captured_sha256": "8c91b6fc099667cae71a0cf906ff12a0039983fdc132b92c0aa4a7e964fd748f",
+            "unmodified_latency_ms": 578.33,
+            "captured_latency_ms": 618.58,
+            "latency_overhead_ms": 40.25,
+            "tokens_predicted": 20
+          },
+          {
+            "prompt_id": "p03",
+            "prompt": "What is 17 times 6?",
+            "unmodified_output": "\n\nTo calculate the product of 17 and 6, we can break down the multiplication into",
+            "captured_output": "\n\nTo calculate the product of 17 and 6, we can break down the multiplication into",
+            "exact_output_match": true,
+            "unmodified_sha256": "7ff77fa134b046b09433de6115f07628cd43d9102fd17d19d32d390fe3cb2866",
+            "captured_sha256": "7ff77fa134b046b09433de6115f07628cd43d9102fd17d19d32d390fe3cb2866",
+            "unmodified_latency_ms": 587.05,
+            "captured_latency_ms": 629.43,
+            "latency_overhead_ms": 42.37,
+            "tokens_predicted": 20
+          },
+          {
+            "prompt_id": "p17",
+            "prompt": "Return the first five positive even integers as a JSON array.",
+            "unmodified_output": "\n\nThe set of positive even integers begins at 2 and increases by increments of 2. Therefore",
+            "captured_output": "\n\nThe set of positive even integers begins at 2 and increases by increments of 2. Therefore",
+            "exact_output_match": true,
+            "unmodified_sha256": "c1c71aa22969fe27cba75dd11c8d14001a554d4ba1274622c7aba2b10eaea3d1",
+            "captured_sha256": "c1c71aa22969fe27cba75dd11c8d14001a554d4ba1274622c7aba2b10eaea3d1",
+            "unmodified_latency_ms": 603.27,
+            "captured_latency_ms": 642.63,
+            "latency_overhead_ms": 39.36,
+            "tokens_predicted": 20
+          }
+        ]
+      },
+      "entry_hash": "645ff1a4b32daf6540ecf1a362a3f57cc247401b5e4ce6625ddeac107a82b8ea"
+    },
+    {
+      "index": 3,
+      "timestamp_utc": "2026-12-09T17:53:29.695979+00:00",
+      "stage": "recorded_telemetry_bundle",
+      "status": "PASS",
+      "prev_hash": "645ff1a4b32daf6540ecf1a362a3f57cc247401b5e4ce6625ddeac107a82b8ea",
+      "payload": {
+        "file": "data/recorded_telemetry.json",
+        "sha256": "f5535aa6ca10809c8cfe87554ebaafe2801943bdd780c2c48a6b5e614ce0c781",
+        "bytes": 2729831,
+        "prompts": 20,
+        "layers_per_prompt": 40
+      },
+      "entry_hash": "5290ee40ca359861f390068b9aa70e5b70c987cacc522f988a83baa9d26acc6b"
+    },
+    {
+      "index": 4,
+      "timestamp_utc": "2026-12-09T17:53:29.695979+00:00",
+      "stage": "scientific_alignment_phase3",
+      "status": "PASS",
+      "prev_hash": "5290ee40ca359861f390068b9aa70e5b70c987cacc522f988a83baa9d26acc6b",
+      "payload": {
+        "file": "data/alignment_results.json",
+        "sha256": "4822ddc04f728ec0374c55f4249a3882de3e65d844426264f6e3e7829108d32f",
+        "bytes": 82376,
+        "cross_layer_pairs_tested": 7,
+        "cross_model_layers_tested": [
+          0,
+          20,
+          39
+        ],
+        "compute_ms": 16569.67
+      },
+      "entry_hash": "e3bc6796477b64504cad10e02ba67cfe630a6f779ed3d49cc13c3ac4e8491f16"
+    }
+  ]
+}

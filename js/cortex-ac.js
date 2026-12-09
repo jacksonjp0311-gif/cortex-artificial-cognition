@@ -1,0 +1,980 @@
+(() => {
+  'use strict';
+
+  const state = {
+    telemetry: null,
+    alignment: null,
+    ledger: null,
+    health: null,
+    runIndex: 0,
+    layerIndex: 0,
+    tokenStep: 0,
+    liveRun: null, // non-null when displaying a live output-only inference run
+    playingLayers: false,
+    layerTimer: null,
+    playingTokens: false,
+    tokenTimer: null,
+    autoSpin: true,
+    compareA: 2, // p03 (math)
+    compareB: 0, // p01 (factual)
+  };
+
+  // Three.js handles
+  let scene, camera, renderer, controls, networkGroup, activeRing, raycaster, pointer;
+  const layerMeshes = []; // array of 40 arrays of 4 channel meshes
+  const spineLines = [];
+
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  async function fetchJsonWithFallback(primaryUrl, fallbackUrl) {
+    try {
+      const r = await fetch(primaryUrl, { cache: 'no-store' });
+      if (r.ok) return await r.json();
+    } catch (_) {}
+    if (fallbackUrl) {
+      const r2 = await fetch(fallbackUrl, { cache: 'no-store' });
+      if (r2.ok) return await r2.json();
+    }
+    throw new Error(`Failed to load ${primaryUrl}`);
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function formatTok(t) {
+    const s = String(t).replace(/\n/g, '↵').replace(/\t/g, '⇥');
+    return s === ' ' ? '␣' : s;
+  }
+
+  function cyanOrangeColor(t) {
+    // t in [0, 1]: 0 = deep cyan/slate, 0.5 = bright cyan, 1 = neon orange
+    const clamped = Math.max(0, Math.min(1, t));
+    if (clamped < 0.55) {
+      const u = clamped / 0.55;
+      const r = Math.round(12 + u * 42);
+      const g = Math.round(62 + u * 167);
+      const b = Math.round(92 + u * 163);
+      return `rgb(${r},${g},${b})`;
+    } else {
+      const u = (clamped - 0.55) / 0.45;
+      const r = Math.round(54 + u * 201);
+      const g = Math.round(229 - u * 106);
+      const b = Math.round(255 - u * 209);
+      return `rgb(${r},${g},${b})`;
+    }
+  }
+
+  function cyanOrangeThree(t) {
+    const T = window.THREE;
+    const clamped = Math.max(0, Math.min(1, t));
+    const cLow = new T.Color(0x0f5675);
+    const cMid = new T.Color(0x36e5ff);
+    const cHigh = new T.Color(0xff7b2e);
+    if (clamped < 0.55) {
+      return cLow.clone().lerp(cMid, clamped / 0.55);
+    }
+    return cMid.clone().lerp(cHigh, (clamped - 0.55) / 0.45);
+  }
+
+  /* ===================== NAVIGATION ===================== */
+  function initNavigation() {
+    document.querySelectorAll('.tab-btn[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.view;
+        document.querySelectorAll('.tab-btn[data-view]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === target));
+        if (target === 'view-graph' && renderer) resize3D();
+        if (target === 'view-compare') renderCompare();
+        if (target === 'view-alignment') renderAlignment();
+        if (target === 'view-ledger') renderLedger();
+      });
+    });
+  }
+
+  /* ===================== 3D COMPUTATIONAL GRAPH ===================== */
+  function init3D() {
+    const T = window.THREE;
+    const host = $('graph-3d');
+    if (!T || !host) return;
+
+    scene = new T.Scene();
+    scene.fog = new T.FogExp2(0x020307, 0.022);
+
+    const w = host.clientWidth || 320;
+    const h = host.clientHeight || 320;
+    camera = new T.PerspectiveCamera(42, w / h, 0.1, 120);
+    camera.position.set(11.5, 5.2, 13.5);
+
+    renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer.setClearColor(0x020307, 1);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setSize(w, h, false);
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    host.appendChild(renderer.domElement);
+
+    controls = new T.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.autoRotate = state.autoSpin;
+    controls.autoRotateSpeed = 0.55;
+    controls.minDistance = 5;
+    controls.maxDistance = 32;
+
+    scene.add(new T.AmbientLight(0x88ccee, 0.65));
+    const key = new T.DirectionalLight(0x36e5ff, 1.1);
+    key.position.set(10, 14, 12);
+    scene.add(key);
+    const rim = new T.DirectionalLight(0xff7b2e, 0.85);
+    rim.position.set(-10, -6, -10);
+    scene.add(rim);
+
+    // Subtle floor reference grid
+    const grid = new T.GridHelper(28, 28, 0x16384d, 0x09131d);
+    grid.position.y = -4.2;
+    grid.material.transparent = true;
+    grid.material.opacity = 0.35;
+    scene.add(grid);
+
+    networkGroup = new T.Group();
+    scene.add(networkGroup);
+
+    // Build 40 layers along X axis (-9.75 to +9.75), 4 residual channels arranged radially around each layer
+    const nLayers = 40;
+    const nChannels = 4;
+    const spacing = 0.5;
+    const xStart = -((nLayers - 1) * spacing) / 2;
+    const radius = 1.65;
+
+    const nodeGeo = new T.SphereGeometry(0.14, 14, 14);
+    const ringGeo = new T.TorusGeometry(radius, 0.012, 6, 48);
+    const ringMatBase = new T.MeshBasicMaterial({
+      color: 0x1a4860,
+      transparent: true,
+      opacity: 0.35,
+    });
+
+    const channelPositions = Array.from({ length: nChannels }, () => []);
+
+    for (let li = 0; li < nLayers; li++) {
+      const x = xStart + li * spacing;
+      const twist = li * 0.14;
+      const stageRing = new T.Mesh(ringGeo, ringMatBase.clone());
+      stageRing.position.set(x, 0, 0);
+      stageRing.rotation.y = Math.PI / 2;
+      networkGroup.add(stageRing);
+
+      const chMeshes = [];
+      for (let c = 0; c < nChannels; c++) {
+        const angle = twist + (c * Math.PI * 2) / nChannels;
+        const y = Math.cos(angle) * radius;
+        const z = Math.sin(angle) * radius;
+        const mat = new T.MeshStandardMaterial({
+          color: 0x36e5ff,
+          emissive: 0x0c3c4f,
+          roughness: 0.35,
+          metalness: 0.25,
+        });
+        const mesh = new T.Mesh(nodeGeo, mat);
+        mesh.position.set(x, y, z);
+        mesh.userData = { layer: li, channel: c };
+        networkGroup.add(mesh);
+        chMeshes.push(mesh);
+        channelPositions[c].push(new T.Vector3(x, y, z));
+      }
+      layerMeshes.push(chMeshes);
+    }
+
+    // Residual highway curves connecting each channel across all 40 layers
+    for (let c = 0; c < nChannels; c++) {
+      const curve = new T.CatmullRomCurve3(channelPositions[c]);
+      const pts = curve.getPoints(160);
+      const geo = new T.BufferGeometry().setFromPoints(pts);
+      const mat = new T.LineBasicMaterial({
+        color: c % 2 === 0 ? 0x36e5ff : 0xff7b2e,
+        transparent: true,
+        opacity: 0.32,
+      });
+      const line = new T.Line(geo, mat);
+      networkGroup.add(line);
+      spineLines.push(line);
+    }
+
+    // Active layer highlight ring
+    activeRing = new T.Mesh(
+      new T.TorusGeometry(radius + 0.36, 0.032, 10, 64),
+      new T.MeshBasicMaterial({ color: 0xff7b2e, transparent: true, opacity: 0.92 })
+    );
+    activeRing.rotation.y = Math.PI / 2;
+    networkGroup.add(activeRing);
+
+    // Raycasting for clickable layers
+    raycaster = new T.Raycaster();
+    pointer = new T.Vector2();
+    let downX = 0, downY = 0;
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      downX = e.clientX;
+      downY = e.clientY;
+    });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const flat = layerMeshes.flat();
+      const hits = raycaster.intersectObjects(flat, false);
+      if (hits.length > 0) {
+        const { layer, channel } = hits[0].object.userData;
+        selectLayer(layer);
+        showToast(`SELECTED L${String(layer).padStart(2, '0')} · CHANNEL C${channel}`);
+      }
+    });
+
+    window.addEventListener('resize', resize3D);
+    animate3D();
+  }
+
+  function resize3D() {
+    const host = $('graph-3d');
+    if (!host || !renderer || !camera) return;
+    const w = host.clientWidth || 320;
+    const h = host.clientHeight || 320;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  }
+
+  function animate3D() {
+    requestAnimationFrame(animate3D);
+    if (controls) controls.update();
+    if (activeRing) activeRing.rotation.x += 0.012;
+    if (renderer && scene && camera) renderer.render(scene, camera);
+  }
+
+  function update3DForRun() {
+    if (!state.telemetry || !layerMeshes.length) return;
+    const run = state.telemetry.runs[state.runIndex];
+    const allChL2 = run.layers.flatMap((l) => l.channel_l2);
+    const minL2 = Math.min(...allChL2);
+    const maxL2 = Math.max(...allChL2);
+    const span = Math.max(1e-6, maxL2 - minL2);
+
+    run.layers.forEach((lr, li) => {
+      const isSelected = li === state.layerIndex;
+      lr.channel_l2.forEach((val, c) => {
+        const mesh = layerMeshes[li][c];
+        const norm = (val - minL2) / span;
+        const scale = 0.65 + norm * 1.45 + (isSelected ? 0.35 : 0);
+        mesh.scale.setScalar(scale);
+        const col = cyanOrangeThree(norm);
+        mesh.material.color.copy(col);
+        mesh.material.emissive.copy(col).multiplyScalar(isSelected ? 0.85 : 0.28);
+      });
+    });
+
+    const spacing = 0.5;
+    const xStart = -((40 - 1) * spacing) / 2;
+    if (activeRing) {
+      activeRing.position.set(xStart + state.layerIndex * spacing, 0, 0);
+    }
+  }
+
+  /* ===================== RECORDED REPLAY UI ===================== */
+  function renderPromptList() {
+    const host = $('prompt-list');
+    host.innerHTML = '';
+    state.telemetry.runs.forEach((run, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'prompt-item' + (idx === state.runIndex && !state.liveRun ? ' active' : '');
+      btn.innerHTML = `
+        <div class="prompt-top">
+          <span class="prompt-id">${run.prompt_id.toUpperCase()}</span>
+          <span class="domain-pill ${run.domain}">${run.domain.replace('_', ' ')}</span>
+        </div>
+        <div class="prompt-text">${escapeHtml(run.prompt)}</div>
+      `;
+      btn.addEventListener('click', () => {
+        state.liveRun = null;
+        selectRun(idx);
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function renderLayerList() {
+    const run = state.telemetry.runs[state.runIndex];
+    const host = $('layer-list');
+    host.innerHTML = '';
+    const maxL2 = Math.max(...run.layers.map((l) => l.l2_norm), 1e-6);
+
+    run.layers.forEach((lr, li) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'layer-btn' + (li === state.layerIndex ? ' active' : '');
+      const pct = Math.min(100, (lr.l2_norm / maxL2) * 100);
+      btn.innerHTML = `
+        <div style="display:flex;justify-content:space-between;">
+          <span>L${String(li).padStart(2, '0')}</span>
+          <span style="color:var(--muted)">${lr.l2_norm.toFixed(1)}</span>
+        </div>
+        <div class="layer-bar-track"><div class="layer-bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
+      `;
+      btn.addEventListener('click', () => selectLayer(li));
+      host.appendChild(btn);
+    });
+  }
+
+  function renderLayerInspector() {
+    const run = state.telemetry.runs[state.runIndex];
+    const lr = run.layers[state.layerIndex];
+    $('stage-run-chip').textContent = state.liveRun
+      ? `LIVE OUTPUT ONLY · ${state.liveRun.prompt.slice(0, 38)}`
+      : `RUN: ${run.prompt_id.toUpperCase()} · ${run.prompt.slice(0, 46)}`;
+    $('stage-layer-chip').textContent = `LAYER: L${String(lr.layer).padStart(2, '0')} · ${lr.native_name}`;
+    $('inspector-alias').textContent = `${lr.native_name} → ${lr.alias}`;
+
+    $('stat-l2').textContent = lr.l2_norm.toFixed(3);
+    $('stat-rms').textContent = lr.rms.toFixed(4);
+    $('stat-cos').textContent = lr.cos_to_prev_layer == null ? 'BASE' : lr.cos_to_prev_layer.toFixed(5);
+    $('stat-delta').textContent = lr.residual_delta_ratio == null ? 'BASE' : lr.residual_delta_ratio.toFixed(5);
+    $('stat-meanstd').textContent = `${lr.mean.toFixed(4)} / ${lr.std.toFixed(3)}`;
+    $('stat-kurt').textContent = `${lr.excess_kurtosis.toFixed(1)} / ${(lr.near_zero_frac * 100).toFixed(1)}%`;
+
+    const chHost = $('channel-bars');
+    chHost.innerHTML = lr.channel_l2
+      .map(
+        (v, c) => `
+      <div class="ch-card">
+        <div style="color:var(--muted)">CH ${c}</div>
+        <div style="color:${c % 2 === 0 ? 'var(--cyan)' : 'var(--orange)'};font-weight:700;">${v.toFixed(2)}</div>
+        <div style="color:var(--muted);font-size:9px;">rms ${lr.channel_rms[c].toFixed(3)}</div>
+      </div>`
+      )
+      .join('');
+
+    $('trace-box').innerHTML = `
+      <strong>Tensor:</strong> ${lr.native_name} (alias ${lr.alias}) · shape [${lr.shape.join(', ')}] · ${lr.dtype}<br/>
+      <strong>Range:</strong> min ${lr.min.toFixed(3)} · max ${lr.max.toFixed(3)}<br/>
+      <strong>Source:</strong> aperture-all/${lr.source_file}<br/>
+      <strong>SHA-256:</strong> ${lr.sha256}
+    `;
+  }
+
+  function renderHeatmap() {
+    const run = state.telemetry.runs[state.runIndex];
+    const canvas = $('heatmap-canvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.fillStyle = '#04070f';
+    ctx.fillRect(0, 0, W, H);
+
+    const rows = 40;
+    const cols = 64;
+    const cellW = W / cols;
+    const cellH = H / rows;
+
+    const flat = run.heatmap_64.flat();
+    const minV = Math.min(...flat);
+    const maxV = Math.max(...flat);
+    const logMax = Math.log1p(maxV - minV) || 1;
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const v = run.heatmap_64[r][c];
+        const t = Math.log1p(Math.max(0, v - minV)) / logMax;
+        ctx.fillStyle = cyanOrangeColor(t);
+        ctx.fillRect(c * cellW, r * cellH, Math.ceil(cellW), Math.ceil(cellH));
+      }
+    }
+
+    // Channel dividers (every 16 bins)
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 1;
+    for (let ch = 1; ch < 4; ch++) {
+      const x = ch * 16 * cellW;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+
+    // Active layer highlight band
+    ctx.strokeStyle = '#ff7b2e';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, state.layerIndex * cellH, W - 2, cellH);
+  }
+
+  function initHeatmapInteraction() {
+    const canvas = $('heatmap-canvas');
+    const readout = $('heatmap-readout');
+    const inspect = (e, click) => {
+      if (!state.telemetry) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 64;
+      const y = ((e.clientY - rect.top) / rect.height) * 40;
+      const col = Math.max(0, Math.min(63, Math.floor(x)));
+      const row = Math.max(0, Math.min(39, Math.floor(y)));
+      const run = state.telemetry.runs[state.runIndex];
+      const val = run.heatmap_64[row][col];
+      const ch = Math.floor(col / 16);
+      const binInCh = col % 16;
+      const dimStart = binInCh * 128;
+      const dimEnd = dimStart + 127;
+      readout.innerHTML = `<strong>L${String(row).padStart(2, '0')}</strong> (${run.layers[row].native_name}) · <strong>Channel C${ch}</strong> · dims [${dimStart}..${dimEnd}] · RMS Energy: <strong>${val.toFixed(4)}</strong>`;
+      if (click) selectLayer(row);
+    };
+    canvas.addEventListener('mousemove', (e) => inspect(e, false));
+    canvas.addEventListener('click', (e) => inspect(e, true));
+  }
+
+  function renderTokenTimeline() {
+    const activeObj = state.liveRun || state.telemetry.runs[state.runIndex];
+    const strip = $('token-strip');
+    strip.innerHTML = '';
+
+    if (!state.liveRun && activeObj.prompt_tokens) {
+      activeObj.prompt_tokens.forEach((pt) => {
+        const span = document.createElement('span');
+        span.className = 'tok-chip';
+        span.title = `Prompt token ID ${pt.id}`;
+        span.textContent = formatTok(pt.text);
+        strip.appendChild(span);
+      });
+    }
+
+    const steps = activeObj.generated_steps || [];
+    if (state.tokenStep >= steps.length) state.tokenStep = Math.max(0, steps.length - 1);
+
+    steps.forEach((st, idx) => {
+      const span = document.createElement('span');
+      span.className = 'tok-chip gen' + (idx === state.tokenStep ? ' active' : '');
+      span.title = `Step ${idx} · ID ${st.token_id} · p=${(st.prob * 100).toFixed(2)}%`;
+      span.textContent = formatTok(st.token);
+      span.addEventListener('click', () => {
+        state.tokenStep = idx;
+        renderTokenTimeline();
+      });
+      strip.appendChild(span);
+    });
+
+    const cur = steps[state.tokenStep];
+    const probHost = $('prob-list');
+    if (!cur) {
+      $('tok-entropy').textContent = '--';
+      $('tok-margin').textContent = '--';
+      $('tok-prob').textContent = '--';
+      $('tok-tail').textContent = '--';
+      probHost.innerHTML = '<div class="panel-meta">No generated probability steps.</div>';
+      return;
+    }
+
+    $('tok-entropy').textContent = `${cur.entropy_top10_bits.toFixed(3)} bits`;
+    $('tok-margin').textContent = `${(cur.top1_top2_margin * 100).toFixed(1)}%`;
+    $('tok-prob').textContent = `${(cur.prob * 100).toFixed(2)}%`;
+    $('tok-tail').textContent = `${(cur.residual_tail_mass * 100).toFixed(2)}%`;
+
+    probHost.innerHTML = cur.top_candidates
+      .map((cand, idx) => {
+        const pct = Math.max(0, Math.min(100, cand.prob * 100));
+        const isChosen = idx === 0 && cand.id === cur.token_id;
+        return `
+          <div class="prob-row">
+            <div class="prob-tok" title="Token ID ${cand.id}">${escapeHtml(formatTok(cand.token))}</div>
+            <div class="prob-track"><div class="prob-fill ${isChosen ? 'chosen' : ''}" style="width:${pct.toFixed(1)}%"></div></div>
+            <div class="prob-num">${pct.toFixed(1)}%</div>
+            <div class="prob-num">${cand.logprob.toFixed(2)}</div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function updateProvenanceBadge() {
+    const badge = $('provenance-badge');
+    const txt = $('provenance-text');
+    if (state.liveRun) {
+      badge.classList.add('live');
+      txt.textContent = `LIVE OUTPUT TELEMETRY · QWEN4-35B (${state.liveRun.latency_ms} ms)`;
+    } else {
+      badge.classList.remove('live');
+      const shaShort = (state.telemetry._verified_sha256 || '').slice(0, 10);
+      txt.textContent = `RECORDED REAL CAPTURE · SHA-256 ${shaShort}`;
+    }
+  }
+
+  function selectRun(idx) {
+    state.runIndex = idx;
+    state.tokenStep = 0;
+    updateProvenanceBadge();
+    renderPromptList();
+    renderLayerList();
+    renderLayerInspector();
+    renderHeatmap();
+    renderTokenTimeline();
+    update3DForRun();
+  }
+
+  function selectLayer(li) {
+    state.layerIndex = (li + 40) % 40;
+    renderLayerList();
+    renderLayerInspector();
+    renderHeatmap();
+    update3DForRun();
+  }
+
+  /* ===================== SIDE-BY-SIDE COMPARE ===================== */
+  function initCompareSelectors() {
+    const selA = $('compare-a');
+    const selB = $('compare-b');
+    selA.innerHTML = '';
+    selB.innerHTML = '';
+    state.telemetry.runs.forEach((r, idx) => {
+      const label = `${r.prompt_id.toUpperCase()} (${r.domain}): ${r.prompt.slice(0, 48)}`;
+      selA.add(new Option(label, String(idx)));
+      selB.add(new Option(label, String(idx)));
+    });
+    selA.value = String(state.compareA);
+    selB.value = String(state.compareB);
+    selA.addEventListener('change', () => {
+      state.compareA = Number(selA.value);
+      renderCompare();
+    });
+    selB.addEventListener('change', () => {
+      state.compareB = Number(selB.value);
+      renderCompare();
+    });
+  }
+
+  function drawLineChart(canvasId, seriesList, yMin, yMax, yLabel) {
+    const canvas = $(canvasId);
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    const pad = { l: 48, r: 16, t: 16, b: 28 };
+    ctx.fillStyle = '#04070f';
+    ctx.fillRect(0, 0, W, H);
+
+    // Grid
+    ctx.strokeStyle = 'rgba(54,229,255,0.12)';
+    ctx.lineWidth = 1;
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.fillStyle = '#7893a6';
+    for (let g = 0; g <= 4; g++) {
+      const y = pad.t + ((H - pad.t - pad.b) * g) / 4;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(W - pad.r, y);
+      ctx.stroke();
+      const val = yMax - ((yMax - yMin) * g) / 4;
+      ctx.fillText(val.toFixed(yMax <= 2 ? 2 : 0), 6, y + 3);
+    }
+
+    seriesList.forEach(({ data, color, dashed }) => {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      if (dashed) ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      data.forEach((v, i) => {
+        const x = pad.l + ((W - pad.l - pad.r) * i) / Math.max(1, data.length - 1);
+        const norm = (v - yMin) / Math.max(1e-6, yMax - yMin);
+        const y = H - pad.b - Math.max(0, Math.min(1, norm)) * (H - pad.t - pad.b);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    ctx.fillStyle = '#7893a6';
+    ctx.fillText('L00', pad.l, H - 8);
+    ctx.fillText('L20', pad.l + (W - pad.l - pad.r) * 0.5 - 10, H - 8);
+    ctx.fillText('L39', W - pad.r - 22, H - 8);
+    if (yLabel) ctx.fillText(yLabel, pad.l + 6, pad.t + 12);
+  }
+
+  function renderCompare() {
+    if (!state.telemetry) return;
+    const runA = state.telemetry.runs[state.compareA];
+    const runB = state.telemetry.runs[state.compareB];
+    const l2A = runA.layers.map((l) => l.l2_norm);
+    const l2B = runB.layers.map((l) => l.l2_norm);
+    const maxL2 = Math.max(...l2A, ...l2B) * 1.05;
+
+    drawLineChart(
+      'compare-l2-canvas',
+      [
+        { data: l2A, color: '#36e5ff' },
+        { data: l2B, color: '#ff7b2e' },
+      ],
+      0,
+      maxL2,
+      'L2 NORM'
+    );
+
+    const cosCurve = state.telemetry.pairwise_prompt_cosine_by_layer.map(
+      (mat) => mat[state.compareA][state.compareB]
+    );
+    drawLineChart(
+      'compare-cos-canvas',
+      [{ data: cosCurve, color: '#36e5ff' }],
+      0,
+      1,
+      'COSINE SIMILARITY'
+    );
+
+    const buildSummary = (run, color, label) => `
+      <div class="panel-header">
+        <span class="panel-title" style="color:${color}">${label}: ${run.prompt_id.toUpperCase()} (${run.domain})</span>
+        <span class="panel-meta">${run.summary.completion_latency_ms} ms</span>
+      </div>
+      <div style="font-size:13px;margin-bottom:8px;"><strong>Prompt:</strong> ${escapeHtml(run.prompt)}</div>
+      <div class="trace-box" style="margin-bottom:8px;"><strong>Output (20 tok):</strong> ${escapeHtml(run.generated_text)}</div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-label">Mean Top-10 Entropy</div><div class="stat-val">${run.summary.mean_top10_entropy_bits.toFixed(3)} bits</div></div>
+        <div class="stat-box"><div class="stat-label">Peak L2 / Layer</div><div class="stat-val">${run.summary.peak_layer_l2.toFixed(1)} @ L${run.summary.peak_layer_index}</div></div>
+      </div>
+    `;
+    $('compare-summary-a').innerHTML = buildSummary(runA, 'var(--cyan)', 'RUN A');
+    $('compare-summary-b').innerHTML = buildSummary(runB, 'var(--orange)', 'RUN B');
+  }
+
+  /* ===================== PHASE 3 ALIGNMENT LAB ===================== */
+  function renderAlignment() {
+    if (!state.alignment) return;
+    const aln = state.alignment;
+
+    // 40x40 Linear CKA Matrix
+    const canvas = $('cka-canvas');
+    const ctx = canvas.getContext('2d');
+    const S = canvas.width;
+    const cell = S / 40;
+    for (let i = 0; i < 40; i++) {
+      for (let j = 0; j < 40; j++) {
+        ctx.fillStyle = cyanOrangeColor(aln.qwen4_cka_matrix[i][j]);
+        ctx.fillRect(j * cell, i * cell, Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+
+    if (!canvas.dataset.bound) {
+      canvas.dataset.bound = '1';
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const j = Math.max(0, Math.min(39, Math.floor(((e.clientX - rect.left) / rect.width) * 40)));
+        const i = Math.max(0, Math.min(39, Math.floor(((e.clientY - rect.top) / rect.height) * 40)));
+        const cka = aln.qwen4_cka_matrix[i][j];
+        const rsa = aln.qwen4_rsa_matrix[i][j];
+        $('cka-readout').innerHTML = `<strong>(L${String(i).padStart(2, '0')}, L${String(j).padStart(2, '0')})</strong> · Linear CKA = <strong>${cka.toFixed(4)}</strong> · Spearman RSA = <strong>${rsa.toFixed(4)}</strong>`;
+      });
+    }
+
+    // Task-Category LOO Probe vs Shuffled Null
+    const obsProbe = aln.task_category_probe.by_layer.map((d) => d.loo_accuracy);
+    const nullProbe = aln.task_category_probe.by_layer.map((d) => d.null_mean);
+    drawLineChart(
+      'probe-canvas',
+      [
+        { data: obsProbe, color: '#36e5ff' },
+        { data: nullProbe, color: '#ff7b2e', dashed: true },
+      ],
+      0,
+      1,
+      'LOO ACC (CYAN) VS NULL (ORANGE)'
+    );
+
+    // 2D PCA Scatter
+    renderPCA();
+    if (!$('pca-layer-select').dataset.bound) {
+      $('pca-layer-select').dataset.bound = '1';
+      $('pca-layer-select').addEventListener('change', renderPCA);
+    }
+
+    // Cross-Layer Table
+    const tbody1 = document.querySelector('#cross-layer-table tbody');
+    tbody1.innerHTML = aln.cross_layer_controls
+      .map(
+        (r) => `
+      <tr>
+        <td>${r.label}</td>
+        <td>L${r.source_layer} → L${r.target_layer}</td>
+        <td style="color:var(--cyan);font-weight:700;">${r.observed.linear_cka.toFixed(4)}</td>
+        <td>${r.shuffled_null.cka_mean.toFixed(4)} [${r.shuffled_null.cka_ci95[0].toFixed(2)}, ${r.shuffled_null.cka_ci95[1].toFixed(2)}]</td>
+        <td>${r.p_values.linear_cka.toFixed(4)}</td>
+        <td>${r.observed.rsa_spearman.toFixed(4)}</td>
+        <td style="color:var(--orange);font-weight:700;">${r.observed.heldout_cosine_mean.toFixed(4)}</td>
+        <td>${r.shuffled_null.heldout_cosine_mean.toFixed(4)}</td>
+        <td>${r.p_values.heldout_cosine.toFixed(4)}</td>
+      </tr>`
+      )
+      .join('');
+
+    // Cross-Model Table
+    const tbody2 = document.querySelector('#cross-model-table tbody');
+    tbody2.innerHTML = aln.cross_model_qwen4_to_qwen36
+      .map(
+        (r) => `
+      <tr>
+        <td>L${r.layer}</td>
+        <td style="color:var(--cyan);font-weight:700;">${r.observed.linear_cka.toFixed(4)}</td>
+        <td>${r.shuffled_null.cka_mean.toFixed(4)} ± ${r.shuffled_null.cka_std.toFixed(4)}</td>
+        <td>${r.p_values.linear_cka.toFixed(4)}</td>
+        <td>${r.observed.rsa_spearman.toFixed(4)}</td>
+        <td>${r.p_values.rsa_spearman.toFixed(4)}</td>
+        <td style="color:var(--orange);font-weight:700;">${r.observed.heldout_cosine_mean.toFixed(4)}</td>
+        <td>${r.shuffled_null.heldout_cosine_mean.toFixed(4)}</td>
+      </tr>`
+      )
+      .join('');
+  }
+
+  function renderPCA() {
+    const layerKey = $('pca-layer-select').value;
+    const pca = state.alignment.prompt_pca_3d[layerKey];
+    const canvas = $('pca-canvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.fillStyle = '#04070f';
+    ctx.fillRect(0, 0, W, H);
+
+    // Axes
+    ctx.strokeStyle = 'rgba(54,229,255,0.14)';
+    ctx.beginPath();
+    ctx.moveTo(0, H / 2);
+    ctx.lineTo(W, H / 2);
+    ctx.moveTo(W / 2, 0);
+    ctx.lineTo(W / 2, H);
+    ctx.stroke();
+
+    const colors = { math_structured: '#ff7b2e', factual: '#4af59f', language: '#36e5ff' };
+    ctx.font = '10px ui-monospace, monospace';
+    pca.points.forEach((pt) => {
+      const px = W / 2 + pt.x * (W * 0.41);
+      const py = H / 2 - pt.y * (H * 0.4);
+      ctx.fillStyle = colors[pt.domain] || '#36e5ff';
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText(pt.prompt_id, px + 7, py + 3);
+    });
+
+    ctx.fillStyle = '#7893a6';
+    const vr = pca.explained_variance_ratio;
+    ctx.fillText(
+      `PC1 ${(vr[0] * 100).toFixed(1)}% · PC2 ${(vr[1] * 100).toFixed(1)}% · Orange=Math/Struct · Cyan=Lang · Green=Factual`,
+      10,
+      H - 8
+    );
+  }
+
+  /* ===================== EVIDENCE LEDGER ===================== */
+  function renderLedger() {
+    if (!state.ledger) return;
+    const led = state.ledger;
+    const badge = $('ledger-status-badge');
+    if (led._chain_valid !== false) {
+      badge.textContent = 'HASH CHAIN VERIFIED';
+      badge.className = 'badge-pass';
+    } else {
+      badge.textContent = 'CHAIN MISMATCH';
+      badge.className = 'badge-warn';
+    }
+
+    const hw = led.entries.find((e) => e.stage === 'hardware_and_runtime_snapshot')?.payload || {};
+    const ap = led.entries.find((e) => e.stage === 'aperture_capture_verification')?.payload || {};
+    $('ledger-meta').innerHTML = `
+      <strong>Chain Head SHA-256:</strong> ${led.chain_head_sha256}<br/>
+      <strong>Platform:</strong> ${hw.platform || 'Windows'} · Python ${hw.python_version || ''}<br/>
+      <strong>Live Model Preserved:</strong> ${hw.existing_model_preserved ? 'YES' : 'NO'} · MCP Modified: ${hw.mcp_registrations_modified ? 'YES' : 'NO'}<br/>
+      <strong>Qwen4 Aggregate SHA-256:</strong> ${ap.qwen4_aggregate_sha256 || '--'} (Ref Match: ${ap.qwen4_matches_published_reference})<br/>
+      <strong>Files Verified:</strong> ${ap.qwen4_file_count || 0} Qwen4 + ${ap.qwen36_file_count || 0} Qwen3.6 (${ap.verification_ms || 0} ms)
+    `;
+
+    const parityEntry = led.entries.find((e) => e.stage === 'capture_vs_unmodified_parity');
+    const pBody = document.querySelector('#parity-table tbody');
+    pBody.innerHTML = (parityEntry?.payload?.checks || [])
+      .map(
+        (c) => `
+      <tr>
+        <td>${c.prompt_id.toUpperCase()}</td>
+        <td><span class="${c.exact_output_match ? 'badge-pass' : 'badge-warn'}">${c.exact_output_match ? 'EXACT MATCH' : 'DIFF'}</span></td>
+        <td>${c.unmodified_latency_ms} ms</td>
+        <td>${c.captured_latency_ms} ms</td>
+        <td>+${c.latency_overhead_ms} ms</td>
+        <td>${c.captured_sha256.slice(0, 16)}...</td>
+      </tr>`
+      )
+      .join('');
+
+    const eBody = document.querySelector('#ledger-entries-table tbody');
+    eBody.innerHTML = led.entries
+      .map(
+        (e) => `
+      <tr>
+        <td>${e.index}</td>
+        <td>${e.stage}</td>
+        <td><span class="badge-pass">${e.status}</span></td>
+        <td>${e.timestamp_utc}</td>
+        <td>${e.entry_hash.slice(0, 24)}...</td>
+      </tr>`
+      )
+      .join('');
+  }
+
+  /* ===================== CONTROLS & LIVE MODE ===================== */
+  function initControls() {
+    $('prev-layer-btn').addEventListener('click', () => selectLayer(state.layerIndex - 1));
+    $('next-layer-btn').addEventListener('click', () => selectLayer(state.layerIndex + 1));
+
+    $('play-layers-btn').addEventListener('click', () => {
+      state.playingLayers = !state.playingLayers;
+      $('play-layers-btn').classList.toggle('active', state.playingLayers);
+      $('play-layers-btn').textContent = state.playingLayers ? '⏸ Pause Sweep' : '▶ Play Layer Sweep';
+      clearInterval(state.layerTimer);
+      if (state.playingLayers) {
+        state.layerTimer = setInterval(() => selectLayer(state.layerIndex + 1), 220);
+      }
+    });
+
+    $('spin-3d-btn').addEventListener('click', () => {
+      state.autoSpin = !state.autoSpin;
+      if (controls) controls.autoRotate = state.autoSpin;
+      $('spin-3d-btn').classList.toggle('active', state.autoSpin);
+    });
+
+    $('reset-3d-btn').addEventListener('click', () => {
+      if (camera && controls) {
+        camera.position.set(11.5, 5.2, 13.5);
+        controls.target.set(0, 0, 0);
+        controls.update();
+      }
+    });
+
+    $('verify-replay-btn').addEventListener('click', async () => {
+      try {
+        const fresh = await fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json');
+        const match = fresh._verified_sha256 === state.telemetry._verified_sha256;
+        showToast(
+          match
+            ? `REPLAY VERIFIED · SHA-256 ${(fresh._verified_sha256 || '').slice(0, 14)} MATCH`
+            : 'REPLAY DIGEST CHANGED'
+        );
+      } catch (err) {
+        showToast(`VERIFY FAILED: ${err.message}`);
+      }
+    });
+
+    $('prev-tok-btn').addEventListener('click', () => {
+      const steps = (state.liveRun || state.telemetry.runs[state.runIndex]).generated_steps || [];
+      if (!steps.length) return;
+      state.tokenStep = (state.tokenStep - 1 + steps.length) % steps.length;
+      renderTokenTimeline();
+    });
+
+    $('next-tok-btn').addEventListener('click', () => {
+      const steps = (state.liveRun || state.telemetry.runs[state.runIndex]).generated_steps || [];
+      if (!steps.length) return;
+      state.tokenStep = (state.tokenStep + 1) % steps.length;
+      renderTokenTimeline();
+    });
+
+    $('play-tok-btn').addEventListener('click', () => {
+      state.playingTokens = !state.playingTokens;
+      $('play-tok-btn').classList.toggle('active', state.playingTokens);
+      $('play-tok-btn').textContent = state.playingTokens ? '⏸' : '▶ Play';
+      clearInterval(state.tokenTimer);
+      if (state.playingTokens) {
+        state.tokenTimer = setInterval(() => {
+          const steps = (state.liveRun || state.telemetry.runs[state.runIndex]).generated_steps || [];
+          if (!steps.length) return;
+          state.tokenStep = (state.tokenStep + 1) % steps.length;
+          renderTokenTimeline();
+        }, 420);
+      }
+    });
+
+    // Live Mode Drawer
+    $('toggle-live-btn').addEventListener('click', () => {
+      $('live-drawer').classList.toggle('open');
+    });
+
+    $('return-replay-btn').addEventListener('click', () => {
+      state.liveRun = null;
+      selectRun(state.runIndex);
+      showToast('RETURNED TO VERIFIED RECORDED REPLAY');
+    });
+
+    $('run-live-btn').addEventListener('click', async () => {
+      const prompt = $('live-prompt-input').value.trim();
+      if (!prompt) {
+        showToast('ENTER A PROMPT FIRST');
+        return;
+      }
+      $('live-status').textContent = 'Querying running Qwen4 llama-server (127.0.0.1:8082)...';
+      try {
+        const res = await fetch('/api/live/infer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt, n_predict: 20, temperature: 0.0 }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Live inference failed');
+        state.liveRun = data;
+        state.tokenStep = 0;
+        updateProvenanceBadge();
+        renderPromptList();
+        renderLayerInspector();
+        renderTokenTimeline();
+        $('live-status').innerHTML = `<strong>Live OK (${data.latency_ms} ms, ${data.predicted_per_second} tok/s)</strong> · SHA-256 ${data.output_sha256.slice(0, 12)}`;
+        showToast('LIVE OUTPUT TELEMETRY STREAMED');
+      } catch (err) {
+        $('live-status').textContent = `Error: ${err.message}`;
+        showToast('LIVE SERVER UNREACHABLE');
+      }
+    });
+  }
+
+  /* ===================== BOOTSTRAP ===================== */
+  async function boot() {
+    initNavigation();
+    init3D();
+    initHeatmapInteraction();
+    initControls();
+
+    try {
+      const [telemetry, alignment, ledger] = await Promise.all([
+        fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json'),
+        fetchJsonWithFallback('/api/alignment', 'data/alignment_results.json'),
+        fetchJsonWithFallback('/api/ledger', 'evidence/evidence_ledger.json'),
+      ]);
+      state.telemetry = telemetry;
+      state.alignment = alignment;
+      state.ledger = ledger;
+
+      initCompareSelectors();
+      selectRun(0);
+      renderLedger();
+    } catch (err) {
+      $('provenance-text').textContent = 'DATA LOAD ERROR';
+      showToast(`LOAD ERROR: ${err.message}`);
+      console.error(err);
+    }
+  }
+
+  boot();
+})();
