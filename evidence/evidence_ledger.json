@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.evidence_ledger.v0.1.0",
   "project": "CORTEX \u2014 Artificial Cognition v0.1.0",
-  "chain_head_sha256": "e3bc6796477b64504cad10e02ba67cfe630a6f779ed3d49cc13c3ac4e8491f16",
+  "chain_head_sha256": "1fc27162b4f59ed8813782c3e0ca6b696ced5dc1a97443b7901515c19cbf0c19",
   "entries": [
     {
       "index": 0,
@@ -137,6 +137,27 @@
         "compute_ms": 16569.67
       },
       "entry_hash": "e3bc6796477b64504cad10e02ba67cfe630a6f779ed3d49cc13c3ac4e8491f16"
+    },
+    {
+      "index": 5,
+      "timestamp_utc": "2026-12-09T18:31:28.842193+00:00",
+      "stage": "probing_v020_n120_pass",
+      "status": "PASS",
+      "prev_hash": "e3bc6796477b64504cad10e02ba67cfe630a6f779ed3d49cc13c3ac4e8491f16",
+      "payload": {
+        "file": "data/probing_v020.json",
+        "sha256": "e2ebb3124bc2d88ee2b0f307dee024facaae6fdfa80bfdb223a179964200f293",
+        "n_prompts": 120,
+        "verified_npy_files": 4800,
+        "aperture_n120_aggregate_sha256": "8eb5f6d63436618bebee48fbedcfab7d5cee9c5a941cb62e33b48efaca01fd97",
+        "peak_6way_domain_probe_accuracy": 0.9667,
+        "peak_6way_domain_probe_layer": 17,
+        "peak_6way_domain_probe_p": 0.00498,
+        "sae_l20_heldout_r2": 0.0552,
+        "sae_l39_heldout_r2": 0.0932,
+        "compute_ms": 73561.44
+      },
+      "entry_hash": "1fc27162b4f59ed8813782c3e0ca6b696ced5dc1a97443b7901515c19cbf0c19"
     }
   ]
 }

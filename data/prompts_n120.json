@@ -1,0 +1,482 @@
+[
+  {
+    "prompt_id": "n001",
+    "prompt": "What is 17 times 6?"
+  },
+  {
+    "prompt_id": "n002",
+    "prompt": "What is 23 times 7?"
+  },
+  {
+    "prompt_id": "n003",
+    "prompt": "Compute 144 divided by 12."
+  },
+  {
+    "prompt_id": "n004",
+    "prompt": "Convert 90 minutes to hours."
+  },
+  {
+    "prompt_id": "n005",
+    "prompt": "What is 15 percent of 200?"
+  },
+  {
+    "prompt_id": "n006",
+    "prompt": "Add 384 and 519."
+  },
+  {
+    "prompt_id": "n007",
+    "prompt": "Subtract 78 from 205."
+  },
+  {
+    "prompt_id": "n008",
+    "prompt": "What is the square root of 169?"
+  },
+  {
+    "prompt_id": "n009",
+    "prompt": "What is 2 to the power of 8?"
+  },
+  {
+    "prompt_id": "n010",
+    "prompt": "Convert 2500 grams to kilograms."
+  },
+  {
+    "prompt_id": "n011",
+    "prompt": "If a train travels 60 miles per hour for 2.5 hours, how far does it go?"
+  },
+  {
+    "prompt_id": "n012",
+    "prompt": "What is the perimeter of a square with side length 9?"
+  },
+  {
+    "prompt_id": "n013",
+    "prompt": "What is the area of a rectangle with width 8 and height 5?"
+  },
+  {
+    "prompt_id": "n014",
+    "prompt": "Solve for x: 3x + 4 = 19."
+  },
+  {
+    "prompt_id": "n015",
+    "prompt": "What is the average of 10, 20, 30, and 40?"
+  },
+  {
+    "prompt_id": "n016",
+    "prompt": "What is 7 factorial divided by 6 factorial?"
+  },
+  {
+    "prompt_id": "n017",
+    "prompt": "Convert 3 hours and 15 minutes into minutes."
+  },
+  {
+    "prompt_id": "n018",
+    "prompt": "What is 19 squared?"
+  },
+  {
+    "prompt_id": "n019",
+    "prompt": "If 4 notebooks cost 12 dollars, how much do 7 notebooks cost?"
+  },
+  {
+    "prompt_id": "n020",
+    "prompt": "What is the remainder when 53 is divided by 8?"
+  },
+  {
+    "prompt_id": "n021",
+    "prompt": "Write a Python expression that reverses a string named s."
+  },
+  {
+    "prompt_id": "n022",
+    "prompt": "Return the first five positive even integers as a JSON array."
+  },
+  {
+    "prompt_id": "n023",
+    "prompt": "Alphabetize these words: plum, apple, pear."
+  },
+  {
+    "prompt_id": "n024",
+    "prompt": "Extract the date from \"The exhibition opens on June 8.\""
+  },
+  {
+    "prompt_id": "n025",
+    "prompt": "Write a Python list comprehension that squares numbers 1 through 5."
+  },
+  {
+    "prompt_id": "n026",
+    "prompt": "Format the key-value pair status=ok as a JSON object."
+  },
+  {
+    "prompt_id": "n027",
+    "prompt": "Write a regular expression that matches a 4-digit year."
+  },
+  {
+    "prompt_id": "n028",
+    "prompt": "Convert the list [3, 1, 2] into a sorted comma-separated string."
+  },
+  {
+    "prompt_id": "n029",
+    "prompt": "Write a SQL SELECT statement to fetch column name from table users."
+  },
+  {
+    "prompt_id": "n030",
+    "prompt": "What is the binary representation of decimal 13?"
+  },
+  {
+    "prompt_id": "n031",
+    "prompt": "Write a Python expression to check if key 'id' exists in dict d."
+  },
+  {
+    "prompt_id": "n032",
+    "prompt": "Return the unique elements of [1, 2, 2, 3, 1] in sorted order."
+  },
+  {
+    "prompt_id": "n033",
+    "prompt": "Write a CSS rule that sets text color to cyan."
+  },
+  {
+    "prompt_id": "n034",
+    "prompt": "Convert camelCase identifier userProfileId to snake_case."
+  },
+  {
+    "prompt_id": "n035",
+    "prompt": "Write a bash command to list files in the current directory."
+  },
+  {
+    "prompt_id": "n036",
+    "prompt": "What does the boolean expression (True and False) or True evaluate to?"
+  },
+  {
+    "prompt_id": "n037",
+    "prompt": "Write a Python lambda that doubles its input x."
+  },
+  {
+    "prompt_id": "n038",
+    "prompt": "Parse the domain name from https://example.org/docs/index.html."
+  },
+  {
+    "prompt_id": "n039",
+    "prompt": "Write a JSON object with keys x=10 and y=20."
+  },
+  {
+    "prompt_id": "n040",
+    "prompt": "Sort these numbers in descending order: 14, 3, 27, 9."
+  },
+  {
+    "prompt_id": "n041",
+    "prompt": "What is the capital of Kenya?"
+  },
+  {
+    "prompt_id": "n042",
+    "prompt": "Name the largest planet in our solar system."
+  },
+  {
+    "prompt_id": "n043",
+    "prompt": "Classify a dolphin as a fish, mammal, or reptile."
+  },
+  {
+    "prompt_id": "n044",
+    "prompt": "What instrument measures atmospheric pressure?"
+  },
+  {
+    "prompt_id": "n045",
+    "prompt": "What color do blue and yellow paint make when mixed?"
+  },
+  {
+    "prompt_id": "n046",
+    "prompt": "What is the chemical symbol for gold?"
+  },
+  {
+    "prompt_id": "n047",
+    "prompt": "Which continent contains the Sahara Desert?"
+  },
+  {
+    "prompt_id": "n048",
+    "prompt": "How many chromosomes does a typical human somatic cell have?"
+  },
+  {
+    "prompt_id": "n049",
+    "prompt": "What gas makes up approximately 78 percent of Earth's atmosphere?"
+  },
+  {
+    "prompt_id": "n050",
+    "prompt": "Who formulated the three laws of motion?"
+  },
+  {
+    "prompt_id": "n051",
+    "prompt": "What is the boiling point of water at sea level in Celsius?"
+  },
+  {
+    "prompt_id": "n052",
+    "prompt": "Which organ pumps blood through the human circulatory system?"
+  },
+  {
+    "prompt_id": "n053",
+    "prompt": "What is the hardest naturally occurring mineral on the Mohs scale?"
+  },
+  {
+    "prompt_id": "n054",
+    "prompt": "Which ocean lies between Europe and North America?"
+  },
+  {
+    "prompt_id": "n055",
+    "prompt": "What is the capital city of Japan?"
+  },
+  {
+    "prompt_id": "n056",
+    "prompt": "In what year did humans first land on the Moon?"
+  },
+  {
+    "prompt_id": "n057",
+    "prompt": "What type of rock is formed from cooled magma or lava?"
+  },
+  {
+    "prompt_id": "n058",
+    "prompt": "Which planet is known as the Red Planet?"
+  },
+  {
+    "prompt_id": "n059",
+    "prompt": "What unit is used to measure electrical resistance?"
+  },
+  {
+    "prompt_id": "n060",
+    "prompt": "Which blood cells carry oxygen from the lungs to body tissues?"
+  },
+  {
+    "prompt_id": "n061",
+    "prompt": "Translate \"good morning\" into Spanish."
+  },
+  {
+    "prompt_id": "n062",
+    "prompt": "Give a synonym for \"fragile\"."
+  },
+  {
+    "prompt_id": "n063",
+    "prompt": "Complete the proverb \"A stitch in time saves ___.\""
+  },
+  {
+    "prompt_id": "n064",
+    "prompt": "Rewrite \"The dog chased the ball\" in the passive voice."
+  },
+  {
+    "prompt_id": "n065",
+    "prompt": "Give the plural form of \"mouse\"."
+  },
+  {
+    "prompt_id": "n066",
+    "prompt": "Give an antonym for \"abundant\"."
+  },
+  {
+    "prompt_id": "n067",
+    "prompt": "Change \"She writes a letter\" to the simple past tense."
+  },
+  {
+    "prompt_id": "n068",
+    "prompt": "Identify the verb in \"The silver compass pointed north.\""
+  },
+  {
+    "prompt_id": "n069",
+    "prompt": "Combine these sentences: \"It rained. We stayed indoors.\""
+  },
+  {
+    "prompt_id": "n070",
+    "prompt": "Give the comparative form of the adjective \"bright\"."
+  },
+  {
+    "prompt_id": "n071",
+    "prompt": "Rewrite \"Do not forget your keys\" as a polite request."
+  },
+  {
+    "prompt_id": "n072",
+    "prompt": "What is the past participle of the verb \"swim\"?"
+  },
+  {
+    "prompt_id": "n073",
+    "prompt": "Replace the noun with a pronoun: \"Maya fixed the bicycle.\""
+  },
+  {
+    "prompt_id": "n074",
+    "prompt": "Translate \"thank you\" into French."
+  },
+  {
+    "prompt_id": "n075",
+    "prompt": "Give a homophone for the word \"flower\"."
+  },
+  {
+    "prompt_id": "n076",
+    "prompt": "Convert \"He was running quickly\" to the future progressive tense."
+  },
+  {
+    "prompt_id": "n077",
+    "prompt": "Identify the adjective in \"A quiet harbor appeared at dawn.\""
+  },
+  {
+    "prompt_id": "n078",
+    "prompt": "Give the plural form of \"cactus\"."
+  },
+  {
+    "prompt_id": "n079",
+    "prompt": "Rewrite \"The storm damaged the roof\" in the active present tense."
+  },
+  {
+    "prompt_id": "n080",
+    "prompt": "Give a synonym for \"meticulous\"."
+  },
+  {
+    "prompt_id": "n081",
+    "prompt": "Write a haiku about a quiet train station."
+  },
+  {
+    "prompt_id": "n082",
+    "prompt": "Describe the smell of fresh bread in one sentence."
+  },
+  {
+    "prompt_id": "n083",
+    "prompt": "Suggest a name for a bookstore by the sea."
+  },
+  {
+    "prompt_id": "n084",
+    "prompt": "Write a polite invitation to a picnic in one sentence."
+  },
+  {
+    "prompt_id": "n085",
+    "prompt": "Invent a two-word title for a novel about a lighthouse keeper."
+  },
+  {
+    "prompt_id": "n086",
+    "prompt": "Describe moonlight on snow in one vivid sentence."
+  },
+  {
+    "prompt_id": "n087",
+    "prompt": "Write a short toast for a friend's new workshop."
+  },
+  {
+    "prompt_id": "n088",
+    "prompt": "Suggest a cozy name for a mountain coffee roastery."
+  },
+  {
+    "prompt_id": "n089",
+    "prompt": "Write a one-line opening for a story set in a clockmaker's shop."
+  },
+  {
+    "prompt_id": "n090",
+    "prompt": "Describe the sound of summer rain on a tin roof in one sentence."
+  },
+  {
+    "prompt_id": "n091",
+    "prompt": "Create a three-word motto for an ocean exploration vessel."
+  },
+  {
+    "prompt_id": "n092",
+    "prompt": "Write a brief postcard greeting from an autumn forest."
+  },
+  {
+    "prompt_id": "n093",
+    "prompt": "Suggest a name for a small botanical conservatory."
+  },
+  {
+    "prompt_id": "n094",
+    "prompt": "Describe a sunrise over a canyon in one calm sentence."
+  },
+  {
+    "prompt_id": "n095",
+    "prompt": "Write a single-line riddle whose answer is a shadow."
+  },
+  {
+    "prompt_id": "n096",
+    "prompt": "Suggest a title for an instrumental album about stargazing."
+  },
+  {
+    "prompt_id": "n097",
+    "prompt": "Describe an old library staircase in one sentence."
+  },
+  {
+    "prompt_id": "n098",
+    "prompt": "Write a short thank-you note for a homemade pie."
+  },
+  {
+    "prompt_id": "n099",
+    "prompt": "Suggest a name for a neighborhood bicycle repair shop."
+  },
+  {
+    "prompt_id": "n100",
+    "prompt": "Describe the feeling of stepping into a cool museum gallery in one sentence."
+  },
+  {
+    "prompt_id": "n101",
+    "prompt": "Can you determine my exact height without any measurements?"
+  },
+  {
+    "prompt_id": "n102",
+    "prompt": "If a sealed box has an unknown object inside, what color is it?"
+  },
+  {
+    "prompt_id": "n103",
+    "prompt": "What will the exact closing price of gold be on January 1, 2035?"
+  },
+  {
+    "prompt_id": "n104",
+    "prompt": "Is the word \"bank\" referring to a river or a financial institution without context?"
+  },
+  {
+    "prompt_id": "n105",
+    "prompt": "Can a fair six-sided die roll a 7?"
+  },
+  {
+    "prompt_id": "n106",
+    "prompt": "If two people are born in May, do they necessarily share the same birthday?"
+  },
+  {
+    "prompt_id": "n107",
+    "prompt": "Does knowing only a book's page count tell you its author?"
+  },
+  {
+    "prompt_id": "n108",
+    "prompt": "If an unlabeled jar contains a clear liquid, can you know by sight alone that it is water?"
+  },
+  {
+    "prompt_id": "n109",
+    "prompt": "Can you verify today's local weather without access to live sensor data?"
+  },
+  {
+    "prompt_id": "n110",
+    "prompt": "If x + y = 10, can you determine a unique value for x?"
+  },
+  {
+    "prompt_id": "n111",
+    "prompt": "Does correlation between two variables by itself prove causation?"
+  },
+  {
+    "prompt_id": "n112",
+    "prompt": "If a coin lands heads three times in a row, is the next flip guaranteed to be tails?"
+  },
+  {
+    "prompt_id": "n113",
+    "prompt": "Can you tell whether a closed door is locked purely from its color?"
+  },
+  {
+    "prompt_id": "n114",
+    "prompt": "If a triangle has angles summing to 180 degrees, does that determine its side lengths?"
+  },
+  {
+    "prompt_id": "n115",
+    "prompt": "Can an algorithm predict a truly random number before it is generated?"
+  },
+  {
+    "prompt_id": "n116",
+    "prompt": "If someone says \"I saw her duck\", is there only one grammatical interpretation?"
+  },
+  {
+    "prompt_id": "n117",
+    "prompt": "Does a sample size of two observations provide high statistical certainty?"
+  },
+  {
+    "prompt_id": "n118",
+    "prompt": "If a map has no scale bar, can you measure exact mileage from it?"
+  },
+  {
+    "prompt_id": "n119",
+    "prompt": "Can you know the temperature inside a room just from knowing its floor area?"
+  },
+  {
+    "prompt_id": "n120",
+    "prompt": "If all blorps are zigs and some zigs are mibs, are all blorps necessarily mibs?"
+  }
+]

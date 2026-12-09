@@ -4,6 +4,7 @@
   const state = {
     telemetry: null,
     alignment: null,
+    probing: null,
     ledger: null,
     health: null,
     runIndex: 0,
@@ -30,6 +31,8 @@
   // Three.js handles
   let scene, camera, renderer, controls, networkGroup, activeRing, activeRingInner, starField, raycaster, pointer;
   const layerMeshes = []; // array of 40 arrays of 4 channel meshes
+  const channelSpikes = []; // radial L2 energy spikes per layer x channel
+  const wavePackets = []; // entropy-colored photonic rings traveling L00 -> L39 on each streamed token
   const spineLines = [];
   const channelCurves = [];
   const pulseParticles = [];
@@ -219,6 +222,7 @@
       networkGroup.add(stageRing);
 
       const chMeshes = [];
+      const chSpikes = [];
       for (let c = 0; c < nChannels; c++) {
         const angle = twist + (c * Math.PI * 2) / nChannels;
         const y = Math.cos(angle) * radius;
@@ -237,8 +241,25 @@
         networkGroup.add(mesh);
         chMeshes.push(mesh);
         channelPositions[c].push(new T.Vector3(x, y, z));
+
+        // Radial L2 energy spike extending outward from channel node
+        const spikeGeo = new T.BufferGeometry().setFromPoints([
+          new T.Vector3(x, y, z),
+          new T.Vector3(x, y * 1.28, z * 1.28),
+        ]);
+        const spikeMat = new T.LineBasicMaterial({
+          color: c % 2 === 0 ? 0x36e5ff : 0xff7b2e,
+          transparent: true,
+          opacity: 0.55,
+          blending: T.AdditiveBlending,
+        });
+        const spikeLine = new T.Line(spikeGeo, spikeMat);
+        spikeLine.userData = { x, y, z };
+        networkGroup.add(spikeLine);
+        chSpikes.push(spikeLine);
       }
       layerMeshes.push(chMeshes);
+      channelSpikes.push(chSpikes);
     }
 
     // Residual highway curves + animated photonic data pulses along all 4 channels
@@ -367,7 +388,44 @@
       }
     }
 
+    // Animate entropy-colored photonic wave packets traveling L00 -> L39 on streamed tokens
+    for (let i = wavePackets.length - 1; i >= 0; i--) {
+      const wp = wavePackets[i];
+      wp.progress += 0.032;
+      const x = -9.75 + wp.progress * 19.5;
+      wp.mesh.position.x = x;
+      wp.mesh.scale.setScalar(1.0 + Math.sin(wp.progress * Math.PI) * 0.35);
+      wp.mesh.material.opacity = Math.max(0, (1 - wp.progress) * 0.9);
+      if (wp.progress >= 1.0) {
+        networkGroup.remove(wp.mesh);
+        wp.mesh.geometry.dispose();
+        wp.mesh.material.dispose();
+        wavePackets.splice(i, 1);
+      }
+    }
+
     if (renderer && scene && camera) renderer.render(scene, camera);
+  }
+
+  function spawnWavePacket(entropyBits = 0.5) {
+    const T = window.THREE;
+    if (!T || !networkGroup) return;
+    const normEnt = Math.max(0, Math.min(1, entropyBits / 2.5));
+    const col = cyanOrangeThree(normEnt);
+    const mesh = new T.Mesh(
+      new T.TorusGeometry(2.05, 0.045, 10, 56),
+      new T.MeshBasicMaterial({
+        color: col,
+        transparent: true,
+        opacity: 0.9,
+        blending: T.AdditiveBlending,
+        depthWrite: false,
+      })
+    );
+    mesh.rotation.y = Math.PI / 2;
+    mesh.position.set(-9.75, 0, 0);
+    networkGroup.add(mesh);
+    wavePackets.push({ mesh, progress: 0 });
   }
 
   function update3DForRun() {
@@ -388,6 +446,18 @@
         const col = cyanOrangeThree(norm);
         mesh.material.color.copy(col);
         mesh.material.emissive.copy(col).multiplyScalar(isSelected ? 0.85 : 0.28);
+
+        // Update radial L2 energy spike length & color
+        const spike = channelSpikes[li]?.[c];
+        if (spike) {
+          const { x, y, z } = spike.userData;
+          const mult = 1.06 + norm * 0.65;
+          const pos = spike.geometry.attributes.position;
+          pos.setXYZ(1, x, y * mult, z * mult);
+          pos.needsUpdate = true;
+          spike.material.color.copy(col);
+          spike.material.opacity = isSelected ? 0.95 : 0.25 + norm * 0.5;
+        }
       });
     });
 
@@ -411,14 +481,19 @@
       });
       mainBrainAtlas.init();
 
+      const setModeBtns = (mode) => {
+        mainBrainAtlas.setVisualMode(mode);
+        $('brain-mode-holo')?.classList.toggle('active', mode === 'hologram');
+        $('brain-mode-xray')?.classList.toggle('active', mode === 'xray');
+        $('brain-mode-thermal')?.classList.toggle('active', mode === 'thermal');
+        $('brain-mode-wire')?.classList.toggle('active', mode === 'wire');
+      };
+      $('brain-mode-holo')?.addEventListener('click', () => setModeBtns('hologram'));
+      $('brain-mode-xray')?.addEventListener('click', () => setModeBtns('xray'));
+      $('brain-mode-thermal')?.addEventListener('click', () => setModeBtns('thermal'));
+      $('brain-mode-wire')?.addEventListener('click', () => setModeBtns('wire'));
       $('brain-spin-btn')?.addEventListener('click', (e) => {
         e.currentTarget.classList.toggle('active', mainBrainAtlas.toggleSpin());
-      });
-      $('brain-wire-btn')?.addEventListener('click', (e) => {
-        e.currentTarget.classList.toggle('active', mainBrainAtlas.toggleWire());
-      });
-      $('brain-xray-btn')?.addEventListener('click', (e) => {
-        e.currentTarget.classList.toggle('active', mainBrainAtlas.toggleXray());
       });
       $('brain-isolate-btn')?.addEventListener('click', (e) => {
         e.currentTarget.classList.toggle('active', mainBrainAtlas.toggleIsolate());
@@ -635,8 +710,9 @@
 
     steps.forEach((st, idx) => {
       const span = document.createElement('span');
-      span.className = 'tok-chip gen' + (idx === state.tokenStep ? ' active' : '');
-      span.title = `Step ${idx} · ID ${st.token_id} · p=${(st.prob * 100).toFixed(2)}%`;
+      const highEnt = (st.entropy_top10_bits || 0) > 2.0;
+      span.className = 'tok-chip gen' + (idx === state.tokenStep ? ' active' : '') + (highEnt ? ' high-entropy' : '');
+      span.title = `Step ${idx} · ID ${st.token_id} · p=${(st.prob * 100).toFixed(2)}% · H=${(st.entropy_top10_bits || 0).toFixed(2)} bits`;
       span.textContent = formatTok(st.token);
       span.addEventListener('click', () => {
         state.tokenStep = idx;
@@ -644,6 +720,7 @@
       });
       strip.appendChild(span);
     });
+    renderOscilloscope(steps);
 
     const cur = steps[state.tokenStep];
     const probHost = $('prob-list');
@@ -830,6 +907,79 @@
     thread.scrollTop = thread.scrollHeight;
   }
 
+  function renderOscilloscope(steps) {
+    const canvas = $('oscilloscope-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    const pad = { l: 36, r: 12, t: 10, b: 18 };
+    ctx.fillStyle = '#03060d';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle oscilloscope grid
+    ctx.strokeStyle = 'rgba(54,229,255,0.1)';
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 3; g++) {
+      const y = pad.t + ((H - pad.t - pad.b) * g) / 3;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(W - pad.r, y);
+      ctx.stroke();
+    }
+
+    if (!steps || !steps.length) return;
+    const ent = steps.map((s) => Number(s.entropy_top10_bits || 0));
+    const surp = steps.map((s) =>
+      s.surprisal_bits != null
+        ? Number(s.surprisal_bits)
+        : -Math.log2(Math.max(Number(s.prob || 1), 1e-6))
+    );
+    const margin = steps.map((s) => Number(s.top1_top2_margin || 0) * 3.0);
+    const yMax = Math.max(3.2, ...ent, ...surp);
+
+    const drawTrace = (arr, color, width = 2) => {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      arr.forEach((v, i) => {
+        const x = pad.l + ((W - pad.l - pad.r) * i) / Math.max(1, arr.length - 1);
+        const y = H - pad.b - (Math.min(yMax, Math.max(0, v)) / yMax) * (H - pad.t - pad.b);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    drawTrace(margin, 'rgba(74,245,159,0.55)', 1.5);
+    drawTrace(surp, '#ff7b2e', 1.8);
+    drawTrace(ent, '#36e5ff', 2.2);
+
+    // Highlight active token step vertical cursor
+    if (state.tokenStep >= 0 && state.tokenStep < steps.length) {
+      const cx = pad.l + ((W - pad.l - pad.r) * state.tokenStep) / Math.max(1, steps.length - 1);
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(cx, pad.t);
+      ctx.lineTo(cx, H - pad.b);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    ctx.fillStyle = '#7893a6';
+    ctx.font = '9px ui-monospace, monospace';
+    ctx.fillText(yMax.toFixed(1) + 'b', 4, pad.t + 6);
+    ctx.fillText('0.0b', 4, H - pad.b);
+    const last = steps[Math.min(state.tokenStep, steps.length - 1)];
+    const rd = $('osc-readout');
+    if (rd && last) {
+      rd.textContent = `STEP ${last.step} · H=${(last.entropy_top10_bits || 0).toFixed(2)}b · SURP=${(-Math.log2(Math.max(last.prob || 1, 1e-6))).toFixed(2)}b · MARGIN=${((last.top1_top2_margin || 0) * 100).toFixed(0)}%`;
+    }
+  }
+
   async function sendHarnessMessage() {
     const input = $('chat-input');
     const text = (input?.value || '').trim();
@@ -847,14 +997,35 @@
     appendChatBubble('user', text, new Date().toLocaleTimeString([], { hour12: false }));
 
     setPipelineStage('encode');
-    setProcessingVisual(true, `PROCESSING · ${cfg.provider.toUpperCase()}`);
-    logEvent('HARNESS_TX', `Sent ${text.length} chars to ${cfg.provider}`, true);
+    setProcessingVisual(true, `STREAMING · ${cfg.provider.toUpperCase()}`);
+    logEvent('HARNESS_TX', `Streaming ${text.length} chars to ${cfg.provider}`, true);
 
-    const forwardTimer = setTimeout(() => setPipelineStage('forward'), 180);
-    const decodeTimer = setTimeout(() => setPipelineStage('decode'), 520);
+    // Create live-updating assistant message bubble
+    const thread = $('chat-thread');
+    const liveBubble = document.createElement('div');
+    liveBubble.className = 'chat-msg assistant';
+    liveBubble.innerHTML = `
+      <div class="chat-meta"><span>ASSISTANT</span><span class="live-meta">STREAMING...</span></div>
+      <div class="chat-body"></div>
+    `;
+    thread.appendChild(liveBubble);
+    thread.scrollTop = thread.scrollHeight;
+    const bodyEl = liveBubble.querySelector('.chat-body');
+    const metaEl = liveBubble.querySelector('.live-meta');
+
+    const streamedSteps = [];
+    let replyAccum = '';
+    state.liveRun = {
+      prompt: text,
+      generated_text: '',
+      generated_steps: streamedSteps,
+      latency_ms: 0,
+      provider: cfg.provider,
+    };
 
     try {
-      const res = await fetch('/api/harness/chat', {
+      setPipelineStage('forward');
+      const res = await fetch('/api/harness/stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -867,42 +1038,82 @@
           temperature: 0.2,
         }),
       });
-      const data = await res.json();
-      clearTimeout(forwardTimer);
-      clearTimeout(decodeTimer);
-      if (!res.ok) throw new Error(data.error || 'Harness inference failed');
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || `HTTP ${res.status}`);
+      }
+
+      setPipelineStage('decode');
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let donePayload = null;
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const frames = buffer.split('\n\n');
+        buffer = frames.pop() || '';
+        for (const frame of frames) {
+          let ev = 'message';
+          let dataStr = '';
+          for (const line of frame.split('\n')) {
+            if (line.startsWith('event:')) ev = line.slice(6).trim();
+            else if (line.startsWith('data:')) dataStr += line.slice(5).trim();
+          }
+          if (!dataStr) continue;
+          const payload = JSON.parse(dataStr);
+          if (ev === 'token') {
+            streamedSteps.push(payload);
+            replyAccum += payload.token || '';
+            bodyEl.textContent = replyAccum.trimStart();
+            metaEl.textContent = `${streamedSteps.length} tok · ${payload.elapsed_ms} ms`;
+            thread.scrollTop = thread.scrollHeight;
+
+            state.liveRun.generated_text = replyAccum;
+            state.liveRun.latency_ms = payload.elapsed_ms;
+            state.tokenStep = streamedSteps.length - 1;
+            renderTokenTimeline();
+            spawnWavePacket(payload.entropy_top10_bits || 0.5);
+            if (dualBrainAtlas) dualBrainAtlas.triggerTokenPulse(payload.entropy_top10_bits || 0.5);
+            if (mainBrainAtlas) mainBrainAtlas.triggerTokenPulse(payload.entropy_top10_bits || 0.5);
+          } else if (ev === 'done') {
+            donePayload = payload;
+          } else if (ev === 'error') {
+            throw new Error(payload.error || 'Stream error');
+          }
+        }
+      }
 
       setPipelineStage('lock');
-      state.chatMessages.push({ role: 'assistant', content: data.reply });
+      const finalReply = (donePayload?.reply || replyAccum).trim();
+      bodyEl.textContent = finalReply || '(empty response)';
+      state.chatMessages.push({ role: 'assistant', content: finalReply });
 
-      const meta = `${data.latency_ms} ms${data.predicted_per_second ? ` · ${data.predicted_per_second} tok/s` : ''} · ${data.output_sha256.slice(0, 8)}`;
-      appendChatBubble('assistant', data.reply || '(empty response)', meta, data.generated_steps);
+      const lat = donePayload?.latency_ms || state.liveRun.latency_ms || 0;
+      const tps = donePayload?.predicted_per_second || 0;
+      const sha = donePayload?.output_sha256 || '';
+      metaEl.textContent = `${lat} ms${tps ? ` · ${tps} tok/s` : ''} · ${sha.slice(0, 8)}`;
 
-      state.liveRun = {
-        prompt: text,
-        generated_text: data.reply,
-        generated_steps: data.generated_steps || [],
-        latency_ms: data.latency_ms,
-        output_sha256: data.output_sha256,
-        provider: data.provider,
-      };
-      state.tokenStep = 0;
+      state.liveRun.generated_text = finalReply;
+      state.liveRun.latency_ms = lat;
+      state.liveRun.output_sha256 = sha;
       updateProvenanceBadge();
       renderLayerInspector();
       renderTokenTimeline();
       logEvent(
-        'HARNESS_RX',
-        `${data.model} · ${data.latency_ms} ms · ${data.generated_steps?.length || 0} logprob steps · SHA ${data.output_sha256.slice(0, 10)}`,
+        'HARNESS_STREAM',
+        `${donePayload?.model || cfg.provider} · ${lat} ms · ${streamedSteps.length} streamed tokens · SHA ${sha.slice(0, 10)}`,
         true
       );
-      showToast(`RESPONSE RECEIVED · ${data.latency_ms} MS`);
+      showToast(`STREAM COMPLETE · ${streamedSteps.length} TOK (${lat} MS)`);
     } catch (err) {
-      clearTimeout(forwardTimer);
-      clearTimeout(decodeTimer);
       setPipelineStage('');
-      appendChatBubble('system', `Error: ${err.message}`, 'FAILED');
+      metaEl.textContent = 'FAILED';
+      bodyEl.textContent = `Error: ${err.message}`;
       logEvent('HARNESS_ERR', err.message, true);
-      showToast('HARNESS REQUEST FAILED');
+      showToast('HARNESS STREAM FAILED');
     } finally {
       setProcessingVisual(false, 'SYSTEM READY');
     }
@@ -1111,6 +1322,78 @@
       </tr>`
       )
       .join('');
+
+    // v0.2.0 N=120 Mechanistic Probing Suite
+    if (state.probing) {
+      const prb = state.probing;
+      const d6Obs = prb.domain_probe_6way_full.map((r) => r.cv5_accuracy);
+      const d6Null = prb.domain_probe_6way_full.map((r) => r.null_mean);
+      drawLineChart(
+        'domain6-canvas',
+        [
+          { data: d6Obs, color: '#36e5ff' },
+          { data: d6Null, color: '#ff7b2e', dashed: true },
+        ],
+        0,
+        1,
+        '6-WAY ACC (PEAK 96.7%)'
+      );
+
+      const prCurve = prb.intrinsic_dimensionality.map((r) => r.participation_ratio);
+      const prMax = Math.max(...prCurve, 1);
+      const prNorm = prCurve.map((v) => v / prMax);
+      const tlCos = prb.tuned_lens_convergence.map((r) => r.heldout_cos_to_final);
+      drawLineChart(
+        'dim-tuned-canvas',
+        [
+          { data: prNorm, color: '#36e5ff' },
+          { data: tlCos, color: '#ff7b2e' },
+        ],
+        0,
+        1,
+        `PR/MAX(${prMax.toFixed(1)}) · TUNED-LENS COS`
+      );
+
+      const chBody = document.querySelector('#channel-audit-table tbody');
+      if (chBody) {
+        chBody.innerHTML = prb.channel_specialization_audit
+          .map(
+            (row) => `
+          <tr>
+            <td>L${String(row.layer).padStart(2, '0')}</td>
+            <td style="color:var(--cyan);font-weight:700;">${(row.full_cv5_accuracy * 100).toFixed(1)}%</td>
+            ${row.channel_probes
+              .map((cp) => {
+                const hi = cp.cv5_accuracy >= 0.95;
+                return `<td style="${hi ? 'color:var(--orange);font-weight:700;' : ''}">${(cp.cv5_accuracy * 100).toFixed(1)}%</td>`;
+              })
+              .join('')}
+          </tr>`
+          )
+          .join('');
+      }
+
+      const sae39 = prb.topk_sae_pilot?.L39;
+      if (sae39) {
+        const sm = $('sae-meta');
+        if (sm) sm.textContent = `HELDOUT R²=${sae39.heldout_subspace_r2} · L0=${sae39.mean_l0_sparsity} (PILOT)`;
+        const sBody = document.querySelector('#sae-table tbody');
+        if (sBody) {
+          sBody.innerHTML = sae39.top_selective_features
+            .map(
+              (f) => `
+            <tr>
+              <td style="color:var(--cyan);">${f.feature_id}</td>
+              <td><span class="badge-warn">${f.top_domain}</span></td>
+              <td>${f.selectivity_ratio.toFixed(2)}×</td>
+              <td>${f.active_prompts}</td>
+              <td>${escapeHtml(f.top_examples[0]?.prompt || '')}</td>
+            </tr>`
+            )
+            .join('');
+        }
+      }
+    }
   }
 
   function renderPCA() {
@@ -1340,6 +1623,26 @@
       logEvent('REPLAY', `Restored verified Aperture replay (${state.telemetry.runs[state.runIndex].prompt_id})`);
       showToast('RETURNED TO VERIFIED RECORDED REPLAY');
     });
+
+    $('export-session-btn')?.addEventListener('click', async () => {
+      try {
+        const res = await fetch('/api/session/export', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            provider: state.providerConfig.provider,
+            messages: state.chatMessages,
+            last_run_summary: state.liveRun || state.telemetry?.runs?.[state.runIndex]?.summary || {},
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Export failed');
+        logEvent('EXPORT', `Saved ${data.file} (SHA ${data.receipt_sha256.slice(0, 12)})`, true);
+        showToast(`RECEIPT SAVED · ${data.receipt_sha256.slice(0, 10)}`);
+      } catch (err) {
+        showToast(`EXPORT FAILED: ${err.message}`);
+      }
+    });
   }
 
   /* ===================== BOOTSTRAP ===================== */
@@ -1365,13 +1668,15 @@
     }
 
     try {
-      const [telemetry, alignment, ledger] = await Promise.all([
+      const [telemetry, alignment, probing, ledger] = await Promise.all([
         fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json'),
         fetchJsonWithFallback('/api/alignment', 'data/alignment_results.json'),
+        fetchJsonWithFallback('/api/probing', 'data/probing_v020.json').catch(() => null),
         fetchJsonWithFallback('/api/ledger', 'evidence/evidence_ledger.json'),
       ]);
       state.telemetry = telemetry;
       state.alignment = alignment;
+      state.probing = probing;
       state.ledger = ledger;
 
       initCompareSelectors();

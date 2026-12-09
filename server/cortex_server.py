@@ -23,6 +23,7 @@ import platform
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -359,6 +360,61 @@ def handle_harness_chat(req: dict[str, Any]) -> dict[str, Any]:
     raise ValueError(f"Unsupported provider: {provider}")
 
 
+def _parse_single_llama_prob_chunk(chunk: dict[str, Any], step_idx: int) -> dict[str, Any]:
+    probs = chunk.get("completion_probabilities") or []
+    tok_text = str(chunk.get("content", ""))
+    if probs:
+        entry = probs[0]
+        top_raw = entry.get("top_logprobs") or []
+        candidates = []
+        top_mass = 0.0
+        entropy_lb = 0.0
+        for item in top_raw:
+            lp = float(item.get("logprob", 0.0))
+            prob = math.exp(lp) if lp > -700 else 0.0
+            top_mass += prob
+            if prob > 0.0:
+                entropy_lb -= prob * math.log2(prob)
+            candidates.append(
+                {
+                    "id": int(item.get("id", step_idx)),
+                    "token": str(item.get("token", "")),
+                    "logprob": round(lp, 6),
+                    "prob": round(prob, 6),
+                }
+            )
+        chosen_lp = float(entry.get("logprob", 0.0))
+        chosen_prob = math.exp(chosen_lp) if chosen_lp > -700 else 0.0
+        surprisal = -math.log2(max(chosen_prob, 1e-12))
+        margin = candidates[0]["prob"] - candidates[1]["prob"] if len(candidates) >= 2 else chosen_prob
+        return {
+            "step": step_idx,
+            "token_id": int(entry.get("id", step_idx)),
+            "token": str(entry.get("token", tok_text)),
+            "logprob": round(chosen_lp, 6),
+            "prob": round(chosen_prob, 6),
+            "entropy_top10_bits": round(entropy_lb, 6),
+            "surprisal_bits": round(surprisal, 6),
+            "top10_mass": round(min(1.0, top_mass), 6),
+            "residual_tail_mass": round(max(0.0, 1.0 - top_mass), 6),
+            "top1_top2_margin": round(margin, 6),
+            "top_candidates": candidates,
+        }
+    return {
+        "step": step_idx,
+        "token_id": step_idx,
+        "token": tok_text,
+        "logprob": 0.0,
+        "prob": 1.0,
+        "entropy_top10_bits": 0.0,
+        "surprisal_bits": 0.0,
+        "top10_mass": 1.0,
+        "residual_tail_mass": 0.0,
+        "top1_top2_margin": 1.0,
+        "top_candidates": [{"id": step_idx, "token": tok_text, "logprob": 0.0, "prob": 1.0}],
+    }
+
+
 class CortexRequestHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=str(REPO_ROOT), **kwargs)
@@ -424,6 +480,17 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             self._send_json(doc)
             return
 
+        if path == "/api/probing":
+            prb_path = DATA_DIR / "probing_v020.json"
+            if not prb_path.exists():
+                self._send_json({"error": "probing_v020.json not found"}, status=404)
+                return
+            raw = prb_path.read_bytes()
+            doc = json.loads(raw.decode("utf-8"))
+            doc["_verified_sha256"] = sha256_bytes(raw)
+            self._send_json(doc)
+            return
+
         if path == "/api/ledger":
             led_path = EVIDENCE_DIR / "evidence_ledger.json"
             if not led_path.exists():
@@ -438,18 +505,163 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
 
         super().do_GET()
 
+    def _send_sse(self, event: str, data: dict[str, Any]) -> None:
+        msg = f"event: {event}\ndata: {json.dumps(data)}\n\n".encode("utf-8")
+        self.wfile.write(msg)
+        self.wfile.flush()
+
+    def _handle_harness_stream(self, req: dict[str, Any]) -> None:
+        provider = str(req.get("provider", "local_qwen4")).strip().lower()
+        messages = req.get("messages") or []
+        if not isinstance(messages, list) or not messages:
+            self._send_json({"error": "messages must be a non-empty list"}, status=400)
+            return
+
+        max_tokens = max(8, min(int(req.get("max_tokens", 128)), 512))
+        temperature = max(0.0, min(float(req.get("temperature", 0.2)), 1.5))
+
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Connection", "close")
+        self.end_headers()
+
+        t0 = time.perf_counter()
+        try:
+            if provider == "local_qwen4":
+                chat_lines = []
+                for m in messages[-8:]:
+                    role = str(m.get("role", "user")).capitalize()
+                    content = str(m.get("content", "")).strip()
+                    if content:
+                        chat_lines.append(f"{role}: {content}")
+                chat_lines.append("Assistant:")
+                prompt_str = "\n".join(chat_lines)
+
+                payload = json.dumps(
+                    {
+                        "prompt": prompt_str,
+                        "n_predict": max_tokens,
+                        "temperature": temperature,
+                        "seed": 42,
+                        "n_probs": 10,
+                        "stream": True,
+                        "stop": ["\nUser:", "\nSystem:"],
+                        "cache_prompt": False,
+                    }
+                ).encode("utf-8")
+                upstream_req = urllib.request.Request(
+                    f"{LLAMA_SERVER_URL}/completion",
+                    data=payload,
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                reply_parts: list[str] = []
+                step_idx = 0
+                with urllib.request.urlopen(upstream_req, timeout=90.0) as resp:
+                    for raw_line in resp:
+                        line = raw_line.decode("utf-8", errors="replace").strip()
+                        if not line.startswith("data:"):
+                            continue
+                        data_str = line[5:].strip()
+                        if not data_str or data_str == "[DONE]":
+                            continue
+                        chunk = json.loads(data_str)
+                        content_piece = str(chunk.get("content", ""))
+                        if content_piece or chunk.get("completion_probabilities"):
+                            reply_parts.append(content_piece)
+                            step_obj = _parse_single_llama_prob_chunk(chunk, step_idx)
+                            step_obj["elapsed_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+                            self._send_sse("token", step_obj)
+                            step_idx += 1
+                        if chunk.get("stop"):
+                            break
+
+                reply_full = "".join(reply_parts).strip()
+                elapsed_ms = (time.perf_counter() - t0) * 1000.0
+                tps = round(step_idx / max(elapsed_ms / 1000.0, 1e-6), 2) if step_idx else 0.0
+                self._send_sse(
+                    "done",
+                    {
+                        "provider": "local_qwen4",
+                        "model": "Qwen4-35B-A3B-Q4_K_M (Local 127.0.0.1:8082)",
+                        "provenance": "LIVE_LOCAL_QWEN4_STREAM_LOGPROBS",
+                        "reply": reply_full,
+                        "total_tokens": step_idx,
+                        "latency_ms": round(elapsed_ms, 2),
+                        "predicted_per_second": tps,
+                        "output_sha256": sha256_bytes(reply_full.encode("utf-8")),
+                    },
+                )
+            else:
+                # Non-local BYOK providers: invoke handle_harness_chat and emit token/done SSE cleanly
+                result = handle_harness_chat(req)
+                steps = result.get("generated_steps") or []
+                for idx, st in enumerate(steps):
+                    st_out = dict(st)
+                    st_out["surprisal_bits"] = round(-math.log2(max(float(st.get("prob", 1.0)), 1e-12)), 6)
+                    st_out["elapsed_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+                    self._send_sse("token", st_out)
+                self._send_sse(
+                    "done",
+                    {
+                        "provider": result["provider"],
+                        "model": result["model"],
+                        "provenance": result["provenance"],
+                        "reply": result["reply"],
+                        "total_tokens": len(steps),
+                        "latency_ms": result["latency_ms"],
+                        "predicted_per_second": result["predicted_per_second"],
+                        "output_sha256": result["output_sha256"],
+                    },
+                )
+        except Exception as exc:
+            try:
+                self._send_sse("error", {"error": str(exc)})
+            except Exception:
+                pass
+
     def do_POST(self) -> None:
         path = self.path.split("?", 1)[0]
-        if path not in ("/api/live/infer", "/api/harness/chat"):
+        if path not in ("/api/live/infer", "/api/harness/chat", "/api/harness/stream", "/api/session/export"):
             self._send_json({"error": "Not found"}, status=404)
             return
 
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            raw = self.rfile.read(min(length, 131072))
+            raw = self.rfile.read(min(length, 262144))
             req = json.loads(raw.decode("utf-8"))
         except Exception as exc:
             self._send_json({"error": f"Invalid JSON payload: {exc}"}, status=400)
+            return
+
+        if path == "/api/harness/stream":
+            self._handle_harness_stream(req)
+            return
+
+        if path == "/api/session/export":
+            sessions_dir = EVIDENCE_DIR / "sessions"
+            sessions_dir.mkdir(parents=True, exist_ok=True)
+            ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            out_path = sessions_dir / f"session_{ts}.json"
+            payload = {
+                "schema_version": "cortex.session_receipt.v0.2.0",
+                "exported_utc": datetime.now(timezone.utc).isoformat(),
+                "provider": req.get("provider", "local_qwen4"),
+                "messages": req.get("messages", []),
+                "last_run_summary": req.get("last_run_summary", {}),
+            }
+            raw_bytes = json.dumps(payload, indent=2).encode("utf-8")
+            digest = sha256_bytes(raw_bytes)
+            payload["receipt_sha256"] = digest
+            out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+            self._send_json(
+                {
+                    "status": "exported",
+                    "file": f"evidence/sessions/{out_path.name}",
+                    "receipt_sha256": digest,
+                }
+            )
             return
 
         if path == "/api/harness/chat":
