@@ -554,6 +554,10 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
         # Keep console output clean
         pass
 
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+        super().end_headers()
+
     def _send_json(self, obj: Any, status: int = 200) -> None:
         payload = json.dumps(obj).encode("utf-8")
         self.send_response(status)
