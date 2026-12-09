@@ -773,12 +773,219 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.stage-grid.brain-only .graph-pane {
+.stage-grid.brain-only .graph-pane,
+.stage-grid.brain-only .predictor-pane {
   display: none;
 }
 
-.stage-grid.graph-only .dual-brain-pane {
+.stage-grid.graph-only .dual-brain-pane,
+.stage-grid.graph-only .predictor-pane {
   display: none;
+}
+
+.stage-grid.dual .predictor-pane {
+  display: none;
+}
+
+.stage-grid.predictor-only .graph-pane,
+.stage-grid.predictor-only .dual-brain-pane {
+  display: none;
+}
+
+.visual-hero.predictor-active .stage-bottom-dock {
+  display: none;
+}
+
+/* ================= DEDICATED RIGHT-STAGE WORD PREDICTOR STUDIO ================= */
+.predictor-pane {
+  overflow-y: auto;
+  padding: 58px 16px 16px;
+  background: radial-gradient(ellipse at 30% 10%, rgba(20, 90, 120, 0.08), transparent 48%), #03060c;
+}
+
+.predictor-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.pred-card {
+  background: rgba(8, 13, 22, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+
+.pred-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pred-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 112px;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(3, 6, 12, 0.85);
+  border: 1px solid var(--border);
+}
+
+.pred-tok {
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(46, 202, 232, 0.22);
+  background: rgba(10, 22, 34, 0.78);
+  color: var(--text);
+  font: 12px/1.2 var(--mono);
+  cursor: pointer;
+  white-space: pre;
+  transition: 0.14s ease;
+}
+
+.pred-tok:hover {
+  border-color: var(--cyan);
+  background: rgba(46, 202, 232, 0.18);
+}
+
+.pred-tok.selected {
+  border-color: var(--cyan);
+  background: rgba(46, 202, 232, 0.28);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(46, 202, 232, 0.22);
+}
+
+.pred-tok.uncertain {
+  border-color: rgba(217, 107, 39, 0.62);
+  background: rgba(40, 18, 7, 0.72);
+  color: #f6c29b;
+}
+
+.pred-tok.uncertain.selected {
+  border-color: var(--orange);
+  background: rgba(217, 107, 39, 0.32);
+  color: #fff;
+}
+
+.pred-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.pred-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.pred-kpi {
+  padding: 7px 8px;
+  border-radius: 7px;
+  background: rgba(4, 8, 15, 0.82);
+  border: 1px solid var(--border);
+}
+
+.pred-kpi .stat-val {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.pred-prefix-preview {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(3, 6, 12, 0.88);
+  border: 1px solid var(--border);
+  font: 11px/1.45 var(--mono);
+  color: var(--text-soft);
+  margin-bottom: 10px;
+  max-height: 62px;
+  overflow-y: auto;
+}
+
+.pred-fork-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fork-card-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(217, 107, 39, 0.35);
+  background: rgba(32, 15, 7, 0.55);
+  color: var(--text);
+  font: 12px/1.2 var(--mono);
+  cursor: pointer;
+  text-align: left;
+  transition: 0.15s ease;
+}
+
+.fork-card-btn:hover {
+  border-color: var(--orange);
+  background: rgba(217, 107, 39, 0.22);
+  transform: translateX(2px);
+}
+
+.fork-card-btn .fork-alt {
+  color: #f4b282;
+  font-weight: 600;
+}
+
+.fork-card-btn .fork-cta {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 107, 39, 0.55);
+  color: #f4b282;
+  font-size: 10px;
+}
+
+.pred-branch-history {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 110px;
+  overflow-y: auto;
+}
+
+.branch-hist-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: rgba(6, 12, 22, 0.8);
+  color: var(--text-soft);
+  font: 11px/1.2 var(--mono);
+  cursor: pointer;
+  text-align: left;
+}
+
+.branch-hist-item:hover {
+  border-color: var(--cyan);
+  color: var(--text);
+}
+
+@media (max-width: 1180px) {
+  .pred-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .stage-pane {

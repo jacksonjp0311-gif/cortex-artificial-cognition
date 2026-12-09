@@ -24,6 +24,8 @@
     ablatedChannels: new Set(),
     cameraTargetXGoal: 0,
     userDragging3D: false,
+    branchHistory: [],
+    stageMode: 'graph',
     chatMessages: [],
     providerConfig: {
       provider: 'local_qwen4',
@@ -43,7 +45,7 @@
   const pulseParticles = [];
   let mainBrainAtlas = null;
   let dualBrainAtlas = null;
-  let dualMode = true;
+  let dualMode = false;
   let processingSweepTimer = null;
 
   const $ = (id) => document.getElementById(id);
@@ -1024,17 +1026,15 @@
     thread.scrollTop = thread.scrollHeight;
   }
 
-  function renderOscilloscope(steps) {
-    const canvas = $('oscilloscope-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const W = canvas.width;
-    const H = canvas.height;
+  function drawTelemetryWave(canvasEl, steps) {
+    if (!canvasEl) return;
+    const ctx = canvasEl.getContext('2d');
+    const W = canvasEl.width;
+    const H = canvasEl.height;
     const pad = { l: 36, r: 12, t: 10, b: 18 };
     ctx.fillStyle = '#03060d';
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle oscilloscope grid
     ctx.strokeStyle = 'rgba(54,229,255,0.1)';
     ctx.lineWidth = 1;
     for (let g = 0; g <= 3; g++) {
@@ -1070,11 +1070,10 @@
       ctx.restore();
     };
 
-    drawTrace(margin, 'rgba(74,245,159,0.55)', 1.5);
-    drawTrace(surp, '#ff7b2e', 1.8);
-    drawTrace(ent, '#36e5ff', 2.2);
+    drawTrace(margin, 'rgba(60,212,138,0.55)', 1.5);
+    drawTrace(surp, '#d96b27', 1.8);
+    drawTrace(ent, '#2ecae8', 2.2);
 
-    // Highlight active token step vertical cursor
     if (state.tokenStep >= 0 && state.tokenStep < steps.length) {
       const cx = pad.l + ((W - pad.l - pad.r) * state.tokenStep) / Math.max(1, steps.length - 1);
       ctx.strokeStyle = 'rgba(255,255,255,0.45)';
@@ -1090,7 +1089,12 @@
     ctx.font = '9px ui-monospace, monospace';
     ctx.fillText(yMax.toFixed(1) + 'b', 4, pad.t + 6);
     ctx.fillText('0.0b', 4, H - pad.b);
-    const last = steps[Math.min(state.tokenStep, steps.length - 1)];
+  }
+
+  function renderOscilloscope(steps) {
+    drawTelemetryWave($('oscilloscope-canvas'), steps);
+    drawTelemetryWave($('pred-sparkline'), steps);
+    const last = steps && steps.length ? steps[Math.min(state.tokenStep, steps.length - 1)] : null;
     const rd = $('osc-readout');
     if (rd && last) {
       rd.textContent = `STEP ${last.step} · H=${(last.entropy_top10_bits || 0).toFixed(2)}b · SURP=${(-Math.log2(Math.max(last.prob || 1, 1e-6))).toFixed(2)}b · MARGIN=${((last.top1_top2_margin || 0) * 100).toFixed(0)}%`;
@@ -1098,14 +1102,18 @@
   }
 
   function renderForkPredictor(steps) {
-    const tokHost = $('fork-tokens');
-    const brHost = $('fork-branches');
-    if (!tokHost || !brHost) return;
-    tokHost.innerHTML = '';
-    brHost.innerHTML = '';
+    const ribbon = $('pred-ribbon');
+    const probList = $('pred-prob-list');
+    const forkCards = $('pred-fork-cards');
+    const prefixEl = $('pred-prefix-preview');
+    if (!ribbon || !probList || !forkCards) return;
+
+    ribbon.innerHTML = '';
+    probList.innerHTML = '';
+    forkCards.innerHTML = '';
 
     if (!steps || !steps.length) {
-      brHost.innerHTML = '<span style="font:10px/1 var(--mono);color:var(--muted);">Send a message or select a run to explore live word predictions &amp; counterfactual forks.</span>';
+      ribbon.innerHTML = '<span class="panel-meta">Send a message or load a recorded run to explore live token predictions &amp; counterfactual forks.</span>';
       return;
     }
 
@@ -1113,33 +1121,97 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       const uncertain = (st.entropy_top10_bits || 0) > 1.8;
-      btn.className = 'fork-tok' + (idx === state.tokenStep ? ' selected' : '') + (uncertain ? ' uncertain' : '');
-      btn.title = `Step ${idx} · p=${(st.prob * 100).toFixed(1)}% · H=${(st.entropy_top10_bits || 0).toFixed(2)}b`;
+      btn.className = 'pred-tok' + (idx === state.tokenStep ? ' selected' : '') + (uncertain ? ' uncertain' : '');
+      btn.title = `Step ${idx} · ID ${st.token_id} · p=${(st.prob * 100).toFixed(1)}% · H=${(st.entropy_top10_bits || 0).toFixed(2)}b`;
       btn.textContent = formatTok(st.token);
       btn.addEventListener('click', () => {
         state.tokenStep = idx;
         renderTokenTimeline();
       });
-      tokHost.appendChild(btn);
+      ribbon.appendChild(btn);
     });
 
     const cur = steps[Math.min(state.tokenStep, steps.length - 1)];
-    if (!cur || !cur.top_candidates) return;
+    if (!cur) return;
 
-    cur.top_candidates.slice(0, 4).forEach((cand, cIdx) => {
-      const pill = document.createElement('button');
-      pill.type = 'button';
-      const isChosen = cIdx === 0 && cand.id === cur.token_id;
-      pill.className = 'branch-pill' + (isChosen ? ' chosen' : '');
-      const pct = (cand.prob * 100).toFixed(1);
-      pill.textContent = isChosen
-        ? `✓ ${formatTok(cand.token)} (${pct}%)`
-        : `⑂ Fork "${formatTok(cand.token)}" (${pct}%)`;
-      if (!isChosen) {
-        pill.title = `Counterfactually fork generation at step ${state.tokenStep} with "${cand.token}"`;
-        pill.addEventListener('click', () => forkFromStep(steps, state.tokenStep, cand.token));
-      }
-      brHost.appendChild(pill);
+    const surp = cur.surprisal_bits != null
+      ? Number(cur.surprisal_bits)
+      : -Math.log2(Math.max(Number(cur.prob || 1), 1e-6));
+
+    if ($('pred-step-meta')) $('pred-step-meta').textContent = `STEP ${state.tokenStep} / ${steps.length - 1}`;
+    if ($('pred-chosen-meta')) $('pred-chosen-meta').textContent = `CHOSEN: "${formatTok(cur.token)}" (${(cur.prob * 100).toFixed(1)}%)`;
+    if ($('pred-kpi-ent')) $('pred-kpi-ent').textContent = `${(cur.entropy_top10_bits || 0).toFixed(3)} b`;
+    if ($('pred-kpi-surp')) $('pred-kpi-surp').textContent = `${surp.toFixed(3)} b`;
+    if ($('pred-kpi-gap')) $('pred-kpi-gap').textContent = `${((cur.top1_top2_margin || 0) * 100).toFixed(1)}%`;
+    if ($('pred-kpi-tail')) $('pred-kpi-tail').textContent = `${((cur.residual_tail_mass || 0) * 100).toFixed(2)}%`;
+
+    const cands = cur.top_candidates || [];
+    probList.innerHTML = cands
+      .map((cand, idx) => {
+        const pct = Math.max(0, Math.min(100, cand.prob * 100));
+        const isChosen = idx === 0 && cand.id === cur.token_id;
+        return `
+          <div class="prob-row">
+            <div class="prob-tok" title="Token ID ${cand.id}">${escapeHtml(formatTok(cand.token))}</div>
+            <div class="prob-track"><div class="prob-fill ${isChosen ? 'chosen' : ''}" style="width:${pct.toFixed(1)}%"></div></div>
+            <div class="prob-num">${pct.toFixed(1)}%</div>
+            <div class="prob-num">${cand.logprob.toFixed(2)}</div>
+          </div>`;
+      })
+      .join('');
+
+    const prefixBefore = steps.slice(0, state.tokenStep).map((s) => s.token).join('');
+    if (prefixEl) {
+      prefixEl.innerHTML = `<strong>Prefix before Step ${state.tokenStep}:</strong> ${escapeHtml(prefixBefore || '(start of reply)')} <span style="color:var(--cyan);">[${escapeHtml(formatTok(cur.token))}]</span>`;
+    }
+
+    const runnerUps = cands.filter((c, i) => !(i === 0 && c.id === cur.token_id)).slice(0, 4);
+    if (!runnerUps.length) {
+      forkCards.innerHTML = '<div class="panel-meta">No alternative candidates available for this provider/step.</div>';
+    } else {
+      runnerUps.forEach((cand, rIdx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'fork-card-btn';
+        card.innerHTML = `
+          <span>#${rIdx + 2} <span class="fork-alt">"${escapeHtml(formatTok(cand.token))}"</span> · ${(cand.prob * 100).toFixed(1)}% (lp ${cand.logprob.toFixed(2)})</span>
+          <span class="fork-cta">⑂ Fork Here</span>
+        `;
+        card.addEventListener('click', () => forkFromStep(steps, state.tokenStep, cand.token));
+        forkCards.appendChild(card);
+      });
+    }
+
+    renderBranchHistory();
+  }
+
+  function renderBranchHistory() {
+    const host = $('pred-branch-history');
+    const count = $('pred-branch-count');
+    if (count) count.textContent = `${state.branchHistory.length} FORKS`;
+    if (!host) return;
+    if (!state.branchHistory.length) {
+      host.innerHTML = '<div class="panel-meta">No forks yet. Click any runner-up card above to branch generation live.</div>';
+      return;
+    }
+    host.innerHTML = '';
+    state.branchHistory.forEach((br) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'branch-hist-item';
+      btn.innerHTML = `<span>⑂ Step ${br.step} "${escapeHtml(formatTok(br.altToken))}" → ${escapeHtml(br.reply.slice(0, 38))}</span><span>${br.steps.length} tok</span>`;
+      btn.addEventListener('click', () => {
+        state.liveRun = {
+          prompt: br.prompt,
+          generated_text: br.reply,
+          generated_steps: br.steps,
+          latency_ms: br.latency_ms,
+        };
+        state.tokenStep = 0;
+        renderTokenTimeline();
+        showToast(`LOADED BRANCH FROM "${formatTok(br.altToken)}"`);
+      });
+      host.appendChild(btn);
     });
   }
 
@@ -1155,7 +1227,18 @@
     if (!state.chatMessages.length || state.chatMessages[state.chatMessages.length - 1].role !== 'user') {
       state.chatMessages.push({ role: 'user', content: basePrompt });
     }
-    await streamHarnessReply(basePrompt, prefix, `⑂ FORKED AT STEP ${stepIdx} WITH "${formatTok(altToken)}"`);
+    const resObj = await streamHarnessReply(basePrompt, prefix, `⑂ FORKED AT STEP ${stepIdx} WITH "${formatTok(altToken)}"`);
+    if (resObj) {
+      state.branchHistory.unshift({
+        step: stepIdx,
+        altToken,
+        prompt: basePrompt,
+        reply: resObj.reply,
+        steps: resObj.steps,
+        latency_ms: resObj.latency_ms,
+      });
+      renderBranchHistory();
+    }
   }
 
   function toggleChannelKnockout(ch) {
@@ -1331,7 +1414,7 @@
         };
         state.tokenStep = 0;
         renderTokenTimeline();
-        openInspector(false);
+        setStageMode('predictor');
       });
       foot.appendChild(inspBtn);
       liveBubble.appendChild(foot);
@@ -1348,12 +1431,14 @@
         true
       );
       showToast(forkBanner ? `FORK COMPLETE · ${streamedSteps.length} TOK` : `STREAM COMPLETE · ${streamedSteps.length} TOK`);
+      return { reply: finalReply, steps: streamedSteps, latency_ms: lat };
     } catch (err) {
       setPipelineStage('');
       metaEl.textContent = 'FAILED';
       bodyEl.textContent = `Error: ${err.message}`;
       logEvent('HARNESS_ERR', err.message, true);
       showToast('HARNESS STREAM FAILED');
+      return null;
     } finally {
       setProcessingVisual(false, 'READY');
     }
@@ -1773,21 +1858,35 @@
 
   function setStageMode(mode) {
     const grid = $('stage-grid');
+    const hero = document.querySelector('.visual-hero');
+    const brainBadge = $('dual-brain-status');
     if (!grid) return;
-    grid.classList.remove('dual', 'graph-only', 'brain-only');
+    state.stageMode = mode;
+    grid.classList.remove('dual', 'graph-only', 'brain-only', 'predictor-only');
+    if (hero) hero.classList.toggle('predictor-active', mode === 'predictor');
+
     if (mode === 'dual') {
       dualMode = true;
       grid.classList.add('dual');
     } else if (mode === 'graph') {
       dualMode = false;
       grid.classList.add('graph-only');
-    } else {
+    } else if (mode === 'brain') {
       dualMode = true;
       grid.classList.add('brain-only');
+    } else if (mode === 'predictor') {
+      dualMode = false;
+      grid.classList.add('predictor-only');
     }
+
+    if (brainBadge) {
+      brainBadge.style.display = mode === 'dual' || mode === 'brain' ? '' : 'none';
+    }
+
     document.querySelectorAll('.seg-btn[data-stage]').forEach((b) => {
       b.classList.toggle('active', b.dataset.stage === mode);
     });
+
     if ((mode === 'dual' || mode === 'brain') && window.IntegratedBrainAtlas && !dualBrainAtlas && $('dual-brain-3d')) {
       dualBrainAtlas = new window.IntegratedBrainAtlas({
         stageEl: $('dual-brain-3d'),
@@ -1796,9 +1895,11 @@
       });
       dualBrainAtlas.init();
     }
+
     requestAnimationFrame(() => {
       resize3D();
       if (dualBrainAtlas) dualBrainAtlas.resize();
+      if (mode === 'predictor') renderTokenTimeline();
     });
   }
 
@@ -1868,19 +1969,17 @@
       }
     });
 
-    $('prev-tok-btn')?.addEventListener('click', () => {
+    const stepTokenBy = (delta) => {
       const steps = (state.liveRun || state.telemetry.runs[state.runIndex]).generated_steps || [];
       if (!steps.length) return;
-      state.tokenStep = (state.tokenStep - 1 + steps.length) % steps.length;
+      state.tokenStep = (state.tokenStep + delta + steps.length) % steps.length;
       renderTokenTimeline();
-    });
+    };
 
-    $('next-tok-btn')?.addEventListener('click', () => {
-      const steps = (state.liveRun || state.telemetry.runs[state.runIndex]).generated_steps || [];
-      if (!steps.length) return;
-      state.tokenStep = (state.tokenStep + 1) % steps.length;
-      renderTokenTimeline();
-    });
+    $('prev-tok-btn')?.addEventListener('click', () => stepTokenBy(-1));
+    $('next-tok-btn')?.addEventListener('click', () => stepTokenBy(1));
+    $('pred-prev-btn')?.addEventListener('click', () => stepTokenBy(-1));
+    $('pred-next-btn')?.addEventListener('click', () => stepTokenBy(1));
 
     $('play-tok-btn')?.addEventListener('click', () => {
       state.playingTokens = !state.playingTokens;
@@ -2029,19 +2128,8 @@
     initControls();
     loadProviderConfig();
 
-    // Boot integrated Dual-Stage 3D Brain Ref automatically on desktop
-    if (dualMode && window.IntegratedBrainAtlas && $('dual-brain-3d')) {
-      dualBrainAtlas = new window.IntegratedBrainAtlas({
-        stageEl: $('dual-brain-3d'),
-        statusEl: $('dual-brain-status'),
-        onToast: showToast,
-      });
-      dualBrainAtlas.init();
-      requestAnimationFrame(() => {
-        resize3D();
-        dualBrainAtlas.resize();
-      });
-    }
+    // Default initial stage is Neural Lattice (graph-only); Brain Hologram lazy-loads when selected
+    setStageMode('graph');
 
     try {
       const [telemetry, alignment, probing, logitLens, ledger] = await Promise.all([

@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v0.4.0</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=0.4.0" />
-  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=0.4.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=0.4.0" />
+  <title>CORTEX — Artificial Cognition v0.4.1</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=0.4.1" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=0.4.1" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=0.4.1" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v0.4</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v0.4.1</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -63,16 +63,6 @@
         </div>
       </div>
 
-      <!-- INTERACTIVE FORKING PATHS WORD PREDICTOR (COMPACT, CLICK ANY WORD TO FORK) -->
-      <div class="fork-predictor" id="fork-predictor">
-        <div class="fork-head">
-          <span class="fork-title">Word Predictor · Click any token to see runner-ups &amp; fork ⑂</span>
-          <span class="fork-legend" id="fork-legend">AMBER = HIGH UNCERTAINTY</span>
-        </div>
-        <div class="fork-tokens" id="fork-tokens"></div>
-        <div class="fork-branches" id="fork-branches"></div>
-      </div>
-
       <div class="chat-composer">
         <div class="composer-box">
           <textarea id="chat-input" class="chat-input" rows="2" placeholder="Message CORTEX... (Enter to send, Shift+Enter for newline)"></textarea>
@@ -90,22 +80,23 @@
       </div>
     </section>
 
-    <!-- RIGHT ZONE (60%): FULL-HEIGHT CINEMATIC 3D STAGE -->
+    <!-- RIGHT ZONE (60%): FULL-HEIGHT CINEMATIC STAGE -->
     <section class="visual-hero">
       <div class="stage-top-bar">
-        <div class="segmented" role="tablist" aria-label="3D Stage Mode">
-          <button class="seg-btn active" data-stage="dual" type="button">Dual Core</button>
-          <button class="seg-btn" data-stage="graph" type="button">Neural Lattice</button>
+        <div class="segmented" role="tablist" aria-label="Right Stage Mode">
+          <button class="seg-btn" data-stage="dual" type="button">Dual Core</button>
+          <button class="seg-btn active" data-stage="graph" type="button">Neural Lattice</button>
           <button class="seg-btn" data-stage="brain" type="button">Brain Hologram</button>
+          <button class="seg-btn" data-stage="predictor" type="button">Word Predictor</button>
         </div>
 
         <div class="ctrl-group">
           <span class="stage-badge" id="stage-run-chip">P01 · RECORDED</span>
-          <span class="stage-badge orange" id="dual-brain-status" title="Anatomical reference is unmapped to Qwen4 layers">BRAIN REF (UNMAPPED)</span>
+          <span class="stage-badge orange" id="dual-brain-status" style="display:none;" title="Anatomical reference is unmapped to Qwen4 layers">BRAIN REF (UNMAPPED)</span>
         </div>
       </div>
 
-      <div class="stage-grid dual" id="stage-grid">
+      <div class="stage-grid graph-only" id="stage-grid">
         <div class="stage-pane graph-pane">
           <div class="pane-caption" id="stage-layer-chip">QWEN4 · L00 · l_last-0</div>
           <!-- 3D CAUSAL CHANNEL KNOCKOUT BAR -->
@@ -125,6 +116,66 @@
         <div class="stage-pane dual-brain-pane" id="dual-brain-pane">
           <div class="pane-caption">ANATOMICAL REF · UNMAPPED VISUAL MIRROR</div>
           <div id="dual-brain-3d" aria-label="Integrated 3D anatomical brain hologram"></div>
+        </div>
+
+        <!-- DEDICATED RICH WORD PREDICTOR WORKSPACE -->
+        <div class="stage-pane predictor-pane" id="predictor-pane">
+          <div class="predictor-shell">
+            <!-- Top: Multi-Line Wrapped Interactive Token Ribbon -->
+            <div class="pred-card">
+              <div class="pred-card-head">
+                <span class="panel-title">Interactive Token Ribbon · Click Any Token to Inspect &amp; Fork</span>
+                <div class="ctrl-group">
+                  <span class="panel-meta" id="pred-step-meta">STEP 0</span>
+                  <button class="btn" id="pred-prev-btn" type="button" style="padding:4px 8px;font-size:10px;">◀</button>
+                  <button class="btn" id="pred-next-btn" type="button" style="padding:4px 8px;font-size:10px;">▶</button>
+                </div>
+              </div>
+              <div class="pred-ribbon" id="pred-ribbon"></div>
+            </div>
+
+            <!-- Middle Split: Next-Token Probabilities + Counterfactual Fork Builder -->
+            <div class="pred-split">
+              <div class="pred-card">
+                <div class="pred-card-head">
+                  <span class="panel-title">Next-Token Probability Distribution (Top-10)</span>
+                  <span class="panel-meta" id="pred-chosen-meta">--</span>
+                </div>
+                <div class="pred-kpi-row">
+                  <div class="pred-kpi"><div class="stat-label">Entropy (H)</div><div class="stat-val" id="pred-kpi-ent">--</div></div>
+                  <div class="pred-kpi"><div class="stat-label">Surprisal</div><div class="stat-val orange" id="pred-kpi-surp">--</div></div>
+                  <div class="pred-kpi"><div class="stat-label">Top1–Top2 Gap</div><div class="stat-val" id="pred-kpi-gap">--</div></div>
+                  <div class="pred-kpi"><div class="stat-label">Tail Mass</div><div class="stat-val" id="pred-kpi-tail">--</div></div>
+                </div>
+                <div class="prob-list" id="pred-prob-list"></div>
+              </div>
+
+              <div class="pred-card">
+                <div class="pred-card-head">
+                  <span class="panel-title">Counterfactual Fork Builder (⑂)</span>
+                  <span class="panel-meta">BRANCH FROM RUNNER-UP</span>
+                </div>
+                <div class="pred-prefix-preview" id="pred-prefix-preview">Select a token above to preview prefix &amp; counterfactual branches.</div>
+                <div class="pred-fork-cards" id="pred-fork-cards"></div>
+                <div class="pred-card-head" style="margin-top:12px;margin-bottom:6px;">
+                  <span class="panel-title" style="font-size:10px;">Branch History</span>
+                  <span class="panel-meta" id="pred-branch-count">0 FORKS</span>
+                </div>
+                <div class="pred-branch-history" id="pred-branch-history">
+                  <div class="panel-meta">No forks yet. Click any runner-up card above to branch generation live.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom: Sequence Uncertainty & Surprisal Telemetry Strip -->
+            <div class="pred-card">
+              <div class="pred-card-head">
+                <span class="panel-title">Per-Token Telemetry Strip (Entropy · Surprisal · Confidence Gap)</span>
+                <span class="panel-meta" id="pred-spark-meta">CYAN=H(bits) · AMBER=SURPRISAL · GREEN=MARGIN</span>
+              </div>
+              <canvas id="pred-sparkline" class="data-canvas" width="760" height="72"></canvas>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -505,7 +556,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=0.4.0"></script>
-  <script src="js/cortex-ac.js?v=0.4.0"></script>
+  <script src="js/cortex-brain-panel.js?v=0.4.1"></script>
+  <script src="js/cortex-ac.js?v=0.4.1"></script>
 </body>
 </html>
