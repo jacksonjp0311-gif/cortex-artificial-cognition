@@ -136,7 +136,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "0.6.0")
+        self.assertEqual(health["version"], "0.7.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         replay1 = self._get_json("/api/replay")
@@ -174,6 +174,15 @@ class TestCortexLocalServer(unittest.TestCase):
         code_ok = verify_branch_claims("Use `s[::-1]` in Python.")
         self.assertEqual(code_ok["code_checked"], 1)
         self.assertEqual(code_ok["code_valid"], 1)
+
+        # v0.7.0 Letter-count verifier catches strawberry 'twice' vs 'three times'
+        q = "How many times does the letter 'r' appear in the word 'strawberry'?"
+        cnt_bad = verify_branch_claims("The letter 'r' occurs twice in the word 'strawberry'.", q)
+        self.assertEqual(cnt_bad["count_failed"], 1)
+        self.assertLess(cnt_bad["score_bonus"], 0.0)
+        cnt_ok = verify_branch_claims("Indeed, the letter 'r' occurs three times in the word 'strawberry'.", q)
+        self.assertEqual(cnt_ok["count_passed"], 1)
+        self.assertGreater(cnt_ok["score_bonus"], 0.0)
 
         # Fork classifier suppresses false alarm on stylistic punctuation forks ("Tokyo." vs "Tokyo is...")
         stylistic = classify_fork_divergence(

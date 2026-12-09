@@ -1118,6 +1118,49 @@ body {
   flex-wrap: wrap;
 }
 
+.landmark-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.landmark-label {
+  font: 9px/1 var(--mono);
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-right: 3px;
+}
+
+.lm-pill {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(46, 202, 232, 0.28);
+  background: rgba(10, 26, 38, 0.72);
+  color: var(--text-soft);
+  font: 10px/1 var(--mono);
+  cursor: pointer;
+  transition: 0.14s ease;
+}
+
+.lm-pill:hover, .lm-pill.active {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+
+.lm-pill.orange {
+  border-color: rgba(217, 107, 39, 0.42);
+  color: #efb287;
+  background: rgba(38, 16, 7, 0.65);
+}
+
+.lm-pill.orange:hover, .lm-pill.orange.active {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+  color: #ffd0ad;
+}
+
 .scrubber-wrap {
   display: flex;
   align-items: center;

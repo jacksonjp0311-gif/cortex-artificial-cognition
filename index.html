@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v0.6.0</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=0.6.0" />
-  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=0.6.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=0.6.0" />
+  <title>CORTEX — Artificial Cognition v0.7.0</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=0.7.0" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=0.7.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=0.7.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v0.6</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v0.7</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -183,8 +183,17 @@
 
       <div class="stage-hover-tip" id="graph-hover-tip"></div>
 
-      <!-- FLOATING BOTTOM GLASS DOCK (SCRUBBER + MINI OSCILLOSCOPE + CONTROLS) -->
+      <!-- FLOATING BOTTOM GLASS DOCK (SCRUBBER + EMERGENT LANDMARKS + MINI OSCILLOSCOPE) -->
       <div class="stage-bottom-dock">
+        <div class="landmark-row" aria-label="Emergent Qwen4 Architecture Landmarks">
+          <span class="landmark-label">LANDMARKS</span>
+          <button class="lm-pill" data-layer="0" type="button" title="Layer 0: C3 carries 77.5% domain signal (PR=3.9)">L00 Entry</button>
+          <button class="lm-pill" data-layer="21" type="button" title="Layer 21: Peak representational expansion (PR=50.7, EffRank=78.9)">L21 PR Peak</button>
+          <button class="lm-pill" data-layer="22" type="button" title="Layer 22: Largest single-layer residual update (delta=0.914)">L22 Reorg Spike</button>
+          <button class="lm-pill orange" data-layer="36" type="button" title="Layers 35-37: Sharp -8.21 bit KL Crystallization Cliff">L36 Cliff</button>
+          <button class="lm-pill orange" data-layer="37" type="button" title="Layer 37: Median Logit-Lens Top-1 Lock-In layer">L37 Lock-In</button>
+          <button class="lm-pill" data-layer="39" type="button" title="Layer 39: Final build_hc_mix + Q8_0 readout head">L39 Head</button>
+        </div>
         <div class="dock-row">
           <div class="scrubber-wrap">
             <span class="scrubber-label" id="scrubber-label">LAYER L00 / 39</span>
@@ -434,6 +443,31 @@
       </div>
     </div>
 
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">v0.7.0 Domain × Channel Causal Vulnerability (N=120)</span>
+          <span class="panel-meta">FLIP % / MEAN KL (BITS)</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="domain-causal-table">
+            <thead>
+              <tr><th>Domain</th><th>C0</th><th>C1</th><th>C2</th><th>C3</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">v0.7.0 Logit-Lens KL Crystallization Cliff (L00 → L39)</span>
+          <span class="panel-meta">SHARP -8.21b DROP @ L35→L37 · MEDIAN LOCK L37</span>
+        </div>
+        <canvas id="kl-cliff-canvas" class="data-canvas" width="580" height="220"></canvas>
+      </div>
+    </div>
+
     <div class="panel" style="margin-bottom:16px;">
       <div class="panel-header">
         <span class="panel-title">v0.3.0 Exact Causal 4-Channel Ablation (N=120 · Qwen4 GGUF Head Knockout)</span>
@@ -558,7 +592,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=0.6.0"></script>
-  <script src="js/cortex-ac.js?v=0.6.0"></script>
+  <script src="js/cortex-brain-panel.js?v=0.7.0"></script>
+  <script src="js/cortex-ac.js?v=0.7.0"></script>
 </body>
 </html>

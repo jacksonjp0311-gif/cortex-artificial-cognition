@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v0.6.0-2ecae8?style=for-the-badge" alt="Version v0.6.0" />
+  <img src="https://img.shields.io/badge/version-v0.7.0-2ecae8?style=for-the-badge" alt="Version v0.7.0" />
   <img src="https://img.shields.io/badge/Capture-PASS-3cd48a?style=for-the-badge" alt="Capture PASS" />
   <img src="https://img.shields.io/badge/Visualization-PASS-3cd48a?style=for-the-badge" alt="Visualization PASS" />
   <img src="https://img.shields.io/badge/Alignment%20%26%20Causal-PASS-3cd48a?style=for-the-badge" alt="Alignment PASS" />
@@ -33,8 +33,8 @@
 | Step | What You Do | What Happens Live |
 | --- | --- | --- |
 | **1. Chat &amp; Stream** | Send any prompt in the left **CORTEX Harness** (Local Qwen4-35B by default, or add your own OpenAI / Gemini / Claude key via **`⚙ Key`**). | Tokens stream live via SSE while dual concentric interference ripples travel down the 40-layer 3D lattice and the **Live Oscilloscope** traces Shannon Entropy (cyan), Surprisal (orange), and Margin (green). |
-| **2. Verifier-Guided Auto-Fork (`⚡`)** | Switch the right stage to **`Word Predictor`** (or click **`Inspect Tokens ▸`**) and click **`⚡ Auto-Optimize Fork`**. | Runs KV-cached Top-3 counterfactual lookahead branches (`cache_prompt: true`), classifies the fork (`SEMANTIC DIVERGENCE` vs. `STRATEGY FORK` vs. `STYLISTIC ONLY` to suppress punctuation false alarms), verifies inline math equations (`MATH ✓`) &amp; Python syntax (`CODE ✓`), and promotes any branch with 1 click. |
-| **3. Scrub `L00 → L39` &amp; Knockout `C0–C3`** | Drag the bottom **Layer Slider** (or hit **`▶ Sweep`**) and click **`C0` `C1` `C2` `C3`** in the top-right of the 3D lattice. | A floating dark-glass **3D Logit-Lens Callout** tracks the active layer ring showing real Top-3 predicted next words and Lock-In %, while clicking a channel dims its helix and overlays its real `N=120` causal ablation impact. |
+| **2. Verifier-Guided Auto-Fork (`⚡`)** | Switch the right stage to **`Word Predictor`** (or click **`Inspect Tokens ▸`**) and click **`⚡ Auto-Optimize Fork`**. | Runs KV-cached Top-3 counterfactual lookahead branches (`cache_prompt: true`), classifies the fork (`SEMANTIC DIVERGENCE` vs. `STRATEGY FORK` vs. `STYLISTIC ONLY`), deterministically verifies inline math (`MATH ✓`), Python syntax (`CODE ✓`), and letter counts (`COUNT ✓ / ✗`, rescuing `"strawberry"` from `"twice"` → `"three times"`), and promotes any branch with 1 click. |
+| **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click the 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
 | **4. Inspect Your Own Prompt (`Capture 40L`)** | Click **`Capture 40L`** in the composer toolbar or open **`Inspector ▸`**. | Runs Aperture offline capture on your custom prompt and hot-loads all 40 real `[4, 2048]` `float32` layers straight into the 3D lattice, 40×64 activation heatmap, and SHA-256 receipt panel. |
 
 ---
@@ -55,7 +55,13 @@ Probing all 4 residual channels (`C0–C3`) across 120 stratified 6-domain promp
 
 > **Key Takeaway:** High linear probe accuracy (`C2 = 97.5%` at `L25`) does **not** imply causal dominance at the output head (`C2` ablation flips only `3.3%` of Top-1 predictions, whereas `C1` flips `20.0%` and `C0` increases entropy by `+5.90 bits`).
 
-### 2. Anisotropy-Deflated Alignment &amp; Exact GGUF Logit Lens
+### 2. Emergent Computational Architecture (`Qwen4-35B-A3B`)
+Mining all `4,800` verified tensors + `20 × 40` exact GGUF Logit Lens trajectories ([discover_emergent.py](scripts/discover_emergent.py)) surfaced three sharp emergent landmarks:
+- **12.9× Expansion-Compression Hourglass:** Participation Ratio expands from `PR = 3.94` at `L00` (`Top1Var = 46.4%`) to a peak at **`L21` (`PR = 50.66`, `EffRank = 78.91`)**, immediately followed by the network's largest residual reorganization spike at **`L22` (`delta_ratio = 0.9136`)**, compressing back to `PR = 25.5` at `L28`.
+- **The `L35 → L37` Crystallization Cliff:** Mean KL-divergence to `L39` plunges by **`-8.21 bits` in just 2 layers** (`L35: 9.14b → L36: 5.72b → L37: 0.93b`), with median Top-1 lock-in at **`L37`** (`min = L36`, `max = L39`).
+- **Domain-Specific Causal Fingerprints (`N=120`):** `arithmetic` flips depend *exclusively* on `C1` (`35.0%` flips vs. `0.0%` for `C0`, `C2`, `C3`); `calibration` is fragile across every channel (`C1: 45%`, `C0: 30%`, `C2: 15%`, `C3: 10%`); `symbolic_code` suffers a massive `2.018b` KL spike under `C0` ablation; and `factual` recall is the most redundant (`0–5%` flips across all channels).
+
+### 3. Anisotropy-Deflated Alignment &amp; Exact GGUF Logit Lens
 - **Deep-Layer Anisotropy Control (`N=500` permutations):** Deflating the top-3 principal anisotropy directions confirms significant cross-layer geometric alignment across all tested pairs (`L0→L1 = 0.9875`, `L20→L39 = 0.7880`, `L0→L39 = 0.2601`; all `p = 0.0020`).
 - **Cross-Architecture Convergence (`Qwen4 [4×2048]` ↔ `Qwen3.6 [1×2048]`):** Shared depths align strongly above shuffled chance (`L0: 0.9551`, `L20: 0.9235`, `L39: 0.8555`; all `p = 0.0050`).
 - **Exact GGUF Logit Lens Verification:** Pure-NumPy `build_hc_mix()` + `Q8_0 output.weight` projection matches live Vulkan `llama-server` `L39` Top-1 probabilities within ~1% (`p01: 0.6312 vs 0.6362`, `p03: 0.9478 vs 0.9290`).

@@ -107,8 +107,15 @@ def _safe_eval_arith(expr: str) -> float | None:
         return None
 
 
-def verify_branch_claims(reply: str) -> dict[str, Any]:
-    """Deterministic, sandbox-free verification of arithmetic equations and inline Python syntax."""
+_WORD_NUMS = {
+    "zero": 0, "none": 0, "once": 1, "one": 1, "twice": 2, "two": 2,
+    "thrice": 3, "three": 3, "four": 4, "five": 5, "six": 6,
+    "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+}
+
+
+def verify_branch_claims(reply: str, prompt: str = "") -> dict[str, Any]:
+    """Deterministic, sandbox-free verification of arithmetic equations, inline Python syntax, and character counts."""
     # 1. Check inline arithmetic equations like '23 × 7 = 161' or '20 * 7 = 140'
     eq_pattern = re.compile(r"(\d[\d\s\+\-\*\/xX×÷\(\)\.]*\d)\s*=\s*(-?\d+(?:\.\d+)?)")
     math_checked = 0
@@ -129,7 +136,6 @@ def verify_branch_claims(reply: str) -> dict[str, Any]:
     code_checked = 0
     code_valid = 0
     for snippet in code_blocks:
-        # Only syntax-check snippets that look like code expressions/statements
         if any(ch in snippet for ch in ("(", "[", "=", ":", "+", "lambda", "def ", "SELECT")):
             code_checked += 1
             try:
@@ -141,6 +147,39 @@ def verify_branch_claims(reply: str) -> dict[str, Any]:
                     code_valid += 1
                 except SyntaxError:
                     pass
+
+    # 3. Deterministic letter/character count check when prompt asks "how many times does letter X appear in word Y"
+    count_checked = 0
+    count_passed = 0
+    count_failed = 0
+    count_detail = ""
+    if prompt:
+        m_cnt = re.search(
+            r"(?:letter|character)\s+['\"]?([a-zA-Z])['\"]?.*?(?:in|of)\s+(?:the\s+word\s+)?['\"]?([a-zA-Z]{2,40})['\"]?",
+            prompt,
+            re.IGNORECASE,
+        )
+        if m_cnt:
+            target_ch = m_cnt.group(1).lower()
+            target_word = m_cnt.group(2).lower()
+            actual_n = target_word.count(target_ch)
+            # Extract claimed count from reply (digits or number words like "twice" / "three times")
+            claimed_n = None
+            m_word = re.search(
+                r"\b(zero|none|once|one|twice|two|thrice|three|four|five|six|seven|eight|nine|ten|\d+)\b(?:\s+times?)?",
+                reply.lower(),
+            )
+            if m_word:
+                tok = m_word.group(1)
+                claimed_n = int(tok) if tok.isdigit() else _WORD_NUMS.get(tok)
+            if claimed_n is not None:
+                count_checked = 1
+                if claimed_n == actual_n:
+                    count_passed = 1
+                    count_detail = f"COUNT ✓ ({actual_n})"
+                else:
+                    count_failed = 1
+                    count_detail = f"COUNT ✗ (claimed {claimed_n}, actual {actual_n})"
 
     badges: list[str] = []
     score_bonus = 0.0
@@ -157,6 +196,9 @@ def verify_branch_claims(reply: str) -> dict[str, Any]:
             score_bonus += 0.40
         else:
             badges.append(f"CODE PARTIAL ({code_valid}/{code_checked})")
+    if count_checked > 0:
+        badges.append(count_detail)
+        score_bonus += 0.65 if count_passed else -1.25
 
     return {
         "math_checked": math_checked,
@@ -164,6 +206,9 @@ def verify_branch_claims(reply: str) -> dict[str, Any]:
         "math_failed": math_failed,
         "code_checked": code_checked,
         "code_valid": code_valid,
+        "count_checked": count_checked,
+        "count_passed": count_passed,
+        "count_failed": count_failed,
         "badges": badges,
         "score_bonus": round(score_bonus, 3),
     }
@@ -778,6 +823,12 @@ def handle_auto_fork_optimize(req: dict[str, Any]) -> dict[str, Any]:
     base_chat_prompt = "\n".join(chat_lines) + "\nAssistant:"
     prefix_before = "".join(str(s.get("token", "")) for s in baseline_steps[:pivot_idx])
 
+    last_user_prompt = ""
+    for m in reversed(messages):
+        if m.get("role") == "user":
+            last_user_prompt = str(m.get("content", ""))
+            break
+
     t_total0 = time.perf_counter()
     branches = []
     for rank_idx, cand in enumerate(cands):
@@ -842,7 +893,7 @@ def handle_auto_fork_optimize(req: dict[str, Any]) -> dict[str, Any]:
             reindexed_gen.append(gs_copy)
         combined_steps = list(baseline_steps[:pivot_idx]) + [pivot_step_copy] + reindexed_gen
 
-        verif = verify_branch_claims(full_reply)
+        verif = verify_branch_claims(full_reply, last_user_prompt)
         composite_score = round((1.5 - mean_h) + mean_margin * 0.4 + verif["score_bonus"], 4)
 
         branches.append(
@@ -871,7 +922,7 @@ def handle_auto_fork_optimize(req: dict[str, Any]) -> dict[str, Any]:
     div_info = classify_fork_divergence(branches, pivot_idx, pivot_h, pivot_margin)
 
     return {
-        "schema_version": "cortex.auto_fork.v0.6.0",
+        "schema_version": "cortex.auto_fork.v0.7.0",
         "kv_cache_reused": True,
         "pivot_step": pivot_idx,
         "pivot_entropy_bits": round(pivot_h, 4),
@@ -921,7 +972,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "0.6.0",
+                    "version": "0.7.0",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
