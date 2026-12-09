@@ -18,7 +18,12 @@ import sys
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from server.cortex_server import CortexRequestHandler, verify_ledger_chain
+from server.cortex_server import (
+    CortexRequestHandler,
+    classify_fork_divergence,
+    verify_branch_claims,
+    verify_ledger_chain,
+)
 
 DATA_DIR = REPO_ROOT / "data"
 EVIDENCE_DIR = REPO_ROOT / "evidence"
@@ -131,7 +136,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "0.5.0")
+        self.assertEqual(health["version"], "0.6.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         replay1 = self._get_json("/api/replay")
@@ -152,6 +157,50 @@ class TestCortexLocalServer(unittest.TestCase):
 
         ledger = self._get_json("/api/ledger")
         self.assertTrue(ledger["_chain_valid"])
+
+    def test_v060_verifier_and_fork_classifier(self) -> None:
+        # Math verifier catches valid and invalid arithmetic safely
+        good = verify_branch_claims("23 × 7 = 161. Because 20 * 7 = 140 and 3 * 7 = 21.")
+        self.assertEqual(good["math_checked"], 3)
+        self.assertEqual(good["math_passed"], 3)
+        self.assertEqual(good["math_failed"], 0)
+        self.assertGreater(good["score_bonus"], 0.0)
+
+        bad = verify_branch_claims("23 * 7 = 159.")
+        self.assertEqual(bad["math_failed"], 1)
+        self.assertLess(bad["score_bonus"], 0.0)
+
+        # Code syntax verifier checks Python backtick snippets
+        code_ok = verify_branch_claims("Use `s[::-1]` in Python.")
+        self.assertEqual(code_ok["code_checked"], 1)
+        self.assertEqual(code_ok["code_valid"], 1)
+
+        # Fork classifier suppresses false alarm on stylistic punctuation forks ("Tokyo." vs "Tokyo is...")
+        stylistic = classify_fork_divergence(
+            [
+                {"candidate_token": ".", "reply": "Tokyo."},
+                {"candidate_token": " is", "reply": "Tokyo is the capital of Japan."},
+                {"candidate_token": ",", "reply": "Tokyo, the capital of Japan, lies on Honshu."},
+            ],
+            pivot_step=1,
+            pivot_h=2.27,
+            pivot_margin=0.005,
+        )
+        self.assertEqual(stylistic["fork_type"], "STYLISTIC_ONLY")
+        self.assertFalse(stylistic["semantic_alert"])
+
+        # Fork classifier fires semantic alert on real opening divergence (hallucinated premise vs insufficient)
+        semantic = classify_fork_divergence(
+            [
+                {"candidate_token": " Let", "reply": "Let us examine Statement 1: x - y = 2."},
+                {"candidate_token": " The", "reply": "The given equation x + y = 10 is insufficient for a unique value."},
+            ],
+            pivot_step=0,
+            pivot_h=2.50,
+            pivot_margin=0.04,
+        )
+        self.assertEqual(semantic["fork_type"], "SEMANTIC_DIVERGENCE")
+        self.assertTrue(semantic["semantic_alert"])
 
 
 if __name__ == "__main__":

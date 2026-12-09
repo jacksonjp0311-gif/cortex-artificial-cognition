@@ -15,11 +15,14 @@ Serves:
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import math
+import operator
 import os
 import platform
+import re
 import shutil
 import subprocess
 import tempfile
@@ -50,6 +53,170 @@ QWEN4_SHARD1 = Path(
 )
 _CAPTURE_LOCK = threading.Lock()
 _SHA_CACHE: dict[Path, tuple[int, int, str]] = {}
+_LIVE_CAPTURE_CACHE: dict[str, dict[str, Any]] = {}
+
+_STOPWORDS = {
+    "the", "a", "an", "is", "are", "was", "were", "be", "to", "of", "in", "on", "at",
+    "for", "by", "with", "that", "this", "it", "as", "or", "and", "can", "we", "you",
+    "here", "how", "simple", "one", "liner", "using", "context", "term", "indeed", "let",
+}
+
+_SAFE_OPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+    ast.Pow: operator.pow,
+    ast.USub: operator.neg,
+    ast.UAdd: operator.pos,
+}
+
+
+def _safe_eval_arith(expr: str) -> float | None:
+    expr_clean = re.sub(r"(?<=\d)\s*[xX×]\s*(?=\d)", " * ", expr)
+    expr_clean = expr_clean.replace("÷", "/").replace("−", "-").strip()
+    if not expr_clean or len(expr_clean) > 64:
+        return None
+    if not re.fullmatch(r"[0-9\s\+\-\*\/\%\(\)\.]+", expr_clean):
+        return None
+    try:
+        tree = ast.parse(expr_clean, mode="eval")
+    except SyntaxError:
+        return None
+
+    def _eval(node: ast.AST) -> float:
+        if isinstance(node, ast.Expression):
+            return _eval(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return float(node.value)
+        if isinstance(node, ast.BinOp) and type(node.op) in _SAFE_OPS:
+            lv, rv = _eval(node.left), _eval(node.right)
+            if isinstance(node.op, ast.Pow) and abs(rv) > 20:
+                raise ValueError("exponent bound")
+            return float(_SAFE_OPS[type(node.op)](lv, rv))
+        if isinstance(node, ast.UnaryOp) and type(node.op) in _SAFE_OPS:
+            return float(_SAFE_OPS[type(node.op)](_eval(node.operand)))
+        raise ValueError("unsupported node")
+
+    try:
+        val = _eval(tree)
+        return val if math.isfinite(val) else None
+    except Exception:
+        return None
+
+
+def verify_branch_claims(reply: str) -> dict[str, Any]:
+    """Deterministic, sandbox-free verification of arithmetic equations and inline Python syntax."""
+    # 1. Check inline arithmetic equations like '23 × 7 = 161' or '20 * 7 = 140'
+    eq_pattern = re.compile(r"(\d[\d\s\+\-\*\/xX×÷\(\)\.]*\d)\s*=\s*(-?\d+(?:\.\d+)?)")
+    math_checked = 0
+    math_passed = 0
+    math_failed = 0
+    for lhs, rhs in eq_pattern.findall(reply):
+        lhs_val = _safe_eval_arith(lhs)
+        rhs_val = _safe_eval_arith(rhs)
+        if lhs_val is not None and rhs_val is not None:
+            math_checked += 1
+            if abs(lhs_val - rhs_val) < 1e-4:
+                math_passed += 1
+            else:
+                math_failed += 1
+
+    # 2. Check inline backtick code snippets for valid Python syntax
+    code_blocks = re.findall(r"`([^`\n]{2,120})`", reply)
+    code_checked = 0
+    code_valid = 0
+    for snippet in code_blocks:
+        # Only syntax-check snippets that look like code expressions/statements
+        if any(ch in snippet for ch in ("(", "[", "=", ":", "+", "lambda", "def ", "SELECT")):
+            code_checked += 1
+            try:
+                ast.parse(snippet, mode="eval")
+                code_valid += 1
+            except SyntaxError:
+                try:
+                    ast.parse(snippet, mode="exec")
+                    code_valid += 1
+                except SyntaxError:
+                    pass
+
+    badges: list[str] = []
+    score_bonus = 0.0
+    if math_checked > 0:
+        if math_failed == 0:
+            badges.append(f"MATH ✓ ({math_passed}/{math_checked})")
+            score_bonus += 0.35
+        else:
+            badges.append(f"MATH ✗ ({math_failed} err)")
+            score_bonus -= 1.0
+    if code_checked > 0:
+        if code_valid == code_checked:
+            badges.append(f"CODE ✓ ({code_valid})")
+            score_bonus += 0.40
+        else:
+            badges.append(f"CODE PARTIAL ({code_valid}/{code_checked})")
+
+    return {
+        "math_checked": math_checked,
+        "math_passed": math_passed,
+        "math_failed": math_failed,
+        "code_checked": code_checked,
+        "code_valid": code_valid,
+        "badges": badges,
+        "score_bonus": round(score_bonus, 3),
+    }
+
+
+def classify_fork_divergence(branches: list[dict[str, Any]], pivot_step: int, pivot_h: float, pivot_margin: float) -> dict[str, Any]:
+    """
+    Distinguish true SEMANTIC_DIVERGENCE (e.g. hallucinated premise vs calibrated answer)
+    from STYLISTIC_ONLY punctuation/phrasing forks (e.g. 'Tokyo.' vs 'Tokyo is the capital...').
+    """
+    def content_tokens(text: str) -> set[str]:
+        words = re.findall(r"[a-z0-9]+", text.lower())
+        return {w for w in words if len(w) > 2 and w not in _STOPWORDS}
+
+    token_sets = [content_tokens(b["reply"]) for b in branches]
+    # Check if all branches share a strong leading content word (e.g. "tokyo", "161", "ball")
+    first_words = [
+        (re.findall(r"[a-z0-9]+", b["reply"].lower()) or [""])[0]
+        for b in branches
+    ]
+    shared_lead = len(set(first_words)) == 1 and bool(first_words[0])
+
+    # Pairwise Jaccard overlap across branch content words
+    jaccards = []
+    for i in range(len(token_sets)):
+        for j in range(i + 1, len(token_sets)):
+            u = token_sets[i] | token_sets[j]
+            inter = token_sets[i] & token_sets[j]
+            jaccards.append(len(inter) / len(u) if u else 1.0)
+    mean_overlap = float(sum(jaccards) / len(jaccards)) if jaccards else 1.0
+    divergence = round(1.0 - mean_overlap, 4)
+
+    # Check if pivot candidates are purely punctuation/formatting vs lexical content
+    cand_toks = [b["candidate_token"].strip() for b in branches]
+    punct_only = all(t in ("", ".", ",", ":", ";", "-", "'", '"', "\n", "is", "are") for t in cand_toks)
+
+    if shared_lead and (punct_only or mean_overlap >= 0.45):
+        fork_type = "STYLISTIC_ONLY"
+        trigger_alert = False
+    elif divergence >= 0.55 and pivot_h >= 1.8:
+        fork_type = "SEMANTIC_DIVERGENCE"
+        trigger_alert = pivot_step <= 2 and pivot_h >= 2.2 and pivot_margin < 0.20
+    else:
+        fork_type = "STRATEGY_FORK"
+        trigger_alert = False
+
+    return {
+        "fork_type": fork_type,
+        "semantic_divergence": divergence,
+        "mean_lexical_overlap": round(mean_overlap, 4),
+        "shared_leading_answer": shared_lead,
+        "semantic_alert": trigger_alert,
+    }
 
 
 def file_sha256_cached(path: Path) -> str:
@@ -445,7 +612,14 @@ def _parse_single_llama_prob_chunk(chunk: dict[str, Any], step_idx: int) -> dict
 
 
 def capture_live_prompt_40_layers(prompt: str) -> dict[str, Any]:
-    """Run verified Aperture offline capture on a single custom prompt (all 40 layers) and summarize."""
+    """Run verified Aperture offline capture on a single custom prompt (all 40 layers) with prompt-hash cache."""
+    prompt_key = sha256_bytes(prompt.encode("utf-8"))
+    if prompt_key in _LIVE_CAPTURE_CACHE:
+        cached = dict(_LIVE_CAPTURE_CACHE[prompt_key])
+        cached["cache_hit"] = True
+        cached["capture_ms"] = 0.5
+        return cached
+
     if not APERTURE_EXE.exists():
         raise FileNotFoundError(f"Aperture executable not found: {APERTURE_EXE}")
     if not QWEN4_SHARD1.exists():
@@ -544,16 +718,19 @@ def capture_live_prompt_40_layers(prompt: str) -> dict[str, Any]:
                 )
 
             elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-            return {
+            result = {
                 "prompt_id": "LIVE",
                 "prompt": prompt,
                 "domain": "live_capture",
                 "provenance": "LIVE_APERTURE_40_LAYER_CAPTURE",
+                "cache_hit": False,
                 "capture_ms": elapsed_ms,
                 "layers": layer_records,
                 "heatmap_64": heatmap_bins,
                 "tokens": manifest["prompts"][0]["tokens"],
             }
+            _LIVE_CAPTURE_CACHE[prompt_key] = result
+            return result
         finally:
             shutil.rmtree(tmp_root, ignore_errors=True)
 
@@ -665,6 +842,9 @@ def handle_auto_fork_optimize(req: dict[str, Any]) -> dict[str, Any]:
             reindexed_gen.append(gs_copy)
         combined_steps = list(baseline_steps[:pivot_idx]) + [pivot_step_copy] + reindexed_gen
 
+        verif = verify_branch_claims(full_reply)
+        composite_score = round((1.5 - mean_h) + mean_margin * 0.4 + verif["score_bonus"], 4)
+
         branches.append(
             {
                 "candidate_rank": rank_idx + 1,
@@ -677,28 +857,28 @@ def handle_auto_fork_optimize(req: dict[str, Any]) -> dict[str, Any]:
                 "mean_margin": round(mean_margin, 4),
                 "latency_ms": round(elapsed_ms, 2),
                 "output_sha256": sha256_bytes(full_reply.encode("utf-8")),
+                "verification": verif,
+                "composite_score": composite_score,
                 "steps": combined_steps,
             }
         )
 
-    # Identify lowest downstream entropy branch (transparent heuristic, human decides)
-    best_branch_idx = min(
-        range(len(branches)),
-        key=lambda i: (branches[i]["mean_downstream_entropy_bits"], -branches[i]["mean_margin"]),
-    )
+    # Rank by verifier-guided composite score (verified math/code + lower entropy + higher margin)
+    best_branch_idx = max(range(len(branches)), key=lambda i: branches[i]["composite_score"])
     for i, br in enumerate(branches):
         br["recommended_lowest_entropy"] = i == best_branch_idx
 
-    opening_coinflip_alert = pivot_idx <= 2 and pivot_h >= 2.2 and pivot_margin < 0.20
+    div_info = classify_fork_divergence(branches, pivot_idx, pivot_h, pivot_margin)
 
     return {
-        "schema_version": "cortex.auto_fork.v0.5.0",
+        "schema_version": "cortex.auto_fork.v0.6.0",
         "kv_cache_reused": True,
         "pivot_step": pivot_idx,
         "pivot_entropy_bits": round(pivot_h, 4),
         "pivot_margin": round(pivot_margin, 4),
         "exceeds_threshold": pivot_h >= entropy_threshold,
-        "opening_coinflip_alert": opening_coinflip_alert,
+        "opening_coinflip_alert": div_info["semantic_alert"],
+        "fork_classification": div_info,
         "total_latency_ms": round((time.perf_counter() - t_total0) * 1000.0, 2),
         "recommended_rank": branches[best_branch_idx]["candidate_rank"],
         "branches": branches,
@@ -741,7 +921,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "0.5.0",
+                    "version": "0.6.0",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
