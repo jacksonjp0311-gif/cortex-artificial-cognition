@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v0.7.0</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=0.7.0" />
-  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=0.7.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=0.7.0" />
+  <title>CORTEX — Artificial Cognition v1.0.0</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=1.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=1.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=1.0.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v0.7</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v1.0</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -43,6 +43,7 @@
         <div class="harness-title-wrap">
           <span class="harness-title">CORTEX Harness</span>
           <span class="provider-pill" id="active-provider-chip">LOCAL QWEN4</span>
+          <button class="btn" id="guarded-mode-btn" type="button" style="padding:4px 8px;font-size:10px;" title="Auto-intercept high-entropy switches and math/count errors with KV-cached verifier forking">⚡ Guarded: OFF</button>
         </div>
         <span class="panel-meta" id="provenance-text">VERIFIED CAPTURE</span>
       </div>
@@ -200,10 +201,11 @@
             <input type="range" id="layer-slider" class="layer-slider" min="0" max="39" value="0" aria-label="Layer scrubber" />
           </div>
           <div class="ctrl-group">
+            <button class="btn orange" id="cinema-4d-btn" type="button" style="padding:6px 10px;font-size:11px;" title="Play 12-frame 4D Spatiotemporal Thought-Cinema (37 x 19 = 703)">▶ 4D Cinema</button>
             <button class="btn" id="play-layers-btn" type="button" style="padding:6px 10px;font-size:11px;">▶ Sweep</button>
             <button class="btn active" id="spin-3d-btn" type="button" style="padding:6px 10px;font-size:11px;">Spin</button>
             <button class="btn" id="reset-3d-btn" type="button" style="padding:6px 10px;font-size:11px;">Reset</button>
-            <button class="btn orange" id="verify-replay-btn" type="button" style="padding:6px 10px;font-size:11px;">SHA-256</button>
+            <button class="btn" id="verify-replay-btn" type="button" style="padding:6px 10px;font-size:11px;">SHA-256</button>
           </div>
         </div>
         <div class="osc-mini-wrap">
@@ -446,6 +448,64 @@
     <div class="two-col">
       <div class="panel">
         <div class="panel-header">
+          <span class="panel-title">v1.0.0 Rosetta Stone: Qwen3.6 → Qwen4 Zero-Shot Decoding (N=120)</span>
+          <span class="badge-pass" id="rosetta-badge">CROSS-ARCHITECTURE</span>
+        </div>
+        <div class="trace-box" id="rosetta-summary" style="margin-bottom:10px;">Loading Rosetta Stone results...</div>
+        <div class="table-wrap">
+          <table class="data-table" id="rosetta-table">
+            <thead><tr><th>Depth</th><th>Linear CKA</th><th>Null CKA</th><th>Q4→Q3.6 Cos</th><th>Q3.6→Q4 Cos</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">v1.0.0 Guarded Auto-Heal Benchmark (24 Hard Prompts)</span>
+          <span class="badge-pass" id="guarded-bench-badge">RAW VS GUARDED</span>
+        </div>
+        <div class="trace-box" id="guarded-bench-summary" style="margin-bottom:10px;">Loading Guarded Auto-Heal benchmark...</div>
+        <div class="table-wrap">
+          <table class="data-table" id="guarded-bench-table">
+            <thead><tr><th>Category</th><th>Raw Qwen4</th><th>Guarded</th><th>Rescued</th><th>Regressed</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">v1.0.0 L25 → L39 Cross-Channel Handoff (5-Fold CV R²)</span>
+          <span class="panel-meta">SOLVING THE C2 MYSTERY</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="handoff-table">
+            <thead><tr><th>Source (L25)</th><th>→ L39 C0</th><th>→ L39 C1</th><th>→ L39 C2</th><th>→ L39 C3</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">v1.0.0 Calibration Steering Sweep (α = +2.0 Held-Out)</span>
+          <span class="panel-meta">CONTRASTIVE v_cal INJECTION</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="steering-table">
+            <thead><tr><th>Channel</th><th>α = -1.0 KL</th><th>α = +1.0 KL</th><th>α = +2.0 KL</th><th>α = +2.0 Flips</th><th>α = +2.0 ΔH</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header">
           <span class="panel-title">v0.7.0 Domain × Channel Causal Vulnerability (N=120)</span>
           <span class="panel-meta">FLIP % / MEAN KL (BITS)</span>
         </div>
@@ -592,7 +652,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=0.7.0"></script>
-  <script src="js/cortex-ac.js?v=0.7.0"></script>
+  <script src="js/cortex-brain-panel.js?v=1.0.0"></script>
+  <script src="js/cortex-ac.js?v=1.0.0"></script>
 </body>
 </html>

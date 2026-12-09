@@ -1,0 +1,62 @@
+[
+  {
+    "prompt_id": "t00",
+    "prompt": "What is 37 x 19? Show the steps:",
+    "added_piece": "<PROMPT_END>"
+  },
+  {
+    "prompt_id": "t01",
+    "prompt": "What is 37 x 19? Show the steps: 37",
+    "added_piece": " 37"
+  },
+  {
+    "prompt_id": "t02",
+    "prompt": "What is 37 x 19? Show the steps: 37 x",
+    "added_piece": " x"
+  },
+  {
+    "prompt_id": "t03",
+    "prompt": "What is 37 x 19? Show the steps: 37 x 19",
+    "added_piece": " 19"
+  },
+  {
+    "prompt_id": "t04",
+    "prompt": "What is 37 x 19? Show the steps: 37 x 19 =",
+    "added_piece": " ="
+  },
+  {
+    "prompt_id": "t05",
+    "prompt": "What is 37 x 19? Show the steps: 37 x 19 = 703",
+    "added_piece": " 703"
+  },
+  {
+    "prompt_id": "t06",
+    "prompt": "What is 37 x 19? Show the steps: 37 x 19 = 703.",
+    "added_piece": "."
+  },
+  {
+    "prompt_id": "t07",
+    "prompt": "What is 37 x 19? Show the steps: 37 x 19 = 703. Break",
+    "added_piece": " Break"
+  },
+  {
+    "prompt_id": "t08",
+    "prompt": "What is 37 x 19? Show the steps: 37 x 19 = 703. Break it",
+    "added_piece": " it"
+  },
+  {
+    "prompt_id": "t09",
+    "prompt": "What is 37 x 19? Show the steps: 37 x 19 = 703. Break it down:",
+    "added_piece": " down:"
+  },
+  {
+    "prompt_id": "t10",
+    "prompt": "What is 37 x 19? Show the steps: 37 x 19 = 703. Break it down: 30 x 19 = 570,",
+    "added_piece": " 30 x 19 = 570,"
+  },
+  {
+    "prompt_id": "t11",
+    "prompt": "What is 37 x 19? Show the steps: 37 x 19 = 703. Break it down: 30 x 19 = 570, 7 x 19 = 133.",
+    "added_piece": " 7 x 19 = 133."
+  }
+]
