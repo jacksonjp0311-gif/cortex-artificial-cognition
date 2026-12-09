@@ -404,6 +404,223 @@ body {
   text-decoration: underline;
 }
 
+/* ================= INTERACTIVE FORKING PATHS WORD PREDICTOR ================= */
+.fork-predictor {
+  padding: 9px 14px 10px;
+  border-top: 1px solid var(--border);
+  background: rgba(4, 8, 15, 0.78);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fork-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 10px/1 var(--mono);
+  color: var(--muted);
+}
+
+.fork-title {
+  color: var(--cyan);
+}
+
+.fork-tokens {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 4px;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.fork-tok {
+  flex-shrink: 0;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(130, 195, 225, 0.16);
+  background: rgba(12, 20, 34, 0.78);
+  color: var(--text);
+  font: 11px/1.15 var(--mono);
+  cursor: pointer;
+  white-space: pre;
+  transition: 0.14s ease;
+}
+
+.fork-tok:hover {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+}
+
+.fork-tok.selected {
+  border-color: var(--cyan);
+  background: rgba(46, 202, 232, 0.22);
+  color: #fff;
+}
+
+.fork-tok.uncertain {
+  border-bottom: 2px solid var(--orange);
+  color: #f7c39c;
+}
+
+.fork-branches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+}
+
+.branch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 107, 39, 0.35);
+  background: rgba(34, 15, 6, 0.55);
+  color: #eab083;
+  font: 10px/1 var(--mono);
+  cursor: pointer;
+  transition: 0.14s ease;
+}
+
+.branch-pill:hover {
+  border-color: var(--orange);
+  background: rgba(217, 107, 39, 0.26);
+  color: #fff;
+}
+
+.branch-pill.chosen {
+  border-color: rgba(46, 202, 232, 0.45);
+  background: rgba(12, 36, 48, 0.65);
+  color: var(--cyan);
+  cursor: default;
+}
+
+/* ================= 3D CAUSAL CHANNEL KNOCKOUT & FLOATING LOGIT LENS ================= */
+.knockout-bar {
+  position: absolute;
+  top: 56px;
+  right: 14px;
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 5px;
+  border-radius: 8px;
+  background: rgba(4, 8, 15, 0.82);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+.ko-label {
+  font: 9px/1 var(--mono);
+  color: var(--muted);
+  padding: 0 3px;
+}
+
+.ko-btn {
+  padding: 4px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(46, 202, 232, 0.35);
+  background: rgba(12, 34, 46, 0.72);
+  color: var(--cyan);
+  font: 10px/1 var(--mono);
+  cursor: pointer;
+  transition: 0.14s ease;
+}
+
+.ko-btn.ablated {
+  border-color: rgba(217, 107, 39, 0.65);
+  background: rgba(46, 16, 6, 0.85);
+  color: #f2a26e;
+  text-decoration: line-through;
+}
+
+.knockout-impact {
+  position: absolute;
+  top: 90px;
+  right: 14px;
+  z-index: 16;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: rgba(34, 14, 6, 0.88);
+  border: 1px solid rgba(217, 107, 39, 0.5);
+  color: #f3b588;
+  font: 10px/1.35 var(--mono);
+  max-width: 245px;
+  display: none;
+  pointer-events: none;
+}
+
+.knockout-impact.show {
+  display: block;
+}
+
+.ll-3d-callout {
+  position: absolute;
+  z-index: 14;
+  transform: translate(-50%, -118%);
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(5, 10, 18, 0.88);
+  border: 1px solid rgba(46, 202, 232, 0.38);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+  font: 10px/1.35 var(--mono);
+  color: var(--text);
+  min-width: 168px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.ll-3d-callout.show {
+  opacity: 1;
+}
+
+.ll-3d-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--cyan);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.ll-3d-lock-track {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: 5px;
+  overflow: hidden;
+}
+
+.ll-3d-lock-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--cyan));
+}
+
+.ll-3d-words {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ll-3d-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-soft);
+}
+
+.ll-3d-row.top1 {
+  color: #fff;
+  font-weight: 600;
+}
+
 /* Composer */
 .chat-composer {
   padding: 14px 16px 16px;

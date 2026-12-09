@@ -49,6 +49,18 @@ QWEN4_SHARD1 = Path(
     )
 )
 _CAPTURE_LOCK = threading.Lock()
+_SHA_CACHE: dict[Path, tuple[int, int, str]] = {}
+
+
+def file_sha256_cached(path: Path) -> str:
+    st = path.stat()
+    key = (st.st_mtime_ns, st.st_size)
+    cached = _SHA_CACHE.get(path)
+    if cached and cached[0] == key[0] and cached[1] == key[1]:
+        return cached[2]
+    digest = sha256_bytes(path.read_bytes())
+    _SHA_CACHE[path] = (key[0], key[1], digest)
+    return digest
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -573,8 +585,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             tel_path = DATA_DIR / "recorded_telemetry.json"
             aln_path = DATA_DIR / "alignment_results.json"
             led_path = EVIDENCE_DIR / "evidence_ledger.json"
-            tel_sha = sha256_bytes(tel_path.read_bytes()) if tel_path.exists() else None
-            aln_sha = sha256_bytes(aln_path.read_bytes()) if aln_path.exists() else None
+            tel_sha = file_sha256_cached(tel_path) if tel_path.exists() else None
+            aln_sha = file_sha256_cached(aln_path) if aln_path.exists() else None
             chain_ok = False
             if led_path.exists():
                 chain_ok, _ = verify_ledger_chain(json.loads(led_path.read_text(encoding="utf-8")))
@@ -582,7 +594,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "0.1.0",
+                    "version": "0.4.0",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -598,9 +610,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             if not tel_path.exists():
                 self._send_json({"error": "recorded_telemetry.json not found"}, status=404)
                 return
-            raw = tel_path.read_bytes()
-            doc = json.loads(raw.decode("utf-8"))
-            doc["_verified_sha256"] = sha256_bytes(raw)
+            doc = json.loads(tel_path.read_text(encoding="utf-8"))
+            doc["_verified_sha256"] = file_sha256_cached(tel_path)
             self._send_json(doc)
             return
 
@@ -609,9 +620,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             if not aln_path.exists():
                 self._send_json({"error": "alignment_results.json not found"}, status=404)
                 return
-            raw = aln_path.read_bytes()
-            doc = json.loads(raw.decode("utf-8"))
-            doc["_verified_sha256"] = sha256_bytes(raw)
+            doc = json.loads(aln_path.read_text(encoding="utf-8"))
+            doc["_verified_sha256"] = file_sha256_cached(aln_path)
             self._send_json(doc)
             return
 
@@ -620,9 +630,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             if not prb_path.exists():
                 self._send_json({"error": "probing_v020.json not found"}, status=404)
                 return
-            raw = prb_path.read_bytes()
-            doc = json.loads(raw.decode("utf-8"))
-            doc["_verified_sha256"] = sha256_bytes(raw)
+            doc = json.loads(prb_path.read_text(encoding="utf-8"))
+            doc["_verified_sha256"] = file_sha256_cached(prb_path)
             self._send_json(doc)
             return
 
@@ -631,9 +640,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             if not ll_path.exists():
                 self._send_json({"error": "logit_lens_and_ablation.json not found"}, status=404)
                 return
-            raw = ll_path.read_bytes()
-            doc = json.loads(raw.decode("utf-8"))
-            doc["_verified_sha256"] = sha256_bytes(raw)
+            doc = json.loads(ll_path.read_text(encoding="utf-8"))
+            doc["_verified_sha256"] = file_sha256_cached(ll_path)
             self._send_json(doc)
             return
 
@@ -665,6 +673,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
 
         max_tokens = max(8, min(int(req.get("max_tokens", 128)), 512))
         temperature = max(0.0, min(float(req.get("temperature", 0.2)), 1.5))
+        assistant_prefix = str(req.get("assistant_prefix", ""))
 
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream; charset=utf-8")
@@ -681,7 +690,10 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     content = str(m.get("content", "")).strip()
                     if content:
                         chat_lines.append(f"{role}: {content}")
-                chat_lines.append("Assistant:")
+                if assistant_prefix:
+                    chat_lines.append(f"Assistant:{assistant_prefix}")
+                else:
+                    chat_lines.append("Assistant:")
                 prompt_str = "\n".join(chat_lines)
 
                 payload = json.dumps(
