@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v0.3.0</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=0.3.0" />
-  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=0.3.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=0.3.0" />
+  <title>CORTEX — Artificial Cognition v0.4.0</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=0.4.0" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=0.4.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=0.4.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v0.3</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v0.4</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -63,6 +63,16 @@
         </div>
       </div>
 
+      <!-- INTERACTIVE FORKING PATHS WORD PREDICTOR (COMPACT, CLICK ANY WORD TO FORK) -->
+      <div class="fork-predictor" id="fork-predictor">
+        <div class="fork-head">
+          <span class="fork-title">Word Predictor · Click any token to see runner-ups &amp; fork ⑂</span>
+          <span class="fork-legend" id="fork-legend">AMBER = HIGH UNCERTAINTY</span>
+        </div>
+        <div class="fork-tokens" id="fork-tokens"></div>
+        <div class="fork-branches" id="fork-branches"></div>
+      </div>
+
       <div class="chat-composer">
         <div class="composer-box">
           <textarea id="chat-input" class="chat-input" rows="2" placeholder="Message CORTEX... (Enter to send, Shift+Enter for newline)"></textarea>
@@ -98,6 +108,17 @@
       <div class="stage-grid dual" id="stage-grid">
         <div class="stage-pane graph-pane">
           <div class="pane-caption" id="stage-layer-chip">QWEN4 · L00 · l_last-0</div>
+          <!-- 3D CAUSAL CHANNEL KNOCKOUT BAR -->
+          <div class="knockout-bar" id="knockout-bar" title="Toggle a Qwen4 residual channel to inspect its real N=120 causal ablation impact">
+            <span class="ko-label">CH</span>
+            <button class="ko-btn active" data-ch="0" type="button">C0</button>
+            <button class="ko-btn active" data-ch="1" type="button">C1</button>
+            <button class="ko-btn active" data-ch="2" type="button">C2</button>
+            <button class="ko-btn active" data-ch="3" type="button">C3</button>
+          </div>
+          <div class="knockout-impact" id="knockout-impact"></div>
+          <!-- 3D FLOATING LOGIT-LENS WORD EMERGENCE CALLOUT -->
+          <div class="ll-3d-callout" id="ll-3d-callout"></div>
           <div id="graph-3d" aria-label="Interactive 3D Qwen4 computational lattice"></div>
         </div>
 
@@ -484,7 +505,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=0.3.0"></script>
-  <script src="js/cortex-ac.js?v=0.3.0"></script>
+  <script src="js/cortex-brain-panel.js?v=0.4.0"></script>
+  <script src="js/cortex-ac.js?v=0.4.0"></script>
 </body>
 </html>

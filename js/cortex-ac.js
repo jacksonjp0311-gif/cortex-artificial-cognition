@@ -21,6 +21,9 @@
     compareA: 2, // p03 (math)
     compareB: 0, // p01 (factual)
     processing: false,
+    ablatedChannels: new Set(),
+    cameraTargetXGoal: 0,
+    userDragging3D: false,
     chatMessages: [],
     providerConfig: {
       provider: 'local_qwen4',
@@ -160,6 +163,8 @@
     controls.autoRotateSpeed = 0.55;
     controls.minDistance = 5;
     controls.maxDistance = 32;
+    controls.addEventListener('start', () => { state.userDragging3D = true; });
+    controls.addEventListener('end', () => { state.userDragging3D = false; });
 
     scene.add(new T.HemisphereLight(0x52a8c2, 0x04070d, 0.48));
     const key = new T.DirectionalLight(0x28b6d4, 0.78);
@@ -373,31 +378,39 @@
 
   function animate3D() {
     requestAnimationFrame(animate3D);
-    const mult = state.processing ? 4.2 : 1.0;
-    if (controls) controls.update();
+    const mult = state.processing ? 3.6 : 1.0;
+    if (controls) {
+      if (!state.userDragging3D) {
+        controls.target.x += (state.cameraTargetXGoal - controls.target.x) * 0.055;
+      }
+      controls.update();
+    }
     if (activeRing) activeRing.rotation.x += 0.014 * mult;
     if (activeRingInner) activeRingInner.rotation.x -= 0.02 * mult;
     if (starField) starField.rotation.y += 0.0004 * mult;
 
     // Animate photonic data pulses flowing along the 4 residual curves
     for (const p of pulseParticles) {
+      const knocked = state.ablatedChannels.has(p.channel);
+      p.mesh.visible = !knocked;
+      if (knocked) continue;
       p.t = (p.t + p.speed * mult) % 1;
       const curve = channelCurves[p.channel];
       if (curve) {
         const pt = curve.getPointAt(p.t);
         p.mesh.position.copy(pt);
-        p.mesh.scale.setScalar(state.processing ? 1.45 : 1.0);
+        p.mesh.scale.setScalar(state.processing ? 1.35 : 1.0);
       }
     }
 
-    // Animate entropy-colored photonic wave packets traveling L00 -> L39 on streamed tokens
+    // Animate restrained dark-cyan / amber interference wave packets traveling L00 -> L39
     for (let i = wavePackets.length - 1; i >= 0; i--) {
       const wp = wavePackets[i];
-      wp.progress += 0.032;
+      wp.progress += wp.speed || 0.028;
       const x = -9.75 + wp.progress * 19.5;
       wp.mesh.position.x = x;
-      wp.mesh.scale.setScalar(1.0 + Math.sin(wp.progress * Math.PI) * 0.35);
-      wp.mesh.material.opacity = Math.max(0, (1 - wp.progress) * 0.52);
+      wp.mesh.scale.setScalar(1.0 + Math.sin(wp.progress * Math.PI) * (wp.expand || 0.35));
+      wp.mesh.material.opacity = Math.max(0, (1 - wp.progress) * (wp.baseOpacity || 0.45));
       if (wp.progress >= 1.0) {
         networkGroup.remove(wp.mesh);
         wp.mesh.geometry.dispose();
@@ -406,28 +419,71 @@
       }
     }
 
-    if (renderer && scene && camera) renderer.render(scene, camera);
+    if (renderer && scene && camera) {
+      renderer.render(scene, camera);
+      positionFloatingLogitLens();
+    }
+  }
+
+  function positionFloatingLogitLens() {
+    const callout = $('ll-3d-callout');
+    const host = $('graph-3d');
+    if (!callout || !host || !activeRing || !camera) return;
+    if (!callout.classList.contains('show')) return;
+    const T = window.THREE;
+    const pos = new T.Vector3(activeRing.position.x, 2.25, 0);
+    pos.project(camera);
+    if (pos.z > 1) {
+      callout.style.opacity = '0';
+      return;
+    }
+    const w = host.clientWidth || 1;
+    const h = host.clientHeight || 1;
+    const sx = (pos.x * 0.5 + 0.5) * w;
+    const sy = (-pos.y * 0.5 + 0.5) * h;
+    const clampedX = Math.max(96, Math.min(w - 96, sx));
+    const clampedY = Math.max(108, Math.min(h - 148, sy));
+    callout.style.left = `${clampedX}px`;
+    callout.style.top = `${clampedY}px`;
+    callout.style.opacity = '';
   }
 
   function spawnWavePacket(entropyBits = 0.5) {
     const T = window.THREE;
     if (!T || !networkGroup) return;
-    const normEnt = Math.max(0, Math.min(1, entropyBits / 2.5));
-    const col = cyanOrangeThree(normEnt);
-    const mesh = new T.Mesh(
-      new T.TorusGeometry(2.05, 0.038, 10, 56),
+    const highEnt = entropyBits > 1.8;
+    const outerCol = new T.Color(highEnt ? 0xc8551a : 0x1e9cb8);
+    const innerCol = new T.Color(highEnt ? 0x993e14 : 0x146c85);
+
+    const outer = new T.Mesh(
+      new T.TorusGeometry(2.05, 0.032, 10, 56),
       new T.MeshBasicMaterial({
-        color: col,
+        color: outerCol,
         transparent: true,
-        opacity: 0.52,
+        opacity: 0.48,
         blending: T.AdditiveBlending,
         depthWrite: false,
       })
     );
-    mesh.rotation.y = Math.PI / 2;
-    mesh.position.set(-9.75, 0, 0);
-    networkGroup.add(mesh);
-    wavePackets.push({ mesh, progress: 0 });
+    outer.rotation.y = Math.PI / 2;
+    outer.position.set(-9.75, 0, 0);
+    networkGroup.add(outer);
+    wavePackets.push({ mesh: outer, progress: 0, speed: 0.03, expand: 0.35, baseOpacity: 0.48 });
+
+    const harmonic = new T.Mesh(
+      new T.TorusGeometry(1.75, 0.018, 8, 48),
+      new T.MeshBasicMaterial({
+        color: innerCol,
+        transparent: true,
+        opacity: 0.32,
+        blending: T.AdditiveBlending,
+        depthWrite: false,
+      })
+    );
+    harmonic.rotation.y = Math.PI / 2;
+    harmonic.position.set(-9.75, 0, 0);
+    networkGroup.add(harmonic);
+    wavePackets.push({ mesh: harmonic, progress: 0, speed: 0.022, expand: 0.55, baseOpacity: 0.32 });
   }
 
   function getActiveGeometryRun() {
@@ -446,25 +502,31 @@
       const isSelected = li === state.layerIndex;
       lr.channel_l2.forEach((val, c) => {
         const mesh = layerMeshes[li][c];
+        const knocked = state.ablatedChannels.has(c);
         const norm = (val - minL2) / span;
-        const scale = 0.65 + norm * 1.45 + (isSelected ? 0.35 : 0);
+        const scale = knocked ? 0.35 : 0.65 + norm * 1.45 + (isSelected ? 0.35 : 0);
         mesh.scale.setScalar(scale);
-        const col = cyanOrangeThree(norm);
+        const col = knocked ? new window.THREE.Color(0x161c26) : cyanOrangeThree(norm);
         mesh.material.color.copy(col);
-        mesh.material.emissive.copy(col).multiplyScalar(isSelected ? 0.42 : 0.14);
+        mesh.material.emissive.copy(col).multiplyScalar(knocked ? 0.02 : (isSelected ? 0.42 : 0.14));
 
         // Update radial L2 energy spike length & color
         const spike = channelSpikes[li]?.[c];
         if (spike) {
           const { x, y, z } = spike.userData;
-          const mult = 1.06 + norm * 0.65;
+          const mult = knocked ? 1.02 : 1.06 + norm * 0.65;
           const pos = spike.geometry.attributes.position;
           pos.setXYZ(1, x, y * mult, z * mult);
           pos.needsUpdate = true;
           spike.material.color.copy(col);
-          spike.material.opacity = isSelected ? 0.55 : 0.12 + norm * 0.28;
+          spike.material.opacity = knocked ? 0.04 : (isSelected ? 0.55 : 0.12 + norm * 0.28);
         }
       });
+    });
+
+    // Dim knocked-out channel highway splines
+    spineLines.forEach((line, c) => {
+      line.material.opacity = state.ablatedChannels.has(c) ? 0.03 : 0.22;
     });
 
     const spacing = 0.5;
@@ -472,6 +534,7 @@
     const targetX = xStart + state.layerIndex * spacing;
     if (activeRing) activeRing.position.set(targetX, 0, 0);
     if (activeRingInner) activeRingInner.position.set(targetX, 0, 0);
+    state.cameraTargetXGoal = targetX * 0.42;
   }
 
   /* ===================== INTEGRATED ANATOMICAL BRAIN ===================== */
@@ -603,19 +666,46 @@
     $('stage-layer-chip').textContent = `QWEN4 · L${String(lr.layer).padStart(2, '0')} · ${lr.native_name}`;
     $('inspector-alias').textContent = `${lr.native_name} → ${lr.alias}`;
 
-    // Real GGUF Logit Lens HUD readout for selected layer
+    // Real GGUF Logit Lens HUD readout + Floating 3D Callout for selected layer
     const llHud = $('logit-lens-hud');
-    if (llHud && state.logitLens?.logit_lens_n20 && !state.liveCaptured40) {
+    const ll3d = $('ll-3d-callout');
+    if (state.logitLens?.logit_lens_n20 && !state.liveCaptured40) {
       const llEntry = state.logitLens.logit_lens_n20[run.prompt_id]?.[state.layerIndex];
       if (llEntry) {
         const top3 = llEntry.top5
           .slice(0, 3)
           .map((t) => `${formatTok(t.token)}(${(t.prob * 100).toFixed(1)}%)`)
           .join(' · ');
-        llHud.textContent = `LOGIT LENS L${String(lr.layer).padStart(2, '0')}: ${top3} · KL=${llEntry.kl_to_l39_bits.toFixed(1)}b`;
+        if (llHud) llHud.textContent = `LOGIT LENS L${String(lr.layer).padStart(2, '0')}: ${top3} · KL=${llEntry.kl_to_l39_bits.toFixed(1)}b`;
+        if (ll3d) {
+          const lockPct = Math.round(Math.max(2, Math.min(100, Math.exp(-llEntry.kl_to_l39_bits / 6.5) * 100)));
+          ll3d.innerHTML = `
+            <div class="ll-3d-top">
+              <span>L${String(lr.layer).padStart(2, '0')} LOGIT LENS</span>
+              <span>LOCK ${lockPct}%</span>
+            </div>
+            <div class="ll-3d-lock-track"><div class="ll-3d-lock-fill" style="width:${lockPct}%"></div></div>
+            <div class="ll-3d-words">
+              ${llEntry.top5
+                .slice(0, 3)
+                .map(
+                  (t, i) => `
+                <div class="ll-3d-row ${i === 0 ? 'top1' : ''}">
+                  <span>#${i + 1} ${escapeHtml(formatTok(t.token))}</span>
+                  <span>${(t.prob * 100).toFixed(1)}%</span>
+                </div>`
+                )
+                .join('')}
+            </div>
+          `;
+          ll3d.classList.add('show');
+        }
       }
-    } else if (llHud && state.liveCaptured40) {
-      llHud.textContent = `LIVE 40L L${String(lr.layer).padStart(2, '0')}: L2=${lr.l2_norm.toFixed(1)} · CH1=${lr.channel_l2[1].toFixed(1)}`;
+    } else {
+      if (llHud && state.liveCaptured40) {
+        llHud.textContent = `LIVE 40L L${String(lr.layer).padStart(2, '0')}: L2=${lr.l2_norm.toFixed(1)} · CH1=${lr.channel_l2[1].toFixed(1)}`;
+      }
+      if (ll3d) ll3d.classList.remove('show');
     }
 
     $('stat-l2').textContent = lr.l2_norm.toFixed(3);
@@ -733,7 +823,7 @@
 
     steps.forEach((st, idx) => {
       const span = document.createElement('span');
-      const highEnt = (st.entropy_top10_bits || 0) > 2.0;
+      const highEnt = (st.entropy_top10_bits || 0) > 1.8;
       span.className = 'tok-chip gen' + (idx === state.tokenStep ? ' active' : '') + (highEnt ? ' high-entropy' : '');
       span.title = `Step ${idx} · ID ${st.token_id} · p=${(st.prob * 100).toFixed(2)}% · H=${(st.entropy_top10_bits || 0).toFixed(2)} bits`;
       span.textContent = formatTok(st.token);
@@ -744,6 +834,7 @@
       strip.appendChild(span);
     });
     renderOscilloscope(steps);
+    renderForkPredictor(steps);
 
     const cur = steps[state.tokenStep];
     const probHost = $('prob-list');
@@ -1006,6 +1097,97 @@
     }
   }
 
+  function renderForkPredictor(steps) {
+    const tokHost = $('fork-tokens');
+    const brHost = $('fork-branches');
+    if (!tokHost || !brHost) return;
+    tokHost.innerHTML = '';
+    brHost.innerHTML = '';
+
+    if (!steps || !steps.length) {
+      brHost.innerHTML = '<span style="font:10px/1 var(--mono);color:var(--muted);">Send a message or select a run to explore live word predictions &amp; counterfactual forks.</span>';
+      return;
+    }
+
+    steps.forEach((st, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const uncertain = (st.entropy_top10_bits || 0) > 1.8;
+      btn.className = 'fork-tok' + (idx === state.tokenStep ? ' selected' : '') + (uncertain ? ' uncertain' : '');
+      btn.title = `Step ${idx} · p=${(st.prob * 100).toFixed(1)}% · H=${(st.entropy_top10_bits || 0).toFixed(2)}b`;
+      btn.textContent = formatTok(st.token);
+      btn.addEventListener('click', () => {
+        state.tokenStep = idx;
+        renderTokenTimeline();
+      });
+      tokHost.appendChild(btn);
+    });
+
+    const cur = steps[Math.min(state.tokenStep, steps.length - 1)];
+    if (!cur || !cur.top_candidates) return;
+
+    cur.top_candidates.slice(0, 4).forEach((cand, cIdx) => {
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      const isChosen = cIdx === 0 && cand.id === cur.token_id;
+      pill.className = 'branch-pill' + (isChosen ? ' chosen' : '');
+      const pct = (cand.prob * 100).toFixed(1);
+      pill.textContent = isChosen
+        ? `✓ ${formatTok(cand.token)} (${pct}%)`
+        : `⑂ Fork "${formatTok(cand.token)}" (${pct}%)`;
+      if (!isChosen) {
+        pill.title = `Counterfactually fork generation at step ${state.tokenStep} with "${cand.token}"`;
+        pill.addEventListener('click', () => forkFromStep(steps, state.tokenStep, cand.token));
+      }
+      brHost.appendChild(pill);
+    });
+  }
+
+  async function forkFromStep(steps, stepIdx, altToken) {
+    if (state.processing) return;
+    const prefix = steps.slice(0, stepIdx).map((s) => s.token).join('') + altToken;
+    const basePrompt =
+      state.liveRun?.prompt ||
+      state.chatMessages.slice().reverse().find((m) => m.role === 'user')?.content ||
+      state.telemetry?.runs?.[state.runIndex]?.prompt ||
+      '';
+    if (!basePrompt) return;
+    if (!state.chatMessages.length || state.chatMessages[state.chatMessages.length - 1].role !== 'user') {
+      state.chatMessages.push({ role: 'user', content: basePrompt });
+    }
+    await streamHarnessReply(basePrompt, prefix, `⑂ FORKED AT STEP ${stepIdx} WITH "${formatTok(altToken)}"`);
+  }
+
+  function toggleChannelKnockout(ch) {
+    if (state.ablatedChannels.has(ch)) state.ablatedChannels.delete(ch);
+    else state.ablatedChannels.add(ch);
+
+    document.querySelectorAll('.ko-btn[data-ch]').forEach((btn) => {
+      const idx = Number(btn.dataset.ch);
+      btn.classList.toggle('ablated', state.ablatedChannels.has(idx));
+    });
+
+    const impactEl = $('knockout-impact');
+    if (impactEl) {
+      if (state.ablatedChannels.size === 0) {
+        impactEl.classList.remove('show');
+      } else {
+        const abData = state.logitLens?.causal_channel_ablation_n120?.channels || [];
+        const lines = Array.from(state.ablatedChannels)
+          .sort()
+          .map((c) => {
+            const row = abData.find((r) => r.channel_index === c);
+            return row
+              ? `KNOCKOUT C${c}: ${(row.top1_flip_rate * 100).toFixed(1)}% flips · KL ${row.mean_kl_bits.toFixed(2)}b · ΔH +${row.mean_entropy_delta_bits.toFixed(2)}b`
+              : `KNOCKOUT C${c} ACTIVE`;
+          });
+        impactEl.innerHTML = lines.join('<br/>');
+        impactEl.classList.add('show');
+      }
+    }
+    update3DForRun();
+  }
+
   async function sendHarnessMessage() {
     const input = $('chat-input');
     const text = (input?.value || '').trim();
@@ -1021,17 +1203,21 @@
     input.value = '';
     state.chatMessages.push({ role: 'user', content: text });
     appendChatBubble('user', text, new Date().toLocaleTimeString([], { hour12: false }));
+    await streamHarnessReply(text, '', null);
+  }
 
+  async function streamHarnessReply(userText, assistantPrefix = '', forkBanner = null) {
+    const cfg = state.providerConfig;
     setPipelineStage('encode');
-    setProcessingVisual(true, `STREAMING · ${cfg.provider.toUpperCase()}`);
-    logEvent('HARNESS_TX', `Streaming ${text.length} chars to ${cfg.provider}`, true);
+    setProcessingVisual(true, forkBanner ? 'FORKING PATH...' : `STREAMING · ${cfg.provider.toUpperCase()}`);
+    logEvent('HARNESS_TX', forkBanner ? `${forkBanner}` : `Streaming ${userText.length} chars to ${cfg.provider}`, true);
 
     // Create live-updating assistant message bubble
     const thread = $('chat-thread');
     const liveBubble = document.createElement('div');
     liveBubble.className = 'chat-msg assistant';
     liveBubble.innerHTML = `
-      <div class="chat-meta"><span>ASSISTANT</span><span class="live-meta">STREAMING...</span></div>
+      <div class="chat-meta"><span>${forkBanner ? escapeHtml(forkBanner) : 'ASSISTANT'}</span><span class="live-meta">STREAMING...</span></div>
       <div class="chat-body"></div>
     `;
     thread.appendChild(liveBubble);
@@ -1040,10 +1226,12 @@
     const metaEl = liveBubble.querySelector('.live-meta');
 
     const streamedSteps = [];
-    let replyAccum = '';
+    let replyAccum = assistantPrefix;
+    if (assistantPrefix) bodyEl.textContent = replyAccum.trimStart();
+
     state.liveRun = {
-      prompt: text,
-      generated_text: '',
+      prompt: userText,
+      generated_text: replyAccum,
       generated_steps: streamedSteps,
       latency_ms: 0,
       provider: cfg.provider,
@@ -1060,6 +1248,7 @@
           model: cfg.model,
           base_url: cfg.baseUrl,
           messages: state.chatMessages,
+          assistant_prefix: assistantPrefix,
           max_tokens: 96,
           temperature: 0.2,
         }),
@@ -1113,7 +1302,7 @@
       }
 
       setPipelineStage('lock');
-      const finalReply = (donePayload?.reply || replyAccum).trim();
+      const finalReply = (assistantPrefix ? replyAccum : (donePayload?.reply || replyAccum)).trim();
       bodyEl.textContent = finalReply || '(empty response)';
       state.chatMessages.push({ role: 'assistant', content: finalReply });
 
@@ -1122,20 +1311,19 @@
       const sha = donePayload?.output_sha256 || '';
       metaEl.textContent = `${lat} ms${tps ? ` · ${tps} tok/s` : ''}`;
 
-      // Add clean human-readable telemetry footer with 1-click Inspect Tokens trigger
       const foot = document.createElement('div');
       foot.className = 'msg-telemetry-bar';
       const avgEnt = streamedSteps.length
         ? (streamedSteps.reduce((a, s) => a + (s.entropy_top10_bits || 0), 0) / streamedSteps.length).toFixed(2)
         : '--';
-      foot.innerHTML = `<span>${streamedSteps.length} tok · H̄=${avgEnt}b · SHA ${sha.slice(0, 8)}</span>`;
+      foot.innerHTML = `<span>${streamedSteps.length} tok · H̄=${avgEnt}b</span>`;
       const inspBtn = document.createElement('button');
       inspBtn.type = 'button';
       inspBtn.className = 'link-btn';
       inspBtn.textContent = 'Inspect Tokens ▸';
       inspBtn.addEventListener('click', () => {
         state.liveRun = {
-          prompt: text,
+          prompt: userText,
           generated_text: finalReply,
           generated_steps: streamedSteps,
           latency_ms: lat,
@@ -1156,10 +1344,10 @@
       renderTokenTimeline();
       logEvent(
         'HARNESS_STREAM',
-        `${donePayload?.model || cfg.provider} · ${lat} ms · ${streamedSteps.length} streamed tokens · SHA ${sha.slice(0, 10)}`,
+        `${donePayload?.model || cfg.provider} · ${lat} ms · ${streamedSteps.length} tokens`,
         true
       );
-      showToast(`STREAM COMPLETE · ${streamedSteps.length} TOK (${lat} MS)`);
+      showToast(forkBanner ? `FORK COMPLETE · ${streamedSteps.length} TOK` : `STREAM COMPLETE · ${streamedSteps.length} TOK`);
     } catch (err) {
       setPipelineStage('');
       metaEl.textContent = 'FAILED';
@@ -1167,7 +1355,7 @@
       logEvent('HARNESS_ERR', err.message, true);
       showToast('HARNESS STREAM FAILED');
     } finally {
-      setProcessingVisual(false, 'SYSTEM READY');
+      setProcessingVisual(false, 'READY');
     }
   }
 
@@ -1623,6 +1811,11 @@
     // 3-way segmented stage mode switcher (Dual Core | Neural Lattice | Brain Hologram)
     document.querySelectorAll('.seg-btn[data-stage]').forEach((btn) => {
       btn.addEventListener('click', () => setStageMode(btn.dataset.stage));
+    });
+
+    // Interactive 3D Causal Channel Knockout buttons (C0–C3)
+    document.querySelectorAll('.ko-btn[data-ch]').forEach((btn) => {
+      btn.addEventListener('click', () => toggleChannelKnockout(Number(btn.dataset.ch)));
     });
 
     // Slide-over Inspector Drawer controls
