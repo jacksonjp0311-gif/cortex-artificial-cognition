@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""
+CORTEX — Artificial Cognition v0.1.0
+Automated Qualification & Regression Test Suite.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import threading
+import unittest
+import urllib.request
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+import sys
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT))
+
+from server.cortex_server import CortexRequestHandler, verify_ledger_chain
+
+DATA_DIR = REPO_ROOT / "data"
+EVIDENCE_DIR = REPO_ROOT / "evidence"
+
+
+class TestCortexTelemetryAndAlignment(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.telemetry_path = DATA_DIR / "recorded_telemetry.json"
+        cls.alignment_path = DATA_DIR / "alignment_results.json"
+        cls.ledger_path = EVIDENCE_DIR / "evidence_ledger.json"
+
+        cls.telemetry_raw = cls.telemetry_path.read_bytes()
+        cls.telemetry = json.loads(cls.telemetry_raw.decode("utf-8"))
+        cls.alignment = json.loads(cls.alignment_path.read_text(encoding="utf-8"))
+        cls.ledger = json.loads(cls.ledger_path.read_text(encoding="utf-8"))
+
+    def test_01_telemetry_schema_and_provenance(self) -> None:
+        self.assertEqual(self.telemetry["data_provenance"], "REAL_RECORDED_CAPTURE")
+        self.assertTrue(self.telemetry["model"]["aperture_reference_match"])
+        self.assertEqual(self.telemetry["model"]["layers"], 40)
+        self.assertEqual(self.telemetry["model"]["channels"], 4)
+        self.assertEqual(self.telemetry["model"]["total_residual_dim"], 8192)
+        self.assertEqual(len(self.telemetry["runs"]), 20)
+
+        for run in self.telemetry["runs"]:
+            self.assertEqual(len(run["layers"]), 40)
+            self.assertEqual(len(run["heatmap_64"]), 40)
+            self.assertGreater(len(run["generated_steps"]), 0)
+            for lr in run["layers"]:
+                self.assertEqual(lr["shape"], [4, 2048])
+                self.assertEqual(len(lr["channel_l2"]), 4)
+                self.assertEqual(len(lr["sha256"]), 64)
+                self.assertGreater(lr["l2_norm"], 0.0)
+
+    def test_02_replay_determinism_hash(self) -> None:
+        # Reading the recorded telemetry twice yields bit-identical digests and metrics
+        h1 = hashlib.sha256(self.telemetry_path.read_bytes()).hexdigest()
+        h2 = hashlib.sha256(self.telemetry_path.read_bytes()).hexdigest()
+        self.assertEqual(h1, h2)
+        # Matches evidence ledger entry
+        bundle_entry = next(
+            e for e in self.ledger["entries"] if e["stage"] == "recorded_telemetry_bundle"
+        )
+        self.assertEqual(h1, bundle_entry["payload"]["sha256"])
+
+    def test_03_capture_vs_unmodified_parity(self) -> None:
+        parity = next(
+            e for e in self.ledger["entries"] if e["stage"] == "capture_vs_unmodified_parity"
+        )
+        self.assertEqual(parity["status"], "PASS")
+        self.assertTrue(parity["payload"]["all_exact_match"])
+        self.assertGreaterEqual(len(parity["payload"]["checks"]), 3)
+        for chk in parity["payload"]["checks"]:
+            self.assertTrue(chk["exact_output_match"])
+            self.assertEqual(chk["unmodified_sha256"], chk["captured_sha256"])
+
+    def test_04_evidence_ledger_hash_chain(self) -> None:
+        valid, detail = verify_ledger_chain(self.ledger)
+        self.assertTrue(valid, f"Ledger hash chain invalid: {detail}")
+        self.assertEqual(detail, self.ledger["chain_head_sha256"])
+
+    def test_05_alignment_matrices_and_controls(self) -> None:
+        cka = self.alignment["qwen4_cka_matrix"]
+        rsa = self.alignment["qwen4_rsa_matrix"]
+        self.assertEqual(len(cka), 40)
+        self.assertEqual(len(rsa), 40)
+        for i in range(40):
+            self.assertAlmostEqual(cka[i][i], 1.0, places=4)
+            self.assertAlmostEqual(rsa[i][i], 1.0, places=4)
+
+        # Adjacent layers should beat shuffled null with p < 0.05
+        adj = next(c for c in self.alignment["cross_layer_controls"] if c["label"] == "early_adjacent")
+        self.assertGreater(adj["observed"]["linear_cka"], adj["shuffled_null"]["cka_mean"])
+        self.assertLess(adj["p_values"]["linear_cka"], 0.05)
+
+        # Cross-model Qwen4 <-> Qwen3.6 should cover layers 0, 20, 39
+        cm_layers = [r["layer"] for r in self.alignment["cross_model_qwen4_to_qwen36"]]
+        self.assertEqual(cm_layers, [0, 20, 39])
+        for row in self.alignment["cross_model_qwen4_to_qwen36"]:
+            self.assertGreater(row["observed"]["linear_cka"], row["shuffled_null"]["cka_mean"])
+
+    def test_06_non_claim_and_atlas_preservation(self) -> None:
+        atlas_html = (REPO_ROOT / "atlas.html").read_text(encoding="utf-8")
+        index_html = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("EDUCATIONAL ANATOMICAL REF", atlas_html)
+        self.assertIn("NO QWEN MAPPING", atlas_html)
+        self.assertIn("atlas.html", index_html)
+        self.assertIn("Not a biological decoder", self.alignment["scientific_framing"])
+
+
+class TestCortexLocalServer(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.httpd = ThreadingHTTPServer(("127.0.0.1", 0), CortexRequestHandler)
+        cls.port = cls.httpd.server_address[1]
+        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.httpd.shutdown()
+        cls.httpd.server_close()
+
+    def _get_json(self, path: str) -> dict:
+        with urllib.request.urlopen(f"http://127.0.0.1:{self.port}{path}", timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            return json.loads(resp.read().decode("utf-8"))
+
+    def test_api_endpoints(self) -> None:
+        health = self._get_json("/api/health")
+        self.assertEqual(health["status"], "ok")
+        self.assertTrue(health["ledger_chain_valid"])
+
+        replay1 = self._get_json("/api/replay")
+        replay2 = self._get_json("/api/replay")
+        self.assertEqual(replay1["_verified_sha256"], replay2["_verified_sha256"])
+
+        alignment = self._get_json("/api/alignment")
+        self.assertEqual(len(alignment["qwen4_cka_matrix"]), 40)
+
+        ledger = self._get_json("/api/ledger")
+        self.assertTrue(ledger["_chain_valid"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
