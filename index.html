@@ -69,6 +69,7 @@
           <div class="composer-footer">
             <div class="composer-left-tools">
               <button class="chip-btn" id="open-runs-btn" type="button">Runs (20)</button>
+              <button class="chip-btn" id="capture-40-btn" type="button" title="Run Aperture to capture real 40-layer tensors for the current prompt">Capture 40L</button>
               <button class="chip-btn" id="return-replay-btn" type="button">Replay</button>
               <button class="chip-btn" id="export-session-btn" type="button">Export</button>
               <button class="chip-btn" id="clear-chat-btn" type="button">Clear</button>
@@ -125,9 +126,10 @@
         <div class="osc-mini-wrap">
           <canvas id="oscilloscope-canvas" width="760" height="46"></canvas>
         </div>
-        <div style="display:flex;justify-content:space-between;font:10px/1 var(--mono);color:var(--muted);">
-          <span id="osc-readout">CYAN=ENTROPY · ORANGE=SURPRISAL · GREEN=MARGIN</span>
-          <button class="link-btn" id="open-inspector-link" type="button">Deep Telemetry &amp; Heatmap ▸</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font:10px/1.2 var(--mono);color:var(--muted);">
+          <span id="logit-lens-hud" style="color:var(--cyan);">LOGIT LENS L00: --</span>
+          <span id="osc-readout">CYAN=ENTROPY · ORANGE=SURPRISAL</span>
+          <button class="link-btn" id="open-inspector-link" type="button">Deep Telemetry ▸</button>
         </div>
       </div>
     </section>
@@ -355,6 +357,29 @@
           <div class="panel-meta" style="margin-bottom:6px;">INTRINSIC DIMENSIONALITY (PR = CYAN) &amp; TUNED-LENS CONVERGENCE (ORANGE)</div>
           <canvas id="dim-tuned-canvas" class="data-canvas" width="580" height="200"></canvas>
         </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:16px;">
+      <div class="panel-header">
+        <span class="panel-title">v0.3.0 Exact Causal 4-Channel Ablation (N=120 · Qwen4 GGUF Head Knockout)</span>
+        <span class="badge-pass">CAUSAL DISSOCIATION VERIFIED</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="causal-ablation-table">
+          <thead>
+            <tr>
+              <th>Ablated Channel</th>
+              <th>Top-1 Flip Rate</th>
+              <th>Flips (N=120)</th>
+              <th>Mean KL (bits)</th>
+              <th>Median KL</th>
+              <th>Δ Entropy (bits)</th>
+              <th>Interpretation</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
       </div>
     </div>
 

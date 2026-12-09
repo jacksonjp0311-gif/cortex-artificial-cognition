@@ -20,6 +20,10 @@ import json
 import math
 import os
 import platform
+import shutil
+import subprocess
+import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -32,6 +36,19 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
 EVIDENCE_DIR = REPO_ROOT / "evidence"
 LLAMA_SERVER_URL = os.environ.get("CORTEX_LLAMA_URL", "http://127.0.0.1:8082").rstrip("/")
+APERTURE_EXE = Path(
+    os.environ.get(
+        "CORTEX_APERTURE_EXE",
+        r"C:\Users\jacks\Documents\Codex\2026-12-06\here-is-the-prompt-you-can\work\aperture-env\Scripts\aperture.exe",
+    )
+)
+QWEN4_SHARD1 = Path(
+    os.environ.get(
+        "CORTEX_QWEN4_GGUF",
+        r"C:\Users\jacks\PEGASUS\models\Qwen4-35B-A3B-Q4_K_M\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+    )
+)
+_CAPTURE_LOCK = threading.Lock()
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -415,6 +432,120 @@ def _parse_single_llama_prob_chunk(chunk: dict[str, Any], step_idx: int) -> dict
     }
 
 
+def capture_live_prompt_40_layers(prompt: str) -> dict[str, Any]:
+    """Run verified Aperture offline capture on a single custom prompt (all 40 layers) and summarize."""
+    if not APERTURE_EXE.exists():
+        raise FileNotFoundError(f"Aperture executable not found: {APERTURE_EXE}")
+    if not QWEN4_SHARD1.exists():
+        raise FileNotFoundError(f"Qwen4 GGUF shard not found: {QWEN4_SHARD1}")
+
+    import numpy as np  # lazy import so server still runs without numpy for static/chat mode
+
+    with _CAPTURE_LOCK:
+        t0 = time.perf_counter()
+        tmp_root = Path(tempfile.mkdtemp(prefix="cortex_live_cap_"))
+        try:
+            prompts_file = tmp_root / "prompt.json"
+            out_dir = tmp_root / "out"
+            prompts_file.write_text(
+                json.dumps([{"prompt_id": "live01", "prompt": prompt}]),
+                encoding="utf-8",
+            )
+            proc = subprocess.run(
+                [
+                    str(APERTURE_EXE),
+                    "capture",
+                    "--gguf",
+                    str(QWEN4_SHARD1),
+                    "--prompts",
+                    str(prompts_file),
+                    "--layers",
+                    "all",
+                    "--out",
+                    str(out_dir),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=180,
+                check=False,
+            )
+            if proc.returncode != 0:
+                raise RuntimeError(f"Aperture capture failed ({proc.returncode}): {(proc.stderr or proc.stdout)[:400]}")
+
+            manifest = json.loads((out_dir / "manifest.json").read_text(encoding="utf-8"))
+            n_layers = int(manifest["layers"])
+            n_channels = int(manifest["channels"])
+            emb_dim = int(manifest["embedding"])
+            full_dim = n_channels * emb_dim
+            sha_map = manifest["sha256"]
+
+            layer_records = []
+            heatmap_bins = []
+            prev_vec = None
+            for li in range(n_layers):
+                rel = f"live01/l_out-{li}.npy"
+                vec = np.load(out_dir / rel).astype(np.float64)
+                l2 = float(np.linalg.norm(vec))
+                rms = float(np.sqrt(np.mean(vec ** 2)))
+                mean = float(np.mean(vec))
+                std = float(np.std(vec))
+                vmin = float(np.min(vec))
+                vmax = float(np.max(vec))
+                ch_view = vec.reshape(n_channels, emb_dim)
+                ch_l2 = [round(float(np.linalg.norm(ch_view[c])), 5) for c in range(n_channels)]
+                ch_rms = [round(float(np.sqrt(np.mean(ch_view[c] ** 2))), 5) for c in range(n_channels)]
+                bins = np.sqrt(np.mean(vec.reshape(64, 128) ** 2, axis=1))
+                heatmap_bins.append([round(float(b), 4) for b in bins])
+                near_zero = float(np.mean(np.abs(vec) < (0.05 * rms + 1e-12)))
+                kurt = float(np.mean(((vec - mean) / (std + 1e-12)) ** 4) - 3.0)
+                if prev_vec is None:
+                    cos_prev = None
+                    delta_ratio = None
+                else:
+                    cos_prev = round(float(np.dot(vec, prev_vec) / (l2 * np.linalg.norm(prev_vec) + 1e-12)), 6)
+                    delta_ratio = round(float(np.linalg.norm(vec - prev_vec) / (np.linalg.norm(prev_vec) + 1e-12)), 6)
+                prev_vec = vec
+
+                layer_records.append(
+                    {
+                        "layer": li,
+                        "native_name": manifest["native_names"][str(li)],
+                        "alias": f"l_out-{li}",
+                        "shape": [n_channels, emb_dim],
+                        "flat_dim": full_dim,
+                        "dtype": "float32",
+                        "source_file": f"live_capture/{rel}",
+                        "sha256": sha_map[rel],
+                        "l2_norm": round(l2, 5),
+                        "rms": round(rms, 5),
+                        "mean": round(mean, 6),
+                        "std": round(std, 5),
+                        "min": round(vmin, 5),
+                        "max": round(vmax, 5),
+                        "near_zero_frac": round(near_zero, 5),
+                        "excess_kurtosis": round(kurt, 4),
+                        "channel_l2": ch_l2,
+                        "channel_rms": ch_rms,
+                        "cos_to_prev_layer": cos_prev,
+                        "residual_delta_ratio": delta_ratio,
+                    }
+                )
+
+            elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+            return {
+                "prompt_id": "LIVE",
+                "prompt": prompt,
+                "domain": "live_capture",
+                "provenance": "LIVE_APERTURE_40_LAYER_CAPTURE",
+                "capture_ms": elapsed_ms,
+                "layers": layer_records,
+                "heatmap_64": heatmap_bins,
+                "tokens": manifest["prompts"][0]["tokens"],
+            }
+        finally:
+            shutil.rmtree(tmp_root, ignore_errors=True)
+
+
 class CortexRequestHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=str(REPO_ROOT), **kwargs)
@@ -486,6 +617,17 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json({"error": "probing_v020.json not found"}, status=404)
                 return
             raw = prb_path.read_bytes()
+            doc = json.loads(raw.decode("utf-8"))
+            doc["_verified_sha256"] = sha256_bytes(raw)
+            self._send_json(doc)
+            return
+
+        if path == "/api/logit_lens":
+            ll_path = DATA_DIR / "logit_lens_and_ablation.json"
+            if not ll_path.exists():
+                self._send_json({"error": "logit_lens_and_ablation.json not found"}, status=404)
+                return
+            raw = ll_path.read_bytes()
             doc = json.loads(raw.decode("utf-8"))
             doc["_verified_sha256"] = sha256_bytes(raw)
             self._send_json(doc)
@@ -623,7 +765,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = self.path.split("?", 1)[0]
-        if path not in ("/api/live/infer", "/api/harness/chat", "/api/harness/stream", "/api/session/export"):
+        if path not in ("/api/live/infer", "/api/harness/chat", "/api/harness/stream", "/api/session/export", "/api/capture/prompt"):
             self._send_json({"error": "Not found"}, status=404)
             return
 
@@ -633,6 +775,18 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             req = json.loads(raw.decode("utf-8"))
         except Exception as exc:
             self._send_json({"error": f"Invalid JSON payload: {exc}"}, status=400)
+            return
+
+        if path == "/api/capture/prompt":
+            prompt = str(req.get("prompt", "")).strip()
+            if not prompt:
+                self._send_json({"error": "Prompt cannot be empty"}, status=400)
+                return
+            try:
+                captured = capture_live_prompt_40_layers(prompt)
+                self._send_json(captured)
+            except Exception as exc:
+                self._send_json({"error": str(exc)}, status=500)
             return
 
         if path == "/api/harness/stream":
