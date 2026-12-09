@@ -1182,7 +1182,129 @@
       });
     }
 
+    // Opening Coin-Flip Overconfidence Guardrail Alert
+    const alertEl = $('coinflip-alert');
+    if (alertEl) {
+      const openSwitch = steps.slice(0, 3).find((s) => (s.entropy_top10_bits || 0) >= 2.2 && (s.top1_top2_margin || 1) < 0.2);
+      if (openSwitch) {
+        alertEl.innerHTML = `<strong>⚠ Opening Coin-Flip Detected (Step ${openSwitch.step}):</strong> H=${openSwitch.entropy_top10_bits.toFixed(2)}b · margin=${(openSwitch.top1_top2_margin * 100).toFixed(1)}%. Click <strong>⚡ Auto-Optimize Fork</strong> to inspect divergent continuations.`;
+        alertEl.classList.add('show');
+      } else {
+        alertEl.classList.remove('show');
+      }
+    }
+
     renderBranchHistory();
+  }
+
+  async function runAutoForkOptimize() {
+    if (state.processing) return;
+    const activeObj = state.liveRun || state.telemetry?.runs?.[state.runIndex];
+    const steps = activeObj?.generated_steps || [];
+    const basePrompt =
+      state.liveRun?.prompt ||
+      state.chatMessages.slice().reverse().find((m) => m.role === 'user')?.content ||
+      state.telemetry?.runs?.[state.runIndex]?.prompt ||
+      '';
+    if (!steps.length || !basePrompt) {
+      showToast('SEND A PROMPT OR SELECT A RUN FIRST');
+      return;
+    }
+
+    const resHost = $('auto-fork-results');
+    if (resHost) {
+      resHost.innerHTML = '<div class="panel-meta">Running KV-cached Top-3 counterfactual lookahead at highest-entropy switch...</div>';
+    }
+
+    setProcessingVisual(true, 'AUTO-FORK OPTIMIZING...');
+    logEvent('AUTO_FORK_TX', `Scanning highest-entropy switch for "${basePrompt.slice(0, 38)}"`, true);
+
+    try {
+      const msgs = state.chatMessages.length
+        ? state.chatMessages.filter((m) => m.role === 'user').slice(-3)
+        : [{ role: 'user', content: basePrompt }];
+      const res = await fetch('/api/harness/auto_fork', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: msgs,
+          baseline_steps: steps,
+          max_branches: 3,
+          lookahead_tokens: 32,
+          entropy_threshold: 1.8,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Auto-fork failed');
+
+      // Focus the pivot token in the Word Predictor ribbon
+      state.tokenStep = data.pivot_step;
+      renderTokenTimeline();
+
+      if (resHost) {
+        resHost.innerHTML = `<div class="panel-meta" style="color:var(--cyan);">AUTO-FORK PIVOT @ STEP ${data.pivot_step} (H=${data.pivot_entropy_bits.toFixed(2)}b · KV-CACHED TOTAL ${data.total_latency_ms} ms)</div>`;
+        data.branches.forEach((br) => {
+          const card = document.createElement('div');
+          card.className = 'af-card' + (br.recommended_lowest_entropy ? ' best' : '');
+          const badge = br.recommended_lowest_entropy
+            ? '<span class="badge-pass">LOWEST H̄</span>'
+            : br.is_baseline_choice
+              ? '<span class="badge-warn">BASELINE #1</span>'
+              : `<span class="panel-meta">RUNNER-UP #${br.candidate_rank}</span>`;
+          card.innerHTML = `
+            <div class="af-top">
+              <span>#${br.candidate_rank} <strong>"${escapeHtml(formatTok(br.candidate_token))}"</strong> (${(br.candidate_prob * 100).toFixed(1)}%) · H̄=${br.mean_downstream_entropy_bits.toFixed(2)}b · ${br.latency_ms}ms</span>
+              ${badge}
+            </div>
+            <div class="af-reply">${escapeHtml(br.reply)}</div>
+          `;
+          const promoteBtn = document.createElement('button');
+          promoteBtn.type = 'button';
+          promoteBtn.className = 'btn' + (br.recommended_lowest_entropy ? ' active' : '');
+          promoteBtn.style.padding = '4px 9px';
+          promoteBtn.style.fontSize = '10px';
+          promoteBtn.textContent = 'Promote Branch ✓';
+          promoteBtn.addEventListener('click', () => {
+            state.liveRun = {
+              prompt: basePrompt,
+              generated_text: br.reply,
+              generated_steps: br.steps,
+              latency_ms: br.latency_ms,
+              output_sha256: br.output_sha256,
+            };
+            state.chatMessages.push({ role: 'assistant', content: br.reply });
+            appendChatBubble('assistant', br.reply, `⚡ PROMOTED #${br.candidate_rank} "${formatTok(br.candidate_token)}" · H̄=${br.mean_downstream_entropy_bits.toFixed(2)}b`);
+            state.branchHistory.unshift({
+              step: data.pivot_step,
+              altToken: br.candidate_token,
+              prompt: basePrompt,
+              reply: br.reply,
+              steps: br.steps,
+              latency_ms: br.latency_ms,
+            });
+            state.tokenStep = data.pivot_step;
+            updateProvenanceBadge();
+            renderTokenTimeline();
+            showToast(`PROMOTED BRANCH #${br.candidate_rank} (H̄=${br.mean_downstream_entropy_bits.toFixed(2)}b)`);
+          });
+          card.appendChild(promoteBtn);
+          resHost.appendChild(card);
+        });
+      }
+
+      logEvent(
+        'AUTO_FORK_RX',
+        `Pivot step ${data.pivot_step} (H=${data.pivot_entropy_bits.toFixed(2)}b) · ${data.branches.length} KV-cached branches in ${data.total_latency_ms} ms`,
+        true
+      );
+      showToast(`AUTO-FORK COMPLETE (${data.total_latency_ms} MS)`);
+    } catch (err) {
+      if (resHost) resHost.innerHTML = `<div class="panel-meta" style="color:var(--orange);">Error: ${escapeHtml(err.message)}</div>`;
+      logEvent('AUTO_FORK_ERR', err.message, true);
+      showToast('AUTO-FORK FAILED');
+    } finally {
+      setProcessingVisual(false, 'READY');
+    }
   }
 
   function renderBranchHistory() {
@@ -1980,6 +2102,7 @@
     $('next-tok-btn')?.addEventListener('click', () => stepTokenBy(1));
     $('pred-prev-btn')?.addEventListener('click', () => stepTokenBy(-1));
     $('pred-next-btn')?.addEventListener('click', () => stepTokenBy(1));
+    $('auto-fork-btn')?.addEventListener('click', runAutoForkOptimize);
 
     $('play-tok-btn')?.addEventListener('click', () => {
       state.playingTokens = !state.playingTokens;

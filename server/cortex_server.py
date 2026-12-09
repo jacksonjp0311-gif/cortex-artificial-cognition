@@ -272,7 +272,7 @@ def handle_harness_chat(req: dict[str, Any]) -> dict[str, Any]:
                 "seed": 42,
                 "n_probs": 10,
                 "stop": ["\nUser:", "\nSystem:"],
-                "cache_prompt": False,
+                "cache_prompt": True,
             },
             timeout=90.0,
         )
@@ -558,6 +558,153 @@ def capture_live_prompt_40_layers(prompt: str) -> dict[str, Any]:
             shutil.rmtree(tmp_root, ignore_errors=True)
 
 
+def handle_auto_fork_optimize(req: dict[str, Any]) -> dict[str, Any]:
+    """
+    Adaptive Entropy-Gated Branching (v0.5.0):
+    Finds the highest-entropy hesitation switch in baseline_steps, reuses KV cache
+    via cache_prompt=True, generates Top-K lookahead branches from that exact pivot,
+    and ranks branches by downstream mean entropy + confidence margin.
+    """
+    messages = req.get("messages") or []
+    baseline_steps = req.get("baseline_steps") or []
+    if not messages or not baseline_steps:
+        raise ValueError("messages and baseline_steps are required")
+
+    max_branches = max(2, min(int(req.get("max_branches", 3)), 4))
+    lookahead_tokens = max(12, min(int(req.get("lookahead_tokens", 32)), 64))
+    entropy_threshold = float(req.get("entropy_threshold", 1.8))
+
+    # Prioritize high-entropy steps in the first 16 tokens where framing locks in
+    search_window = baseline_steps[: min(16, len(baseline_steps))]
+    pivot_idx = 0
+    best_h = -1.0
+    for idx, st in enumerate(search_window):
+        h = float(st.get("entropy_top10_bits", 0.0))
+        cands = st.get("top_candidates") or []
+        if len(cands) >= 2 and h > best_h:
+            best_h = h
+            pivot_idx = idx
+
+    pivot = baseline_steps[pivot_idx]
+    pivot_h = float(pivot.get("entropy_top10_bits", 0.0))
+    pivot_margin = float(pivot.get("top1_top2_margin", 0.0))
+    cands = (pivot.get("top_candidates") or [])[:max_branches]
+    if not cands:
+        raise ValueError("No candidate probabilities available at pivot step")
+
+    chat_lines = []
+    for m in messages[-8:]:
+        role = str(m.get("role", "user")).capitalize()
+        content = str(m.get("content", "")).strip()
+        if content:
+            chat_lines.append(f"{role}: {content}")
+    base_chat_prompt = "\n".join(chat_lines) + "\nAssistant:"
+    prefix_before = "".join(str(s.get("token", "")) for s in baseline_steps[:pivot_idx])
+
+    t_total0 = time.perf_counter()
+    branches = []
+    for rank_idx, cand in enumerate(cands):
+        cand_tok = str(cand.get("token", ""))
+        cand_prob = float(cand.get("prob", 0.0))
+        branch_prefix = prefix_before + cand_tok
+        prompt_str = base_chat_prompt + branch_prefix
+
+        t0 = time.perf_counter()
+        res = http_json(
+            f"{LLAMA_SERVER_URL}/completion",
+            {
+                "prompt": prompt_str,
+                "n_predict": lookahead_tokens,
+                "temperature": 0.0,
+                "seed": 42,
+                "n_probs": 10,
+                "stop": ["\nUser:", "\nSystem:"],
+                "cache_prompt": True,
+            },
+            timeout=60.0,
+        )
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        parsed = parse_live_completion(res, prompt_str, elapsed_ms)
+        gen_steps = parsed["generated_steps"]
+        full_reply = (branch_prefix + parsed["generated_text"]).strip()
+
+        mean_h = (
+            float(sum(s["entropy_top10_bits"] for s in gen_steps) / len(gen_steps))
+            if gen_steps
+            else 0.0
+        )
+        mean_surp = (
+            float(sum(-math.log2(max(s["prob"], 1e-12)) for s in gen_steps) / len(gen_steps))
+            if gen_steps
+            else 0.0
+        )
+        mean_margin = (
+            float(sum(s["top1_top2_margin"] for s in gen_steps) / len(gen_steps))
+            if gen_steps
+            else 0.0
+        )
+        # Combined steps: prefix steps + pivot candidate + newly generated steps
+        pivot_step_copy = {
+            "step": pivot_idx,
+            "token_id": int(cand.get("id", pivot_idx)),
+            "token": cand_tok,
+            "logprob": float(cand.get("logprob", 0.0)),
+            "prob": cand_prob,
+            "entropy_top10_bits": pivot_h,
+            "surprisal_bits": round(-math.log2(max(cand_prob, 1e-12)), 6),
+            "top10_mass": float(pivot.get("top10_mass", 1.0)),
+            "residual_tail_mass": float(pivot.get("residual_tail_mass", 0.0)),
+            "top1_top2_margin": pivot_margin,
+            "top_candidates": pivot.get("top_candidates") or [],
+        }
+        reindexed_gen = []
+        for gi, gs in enumerate(gen_steps):
+            gs_copy = dict(gs)
+            gs_copy["step"] = pivot_idx + 1 + gi
+            gs_copy["surprisal_bits"] = round(-math.log2(max(float(gs_copy["prob"]), 1e-12)), 6)
+            reindexed_gen.append(gs_copy)
+        combined_steps = list(baseline_steps[:pivot_idx]) + [pivot_step_copy] + reindexed_gen
+
+        branches.append(
+            {
+                "candidate_rank": rank_idx + 1,
+                "is_baseline_choice": rank_idx == 0,
+                "candidate_token": cand_tok,
+                "candidate_prob": round(cand_prob, 5),
+                "reply": full_reply,
+                "mean_downstream_entropy_bits": round(mean_h, 4),
+                "mean_surprisal_bits": round(mean_surp, 4),
+                "mean_margin": round(mean_margin, 4),
+                "latency_ms": round(elapsed_ms, 2),
+                "output_sha256": sha256_bytes(full_reply.encode("utf-8")),
+                "steps": combined_steps,
+            }
+        )
+
+    # Identify lowest downstream entropy branch (transparent heuristic, human decides)
+    best_branch_idx = min(
+        range(len(branches)),
+        key=lambda i: (branches[i]["mean_downstream_entropy_bits"], -branches[i]["mean_margin"]),
+    )
+    for i, br in enumerate(branches):
+        br["recommended_lowest_entropy"] = i == best_branch_idx
+
+    opening_coinflip_alert = pivot_idx <= 2 and pivot_h >= 2.2 and pivot_margin < 0.20
+
+    return {
+        "schema_version": "cortex.auto_fork.v0.5.0",
+        "kv_cache_reused": True,
+        "pivot_step": pivot_idx,
+        "pivot_entropy_bits": round(pivot_h, 4),
+        "pivot_margin": round(pivot_margin, 4),
+        "exceeds_threshold": pivot_h >= entropy_threshold,
+        "opening_coinflip_alert": opening_coinflip_alert,
+        "total_latency_ms": round((time.perf_counter() - t_total0) * 1000.0, 2),
+        "recommended_rank": branches[best_branch_idx]["candidate_rank"],
+        "branches": branches,
+    }
+
+
 class CortexRequestHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=str(REPO_ROOT), **kwargs)
@@ -594,7 +741,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "0.4.1",
+                    "version": "0.5.0",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -705,7 +852,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                         "n_probs": 10,
                         "stream": True,
                         "stop": ["\nUser:", "\nSystem:"],
-                        "cache_prompt": False,
+                        "cache_prompt": True,
                     }
                 ).encode("utf-8")
                 upstream_req = urllib.request.Request(
@@ -781,16 +928,38 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = self.path.split("?", 1)[0]
-        if path not in ("/api/live/infer", "/api/harness/chat", "/api/harness/stream", "/api/session/export", "/api/capture/prompt"):
+        if path not in (
+            "/api/live/infer",
+            "/api/harness/chat",
+            "/api/harness/stream",
+            "/api/harness/auto_fork",
+            "/api/session/export",
+            "/api/capture/prompt",
+        ):
             self._send_json({"error": "Not found"}, status=404)
             return
 
         try:
             length = int(self.headers.get("Content-Length", "0"))
             raw = self.rfile.read(min(length, 262144))
-            req = json.loads(raw.decode("utf-8"))
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                text = raw.decode("latin-1")
+            req = json.loads(text)
         except Exception as exc:
             self._send_json({"error": f"Invalid JSON payload: {exc}"}, status=400)
+            return
+
+        if path == "/api/harness/auto_fork":
+            try:
+                self._send_json(handle_auto_fork_optimize(req))
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except urllib.error.URLError as exc:
+                self._send_json({"error": f"Local llama-server unreachable: {exc}"}, status=503)
+            except Exception as exc:
+                self._send_json({"error": f"Auto-fork error: {exc}"}, status=500)
             return
 
         if path == "/api/capture/prompt":
