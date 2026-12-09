@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v0.5.0-2ecae8?style=for-the-badge" alt="Version v0.5.0" />
+  <img src="https://img.shields.io/badge/version-v0.6.0-2ecae8?style=for-the-badge" alt="Version v0.6.0" />
   <img src="https://img.shields.io/badge/Capture-PASS-3cd48a?style=for-the-badge" alt="Capture PASS" />
   <img src="https://img.shields.io/badge/Visualization-PASS-3cd48a?style=for-the-badge" alt="Visualization PASS" />
   <img src="https://img.shields.io/badge/Alignment%20%26%20Causal-PASS-3cd48a?style=for-the-badge" alt="Alignment PASS" />
@@ -33,7 +33,7 @@
 | Step | What You Do | What Happens Live |
 | --- | --- | --- |
 | **1. Chat &amp; Stream** | Send any prompt in the left **CORTEX Harness** (Local Qwen4-35B by default, or add your own OpenAI / Gemini / Claude key via **`⚙ Key`**). | Tokens stream live via SSE while dual concentric interference ripples travel down the 40-layer 3D lattice and the **Live Oscilloscope** traces Shannon Entropy (cyan), Surprisal (orange), and Margin (green). |
-| **2. Word Predictor &amp; Auto-Fork (`⚡`)** | Switch the right stage to **`Word Predictor`** (or click **`Inspect Tokens ▸`** on any reply). Click any amber token to fork manually, or click **`⚡ Auto-Optimize Fork`**. | CORTEX detects opening coin-flip switches (`H ≥ 2.2 bits`, `margin < 20%`), runs KV-cached Top-3 counterfactual lookahead branches (`cache_prompt: true`), compares downstream entropy &amp; calibration side-by-side, and lets you promote any branch with 1 click. |
+| **2. Verifier-Guided Auto-Fork (`⚡`)** | Switch the right stage to **`Word Predictor`** (or click **`Inspect Tokens ▸`**) and click **`⚡ Auto-Optimize Fork`**. | Runs KV-cached Top-3 counterfactual lookahead branches (`cache_prompt: true`), classifies the fork (`SEMANTIC DIVERGENCE` vs. `STRATEGY FORK` vs. `STYLISTIC ONLY` to suppress punctuation false alarms), verifies inline math equations (`MATH ✓`) &amp; Python syntax (`CODE ✓`), and promotes any branch with 1 click. |
 | **3. Scrub `L00 → L39` &amp; Knockout `C0–C3`** | Drag the bottom **Layer Slider** (or hit **`▶ Sweep`**) and click **`C0` `C1` `C2` `C3`** in the top-right of the 3D lattice. | A floating dark-glass **3D Logit-Lens Callout** tracks the active layer ring showing real Top-3 predicted next words and Lock-In %, while clicking a channel dims its helix and overlays its real `N=120` causal ablation impact. |
 | **4. Inspect Your Own Prompt (`Capture 40L`)** | Click **`Capture 40L`** in the composer toolbar or open **`Inspector ▸`**. | Runs Aperture offline capture on your custom prompt and hot-loads all 40 real `[4, 2048]` `float32` layers straight into the 3D lattice, 40×64 activation heatmap, and SHA-256 receipt panel. |
 

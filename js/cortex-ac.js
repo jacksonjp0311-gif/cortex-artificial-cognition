@@ -1242,19 +1242,26 @@
       renderTokenTimeline();
 
       if (resHost) {
-        resHost.innerHTML = `<div class="panel-meta" style="color:var(--cyan);">AUTO-FORK PIVOT @ STEP ${data.pivot_step} (H=${data.pivot_entropy_bits.toFixed(2)}b · KV-CACHED TOTAL ${data.total_latency_ms} ms)</div>`;
+        const fc = data.fork_classification || {};
+        const fType = fc.fork_type || 'STRATEGY_FORK';
+        const divPct = fc.semantic_divergence != null ? `${(fc.semantic_divergence * 100).toFixed(0)}% DIV` : '';
+        const typeCls = fType === 'SEMANTIC_DIVERGENCE' ? 'badge-warn' : 'badge-pass';
+        resHost.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span class="panel-meta" style="color:var(--cyan);">PIVOT @ STEP ${data.pivot_step} · H=${data.pivot_entropy_bits.toFixed(2)}b · ${data.total_latency_ms} ms</span><span class="${typeCls}">${fType.replace('_', ' ')} ${divPct}</span></div>`;
         data.branches.forEach((br) => {
           const card = document.createElement('div');
           card.className = 'af-card' + (br.recommended_lowest_entropy ? ' best' : '');
+          const verBadges = (br.verification?.badges || [])
+            .map((b) => `<span class="${b.includes('✗') ? 'badge-warn' : 'badge-pass'}">${escapeHtml(b)}</span>`)
+            .join(' ');
           const badge = br.recommended_lowest_entropy
-            ? '<span class="badge-pass">LOWEST H̄</span>'
+            ? '<span class="badge-pass">TOP SCORE</span>'
             : br.is_baseline_choice
               ? '<span class="badge-warn">BASELINE #1</span>'
               : `<span class="panel-meta">RUNNER-UP #${br.candidate_rank}</span>`;
           card.innerHTML = `
             <div class="af-top">
               <span>#${br.candidate_rank} <strong>"${escapeHtml(formatTok(br.candidate_token))}"</strong> (${(br.candidate_prob * 100).toFixed(1)}%) · H̄=${br.mean_downstream_entropy_bits.toFixed(2)}b · ${br.latency_ms}ms</span>
-              ${badge}
+              <span style="display:flex;gap:4px;align-items:center;">${verBadges} ${badge}</span>
             </div>
             <div class="af-reply">${escapeHtml(br.reply)}</div>
           `;
@@ -2212,8 +2219,12 @@
         renderLayerList();
         renderLayerInspector();
         renderHeatmap();
-        logEvent('APERTURE_RX', `Hot-loaded 40 real float32 layers in ${data.capture_ms} ms`, true);
-        showToast(`40 LAYERS CAPTURED (${(data.capture_ms / 1000).toFixed(1)}s)`);
+        logEvent(
+          'APERTURE_RX',
+          `${data.cache_hit ? 'Instant cache hit' : 'Hot-loaded 40 real float32 layers'} in ${data.capture_ms} ms`,
+          true
+        );
+        showToast(data.cache_hit ? '40 LAYERS LOADED (CACHE HIT)' : `40 LAYERS CAPTURED (${(data.capture_ms / 1000).toFixed(1)}s)`);
       } catch (err) {
         logEvent('APERTURE_ERR', err.message, true);
         showToast(`CAPTURE ERROR: ${err.message}`);
