@@ -755,15 +755,13 @@
   }
 
   function updateProvenanceBadge() {
-    const badge = $('provenance-badge');
     const txt = $('provenance-text');
+    if (!txt) return;
     if (state.liveRun) {
-      badge.classList.add('live');
-      txt.textContent = `LIVE OUTPUT TELEMETRY · QWEN4-35B (${state.liveRun.latency_ms} ms)`;
+      txt.textContent = `LIVE · ${state.liveRun.latency_ms} ms`;
     } else {
-      badge.classList.remove('live');
-      const shaShort = (state.telemetry._verified_sha256 || '').slice(0, 10);
-      txt.textContent = `RECORDED REAL CAPTURE · SHA-256 ${shaShort}`;
+      const shaShort = (state.telemetry._verified_sha256 || '').slice(0, 8);
+      txt.textContent = `VERIFIED · ${shaShort}`;
     }
   }
 
@@ -787,6 +785,10 @@
     state.layerIndex = (li + 40) % 40;
     const meta = $('layer-count-meta');
     if (meta) meta.textContent = `L${String(state.layerIndex).padStart(2, '0')} · [4, 2048]`;
+    const slider = $('layer-slider');
+    if (slider) slider.value = String(state.layerIndex);
+    const scrubLbl = $('scrubber-label');
+    if (scrubLbl) scrubLbl.textContent = `LAYER L${String(state.layerIndex).padStart(2, '0')} / 39`;
     renderLayerList();
     renderLayerInspector();
     renderHeatmap();
@@ -987,8 +989,8 @@
 
     const cfg = state.providerConfig;
     if (cfg.provider !== 'local_qwen4' && !cfg.apiKey) {
-      $('key-drawer')?.classList.add('open');
-      showToast('ADD YOUR API KEY IN ⚙ API KEY FIRST');
+      $('key-modal')?.classList.add('open');
+      showToast('ADD YOUR API KEY IN ⚙ KEY FIRST');
       return;
     }
 
@@ -1094,7 +1096,33 @@
       const lat = donePayload?.latency_ms || state.liveRun.latency_ms || 0;
       const tps = donePayload?.predicted_per_second || 0;
       const sha = donePayload?.output_sha256 || '';
-      metaEl.textContent = `${lat} ms${tps ? ` · ${tps} tok/s` : ''} · ${sha.slice(0, 8)}`;
+      metaEl.textContent = `${lat} ms${tps ? ` · ${tps} tok/s` : ''}`;
+
+      // Add clean human-readable telemetry footer with 1-click Inspect Tokens trigger
+      const foot = document.createElement('div');
+      foot.className = 'msg-telemetry-bar';
+      const avgEnt = streamedSteps.length
+        ? (streamedSteps.reduce((a, s) => a + (s.entropy_top10_bits || 0), 0) / streamedSteps.length).toFixed(2)
+        : '--';
+      foot.innerHTML = `<span>${streamedSteps.length} tok · H̄=${avgEnt}b · SHA ${sha.slice(0, 8)}</span>`;
+      const inspBtn = document.createElement('button');
+      inspBtn.type = 'button';
+      inspBtn.className = 'link-btn';
+      inspBtn.textContent = 'Inspect Tokens ▸';
+      inspBtn.addEventListener('click', () => {
+        state.liveRun = {
+          prompt: text,
+          generated_text: finalReply,
+          generated_steps: streamedSteps,
+          latency_ms: lat,
+          output_sha256: sha,
+        };
+        state.tokenStep = 0;
+        renderTokenTimeline();
+        openInspector(false);
+      });
+      foot.appendChild(inspBtn);
+      liveBubble.appendChild(foot);
 
       state.liveRun.generated_text = finalReply;
       state.liveRun.latency_ms = lat;
@@ -1490,44 +1518,105 @@
       .join('');
   }
 
+  function openInspector(openRuns = false) {
+    $('inspector-drawer')?.classList.add('open');
+    $('drawer-backdrop')?.classList.add('open');
+    if (openRuns) {
+      const det = $('recorded-runs-details');
+      if (det) det.open = true;
+    }
+  }
+
+  function closeInspector() {
+    $('inspector-drawer')?.classList.remove('open');
+    $('drawer-backdrop')?.classList.remove('open');
+  }
+
+  function setStageMode(mode) {
+    const grid = $('stage-grid');
+    if (!grid) return;
+    grid.classList.remove('dual', 'graph-only', 'brain-only');
+    if (mode === 'dual') {
+      dualMode = true;
+      grid.classList.add('dual');
+    } else if (mode === 'graph') {
+      dualMode = false;
+      grid.classList.add('graph-only');
+    } else {
+      dualMode = true;
+      grid.classList.add('brain-only');
+    }
+    document.querySelectorAll('.seg-btn[data-stage]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.stage === mode);
+    });
+    if ((mode === 'dual' || mode === 'brain') && window.IntegratedBrainAtlas && !dualBrainAtlas && $('dual-brain-3d')) {
+      dualBrainAtlas = new window.IntegratedBrainAtlas({
+        stageEl: $('dual-brain-3d'),
+        statusEl: $('dual-brain-status'),
+        onToast: showToast,
+      });
+      dualBrainAtlas.init();
+    }
+    requestAnimationFrame(() => {
+      resize3D();
+      if (dualBrainAtlas) dualBrainAtlas.resize();
+    });
+  }
+
   /* ===================== CONTROLS & LIVE MODE ===================== */
   function initControls() {
-    $('prev-layer-btn').addEventListener('click', () => selectLayer(state.layerIndex - 1));
-    $('next-layer-btn').addEventListener('click', () => selectLayer(state.layerIndex + 1));
+    $('prev-layer-btn')?.addEventListener('click', () => selectLayer(state.layerIndex - 1));
+    $('next-layer-btn')?.addEventListener('click', () => selectLayer(state.layerIndex + 1));
+    $('layer-slider')?.addEventListener('input', (e) => selectLayer(Number(e.target.value)));
 
-    $('play-layers-btn').addEventListener('click', () => {
+    // 3-way segmented stage mode switcher (Dual Core | Neural Lattice | Brain Hologram)
+    document.querySelectorAll('.seg-btn[data-stage]').forEach((btn) => {
+      btn.addEventListener('click', () => setStageMode(btn.dataset.stage));
+    });
+
+    // Slide-over Inspector Drawer controls
+    $('toggle-inspector-btn')?.addEventListener('click', () => {
+      const isOpen = $('inspector-drawer')?.classList.contains('open');
+      if (isOpen) closeInspector();
+      else openInspector(false);
+    });
+    $('close-inspector-btn')?.addEventListener('click', closeInspector);
+    $('drawer-backdrop')?.addEventListener('click', closeInspector);
+    $('open-inspector-link')?.addEventListener('click', () => openInspector(false));
+    $('open-runs-btn')?.addEventListener('click', () => openInspector(true));
+
+    $('play-layers-btn')?.addEventListener('click', () => {
       state.playingLayers = !state.playingLayers;
       $('play-layers-btn').classList.toggle('active', state.playingLayers);
-      $('play-layers-btn').textContent = state.playingLayers ? '⏸ Pause Sweep' : '▶ Play Layer Sweep';
+      $('play-layers-btn').textContent = state.playingLayers ? '⏸ Pause' : '▶ Sweep';
       clearInterval(state.layerTimer);
       if (state.playingLayers) {
         state.layerTimer = setInterval(() => selectLayer(state.layerIndex + 1), 220);
       }
     });
 
-    $('spin-3d-btn').addEventListener('click', () => {
+    $('spin-3d-btn')?.addEventListener('click', () => {
       state.autoSpin = !state.autoSpin;
       if (controls) controls.autoRotate = state.autoSpin;
       $('spin-3d-btn').classList.toggle('active', state.autoSpin);
     });
 
-    $('reset-3d-btn').addEventListener('click', () => {
+    $('reset-3d-btn')?.addEventListener('click', () => {
       if (camera && controls) {
         camera.position.set(11.5, 5.2, 13.5);
         controls.target.set(0, 0, 0);
         controls.update();
       }
+      if (dualBrainAtlas) dualBrainAtlas.resetView();
     });
 
-    $('dual-brain-btn')?.addEventListener('click', toggleDualBrain);
-
-    $('verify-replay-btn').addEventListener('click', async () => {
+    $('verify-replay-btn')?.addEventListener('click', async () => {
       try {
         const fresh = await fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json');
         const match = fresh._verified_sha256 === state.telemetry._verified_sha256;
         showToast(
           match
-            ? `REPLAY VERIFIED · SHA-256 ${(fresh._verified_sha256 || '').slice(0, 14)} MATCH`
+            ? `REPLAY VERIFIED · SHA-256 ${(fresh._verified_sha256 || '').slice(0, 14)}`
             : 'REPLAY DIGEST CHANGED'
         );
       } catch (err) {
@@ -1535,24 +1624,24 @@
       }
     });
 
-    $('prev-tok-btn').addEventListener('click', () => {
+    $('prev-tok-btn')?.addEventListener('click', () => {
       const steps = (state.liveRun || state.telemetry.runs[state.runIndex]).generated_steps || [];
       if (!steps.length) return;
       state.tokenStep = (state.tokenStep - 1 + steps.length) % steps.length;
       renderTokenTimeline();
     });
 
-    $('next-tok-btn').addEventListener('click', () => {
+    $('next-tok-btn')?.addEventListener('click', () => {
       const steps = (state.liveRun || state.telemetry.runs[state.runIndex]).generated_steps || [];
       if (!steps.length) return;
       state.tokenStep = (state.tokenStep + 1) % steps.length;
       renderTokenTimeline();
     });
 
-    $('play-tok-btn').addEventListener('click', () => {
+    $('play-tok-btn')?.addEventListener('click', () => {
       state.playingTokens = !state.playingTokens;
       $('play-tok-btn').classList.toggle('active', state.playingTokens);
-      $('play-tok-btn').textContent = state.playingTokens ? '⏸' : '▶ Play';
+      $('play-tok-btn').textContent = state.playingTokens ? '⏸' : '▶';
       clearInterval(state.tokenTimer);
       if (state.playingTokens) {
         state.tokenTimer = setInterval(() => {
@@ -1564,9 +1653,15 @@
       }
     });
 
-    // Interactive AI Harness & BYOK Key Controls
+    // Centered BYOK API Key Modal Controls
     $('toggle-key-btn')?.addEventListener('click', () => {
-      $('key-drawer')?.classList.toggle('open');
+      $('key-modal')?.classList.add('open');
+    });
+    $('close-key-modal')?.addEventListener('click', () => {
+      $('key-modal')?.classList.remove('open');
+    });
+    $('key-modal')?.addEventListener('click', (e) => {
+      if (e.target === $('key-modal')) $('key-modal').classList.remove('open');
     });
 
     $('provider-select')?.addEventListener('change', (e) => {
@@ -1583,9 +1678,9 @@
         localStorage.setItem('cortex_ac_provider_v1', JSON.stringify(state.providerConfig));
       } catch (_) {}
       syncProviderUI();
-      $('key-drawer')?.classList.remove('open');
+      $('key-modal')?.classList.remove('open');
       logEvent('CONFIG', `Provider set to ${state.providerConfig.provider}`);
-      showToast(`PROVIDER SAVED: ${state.providerConfig.provider.toUpperCase()}`);
+      showToast(`CONNECTED: ${state.providerConfig.provider.toUpperCase()}`);
     });
 
     $('clear-key-btn')?.addEventListener('click', () => {
