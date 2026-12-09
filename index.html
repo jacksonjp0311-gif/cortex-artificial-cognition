@@ -4,413 +4,355 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v0.1.0</title>
+  <title>CORTEX — Artificial Cognition v0.2.0</title>
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
   <link rel="shortcut icon" href="assets/cortex-icon.ico" />
   <link rel="stylesheet" href="css/cortex-ac.css" />
 </head>
 <body>
+  <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX Icon" class="brand-icon" /></div>
-      <div>
-        <div class="brand-title">CORTEX // ARTIFICIAL COGNITION</div>
-        <div class="brand-sub">v0.1.0 · QWEN4-35B-A3B REAL TELEMETRY · LOCAL RESEARCH WORKBENCH</div>
-      </div>
+      <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v0.2</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
-      <button class="tab-btn active" data-view="view-graph">Command Dashboard</button>
-      <button class="tab-btn" data-view="view-brain">Anatomical Brain (Ref)</button>
-      <button class="tab-btn" data-view="view-compare">Side-by-Side Compare</button>
-      <button class="tab-btn" data-view="view-alignment">Alignment Lab</button>
-      <button class="tab-btn" data-view="view-ledger">Evidence Ledger</button>
+      <button class="tab-btn active" data-view="view-graph">Harness</button>
+      <button class="tab-btn" data-view="view-brain">Brain</button>
+      <button class="tab-btn" data-view="view-compare">Compare</button>
+      <button class="tab-btn" data-view="view-alignment">Probing Lab</button>
+      <button class="tab-btn" data-view="view-ledger">Evidence</button>
     </nav>
 
     <div class="header-right">
-      <div class="process-pill" id="process-pill"><span class="process-dot"></span><span id="process-pill-text">SYSTEM READY</span></div>
-      <div class="provenance-badge" id="provenance-badge" title="Data source verification status">
-        <span class="provenance-dot"></span>
-        <span id="provenance-text">LOADING VERIFIED CAPTURE...</span>
+      <div class="process-pill" id="process-pill" title="Live engine status">
+        <span class="process-dot"></span>
+        <span id="process-pill-text">READY</span>
       </div>
+      <button class="btn" id="toggle-key-btn" type="button" style="padding:5px 10px;font-size:11px;">⚙ Key</button>
+      <button class="btn active" id="toggle-inspector-btn" type="button" style="padding:5px 10px;font-size:11px;">Inspector ▸</button>
     </div>
   </header>
 
-  <!-- VIEW 1: COMPLETE COMMAND DASHBOARD (HARNESS + DUAL 3D STAGE + TELEMETRY) -->
+  <!-- VIEW 1: ZERO-SCROLL 2-ZONE HUMAN HARNESS + FULL-HEIGHT HERO 3D STAGE -->
   <main id="view-graph" class="view active">
-    <div class="graph-grid">
-      <!-- Left Rail: Interactive AI Harness + Collapsed Recorded Runs + Layer Selector -->
-      <aside class="left-stack">
-        <!-- Interactive AI Messaging Harness -->
-        <section class="panel harness-panel">
-          <div class="panel-header">
-            <span class="panel-title">AI Interactive Harness</span>
-            <div class="ctrl-group">
-              <span class="provider-chip" id="active-provider-chip">LOCAL QWEN4</span>
-              <button class="btn orange" id="toggle-key-btn" type="button">⚙ API Key</button>
-            </div>
-          </div>
+    <!-- LEFT ZONE (40%): SPACIOUS AI HARNESS -->
+    <section class="harness-shell">
+      <div class="harness-header">
+        <div class="harness-title-wrap">
+          <span class="harness-title">CORTEX Harness</span>
+          <span class="provider-pill" id="active-provider-chip">LOCAL QWEN4</span>
+        </div>
+        <span class="panel-meta" id="provenance-text">VERIFIED CAPTURE</span>
+      </div>
 
-          <!-- BYOK API Key & Provider Drawer (Collapsed by default) -->
-          <div class="key-drawer" id="key-drawer">
-            <div class="key-field">
-              <label for="provider-select">Provider</label>
-              <select id="provider-select" class="cortex-select" style="width:100%;font-size:11px;padding:6px;">
-                <option value="local_qwen4">Local Qwen4-35B (127.0.0.1:8082 · Logprobs)</option>
-                <option value="openai_compatible">OpenAI-Compatible (OpenAI / OpenRouter / Groq)</option>
-                <option value="gemini">Google Gemini API (BYOK)</option>
-                <option value="anthropic">Anthropic Claude API (BYOK)</option>
-              </select>
-            </div>
-            <div class="key-field" id="key-input-group" style="display:none;">
-              <label for="api-key-input">API Key (Stored Locally in Browser Only)</label>
-              <input id="api-key-input" type="password" class="key-input" placeholder="sk-... / AIza... / sk-ant-..." autocomplete="off" />
-            </div>
-            <div class="key-field" id="model-input-group" style="display:none;">
-              <label for="model-id-input">Model ID</label>
-              <input id="model-id-input" type="text" class="key-input" placeholder="e.g. gpt-4o-mini, gemini-2.5-flash" />
-            </div>
-            <div class="key-field" id="baseurl-input-group" style="display:none;">
-              <label for="base-url-input">Base URL (OpenAI-Compatible)</label>
-              <input id="base-url-input" type="text" class="key-input" placeholder="https://api.openai.com/v1" />
-            </div>
-            <div style="display:flex;gap:6px;margin-top:8px;justify-content:space-between;align-items:center;">
-              <div style="display:flex;gap:6px;">
-                <button class="btn active" id="save-key-btn" type="button">Save Config</button>
-                <button class="btn" id="clear-key-btn" type="button">Clear Key</button>
-              </div>
-              <span id="key-status-note" class="panel-meta">NO KEY REQUIRED</span>
-            </div>
-          </div>
+      <div class="pipeline-bar" id="pipeline-bar">
+        <span class="pipe-step" data-step="encode">1. Encode</span>
+        <span>→</span>
+        <span class="pipe-step" data-step="forward">2. Forward</span>
+        <span>→</span>
+        <span class="pipe-step" data-step="decode">3. Decode</span>
+        <span>→</span>
+        <span class="pipe-step" data-step="lock">4. Telemetry</span>
+      </div>
 
-          <!-- Live Processing Pipeline Stages -->
-          <div class="pipeline-bar" id="pipeline-bar">
-            <span class="pipe-step" data-step="encode">1. ENCODE</span>
-            <span class="pipe-arrow">→</span>
-            <span class="pipe-step" data-step="forward">2. FORWARD</span>
-            <span class="pipe-arrow">→</span>
-            <span class="pipe-step" data-step="decode">3. DECODE</span>
-            <span class="pipe-arrow">→</span>
-            <span class="pipe-step" data-step="lock">4. TELEMETRY</span>
-          </div>
+      <div class="chat-thread" id="chat-thread" aria-live="polite">
+        <div class="chat-msg system">
+          <strong>Welcome to CORTEX.</strong> Send a message below to talk directly with your local Qwen4-35B (or add your own API key via <strong>⚙ Key</strong>) and watch the 3D computational lattice, live entropy oscilloscope, and anatomical hologram respond in real time.
+        </div>
+      </div>
 
-          <!-- Messaging Thread -->
-          <div class="chat-thread" id="chat-thread" aria-live="polite">
-            <div class="chat-msg system">
-              <div class="chat-meta">CORTEX HARNESS · READY</div>
-              <div class="chat-body">Send a message to watch local Qwen4-35B (or your BYOK model) process in real time alongside the 3D computational lattice and anatomical reference.</div>
+      <div class="chat-composer">
+        <div class="composer-box">
+          <textarea id="chat-input" class="chat-input" rows="2" placeholder="Message CORTEX... (Enter to send, Shift+Enter for newline)"></textarea>
+          <div class="composer-footer">
+            <div class="composer-left-tools">
+              <button class="chip-btn" id="open-runs-btn" type="button">Runs (20)</button>
+              <button class="chip-btn" id="return-replay-btn" type="button">Replay</button>
+              <button class="chip-btn" id="export-session-btn" type="button">Export</button>
+              <button class="chip-btn" id="clear-chat-btn" type="button">Clear</button>
             </div>
-          </div>
-
-          <!-- Message Composer -->
-          <div class="chat-composer">
-            <textarea id="chat-input" class="chat-input" rows="2" placeholder="Send message to AI harness... (Enter to send)"></textarea>
-            <div class="chat-actions">
-              <button class="btn" id="clear-chat-btn" type="button">Clear</button>
-              <button class="btn" id="return-replay-btn" type="button">Replay</button>
-              <button class="btn" id="export-session-btn" type="button">Export Receipt</button>
-              <button class="btn orange" id="send-chat-btn" type="button">Send ▶</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- Recorded Runs (COLLAPSED BY DEFAULT) -->
-        <details class="panel collapsible-panel" id="recorded-runs-details">
-          <summary class="collapsible-summary">
-            <span class="panel-title">▸ Recorded Runs (N=20 · Aperture)</span>
-            <span class="panel-meta" id="collapsed-run-badge">P01</span>
-          </summary>
-          <div class="prompt-list" id="prompt-list" role="listbox" aria-label="Recorded prompt runs" style="margin-top:10px;"></div>
-        </details>
-
-        <!-- Layer Selector (COLLAPSED BY DEFAULT to keep dashboard crisp, 1-click expand) -->
-        <details class="panel collapsible-panel" id="layer-selector-details">
-          <summary class="collapsible-summary">
-            <span class="panel-title">▸ Layer Selector (L00–L39)</span>
-            <span class="panel-meta" id="layer-count-meta">L00 · [4, 2048]</span>
-          </summary>
-          <div class="layer-list" id="layer-list" role="listbox" aria-label="Transformer layers" style="margin-top:10px;"></div>
-        </details>
-      </aside>
-
-      <!-- Center Stage: Dual 3D Visual Stage (Computational Graph + Brain Ref) + Heatmap + Process Log -->
-      <section class="center-stack">
-        <div class="stage-grid dual" id="stage-grid">
-          <div class="stage-wrap">
-            <div id="graph-3d" aria-label="Interactive 3D computational graph of Qwen4 layers"></div>
-            <div class="stage-overlay-top">
-              <div class="stage-chip" id="stage-run-chip">RUN: --</div>
-              <div class="stage-chip" id="stage-layer-chip">LAYER: L00 · l_last-0</div>
-            </div>
-            <div class="stage-hover-tip" id="graph-hover-tip"></div>
-          </div>
-
-          <div class="stage-wrap dual-brain-pane" id="dual-brain-pane">
-            <div id="dual-brain-3d" aria-label="Integrated 3D anatomical brain educational reference"></div>
-            <div class="stage-overlay-top">
-              <div class="stage-chip orange-chip">BRAIN REF · UNMAPPED TO QWEN4</div>
-              <div class="stage-chip" id="dual-brain-status">INITIALIZING...</div>
-            </div>
+            <button class="btn primary" id="send-chat-btn" type="button">Send ▶</button>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="stage-controls">
-          <div class="ctrl-group">
-            <button class="btn" id="play-layers-btn" type="button">▶ Play Sweep</button>
-            <button class="btn" id="prev-layer-btn" type="button">◀ Prev</button>
-            <button class="btn" id="next-layer-btn" type="button">Next ▶</button>
-            <button class="btn active" id="spin-3d-btn" type="button">Auto Spin</button>
-            <button class="btn" id="reset-3d-btn" type="button">Reset View</button>
-            <button class="btn orange active" id="dual-brain-btn" type="button">Dual: Graph + Brain</button>
-          </div>
-          <div class="ctrl-group">
-            <button class="btn orange" id="verify-replay-btn" type="button">Verify Replay SHA-256</button>
-          </div>
+    <!-- RIGHT ZONE (60%): FULL-HEIGHT CINEMATIC 3D STAGE -->
+    <section class="visual-hero">
+      <div class="stage-top-bar">
+        <div class="segmented" role="tablist" aria-label="3D Stage Mode">
+          <button class="seg-btn active" data-stage="dual" type="button">Dual Core</button>
+          <button class="seg-btn" data-stage="graph" type="button">Neural Lattice</button>
+          <button class="seg-btn" data-stage="brain" type="button">Brain Hologram</button>
         </div>
 
-        <section class="panel">
-          <div class="panel-header">
-            <span class="panel-title">Live Token Telemetry Oscilloscope</span>
-            <span class="panel-meta" id="osc-readout">CYAN=ENTROPY(bits) · ORANGE=SURPRISAL · GREEN=MARGIN</span>
-          </div>
-          <canvas id="oscilloscope-canvas" class="data-canvas" width="768" height="108"></canvas>
-        </section>
+        <div class="ctrl-group">
+          <span class="stage-badge" id="stage-run-chip">P01 · RECORDED</span>
+          <span class="stage-badge orange" id="dual-brain-status" title="Anatomical reference is unmapped to Qwen4 layers">BRAIN REF (UNMAPPED)</span>
+        </div>
+      </div>
 
-        <section class="panel heatmap-wrap">
-          <div class="panel-header">
-            <span class="panel-title">Activation Energy Heatmap (40 Layers × 64 Bins · 4 Channels × 16)</span>
-            <span class="panel-meta">REAL APERTURE FLOAT32 RMS</span>
-          </div>
-          <canvas id="heatmap-canvas" class="data-canvas" width="768" height="170"></canvas>
-          <div class="hover-readout" id="heatmap-readout">
-            Hover over any cell to inspect exact layer, residual channel (C0–C3), dimension slice, and RMS energy. Click to select layer.
-          </div>
-        </section>
+      <div class="stage-grid dual" id="stage-grid">
+        <div class="stage-pane graph-pane">
+          <div class="pane-caption" id="stage-layer-chip">QWEN4 · L00 · l_last-0</div>
+          <div id="graph-3d" aria-label="Interactive 3D Qwen4 computational lattice"></div>
+        </div>
 
-        <section class="panel">
-          <div class="panel-header">
-            <span class="panel-title">Live Telemetry Event Stream</span>
-            <span class="panel-meta">MEASURED RECEIPTS ONLY</span>
-          </div>
-          <div class="event-stream" id="event-stream"></div>
-        </section>
-      </section>
+        <div class="stage-pane dual-brain-pane" id="dual-brain-pane">
+          <div class="pane-caption">ANATOMICAL REF · UNMAPPED VISUAL MIRROR</div>
+          <div id="dual-brain-3d" aria-label="Integrated 3D anatomical brain hologram"></div>
+        </div>
+      </div>
 
-      <!-- Right Inspector Rail: Token Distribution + Layer Traceability -->
-      <aside class="right-stack">
-        <section class="panel" id="prob-panel">
-          <div class="panel-header">
-            <span class="panel-title">Token Timeline & Output Distribution</span>
-            <div class="ctrl-group">
-              <button class="btn" id="play-tok-btn" type="button">▶ Play</button>
-              <button class="btn" id="prev-tok-btn" type="button">◀</button>
-              <button class="btn" id="next-tok-btn" type="button">▶</button>
-            </div>
-          </div>
-          <div class="panel-meta" style="margin-bottom:5px;">GENERATED TOKENS (CLICK ANY TOKEN TO INSPECT TOP-10 PROBABILITIES)</div>
-          <div class="token-strip" id="token-strip"></div>
+      <div class="stage-hover-tip" id="graph-hover-tip"></div>
 
-          <div class="stat-grid" style="margin-bottom:8px;">
-            <div class="stat-box"><div class="stat-label">Top-10 Entropy (LB)</div><div class="stat-val" id="tok-entropy">--</div></div>
-            <div class="stat-box"><div class="stat-label">Top-1 / Top-2 Margin</div><div class="stat-val orange" id="tok-margin">--</div></div>
-            <div class="stat-box"><div class="stat-label">Chosen Prob</div><div class="stat-val" id="tok-prob">--</div></div>
-            <div class="stat-box"><div class="stat-label">Residual Tail Mass</div><div class="stat-val" id="tok-tail">--</div></div>
+      <!-- FLOATING BOTTOM GLASS DOCK (SCRUBBER + MINI OSCILLOSCOPE + CONTROLS) -->
+      <div class="stage-bottom-dock">
+        <div class="dock-row">
+          <div class="scrubber-wrap">
+            <span class="scrubber-label" id="scrubber-label">LAYER L00 / 39</span>
+            <input type="range" id="layer-slider" class="layer-slider" min="0" max="39" value="0" aria-label="Layer scrubber" />
           </div>
-
-          <div class="prob-list" id="prob-list"></div>
-        </section>
-
-        <section class="panel" id="layer-inspector">
-          <div class="panel-header">
-            <span class="panel-title">Layer Traceability Inspector</span>
-            <span class="panel-meta" id="inspector-alias">l_out-0</span>
+          <div class="ctrl-group">
+            <button class="btn" id="play-layers-btn" type="button" style="padding:6px 10px;font-size:11px;">▶ Sweep</button>
+            <button class="btn active" id="spin-3d-btn" type="button" style="padding:6px 10px;font-size:11px;">Spin</button>
+            <button class="btn" id="reset-3d-btn" type="button" style="padding:6px 10px;font-size:11px;">Reset</button>
+            <button class="btn orange" id="verify-replay-btn" type="button" style="padding:6px 10px;font-size:11px;">SHA-256</button>
           </div>
-          <div class="stat-grid">
-            <div class="stat-box"><div class="stat-label">L2 Norm</div><div class="stat-val" id="stat-l2">--</div></div>
-            <div class="stat-box"><div class="stat-label">RMS Energy</div><div class="stat-val" id="stat-rms">--</div></div>
-            <div class="stat-box"><div class="stat-label">Cosine to Prev</div><div class="stat-val orange" id="stat-cos">--</div></div>
-            <div class="stat-box"><div class="stat-label">Delta Ratio</div><div class="stat-val orange" id="stat-delta">--</div></div>
-            <div class="stat-box"><div class="stat-label">Mean / Std</div><div class="stat-val" id="stat-meanstd">--</div></div>
-            <div class="stat-box"><div class="stat-label">Kurtosis / Near-0</div><div class="stat-val" id="stat-kurt">--</div></div>
-          </div>
-
-          <div class="panel-meta" style="margin-bottom:4px;">4-CHANNEL RESIDUAL L2 BREAKDOWN ([4, 2048] NATIVE ORDER)</div>
-          <div class="channel-bars" id="channel-bars"></div>
-
-          <div class="trace-box" id="trace-box">
-            <strong>Source:</strong> --<br/>
-            <strong>SHA-256:</strong> --
-          </div>
-        </section>
-      </aside>
-    </div>
+        </div>
+        <div class="osc-mini-wrap">
+          <canvas id="oscilloscope-canvas" width="760" height="46"></canvas>
+        </div>
+        <div style="display:flex;justify-content:space-between;font:10px/1 var(--mono);color:var(--muted);">
+          <span id="osc-readout">CYAN=ENTROPY · ORANGE=SURPRISAL · GREEN=MARGIN</span>
+          <button class="link-btn" id="open-inspector-link" type="button">Deep Telemetry &amp; Heatmap ▸</button>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- VIEW 1B: INTEGRATED 3D ANATOMICAL BRAIN REFERENCE -->
+  <!-- SLIDE-OVER GLASS TELEMETRY INSPECTOR DRAWER (ON-DEMAND, ZERO CLUTTER) -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="inspector-drawer" id="inspector-drawer" aria-label="Deep Telemetry Inspector">
+    <div class="drawer-head">
+      <div>
+        <div class="panel-title">Deep Telemetry Inspector</div>
+        <div class="panel-meta" id="inspector-alias">l_last-0 → l_out-0</div>
+      </div>
+      <button class="btn" id="close-inspector-btn" type="button" style="padding:5px 10px;">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Recorded Runs (Collapsed by default) -->
+      <details class="panel collapsible-panel" id="recorded-runs-details">
+        <summary>
+          <span class="panel-title">▸ Recorded Runs (N=20 · Aperture)</span>
+          <span class="panel-meta" id="collapsed-run-badge">P01</span>
+        </summary>
+        <div class="prompt-list" id="prompt-list" style="margin-top:10px;"></div>
+      </details>
+
+      <!-- Token Timeline & Top-10 Output Probability Distribution -->
+      <section class="panel" id="prob-panel">
+        <div class="panel-header">
+          <span class="panel-title">Token Probabilities</span>
+          <div class="ctrl-group">
+            <button class="btn" id="play-tok-btn" type="button" style="padding:4px 8px;font-size:10px;">▶</button>
+            <button class="btn" id="prev-tok-btn" type="button" style="padding:4px 8px;font-size:10px;">◀</button>
+            <button class="btn" id="next-tok-btn" type="button" style="padding:4px 8px;font-size:10px;">▶</button>
+          </div>
+        </div>
+        <div class="token-strip" id="token-strip"></div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-label">Entropy (LB)</div><div class="stat-val" id="tok-entropy">--</div></div>
+          <div class="stat-box"><div class="stat-label">Margin</div><div class="stat-val orange" id="tok-margin">--</div></div>
+          <div class="stat-box"><div class="stat-label">Chosen Prob</div><div class="stat-val" id="tok-prob">--</div></div>
+          <div class="stat-box"><div class="stat-label">Tail Mass</div><div class="stat-val" id="tok-tail">--</div></div>
+        </div>
+        <div class="prob-list" id="prob-list"></div>
+      </section>
+
+      <!-- Activation Energy Heatmap -->
+      <section class="panel">
+        <div class="panel-header">
+          <span class="panel-title">40×64 Activation Heatmap</span>
+          <span class="panel-meta">REAL FLOAT32 RMS</span>
+        </div>
+        <canvas id="heatmap-canvas" class="data-canvas" width="420" height="150"></canvas>
+        <div class="hover-readout" id="heatmap-readout">Hover or click any layer to inspect.</div>
+      </section>
+
+      <!-- Layer Traceability & 4-Channel Breakdown -->
+      <section class="panel" id="layer-inspector">
+        <div class="panel-header">
+          <span class="panel-title">Layer Traceability</span>
+          <span class="panel-meta" id="layer-count-meta">L00 · [4, 2048]</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-label">L2 Norm</div><div class="stat-val" id="stat-l2">--</div></div>
+          <div class="stat-box"><div class="stat-label">RMS Energy</div><div class="stat-val" id="stat-rms">--</div></div>
+          <div class="stat-box"><div class="stat-label">Cos to Prev</div><div class="stat-val orange" id="stat-cos">--</div></div>
+          <div class="stat-box"><div class="stat-label">Delta Ratio</div><div class="stat-val orange" id="stat-delta">--</div></div>
+          <div class="stat-box"><div class="stat-label">Mean / Std</div><div class="stat-val" id="stat-meanstd">--</div></div>
+          <div class="stat-box"><div class="stat-label">Kurtosis / Near-0</div><div class="stat-val" id="stat-kurt">--</div></div>
+        </div>
+        <div class="channel-bars" id="channel-bars"></div>
+        <div class="trace-box" id="trace-box">Loading SHA-256 receipt...</div>
+      </section>
+
+      <!-- Layer Grid Selector -->
+      <details class="panel collapsible-panel">
+        <summary>
+          <span class="panel-title">▸ All 40 Layers (L00–L39)</span>
+          <span class="panel-meta">JUMP</span>
+        </summary>
+        <div class="layer-list" id="layer-list" style="margin-top:10px;"></div>
+      </details>
+
+      <!-- Live Telemetry Event Stream -->
+      <section class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Event Stream</span>
+          <span class="panel-meta">RECEIPTS</span>
+        </div>
+        <div class="event-stream" id="event-stream"></div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- CENTERED BYOK API KEY / PROVIDER MODAL -->
+  <div class="modal-backdrop" id="key-modal">
+    <div class="modal-card">
+      <div class="panel-header" style="margin-bottom:16px;">
+        <span class="panel-title">AI Provider &amp; API Key (BYOK)</span>
+        <button class="btn" id="close-key-modal" type="button" style="padding:4px 9px;">✕</button>
+      </div>
+      <div class="key-field">
+        <label for="provider-select">Model Provider</label>
+        <select id="provider-select" class="cortex-select">
+          <option value="local_qwen4">Local Qwen4-35B (127.0.0.1:8082 · Real Logprobs)</option>
+          <option value="openai_compatible">OpenAI-Compatible (OpenAI / OpenRouter / Groq)</option>
+          <option value="gemini">Google Gemini API (BYOK)</option>
+          <option value="anthropic">Anthropic Claude API (BYOK)</option>
+        </select>
+      </div>
+      <div class="key-field" id="key-input-group" style="display:none;">
+        <label for="api-key-input">API Key (Stored Locally in Your Browser Only)</label>
+        <input id="api-key-input" type="password" class="key-input" placeholder="sk-... / AIza... / sk-ant-..." autocomplete="off" />
+      </div>
+      <div class="key-field" id="model-input-group" style="display:none;">
+        <label for="model-id-input">Model ID</label>
+        <input id="model-id-input" type="text" class="key-input" placeholder="gpt-4o-mini / gemini-2.5-flash / claude-3-5-sonnet-latest" />
+      </div>
+      <div class="key-field" id="baseurl-input-group" style="display:none;">
+        <label for="base-url-input">Base URL (OpenAI-Compatible)</label>
+        <input id="base-url-input" type="text" class="key-input" placeholder="https://api.openai.com/v1" />
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+        <span id="key-status-note" class="panel-meta">NO KEY REQUIRED</span>
+        <div class="ctrl-group">
+          <button class="btn" id="clear-key-btn" type="button">Clear Key</button>
+          <button class="btn primary" id="save-key-btn" type="button">Save &amp; Connect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: INTEGRATED 3D ANATOMICAL BRAIN REFERENCE -->
   <section id="view-brain" class="view">
     <div class="notice-box">
-      <strong>Integrated 3D Anatomical Brain (Educational Reference Only):</strong> Real Draco-compressed anatomical cortical & subcortical geometry
-      (Z-Anatomy / BodyParts3D, CC BY-SA 4.0) rendered with CORTEX photonic scan shaders inside the unified workbench.
-      <strong>Strict non-claim lock:</strong> No Qwen4 layer, residual channel, or activation is mapped to any biological brain region.
-      <a href="atlas.html" style="color:var(--cyan);margin-left:8px;">Open Legacy Standalone Atlas ↗</a>
+      <strong>Integrated 3D Anatomical Brain (Educational Reference Only):</strong> Real Draco-compressed cortical &amp; subcortical geometry
+      (Z-Anatomy / BodyParts3D, CC BY-SA 4.0). <strong>Strict non-claim lock:</strong> No Qwen4 layer or activation is mapped to any biological structure.
+      <a href="atlas.html" style="color:var(--cyan);margin-left:8px;">Standalone Atlas ↗</a>
     </div>
 
     <div class="brain-grid">
       <aside class="panel">
-        <div class="panel-header">
-          <span class="panel-title">Anatomical Regions (11)</span>
-          <span class="panel-meta">CLICK TO LOCK</span>
-        </div>
+        <div class="panel-header"><span class="panel-title">Regions (11)</span></div>
         <div class="brain-region-list" id="brain-region-list"></div>
       </aside>
 
-      <section class="center-stack">
-        <div class="stage-wrap brain-stage-wrap">
+      <section>
+        <div class="brain-stage-wrap">
           <div id="main-brain-3d" aria-label="Interactive 3D anatomical brain mesh"></div>
-          <div class="stage-overlay-top">
-            <div class="stage-chip orange-chip">EDUCATIONAL ANATOMICAL REF · NO QWEN MAPPING</div>
-            <div class="stage-chip" id="main-brain-status">LOADING 3D ATLAS...</div>
+          <div class="stage-top-bar">
+            <span class="stage-badge orange">EDUCATIONAL REF · UNMAPPED</span>
+            <span class="stage-badge" id="main-brain-status">LOADING...</span>
           </div>
         </div>
-
         <div class="stage-controls">
           <div class="ctrl-group">
             <button class="btn active" id="brain-mode-holo" type="button">Hologram</button>
             <button class="btn" id="brain-mode-xray" type="button">X-Ray Deep</button>
-            <button class="btn" id="brain-mode-thermal" type="button">Thermal Pulse</button>
+            <button class="btn" id="brain-mode-thermal" type="button">Thermal</button>
             <button class="btn" id="brain-mode-wire" type="button">Wireframe</button>
             <button class="btn" id="brain-isolate-btn" type="button">Isolate</button>
             <button class="btn active" id="brain-scan-btn" type="button">Scan FX</button>
-            <button class="btn active" id="brain-spin-btn" type="button">Auto Spin</button>
+            <button class="btn active" id="brain-spin-btn" type="button">Spin</button>
           </div>
           <div class="ctrl-group">
-            <button class="btn active" id="brain-hemi-both" type="button">Both Hemi</button>
+            <button class="btn active" id="brain-hemi-both" type="button">Both</button>
             <button class="btn" id="brain-hemi-left" type="button">Left</button>
             <button class="btn" id="brain-hemi-right" type="button">Right</button>
-            <button class="btn orange" id="brain-reset-btn" type="button">Reset Camera</button>
+            <button class="btn orange" id="brain-reset-btn" type="button">Reset</button>
           </div>
         </div>
       </section>
 
       <aside class="panel" id="brain-region-info">
-        <div class="panel-title">Select a region to inspect</div>
+        <div class="panel-title">Select a region</div>
       </aside>
     </div>
   </section>
 
-  <!-- VIEW 2: SIDE-BY-SIDE RUN COMPARISON -->
+  <!-- VIEW 3: SIDE-BY-SIDE COMPARISON -->
   <section id="view-compare" class="view">
     <div class="notice-box cyan">
       <strong>Side-by-Side Recorded Run Comparison:</strong> Compare any two SHA-256 verified Qwen4-35B-A3B prompt runs across all 40 layers.
-      Run A is rendered in <strong style="color:var(--cyan);">Cyan</strong>; Run B is rendered in <strong style="color:var(--orange);">Orange</strong>.
     </div>
-
     <div class="select-row">
       <label class="panel-title" for="compare-a">Run A (Cyan):</label>
-      <select id="compare-a" class="cortex-select"></select>
+      <select id="compare-a" class="cortex-select" style="width:auto;"></select>
       <label class="panel-title" style="color:var(--orange);" for="compare-b">Run B (Orange):</label>
-      <select id="compare-b" class="cortex-select"></select>
+      <select id="compare-b" class="cortex-select" style="width:auto;"></select>
     </div>
-
     <div class="two-col">
       <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">Layer-wise Residual L2 Norm (L00–L39)</span>
-          <span class="panel-meta">CYAN = RUN A · ORANGE = RUN B</span>
-        </div>
+        <div class="panel-header"><span class="panel-title">Residual L2 Norm (L00–L39)</span></div>
         <canvas id="compare-l2-canvas" class="data-canvas" width="640" height="240"></canvas>
       </div>
       <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">Pairwise Cosine Similarity (Run A vs Run B)</span>
-          <span class="panel-meta">COMPUTED ON FULL 8,192-DIM FLOAT32 VECTORS</span>
-        </div>
+        <div class="panel-header"><span class="panel-title">Pairwise Cosine Similarity</span></div>
         <canvas id="compare-cos-canvas" class="data-canvas" width="640" height="240"></canvas>
       </div>
     </div>
-
     <div class="two-col">
       <div class="panel" id="compare-summary-a"></div>
       <div class="panel" id="compare-summary-b"></div>
     </div>
   </section>
 
-  <!-- VIEW 3: PHASE 3 SCIENTIFIC ALIGNMENT LAB -->
+  <!-- VIEW 4: SCIENTIFIC PROBING & ALIGNMENT LAB -->
   <section id="view-alignment" class="view">
     <div class="notice-box">
-      <strong>Scientific Framing & Non-Claim Lock:</strong> Meta's Universal Brain Model shared-encoder architecture is treated strictly as
-      mathematical research inspiration for cross-representation alignment — <em>not</em> as a biological decoder. No human neural recordings,
-      medical inference, or anatomical mappings are performed. All similarity metrics (Linear CKA, RSA, 5-fold held-out Ridge) are evaluated
-      against shuffled-label permutation controls (N=200), with small-sample uncertainty (N=20 prompts) explicitly disclosed.
+      <strong>Scientific Framing &amp; Non-Claim Lock:</strong> Meta's Universal Brain Model shared-encoder architecture is treated strictly as
+      mathematical research inspiration for cross-representation alignment — <em>not</em> as a biological decoder. All metrics are evaluated against shuffled-label controls.
     </div>
 
-    <div class="two-col">
-      <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">Qwen4 40×40 Linear CKA Matrix</span>
-          <span class="panel-meta">HOVER TO INSPECT LAYER PAIR</span>
-        </div>
-        <canvas id="cka-canvas" class="data-canvas" width="440" height="440"></canvas>
-        <div class="hover-readout" id="cka-readout">Hover over any (Li, Lj) cell to inspect Linear CKA and Spearman RSA.</div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">Task-Category Probe (LOO Ridge vs Shuffled Null)</span>
-          <span class="panel-meta">MATH/STRUCTURED (6) VS LANGUAGE/FACTUAL (14)</span>
-        </div>
-        <canvas id="probe-canvas" class="data-canvas" width="580" height="210"></canvas>
-        <div class="panel-header" style="margin-top:14px;">
-          <span class="panel-title">2D PCA Projection of 20 Prompts</span>
-          <select id="pca-layer-select" class="cortex-select" style="padding:4px 8px; font-size:11px;">
-            <option value="0">Layer 0 (Early)</option>
-            <option value="10">Layer 10</option>
-            <option value="20" selected>Layer 20 (Middle)</option>
-            <option value="30">Layer 30</option>
-            <option value="39">Layer 39 (Final)</option>
-          </select>
-        </div>
-        <canvas id="pca-canvas" class="data-canvas" width="580" height="200"></canvas>
-      </div>
-    </div>
-
-    <div class="panel" style="margin-bottom:14px;">
+    <div class="panel" style="margin-bottom:16px;">
       <div class="panel-header">
-        <span class="panel-title">Cross-Layer Held-Out Alignment vs Shuffled-Label Permutation Controls (N=200)</span>
-        <span class="panel-meta">5-FOLD CV DUAL RIDGE + LINEAR CKA + SPEARMAN RSA</span>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table" id="cross-layer-table">
-          <thead>
-            <tr>
-              <th>Pair</th>
-              <th>Layers</th>
-              <th>Linear CKA</th>
-              <th>Shuffled CKA (95% CI)</th>
-              <th>p (CKA)</th>
-              <th>RSA (ρ)</th>
-              <th>Held-Out Ridge Cos</th>
-              <th>Shuffled Cos</th>
-              <th>p (Ridge)</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="panel" style="margin-bottom:14px;">
-      <div class="panel-header">
-        <span class="panel-title">v0.2.0 N=120 Mechanistic Probing · 6-Way Domain Probe & Intrinsic Dimensionality</span>
-        <span class="badge-pass" id="probing-v020-badge">N=120 · 4,800 TENSORS VERIFIED</span>
+        <span class="panel-title">v0.2.0 N=120 Mechanistic Probing · 6-Way Domain Probe &amp; Intrinsic Dimensionality</span>
+        <span class="badge-pass">N=120 · 4,800 TENSORS VERIFIED</span>
       </div>
       <div class="two-col" style="margin-bottom:0;">
         <div>
-          <div class="panel-meta" style="margin-bottom:6px;">6-WAY STRATIFIED 5-FOLD CV DOMAIN PROBE (CYAN) VS SHUFFLED NULL (ORANGE) · CHANCE = 16.7%</div>
+          <div class="panel-meta" style="margin-bottom:6px;">6-WAY 5-FOLD CV DOMAIN PROBE (PEAK 96.7%) VS SHUFFLED NULL (16.7%)</div>
           <canvas id="domain6-canvas" class="data-canvas" width="580" height="200"></canvas>
         </div>
         <div>
-          <div class="panel-meta" style="margin-bottom:6px;">INTRINSIC DIMENSIONALITY (PARTICIPATION RATIO = CYAN · TUNED-LENS COS→L39 = ORANGE)</div>
+          <div class="panel-meta" style="margin-bottom:6px;">INTRINSIC DIMENSIONALITY (PR = CYAN) &amp; TUNED-LENS CONVERGENCE (ORANGE)</div>
           <canvas id="dim-tuned-canvas" class="data-canvas" width="580" height="200"></canvas>
         </div>
       </div>
@@ -418,124 +360,93 @@
 
     <div class="two-col">
       <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">4-Channel Specialization Audit (C0–C3 · N=120)</span>
-          <span class="panel-meta">6-WAY 5-FOLD CV ACCURACY PER CHANNEL</span>
-        </div>
+        <div class="panel-header"><span class="panel-title">4-Channel Specialization Audit (C0–C3)</span></div>
         <div class="table-wrap">
           <table class="data-table" id="channel-audit-table">
-            <thead>
-              <tr>
-                <th>Layer</th>
-                <th>Full [4×2048]</th>
-                <th>CH 0</th>
-                <th>CH 1</th>
-                <th>CH 2</th>
-                <th>CH 3</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Layer</th><th>Full</th><th>CH 0</th><th>CH 1</th><th>CH 2</th><th>CH 3</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
       </div>
-
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title">Top-K Sparse Autoencoder Pilot (L39 · D=64, K=6)</span>
-          <span class="panel-meta" id="sae-meta">EXPLORATORY PILOT</span>
+          <span class="panel-title">Top-K Sparse Autoencoder Pilot (L39)</span>
+          <span class="panel-meta" id="sae-meta">EXPLORATORY</span>
         </div>
         <div class="table-wrap">
           <table class="data-table" id="sae-table">
-            <thead>
-              <tr>
-                <th>Feature</th>
-                <th>Top Domain</th>
-                <th>Selectivity</th>
-                <th>Active (N)</th>
-                <th>Top Trigger Prompt</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Feature</th><th>Top Domain</th><th>Selectivity</th><th>N</th><th>Trigger Prompt</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <div class="panel">
-      <div class="panel-header">
-        <span class="panel-title">Cross-Model Alignment: Qwen4-35B-A3B (4×2048) ↔ Qwen3.6-35B-A3B (1×2048)</span>
-        <span class="panel-meta">SHARED DEPTHS L0, L20, L39 · SHUFFLED-LABEL CONTROL (N=200)</span>
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Qwen4 40×40 Linear CKA Matrix</span></div>
+        <canvas id="cka-canvas" class="data-canvas" width="440" height="440"></canvas>
+        <div class="hover-readout" id="cka-readout">Hover over any (Li, Lj) cell to inspect CKA &amp; RSA.</div>
       </div>
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Task Probe (N=20) &amp; 2D PCA State Space</span></div>
+        <canvas id="probe-canvas" class="data-canvas" width="580" height="200"></canvas>
+        <div class="panel-header" style="margin-top:14px;">
+          <span class="panel-title">2D PCA Projection</span>
+          <select id="pca-layer-select" class="cortex-select" style="width:auto;padding:5px 8px;font-size:11px;">
+            <option value="0">Layer 0</option><option value="10">Layer 10</option><option value="20" selected>Layer 20</option><option value="30">Layer 30</option><option value="39">Layer 39</option>
+          </select>
+        </div>
+        <canvas id="pca-canvas" class="data-canvas" width="580" height="200"></canvas>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:16px;">
+      <div class="panel-header"><span class="panel-title">Cross-Layer Held-Out Alignment vs Shuffled Controls</span></div>
+      <div class="table-wrap">
+        <table class="data-table" id="cross-layer-table">
+          <thead><tr><th>Pair</th><th>Layers</th><th>CKA</th><th>Shuffled CKA (95% CI)</th><th>p</th><th>RSA</th><th>Ridge Cos</th><th>Null Cos</th><th>p</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Cross-Model Alignment: Qwen4-35B ↔ Qwen3.6-35B</span></div>
       <div class="table-wrap">
         <table class="data-table" id="cross-model-table">
-          <thead>
-            <tr>
-              <th>Layer</th>
-              <th>Linear CKA</th>
-              <th>Shuffled CKA (Mean ± SD)</th>
-              <th>p (CKA)</th>
-              <th>RSA (ρ)</th>
-              <th>p (RSA)</th>
-              <th>Held-Out Ridge Cos</th>
-              <th>Shuffled Cos</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Layer</th><th>CKA</th><th>Shuffled CKA</th><th>p</th><th>RSA</th><th>p</th><th>Ridge Cos</th><th>Null Cos</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- VIEW 4: EVIDENCE LEDGER & QUALIFICATION -->
+  <!-- VIEW 5: EVIDENCE LEDGER -->
   <section id="view-ledger" class="view">
     <div class="two-col">
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title">Ledger Integrity & Runtime Health</span>
+          <span class="panel-title">Ledger Integrity &amp; Runtime Health</span>
           <span id="ledger-status-badge" class="badge-pass">CHECKING...</span>
         </div>
         <div id="ledger-meta" class="trace-box">Loading evidence ledger...</div>
       </div>
-
       <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">Capture vs. Unmodified Model Output Parity</span>
-          <span class="panel-meta">DETERMINISTIC TEMPERATURE=0.0 · SEED=42</span>
-        </div>
+        <div class="panel-header"><span class="panel-title">Capture vs. Unmodified Parity</span></div>
         <div class="table-wrap">
           <table class="data-table" id="parity-table">
-            <thead>
-              <tr>
-                <th>Prompt</th>
-                <th>Exact Match</th>
-                <th>Base (ms)</th>
-                <th>Capture (ms)</th>
-                <th>Overhead</th>
-                <th>Output SHA-256</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Prompt</th><th>Match</th><th>Base</th><th>Cap</th><th>Overhead</th><th>SHA-256</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
       </div>
     </div>
-
     <div class="panel">
-      <div class="panel-header">
-        <span class="panel-title">Hash-Chained Evidence Ledger Entries</span>
-        <span class="panel-meta">evidence/evidence_ledger.json</span>
-      </div>
+      <div class="panel-header"><span class="panel-title">Hash-Chained Evidence Ledger Entries</span></div>
       <div class="table-wrap">
         <table class="data-table" id="ledger-entries-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Stage</th>
-              <th>Status</th>
-              <th>Timestamp (UTC)</th>
-              <th>Entry Hash</th>
-            </tr>
-          </thead>
+          <thead><tr><th>#</th><th>Stage</th><th>Status</th><th>Timestamp (UTC)</th><th>Entry Hash</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
