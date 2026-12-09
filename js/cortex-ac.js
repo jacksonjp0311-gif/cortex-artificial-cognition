@@ -906,6 +906,9 @@
     if (slider) slider.value = String(state.layerIndex);
     const scrubLbl = $('scrubber-label');
     if (scrubLbl) scrubLbl.textContent = `LAYER L${String(state.layerIndex).padStart(2, '0')} / 39`;
+    document.querySelectorAll('.lm-pill[data-layer]').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.layer) === state.layerIndex);
+    });
     renderLayerList();
     renderLayerInspector();
     renderHeatmap();
@@ -1874,6 +1877,48 @@
           )
           .join('');
       }
+
+      // v0.7.0 Domain x Channel Causal Vulnerability Matrix (6 x 4)
+      const domBody = document.querySelector('#domain-causal-table tbody');
+      const chs = state.logitLens.causal_channel_ablation_n120.channels || [];
+      if (domBody && chs.length === 4) {
+        const doms = Object.keys(chs[0].by_domain || {}).sort();
+        domBody.innerHTML = doms
+          .map((d) => {
+            const cells = chs
+              .map((ch) => {
+                const bd = ch.by_domain[d];
+                const hot = bd.flip_rate >= 0.25 || bd.mean_kl_bits >= 1.4;
+                return `<td style="${hot ? 'color:var(--orange);font-weight:700;' : ''}">${(bd.flip_rate * 100).toFixed(0)}% / ${bd.mean_kl_bits.toFixed(2)}b</td>`;
+              })
+              .join('');
+            return `<tr><td style="color:var(--cyan);text-transform:uppercase;">${d.replace('_', ' ')}</td>${cells}</tr>`;
+          })
+          .join('');
+      }
+
+      // v0.7.0 Logit-Lens Mean KL Crystallization Cliff (L00 -> L39)
+      const llMap = state.logitLens.logit_lens_n20;
+      if (llMap) {
+        const pids = Object.keys(llMap);
+        const meanKL = Array.from({ length: 40 }, (_, li) =>
+          pids.reduce((acc, pid) => acc + (llMap[pid][li]?.kl_to_l39_bits || 0), 0) / Math.max(1, pids.length)
+        );
+        const meanEnt = Array.from({ length: 40 }, (_, li) =>
+          pids.reduce((acc, pid) => acc + (llMap[pid][li]?.entropy_bits || 0), 0) / Math.max(1, pids.length)
+        );
+        const yMax = Math.max(...meanKL, ...meanEnt, 20);
+        drawLineChart(
+          'kl-cliff-canvas',
+          [
+            { data: meanKL, color: '#d96b27' },
+            { data: meanEnt, color: '#2ecae8', dashed: true },
+          ],
+          0,
+          yMax,
+          'MEAN KL→L39 (ORANGE) · ENTROPY (CYAN)'
+        );
+      }
     }
   }
 
@@ -2046,6 +2091,15 @@
     // Interactive 3D Causal Channel Knockout buttons (C0–C3)
     document.querySelectorAll('.ko-btn[data-ch]').forEach((btn) => {
       btn.addEventListener('click', () => toggleChannelKnockout(Number(btn.dataset.ch)));
+    });
+
+    // Emergent Architecture Landmark 1-click Jump Pills (L00, L21, L22, L36, L37, L39)
+    document.querySelectorAll('.lm-pill[data-layer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const li = Number(btn.dataset.layer);
+        selectLayer(li);
+        showToast(`JUMPED TO LANDMARK L${String(li).padStart(2, '0')} · ${btn.textContent}`);
+      });
     });
 
     // Slide-over Inspector Drawer controls
