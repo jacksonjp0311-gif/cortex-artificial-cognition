@@ -20,9 +20,14 @@
   };
 
   // Three.js handles
-  let scene, camera, renderer, controls, networkGroup, activeRing, raycaster, pointer;
+  let scene, camera, renderer, controls, networkGroup, activeRing, activeRingInner, starField, raycaster, pointer;
   const layerMeshes = []; // array of 40 arrays of 4 channel meshes
   const spineLines = [];
+  const channelCurves = [];
+  const pulseParticles = [];
+  let mainBrainAtlas = null;
+  let dualBrainAtlas = null;
+  let dualMode = false;
 
   const $ = (id) => document.getElementById(id);
 
@@ -95,7 +100,13 @@
         const target = btn.dataset.view;
         document.querySelectorAll('.tab-btn[data-view]').forEach((b) => b.classList.toggle('active', b === btn));
         document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === target));
-        if (target === 'view-graph' && renderer) resize3D();
+        if (target === 'view-graph' && renderer) {
+          resize3D();
+          if (dualMode && dualBrainAtlas) dualBrainAtlas.resize();
+        }
+        if (target === 'view-brain') {
+          ensureMainBrainAtlas();
+        }
         if (target === 'view-compare') renderCompare();
         if (target === 'view-alignment') renderAlignment();
         if (target === 'view-ledger') renderLedger();
@@ -120,6 +131,9 @@
     renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
     renderer.setClearColor(0x020307, 1);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
     renderer.setSize(w, h, false);
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
@@ -133,20 +147,39 @@
     controls.minDistance = 5;
     controls.maxDistance = 32;
 
-    scene.add(new T.AmbientLight(0x88ccee, 0.65));
-    const key = new T.DirectionalLight(0x36e5ff, 1.1);
+    scene.add(new T.HemisphereLight(0x88e6ff, 0x050810, 0.75));
+    const key = new T.DirectionalLight(0x36e5ff, 1.25);
     key.position.set(10, 14, 12);
     scene.add(key);
-    const rim = new T.DirectionalLight(0xff7b2e, 0.85);
+    const rim = new T.DirectionalLight(0xff7b2e, 1.05);
     rim.position.set(-10, -6, -10);
     scene.add(rim);
+    const coreLight = new T.PointLight(0x36e5ff, 1.1, 22);
+    coreLight.position.set(0, 2.5, 4);
+    scene.add(coreLight);
 
     // Subtle floor reference grid
-    const grid = new T.GridHelper(28, 28, 0x16384d, 0x09131d);
+    const grid = new T.GridHelper(30, 30, 0x194763, 0x09131d);
     grid.position.y = -4.2;
     grid.material.transparent = true;
-    grid.material.opacity = 0.35;
+    grid.material.opacity = 0.34;
     scene.add(grid);
+
+    // Volumetric deep-space particle field
+    const starPts = [];
+    for (let i = 0; i < 480; i++) {
+      const r = 10 + Math.random() * 24;
+      const a = Math.random() * Math.PI * 2;
+      const u = Math.random() * 2 - 1;
+      starPts.push(r * Math.sqrt(1 - u * u) * Math.cos(a), r * u * 0.65, r * Math.sqrt(1 - u * u) * Math.sin(a));
+    }
+    const starGeo = new T.BufferGeometry();
+    starGeo.setAttribute('position', new T.Float32BufferAttribute(starPts, 3));
+    starField = new T.Points(
+      starGeo,
+      new T.PointsMaterial({ color: 0x4bc8e8, size: 0.045, transparent: true, opacity: 0.42, depthWrite: false })
+    );
+    scene.add(starField);
 
     networkGroup = new T.Group();
     scene.add(networkGroup);
@@ -158,12 +191,12 @@
     const xStart = -((nLayers - 1) * spacing) / 2;
     const radius = 1.65;
 
-    const nodeGeo = new T.SphereGeometry(0.14, 14, 14);
-    const ringGeo = new T.TorusGeometry(radius, 0.012, 6, 48);
+    const nodeGeo = new T.SphereGeometry(0.145, 18, 18);
+    const ringGeo = new T.TorusGeometry(radius, 0.013, 8, 56);
     const ringMatBase = new T.MeshBasicMaterial({
-      color: 0x1a4860,
+      color: 0x1b4f6b,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.34,
     });
 
     const channelPositions = Array.from({ length: nChannels }, () => []);
@@ -181,11 +214,13 @@
         const angle = twist + (c * Math.PI * 2) / nChannels;
         const y = Math.cos(angle) * radius;
         const z = Math.sin(angle) * radius;
-        const mat = new T.MeshStandardMaterial({
+        const mat = new T.MeshPhysicalMaterial({
           color: 0x36e5ff,
           emissive: 0x0c3c4f,
-          roughness: 0.35,
-          metalness: 0.25,
+          roughness: 0.25,
+          metalness: 0.32,
+          clearcoat: 0.65,
+          clearcoatRoughness: 0.2,
         });
         const mesh = new T.Mesh(nodeGeo, mat);
         mesh.position.set(x, y, z);
@@ -197,36 +232,84 @@
       layerMeshes.push(chMeshes);
     }
 
-    // Residual highway curves connecting each channel across all 40 layers
+    // Residual highway curves + animated photonic data pulses along all 4 channels
+    const pulseGeo = new T.SphereGeometry(0.085, 10, 10);
     for (let c = 0; c < nChannels; c++) {
       const curve = new T.CatmullRomCurve3(channelPositions[c]);
-      const pts = curve.getPoints(160);
+      channelCurves.push(curve);
+      const pts = curve.getPoints(180);
       const geo = new T.BufferGeometry().setFromPoints(pts);
       const mat = new T.LineBasicMaterial({
         color: c % 2 === 0 ? 0x36e5ff : 0xff7b2e,
         transparent: true,
-        opacity: 0.32,
+        opacity: 0.38,
+        blending: T.AdditiveBlending,
       });
       const line = new T.Line(geo, mat);
       networkGroup.add(line);
       spineLines.push(line);
+
+      // 6 luminous pulses traveling along each channel highway
+      for (let p = 0; p < 6; p++) {
+        const pMat = new T.MeshBasicMaterial({
+          color: c % 2 === 0 ? 0x7ef3ff : 0xff9f5c,
+          transparent: true,
+          opacity: 0.9,
+          blending: T.AdditiveBlending,
+        });
+        const pMesh = new T.Mesh(pulseGeo, pMat);
+        networkGroup.add(pMesh);
+        pulseParticles.push({
+          mesh: pMesh,
+          channel: c,
+          t: (p / 6 + c * 0.07) % 1,
+          speed: 0.0022 + (c % 2) * 0.0004,
+        });
+      }
     }
 
-    // Active layer highlight ring
+    // Dual counter-rotating active layer telemetry rings (orange outer + cyan inner)
     activeRing = new T.Mesh(
-      new T.TorusGeometry(radius + 0.36, 0.032, 10, 64),
-      new T.MeshBasicMaterial({ color: 0xff7b2e, transparent: true, opacity: 0.92 })
+      new T.TorusGeometry(radius + 0.42, 0.036, 12, 72),
+      new T.MeshBasicMaterial({ color: 0xff7b2e, transparent: true, opacity: 0.92, blending: T.AdditiveBlending })
     );
     activeRing.rotation.y = Math.PI / 2;
     networkGroup.add(activeRing);
 
-    // Raycasting for clickable layers
+    activeRingInner = new T.Mesh(
+      new T.TorusGeometry(radius + 0.24, 0.018, 10, 64),
+      new T.MeshBasicMaterial({ color: 0x36e5ff, transparent: true, opacity: 0.65, blending: T.AdditiveBlending })
+    );
+    activeRingInner.rotation.y = Math.PI / 2;
+    networkGroup.add(activeRingInner);
+
+    // Raycasting for clickable & hoverable layers
     raycaster = new T.Raycaster();
     pointer = new T.Vector2();
     let downX = 0, downY = 0;
+    const hoverTip = $('graph-hover-tip');
+
     renderer.domElement.addEventListener('pointerdown', (e) => {
       downX = e.clientX;
       downY = e.clientY;
+    });
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      if (!state.telemetry || !hoverTip) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(layerMeshes.flat(), false);
+      if (hits.length > 0) {
+        const { layer, channel } = hits[0].object.userData;
+        const lr = state.telemetry.runs[state.runIndex].layers[layer];
+        hoverTip.textContent = `L${String(layer).padStart(2, '0')} (${lr.native_name}) · CH ${channel} · L2=${lr.channel_l2[channel].toFixed(2)}`;
+        hoverTip.classList.add('show');
+        renderer.domElement.style.cursor = 'pointer';
+      } else {
+        hoverTip.classList.remove('show');
+        renderer.domElement.style.cursor = 'grab';
+      }
     });
     renderer.domElement.addEventListener('pointerup', (e) => {
       if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
@@ -234,8 +317,7 @@
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
-      const flat = layerMeshes.flat();
-      const hits = raycaster.intersectObjects(flat, false);
+      const hits = raycaster.intersectObjects(layerMeshes.flat(), false);
       if (hits.length > 0) {
         const { layer, channel } = hits[0].object.userData;
         selectLayer(layer);
@@ -260,7 +342,20 @@
   function animate3D() {
     requestAnimationFrame(animate3D);
     if (controls) controls.update();
-    if (activeRing) activeRing.rotation.x += 0.012;
+    if (activeRing) activeRing.rotation.x += 0.014;
+    if (activeRingInner) activeRingInner.rotation.x -= 0.02;
+    if (starField) starField.rotation.y += 0.0004;
+
+    // Animate photonic data pulses flowing along the 4 residual curves
+    for (const p of pulseParticles) {
+      p.t = (p.t + p.speed) % 1;
+      const curve = channelCurves[p.channel];
+      if (curve) {
+        const pt = curve.getPointAt(p.t);
+        p.mesh.position.copy(pt);
+      }
+    }
+
     if (renderer && scene && camera) renderer.render(scene, camera);
   }
 
@@ -287,8 +382,75 @@
 
     const spacing = 0.5;
     const xStart = -((40 - 1) * spacing) / 2;
-    if (activeRing) {
-      activeRing.position.set(xStart + state.layerIndex * spacing, 0, 0);
+    const targetX = xStart + state.layerIndex * spacing;
+    if (activeRing) activeRing.position.set(targetX, 0, 0);
+    if (activeRingInner) activeRingInner.position.set(targetX, 0, 0);
+  }
+
+  /* ===================== INTEGRATED ANATOMICAL BRAIN ===================== */
+  function ensureMainBrainAtlas() {
+    if (!window.IntegratedBrainAtlas) return;
+    if (!mainBrainAtlas) {
+      mainBrainAtlas = new window.IntegratedBrainAtlas({
+        stageEl: $('main-brain-3d'),
+        regionListEl: $('brain-region-list'),
+        infoEl: $('brain-region-info'),
+        statusEl: $('main-brain-status'),
+        onToast: showToast,
+      });
+      mainBrainAtlas.init();
+
+      $('brain-spin-btn')?.addEventListener('click', (e) => {
+        e.currentTarget.classList.toggle('active', mainBrainAtlas.toggleSpin());
+      });
+      $('brain-wire-btn')?.addEventListener('click', (e) => {
+        e.currentTarget.classList.toggle('active', mainBrainAtlas.toggleWire());
+      });
+      $('brain-xray-btn')?.addEventListener('click', (e) => {
+        e.currentTarget.classList.toggle('active', mainBrainAtlas.toggleXray());
+      });
+      $('brain-isolate-btn')?.addEventListener('click', (e) => {
+        e.currentTarget.classList.toggle('active', mainBrainAtlas.toggleIsolate());
+      });
+      $('brain-scan-btn')?.addEventListener('click', (e) => {
+        e.currentTarget.classList.toggle('active', mainBrainAtlas.toggleScanFx());
+      });
+      const setHemiBtns = (mode) => {
+        mainBrainAtlas.setHemi(mode);
+        $('brain-hemi-both')?.classList.toggle('active', mode === 'both');
+        $('brain-hemi-left')?.classList.toggle('active', mode === 'left');
+        $('brain-hemi-right')?.classList.toggle('active', mode === 'right');
+      };
+      $('brain-hemi-both')?.addEventListener('click', () => setHemiBtns('both'));
+      $('brain-hemi-left')?.addEventListener('click', () => setHemiBtns('left'));
+      $('brain-hemi-right')?.addEventListener('click', () => setHemiBtns('right'));
+      $('brain-reset-btn')?.addEventListener('click', () => mainBrainAtlas.resetView());
+    } else {
+      mainBrainAtlas.resize();
+    }
+  }
+
+  function toggleDualBrain() {
+    dualMode = !dualMode;
+    $('stage-grid')?.classList.toggle('dual', dualMode);
+    $('dual-brain-btn')?.classList.toggle('active', dualMode);
+    if (dualMode && window.IntegratedBrainAtlas) {
+      if (!dualBrainAtlas) {
+        dualBrainAtlas = new window.IntegratedBrainAtlas({
+          stageEl: $('dual-brain-3d'),
+          statusEl: $('dual-brain-status'),
+          onToast: showToast,
+        });
+        dualBrainAtlas.init();
+      }
+      requestAnimationFrame(() => {
+        resize3D();
+        dualBrainAtlas.resize();
+      });
+      showToast('DUAL STAGE ONLINE · GRAPH + UNMAPPED BRAIN REF');
+    } else {
+      requestAnimationFrame(() => resize3D());
+      showToast('SINGLE STAGE · COMPUTATIONAL GRAPH');
     }
   }
 
@@ -864,6 +1026,8 @@
         controls.update();
       }
     });
+
+    $('dual-brain-btn')?.addEventListener('click', toggleDualBrain);
 
     $('verify-replay-btn').addEventListener('click', async () => {
       try {
