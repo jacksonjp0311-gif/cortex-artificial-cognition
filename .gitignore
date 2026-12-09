@@ -1,6 +1,8 @@
 ﻿# Operating system files
 .DS_Store
 Thumbs.db
+data/aperture_n120/
+evidence/sessions/
 Desktop.ini
 
 # Editor files

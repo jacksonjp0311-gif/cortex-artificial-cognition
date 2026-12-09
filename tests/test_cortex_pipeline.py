@@ -140,6 +140,11 @@ class TestCortexLocalServer(unittest.TestCase):
         alignment = self._get_json("/api/alignment")
         self.assertEqual(len(alignment["qwen4_cka_matrix"]), 40)
 
+        probing = self._get_json("/api/probing")
+        self.assertEqual(probing["corpus"]["n_prompts"], 120)
+        self.assertEqual(probing["corpus"]["verified_npy_files"], 4800)
+        self.assertEqual(len(probing["domain_probe_6way_full"]), 40)
+
         ledger = self._get_json("/api/ledger")
         self.assertTrue(ledger["_chain_valid"])
 

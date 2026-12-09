@@ -107,7 +107,8 @@
             <textarea id="chat-input" class="chat-input" rows="2" placeholder="Send message to AI harness... (Enter to send)"></textarea>
             <div class="chat-actions">
               <button class="btn" id="clear-chat-btn" type="button">Clear</button>
-              <button class="btn" id="return-replay-btn" type="button">Replay Mode</button>
+              <button class="btn" id="return-replay-btn" type="button">Replay</button>
+              <button class="btn" id="export-session-btn" type="button">Export Receipt</button>
               <button class="btn orange" id="send-chat-btn" type="button">Send ▶</button>
             </div>
           </div>
@@ -166,6 +167,14 @@
             <button class="btn orange" id="verify-replay-btn" type="button">Verify Replay SHA-256</button>
           </div>
         </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Live Token Telemetry Oscilloscope</span>
+            <span class="panel-meta" id="osc-readout">CYAN=ENTROPY(bits) · ORANGE=SURPRISAL · GREEN=MARGIN</span>
+          </div>
+          <canvas id="oscilloscope-canvas" class="data-canvas" width="768" height="108"></canvas>
+        </section>
 
         <section class="panel heatmap-wrap">
           <div class="panel-header">
@@ -266,11 +275,13 @@
 
         <div class="stage-controls">
           <div class="ctrl-group">
-            <button class="btn active" id="brain-spin-btn" type="button">Auto Spin</button>
-            <button class="btn" id="brain-wire-btn" type="button">Wireframe</button>
-            <button class="btn" id="brain-xray-btn" type="button">X-Ray</button>
+            <button class="btn active" id="brain-mode-holo" type="button">Hologram</button>
+            <button class="btn" id="brain-mode-xray" type="button">X-Ray Deep</button>
+            <button class="btn" id="brain-mode-thermal" type="button">Thermal Pulse</button>
+            <button class="btn" id="brain-mode-wire" type="button">Wireframe</button>
             <button class="btn" id="brain-isolate-btn" type="button">Isolate</button>
             <button class="btn active" id="brain-scan-btn" type="button">Scan FX</button>
+            <button class="btn active" id="brain-spin-btn" type="button">Auto Spin</button>
           </div>
           <div class="ctrl-group">
             <button class="btn active" id="brain-hemi-both" type="button">Both Hemi</button>
@@ -385,6 +396,68 @@
           </thead>
           <tbody></tbody>
         </table>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px;">
+      <div class="panel-header">
+        <span class="panel-title">v0.2.0 N=120 Mechanistic Probing · 6-Way Domain Probe & Intrinsic Dimensionality</span>
+        <span class="badge-pass" id="probing-v020-badge">N=120 · 4,800 TENSORS VERIFIED</span>
+      </div>
+      <div class="two-col" style="margin-bottom:0;">
+        <div>
+          <div class="panel-meta" style="margin-bottom:6px;">6-WAY STRATIFIED 5-FOLD CV DOMAIN PROBE (CYAN) VS SHUFFLED NULL (ORANGE) · CHANCE = 16.7%</div>
+          <canvas id="domain6-canvas" class="data-canvas" width="580" height="200"></canvas>
+        </div>
+        <div>
+          <div class="panel-meta" style="margin-bottom:6px;">INTRINSIC DIMENSIONALITY (PARTICIPATION RATIO = CYAN · TUNED-LENS COS→L39 = ORANGE)</div>
+          <canvas id="dim-tuned-canvas" class="data-canvas" width="580" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">4-Channel Specialization Audit (C0–C3 · N=120)</span>
+          <span class="panel-meta">6-WAY 5-FOLD CV ACCURACY PER CHANNEL</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="channel-audit-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Full [4×2048]</th>
+                <th>CH 0</th>
+                <th>CH 1</th>
+                <th>CH 2</th>
+                <th>CH 3</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Top-K Sparse Autoencoder Pilot (L39 · D=64, K=6)</span>
+          <span class="panel-meta" id="sae-meta">EXPLORATORY PILOT</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="sae-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Top Domain</th>
+                <th>Selectivity</th>
+                <th>Active (N)</th>
+                <th>Top Trigger Prompt</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
