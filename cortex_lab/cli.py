@@ -64,6 +64,7 @@ def cmd_info(_args: argparse.Namespace) -> int:
         ("v14.0 N=100 TruthfulQA & K-FAC Cliff", "data/v14_confirmation.json"),
         ("v15.0 Cross-Family Fix B (p=5e-6)", "data/cross_family_hold_fix_v15.json"),
         ("v15.0 7.61B Scaling & 22.84x K-FAC", "data/scaling_7b_v15.json"),
+        ("v15.1 Full-Rank N>d Spectral Audit", "data/fullrank_spectrum_v151.json"),
     ]
     for label, rel in receipts:
         sha = _file_sha256(rel)
