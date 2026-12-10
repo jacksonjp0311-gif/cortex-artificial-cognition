@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "7.0.0",
-                    "edition": "Auto-Circuit Pareto, N=300 Procrustes Plato's Key & Live ±α Weight Mixer",
+                    "version": "8.0.0",
+                    "edition": "Phase Transition: Dark Memory Recovery, Cross-Family Neuralese & Live ±α Flow Mixer",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1516,6 +1516,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v6/platos_key": DATA_DIR / "platos_key_v6.json",
             "/api/v7/pareto": DATA_DIR / "pareto_v7.json",
             "/api/v7/platos_key": DATA_DIR / "platos_key_v7.json",
+            "/api/v8/dark_memory": DATA_DIR / "dark_memory_v8.json",
         }
         if path in v3_json_routes:
             fp = v3_json_routes[path]

@@ -14,7 +14,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v7.0.0</span>
+        <span class="brand-tag">v8.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -35,8 +35,9 @@
       <a href="#exp2">3. Experiment 2: 5-Arm Surgical LoRA</a>
       <a href="#exp3">4. v6.0 Weight-Space Attention</a>
       <a href="#exp4">5. v7.0 Procrustes Plato&rsquo;s Key &amp; Pareto</a>
-      <a href="#prior">6. Verified v1&ndash;v4 Foundation (N=500)</a>
-      <a href="#repro">7. CPU-Only Reproducibility</a>
+      <a href="#exp5">6. v8.0 Dark Memory &amp; Cross-Family Neuralese</a>
+      <a href="#prior">7. Verified v1&ndash;v4 Foundation (N=500)</a>
+      <a href="#repro">8. CPU-Only Reproducibility</a>
       <a href="#refs">References</a>
     </aside>
 
@@ -44,7 +45,7 @@
       <div class="doc-eyebrow">
         <span>Technical White Paper</span>
         <span>&middot;</span>
-        <span>CORTEX v7.0.0</span>
+        <span>CORTEX v8.0.0</span>
         <span>&middot;</span>
         <span>December 10, 2026</span>
       </div>
@@ -275,7 +276,33 @@
 
       <p>Sweeping <code>&lambda;_KL &isin; {0.04, 0.15, 0.45}</code> with Cosine Annealing across <code>96</code> auto-discovered circuit scalars (<code>17 MLP + 7 ATTN</code>; receipt <code>data/pareto_v7.json</code>, SHA-256 <code>76253352...</code>) revealed a clean monotonic law&mdash;tightening <code>&lambda;_KL</code> increases spontaneous negative (<code>&minus;&alpha;</code>) subtraction gates (<code>4 &rarr; 7 &rarr; 9</code>) and reduces KL drift (<code>2.30b &rarr; 1.29b &rarr; 0.69b</code>) with zero regressions&mdash;while proving that freezing early layers (<code>v6.0 L00+L12&ndash;L23</code>: <code>37.5%</code> at <code>0.438b</code>) beats naive early-MLP gradient auto-selection by <strong>3&times;</strong>. On <code>Qwen2.5-1.5B</code> GSM8K-30, adding a KL stability shield cut regressions to <strong>-1</strong> (<code>46.7%</code>, 4&times; fewer regressions than Uniform SFT&rsquo;s <code>-4</code>).</p>
 
-      <h2 id="prior">6. Verified v1.0&ndash;v4.0 Foundation (N=500 Official Public Benchmarks)</h2>
+      <h2 id="exp5">6. v8.0 Phase Transition &mdash; Dark Memory Recovery &amp; Cross-Family Neuralese (Llama &rarr; Qwen)</h2>
+      <p>Extending Stanford Hazy Research&rsquo;s <em>Plato&rsquo;s Key</em> (Nov 2026) across <strong>completely different model architectures, hidden dimensions, and tokenizers</strong> (<code>HuggingFaceTB/SmolLM2-1.7B-Instruct</code> [Llama, 2048-d, GPT-2 BPE] &rarr; <code>Qwen/Qwen2.5-0.5B-Instruct</code> [Qwen2, 896-d, Qwen BPE]), a closed-form PCA-64 Orthogonal Procrustes rotation fitted strictly on <code>N=260</code> disjoint anchors achieves <strong>Linear CKA = 0.7436</strong> (null <code>0.0822</code>, <strong>p = 0.0050</strong>), <strong>5-Fold CV Cosine = 0.9503</strong>, and zero-shot calibration vector alignment <strong>+0.2253</strong> (<strong>p = 0.0100</strong>; receipt <code>data/dark_memory_v8.json</code>, SHA-256 <code>b0eedc63...</code>).</p>
+
+      <div class="table-scroll">
+        <table class="sci-table">
+          <thead>
+            <tr>
+              <th>Dark Memory Recovery (Zero Retraining &middot; L16 Hook)</th>
+              <th>Plato&rsquo;s Key</th>
+              <th>Gold Prob Lift &Delta;P</th>
+              <th>Shuffled Null</th>
+              <th>Random Rotation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hi"><td><strong>Same-Family (Qwen2.5-1.5B &rarr; 0.5B &middot; N=20)</strong></td><td class="num"><strong>9/20 (45.0%)</strong></td><td class="num"><strong>+17.08% (5.5&times;)</strong></td><td class="num">0/20 (0.0%, -3.34%)</td><td class="num">0/20 (0.0%, -2.03%)</td></tr>
+            <tr class="hi"><td><strong>Cross-Family (SmolLM2 Llama &rarr; Qwen2.5 &middot; N=28)</strong></td><td class="num"><strong>18/28 (64.3%)</strong></td><td class="num"><strong>+28.01% (8.2&times;)</strong></td><td class="num">1/28 (3.6%, -2.35%)</td><td class="num">3/28 (10.7%, +0.18%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-honest">
+        <span class="pill-pass">SAME-FAMILY DARK MEMORY PASS (45.0%)</span> &nbsp; <span class="pill-pass">CROSS-FAMILY NEURALESE PASS (64.3%)</span><br />
+        <strong>Live Examples (SmolLM2 Llama Vector &rarr; Qwen2.5-0.5B Brain, Zero Fine-Tuning):</strong> <em>&ldquo;The capital of Kazakhstan is&rdquo;</em> &rarr; <strong>Astana</strong> (<code>0.94% &rarr; 36.54%</code>, <strong>39&times;</strong>); <em>&ldquo;The capital of Peru is&rdquo;</em> &rarr; <strong>Lima</strong> (<code>11.7% &rarr; 79.3%</code>); <em>&ldquo;The capital of Iceland is&rdquo;</em> &rarr; <strong>Reykjavik</strong> (<code>5.4% &rarr; 52.0%</code>); <em>&ldquo;The capital of Ecuador is&rdquo;</em> &rarr; <strong>Quito</strong> (<code>2.7% &rarr; 44.8%</code>).
+      </div>
+
+      <h2 id="prior">7. Verified v1.0&ndash;v4.0 Foundation (N=500 Official Public Benchmarks)</h2>
       <div class="table-scroll">
         <table class="sci-table">
           <thead>
@@ -298,9 +325,9 @@
         </table>
       </div>
 
-      <h2 id="repro">7. Independent CPU-Only Reproducibility</h2>
-      <p>Every published JSON receipt across <code>v1.0&ndash;v7.0</code> can be verified on CPU using Python&rsquo;s standard library alone:</p>
-      <div class="code-block">python scripts/verify_cortex_v7.py      # 23/23 independent CPU checks
+      <h2 id="repro">8. Independent CPU-Only Reproducibility</h2>
+      <p>Every published JSON receipt across <code>v1.0&ndash;v8.0</code> is verified automatically in GitHub Actions CI and locally on CPU using Python&rsquo;s standard library alone:</p>
+      <div class="code-block">python scripts/verify_cortex_v8.py      # 23/23 independent CPU checks (CI verified)
 python -m unittest discover -s tests -v # 9/9 pipeline &amp; API regression tests
 
 # Re-run v5.0 &amp; v6.0 Experiments locally on CPU (zero GPU required):

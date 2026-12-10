@@ -13,10 +13,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v7.0.0%20Live%20Weight%20Mixer%20%26%20Plato's%20Key-2ecae8?style=for-the-badge" alt="Version v7.0.0" />
-  <img src="https://img.shields.io/badge/Plato's%20Key%20N%3D300-Geom%20%26%20Causal%20PASS-3cd48a?style=for-the-badge" alt="Plato's Key PASS" />
+  <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
+  <img src="https://img.shields.io/badge/version-v8.0.0%20Cross--Family%20Neuralese-2ecae8?style=for-the-badge" alt="Version v8.0.0" />
+  <img src="https://img.shields.io/badge/Dark%20Memory%20Llama%E2%86%92Qwen-64.3%25%20%2818%2F28%29%20PASS-3cd48a?style=for-the-badge" alt="Cross-Family Dark Memory PASS" />
   <img src="https://img.shields.io/badge/Circuit%20Weight%20Attn-104%20Scalars%20%C2%B7%2016.3x%20KL%20%E2%86%93-d96b27?style=for-the-badge" alt="Circuit Weight Attention PASS" />
-  <img src="https://img.shields.io/badge/ICML%202025%20MIB-CPR%200.889%20vs%200.244-3cd48a?style=for-the-badge" alt="ICML 2025 MIB PASS" />
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--SA%204.0-6b7c93?style=for-the-badge" alt="License" />
 </p>
 
@@ -39,6 +39,24 @@
 | **2. 4D Thought-Cinema (`▶ 4D Cinema`)** | Click **`▶ 4D Cinema`** in the 3D dock to play 12 cumulative token-prefix frames × 40 real Qwen4 layers (`480` verified tensors) for `"37 x 19 = 703"`. | Watch Qwen4's `C1` arithmetic energy surge specifically at `" ="` (`138.6 → 179.8`), drop right after `" 703"`, and re-surge on partial products (`170.5`, `178.0`) as the floating 3D Logit Lens updates live. |
 | **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
 | **4. Probing Lab &amp; Custom `Capture 40L`** | Open **`Probing Lab`** or click **`Capture 40L`** on your own prompt. | Explore the **Cross-Architecture Rosetta Stone** (`Qwen4 ↔ Qwen3.6`, `N=120`), **`L25 → L39` Cross-Channel Handoff**, **Out-of-Fold Calibration Steering**, or hot-load 40 real `float32` layers for any custom prompt. |
+
+---
+
+## `v8.0.0` — Phase Transition: Dark Memory Recovery (`64.3%` Cross-Family Llama → Qwen!) &amp; Live SVG `±α` Flow Mixer
+
+> **Phase 1 White Paper:** [evidence/FROM_GLASS_BOX_TO_SCALPEL_v8.md](evidence/FROM_GLASS_BOX_TO_SCALPEL_v8.md) · **Live Editorial Site:** https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/ · **Ethics &amp; Dual-Use Charter:** [ETHICS_AND_DUAL_USE.md](ETHICS_AND_DUAL_USE.md)  
+> **CPU Verifier (runs automatically in GitHub Actions CI):** `python scripts/verify_cortex_v8.py`
+
+Extending Stanford Hazy Research's *Plato's Key* (Nov 2026) onto **instruction-tuned models across completely different architectures &amp; tokenizers**, `v8.0.0` unlocks **Dark Memories** (facts a small model fails to retrieve via prompting) purely via a single closed-form Orthogonal Procrustes rotated hook at `L16`—**zero retraining, zero fine-tuning** ([dark_memory_v8.json](data/dark_memory_v8.json), SHA-256 `b0eedc63...`):
+
+| Dark Memory Experiment (`0` Anchor/Test Overlap) | Plato's Key Recovery | Gold Prob Lift `ΔP` | Shuffled-Key Control | Random Rotation Control | Verdict |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| **Same-Family (`Qwen2.5-1.5B` → `0.5B`, `N=20`)** | **`9/20` (`45.0%`)** | **`+17.08%`** (`3.8% → 20.8%`) | `0/20` (`0.0%`, `-3.34%`) | `0/20` (`0.0%`, `-2.03%`) | **`PASS`** |
+| **Cross-Family (`SmolLM2-1.7B [Llama, 2048-d]` → `Qwen2.5-0.5B [Qwen2, 896-d]`, `N=28`)** | **`18/28` (`64.3%`)** | **`+28.01%`** (`3.9% → 31.9%`, **8.2×**) | `1/28` (`3.6%`, `-2.35%`) | `3/28` (`10.7%`, `+0.18%`) | **`PASS`** |
+
+- **Cross-Architecture Geometry (`SmolLM2` Llama ↔ `Qwen2.5`):** `Linear CKA = 0.7436` vs. `0.0822` null (`p = 0.0050`), **5-Fold CV Translation Cosine = `0.9503`**, and **Zero-Shot Calibration Vector Transfer `cos = +0.2253` (`p = 0.0100`)**—loaded live as `platos_key_smollm2` on `:8766`!
+- **Real Rescued Cross-Family Dark Memories:** `"Kazakhstan → Astana"` (`0.9% → 36.5%`, **39×**), `"Peru → Lima"` (`11.7% → 79.3%`), `"Iceland → Reykjavik"` (`5.4% → 52.0%`), `"Ecuador → Quito"` (`2.7% → 44.8%`), `"Uruguay → Montevideo"` (`4.6% → 56.6%`).
+- **Live Reactive `W_own + ∑ ±α · D` SVG Flow Mixer** + 3 Pareto Presets (`Ultra-Safe`, `Balanced Circuit`, `Max Plasticity`) inside `⚡ Neural Forge`, plus automated **GitHub Actions CPU CI** (`.github/workflows/verify.yml`).
 
 ---
 
@@ -311,8 +329,8 @@ python server/realtime_hook_server.py --port 8766
 ### Independent CPU-Only Verification &amp; Test Suite (Zero GPU Required)
 
 ```powershell
-# Standalone CPU-only verifier for all v1–v7 receipts, hash chains, MIB CPR/CMD, Weight-Space Attention, Plato's Key Causal PASS & N=500 gates
-python scripts/verify_cortex_v7.py
+# Standalone CPU-only verifier for all v1–v8 receipts (also runs in GitHub Actions CI!)
+python scripts/verify_cortex_v8.py
 
 # Full automated telemetry, parity, strict-verifier, ledger & API test suite
 python -m unittest discover -s tests -v

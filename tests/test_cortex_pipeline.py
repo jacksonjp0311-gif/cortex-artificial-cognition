@@ -139,7 +139,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "7.0.0")
+        self.assertEqual(health["version"], "8.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         replay1 = self._get_json("/api/replay")
@@ -239,6 +239,9 @@ class TestCortexLocalServer(unittest.TestCase):
         pr7 = self._get_json("/api/v7/pareto")
         self.assertEqual(pr7["schema_version"], "cortex.pareto.v7.0.0")
         self.assertTrue(pr7["zero_train_test_overlap"])
+        dm8 = self._get_json("/api/v8/dark_memory")
+        self.assertEqual(dm8["schema_version"], "cortex.dark_memory.v8.0.0")
+        self.assertTrue(dm8["zero_anchor_test_overlap"])
 
         ledger = self._get_json("/api/ledger")
         self.assertTrue(ledger["_chain_valid"])
