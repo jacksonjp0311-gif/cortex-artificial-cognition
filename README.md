@@ -10,11 +10,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.0.0-2ecae8?style=for-the-badge" alt="Version v1.0.0" />
-  <img src="https://img.shields.io/badge/Capture-PASS-3cd48a?style=for-the-badge" alt="Capture PASS" />
-  <img src="https://img.shields.io/badge/Visualization-PASS-3cd48a?style=for-the-badge" alt="Visualization PASS" />
-  <img src="https://img.shields.io/badge/Alignment%20%26%20Causal-PASS-3cd48a?style=for-the-badge" alt="Alignment PASS" />
-  <img src="https://img.shields.io/badge/Guarded%20Auto--Heal-95.8%25%20%28%2B12.5%25%29-d96b27?style=for-the-badge" alt="Guarded Auto-Heal 95.8%" />
+  <img src="https://img.shields.io/badge/version-v2.0.0%20Neural%20Forge-2ecae8?style=for-the-badge" alt="Version v2.0.0" />
+  <img src="https://img.shields.io/badge/Integrity-STRICT%20LOCK-3cd48a?style=for-the-badge" alt="Strict Integrity" />
+  <img src="https://img.shields.io/badge/Dataset%20Forge-96.7%25%20%28%2B13.3%25%29-d96b27?style=for-the-badge" alt="Dataset Forge 96.7%" />
+  <img src="https://img.shields.io/badge/PEFT%20LoRA-Targeted%20DPO%20%2B0.294-3cd48a?style=for-the-badge" alt="Targeted LoRA" />
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--SA%204.0-6b7c93?style=for-the-badge" alt="License" />
 </p>
 
@@ -37,6 +36,27 @@
 | **2. 4D Thought-Cinema (`▶ 4D Cinema`)** | Click **`▶ 4D Cinema`** in the 3D dock to play 12 cumulative token-prefix frames × 40 real Qwen4 layers (`480` verified tensors) for `"37 x 19 = 703"`. | Watch Qwen4's `C1` arithmetic energy surge specifically at `" ="` (`138.6 → 179.8`), drop right after `" 703"`, and re-surge on partial products (`170.5`, `178.0`) as the floating 3D Logit Lens updates live. |
 | **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
 | **4. Probing Lab &amp; Custom `Capture 40L`** | Open **`Probing Lab`** or click **`Capture 40L`** on your own prompt. | Explore the **Cross-Architecture Rosetta Stone** (`Qwen4 ↔ Qwen3.6`, `N=120`), **`L25 → L39` Cross-Channel Handoff**, **Out-of-Fold Calibration Steering**, or hot-load 40 real `float32` layers for any custom prompt. |
+
+---
+
+## `v2.0.0` — The Neural Forge (Observe → Perturb → Harvest → Train → Re-Verify)
+
+CORTEX `v2.0.0` evolves from a passive microscope into an **active neural perturbation and training laboratory** while locking strict measurement integrity:
+
+1. **Strict Measurement Integrity Lock ([strict_verifier.py](server/strict_verifier.py), [cortex_server.py](server/cortex_server.py)):**
+   - Missing streaming probabilities explicitly emit `prob_available: false` and `null` metrics (`N/A` in the UI)—never synthetic `100%` confidence, `0.0` entropy, or fake `step_idx` token IDs.
+   - Exact-zero values (`0.0`) are rendered faithfully (`??` / `Number.isFinite` everywhere), and truncated entropy is honestly labeled `Top-K Entropy (LB · K=...)`.
+   - Substring grading is replaced by a **word-boundary, negation-aware, contradiction-detecting independent verifier** backed by unit-test fixtures.
+2. **Self-Healing Dataset Forge (`30` Hard Prompts · [build_dataset_forge.py](scripts/build_dataset_forge.py)):**
+   - Strictly verified accuracy improves from **`83.3%` (`25/30`) → `96.7%` (`29/30`, `+13.3%`, `0` regressions)**, rescuing 4/5 counting failures (`strawberry`, `raspberry`, `parallel`, `refrigerator`) and automatically exporting **29 verified SFT rows + 4 contrastive DPO rescue pairs** (`data/forge_sft_v200.jsonl`, `data/forge_dpo_v200.jsonl`).
+3. **PyTorch + PEFT LoRA Forge &amp; TRUE Mid-Layer Forward Hooks ([train_lora_forge.py](scripts/train_lora_forge.py)):**
+   - **Matched-Parameter Head-to-Head on `Qwen/Qwen2.5-0.5B-Instruct` (`270,336` trainable params each, `0.0547%`):**
+     - *Uniform LoRA (`r=4`, `L00–L23`, standard SFT):* DPO margin degraded `+0.2837 → +0.0933` (**`-0.1904`**), preference accuracy flat at `50.0%`.
+     - ***CORTEX Circuit-Targeted + Pivot-Weighted DPO LoRA (`r=8`, `L12–L23`, exact same `270,336` params):*** DPO margin improved `+0.2837 → +0.3875` (**`+0.1038`**, a **`+0.2942` net win over Uniform LoRA**), preference accuracy jumped **`50.0% → 75.0%`** (flipping `strawberry` from `-0.1582 → +0.1265`), while leaving early layers untouched (`L00 CKA = 1.00000`).
+   - **TRUE Mid-Layer PyTorch `register_forward_hook` Perturbation (`scale 0.5`):** `L08` produces a `4.058b` KL spike (`66.7%` flips), `L16` triggers `100%` flips, `L22` triggers `83.3%` flips (`1.454b` KL), and `L23` yields `0.0%` flips (`0.000b` KL—directly confirming final RMSNorm scale-invariance).
+4. **Live 3D Neural Forge &amp; Binary GGUF v3 Control Vectors ([neural_forge.py](server/neural_forge.py)):**
+   - Interactive 4-layer × 4-channel wide-residual mechanistic trainer inside the new **`⚡ Neural Forge`** tab with live mid-training perturbations (`Causal Channel Dropout`, `Activation Noise σ`, `Pivot-Weighted Loss`, `Target Layer Selection`) and true mid-layer `L1 → L3` causal patching sweeps.
+   - Pure-Python binary **GGUF v3 Control Vector Compiler** compiling 3 verified 39-layer `.gguf` control vectors (`calibration_vs_factual`, `arithmetic_vs_creative`, `code_vs_syntactic`, `321.5 KB` each) from `4,800` `Qwen4-35B` tensors for direct `llama-cli --control-vector` use.
 
 ---
 

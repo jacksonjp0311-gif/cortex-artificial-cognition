@@ -4,21 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v1.0.0</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=1.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=1.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=1.0.0" />
+  <title>CORTEX — Artificial Cognition v2.0.0 · The Neural Forge</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=2.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=2.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=2.0.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v1.0</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v2.0</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
       <button class="tab-btn active" data-view="view-graph">Harness</button>
+      <button class="tab-btn" data-view="view-forge">⚡ Neural Forge</button>
       <button class="tab-btn" data-view="view-brain">Brain</button>
       <button class="tab-btn" data-view="view-compare">Compare</button>
       <button class="tab-btn" data-view="view-alignment">Probing Lab</button>
@@ -143,7 +144,7 @@
                   <span class="panel-meta" id="pred-chosen-meta">--</span>
                 </div>
                 <div class="pred-kpi-row">
-                  <div class="pred-kpi"><div class="stat-label">Entropy (H)</div><div class="stat-val" id="pred-kpi-ent">--</div></div>
+                  <div class="pred-kpi"><div class="stat-label" id="pred-kpi-ent-lbl">Top-K Entropy (LB)</div><div class="stat-val" id="pred-kpi-ent">--</div></div>
                   <div class="pred-kpi"><div class="stat-label">Surprisal</div><div class="stat-val orange" id="pred-kpi-surp">--</div></div>
                   <div class="pred-kpi"><div class="stat-label">Top1–Top2 Gap</div><div class="stat-val" id="pred-kpi-gap">--</div></div>
                   <div class="pred-kpi"><div class="stat-label">Tail Mass</div><div class="stat-val" id="pred-kpi-tail">--</div></div>
@@ -615,6 +616,170 @@
     </div>
   </section>
 
+  <!-- VIEW 1B: v2.0.0 NEURAL FORGE — LIVE TRAINING, PERTURBATION, DATASET FORGE & PYTORCH LORA -->
+  <section id="view-forge" class="view">
+    <div class="forge-hero-strip">
+      <div class="forge-stat-card">
+        <div class="stat-label">Live Forge Step</div>
+        <div class="stat-val" id="forge-kpi-step">0</div>
+        <div class="panel-meta" id="forge-kpi-task">MOD-13 GROKKING · 4-CH RESIDUAL</div>
+      </div>
+      <div class="forge-stat-card">
+        <div class="stat-label">Held-Out Val Acc</div>
+        <div class="stat-val" style="color:var(--green);" id="forge-kpi-valacc">--</div>
+        <div class="panel-meta" id="forge-kpi-trainacc">TRAIN: -- · LOSS: --</div>
+      </div>
+      <div class="forge-stat-card">
+        <div class="stat-label">Dataset Forge (Strict)</div>
+        <div class="stat-val orange" id="forge-kpi-ds">--</div>
+        <div class="panel-meta" id="forge-kpi-dpo">SFT + DPO RESCUE PAIRS</div>
+      </div>
+      <div class="forge-stat-card">
+        <div class="stat-label">PyTorch PEFT LoRA Gain</div>
+        <div class="stat-val" id="forge-kpi-lora">--</div>
+        <div class="panel-meta" id="forge-kpi-lora-sub">TARGETED DPO VS UNIFORM SFT</div>
+      </div>
+    </div>
+
+    <div class="forge-grid">
+      <!-- LEFT: LIVE TRAINING & MID-TRAINING PERTURBATION CONSOLE -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">⚡ Live Training &amp; Perturbation Console</span>
+          <span class="panel-meta">EXACT BACKPROP + ADAMW</span>
+        </div>
+
+        <div class="forge-slider-row">
+          <div class="forge-slider-head"><span>Circuit Task</span></div>
+          <select id="forge-task-select" class="cortex-select" style="padding:7px 10px;font-size:12px;">
+            <option value="mod_add">Modular Addition (a + b) mod 13 · Grokking</option>
+            <option value="char_count">Symbol Counting Circuit (Length-6 · Strawberry Analog)</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group" style="margin-bottom:14px;flex-wrap:wrap;">
+          <button class="btn primary" id="forge-train-toggle" type="button">▶ Train Live</button>
+          <button class="btn" id="forge-step-btn" type="button">Step +25</button>
+          <button class="btn orange" id="forge-perturb-btn" type="button">⚡ Mid-Layer Patch Sweep</button>
+          <button class="btn" id="forge-reset-btn" type="button">Reset</button>
+        </div>
+
+        <div class="forge-slider-row">
+          <div class="forge-slider-head">
+            <span>Causal Channel Dropout (Mid-Training)</span>
+            <strong id="forge-drop-val">0.00</strong>
+          </div>
+          <input type="range" id="forge-drop-slider" class="layer-slider" min="0" max="0.5" step="0.05" value="0" />
+        </div>
+
+        <div class="forge-slider-row">
+          <div class="forge-slider-head">
+            <span>Mid-Layer Activation Noise (σ)</span>
+            <strong id="forge-noise-val">0.00</strong>
+          </div>
+          <input type="range" id="forge-noise-slider" class="layer-slider" min="0" max="0.35" step="0.05" value="0" />
+        </div>
+
+        <div class="forge-slider-row">
+          <div class="forge-slider-head">
+            <span>Weight Decay (Grokking Regularizer)</span>
+            <strong id="forge-wd-val">0.22</strong>
+          </div>
+          <input type="range" id="forge-wd-slider" class="layer-slider" min="0" max="0.4" step="0.02" value="0.22" />
+        </div>
+
+        <div class="forge-slider-row">
+          <div class="forge-slider-head"><span>Pivot-Weighted Loss (Upweight High-Entropy)</span></div>
+          <button class="btn" id="forge-pivot-btn" type="button" style="width:100%;text-align:center;">Uniform Loss (Click for Pivot-Weighted)</button>
+        </div>
+
+        <div class="forge-slider-row" style="margin-bottom:0;">
+          <div class="forge-slider-head"><span>Circuit-Targeted Trainable Layers</span></div>
+          <div class="forge-layer-pills" id="forge-target-layers">
+            <button class="forge-layer-pill active" data-fl="0" type="button">L0</button>
+            <button class="forge-layer-pill active" data-fl="1" type="button">L1</button>
+            <button class="forge-layer-pill active" data-fl="2" type="button">L2</button>
+            <button class="forge-layer-pill active" data-fl="3" type="button">L3</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: LIVE GROKKING OSCILLOSCOPE + TRUE MID-LAYER CAUSAL PATCHING MATRIX -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Live Training Curves (Train Acc · Val Acc · CKA Drift from Step 0)</span>
+          <span class="panel-meta" id="forge-curve-meta">CYAN=TRAIN · GREEN=VAL · ORANGE=CKA(INIT)</span>
+        </div>
+        <canvas id="forge-curve-canvas" class="data-canvas" width="760" height="210"></canvas>
+
+        <div class="two-col" style="margin-top:14px;margin-bottom:0;">
+          <div>
+            <div class="panel-header" style="margin-bottom:6px;">
+              <span class="panel-title" style="font-size:10px;">Live 4-Layer × 4-Channel Geometry</span>
+              <span class="panel-meta">PR · LOGIT-LENS ACC</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="forge-layers-table">
+                <thead><tr><th>L</th><th>C0–C3 L2</th><th>PR</th><th>CKA0</th><th>LL Val</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div class="panel-header" style="margin-bottom:6px;">
+              <span class="panel-title" style="font-size:10px;">True Causal Mid-Layer Handoff (Ablate L1 → L3 Shift)</span>
+              <span class="panel-meta" id="forge-perturb-meta">CLICK PATCH SWEEP</span>
+            </div>
+            <div class="causal-matrix-grid" id="forge-causal-matrix"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECOND ROW: PYTORCH PEFT LORA FORGE + GGUF v3 CONTROL VECTOR FORGE -->
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">PyTorch + PEFT LoRA Forge (Qwen2.5-0.5B · Matched Params)</span>
+          <span class="panel-meta" id="lora-forge-meta">LOADING...</span>
+        </div>
+        <div class="table-wrap" style="margin-bottom:12px;">
+          <table class="data-table" id="lora-compare-table">
+            <thead><tr><th>Run Mode</th><th>Layers</th><th>Params</th><th>DPO Margin (Before→After)</th><th>Gain</th><th>Final L23 CKA</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="panel-header" style="margin-bottom:6px;">
+          <span class="panel-title" style="font-size:10px;">TRUE Mid-Layer PyTorch Forward-Hook Perturbation (scale 0.5)</span>
+          <span class="panel-meta">register_forward_hook</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="lora-hook-table">
+            <thead><tr><th>Layer</th><th>Top-1 Flip Rate</th><th>Mean KL (bits)</th><th>Mechanistic Note</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Qwen4-35B Binary GGUF v3 Control Vectors (39 Layers)</span>
+          <button class="btn" id="recompile-cvec-btn" type="button" style="padding:4px 9px;font-size:10px;">Recompile GGUF</button>
+        </div>
+        <div id="forge-cvec-list">Loading compiled GGUF v3 control vectors...</div>
+      </div>
+    </div>
+
+    <!-- THIRD ROW: SELF-HEALING DATASET FORGE (STRICT VERIFIER + HARVESTED DPO PAIRS) -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Self-Healing Dataset Forge · Verified DPO Contrastive Rescue Pairs (Strict Verifier)</span>
+        <span class="panel-meta" id="forge-dataset-meta">LOADING...</span>
+      </div>
+      <div id="forge-dpo-list">Loading harvested SFT/DPO pairs...</div>
+    </div>
+  </section>
+
   <!-- VIEW 5: EVIDENCE LEDGER -->
   <section id="view-ledger" class="view">
     <div class="two-col">
@@ -652,7 +817,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=1.0.0"></script>
-  <script src="js/cortex-ac.js?v=1.0.0"></script>
+  <script src="js/cortex-brain-panel.js?v=2.0.0"></script>
+  <script src="js/cortex-ac.js?v=2.0.0"></script>
 </body>
 </html>

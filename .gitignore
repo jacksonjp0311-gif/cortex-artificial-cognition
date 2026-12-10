@@ -4,7 +4,10 @@ Thumbs.db
 data/aperture_n120/
 data/aperture_q36_n120/
 data/aperture_cinema_4d/
+data/forge_models/
+data/control_vectors/*.gguf
 evidence/sessions/
+.forge-env/
 Desktop.ini
 
 # Editor files

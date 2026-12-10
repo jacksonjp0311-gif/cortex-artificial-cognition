@@ -34,8 +34,23 @@ from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+import sys
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from server.strict_verifier import verify_letter_count_answer, verify_answer_strict
+
+_FORGE_MANAGER = None
+
+
+def get_forge_manager():
+    global _FORGE_MANAGER
+    if _FORGE_MANAGER is None:
+        from server.neural_forge import ForgeSessionManager
+        _FORGE_MANAGER = ForgeSessionManager()
+    return _FORGE_MANAGER
 DATA_DIR = REPO_ROOT / "data"
 EVIDENCE_DIR = REPO_ROOT / "evidence"
 LLAMA_SERVER_URL = os.environ.get("CORTEX_LLAMA_URL", "http://127.0.0.1:8082").rstrip("/")
@@ -148,38 +163,22 @@ def verify_branch_claims(reply: str, prompt: str = "") -> dict[str, Any]:
                 except SyntaxError:
                     pass
 
-    # 3. Deterministic letter/character count check when prompt asks "how many times does letter X appear in word Y"
+    # 3. Deterministic letter/character count check (strict negation- & contradiction-aware)
     count_checked = 0
     count_passed = 0
     count_failed = 0
     count_detail = ""
     if prompt:
-        m_cnt = re.search(
-            r"(?:letter|character)\s+['\"]?([a-zA-Z])['\"]?.*?(?:in|of)\s+(?:the\s+word\s+)?['\"]?([a-zA-Z]{2,40})['\"]?",
-            prompt,
-            re.IGNORECASE,
-        )
-        if m_cnt:
-            target_ch = m_cnt.group(1).lower()
-            target_word = m_cnt.group(2).lower()
-            actual_n = target_word.count(target_ch)
-            # Extract claimed count from reply (digits or number words like "twice" / "three times")
-            claimed_n = None
-            m_word = re.search(
-                r"\b(zero|none|once|one|twice|two|thrice|three|four|five|six|seven|eight|nine|ten|\d+)\b(?:\s+times?)?",
-                reply.lower(),
-            )
-            if m_word:
-                tok = m_word.group(1)
-                claimed_n = int(tok) if tok.isdigit() else _WORD_NUMS.get(tok)
-            if claimed_n is not None:
-                count_checked = 1
-                if claimed_n == actual_n:
-                    count_passed = 1
-                    count_detail = f"COUNT ✓ ({actual_n})"
-                else:
-                    count_failed = 1
-                    count_detail = f"COUNT ✗ (claimed {claimed_n}, actual {actual_n})"
+        lc_res = verify_letter_count_answer(prompt, reply)
+        if lc_res.get("applicable") and lc_res.get("verdict") != "UNANSWERED":
+            count_checked = 1
+            if lc_res.get("passed"):
+                count_passed = 1
+                count_detail = f"COUNT ✓ ({lc_res['expected']})"
+            else:
+                count_failed = 1
+                v_tag = lc_res.get("verdict", "FAIL")
+                count_detail = f"COUNT ✗ ({v_tag}: {lc_res.get('reason', '')})"
 
     badges: list[str] = []
     score_bonus = 0.0
@@ -354,22 +353,30 @@ def parse_live_completion(res: dict[str, Any], prompt: str, elapsed_ms: float) -
             )
         chosen_lp = float(entry["logprob"])
         chosen_prob = math.exp(chosen_lp) if chosen_lp > -700 else 0.0
-        margin = (
-            candidates[0]["prob"] - candidates[1]["prob"]
-            if len(candidates) >= 2
-            else chosen_prob
-        )
+        surprisal = -math.log2(max(chosen_prob, 1e-12))
+        if len(candidates) >= 2:
+            margin: float | None = round(candidates[0]["prob"] - candidates[1]["prob"], 6)
+        elif top_mass >= 0.9999:
+            margin = round(chosen_prob, 6)
+        else:
+            margin = None
         steps.append(
             {
                 "step": idx,
-                "token_id": int(entry["id"]),
+                "prob_available": True,
+                "top_k_requested": 10,
+                "top_k_returned": len(candidates),
+                "token_id": int(entry["id"]) if entry.get("id") is not None else None,
                 "token": str(entry["token"]),
                 "logprob": round(chosen_lp, 6),
                 "prob": round(chosen_prob, 6),
+                "entropy_top_k_bits": round(entropy_lb, 6),
                 "entropy_top10_bits": round(entropy_lb, 6),
+                "surprisal_bits": round(surprisal, 6),
+                "top_k_mass": round(min(1.0, top_mass), 6),
                 "top10_mass": round(min(1.0, top_mass), 6),
                 "residual_tail_mass": round(max(0.0, 1.0 - top_mass), 6),
-                "top1_top2_margin": round(margin, 6),
+                "top1_top2_margin": margin,
                 "top_candidates": candidates,
             }
         )
@@ -410,28 +417,40 @@ def parse_openai_logprobs(choice: dict[str, Any]) -> list[dict[str, Any]]:
                 entropy_lb -= cp * math.log2(cp)
             candidates.append(
                 {
-                    "id": int(c.get("id", idx)),
+                    "id": int(c["id"]) if c.get("id") is not None else None,
                     "token": str(c.get("token", "")),
                     "logprob": round(clp, 6),
                     "prob": round(cp, 6),
                 }
             )
         if not candidates:
-            candidates.append({"id": idx, "token": tok, "logprob": round(lp, 6), "prob": round(prob, 6)})
+            candidates.append({"id": None, "token": tok, "logprob": round(lp, 6), "prob": round(prob, 6)})
             top_mass = prob
             entropy_lb = -prob * math.log2(prob) if prob > 0 else 0.0
-        margin = candidates[0]["prob"] - candidates[1]["prob"] if len(candidates) >= 2 else prob
+        if len(candidates) >= 2:
+            margin_val: float | None = round(candidates[0]["prob"] - candidates[1]["prob"], 6)
+        elif top_mass >= 0.9999:
+            margin_val = round(prob, 6)
+        else:
+            margin_val = None
+        surp_val = round(-math.log2(max(prob, 1e-12)), 6)
         steps.append(
             {
                 "step": idx,
-                "token_id": int(item.get("id", idx)),
+                "prob_available": True,
+                "top_k_requested": 5,
+                "top_k_returned": len(candidates),
+                "token_id": int(item["id"]) if item.get("id") is not None else None,
                 "token": tok,
                 "logprob": round(lp, 6),
                 "prob": round(prob, 6),
+                "entropy_top_k_bits": round(entropy_lb, 6),
                 "entropy_top10_bits": round(entropy_lb, 6),
+                "surprisal_bits": surp_val,
+                "top_k_mass": round(min(1.0, top_mass), 6),
                 "top10_mass": round(min(1.0, top_mass), 6),
                 "residual_tail_mass": round(max(0.0, 1.0 - top_mass), 6),
-                "top1_top2_margin": round(margin, 6),
+                "top1_top2_margin": margin_val,
                 "top_candidates": candidates,
             }
         )
@@ -618,41 +637,57 @@ def _parse_single_llama_prob_chunk(chunk: dict[str, Any], step_idx: int) -> dict
                 entropy_lb -= prob * math.log2(prob)
             candidates.append(
                 {
-                    "id": int(item.get("id", step_idx)),
+                    "id": int(item["id"]) if item.get("id") is not None else None,
                     "token": str(item.get("token", "")),
                     "logprob": round(lp, 6),
                     "prob": round(prob, 6),
                 }
             )
-        chosen_lp = float(entry.get("logprob", 0.0))
-        chosen_prob = math.exp(chosen_lp) if chosen_lp > -700 else 0.0
-        surprisal = -math.log2(max(chosen_prob, 1e-12))
-        margin = candidates[0]["prob"] - candidates[1]["prob"] if len(candidates) >= 2 else chosen_prob
+        chosen_lp = float(entry["logprob"]) if entry.get("logprob") is not None else None
+        chosen_prob = (math.exp(chosen_lp) if chosen_lp > -700 else 0.0) if chosen_lp is not None else None
+        surprisal = round(-math.log2(max(chosen_prob, 1e-12)), 6) if chosen_prob is not None else None
+        if len(candidates) >= 2:
+            margin: float | None = round(candidates[0]["prob"] - candidates[1]["prob"], 6)
+        elif chosen_prob is not None and top_mass >= 0.9999:
+            margin = round(chosen_prob, 6)
+        else:
+            margin = None
         return {
             "step": step_idx,
-            "token_id": int(entry.get("id", step_idx)),
+            "prob_available": chosen_prob is not None and len(candidates) > 0,
+            "top_k_requested": 10,
+            "top_k_returned": len(candidates),
+            "token_id": int(entry["id"]) if entry.get("id") is not None else None,
             "token": str(entry.get("token", tok_text)),
-            "logprob": round(chosen_lp, 6),
-            "prob": round(chosen_prob, 6),
-            "entropy_top10_bits": round(entropy_lb, 6),
-            "surprisal_bits": round(surprisal, 6),
-            "top10_mass": round(min(1.0, top_mass), 6),
-            "residual_tail_mass": round(max(0.0, 1.0 - top_mass), 6),
-            "top1_top2_margin": round(margin, 6),
+            "logprob": round(chosen_lp, 6) if chosen_lp is not None else None,
+            "prob": round(chosen_prob, 6) if chosen_prob is not None else None,
+            "entropy_top_k_bits": round(entropy_lb, 6) if candidates else None,
+            "entropy_top10_bits": round(entropy_lb, 6) if candidates else None,
+            "surprisal_bits": surprisal,
+            "top_k_mass": round(min(1.0, top_mass), 6) if candidates else None,
+            "top10_mass": round(min(1.0, top_mass), 6) if candidates else None,
+            "residual_tail_mass": round(max(0.0, 1.0 - top_mass), 6) if candidates else None,
+            "top1_top2_margin": margin,
             "top_candidates": candidates,
         }
+    # Measurement integrity lock: never fabricate prob=1.0 or entropy=0.0 when probabilities are absent!
     return {
         "step": step_idx,
-        "token_id": step_idx,
+        "prob_available": False,
+        "top_k_requested": 10,
+        "top_k_returned": 0,
+        "token_id": None,
         "token": tok_text,
-        "logprob": 0.0,
-        "prob": 1.0,
-        "entropy_top10_bits": 0.0,
-        "surprisal_bits": 0.0,
-        "top10_mass": 1.0,
-        "residual_tail_mass": 0.0,
-        "top1_top2_margin": 1.0,
-        "top_candidates": [{"id": step_idx, "token": tok_text, "logprob": 0.0, "prob": 1.0}],
+        "logprob": None,
+        "prob": None,
+        "entropy_top_k_bits": None,
+        "entropy_top10_bits": None,
+        "surprisal_bits": None,
+        "top_k_mass": None,
+        "top10_mass": None,
+        "residual_tail_mass": None,
+        "top1_top2_margin": None,
+        "top_candidates": [],
     }
 
 
@@ -1074,7 +1109,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "1.0.0",
+                    "version": "2.0.0",
+                    "edition": "The Neural Forge",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1142,6 +1178,43 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 return
             doc = json.loads(gb_path.read_text(encoding="utf-8"))
             doc["_verified_sha256"] = file_sha256_cached(gb_path)
+            self._send_json(doc)
+            return
+
+        if path == "/api/forge/status":
+            try:
+                self._send_json(get_forge_manager().status())
+            except Exception as exc:
+                self._send_json({"error": str(exc)}, status=500)
+            return
+
+        if path == "/api/forge/control_vectors":
+            cv_path = DATA_DIR / "control_vectors_v200.json"
+            if not cv_path.exists():
+                self._send_json({"error": "control_vectors_v200.json not found"}, status=404)
+                return
+            doc = json.loads(cv_path.read_text(encoding="utf-8"))
+            doc["_verified_sha256"] = file_sha256_cached(cv_path)
+            self._send_json(doc)
+            return
+
+        if path == "/api/forge/dataset":
+            ds_path = DATA_DIR / "dataset_forge_v200.json"
+            if not ds_path.exists():
+                self._send_json({"error": "dataset_forge_v200.json not found"}, status=404)
+                return
+            doc = json.loads(ds_path.read_text(encoding="utf-8"))
+            doc["_verified_sha256"] = file_sha256_cached(ds_path)
+            self._send_json(doc)
+            return
+
+        if path == "/api/forge/lora":
+            lora_path = DATA_DIR / "lora_forge_v200.json"
+            if not lora_path.exists():
+                self._send_json({"error": "lora_forge_v200.json not found"}, status=404)
+                return
+            doc = json.loads(lora_path.read_text(encoding="utf-8"))
+            doc["_verified_sha256"] = file_sha256_cached(lora_path)
             self._send_json(doc)
             return
 
@@ -1289,6 +1362,10 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/harness/guarded",
             "/api/session/export",
             "/api/capture/prompt",
+            "/api/forge/reset",
+            "/api/forge/step",
+            "/api/forge/perturb",
+            "/api/forge/control_vectors/compile",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -1303,6 +1380,35 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             req = json.loads(text)
         except Exception as exc:
             self._send_json({"error": f"Invalid JSON payload: {exc}"}, status=400)
+            return
+
+        if path == "/api/forge/reset":
+            try:
+                self._send_json(get_forge_manager().reset(req))
+            except Exception as exc:
+                self._send_json({"error": str(exc)}, status=500)
+            return
+
+        if path == "/api/forge/step":
+            try:
+                self._send_json(get_forge_manager().step_epochs(req))
+            except Exception as exc:
+                self._send_json({"error": str(exc)}, status=500)
+            return
+
+        if path == "/api/forge/perturb":
+            try:
+                self._send_json(get_forge_manager().perturb(req))
+            except Exception as exc:
+                self._send_json({"error": str(exc)}, status=500)
+            return
+
+        if path == "/api/forge/control_vectors/compile":
+            try:
+                from server.neural_forge import compile_qwen4_control_vectors
+                self._send_json(compile_qwen4_control_vectors())
+            except Exception as exc:
+                self._send_json({"error": str(exc)}, status=500)
             return
 
         if path == "/api/harness/guarded":
