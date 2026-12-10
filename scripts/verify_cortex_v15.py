@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-CORTEX v15.0.0 — Standalone CPU-Only Independent Reproducibility Verifier (GitHub Actions CI Safe)
-Verifies all v1–v15 derived JSON receipts, hash-chained evidence ledger, strict zero-overlap gates,
+CORTEX v15.1.0 — Standalone CPU-Only Independent Reproducibility Verifier (GitHub Actions CI Safe)
+Verifies all v1–v15.1 derived JSON receipts, hash-chained evidence ledger, strict zero-overlap gates,
 measurement-integrity invariants, N=500 public benchmarks, ICML 2025 MIB circuits, Weight-Space Attention,
 Plato's Key & Cross-Family Dark Memory, 2D Forgetting Phase Law, LRCP GSM8K-100, v11 Theory Predictions,
 v12 Blocker Tests, v13 Missing Variables, v14 Bilateral K-FAC Cliff Shift, v15 7.61B Scaling Validation
-(4-Scale Spectral Thin-Shell Law 98.80%, 7.6B Bilateral K-FAC 22.84x, 7.6B->1.5B 5x Teleport PASS),
-v15 Cross-Family Llama->Qwen Weight Teleportation Resolution (p=5e-6 PASS), all 6 strict-XML vector SVGs,
-and the Full University Academic Monograph PDF & LaTeX source (Python stdlib ONLY!).
+(7.6B Bilateral K-FAC 22.84x, 7.6B->1.5B 5x Teleport PASS), v15 Cross-Family Llama->Qwen Weight
+Teleportation Resolution (p=5e-6 PASS), v15.1 Full-Rank (N=4,096 > d=3,584) Spectral Audit vs Matched
+Gaussian Marchenko-Pastur Nulls (7.6B PR/d=1.29%, 41.3x tighter than null, CV k=32=38.7%), all 7
+strict-XML vector SVGs, and the Full University Academic Monograph PDF, PNG & LaTeX source (stdlib ONLY!).
 """
 
 from __future__ import annotations
@@ -37,7 +38,7 @@ def main() -> int:
             print(f"  [FAIL] {msg}")
             failures.append(msg)
 
-    print("CORTEX v15.0.0 — Independent CPU-Only Verification Suite\n")
+    print("CORTEX v15.1.0 — Independent CPU-Only Verification Suite\n")
 
     led = json.loads((EVIDENCE_DIR / "evidence_ledger.json").read_text(encoding="utf-8"))
     ok_chain, detail = verify_ledger_chain(led)
@@ -75,6 +76,7 @@ def main() -> int:
         "v14_confirmation.json",
         "cross_family_hold_fix_v15.json",
         "scaling_7b_v15.json",
+        "fullrank_spectrum_v151.json",
     ]:
         p = DATA_DIR / fname
         if p.exists():
@@ -119,8 +121,8 @@ def main() -> int:
         check(s7.get("zero_overlap_verified") is True and s7.get("donor_hidden_dim") == 3584, "v15.0 Qwen2.5-7B-Instruct (7.61B, d=3584) scaling receipt verified")
         e1 = s7["exp1_7b_spectrum_and_scaling"]
         check(
-            e1.get("verdict") == "PASS" and e1["qwen25_7b_factual_manifold"]["free_orthogonal_fraction_95"] >= 0.985,
-            f"v15.0 4-Scale Spectral Thin-Shell Law PASS (7.6B k95={e1['qwen25_7b_factual_manifold']['k_95']}, free={e1['qwen25_7b_factual_manifold']['free_orthogonal_fraction_95']*100:.2f}%)",
+            e1.get("verdict") == "PASS" and e1["qwen25_7b_factual_manifold"]["k_95"] <= 59,
+            f"v15.0 N=60 sample-subspace baseline archived (7.6B sample k95={e1['qwen25_7b_factual_manifold']['k_95']}; superseded by v15.1 full-rank audit)",
         )
         e2n = s7["exp2_7b_bilateral_kfac_novel"]
         check(
@@ -133,6 +135,21 @@ def main() -> int:
             f"v15.0 7.61B->1.5B (5x) Zero-Shot Weight Teleport PASS (acc={t15['base']['pref_acc']*100:.0f}%->{t15['procrustes']['pref_acc']*100:.0f}%, p_shuf={t15['p_vs_shuffled']}, p_rand={t15['p_vs_random']})",
         )
 
+    fr_p = DATA_DIR / "fullrank_spectrum_v151.json"
+    if fr_p.exists():
+        fr = json.loads(fr_p.read_text(encoding="utf-8"))
+        check(
+            fr.get("strictly_full_rank_all_models") is True and fr.get("n_distinct_prompts", 0) >= 4096,
+            f"v15.1 Full-Rank (N={fr.get('n_distinct_prompts')} > d=3584) Spectral Audit verified across all 4 scales",
+        )
+        m7 = fr["models"]["qwen25_7b"]["regime_a_prompts_4096"]
+        pr_ratio = m7["null"]["pr"] / m7["real"]["pr"]
+        cv32 = fr["models"]["qwen25_7b"]["cv_heldout_variance"]["k_32"]
+        check(
+            m7["real"]["pr_over_d"] < 0.02 and pr_ratio > 35.0 and m7["k95_compression_vs_null"] >= 1.7 and cv32 >= 0.35,
+            f"v15.1 7.61B Full-Rank Spectral Thin-Shell PASS (PR/d={m7['real']['pr_over_d']*100:.2f}%, {pr_ratio:.1f}x tighter than matched null, true k95={m7['real']['k_95']}/3584, CV k=32={cv32*100:.1f}%)",
+        )
+
     for svg_rel in [
         "docs/assets/forgetting_phase_v9.svg",
         "docs/assets/theory_predictions_v11.svg",
@@ -140,6 +157,7 @@ def main() -> int:
         "docs/assets/v14_confirmation.svg",
         "docs/assets/scaling_7b_v15.svg",
         "docs/assets/cross_family_fix_v15.svg",
+        "docs/assets/fullrank_spectrum_v151.svg",
     ]:
         sp = REPO_ROOT / svg_rel
         ok_xml = False
@@ -165,13 +183,14 @@ def main() -> int:
         "cortex_lab/cli.py",
         "paper/cortex_university_whitepaper_v15.tex",
         "paper/CORTEX_University_Whitepaper_v15.html",
+        "docs/assets/CORTEX_Monograph_v15_Title_Abstract.png",
         "CONTRIBUTING.md",
         "MODEL_CARD.md",
         "ETHICS_AND_DUAL_USE.md",
     ]:
         check((REPO_ROOT / rel).exists(), f"Open Standard artifact present: {rel}")
 
-    print("\n" + ("ALL v15.0.0 CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v15.1.0 CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

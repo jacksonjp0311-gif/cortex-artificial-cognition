@@ -7,15 +7,16 @@
 <p align="center">
   <strong>A Human-First 3D Glass-Box AI Harness &amp; Local Mechanistic Interpretability Lab</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 Web White Paper (v15.0.0)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>🎓 University Monograph PDF (19 pp., v15)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 Web White Paper (v15.1.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>🎓 University Monograph PDF (20 pp., v15.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/cortex_university_whitepaper_v15.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v15.0.0%20The%20Geometry%20of%20Neural%20Memory-111827?style=for-the-badge" alt="Version v15.0.0" />
-  <img src="https://img.shields.io/badge/7.61B%20Bilateral%20K--FAC-22.84x%20KL%20%E2%86%93%20%C2%B7%2098.8%25%20Free-3cd48a?style=for-the-badge" alt="7.61B Bilateral K-FAC PASS" />
+  <img src="https://img.shields.io/badge/version-v15.1.0%20The%20Geometry%20of%20Neural%20Memory-111827?style=for-the-badge" alt="Version v15.1.0" />
+  <img src="https://img.shields.io/badge/Full--Rank%20N%3Ed%207.61B-PR%2Fd%201.29%25%20%2841.3x%20Null%29-059669?style=for-the-badge" alt="Full-Rank N>d Spectral Audit PASS" />
+  <img src="https://img.shields.io/badge/7.61B%20Bilateral%20K--FAC-22.84x%20KL%20%E2%86%93%20%C2%B7%2096.6%25%20Plast-3cd48a?style=for-the-badge" alt="7.61B Bilateral K-FAC PASS" />
   <img src="https://img.shields.io/badge/Llama%E2%86%92Qwen%20Weight%20Teleport-PASS%20p%3D5e--6%20%28576p%29-2563eb?style=for-the-badge" alt="Cross-Family Weight Teleport PASS" />
   <img src="https://img.shields.io/badge/7.6B%E2%86%921.5B%205x%20Teleport-34%25%E2%86%9242%25%20p%3D0.00023-d96b27?style=for-the-badge" alt="7.6B to 1.5B Teleport PASS" />
 </p>
@@ -42,14 +43,14 @@
 
 ---
 
-## `v15.0.0` — Full University Academic Monograph: *The Geometry of Neural Memory* (`7.61B` Validation + Cross-Family `Llama → Qwen` Weight Teleportation `PASS` at `p = 5 × 10⁻⁶`!)
+## `v15.1.0` — Full University Academic Monograph: *The Geometry of Neural Memory* (Full-Rank `N = 4,096 > d` Spectral Audit + `7.61B` Validation + Cross-Family `Llama → Qwen` Weight Teleportation `PASS` at `p = 5 × 10⁻⁶`!)
 
-> **🎓 Download Full 19-Page University Monograph PDF:** [paper/CORTEX_University_Whitepaper_v15.pdf](paper/CORTEX_University_Whitepaper_v15.pdf) ([Live GitHub Pages PDF](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/assets/CORTEX_University_Whitepaper_v15.pdf)) · **arXiv LaTeX Source:** [paper/cortex_university_whitepaper_v15.tex](paper/cortex_university_whitepaper_v15.tex)  
-> **Receipts:** [scaling_7b_v15.json](data/scaling_7b_v15.json) (`SHA-256: a2b2f982...`) · [cross_family_hold_fix_v15.json](data/cross_family_hold_fix_v15.json) (`SHA-256: 9466ae10...`) · **CPU Audit:** `pip install -e . && cortex verify`
+> **🎓 Download Full 20-Page University Monograph PDF:** [paper/CORTEX_University_Whitepaper_v15.pdf](paper/CORTEX_University_Whitepaper_v15.pdf) ([Live GitHub Pages PDF](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/assets/CORTEX_University_Whitepaper_v15.pdf)) · **arXiv LaTeX Source:** [paper/cortex_university_whitepaper_v15.tex](paper/cortex_university_whitepaper_v15.tex)  
+> **Receipts:** [fullrank_spectrum_v151.json](data/fullrank_spectrum_v151.json) (`SHA-256: be32d75e...`) · [scaling_7b_v15.json](data/scaling_7b_v15.json) (`SHA-256: a2b2f982...`) · [cross_family_hold_fix_v15.json](data/cross_family_hold_fix_v15.json) (`SHA-256: 9466ae10...`) · **CPU Audit:** `pip install -e . && cortex verify`
 
 *"Like an atom, a neural network is mostly empty space—its memory concentrated in a razor-thin geometric nucleus, surrounded by vast orthogonal room waiting to be shaped without breaking what it already knows."*
 
-- **4-Scale Spectral Thin-Shell Law (`0.5B → 1.5B → 1.7B Llama → 7.61B Qwen`, `PASS`):** As width quadruples (`d: 896 → 1536 → 2048 → 3584`), `95%`-energy factual rank stays flat (`k_95: 39 → 43 → 44 → 43`), expanding free orthogonal capacity monotonically to **`98.80%`** (`7.6B γ = 1.736, R² = 0.966`).
+- **Full-Rank (`N = 4,096 > d = 3,584`) Spectral Thin-Shell Law (`0.5B → 1.5B → 1.7B Llama → 7.61B Qwen`, `PASS`, Zero Rank Confound):** Eliminating the `v15.0` `N = 60` sample-rank cap (`rank ≤ 59`) across `4,096` distinct real prompts against exact matched `(N, d)` Isotropic Gaussian Marchenko–Pastur nulls corrects true population `k_95` to `413–1,297` (`36.2%–48.2%` of width, `1.61×–2.00×` thinner than random, leaving `51.8%–63.8%` orthogonal tail) while establishing that **effective dimensionality `PR/d` collapses monotonically across Qwen2 scales `2.62% → 1.97% → 1.29%` (`PR = 46.3 / 3,584` at `7.61B`, `41.3×` more concentrated than matched random null `1,911.3`!)**, and **just the top `32–64` modes capture `38.7%–45.9%` of completely unseen held-out variance (`N = 1,024`)** under a universal two-regime spectrum (`γ_head ≈ 0.83–0.87`, `R² > 0.996`; `γ_tail = 1.05–1.34 > 1`).
 - **`7.61B` Bilateral K-FAC Nullspace (`A_⊥ + B_⊥`, Novel `Codex-V` Rule, `PASS`):** Locking just `k = 32` of `3584` dimensions (`0.89%` of width) cuts unrelated catastrophic forgetting **`22.84×`** (`0.798b → 0.035b`), beating one-sided AlphaEdit (`17.12×`) by another **`1.33×`** while achieving *higher* plasticity (**`96.6%`** vs. `95.0%`).
 - **Cross-Architecture, Cross-Tokenizer Zero-Shot Weight Teleportation Resolved (`Fix B`, `576` Params, Zero Student Training, Zero Donor in RAM, `N=100` Official `TruthfulQA MC1`):**
   - **`Llama SmolLM2-1.7B` (GPT-2 BPE) → `Qwen2.5-0.5B` (Qwen2 BPE):** **`27% → 31%`** (`68/100` improved, `ΔM = +0.1397`, `+0.290` swing from `v14.0`, `η = 38.4%`, **`p = 5 × 10⁻⁶`** vs. Shuffled, **`p = 1.2 × 10⁻⁵`** vs. Haar Random → **`PASS`**!)
@@ -58,7 +59,8 @@
   - **`Qwen2.5-7B` → `Qwen2.5-0.5B` (`15.4×` extreme compression):** `27% → 29%` (`66/100` up, `p_rand = 3.6×10⁻⁵`, `p_shuf = 0.0141 < 0.05` — honest `HOLD` at strict `p < 0.01` gate, cleanly mapping monotonic transfer efficiency `35.2% → 19.2% → 10.9%`).
 
 <p align="center">
-  <img src="docs/assets/scaling_7b_v15.svg" alt="CORTEX v15.0 7.61B Scaling Validation" width="96%" /><br/><br/>
+  <img src="docs/assets/fullrank_spectrum_v151.svg" alt="CORTEX v15.1.0 Full-Rank N=4,096 > d Spectral Thin-Shell Audit vs Matched Gaussian Marchenko-Pastur Nulls" width="96%" /><br/><br/>
+  <img src="docs/assets/scaling_7b_v15.svg" alt="CORTEX v15.1 7.61B Scaling Validation" width="96%" /><br/><br/>
   <img src="docs/assets/cross_family_fix_v15.svg" alt="CORTEX v15.0 Cross-Family Llama to Qwen HOLD Resolution" width="96%" />
 </p>
 
@@ -69,7 +71,7 @@
 > **📕 Download Official v14.0 White Paper PDF:** [paper/CORTEX_Subspace_Circuit_Duality_v14.pdf](paper/CORTEX_Subspace_Circuit_Duality_v14.pdf) ([Live GitHub Pages PDF](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/assets/CORTEX_Subspace_Circuit_Duality_v14.pdf)) · **arXiv LaTeX:** [paper/subspace_circuit_duality_v14.tex](paper/subspace_circuit_duality_v14.tex)  
 > **Receipts:** [missing_variables_v13.json](data/missing_variables_v13.json) (`SHA-256: 16267c13...`) · [v14_confirmation.json](data/v14_confirmation.json) (`SHA-256: 2d1fa320...`)
 
-- **Universal Inverse-Square Representation Law (`λ_i ∝ i⁻²`):** Across `Qwen2.5-0.5B` (`γ=1.96`, `R²=0.984`), `Qwen2.5-1.5B` (`γ=2.05`), and `SmolLM2-1.7B` Llama (`γ=2.09`), hidden activations form a `54×`-stretched inverse-square ellipsoid whose Zeta convergence (`π²/6 < ∞`) explains dimension-independent factual rank (`k_95: 39→44` as `d: 896→2048`).
+- **Small-Sample (`N = 60`) Ellipsoid Probe (`v13.0`, superseded at full rank by `v15.1`):** Across `Qwen2.5-0.5B` (`γ=1.96`), `Qwen2.5-1.5B` (`γ=2.05`), and `SmolLM2-1.7B` Llama (`γ=2.09`), `N=60` centered factual states formed a `54×`-stretched ellipsoid (`k_95: 39→44`, reflecting small-sample subspace geometry; corrected at strict full rank `N = 4,096 > d` in `v15.1.0` above).
 - **Bilateral K-FAC Nullspaces Beat One-Sided Input LRCP / AlphaEdit (`PASS`):** Projecting *both* `A_⊥ ⊥ U_in` (`2.63×`) and `B_⊥ ⊥ V_out` (`2.49×`) multiplies forgetting protection to **`5.60× ↓` (`2.13×` beyond AlphaEdit!)** with **`104.1%` super-plasticity**, explains Mid-MLP's `211.5×` vault (`Tr(G_out) = 2.570` peak at `L12`), and shifts every global multi-layer collapse cliff another **`1.33×–1.48×` wider than AlphaEdit** (`r(KL=1b): 2.36 → 5.23 → 7.51`; `r(50%): 3.29 → 11.60 → 15.39`).
 - **Riemannian Metric-Corrected Zero-Shot Weight Teleportation (`G⁻¹ M G`, `512` Params, Zero Donor Runtime):** Restoring `(Σ_x, Σ_y)` jumped `1.5B → 0.5B` unseen myths **`56.2% → 81.2%`** (`13/16` up, `+1.051` vs. Shuffled, `+1.492` vs. Random) and confirmed on **`N=100` official unseen `TruthfulQA MC1`** (**`27% → 30%`**, `59/100` up, `43%` of Native Oracle ceiling, **`p = 0.0012`** vs. Random, **`p = 0.0276`** vs. Shuffled). Cross-family `Llama → Qwen` weight conjugation hit an honest `HOLD` (`24%` vs `27%` Base) isolating cross-tokenizer mid-answer trajectory mismatch.
 
