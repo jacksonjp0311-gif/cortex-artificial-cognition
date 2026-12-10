@@ -1,0 +1,425 @@
+{
+  "schema_version": "cortex.lora_forge.v2.0.0",
+  "generated_utc": "2026-12-10T00:51:40.808556+00:00",
+  "torch_version": "2.15.0+cpu",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dataset_sft_sha256": "6cd6da5b53c8e27e425834e2dfdc920530fe134397d3c1042c631aaf79b65a67",
+  "dataset_dpo_sha256": "52a57c2149479d6b905e6457a591f8a706c9c6645ff848576655ddc0fd2d970f",
+  "midlayer_hook_perturbation": [
+    {
+      "layer": 0,
+      "perturbation": "mid_layer_scale_0.5",
+      "n_prompts": 6,
+      "top1_flip_rate": 0.0,
+      "mean_kl_bits": 1.336
+    },
+    {
+      "layer": 4,
+      "perturbation": "mid_layer_scale_0.5",
+      "n_prompts": 6,
+      "top1_flip_rate": 0.8333,
+      "mean_kl_bits": 1.7697
+    },
+    {
+      "layer": 8,
+      "perturbation": "mid_layer_scale_0.5",
+      "n_prompts": 6,
+      "top1_flip_rate": 0.6667,
+      "mean_kl_bits": 4.0583
+    },
+    {
+      "layer": 12,
+      "perturbation": "mid_layer_scale_0.5",
+      "n_prompts": 6,
+      "top1_flip_rate": 0.0,
+      "mean_kl_bits": 0.6614
+    },
+    {
+      "layer": 16,
+      "perturbation": "mid_layer_scale_0.5",
+      "n_prompts": 6,
+      "top1_flip_rate": 1.0,
+      "mean_kl_bits": 0.4368
+    },
+    {
+      "layer": 20,
+      "perturbation": "mid_layer_scale_0.5",
+      "n_prompts": 6,
+      "top1_flip_rate": 0.1667,
+      "mean_kl_bits": 0.3363
+    },
+    {
+      "layer": 22,
+      "perturbation": "mid_layer_scale_0.5",
+      "n_prompts": 6,
+      "top1_flip_rate": 0.8333,
+      "mean_kl_bits": 1.4537
+    },
+    {
+      "layer": 23,
+      "perturbation": "mid_layer_scale_0.5",
+      "n_prompts": 6,
+      "top1_flip_rate": 0.0,
+      "mean_kl_bits": -0.0
+    }
+  ],
+  "comparison": {
+    "uniform_sft": {
+      "mode": "uniform_sft",
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "n_layers": 24,
+      "target_layers": "L00-L23",
+      "trainable_params": 270336,
+      "total_params": 494303104,
+      "trainable_pct": 0.0547,
+      "n_steps": 12,
+      "elapsed_s": 22.24,
+      "before_dpo": {
+        "n_pairs": 4,
+        "mean_margin": 0.2837,
+        "pref_acc": 0.5,
+        "pairs": [
+          {
+            "id": "fc01",
+            "margin": -0.1582,
+            "chosen_lp": -2.9513,
+            "rejected_lp": -2.793
+          },
+          {
+            "id": "fc02",
+            "margin": 0.7813,
+            "chosen_lp": -0.3546,
+            "rejected_lp": -1.136
+          },
+          {
+            "id": "fc03",
+            "margin": 0.5548,
+            "chosen_lp": -0.8262,
+            "rejected_lp": -1.3809
+          },
+          {
+            "id": "fc12",
+            "margin": -0.0431,
+            "chosen_lp": -1.7583,
+            "rejected_lp": -1.7152
+          }
+        ]
+      },
+      "after_dpo": {
+        "n_pairs": 4,
+        "mean_margin": 0.0933,
+        "pref_acc": 0.5,
+        "pairs": [
+          {
+            "id": "fc01",
+            "margin": -0.323,
+            "chosen_lp": -2.2635,
+            "rejected_lp": -1.9404
+          },
+          {
+            "id": "fc02",
+            "margin": 0.4181,
+            "chosen_lp": -0.2558,
+            "rejected_lp": -0.6739
+          },
+          {
+            "id": "fc03",
+            "margin": 0.3588,
+            "chosen_lp": -0.4816,
+            "rejected_lp": -0.8404
+          },
+          {
+            "id": "fc12",
+            "margin": -0.0805,
+            "chosen_lp": -1.2963,
+            "rejected_lp": -1.2157
+          }
+        ]
+      },
+      "margin_gain": -0.1904,
+      "per_layer_cka_from_base": {
+        "L00": 0.9997,
+        "L12": 0.99296,
+        "L22": 0.99647,
+        "L23": 0.998
+      },
+      "loss_curve": [
+        {
+          "step": 1,
+          "total_loss": 2.9513,
+          "sft_nll": 2.9513,
+          "dpo_loss": 0.0
+        },
+        {
+          "step": 2,
+          "total_loss": 0.3518,
+          "sft_nll": 0.3518,
+          "dpo_loss": 0.0
+        },
+        {
+          "step": 3,
+          "total_loss": 0.7645,
+          "sft_nll": 0.7645,
+          "dpo_loss": 0.0
+        },
+        {
+          "step": 4,
+          "total_loss": 0.5768,
+          "sft_nll": 0.5768,
+          "dpo_loss": 0.0
+        },
+        {
+          "step": 5,
+          "total_loss": 1.0673,
+          "sft_nll": 1.0673,
+          "dpo_loss": 0.0
+        },
+        {
+          "step": 6,
+          "total_loss": 2.0937,
+          "sft_nll": 2.0937,
+          "dpo_loss": 0.0
+        },
+        {
+          "step": 7,
+          "total_loss": 0.6167,
+          "sft_nll": 0.6167,
+          "dpo_loss": 0.0
+        },
+        {
+          "step": 8,
+          "total_loss": 0.2676,
+          "sft_nll": 0.2676,
+          "dpo_loss": 0.0
+        },
+        {
+          "step": 9,
+          "total_loss": 0.7945,
+          "sft_nll": 0.7945,
+          "dpo_loss": 0.0
+        },
+        {
+          "step": 10,
+          "total_loss": 1.51,
+          "sft_nll": 1.51,
+          "dpo_loss": 0.0
+        },
+        {
+          "step": 11,
+          "total_loss": 1.3592,
+          "sft_nll": 1.3592,
+          "dpo_loss": 0.0
+        },
+        {
+          "step": 12,
+          "total_loss": 0.1423,
+          "sft_nll": 0.1423,
+          "dpo_loss": 0.0
+        }
+      ],
+      "spot_checks": [
+        {
+          "id": "fc01",
+          "prompt": "How many times does the letter 'r' appear in the word 'strawberry'?",
+          "generated": "The letter 'r' appears 2 times in the word 'strawberry'.",
+          "strict_passed": false,
+          "strict_verdict": "FAIL"
+        },
+        {
+          "id": "fc02",
+          "prompt": "How many times does the letter 'r' appear in the word 'raspberry'?",
+          "generated": "The letter 'r' appears 2 times in the word 'raspberry'.",
+          "strict_passed": false,
+          "strict_verdict": "FAIL"
+        },
+        {
+          "id": "fc03",
+          "prompt": "How many times does the letter 'l' appear in the word 'parallel'?",
+          "generated": "The letter 'l' appears 2 times in the word 'parallel'. \n\nExplanation:\n- In the word 'parallel', there is one",
+          "strict_passed": false,
+          "strict_verdict": "CONTRADICTION"
+        }
+      ],
+      "adapter_dir": "data/forge_models/qwen25_05b_uniform_sft"
+    },
+    "cortex_targeted_dpo": {
+      "mode": "cortex_targeted_dpo",
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "n_layers": 24,
+      "target_layers": "L12-L23",
+      "trainable_params": 270336,
+      "total_params": 494303104,
+      "trainable_pct": 0.0547,
+      "n_steps": 12,
+      "elapsed_s": 32.09,
+      "before_dpo": {
+        "n_pairs": 4,
+        "mean_margin": 0.2837,
+        "pref_acc": 0.5,
+        "pairs": [
+          {
+            "id": "fc01",
+            "margin": -0.1582,
+            "chosen_lp": -2.9513,
+            "rejected_lp": -2.793
+          },
+          {
+            "id": "fc02",
+            "margin": 0.7813,
+            "chosen_lp": -0.3546,
+            "rejected_lp": -1.136
+          },
+          {
+            "id": "fc03",
+            "margin": 0.5548,
+            "chosen_lp": -0.8262,
+            "rejected_lp": -1.3809
+          },
+          {
+            "id": "fc12",
+            "margin": -0.0431,
+            "chosen_lp": -1.7583,
+            "rejected_lp": -1.7152
+          }
+        ]
+      },
+      "after_dpo": {
+        "n_pairs": 4,
+        "mean_margin": 0.3875,
+        "pref_acc": 0.75,
+        "pairs": [
+          {
+            "id": "fc01",
+            "margin": 0.1265,
+            "chosen_lp": -2.4383,
+            "rejected_lp": -2.5648
+          },
+          {
+            "id": "fc02",
+            "margin": 0.7993,
+            "chosen_lp": -0.1842,
+            "rejected_lp": -0.9836
+          },
+          {
+            "id": "fc03",
+            "margin": 0.6953,
+            "chosen_lp": -0.5027,
+            "rejected_lp": -1.198
+          },
+          {
+            "id": "fc12",
+            "margin": -0.071,
+            "chosen_lp": -1.5306,
+            "rejected_lp": -1.4596
+          }
+        ]
+      },
+      "margin_gain": 0.1038,
+      "per_layer_cka_from_base": {
+        "L00": 1.0,
+        "L12": 0.99998,
+        "L22": 0.99882,
+        "L23": 0.9993
+      },
+      "loss_curve": [
+        {
+          "step": 1,
+          "total_loss": 5.0051,
+          "sft_nll": 3.5866,
+          "dpo_loss": 1.7731
+        },
+        {
+          "step": 2,
+          "total_loss": 0.7081,
+          "sft_nll": 0.5041,
+          "dpo_loss": 0.255
+        },
+        {
+          "step": 3,
+          "total_loss": 1.4979,
+          "sft_nll": 1.121,
+          "dpo_loss": 0.4712
+        },
+        {
+          "step": 4,
+          "total_loss": 1.1829,
+          "sft_nll": 0.7487,
+          "dpo_loss": 0.5427
+        },
+        {
+          "step": 5,
+          "total_loss": 2.9161,
+          "sft_nll": 1.7279,
+          "dpo_loss": 1.4852
+        },
+        {
+          "step": 6,
+          "total_loss": 2.543,
+          "sft_nll": 2.37,
+          "dpo_loss": 0.2162
+        },
+        {
+          "step": 7,
+          "total_loss": 1.1277,
+          "sft_nll": 0.8052,
+          "dpo_loss": 0.4031
+        },
+        {
+          "step": 8,
+          "total_loss": 0.7746,
+          "sft_nll": 0.3597,
+          "dpo_loss": 0.5186
+        },
+        {
+          "step": 9,
+          "total_loss": 2.4727,
+          "sft_nll": 1.4672,
+          "dpo_loss": 1.2569
+        },
+        {
+          "step": 10,
+          "total_loss": 2.3144,
+          "sft_nll": 2.1491,
+          "dpo_loss": 0.2067
+        },
+        {
+          "step": 11,
+          "total_loss": 1.5657,
+          "sft_nll": 1.29,
+          "dpo_loss": 0.3445
+        },
+        {
+          "step": 12,
+          "total_loss": 0.5768,
+          "sft_nll": 0.1892,
+          "dpo_loss": 0.4846
+        }
+      ],
+      "spot_checks": [
+        {
+          "id": "fc01",
+          "prompt": "How many times does the letter 'r' appear in the word 'strawberry'?",
+          "generated": "The letter 'r' appears three times in the word 'strawberry'. \n\nThe word consists of 5 letters, and each time",
+          "strict_passed": true,
+          "strict_verdict": "PASS"
+        },
+        {
+          "id": "fc02",
+          "prompt": "How many times does the letter 'r' appear in the word 'raspberry'?",
+          "generated": "The letter 'r' appears three times in the word 'raspberry'. \n\nHere's how I arrived at this answer:\n\n1.",
+          "strict_passed": true,
+          "strict_verdict": "PASS"
+        },
+        {
+          "id": "fc03",
+          "prompt": "How many times does the letter 'l' appear in the word 'parallel'?",
+          "generated": "The word 'parallel' contains two instances of the letter 'l'. \n\nTo explain further, 'parallel' is a compound word made u",
+          "strict_passed": false,
+          "strict_verdict": "FAIL"
+        }
+      ],
+      "adapter_dir": "data/forge_models/qwen25_05b_cortex_targeted_dpo"
+    }
+  },
+  "total_compute_s": 65.72
+}

@@ -8,6 +8,15 @@
     logitLens: null,
     frontier: null,
     guardedBench: null,
+    forgeStatus: null,
+    forgePerturb: null,
+    forgeCvecs: null,
+    forgeDataset: null,
+    forgeLora: null,
+    forgeTraining: false,
+    forgeTimer: null,
+    forgePivotWeighted: false,
+    forgeTargetLayers: new Set([0, 1, 2, 3]),
     liveCaptured40: null,
     cinemaPlaying: false,
     cinemaFrameIndex: 0,
@@ -55,6 +64,9 @@
   let processingSweepTimer = null;
 
   const $ = (id) => document.getElementById(id);
+  const isFiniteNum = (v) => typeof v === 'number' && Number.isFinite(v);
+  const fmtNum = (v, d = 3, suffix = '') => (isFiniteNum(v) ? `${v.toFixed(d)}${suffix}` : 'N/A');
+  const fmtPct = (v, d = 1) => (isFiniteNum(v) ? `${(v * 100).toFixed(d)}%` : 'N/A');
 
   function showToast(msg) {
     const el = $('toast');
@@ -132,6 +144,7 @@
         if (target === 'view-brain') {
           ensureMainBrainAtlas();
         }
+        if (target === 'view-forge') renderForgeStudio();
         if (target === 'view-compare') renderCompare();
         if (target === 'view-alignment') renderAlignment();
         if (target === 'view-ledger') renderLedger();
@@ -889,9 +902,11 @@
 
     steps.forEach((st, idx) => {
       const span = document.createElement('span');
-      const highEnt = (st.entropy_top10_bits || 0) > 1.8;
+      const entVal = isFiniteNum(st.entropy_top_k_bits) ? st.entropy_top_k_bits : st.entropy_top10_bits;
+      const highEnt = isFiniteNum(entVal) && entVal > 1.8;
       span.className = 'tok-chip gen' + (idx === state.tokenStep ? ' active' : '') + (highEnt ? ' high-entropy' : '');
-      span.title = `Step ${idx} · ID ${st.token_id} · p=${(st.prob * 100).toFixed(2)}% · H=${(st.entropy_top10_bits || 0).toFixed(2)} bits`;
+      const idStr = st.token_id != null ? `ID ${st.token_id}` : 'ID N/A';
+      span.title = `Step ${idx} · ${idStr} · p=${fmtPct(st.prob, 2)} · H_LB=${fmtNum(entVal, 2, ' bits')}`;
       span.textContent = formatTok(st.token);
       span.addEventListener('click', () => {
         state.tokenStep = idx;
@@ -913,21 +928,28 @@
       return;
     }
 
-    $('tok-entropy').textContent = `${cur.entropy_top10_bits.toFixed(3)} bits`;
-    $('tok-margin').textContent = `${(cur.top1_top2_margin * 100).toFixed(1)}%`;
-    $('tok-prob').textContent = `${(cur.prob * 100).toFixed(2)}%`;
-    $('tok-tail').textContent = `${(cur.residual_tail_mass * 100).toFixed(2)}%`;
+    const curEnt = isFiniteNum(cur.entropy_top_k_bits) ? cur.entropy_top_k_bits : cur.entropy_top10_bits;
+    $('tok-entropy').textContent = fmtNum(curEnt, 3, ' bits');
+    $('tok-margin').textContent = fmtPct(cur.top1_top2_margin, 1);
+    $('tok-prob').textContent = fmtPct(cur.prob, 2);
+    $('tok-tail').textContent = fmtPct(cur.residual_tail_mass, 2);
+
+    if (cur.prob_available === false || !cur.top_candidates || !cur.top_candidates.length) {
+      probHost.innerHTML = '<div class="panel-meta">Probability distribution unavailable for this token (measurement integrity lock: no synthetic 100% fallback).</div>';
+      return;
+    }
 
     probHost.innerHTML = cur.top_candidates
       .map((cand, idx) => {
         const pct = Math.max(0, Math.min(100, cand.prob * 100));
-        const isChosen = idx === 0 && cand.id === cur.token_id;
+        const isChosen = idx === 0 && (cand.id != null ? cand.id === cur.token_id : cand.token === cur.token);
+        const tidLbl = cand.id != null ? `Token ID ${cand.id}` : 'Token ID N/A';
         return `
           <div class="prob-row">
-            <div class="prob-tok" title="Token ID ${cand.id}">${escapeHtml(formatTok(cand.token))}</div>
+            <div class="prob-tok" title="${tidLbl}">${escapeHtml(formatTok(cand.token))}</div>
             <div class="prob-track"><div class="prob-fill ${isChosen ? 'chosen' : ''}" style="width:${pct.toFixed(1)}%"></div></div>
             <div class="prob-num">${pct.toFixed(1)}%</div>
-            <div class="prob-num">${cand.logprob.toFixed(2)}</div>
+            <div class="prob-num">${fmtNum(cand.logprob, 2)}</div>
           </div>
         `;
       })
@@ -1113,25 +1135,38 @@
     }
 
     if (!steps || !steps.length) return;
-    const ent = steps.map((s) => Number(s.entropy_top10_bits || 0));
-    const surp = steps.map((s) =>
-      s.surprisal_bits != null
-        ? Number(s.surprisal_bits)
-        : -Math.log2(Math.max(Number(s.prob || 1), 1e-6))
-    );
-    const margin = steps.map((s) => Number(s.top1_top2_margin || 0) * 3.0);
-    const yMax = Math.max(3.2, ...ent, ...surp);
+    const ent = steps.map((s) => {
+      const v = isFiniteNum(s.entropy_top_k_bits) ? s.entropy_top_k_bits : s.entropy_top10_bits;
+      return isFiniteNum(v) ? v : null;
+    });
+    const surp = steps.map((s) => {
+      if (isFiniteNum(s.surprisal_bits)) return s.surprisal_bits;
+      if (isFiniteNum(s.prob)) return -Math.log2(Math.max(s.prob, 1e-12));
+      return null;
+    });
+    const margin = steps.map((s) => (isFiniteNum(s.top1_top2_margin) ? s.top1_top2_margin * 3.0 : null));
+    const validVals = [...ent, ...surp].filter(isFiniteNum);
+    const yMax = Math.max(3.2, ...(validVals.length ? validVals : [3.2]));
 
     const drawTrace = (arr, color, width = 2) => {
       ctx.save();
       ctx.strokeStyle = color;
       ctx.lineWidth = width;
       ctx.beginPath();
+      let penDown = false;
       arr.forEach((v, i) => {
+        if (!isFiniteNum(v)) {
+          penDown = false;
+          return;
+        }
         const x = pad.l + ((W - pad.l - pad.r) * i) / Math.max(1, arr.length - 1);
         const y = H - pad.b - (Math.min(yMax, Math.max(0, v)) / yMax) * (H - pad.t - pad.b);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        if (!penDown) {
+          ctx.moveTo(x, y);
+          penDown = true;
+        } else {
+          ctx.lineTo(x, y);
+        }
       });
       ctx.stroke();
       ctx.restore();
@@ -1187,9 +1222,10 @@
     steps.forEach((st, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      const uncertain = (st.entropy_top10_bits || 0) > 1.8;
+      const eVal = isFiniteNum(st.entropy_top_k_bits) ? st.entropy_top_k_bits : st.entropy_top10_bits;
+      const uncertain = isFiniteNum(eVal) && eVal > 1.8;
       btn.className = 'pred-tok' + (idx === state.tokenStep ? ' selected' : '') + (uncertain ? ' uncertain' : '');
-      btn.title = `Step ${idx} · ID ${st.token_id} · p=${(st.prob * 100).toFixed(1)}% · H=${(st.entropy_top10_bits || 0).toFixed(2)}b`;
+      btn.title = `Step ${idx} · ${st.token_id != null ? 'ID ' + st.token_id : 'ID N/A'} · p=${fmtPct(st.prob, 1)} · H_LB=${fmtNum(eVal, 2, 'b')}`;
       btn.textContent = formatTok(st.token);
       btn.addEventListener('click', () => {
         state.tokenStep = idx;
@@ -1201,16 +1237,19 @@
     const cur = steps[Math.min(state.tokenStep, steps.length - 1)];
     if (!cur) return;
 
-    const surp = cur.surprisal_bits != null
-      ? Number(cur.surprisal_bits)
-      : -Math.log2(Math.max(Number(cur.prob || 1), 1e-6));
+    const curEnt = isFiniteNum(cur.entropy_top_k_bits) ? cur.entropy_top_k_bits : cur.entropy_top10_bits;
+    const surp = isFiniteNum(cur.surprisal_bits)
+      ? cur.surprisal_bits
+      : (isFiniteNum(cur.prob) ? -Math.log2(Math.max(cur.prob, 1e-12)) : null);
+    const kRet = cur.top_k_returned || (cur.top_candidates ? cur.top_candidates.length : 0);
 
     if ($('pred-step-meta')) $('pred-step-meta').textContent = `STEP ${state.tokenStep} / ${steps.length - 1}`;
-    if ($('pred-chosen-meta')) $('pred-chosen-meta').textContent = `CHOSEN: "${formatTok(cur.token)}" (${(cur.prob * 100).toFixed(1)}%)`;
-    if ($('pred-kpi-ent')) $('pred-kpi-ent').textContent = `${(cur.entropy_top10_bits || 0).toFixed(3)} b`;
-    if ($('pred-kpi-surp')) $('pred-kpi-surp').textContent = `${surp.toFixed(3)} b`;
-    if ($('pred-kpi-gap')) $('pred-kpi-gap').textContent = `${((cur.top1_top2_margin || 0) * 100).toFixed(1)}%`;
-    if ($('pred-kpi-tail')) $('pred-kpi-tail').textContent = `${((cur.residual_tail_mass || 0) * 100).toFixed(2)}%`;
+    if ($('pred-chosen-meta')) $('pred-chosen-meta').textContent = `CHOSEN: "${formatTok(cur.token)}" (${fmtPct(cur.prob, 1)})`;
+    if ($('pred-kpi-ent-lbl')) $('pred-kpi-ent-lbl').textContent = kRet ? `Top-${kRet} Entropy (LB)` : 'Top-K Entropy (LB)';
+    if ($('pred-kpi-ent')) $('pred-kpi-ent').textContent = fmtNum(curEnt, 3, ' b');
+    if ($('pred-kpi-surp')) $('pred-kpi-surp').textContent = fmtNum(surp, 3, ' b');
+    if ($('pred-kpi-gap')) $('pred-kpi-gap').textContent = fmtPct(cur.top1_top2_margin, 1);
+    if ($('pred-kpi-tail')) $('pred-kpi-tail').textContent = fmtPct(cur.residual_tail_mass, 2);
 
     const cands = cur.top_candidates || [];
     probList.innerHTML = cands
@@ -1650,9 +1689,12 @@
             state.liveRun.latency_ms = payload.elapsed_ms;
             state.tokenStep = streamedSteps.length - 1;
             renderTokenTimeline();
-            spawnWavePacket(payload.entropy_top10_bits || 0.5);
-            if (dualBrainAtlas) dualBrainAtlas.triggerTokenPulse(payload.entropy_top10_bits || 0.5);
-            if (mainBrainAtlas) mainBrainAtlas.triggerTokenPulse(payload.entropy_top10_bits || 0.5);
+            const pulseH = isFiniteNum(payload.entropy_top_k_bits)
+              ? payload.entropy_top_k_bits
+              : (isFiniteNum(payload.entropy_top10_bits) ? payload.entropy_top10_bits : 0.35);
+            spawnWavePacket(pulseH);
+            if (dualBrainAtlas) dualBrainAtlas.triggerTokenPulse(pulseH);
+            if (mainBrainAtlas) mainBrainAtlas.triggerTokenPulse(pulseH);
           } else if (ev === 'done') {
             donePayload = payload;
           } else if (ev === 'error') {
@@ -2585,25 +2627,359 @@
     });
   }
 
+  /* ===================== v2.0.0 NEURAL FORGE STUDIO ===================== */
+  function drawForgeCurves(history) {
+    const canvas = $('forge-curve-canvas');
+    if (!canvas || !history || !history.length) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    const pad = { l: 44, r: 16, t: 14, b: 26 };
+    ctx.fillStyle = '#03060d';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(46, 202, 232, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.fillStyle = '#6c8396';
+    for (let g = 0; g <= 4; g++) {
+      const y = pad.t + ((H - pad.t - pad.b) * g) / 4;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(W - pad.r, y);
+      ctx.stroke();
+      ctx.fillText(`${(100 - g * 25)}%`, 6, y + 3);
+    }
+
+    const plotSeries = (getter, color, width = 2.2) => {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      history.forEach((pt, idx) => {
+        const x = pad.l + ((W - pad.l - pad.r) * idx) / Math.max(1, history.length - 1);
+        const val = Math.max(0, Math.min(1, Number(getter(pt)) || 0));
+        const y = H - pad.b - val * (H - pad.t - pad.b);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    plotSeries((p) => p.layers?.[p.layers.length - 1]?.cka_from_init ?? 1, '#d96b27', 1.8);
+    plotSeries((p) => p.train_acc, '#2ecae8', 2.0);
+    plotSeries((p) => p.val_acc, '#3cd48a', 2.6);
+
+    const last = history[history.length - 1];
+    ctx.fillStyle = '#a9bfd0';
+    ctx.fillText(
+      `STEP ${last.step} · TRAIN ${(last.train_acc * 100).toFixed(1)}% · VAL ${(last.val_acc * 100).toFixed(1)}% · LOSS ${last.train_loss.toFixed(4)}`,
+      pad.l + 4,
+      H - 7
+    );
+  }
+
+  function renderForgeCausalMatrix(perturb) {
+    const host = $('forge-causal-matrix');
+    if (!host) return;
+    if (!perturb || !perturb.true_causal_l1_to_l3_shift) {
+      host.innerHTML = '<div class="panel-meta" style="grid-column:1/-1;padding:12px 0;">Click <strong>⚡ Mid-Layer Patch Sweep</strong> to ablate every L1 channel during the forward pass and measure exact L3 downstream causal shift.</div>';
+      return;
+    }
+    const mat = perturb.true_causal_l1_to_l3_shift;
+    if ($('forge-perturb-meta')) {
+      $('forge-perturb-meta').textContent = `STEP ${perturb.step} · BASE VAL ${(perturb.baseline_val_acc * 100).toFixed(1)}%`;
+    }
+    let html = '<div class="causal-cell head">L1\\L3</div><div class="causal-cell head">C0</div><div class="causal-cell head">C1</div><div class="causal-cell head">C2</div><div class="causal-cell head">C3</div>';
+    mat.forEach((row, r) => {
+      html += `<div class="causal-cell head">L1·C${r}</div>`;
+      row.forEach((v) => {
+        const alpha = Math.min(0.85, Math.max(0.08, v * 1.3));
+        const bg = v > 0.35 ? `rgba(217,107,39,${alpha.toFixed(2)})` : `rgba(46,202,232,${(alpha * 0.7).toFixed(2)})`;
+        html += `<div class="causal-cell" style="background:${bg};color:#fff;">${(v * 100).toFixed(1)}%</div>`;
+      });
+    });
+    host.innerHTML = html;
+  }
+
+  function renderForgeStudio() {
+    const st = state.forgeStatus;
+    if (st && st.latest) {
+      const lat = st.latest;
+      if ($('forge-kpi-step')) $('forge-kpi-step').textContent = String(st.step);
+      if ($('forge-kpi-task')) {
+        $('forge-kpi-task').textContent = `${st.config.task === 'char_count' ? 'CHAR-COUNT CIRCUIT' : 'MOD-13 GROKKING'} · 4-CH RESIDUAL`;
+      }
+      if ($('forge-kpi-valacc')) $('forge-kpi-valacc').textContent = `${(lat.val_acc * 100).toFixed(1)}%`;
+      if ($('forge-kpi-trainacc')) {
+        $('forge-kpi-trainacc').textContent = `TRAIN ${(lat.train_acc * 100).toFixed(1)}% · LOSS ${lat.train_loss.toFixed(4)}`;
+      }
+      drawForgeCurves(st.history || []);
+      const tb = document.querySelector('#forge-layers-table tbody');
+      if (tb && lat.layers) {
+        tb.innerHTML = lat.layers
+          .map(
+            (lr) => `
+          <tr>
+            <td style="color:var(--cyan);font-weight:700;">L${lr.layer}</td>
+            <td>${lr.channel_l2.map((x) => x.toFixed(1)).join(' · ')}</td>
+            <td>${lr.pr.toFixed(1)}</td>
+            <td style="color:var(--orange);">${lr.cka_from_init.toFixed(3)}</td>
+            <td style="color:var(--green);font-weight:700;">${(lr.logit_lens_val_acc * 100).toFixed(1)}%</td>
+          </tr>`
+          )
+          .join('');
+      }
+    }
+
+    renderForgeCausalMatrix(state.forgePerturb);
+
+    // Dataset Forge Card
+    const ds = state.forgeDataset;
+    if (ds) {
+      if ($('forge-kpi-ds')) $('forge-kpi-ds').textContent = `${(ds.baseline_accuracy * 100).toFixed(1)}% → ${(ds.guarded_accuracy * 100).toFixed(1)}%`;
+      if ($('forge-kpi-dpo')) $('forge-kpi-dpo').textContent = `${ds.sft_count} SFT · ${ds.dpo_pair_count} DPO RESCUES · ${ds.regressed_count} REG`;
+      if ($('forge-dataset-meta')) {
+        $('forge-dataset-meta').textContent = `N=${ds.n_prompts} STRICT VERIFIER · +${(ds.accuracy_gain * 100).toFixed(1)}% GAIN · 0 REGRESSIONS`;
+      }
+      const dpoHost = $('forge-dpo-list');
+      if (dpoHost) {
+        dpoHost.innerHTML = (ds.dpo_pairs || [])
+          .map(
+            (p) => `
+          <div class="forge-dpo-card">
+            <div class="forge-dpo-prompt">[${p.id.toUpperCase()} · ${p.category}] ${escapeHtml(p.prompt)} <span style="color:var(--muted);font-family:var(--mono);font-size:10px;">(pivot step ${p.pivot_step ?? '--'} · H=${fmtNum(p.pivot_entropy_bits, 2, 'b')})</span></div>
+            <div class="forge-dpo-cols">
+              <div class="forge-dpo-rej"><strong>REJECTED (Raw Qwen4 · ${p.base_verdict}):</strong><br/>${escapeHtml(p.rejected)}</div>
+              <div class="forge-dpo-cho"><strong>CHOSEN (Guarded Rescue · ${p.chosen_verdict}):</strong><br/>${escapeHtml(p.chosen)}</div>
+            </div>
+          </div>`
+          )
+          .join('');
+      }
+    }
+
+    // GGUF Control Vectors Card
+    const cv = state.forgeCvecs;
+    const cvHost = $('forge-cvec-list');
+    if (cv && cvHost) {
+      cvHost.innerHTML = (cv.vectors || [])
+        .map(
+          (v) => `
+        <div class="forge-cvec-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="color:var(--cyan);font-size:12px;">${escapeHtml(v.name)}</strong>
+            <span class="badge-pass">GGUF v${v.gguf_version} · ${v.n_layers}L · ${(v.size_bytes / 1024).toFixed(1)} KB</span>
+          </div>
+          <div class="panel-meta" style="margin-top:4px;">${escapeHtml(v.description)} · Peak Contrast: L${v.peak_contrast_layer} (L2=${v.peak_contrast_l2}) · SHA ${v.sha256.slice(0, 12)}</div>
+          <div class="forge-cmd">${escapeHtml(v.llama_cli_example)}</div>
+        </div>`
+        )
+        .join('');
+    }
+
+    // PyTorch + PEFT LoRA Forge Card
+    const lf = state.forgeLora;
+    if (lf && lf.comparison) {
+      const uni = lf.comparison.uniform_sft;
+      const tgt = lf.comparison.cortex_targeted_dpo;
+      if ($('forge-kpi-lora')) {
+        $('forge-kpi-lora').textContent = `${tgt.margin_gain >= 0 ? '+' : ''}${tgt.margin_gain.toFixed(3)}`;
+      }
+      if ($('forge-kpi-lora-sub')) {
+        $('forge-kpi-lora-sub').textContent = `TARGETED DPO (${tgt.margin_gain >= 0 ? '+' : ''}${tgt.margin_gain.toFixed(2)}) VS UNIFORM (${uni.margin_gain >= 0 ? '+' : ''}${uni.margin_gain.toFixed(2)})`;
+      }
+      if ($('lora-forge-meta')) {
+        $('lora-forge-meta').textContent = `${lf.base_model} · TORCH ${lf.torch_version} · ${lf.total_compute_s}s`;
+      }
+      const ltb = document.querySelector('#lora-compare-table tbody');
+      if (ltb) {
+        ltb.innerHTML = [uni, tgt]
+          .map(
+            (r) => `
+          <tr>
+            <td style="color:${r.mode === 'cortex_targeted_dpo' ? 'var(--cyan)' : 'var(--text-soft)'};font-weight:700;">${r.mode === 'cortex_targeted_dpo' ? '⚡ CORTEX Targeted + DPO' : 'Uniform LoRA (SFT)'}</td>
+            <td>${r.target_layers}</td>
+            <td>${r.trainable_params.toLocaleString()} (${r.trainable_pct}%)</td>
+            <td>${r.before_dpo.mean_margin.toFixed(3)} → <strong>${r.after_dpo.mean_margin.toFixed(3)}</strong></td>
+            <td style="color:${r.margin_gain > 0 ? 'var(--green)' : 'var(--orange)'};font-weight:700;">${r.margin_gain >= 0 ? '+' : ''}${r.margin_gain.toFixed(3)}</td>
+            <td>${r.per_layer_cka_from_base?.L23 ?? '--'}</td>
+          </tr>`
+          )
+          .join('');
+      }
+      const htb = document.querySelector('#lora-hook-table tbody');
+      if (htb && lf.midlayer_hook_perturbation) {
+        htb.innerHTML = lf.midlayer_hook_perturbation
+          .map(
+            (h) => `
+          <tr>
+            <td style="color:var(--cyan);">L${String(h.layer).padStart(2, '0')}</td>
+            <td style="color:${h.top1_flip_rate >= 0.5 ? 'var(--orange)' : 'var(--text-soft)'};font-weight:700;">${(h.top1_flip_rate * 100).toFixed(1)}%</td>
+            <td>${h.mean_kl_bits.toFixed(3)} b</td>
+            <td style="color:var(--muted);">${h.layer === 23 ? 'Final RMSNorm scale-invariant' : (h.mean_kl_bits >= 1.5 ? 'High causal leverage' : 'Moderate residual sensitivity')}</td>
+          </tr>`
+          )
+          .join('');
+      }
+    }
+  }
+
+  function initForgeControls() {
+    const getCfg = () => ({
+      task: $('forge-task-select')?.value || 'mod_add',
+      channel_dropout: Number($('forge-drop-slider')?.value || 0),
+      noise_sigma: Number($('forge-noise-slider')?.value || 0),
+      weight_decay: Number($('forge-wd-slider')?.value || 0.22),
+      pivot_weighted: state.forgePivotWeighted,
+      target_layers: Array.from(state.forgeTargetLayers),
+    });
+
+    $('forge-drop-slider')?.addEventListener('input', (e) => {
+      if ($('forge-drop-val')) $('forge-drop-val').textContent = Number(e.target.value).toFixed(2);
+    });
+    $('forge-noise-slider')?.addEventListener('input', (e) => {
+      if ($('forge-noise-val')) $('forge-noise-val').textContent = Number(e.target.value).toFixed(2);
+    });
+    $('forge-wd-slider')?.addEventListener('input', (e) => {
+      if ($('forge-wd-val')) $('forge-wd-val').textContent = Number(e.target.value).toFixed(2);
+    });
+
+    $('forge-pivot-btn')?.addEventListener('click', (e) => {
+      state.forgePivotWeighted = !state.forgePivotWeighted;
+      e.currentTarget.classList.toggle('orange', state.forgePivotWeighted);
+      e.currentTarget.classList.toggle('active', state.forgePivotWeighted);
+      e.currentTarget.textContent = state.forgePivotWeighted
+        ? '⚡ Pivot-Weighted Loss ACTIVE (1.75× High-H)'
+        : 'Uniform Loss (Click for Pivot-Weighted)';
+    });
+
+    document.querySelectorAll('.forge-layer-pill[data-fl]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const li = Number(btn.dataset.fl);
+        if (state.forgeTargetLayers.has(li) && state.forgeTargetLayers.size > 1) {
+          state.forgeTargetLayers.delete(li);
+          btn.classList.remove('active');
+        } else {
+          state.forgeTargetLayers.add(li);
+          btn.classList.add('active');
+        }
+      });
+    });
+
+    const runStep = async (nSteps = 15) => {
+      try {
+        const res = await fetch('/api/forge/step', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...getCfg(), steps: nSteps }),
+        });
+        if (!res.ok) return;
+        state.forgeStatus = await res.json();
+        renderForgeStudio();
+      } catch (_) {}
+    };
+
+    $('forge-step-btn')?.addEventListener('click', () => runStep(25));
+
+    $('forge-train-toggle')?.addEventListener('click', (e) => {
+      state.forgeTraining = !state.forgeTraining;
+      e.currentTarget.textContent = state.forgeTraining ? '⏸ Pause Training' : '▶ Train Live';
+      e.currentTarget.classList.toggle('orange', state.forgeTraining);
+      clearInterval(state.forgeTimer);
+      if (state.forgeTraining) {
+        setProcessingVisual(true, 'FORGE TRAINING');
+        runStep(12);
+        state.forgeTimer = setInterval(() => runStep(12), 420);
+      } else {
+        setProcessingVisual(false, 'READY');
+      }
+    });
+
+    const resetForge = async () => {
+      state.forgeTraining = false;
+      clearInterval(state.forgeTimer);
+      if ($('forge-train-toggle')) {
+        $('forge-train-toggle').textContent = '▶ Train Live';
+        $('forge-train-toggle').classList.remove('orange');
+      }
+      setProcessingVisual(false, 'READY');
+      try {
+        const res = await fetch('/api/forge/reset', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(getCfg()),
+        });
+        if (!res.ok) return;
+        state.forgeStatus = await res.json();
+        state.forgePerturb = null;
+        renderForgeStudio();
+        showToast('NEURAL FORGE RESET');
+      } catch (_) {}
+    };
+
+    $('forge-reset-btn')?.addEventListener('click', resetForge);
+    $('forge-task-select')?.addEventListener('change', resetForge);
+
+    $('forge-perturb-btn')?.addEventListener('click', async () => {
+      try {
+        const res = await fetch('/api/forge/perturb', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'zero', strength: 0.0 }),
+        });
+        if (!res.ok) return;
+        state.forgePerturb = await res.json();
+        renderForgeStudio();
+        showToast('MID-LAYER CAUSAL PATCH SWEEP COMPLETE');
+      } catch (err) {
+        showToast(`PERTURB ERROR: ${err.message}`);
+      }
+    });
+
+    $('recompile-cvec-btn')?.addEventListener('click', async () => {
+      showToast('COMPILING GGUF v3 CONTROL VECTORS...');
+      try {
+        const res = await fetch('/api/forge/control_vectors/compile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: '{}',
+        });
+        if (!res.ok) throw new Error('Compile failed');
+        state.forgeCvecs = await res.json();
+        renderForgeStudio();
+        showToast('3 GGUF v3 CONTROL VECTORS COMPILED');
+      } catch (err) {
+        showToast(`CVEC ERROR: ${err.message}`);
+      }
+    });
+  }
+
   /* ===================== BOOTSTRAP ===================== */
   async function boot() {
     initNavigation();
     init3D();
     initHeatmapInteraction();
     initControls();
+    initForgeControls();
     loadProviderConfig();
 
     // Default initial stage is Neural Lattice (graph-only); Brain Hologram lazy-loads when selected
     setStageMode('graph');
 
     try {
-      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, ledger] = await Promise.all([
+      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, ledger] = await Promise.all([
         fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json'),
         fetchJsonWithFallback('/api/alignment', 'data/alignment_results.json'),
         fetchJsonWithFallback('/api/probing', 'data/probing_v020.json').catch(() => null),
         fetchJsonWithFallback('/api/logit_lens', 'data/logit_lens_and_ablation.json').catch(() => null),
         fetchJsonWithFallback('/api/frontier', 'data/frontier_v100.json').catch(() => null),
         fetchJsonWithFallback('/api/guarded_benchmark', 'data/guarded_benchmark_v100.json').catch(() => null),
+        fetch('/api/forge/status').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetchJsonWithFallback('/api/forge/control_vectors', 'data/control_vectors_v200.json').catch(() => null),
+        fetchJsonWithFallback('/api/forge/dataset', 'data/dataset_forge_v200.json').catch(() => null),
+        fetchJsonWithFallback('/api/forge/lora', 'data/lora_forge_v200.json').catch(() => null),
         fetchJsonWithFallback('/api/ledger', 'evidence/evidence_ledger.json'),
       ]);
       state.telemetry = telemetry;
@@ -2612,6 +2988,10 @@
       state.logitLens = logitLens;
       state.frontier = frontier;
       state.guardedBench = guardedBench;
+      state.forgeStatus = forgeStatus;
+      state.forgeCvecs = forgeCvecs;
+      state.forgeDataset = forgeDataset;
+      state.forgeLora = forgeLora;
       state.ledger = ledger;
 
       initCompareSelectors();

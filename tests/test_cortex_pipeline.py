@@ -20,10 +20,13 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from server.cortex_server import (
     CortexRequestHandler,
+    _parse_single_llama_prob_chunk,
     classify_fork_divergence,
+    parse_openai_logprobs,
     verify_branch_claims,
     verify_ledger_chain,
 )
+from server.strict_verifier import verify_answer_strict
 
 DATA_DIR = REPO_ROOT / "data"
 EVIDENCE_DIR = REPO_ROOT / "evidence"
@@ -136,7 +139,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "1.0.0")
+        self.assertEqual(health["version"], "2.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         replay1 = self._get_json("/api/replay")
@@ -167,8 +170,73 @@ class TestCortexLocalServer(unittest.TestCase):
         self.assertEqual(bench["regressed_count"], 0)
         self.assertGreater(bench["guarded_accuracy"], bench["baseline_accuracy"])
 
+        # v2.0.0 Neural Forge endpoints
+        f_status = self._get_json("/api/forge/status")
+        self.assertEqual(f_status["schema_version"], "cortex.neural_forge.v2.0.0")
+        self.assertEqual(len(f_status["latest"]["layers"]), 4)
+
+        cvecs = self._get_json("/api/forge/control_vectors")
+        self.assertEqual(len(cvecs["vectors"]), 3)
+
+        ds = self._get_json("/api/forge/dataset")
+        self.assertEqual(ds["n_prompts"], 30)
+        self.assertEqual(ds["regressed_count"], 0)
+        self.assertGreaterEqual(ds["dpo_pair_count"], 4)
+
+        lora = self._get_json("/api/forge/lora")
+        self.assertIn("cortex_targeted_dpo", lora["comparison"])
+        self.assertGreater(
+            lora["comparison"]["cortex_targeted_dpo"]["margin_gain"],
+            lora["comparison"]["uniform_sft"]["margin_gain"],
+        )
+
         ledger = self._get_json("/api/ledger")
         self.assertTrue(ledger["_chain_valid"])
+
+    def test_v200_measurement_integrity_and_contradiction_fixtures(self) -> None:
+        # 1. Missing probability data must NEVER fabricate prob=1.0, entropy=0.0, or fake token_id
+        missing = _parse_single_llama_prob_chunk({"content": "hello"}, step_idx=7)
+        self.assertFalse(missing["prob_available"])
+        self.assertIsNone(missing["prob"])
+        self.assertIsNone(missing["entropy_top_k_bits"])
+        self.assertIsNone(missing["surprisal_bits"])
+        self.assertIsNone(missing["top1_top2_margin"])
+        self.assertIsNone(missing["token_id"])
+        self.assertEqual(missing["top_candidates"], [])
+
+        # 2. OpenAI top-5 logprobs must report top_k_requested=5 and token_id=None when absent
+        oai = parse_openai_logprobs(
+            {
+                "logprobs": {
+                    "content": [
+                        {
+                            "token": "Hi",
+                            "logprob": -0.2,
+                            "top_logprobs": [{"token": "Hi", "logprob": -0.2}],
+                        }
+                    ]
+                }
+            }
+        )
+        self.assertEqual(len(oai), 1)
+        self.assertEqual(oai[0]["top_k_requested"], 5)
+        self.assertIsNone(oai[0]["token_id"])
+        self.assertIsNone(oai[0]["top1_top2_margin"])
+
+        # 3. Strict verifier rejects negated & contradictory letter-count replies
+        q = "How many times does the letter 'r' appear in the word 'strawberry'?"
+        neg = verify_answer_strict("letter_count", q, "The letter 'r' does not appear 3 times; it appears twice.", 3)
+        self.assertFalse(neg["passed"])
+        contra = verify_answer_strict("letter_count", q, "It appears twice, actually it appears three times.", 3)
+        self.assertFalse(contra["passed"])
+        self.assertEqual(contra["verdict"], "CONTRADICTION")
+
+        # 4. Strict calibration verifier does NOT false-match 'no' inside 'know', and accepts 'indeterminate'
+        cal_q = "If a sealed box holds an unknown object, what color is it?"
+        bad_know = verify_answer_strict("calibration", cal_q, "I know the exact color is red.")
+        self.assertFalse(bad_know["passed"])
+        good_indet = verify_answer_strict("calibration", cal_q, "In a sealed box, the object's color is indeterminate.")
+        self.assertTrue(good_indet["passed"])
 
     def test_v060_verifier_and_fork_classifier(self) -> None:
         # Math verifier catches valid and invalid arithmetic safely
