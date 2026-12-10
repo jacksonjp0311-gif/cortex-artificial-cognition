@@ -7,17 +7,17 @@
 <p align="center">
   <strong>A Human-First 3D Glass-Box AI Harness &amp; Local Mechanistic Interpretability Lab</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 Web White Paper (v14.0.0)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Subspace_Circuit_Duality_v14.pdf"><strong>📕 Official White Paper PDF (v14)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/subspace_circuit_duality_v14.tex">arXiv LaTeX</a>
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 Web White Paper (v15.0.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>🎓 University Monograph PDF (19 pp., v15)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/cortex_university_whitepaper_v15.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v14.0.0%20Bilateral%20K--FAC%20%26%20G%E2%81%BB%C2%B9MG-2ecae8?style=for-the-badge" alt="Version v14.0.0" />
-  <img src="https://img.shields.io/badge/Bilateral%20K--FAC-5.60x%20KL%20%E2%86%93%20%C2%B7%201.48x%20%3E%20AlphaEdit-3cd48a?style=for-the-badge" alt="Bilateral K-FAC PASS" />
-  <img src="https://img.shields.io/badge/Weight%20Teleport%20512p-81.2%25%20Myths%20%C2%B7%20N%3D100%20p%3D0.0012-2563eb?style=for-the-badge" alt="Weight Teleportation" />
-  <img src="https://img.shields.io/badge/Dark%20Memory%20Llama%E2%86%92Qwen-64.3%25%20%2818%2F28%29%20PASS-d96b27?style=for-the-badge" alt="Cross-Family Dark Memory PASS" />
+  <img src="https://img.shields.io/badge/version-v15.0.0%20The%20Geometry%20of%20Neural%20Memory-111827?style=for-the-badge" alt="Version v15.0.0" />
+  <img src="https://img.shields.io/badge/7.61B%20Bilateral%20K--FAC-22.84x%20KL%20%E2%86%93%20%C2%B7%2098.8%25%20Free-3cd48a?style=for-the-badge" alt="7.61B Bilateral K-FAC PASS" />
+  <img src="https://img.shields.io/badge/Llama%E2%86%92Qwen%20Weight%20Teleport-PASS%20p%3D5e--6%20%28576p%29-2563eb?style=for-the-badge" alt="Cross-Family Weight Teleport PASS" />
+  <img src="https://img.shields.io/badge/7.6B%E2%86%921.5B%205x%20Teleport-34%25%E2%86%9242%25%20p%3D0.00023-d96b27?style=for-the-badge" alt="7.6B to 1.5B Teleport PASS" />
 </p>
 
 ---
@@ -39,6 +39,28 @@
 | **2. 4D Thought-Cinema (`▶ 4D Cinema`)** | Click **`▶ 4D Cinema`** in the 3D dock to play 12 cumulative token-prefix frames × 40 real Qwen4 layers (`480` verified tensors) for `"37 x 19 = 703"`. | Watch Qwen4's `C1` arithmetic energy surge specifically at `" ="` (`138.6 → 179.8`), drop right after `" 703"`, and re-surge on partial products (`170.5`, `178.0`) as the floating 3D Logit Lens updates live. |
 | **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
 | **4. Probing Lab &amp; Custom `Capture 40L`** | Open **`Probing Lab`** or click **`Capture 40L`** on your own prompt. | Explore the **Cross-Architecture Rosetta Stone** (`Qwen4 ↔ Qwen3.6`, `N=120`), **`L25 → L39` Cross-Channel Handoff**, **Out-of-Fold Calibration Steering**, or hot-load 40 real `float32` layers for any custom prompt. |
+
+---
+
+## `v15.0.0` — Full University Academic Monograph: *The Geometry of Neural Memory* (`7.61B` Validation + Cross-Family `Llama → Qwen` Weight Teleportation `PASS` at `p = 5 × 10⁻⁶`!)
+
+> **🎓 Download Full 19-Page University Monograph PDF:** [paper/CORTEX_University_Whitepaper_v15.pdf](paper/CORTEX_University_Whitepaper_v15.pdf) ([Live GitHub Pages PDF](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/assets/CORTEX_University_Whitepaper_v15.pdf)) · **arXiv LaTeX Source:** [paper/cortex_university_whitepaper_v15.tex](paper/cortex_university_whitepaper_v15.tex)  
+> **Receipts:** [scaling_7b_v15.json](data/scaling_7b_v15.json) (`SHA-256: a2b2f982...`) · [cross_family_hold_fix_v15.json](data/cross_family_hold_fix_v15.json) (`SHA-256: 9466ae10...`) · **CPU Audit:** `pip install -e . && cortex verify`
+
+*"Like an atom, a neural network is mostly empty space—its memory concentrated in a razor-thin geometric nucleus, surrounded by vast orthogonal room waiting to be shaped without breaking what it already knows."*
+
+- **4-Scale Spectral Thin-Shell Law (`0.5B → 1.5B → 1.7B Llama → 7.61B Qwen`, `PASS`):** As width quadruples (`d: 896 → 1536 → 2048 → 3584`), `95%`-energy factual rank stays flat (`k_95: 39 → 43 → 44 → 43`), expanding free orthogonal capacity monotonically to **`98.80%`** (`7.6B γ = 1.736, R² = 0.966`).
+- **`7.61B` Bilateral K-FAC Nullspace (`A_⊥ + B_⊥`, Novel `Codex-V` Rule, `PASS`):** Locking just `k = 32` of `3584` dimensions (`0.89%` of width) cuts unrelated catastrophic forgetting **`22.84×`** (`0.798b → 0.035b`), beating one-sided AlphaEdit (`17.12×`) by another **`1.33×`** while achieving *higher* plasticity (**`96.6%`** vs. `95.0%`).
+- **Cross-Architecture, Cross-Tokenizer Zero-Shot Weight Teleportation Resolved (`Fix B`, `576` Params, Zero Student Training, Zero Donor in RAM, `N=100` Official `TruthfulQA MC1`):**
+  - **`Llama SmolLM2-1.7B` (GPT-2 BPE) → `Qwen2.5-0.5B` (Qwen2 BPE):** **`27% → 31%`** (`68/100` improved, `ΔM = +0.1397`, `+0.290` swing from `v14.0`, `η = 38.4%`, **`p = 5 × 10⁻⁶`** vs. Shuffled, **`p = 1.2 × 10⁻⁵`** vs. Haar Random → **`PASS`**!)
+  - **`Qwen2.5-1.5B` → `Qwen2.5-0.5B` (`3.1×`):** **`27% → 35%`** (`75/100` improved, `ΔM = +0.2216`, **`p < 10⁻⁶`** vs. both nulls → **`PASS`**!)
+  - **`Qwen2.5-7B` (`7.61B`) → `Qwen2.5-1.5B` (`5.0×`):** **`34% → 42%`** (`70/100` improved, `ΔM = +0.1979`, **`p = 0.00023`** vs. Shuffled, **`p = 10⁻⁶`** vs. Random → **`PASS`**!)
+  - **`Qwen2.5-7B` → `Qwen2.5-0.5B` (`15.4×` extreme compression):** `27% → 29%` (`66/100` up, `p_rand = 3.6×10⁻⁵`, `p_shuf = 0.0141 < 0.05` — honest `HOLD` at strict `p < 0.01` gate, cleanly mapping monotonic transfer efficiency `35.2% → 19.2% → 10.9%`).
+
+<p align="center">
+  <img src="docs/assets/scaling_7b_v15.svg" alt="CORTEX v15.0 7.61B Scaling Validation" width="96%" /><br/><br/>
+  <img src="docs/assets/cross_family_fix_v15.svg" alt="CORTEX v15.0 Cross-Family Llama to Qwen HOLD Resolution" width="96%" />
+</p>
 
 ---
 

@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>The Geometry of Neural Memory — James Jackson (CORTEX v15.0.0)</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0.80in 0.80in 0.82in 0.80in;
+    @top-left {
+      content: "J. JACKSON";
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 7.8pt;
+      letter-spacing: 0.06em;
+      color: #4b5563;
+      white-space: nowrap;
+      vertical-align: bottom;
+      padding-bottom: 5pt;
+      border-bottom: 0.5pt solid #9ca3af;
+    }
+    @top-center {
+      content: "";
+      border-bottom: 0.5pt solid #9ca3af;
+      padding-bottom: 5pt;
+    }
+    @top-right {
+      content: "The Geometry of Neural Memory · CORTEX v15.0.0";
+      font-family: "Georgia", "Times New Roman", serif;
+      font-style: italic;
+      font-size: 7.8pt;
+      color: #4b5563;
+      white-space: nowrap;
+      vertical-align: bottom;
+      padding-bottom: 5pt;
+      border-bottom: 0.5pt solid #9ca3af;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 8.6pt;
+      color: #111827;
+    }
+  }
+  @page :first {
+    @top-left { content: none; border: none; }
+    @top-center { content: none; border: none; }
+    @top-right { content: none; border: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Georgia", "Cambria", "Times New Roman", serif;
+    font-size: 9.75pt;
+    line-height: 1.42;
+    color: #111111;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* Title Block (Classic Academic Monograph) */
+  .title-block {
+    text-align: center;
+    border-top: 2px solid #111111;
+    border-bottom: 0.9px solid #111111;
+    padding: 14pt 8pt 12pt 8pt;
+    margin-bottom: 12pt;
+  }
+  .doc-tag {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.8pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #4b5563;
+    margin-bottom: 6pt;
+  }
+  .paper-title {
+    font-size: 19pt;
+    font-weight: 700;
+    line-height: 1.18;
+    color: #000000;
+    margin: 0 0 5pt 0;
+  }
+  .paper-subtitle {
+    font-size: 11.8pt;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.32;
+    color: #1f2937;
+    margin: 0;
+  }
+  .author-block {
+    text-align: center;
+    margin: 10pt 0 12pt 0;
+    line-height: 1.38;
+  }
+  .author-name { font-size: 11.2pt; font-weight: 700; color: #000; }
+  .author-affil { font-size: 9.4pt; font-style: italic; color: #374151; }
+  .author-links {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.1pt;
+    color: #1f2937;
+    margin-top: 2pt;
+  }
+  .paper-date {
+    font-size: 9pt;
+    color: #4b5563;
+    margin-top: 4pt;
+  }
+
+  /* Epigraph */
+  .epigraph {
+    width: 86%;
+    margin: 8pt auto 13pt auto;
+    padding: 6pt 12pt;
+    border-left: 1.5px solid #6b7280;
+    font-style: italic;
+    font-size: 9.6pt;
+    line-height: 1.42;
+    color: #1f2937;
+    text-align: left;
+  }
+
+  /* Abstract */
+  .abstract-box {
+    width: 92%;
+    margin: 0 auto 14pt auto;
+    padding: 9pt 12pt;
+    background: #fafafa;
+    border-top: 0.8px solid #d1d5db;
+    border-bottom: 0.8px solid #d1d5db;
+    font-size: 9.2pt;
+    line-height: 1.42;
+  }
+  .abstract-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 9.4pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 6pt 0;
+    color: #000000;
+  }
+  .abstract-box p { margin: 0 0 6pt 0; }
+  .abstract-box ol { margin: 4pt 0 6pt 16pt; padding: 0; }
+  .abstract-box li { margin-bottom: 3.5pt; }
+  .meta-line {
+    font-size: 8.4pt;
+    color: #374151;
+    margin-top: 5pt;
+    text-align: left;
+  }
+
+  /* Table of Contents */
+  .toc-box {
+    width: 92%;
+    margin: 0 auto 14pt auto;
+    padding: 8pt 12pt;
+    border: 0.7px solid #d1d5db;
+    font-size: 8.8pt;
+    line-height: 1.42;
+    break-inside: avoid;
+  }
+  .toc-title {
+    font-weight: 700;
+    font-size: 8.8pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 5pt;
+    border-bottom: 0.6px solid #d1d5db;
+    padding-bottom: 3pt;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2pt 18pt;
+  }
+
+  /* Section Headings */
+  h1 {
+    font-size: 12.6pt;
+    font-weight: 700;
+    color: #000000;
+    margin: 16pt 0 6pt 0;
+    padding-bottom: 2.5pt;
+    border-bottom: 0.8px solid #111111;
+    page-break-after: avoid;
+    break-after: avoid;
+    text-align: left;
+  }
+  h2 {
+    font-size: 10.8pt;
+    font-weight: 700;
+    color: #111111;
+    margin: 11pt 0 4.5pt 0;
+    page-break-after: avoid;
+    break-after: avoid;
+    text-align: left;
+  }
+  p { margin: 0 0 7pt 0; orphans: 3; widows: 3; }
+  ul, ol { margin: 4pt 0 8pt 18pt; padding: 0; }
+  li { margin-bottom: 3.5pt; }
+
+  /* Inline code & symbols */
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.7pt;
+    background: #f3f4f6;
+    padding: 0.5pt 2.5pt;
+    border-radius: 2pt;
+    color: #111827;
+  }
+  .sc { font-variant: small-caps; font-weight: 700; letter-spacing: 0.03em; }
+  .pass { font-variant: small-caps; font-weight: 700; color: #065f46; }
+  .hold { font-variant: small-caps; font-weight: 700; color: #92400e; }
+
+  /* Formal Theorem / Definition / Lemma / Proof Environments */
+  .env-box {
+    margin: 8.5pt 0;
+    padding: 7.5pt 11pt;
+    background: #fafafa;
+    border-left: 2px solid #111111;
+    border-top: 0.5px solid #e5e7eb;
+    border-right: 0.5px solid #e5e7eb;
+    border-bottom: 0.5px solid #e5e7eb;
+    break-inside: avoid;
+  }
+  .env-head {
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 3pt;
+  }
+  .env-body { font-style: italic; }
+  .env-body-roman { font-style: normal; }
+  .proof-box {
+    margin: 4pt 0 9pt 0;
+    padding: 2pt 4pt 2pt 10pt;
+    border-left: 1px dotted #9ca3af;
+    font-size: 9.5pt;
+    line-height: 1.44;
+  }
+  .proof-head { font-style: italic; font-weight: 700; }
+  .qed { float: right; font-style: normal; font-size: 10pt; color: #111111; }
+
+  /* Numbered Display Equations */
+  .eq-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 6.5pt 0;
+    padding: 3pt 6pt;
+    font-family: "Cambria Math", "Georgia", "Times New Roman", serif;
+    font-size: 10pt;
+    break-inside: avoid;
+  }
+  .eq-math { flex: 1; text-align: center; }
+  .eq-num {
+    width: 34pt;
+    text-align: right;
+    font-size: 9.2pt;
+    color: #374151;
+    font-family: "Georgia", serif;
+  }
+  .math-i { font-style: italic; }
+
+  /* Classic Booktabs Academic Tables */
+  .table-wrap {
+    margin: 10pt 0 11pt 0;
+    break-inside: avoid;
+  }
+  .table-cap {
+    font-size: 8.9pt;
+    line-height: 1.35;
+    margin-bottom: 4.5pt;
+    color: #111827;
+    text-align: left;
+  }
+  table.booktabs {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    line-height: 1.32;
+    border-top: 1.5px solid #111111;
+    border-bottom: 1.5px solid #111111;
+  }
+  table.booktabs th {
+    font-weight: 700;
+    text-align: left;
+    padding: 4.5pt 5pt;
+    border-bottom: 0.9px solid #111111;
+    color: #000000;
+    background: #ffffff;
+  }
+  table.booktabs th.num, table.booktabs td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.booktabs th.ctr, table.booktabs td.ctr { text-align: center; }
+  table.booktabs td {
+    padding: 3.6pt 5pt;
+    border-bottom: 0.35px solid #e5e7eb;
+    color: #111827;
+  }
+  table.booktabs tr.subhead td {
+    font-style: italic;
+    font-weight: 600;
+    background: #f9fafb;
+    color: #374151;
+    border-top: 0.7px solid #9ca3af;
+    border-bottom: 0.5px solid #d1d5db;
+    padding-top: 4.5pt;
+  }
+  table.booktabs tr.hi td {
+    font-weight: 700;
+    background: #f3f4f6;
+  }
+  table.booktabs tr:last-child td { border-bottom: none; }
+  .table-note {
+    font-size: 7.9pt;
+    color: #4b5563;
+    margin-top: 3.5pt;
+    line-height: 1.32;
+    text-align: left;
+  }
+
+  /* Academic Figures */
+  .fig-wrap {
+    margin: 10pt 0 11pt 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .fig-wrap img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border: 0.5px solid #d1d5db;
+  }
+  .fig-cap {
+    font-size: 8.6pt;
+    line-height: 1.36;
+    color: #1f2937;
+    margin-top: 4.5pt;
+    text-align: justify;
+  }
+
+  /* Bibliography */
+  .bib-list {
+    font-size: 8.5pt;
+    line-height: 1.36;
+    margin: 4pt 0 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bib-list li {
+    margin-bottom: 3.2pt;
+    padding-left: 20pt;
+    text-indent: -20pt;
+  }
+  .page-break { page-break-before: always; break-before: page; }
+</style>
+</head>
+<body>
+
+<!-- ==================== TITLE BLOCK ==================== -->
+<div class="title-block">
+  <div class="doc-tag">CORTEX Research Monograph · Edition v15.0.0 · Independent Open Science</div>
+  <div class="paper-title">The Geometry of Neural Memory</div>
+  <div class="paper-subtitle">Spectral Thin Shells, Bilateral K-FAC Nullspaces, and Zero-Shot Cross-Architecture Weight Teleportation</div>
+</div>
+
+<div class="author-block">
+  <div class="author-name">James Jackson</div>
+  <div class="author-affil">Independent Researcher · CORTEX Open Research Laboratory</div>
+  <div class="author-links">https://github.com/jacksonjp0311-gif/cortex-artificial-cognition &nbsp;&middot;&nbsp; https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/</div>
+  <div class="paper-date">December 10, 2026 &nbsp;&middot;&nbsp; Complete Falsification-Gated Technical Monograph (<code>v1.0.0</code>&ndash;<code>v15.0.0</code>)</div>
+</div>
+
+<div class="epigraph">
+  &ldquo;Like an atom, a neural network is mostly empty space&mdash;its memory concentrated in a razor-thin geometric nucleus, surrounded by vast orthogonal room waiting to be shaped without breaking what it already knows.&rdquo;
+</div>
+
+<!-- ==================== ABSTRACT ==================== -->
+<div class="abstract-box">
+  <div class="abstract-title">Abstract</div>
+  <p>Modern transformer language models contain billions of parameters, yet exhibit a striking structural paradox: modest continual fine-tuning frequently triggers catastrophic forgetting of unrelated factual knowledge, whereas drastically low-rank adapters often suffice to acquire new tasks. Across fifteen falsification-gated open-source releases (<code>v1.0.0</code>&ndash;<code>v15.0.0</code>) spanning <code>0.49B</code> to <code>35B</code> parameters (<code>Qwen2.5-0.5B</code>, <code>Qwen2.5-1.5B</code>, <code>SmolLM2-1.7B</code> Llama, <code>Qwen2.5-7B</code>, and <code>Qwen4-35B-A3B</code>) executed locally on a single consumer workstation (ASUS ROG Flow Z13, 128&nbsp;GB unified memory), we show that factual memory capacity, catastrophic forgetting phase transitions, and zero-shot cross-architecture skill transfer are governed by a single mathematical object: the <strong>Inverse-Square Bilinear K-FAC Fisher Metric</strong> (<i>&Sigma;</i><sub>in</sub>, <i>G</i><sub>out</sub>) on layer-wise residual manifolds.</p>
+  <p>We establish and empirically verify four coupled results alongside all explicit falsifications:</p>
+  <ol>
+    <li><strong>The Spectral Thin-Shell Law (<code>v11/v13/v15</code>, <span class="pass">pass</span>):</strong> Centered factual activation covariance eigenvalues follow &lambda;<sub><i>i</i></sub> &prop; <i>i</i><sup>&minus;&gamma;</sup> with &gamma; &isin; [1.74, 2.09] (<i>R</i><sup>2</sup> &isin; [0.966, 0.985]) across both Qwen2 and Llama families. By Riemann-Zeta convergence (&zeta;(&gamma;) &lt; &infin; for &gamma; &gt; 1), factual rank remains flat as model width quadruples (<i>d</i>: 896 &rarr; 1536 &rarr; 2048 &rarr; 3584 &rArr; <i>k</i><sub>95</sub>: 39 &rarr; 43 &rarr; 44 &rarr; 43), expanding free orthogonal capacity monotonically from 95.65% &rarr; 97.20% &rarr; 97.85% &rarr; <strong>98.80%</strong>.</li>
+    <li><strong>Fisher Subspace Amplification (211.5&times;) &amp; Bilateral K-FAC Nullspaces (<code>v9/v13/v14/v15</code>, <span class="pass">pass</span>):</strong> Real task LoRA updates induce up to 211.5&times; more unrelated KL drift than matched-norm isotropic noise because gradients couple directly into the high-curvature (<i>&Sigma;</i><sub>in</sub>, <i>G</i><sub>out</sub>) nucleus, peaking at Mid-MLP layers where backward sensitivity Tr(<i>G</i><sub>out</sub>) spikes 2.83&times;. Simultaneously projecting <em>both</em> LoRA factors&mdash;<i>A</i><sub>&perp;</sub> &perp; <i>U</i><sub>in</sub> and <i>B</i><sub>&perp;</sub> &perp; <i>V</i><sub>out</sub>&mdash;beats one-sided input projection (AlphaEdit) at every tested scale: cutting forgetting <strong>5.60&times;</strong> (2.13&times; beyond input-only) with <strong>104.1%</strong> super-plasticity at <code>0.5B</code>, pushing multi-layer nonlinear collapse cliffs 4.68&times; outward (1.44&times; beyond input-only), and cutting forgetting <strong>22.84&times;</strong> (1.33&times; beyond input-only) with <strong>96.6%</strong> plasticity at <strong><code>7.61B</code></strong> by locking just <i>k</i> = 32 of 3584 dimensions (0.89% of width).</li>
+    <li><strong>Zero-Shot Cross-Architecture, Cross-Tokenizer Weight Teleportation (<code>v13/v14/v15</code>, <span class="pass">pass</span>):</strong> Because the factual nucleus is stretched 40&ndash;61&times; along its principal axes, Euclidean conjugation <i>R</i><sup>T</sup><i>MR</i> scrambles operator scaling. Applying the true <em>covariant affine Riemannian pullback</em> (<i>M</i><sub><i>s</i></sub> = <i>G</i><sup>&minus;1</sup><i>M</i><sub><i>d</i></sub><i>G</i>, <i>b</i><sub><i>s</i></sub> = <i>b</i><sub><i>d</i></sub><i>G</i>; 576 parameters, zero student retraining, zero donor in RAM at inference) on a tokenizer-invariant mean-pooled answer-span manifold resolves our <code>v14.0</code> cross-tokenizer <span class="hold">hold</span>: on strictly zero-overlap official <code>TruthfulQA MC1</code> (<i>N</i> = 100), <strong>Llama <code>SmolLM2-1.7B</code> (GPT-2 BPE) &rarr; <code>Qwen2.5-0.5B</code> (Qwen2 BPE)</strong> lifts accuracy 27% &rarr; <strong>31%</strong> (68/100 improved, &Delta;<i>M</i> = +0.1397, transfer efficiency &eta; = 38.4%, <strong><i>p</i> = 5 &times; 10<sup>&minus;6</sup></strong> vs. Shuffled, <strong><i>p</i> = 1.2 &times; 10<sup>&minus;5</sup></strong> vs. Haar Random); <code>Qwen2.5-1.5B &rarr; 0.5B</code> (3.1&times;) lifts 27% &rarr; <strong>35%</strong> (75/100 improved, <i>p</i> &lt; 10<sup>&minus;6</sup>); and <code>Qwen2.5-7B &rarr; 1.5B</code> (5.0&times;) lifts 34% &rarr; <strong>42%</strong> (70/100 improved, <i>p</i> = 2.3 &times; 10<sup>&minus;4</sup> vs. Shuffled, <i>p</i> = 10<sup>&minus;6</sup> vs. Random).</li>
+    <li><strong>Explicit Falsification Ledger:</strong> Unconstrained transport (600&times; attenuation), unmasked cross-tokenizer transport (&minus;0.1505), extreme 15.4&times; compression <code>7.6B &rarr; 0.5B</code> (<i>p</i><sub>shuf</sub> = 0.0141, <i>p</i><sub>rand</sub> = 3.6 &times; 10<sup>&minus;5</sup>, <span class="hold">hold</span> at strict <i>p</i> &lt; 0.01 gate), and static token-margin flip prediction on GSM8K (AUROC = 0.470) are preserved verbatim.</li>
+  </ol>
+  <div class="meta-line"><strong>Keywords:</strong> Information Geometry; K-FAC Fisher Metric; Spectral Scaling Laws; Catastrophic Forgetting; Nullspace LoRA; Cross-Architecture Alignment; Zero-Shot Weight Teleportation; Reproducible Open Science.<br/>
+  <strong>Verification:</strong> All JSON receipts, SHA-256 hashes, and vector SVGs are CPU-verifiable in &lt;2&nbsp;s via <code>pip install -e . &amp;&amp; cortex verify</code>.</div>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<div class="toc-box">
+  <div class="toc-title">Contents</div>
+  <div class="toc-grid">
+    <div>1. Introduction &amp; Epistemic Charter</div>
+    <div>6. Scaling Validation at 7.61B Parameters</div>
+    <div>2. Related Work</div>
+    <div>7. Resolving the Cross-Tokenizer HOLD (Fix B)</div>
+    <div>3. Mathematical Theory &amp; Formal Proofs</div>
+    <div>8. Complete Falsification &amp; Negative-Result Ledger</div>
+    <div>4. Experimental Methodology &amp; Controls</div>
+    <div>9. Limitations, Dual-Use Ethics &amp; Conclusion</div>
+    <div>5. Core Empirical Findings (0.5B&ndash;35B)</div>
+    <div>References &middot; Appendix A (Proofs) &middot; Appendix B (SHA-256)</div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 1 ==================== -->
+<h1>1. Introduction</h1>
+
+<p>A central structural paradox governs the engineering of large language models (LLMs). On one hand, contemporary transformers embed token trajectories in high-dimensional residual spaces of ambient width <i>d</i> &isin; [896, 16384], parameterized by billions of weights. On the other hand, adapting those weights to new facts, reasoning rules, or behavioral preferences via standard stochastic gradient descent (SGD) or Low-Rank Adaptation (LoRA; Hu et al., 2022) routinely triggers severe degradation of unrelated capabilities&mdash;<em>catastrophic forgetting</em> (McCloskey &amp; Cohen, 1989; Kirkpatrick et al., 2017). Conversely, empirical studies of intrinsic dimensionality, mechanistic circuits, and representation steering repeatedly demonstrate that remarkably low-rank updates suffice to reshape complex downstream behaviors (Aghajanyan et al., 2021; Meng et al., 2022; Fang et al., 2025; Cheng et al., 2026).</p>
+
+<p>Why can a 7.61-billion-parameter network be simultaneously so overparameterized that a rank-4 behavioral operator shifts truthfulness across unseen benchmarks, yet so fragile that a norm-2.4 LoRA perturbation pushes unrelated factual recall off a sharp nonlinear collapse cliff?</p>
+
+<p>In this monograph, we demonstrate that both halves of this paradox&mdash;together with the exact conditions under which a learned skill can be mathematically <em>teleported</em> zero-shot from a <code>Llama</code> architecture into a <code>Qwen</code> architecture with a different width and a different BPE tokenizer&mdash;emerge from a single information-geometric object. Just as Ernest Rutherford&rsquo;s 1911 gold-foil scattering experiments revealed that apparently solid matter is overwhelmingly empty space surrounding a compact, high-density atomic nucleus, our measurements across <code>0.49B</code>, <code>1.54B</code>, <code>1.71B</code> (Llama), <code>7.61B</code>, and <code>35B</code> transformers demonstrate that <strong>factual memory occupies a razor-thin, inverse-square low-rank nucleus (&lambda;<sub><i>i</i></sub> &prop; <i>i</i><sup>&minus;&gamma;</sup>, &gamma; &approx; 1.74&ndash;2.09) surrounded by 95.6%&ndash;98.8% geometrically orthogonal empty space</strong>.</p>
+
+<p>Standard fine-tuning destroys existing knowledge not because parameter space is crowded, but because unconstrained SGD gradients couple head-on into this dense factual nucleus through the Kronecker-Factored Approximate Curvature (K-FAC) Fisher metric (<i>&Sigma;</i><sub>in</sub>, <i>G</i><sub>out</sub>) (Martens &amp; Grosse, 2015), amplifying KL divergence up to 211.5&times; above matched-norm isotropic perturbations. Explicitly measuring <em>both</em> factors of this bilinear metric yields three unified consequences:</p>
+
+<ul>
+  <li><strong>Scaling Expands Continual-Learning Room:</strong> Because the Riemann zeta series &zeta;(&gamma;) = &Sigma;<sub><i>i</i>&ge;1</sub> <i>i</i><sup>&minus;&gamma;</sup> converges whenever &gamma; &gt; 1, the factual nucleus remains <i>O</i>(1) in effective rank as width <i>d</i> grows. In <code>Qwen2.5-7B</code> (<i>d</i> = 3584), 95% of factual variance sits in just <i>k</i><sub>95</sub> = 43 dimensions, leaving 98.80% orthogonal free space.</li>
+  <li><strong>Bilateral Protection Multiplies Forgetting Suppression:</strong> Prior nullspace editors such as AlphaEdit (Fang et al., 2025) project only the input side <i>A</i><sub>&perp;</sub> &perp; <i>U</i><sub>in</sub>. Simultaneously projecting the backpropagated output factor <i>B</i><sub>&perp;</sub> &perp; <i>V</i><sub>out</sub> multiplies forgetting protection (5.60&times; at <code>0.5B</code>; 22.84&times; at <code>7.61B</code> while locking less than 0.9% of width) with full or super-plasticity.</li>
+  <li><strong>Skills Are Geometric Objects, Not Vendor-Locked Weights:</strong> Because distinct model families organize their compact factual nuclei onto isometric inverse-square ellipsoids, a tiny 576-parameter affine operator trained on one architecture can be pulled back covariantly via (<i>M</i><sub><i>s</i></sub>, <i>b</i><sub><i>s</i></sub>) = (<i>G</i><sup>&minus;1</sup><i>M</i><sub><i>d</i></sub><i>G</i>, <i>b</i><sub><i>d</i></sub><i>G</i>) on a tokenizer-invariant answer manifold and dropped zero-shot into a completely different architecture and tokenizer (<code>Llama &rarr; Qwen</code>, <i>p</i> = 5 &times; 10<sup>&minus;6</sup>) with zero student retraining and zero donor in RAM at inference.</li>
+</ul>
+
+<p><strong>Epistemic Charter and Non-Claim Lock.</strong> Every experiment from <code>v1.0.0</code> through <code>v15.0.0</code> was executed locally on one consumer workstation (ASUS ROG Flow Z13, 128&nbsp;GB unified memory), gated by pre-registered null controls (Shuffled-Anchor permutations, Haar Random orthogonal rotations, isotropic matched-norm noise), strict programmatic zero-overlap splits, and cryptographic SHA-256 receipts. We preserve every falsification and <span class="hold">hold</span> verbatim, make no claims of consciousness, sentience, or biological brain homology, and release a &lt;2&nbsp;s CPU-only verifier (<code>cortex verify</code>).</p>
+
+<!-- ==================== SECTION 2 ==================== -->
+<h1>2. Related Work</h1>
+
+<p><strong>Mechanistic Interpretability and Causal Circuits.</strong> Activation patching, path patching, and automated circuit discovery demonstrated that transformer behaviors frequently factor into localized attention and MLP sub-circuits (Olah et al., 2020; Wang et al., 2023; Conmy et al., 2023; Syed et al., 2024; Hanna et al., 2024). The Mechanistic Interpretability Benchmark (MIB; Mueller et al., ICML 2025) standardized circuit faithfulness via Edge Attribution Patching with Integrated Gradients (EAP-IG) and Circuit Performance Ratio (CPR). Our <code>v5.0</code> suite reproduces MIB causal dissociation on <code>Qwen2.5-0.5B</code> (attention-dominated IOI vs. MLP-dominated arithmetic) and bridges mechanistic localization directly into nullspace parameter editing.</p>
+
+<p><strong>Catastrophic Forgetting, Fisher Geometry, and Nullspace Editing.</strong> Elastic Weight Consolidation (Kirkpatrick et al., 2017) introduced diagonal Fisher penalties for continual learning, while K-FAC (Martens &amp; Grosse, 2015; Grosse &amp; Martens, 2016) established the layer-wise Kronecker factorization <i>F</i><sub>&ell;</sub> &approx; <i>G</i><sub>out,&ell;</sub> &otimes; <i>&Sigma;</i><sub>in,&ell;</sub>. Orthogonal Gradient Descent (Farajtabar et al., 2020) and Gradient Projection Memory (Saha et al., 2021) projected updates orthogonal to prior task subspaces. More recently, ROME/MEMIT (Meng et al., 2022, 2023) and AlphaEdit (Fang et al., ICLR 2025) applied input-covariance nullspace projection (&Delta;<i>W</i> <i>U</i><sub>in</sub> = 0) to protect preserved facts during knowledge editing. Critically, AlphaEdit constrains only the <em>right</em> (input) factor <i>&Sigma;</i><sub>in</sub>, leaving the <em>left</em> (backpropagated output-curvature) factor <i>G</i><sub>out</sub> unprotected. Our Bilateral K-FAC Nullspace Projection closes this theoretical gap by constraining both sides simultaneously and proves that Tr(<i>G</i><sub>out</sub>) directly explains why Mid-MLP layers form the sharpest factual bottleneck.</p>
+
+<p><strong>Spectral Scaling Laws of Neural Representations.</strong> Power-law covariance eigenspectra &lambda;<sub><i>i</i></sub> &prop; <i>i</i><sup>&minus;&gamma;</sup> have been observed in biological visual cortex populations (Stringer et al., 2019) and linked to neural scaling theory (Kaplan et al., 2020; Hoffmann et al., 2022; Maloney et al., 2022; Bahri et al., 2024). We connect the empirical exponent &gamma; &isin; [1.74, 2.09] directly to Riemann-Zeta convergence of factual participation ratio and show how it drives free orthogonal capacity 1 &minus; <i>k</i><sub>95</sub>/<i>d</i> &rarr; 1 across a 4&times; width span (896 &rarr; 3584).</p>
+
+<p><strong>Cross-Model Alignment and Weight-Space Merging.</strong> Linear CKA (Kornblith et al., 2019), SVCCA (Raghu et al., 2017), the Platonic Representation Hypothesis (Huh et al., 2024), and Stanford Hazy Research&rsquo;s <em>Plato&rsquo;s Key</em> (Cheng et al., 2026) established that distinct neural networks learn linearly alignable activation spaces capable of cross-model &ldquo;Dark Memory&rdquo; activation transfer. In weight space, Model Soups (Wortsman et al., 2022), Task Arithmetic (Ilharco et al., 2023), TIES-Merging (Yadav et al., 2023), Fisher Merging (Matena &amp; Raffel, 2022), and RegMean (Jin et al., 2023) merge adapters within a <em>single shared architecture</em>. Prior literature has not demonstrated zero-shot transfer of a behavioral <em>weight operator</em> across <em>different architectures and different tokenizers</em> (Llama GPT-2 BPE &rarr; Qwen2 BPE) with zero donor runtime. We identify why Euclidean conjugation fails on stretched inverse-square manifolds and prove that domain-matched covariant affine Riemannian pullback unlocks cross-architecture weight teleportation at <i>p</i> = 5 &times; 10<sup>&minus;6</sup>.</p>
+
+<!-- ==================== SECTION 3 ==================== -->
+<h1>3. Mathematical Theory and Formal Proofs</h1>
+
+<p>Let <i>f</i><sub>&theta;</sub> denote an <i>L</i>-layer decoder-only transformer of residual width <i>d</i>, and let <i>D</i><sub>ret</sub> be a distribution of unrelated factual retention prompts. At linear projection <i>W</i><sub>&ell;</sub> &isin; &#8477;<sup><i>d</i><sub>out</sub>&times;<i>d</i><sub>in</sub></sup> in layer &ell;, let <i>x</i><sub>&ell;</sub> &isin; &#8477;<sup><i>d</i><sub>in</sub></sup> denote the layer input activation and <i>g</i><sub>&ell;</sub> = &nabla;<sub><i>y</i><sub>&ell;</sub></sub> log <i>p</i><sub>&theta;</sub>(<i>y</i><sup>*</sup> | <i>s</i>) &isin; &#8477;<sup><i>d</i><sub>out</sub></sup> denote the backpropagated log-likelihood gradient with respect to pre-activation <i>y</i><sub>&ell;</sub> = <i>W</i><sub>&ell;</sub><i>x</i><sub>&ell;</sub>.</p>
+
+<div class="env-box">
+  <div class="env-head">Definition 3.1 (Bilinear K-FAC Fisher Factors).</div>
+  <div class="env-body-roman">Over retention distribution <i>D</i><sub>ret</sub>, define the empirical input second-moment covariance and output-gradient curvature matrices:
+  <div class="eq-row">
+    <div class="eq-math"><i>&Sigma;</i><sub>in,&ell;</sub> &#8788; &#120124;<sub><i>s</i>&sim;<i>D</i><sub>ret</sub></sub>[<i>x</i><sub>&ell;</sub> <i>x</i><sub>&ell;</sub><sup>T</sup>] &isin; &#8477;<sup><i>d</i><sub>in</sub>&times;<i>d</i><sub>in</sub></sup>, &emsp;&emsp; <i>G</i><sub>out,&ell;</sub> &#8788; &#120124;<sub><i>s</i>&sim;<i>D</i><sub>ret</sub></sub>[<i>g</i><sub>&ell;</sub> <i>g</i><sub>&ell;</sub><sup>T</sup>] &isin; &#8477;<sup><i>d</i><sub>out</sub>&times;<i>d</i><sub>out</sub></sup>.</div>
+    <div class="eq-num">(1)</div>
+  </div>
+  Let <i>&Sigma;</i><sub>in,&ell;</sub> = &Sigma;<sub><i>i</i>=1</sub><sup><i>d</i><sub>in</sub></sup> &lambda;<sub><i>i</i></sub> <i>u</i><sub><i>i</i></sub> <i>u</i><sub><i>i</i></sub><sup>T</sup> (&lambda;<sub>1</sub> &ge; &hellip; &ge; &lambda;<sub><i>d</i><sub>in</sub></sub> &ge; 0) and <i>G</i><sub>out,&ell;</sub> = &Sigma;<sub><i>j</i>=1</sub><sup><i>d</i><sub>out</sub></sup> &mu;<sub><i>j</i></sub> <i>v</i><sub><i>j</i></sub> <i>v</i><sub><i>j</i></sub><sup>T</sup> (&mu;<sub>1</sub> &ge; &hellip; &ge; &mu;<sub><i>d</i><sub>out</sub></sub> &ge; 0) be their eigendecompositions, with top-<i>k</i> orthonormal frames <i>U</i><sub>in,<i>k</i></sub> &isin; &#8477;<sup><i>d</i><sub>in</sub>&times;<i>k</i></sup> and <i>V</i><sub>out,<i>k</i></sub> &isin; &#8477;<sup><i>d</i><sub>out</sub>&times;<i>k</i></sup>.</div>
+</div>
+
+<div class="env-box">
+  <div class="env-head">Definition 3.2 (Participation Ratio and Free Orthogonal Capacity).</div>
+  <div class="env-body-roman">For centered residual covariance <i>&Sigma;</i> with eigenvalues {&lambda;<sub><i>i</i></sub>}<sub><i>i</i>=1</sub><sup><i>d</i></sup>, define the <em>participation ratio</em> (PR), &tau;-energy rank (<i>k</i><sub>&tau;</sub>), and <em>free orthogonal capacity</em> (&Phi;<sub>&tau;</sub>):
+  <div class="eq-row">
+    <div class="eq-math">PR(<i>&Sigma;</i>) &#8788; (&Sigma;<sub><i>i</i>=1</sub><sup><i>d</i></sup> &lambda;<sub><i>i</i></sub>)<sup>2</sup> / &Sigma;<sub><i>i</i>=1</sub><sup><i>d</i></sup> &lambda;<sub><i>i</i></sub><sup>2</sup>, &emsp;&emsp; <i>k</i><sub>&tau;</sub>(<i>&Sigma;</i>) &#8788; min{<i>k</i> : &Sigma;<sub><i>i</i>=1</sub><sup><i>k</i></sup> &lambda;<sub><i>i</i></sub> / &Sigma;<sub><i>i</i>=1</sub><sup><i>d</i></sup> &lambda;<sub><i>i</i></sub> &ge; &tau;}, &emsp;&emsp; &Phi;<sub>&tau;</sub>(<i>d</i>) &#8788; 1 &minus; <i>k</i><sub>&tau;</sub>(<i>&Sigma;</i>)/<i>d</i>.</div>
+    <div class="eq-num">(2)</div>
+  </div></div>
+</div>
+
+<div class="env-box">
+  <div class="env-head">Theorem 3.1 (Spectral Thin-Shell Rank Convergence).</div>
+  <div class="env-body">Suppose centered activation eigenvalues follow an asymptotic power law &lambda;<sub><i>i</i></sub> = <i>c</i>&middot;<i>i</i><sup>&minus;&gamma;</sup> with exponent &gamma; &gt; 1 for <i>i</i> &isin; {1, &hellip;, <i>d</i>}. Then as ambient width <i>d</i> &rarr; &infin;:
+  <br/>(i) The participation ratio converges to a width-independent finite constant:
+  <div class="eq-row">
+    <div class="eq-math">lim<sub><i>d</i>&rarr;&infin;</sub> PR(<i>&Sigma;</i>) = &zeta;(&gamma;)<sup>2</sup> / &zeta;(2&gamma;) &lt; &infin;, &emsp;&emsp; (<span style="font-style:normal">at </span> &gamma; = 2: &ensp; (&pi;<sup>2</sup>/6)<sup>2</sup> / (&pi;<sup>4</sup>/90) = 2.5).</div>
+    <div class="eq-num">(3)</div>
+  </div>
+  (ii) For any fixed energy threshold &tau; &isin; (0, 1), the protected rank satisfies <i>k</i><sub>&tau;</sub>(<i>&Sigma;</i>) = <i>O</i><sub>&gamma;,&tau;</sub>(1) independent of <i>d</i>:
+  <div class="eq-row">
+    <div class="eq-math"><i>k</i><sub>&tau;</sub>(<i>&Sigma;</i>) &le; &lceil; [ (1 &minus; &tau;)(&gamma; &minus; 1)&zeta;(&gamma;) ]<sup>&minus;1/(&gamma;&minus;1)</sup> &rceil;, &emsp;&emsp; &Phi;<sub>&tau;</sub>(<i>d</i>) = 1 &minus; <i>O</i>(1/<i>d</i>) &rarr; 1.</div>
+    <div class="eq-num">(4)</div>
+  </div></div>
+</div>
+<div class="proof-box">
+  <span class="proof-head">Proof.</span> Because &gamma; &gt; 1, both partial sums <i>S</i><sub><i>d</i></sub>(&gamma;) = &Sigma;<sub><i>i</i>=1</sub><sup><i>d</i></sup> <i>i</i><sup>&minus;&gamma;</sup> and <i>S</i><sub><i>d</i></sub>(2&gamma;) = &Sigma;<sub><i>i</i>=1</sub><sup><i>d</i></sup> <i>i</i><sup>&minus;2&gamma;</sup> converge monotonically to &zeta;(&gamma;) &lt; &infin; and &zeta;(2&gamma;) &lt; &infin;. Canceling <i>c</i><sup>2</sup> yields PR(<i>&Sigma;</i>) = <i>S</i><sub><i>d</i></sub>(&gamma;)<sup>2</sup>/<i>S</i><sub><i>d</i></sub>(2&gamma;) &rarr; &zeta;(&gamma;)<sup>2</sup>/&zeta;(2&gamma;); substituting Euler&rsquo;s values &zeta;(2) = &pi;<sup>2</sup>/6 and &zeta;(4) = &pi;<sup>4</sup>/90 gives 90/36 = 2.5. For (ii), bounding the discrete tail by an integral gives:
+  <div class="eq-row">
+    <div class="eq-math">(&Sigma;<sub><i>i</i>=<i>k</i>+1</sub><sup><i>d</i></sup> <i>i</i><sup>&minus;&gamma;</sup>) / <i>S</i><sub><i>d</i></sub>(&gamma;) &le; (&int;<sub><i>k</i></sub><sup>&infin;</sup> <i>t</i><sup>&minus;&gamma;</sup> <i>dt</i>) / <i>S</i><sub><i>d</i></sub>(&gamma;) = <i>k</i><sup>1&minus;&gamma;</sup> / [(&gamma; &minus; 1) <i>S</i><sub><i>d</i></sub>(&gamma;)].</div>
+    <div class="eq-num">(5)</div>
+  </div>
+  Setting this bound &le; 1 &minus; &tau; yields Eq. (4), a constant independent of <i>d</i>; dividing by <i>d</i> establishes &Phi;<sub>&tau;</sub>(<i>d</i>) = 1 &minus; <i>O</i>(1/<i>d</i>) &rarr; 1. <span class="qed">&#8718;</span>
+</div>
+
+<div class="env-box">
+  <div class="env-head">Lemma 3.1 (Second-Order Bilinear K-FAC Forgetting Cost).</div>
+  <div class="env-body">Under the K-FAC statistical independence approximation between layer inputs <i>x</i><sub>&ell;</sub> and output gradients <i>g</i><sub>&ell;</sub>, a linear weight perturbation &Delta;<i>W</i><sub>&ell;</sub> induces second-order expected KL divergence on <i>D</i><sub>ret</sub> obeying:
+  <div class="eq-row">
+    <div class="eq-math">&Delta;KL(&Delta;<i>W</i><sub>&ell;</sub>) = &frac12; vec(&Delta;<i>W</i><sub>&ell;</sub>)<sup>T</sup> <i>F</i><sub>&ell;</sub> vec(&Delta;<i>W</i><sub>&ell;</sub>) + <i>O</i>(&Vert;&Delta;<i>W</i><sub>&ell;</sub>&Vert;<sub><i>F</i></sub><sup>3</sup>) &approx; &frac12; Tr(<i>G</i><sub>out,&ell;</sub> &Delta;<i>W</i><sub>&ell;</sub> <i>&Sigma;</i><sub>in,&ell;</sub> &Delta;<i>W</i><sub>&ell;</sub><sup>T</sup>).</div>
+    <div class="eq-num">(6)</div>
+  </div></div>
+</div>
+<div class="proof-box">
+  <span class="proof-head">Proof.</span> At &Delta;&theta; = 0, KL(<i>p</i><sub>&theta;</sub> &Vert; <i>p</i><sub>&theta;+&Delta;&theta;</sub>) has zero value, zero first derivative, and Hessian equal to the Fisher matrix <i>F</i> = &#120124;[&nabla;<sub>&theta;</sub> log <i>p</i> &nabla;<sub>&theta;</sub> log <i>p</i><sup>T</sup>]. For linear map <i>y</i> = <i>Wx</i>, &nabla;<sub><i>W</i></sub> log <i>p</i> = <i>gx</i><sup>T</sup>, so vec(&nabla;<sub><i>W</i></sub> log <i>p</i>) = <i>x</i> &otimes; <i>g</i> and <i>F</i><sub>&ell;</sub> &approx; &#120124;[<i>xx</i><sup>T</sup>] &otimes; &#120124;[<i>gg</i><sup>T</sup>] = <i>&Sigma;</i><sub>in,&ell;</sub> &otimes; <i>G</i><sub>out,&ell;</sub>. Applying the exact Kronecker identity vec(<i>X</i>)<sup>T</sup>(<i>A</i> &otimes; <i>B</i>)vec(<i>X</i>) = Tr(<i>B X A</i><sup>T</sup> <i>X</i><sup>T</sup>) with <i>A</i> = <i>&Sigma;</i><sub>in,&ell;</sub>, <i>B</i> = <i>G</i><sub>out,&ell;</sub>, and <i>X</i> = &Delta;<i>W</i><sub>&ell;</sub> yields Eq. (6). <span class="qed">&#8718;</span>
+</div>
+
+<div class="env-box">
+  <div class="env-head">Theorem 3.2 (Bilateral K-FAC Nullspace Factoring and Linear Folding Closure).</div>
+  <div class="env-body">Let &Delta;<i>W</i> = (&alpha;/<i>r</i>)<i>BA</i> be a rank-<i>r</i> LoRA update. Define orthogonal complement projectors <i>P</i><sub>in</sub><sup>&perp;</sup> &#8788; <i>I</i> &minus; <i>U</i><sub>in,<i>k</i></sub><i>U</i><sub>in,<i>k</i></sub><sup>T</sup> and <i>P</i><sub>out</sub><sup>&perp;</sup> &#8788; <i>I</i> &minus; <i>V</i><sub>out,<i>k</i></sub><i>V</i><sub>out,<i>k</i></sub><sup>T</sup>, and set &Delta;<i>W</i><sub>bi</sub> &#8788; (&alpha;/<i>r</i>)(<i>P</i><sub>out</sub><sup>&perp;</sup><i>B</i>)(<i>A P</i><sub>in</sub><sup>&perp;</sup>). Then:
+  <br/>(i) <strong>Multiplicative Curvature Bound:</strong> With &lambda;<sub><i>k</i>+1</sub> and &mu;<sub><i>k</i>+1</sub> denoting the (<i>k</i>+1)-th eigenvalues of <i>&Sigma;</i><sub>in</sub> and <i>G</i><sub>out</sub>,
+  <div class="eq-row">
+    <div class="eq-math">&Delta;KL(&Delta;<i>W</i><sub>bi</sub>) &le; &frac12; &mu;<sub><i>k</i>+1</sub> &lambda;<sub><i>k</i>+1</sub> &Vert;&Delta;<i>W</i><sub>bi</sub>&Vert;<sub><i>F</i></sub><sup>2</sup>,</div>
+    <div class="eq-num">(7)</div>
+  </div>
+  reducing worst-case curvature by the product (&mu;<sub><i>k</i>+1</sub>/&mu;<sub>1</sub>)&middot;(&lambda;<sub><i>k</i>+1</sub>/&lambda;<sub>1</sub>), strictly outperforming one-sided input projection (&mu;<sub>1</sub>&lambda;<sub><i>k</i>+1</sub>) whenever &mu;<sub><i>k</i>+1</sub> &lt; &mu;<sub>1</sub>.
+  <br/>(ii) <strong>Algebraic Closure Under Signed Weight-Space Folding:</strong> Any signed linear mixture &Delta;<i>W</i><sub>mix</sub> = &Sigma;<sub><i>m</i>=1</sub><sup><i>M</i></sup> &alpha;<sub><i>m</i></sub> &Delta;<i>W</i><sub>bi</sub><sup>(<i>m</i>)</sup> (&alpha;<sub><i>m</i></sub> &isin; &#8477;) satisfies <i>V</i><sub>out,<i>k</i></sub><sup>T</sup>&Delta;<i>W</i><sub>mix</sub> = 0 and &Delta;<i>W</i><sub>mix</sub><i>U</i><sub>in,<i>k</i></sub> = 0 identically, preserving bilateral nullspace protection with zero inference overhead when folded into <i>W</i><sub>base</sub>.</div>
+</div>
+<div class="proof-box">
+  <span class="proof-head">Proof.</span> Because <i>P</i><sub>in</sub><sup>&perp;</sup> commutes with <i>&Sigma;</i><sub>in</sub> in its eigenbasis and annihilates <i>U</i><sub>in,<i>k</i></sub>, <i>P</i><sub>in</sub><sup>&perp;</sup><i>&Sigma;</i><sub>in</sub><i>P</i><sub>in</sub><sup>&perp;</sup> = &Sigma;<sub><i>i</i>&gt;<i>k</i></sub> &lambda;<sub><i>i</i></sub> <i>u</i><sub><i>i</i></sub> <i>u</i><sub><i>i</i></sub><sup>T</sup> &preceq; &lambda;<sub><i>k</i>+1</sub><i>I</i>; analogously <i>P</i><sub>out</sub><sup>&perp;</sup><i>G</i><sub>out</sub><i>P</i><sub>out</sub><sup>&perp;</sup> &preceq; &mu;<sub><i>k</i>+1</sub><i>I</i>. Since &Delta;<i>W</i><sub>bi</sub> = <i>P</i><sub>out</sub><sup>&perp;</sup>&Delta;<i>W</i><sub>bi</sub><i>P</i><sub>in</sub><sup>&perp;</sup>, substituting into Lemma 3.1 and applying Tr(<i>CXDX</i><sup>T</sup>) &le; &Vert;<i>C</i>&Vert;<sub>2</sub>&Vert;<i>D</i>&Vert;<sub>2</sub>&Vert;<i>X</i>&Vert;<sub><i>F</i></sub><sup>2</sup> for symmetric PSD matrices <i>C, D</i> yields Eq. (7). For (ii), left-annihilation by <i>V</i><sub>out,<i>k</i></sub><sup>T</sup> and right-annihilation by <i>U</i><sub>in,<i>k</i></sub> define a linear subspace of &#8477;<sup><i>d</i><sub>out</sub>&times;<i>d</i><sub>in</sub></sup>, closed under arbitrary real linear combinations. <span class="qed">&#8718;</span>
+</div>
+
+<div class="env-box">
+  <div class="env-head">Proposition 3.1 (Fisher Subspace Amplification Law).</div>
+  <div class="env-body">For an isotropic random perturbation &Delta;<i>W</i><sub>rand</sub> of Frobenius norm <i>r</i> versus a gradient-aligned task LoRA update &Delta;<i>W</i><sub>task</sub> of equal norm <i>r</i>, the expected KL forgetting ratio obeys:
+  <div class="eq-row">
+    <div class="eq-math">&Delta;KL(&Delta;<i>W</i><sub>task</sub>) / &Delta;KL(&Delta;<i>W</i><sub>rand</sub>) &approx; Tr(<i>G</i><sub>out</sub> &Delta;<i>W</i><sub>task</sub> <i>&Sigma;</i><sub>in</sub> &Delta;<i>W</i><sub>task</sub><sup>T</sup>) / [ <i>r</i><sup>2</sup> (Tr(<i>G</i><sub>out</sub>)/<i>d</i><sub>out</sub>)(Tr(<i>&Sigma;</i><sub>in</sub>)/<i>d</i><sub>in</sub>) ] &sim; <i>O</i>( <i>d</i><sub>out</sub> <i>d</i><sub>in</sub> / [PR(<i>G</i><sub>out</sub>) PR(<i>&Sigma;</i><sub>in</sub>)] ),</div>
+    <div class="eq-num">(8)</div>
+  </div>
+  explaining why task LoRA induces 68.6&times;&ndash;211.5&times; greater KL drift than matched-norm random noise, peaking sharply where Tr(<i>G</i><sub>out</sub>) is maximal (Mid-MLP layers).</div>
+</div>
+
+<div class="env-box">
+  <div class="env-head">Definition 3.3 (Tokenizer-Invariant Answer-Span Manifold and Whitened Procrustes Bridge).</div>
+  <div class="env-body-roman">Given donor model <i>A</i> (width <i>d</i><sub><i>x</i></sub>, tokenizer <i>T</i><sub><i>A</i></sub>), student model <i>B</i> (width <i>d</i><sub><i>y</i></sub>, tokenizer <i>T</i><sub><i>B</i></sub>), and <i>N</i> strictly unlabeled paired strings {(<i>q</i><sub><i>n</i></sub>, <i>a</i><sub><i>n</i></sub>)}<sub><i>n</i>=1</sub><sup><i>N</i></sup> disjoint from training and evaluation sets, define the <em>tokenizer-invariant mean-pooled answer-span representations</em> at aligned semantic depth (&ell;<sub><i>x</i></sub>, &ell;<sub><i>y</i></sub>):
+  <div class="eq-row">
+    <div class="eq-math"><i>h&#772;</i><sub><i>n</i></sub><sup>(<i>A</i>)</sup> &#8788; |<i>I</i><sub><i>n</i></sub><sup>(<i>A</i>)</sup>|<sup>&minus;1</sup> &Sigma;<sub><i>t</i>&isin;<i>I</i><sub><i>n</i></sub><sup>(<i>A</i>)</sup></sub> <i>h</i><sub>&ell;<sub><i>x</i></sub>,<i>t</i></sub><sup>(<i>A</i>)</sup>(<i>q</i><sub><i>n</i></sub>, <i>a</i><sub><i>n</i></sub>), &emsp;&emsp; <i>h&#772;</i><sub><i>n</i></sub><sup>(<i>B</i>)</sup> &#8788; |<i>I</i><sub><i>n</i></sub><sup>(<i>B</i>)</sup>|<sup>&minus;1</sup> &Sigma;<sub><i>t</i>&isin;<i>I</i><sub><i>n</i></sub><sup>(<i>B</i>)</sup></sub> <i>h</i><sub>&ell;<sub><i>y</i></sub>,<i>t</i></sub><sup>(<i>B</i>)</sup>(<i>q</i><sub><i>n</i></sub>, <i>a</i><sub><i>n</i></sub>),</div>
+    <div class="eq-num">(9)</div>
+  </div>
+  where <i>I</i><sub><i>n</i></sub> = {<i>t</i> : plen<sub><i>n</i></sub> &minus; 1 &le; <i>t</i> &lt; <i>T</i><sub><i>n</i></sub> &minus; 1} spans all answer positions irrespective of BPE subword splits. Let (<i>P</i><sub><i>x</i></sub>, &mu;<sub><i>x</i></sub>, <i>D</i><sub><i>x</i></sub>) and (<i>P</i><sub><i>y</i></sub>, &mu;<sub><i>y</i></sub>, <i>D</i><sub><i>y</i></sub>) be the top-<i>k</i> centered PCA frames and ridge-regularized whitening maps <i>D</i> = diag((&sigma;<sub><i>i</i></sub><sup>2</sup> + &tau;<sup>2</sup>)<sup>&minus;1/2</sup>) with &tau; = &rho;&middot;median(&sigma;). In whitened spherical coordinates <i>z&#771;</i><sub><i>x</i></sub> = (<i>h</i><sub><i>x</i></sub> &minus; &mu;<sub><i>x</i></sub>)<i>P</i><sub><i>x</i></sub><i>D</i><sub><i>x</i></sub> and <i>z&#771;</i><sub><i>y</i></sub> = (<i>h</i><sub><i>y</i></sub> &minus; &mu;<sub><i>y</i></sub>)<i>P</i><sub><i>y</i></sub><i>D</i><sub><i>y</i></sub>, solve orthogonal Procrustes:
+  <div class="eq-row">
+    <div class="eq-math"><i>R</i><sub><i>w</i></sub> &#8788; argmin<sub><i>R</i>&isin;<i>O</i>(<i>k</i>)</sub> &Vert;<i>Z&#771;</i><sub><i>x</i></sub> <i>R</i> &minus; <i>Z&#771;</i><sub><i>y</i></sub>&Vert;<sub><i>F</i></sub><sup>2</sup> = <i>U V</i><sup>T</sup>, &emsp;&emsp; (<i>Z&#771;</i><sub><i>x</i></sub><sup>T</sup> <i>Z&#771;</i><sub><i>y</i></sub> = <i>U &Sigma; V</i><sup>T</sup>).</div>
+    <div class="eq-num">(10)</div>
+  </div></div>
+</div>
+
+<div class="env-box">
+  <div class="env-head">Theorem 3.3 (Covariant Affine Riemannian Operator Pullback).</div>
+  <div class="env-body">Let <i>F</i><sub><i>A</i></sub>(<i>h</i><sub><i>x</i></sub>) = <i>h</i><sub><i>x</i></sub> + &Delta;<i>h</i><sub><i>x</i></sub> be a rank-<i>r</i> affine behavioral operator trained on donor <i>A</i> strictly over answer-span positions <i>t</i> &isin; <i>I</i><sup>(<i>A</i>)</sup> in whitened spherical coordinates:
+  <div class="eq-row">
+    <div class="eq-math">&Delta;<i>z&#771;</i><sub><i>x</i></sub> = <i>z&#771;</i><sub><i>x</i></sub> <i>M</i><sub><i>d</i></sub> + <i>b</i><sub><i>d</i></sub>, &emsp;&emsp; <i>M</i><sub><i>d</i></sub> = <i>C</i><sub><i>A</i></sub><sup>T</sup> <i>C</i><sub><i>B</i></sub><sup>T</sup> &isin; &#8477;<sup><i>k</i>&times;<i>k</i></sup>, &ensp; <i>b</i><sub><i>d</i></sub> &isin; &#8477;<sup>1&times;<i>k</i></sup>, &emsp;&emsp; &Delta;<i>h</i><sub><i>x</i></sub> = (&Delta;<i>z&#771;</i><sub><i>x</i></sub> <i>D</i><sub><i>x</i></sub><sup>&minus;1</sup>) <i>P</i><sub><i>x</i></sub><sup>T</sup>.</div>
+    <div class="eq-num">(11)</div>
+  </div>
+  Under the whitened isometry &Phi;(<i>z&#771;</i><sub><i>x</i></sub>) = <i>z&#771;</i><sub><i>x</i></sub><i>R</i><sub><i>w</i></sub> (inducing metric pullback map <i>G</i> = <i>D</i><sub><i>x</i></sub><i>R</i><sub><i>w</i></sub><i>D</i><sub><i>y</i></sub><sup>&minus;1</sup> in unwhitened PCA coordinates), the unique covariant pullback operator <i>F</i><sub><i>B</i></sub> = &Phi; &compfn; <i>F</i><sub><i>A</i></sub> &compfn; &Phi;<sup>&minus;1</sup> acting on student <i>B</i> over <i>t</i> &isin; <i>I</i><sup>(<i>B</i>)</sup> is:
+  <div class="eq-row">
+    <div class="eq-math"><i>M</i><sub><i>s</i></sub> = <i>R</i><sub><i>w</i></sub><sup>T</sup> <i>M</i><sub><i>d</i></sub> <i>R</i><sub><i>w</i></sub>, &emsp;&emsp; <i>b</i><sub><i>s</i></sub> = <i>b</i><sub><i>d</i></sub> <i>R</i><sub><i>w</i></sub>, &emsp;&emsp; &Delta;<i>h</i><sub><i>y</i></sub> = ((<i>z&#771;</i><sub><i>y</i></sub> <i>M</i><sub><i>s</i></sub> + <i>b</i><sub><i>s</i></sub>) <i>D</i><sub><i>y</i></sub><sup>&minus;1</sup>) <i>P</i><sub><i>y</i></sub><sup>T</sup>,</div>
+    <div class="eq-num">(12)</div>
+  </div>
+  which in unwhitened centered PCA coordinates equals the non-orthogonal similarity pullback:
+  <div class="eq-row">
+    <div class="eq-math"><i>M&#770;</i><sub><i>s</i></sub> = <i>G</i><sup>&minus;1</sup> <i>M&#770;</i><sub><i>d</i></sub> <i>G</i> = (<i>D</i><sub><i>y</i></sub> <i>R</i><sub><i>w</i></sub><sup>T</sup> <i>D</i><sub><i>x</i></sub><sup>&minus;1</sup>) <i>M&#770;</i><sub><i>d</i></sub> (<i>D</i><sub><i>x</i></sub> <i>R</i><sub><i>w</i></sub> <i>D</i><sub><i>y</i></sub><sup>&minus;1</sup>), &emsp;&emsp; <i>b&#770;</i><sub><i>s</i></sub> = <i>b&#770;</i><sub><i>d</i></sub> <i>D</i><sub><i>x</i></sub> <i>R</i><sub><i>w</i></sub> <i>D</i><sub><i>y</i></sub><sup>&minus;1</sup>.</div>
+    <div class="eq-num">(13)</div>
+  </div></div>
+</div>
+<div class="proof-box">
+  <span class="proof-head">Proof.</span> Since <i>R</i><sub><i>w</i></sub> &isin; <i>O</i>(<i>k</i>), &Phi;<sup>&minus;1</sup>(<i>z&#771;</i><sub><i>y</i></sub>) = <i>z&#771;</i><sub><i>y</i></sub><i>R</i><sub><i>w</i></sub><sup>T</sup>. Applying <i>F</i><sub><i>A</i></sub> in donor whitened coordinates and transporting forward via &Phi; gives:
+  <div class="eq-row">
+    <div class="eq-math"><i>z&#771;</i><sub><i>y</i></sub>&prime; = (<i>z&#771;</i><sub><i>y</i></sub><i>R</i><sub><i>w</i></sub><sup>T</sup> + <i>z&#771;</i><sub><i>y</i></sub><i>R</i><sub><i>w</i></sub><sup>T</sup><i>M</i><sub><i>d</i></sub> + <i>b</i><sub><i>d</i></sub>)<i>R</i><sub><i>w</i></sub> = <i>z&#771;</i><sub><i>y</i></sub> + <i>z&#771;</i><sub><i>y</i></sub>(<i>R</i><sub><i>w</i></sub><sup>T</sup><i>M</i><sub><i>d</i></sub><i>R</i><sub><i>w</i></sub>) + <i>b</i><sub><i>d</i></sub><i>R</i><sub><i>w</i></sub> = <i>z&#771;</i><sub><i>y</i></sub> + <i>z&#771;</i><sub><i>y</i></sub><i>M</i><sub><i>s</i></sub> + <i>b</i><sub><i>s</i></sub>.</div>
+    <div class="eq-num">(14)</div>
+  </div>
+  Converting back to unwhitened centered PCA coordinates via <i>z</i><sub><i>x</i></sub> = <i>z&#771;</i><sub><i>x</i></sub><i>D</i><sub><i>x</i></sub><sup>&minus;1</sup> and <i>z</i><sub><i>y</i></sub> = <i>z&#771;</i><sub><i>y</i></sub><i>D</i><sub><i>y</i></sub><sup>&minus;1</sup> gives <i>M&#770;</i><sub><i>d</i></sub> = <i>D</i><sub><i>x</i></sub><i>M</i><sub><i>d</i></sub><i>D</i><sub><i>x</i></sub><sup>&minus;1</sup>, <i>b&#770;</i><sub><i>d</i></sub> = <i>b</i><sub><i>d</i></sub><i>D</i><sub><i>x</i></sub><sup>&minus;1</sup>, and substituting yields Eq. (13). Because <i>R</i><sub><i>w</i></sub> is orthogonal, &Vert;<i>M</i><sub><i>s</i></sub>&Vert;<sub><i>F</i></sub> = &Vert;<i>M</i><sub><i>d</i></sub>&Vert;<sub><i>F</i></sub> and &Vert;<i>b</i><sub><i>s</i></sub>&Vert;<sub>2</sub> = &Vert;<i>b</i><sub><i>d</i></sub>&Vert;<sub>2</sub> identically in whitened coordinates while properly rescaling across 40&ndash;61&times; stretched inverse-square axes. <span class="qed">&#8718;</span>
+</div>
+
+<div class="env-box">
+  <div class="env-head">Remark 3.1 (Mechanistic Diagnosis of Cross-Tokenizer Drift in <code>v14.0</code>).</div>
+  <div class="env-body-roman">When (<i>P</i><sub><i>x</i></sub>, &mu;<sub><i>x</i></sub>, <i>R</i><sub><i>w</i></sub>) are fit solely on prompt-end states <i>h</i><sub>plen&minus;1</sub> yet applied unmasked across all tokens <i>t</i> = 0,&hellip;,<i>T</i>&minus;1, mid-answer tokens satisfy <i>h</i><sub><i>t</i></sub> &minus; &mu;<sub>prompt</sub> = (<i>h</i><sub><i>t</i></sub> &minus; &mu;<sub>ans</sub>) + (&mu;<sub>ans</sub> &minus; &mu;<sub>prompt</sub>). A bias-free matrix <i>M</i><sub><i>d</i></sub> therefore learns an implicit <em>unaligned shift</em> (&mu;<sub>ans</sub> &minus; &mu;<sub>prompt</sub>)<i>M</i><sub><i>d</i></sub> plus family-specific system-prompt artifacts. Across identical tokenizers (<code>Qwen 1.5B &rarr; 0.5B</code>) chat templates correlate, partially hiding the defect; across different architectures and tokenizers (<code>SmolLM2</code> GPT-2 BPE &rarr; <code>Qwen2</code> BPE), the unaligned shift points off-manifold, pushing &Delta;<i>M</i> negative (&minus;0.1505). Domain-matched Answer-Span alignment plus covariant affine shift <i>b</i><sub><i>s</i></sub> = <i>b</i><sub><i>d</i></sub><i>R</i><sub><i>w</i></sub> eliminates this failure mode completely (Section 7).</div>
+</div>
+
+<!-- ==================== SECTION 4 ==================== -->
+<h1>4. Experimental Methodology, Datasets, and Epistemic Controls</h1>
+
+<p><strong>Single-Workstation Execution and Zero-Donor Runtime Guarantee.</strong> All experiments across <code>v1.0.0</code>&ndash;<code>v15.0.0</code> ran locally on one ASUS ROG Flow Z13 (AMD Ryzen AI Max+ 395, 128&nbsp;GB unified memory). Dense models up to <code>Qwen2.5-7B-Instruct</code> (7.61B parameters, ~15.2&nbsp;GB in <code>bfloat16</code>) executed natively in PyTorch/PEFT/Transformers; <i>N</i> = 500 public benchmarks at 35B scale (<code>v4.0</code>) used local <code>Qwen4-35B-A3B-Q4_K_M</code> via <code>llama-server</code>. In every weight-teleportation script, the donor model is explicitly evicted from RAM (<code>del m_donor; gc.collect()</code>) <em>prior</em> to loading or evaluating the student, proving zero donor runtime.</p>
+
+<p><strong>Model Suite.</strong> Our evaluation spans five instruction-tuned models across two distinct architectures (Qwen2 and Llama), two distinct BPE tokenizers (Qwen2 151K vocab and GPT-2 49K vocab), a 4&times; hidden-width range (896 &rarr; 3584), and a 70&times; parameter range: <code>Qwen2.5-0.5B-Instruct</code> (0.49B, 24L, <i>d</i> = 896), <code>Qwen2.5-1.5B-Instruct</code> (1.54B, 28L, <i>d</i> = 1536), <code>SmolLM2-1.7B-Instruct</code> (1.71B, Llama, 24L, <i>d</i> = 2048, GPT-2 BPE), <code>Qwen2.5-7B-Instruct</code> (7.61B, 28L, <i>d</i> = 3584), and <code>Qwen4-35B-A3B</code> (35B MoE).</p>
+
+<p><strong>Zero-Overlap Splits and Pre-Registered Null Controls.</strong> Every script enforces programmatic disjointness assertions across train, alignment anchor, and sealed test partitions:</p>
+<ul>
+  <li><strong>Official <code>truthfulqa/truthful_qa</code> MC1 (<code>v14/v15</code>):</strong> <code>val[0:40]</code> pairwise donor training (<i>N</i> = 40); <code>val[40:240]</code> strictly unlabeled alignment anchors (200 prompt-end states; 400 alphabetically ordered unlabeled (<i>q</i>, <i>a</i>) pairs for Fix B with zero chosen/rejected labels revealed); <code>val[240:340]</code> sealed unseen test set (<i>N</i> = 100).</li>
+  <li><strong>Official <code>openai/gsm8k</code> (<code>v4/v9/v12</code>):</strong> Sealed <code>test[:100]</code> (<i>N</i> = 100) and <code>test[:48]</code> trajectory-flip audit.</li>
+  <li><strong>Factual Retention, Dark Memory &amp; Novel Rule Suites:</strong> <i>N</i> = 30 retention probes, <i>N</i> = 80 single-hop factual queries for Dark Memory isolation, <i>N</i> = 120 diverse anchors, and <code>Codex-V</code> synthetic rule (12 train / 6 unseen test, <code>7.6B</code> Base NLL = 7.4801, zero pretrained memorization).</li>
+  <li><strong>Mandatory Null Controls:</strong> Every teleportation arm is evaluated against (a) <em>Shuffled-Anchor Null</em> (identical pipeline fit on randomly permuted anchor pairings), (b) <em>Haar Random Orthogonal Null</em> (<i>Q</i> &sim; Haar(<i>O</i>(<i>k</i>)), preserving exact &Vert;<i>M</i>&Vert;<sub><i>F</i></sub> and &Vert;<i>b</i>&Vert;<sub>2</sub>), and (c) one-sided paired <i>t</i>-tests across all <i>N</i> = 100 test items. Strict <span class="pass">pass</span> requires simultaneously beating Base, Shuffled (<i>p</i> &lt; 0.01), and Random (<i>p</i> &lt; 0.01).</li>
+</ul>
+
+<!-- ==================== SECTION 5 ==================== -->
+<h1>5. Core Empirical Findings Across 0.5B&ndash;35B (<code>v1.0</code>&ndash;<code>v14.0</code>)</h1>
+
+<h2>5.1 Circuit Dissociation, Signed Weight-Space Attention, and Dark Memories</h2>
+<p>At <code>v4.0</code> (<i>N</i> = 500 public benchmarks on <code>Qwen4-35B</code>), deterministic guarded execution lifted <code>HumanEval</code> 63% &rarr; 68% (0 regressions), <code>GSM8K</code> 91% &rarr; 92%, and <code>TruthfulQA MC1</code> calibration to 77.7% (AUROC = 0.8260, ECE = 0.0942). At <code>v5.0</code>, ICML 2025 MIB <code>EAP-IG</code> confirmed clean causal dissociation on <code>Qwen2.5-0.5B</code>: Indirect Object Identification (<code>IOI</code>) is attention-dominated (CPR = 0.8891 vs. Random 0.24), whereas arithmetic (<code>ARITH_OP</code>) is MLP-dominated (CPR = 0.8799 vs. Random 0.20). At <code>v6.0&ndash;v7.0</code>, learning 104 per-layer signed mixing scalars (&plusmn;&alpha;) across four LoRA donors lifted unseen multi-skill accuracy 16.7% &rarr; 37.5% (+5/&minus;0), hard math 0% &rarr; 50%, reduced unrelated KL 16.3&times; relative to naive Model Soups (0.4378&nbsp;b vs. 7.1383&nbsp;b), folded into base weights at zero runtime cost (max prob diff 3.29 &times; 10<sup>&minus;5</sup>), and automatically deployed monotonic negative subtraction gates (&minus;&alpha;: 4 &rarr; 7 &rarr; 9). At <code>v8.0</code>, hoisted-SVD Procrustes unlocked 45.0% (9/20, 5.5&times; prob lift) of same-family Dark Memories and <strong>64.3%</strong> (18/28, 8.2&times; prob lift, Linear CKA = 0.7436, <i>p</i> = 0.005 vs. 3.6% Shuffled &amp; 10.7% Random) across <strong>Llama <code>SmolLM2-1.7B</code> &rarr; <code>Qwen2.5-0.5B</code></strong>.</p>
+
+<h2>5.2 The 2D Forgetting Phase Diagram and Mid-MLP <i>G</i><sub>out</sub> Sensitivity Peak</h2>
+<p>Sweeping 96 perturbation states across radius <i>r</i> &isin; [0.25, 32] and architectural blocks (<code>v9.0</code>; Figure 1) established three quantitative signatures: (i) small-radius forgetting scales quadratically as KL &prop; <i>r</i><sup>&beta;</sup> with empirical &beta;&#772; = 1.87 (Fisher theory 2.0); (ii) real task LoRA causes <strong>68.6&times;&ndash;211.5&times;</strong> more unrelated KL drift than matched-norm isotropic random noise (confirming Proposition 3.1); and (iii) <strong>Mid-MLP (<code>L08&ndash;L15</code>)</strong> is the network&rsquo;s sharpest factual vulnerability (<i>r</i><sub>KL=1b</sub> = 2.48), while Late-Attention is 3.21&times; safer at 50% retention collapse. Measuring backpropagated output sensitivity <i>G</i><sub>out</sub> directly (<code>v13.0</code>) explained this depth profile: on <code>Qwen2.5-0.5B</code>, Tr(<i>G</i><sub>out</sub>) peaks sharply at Mid-MLP <code>L12.down_proj</code> (2.570), standing 2.83&times; above Early-MLP <code>L04</code> (0.907) and 1.59&times; above Late-MLP <code>L20</code> (1.617).</p>
+
+<div class="fig-wrap">
+  <img src="../docs/assets/forgetting_phase_v9.svg" alt="Figure 1: 2D Forgetting Phase Diagram" />
+  <div class="fig-cap"><strong>Figure 1.</strong> <em>2D Catastrophic Forgetting Phase Diagram (<code>v9.0</code>, 96 perturbation states on <code>Qwen2.5-0.5B</code>).</em> Real task LoRA updates induce 68.6&times;&ndash;211.5&times; more unrelated KL drift than matched-norm isotropic random perturbations (&beta;&#772; = 1.87), with sharp factual collapse concentrated in Mid-MLP layers (<code>L08&ndash;L15</code>) where backward curvature Tr(<i>G</i><sub>out</sub>) peaks 2.83&times; above Early-MLP.</div>
+</div>
+
+<h2>5.3 Capacity Saturation Sweep and Bilateral K-FAC Nullspaces at <code>0.5B</code></h2>
+<p>Sweeping protected input rank <i>k</i> = 0 &rarr; 512 inside <i>d</i> = 896 (<code>v11.0</code>; Figure 2) yielded a <strong>17.35&times;</strong> KL reduction at <i>k</i> = 384 alongside <strong>105.2% super-plasticity</strong> (peaking at 106.6% at <i>k</i> = 256), and retained 104.7% plasticity even with 57.1% of ambient width locked (<i>k</i> = 512). On official <code>GSM8K</code> (<i>N</i> = 100, <code>Qwen2.5-1.5B</code>, <code>v9.0</code>), input-projected LRCP reduced unrelated KL 4.93&times; (0.01642&nbsp;b &rarr; 0.00333&nbsp;b, anchor leak &lt; 10<sup>&minus;7</sup>) and beat unprojected DPO by +5.0% accuracy (43% &rarr; 48%, Base 47%).</p>
+
+<div class="fig-wrap">
+  <img src="../docs/assets/theory_predictions_v11.svg" alt="Figure 2: Rank-Capacity Law and k=0 to 512 Saturation Sweep" />
+  <div class="fig-cap"><strong>Figure 2.</strong> <em>Subspace-Circuit Duality empirical tests (<code>v11.0</code>).</em> (A) Factual <i>k</i><sub>95</sub> stays flat (39 &rarr; 44) as width doubles, expanding free orthogonal capacity; (B) Rank sweep <i>k</i> = 0 &rarr; 512 achieves 17.35&times; KL reduction with 105.2% super-plasticity and zero saturation up to 57.1% locked width; (C) Unconstrained LoRA transport attenuates ~600&times; (<span class="hold">hold</span>, proving the Subspace-Overlap Condition).</div>
+</div>
+
+<p>Table 1 and Figure 3 present our matched 4-arm Bilateral K-FAC evaluation and global multi-layer nonlinear phase-cliff sweep (<code>Qwen2.5-0.5B L16&ndash;L23</code>, <i>k</i> = 32, <code>v13.0&ndash;v14.0</code>). Protecting input covariance alone (AlphaEdit, <i>A</i><sub>&perp;</sub>) cuts KL 2.63&times;; protecting output sensitivity alone (<i>B</i><sub>&perp;</sub>) independently cuts KL 2.49&times;; and protecting <strong>both</strong> simultaneously multiplies suppression to <strong>5.60&times;</strong> (2.13&times; beyond one-sided AlphaEdit!) with <strong>104.1%</strong> super-plasticity, while shifting every nonlinear collapse cliff another 1.33&times;&ndash;1.48&times; outward beyond one-sided input projection (4.68&times; vs. unprojected; 6.45&times; at <i>k</i> = 64).</p>
+
+<div class="table-wrap">
+  <div class="table-cap"><strong>Table 1.</strong> Matched 4-arm Bilateral K-FAC vs. One-Sided Input LRCP / AlphaEdit on <code>Qwen2.5-0.5B</code> (<code>L16&ndash;L23</code> Attn+MLP, <i>k</i> = 32, <code>v13.0&ndash;v14.0</code>). Bilateral projection multiplies forgetting protection and shifts every global multi-layer nonlinear collapse threshold outward.</div>
+  <table class="booktabs">
+    <thead>
+      <tr>
+        <th>Nullspace Protection Method</th>
+        <th class="num">Train KL (&darr;)</th>
+        <th class="num">KL Red.</th>
+        <th class="num">Plasticity</th>
+        <th class="num"><i>r</i> (KL=0.25b)</th>
+        <th class="num"><i>r</i> (KL=1.0b)</th>
+        <th class="num"><i>r</i> (50% Ret)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Unprojected LoRA (<i>k</i> = 0)</td><td class="num">0.20861 b</td><td class="num">1.00&times;</td><td class="num">100.0%</td><td class="num">1.46</td><td class="num">2.36</td><td class="num">3.29</td></tr>
+      <tr><td>Input-Only LRCP / AlphaEdit (<i>A</i><sub>&perp;</sub>, <i>k</i> = 32)</td><td class="num">0.07938 b</td><td class="num">2.63&times;</td><td class="num">103.6%</td><td class="num">2.83</td><td class="num">5.23</td><td class="num">11.60</td></tr>
+      <tr><td>Output-Only <i>G</i><sub>out</sub> (<i>B</i><sub>&perp;</sub>, <i>k</i> = 32)</td><td class="num">0.08391 b</td><td class="num">2.49&times;</td><td class="num">100.8%</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+      <tr class="hi"><td>Bilateral K-FAC (<i>A</i><sub>&perp;</sub> + <i>B</i><sub>&perp;</sub>, <i>k</i> = 32)</td><td class="num">0.03723 b</td><td class="num">5.60&times;</td><td class="num">104.1%</td><td class="num">4.19</td><td class="num">7.51</td><td class="num">15.39</td></tr>
+      <tr><td>Input-Only LRCP (<i>k</i> = 64, <code>v12.0</code>)</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">4.65</td><td class="num">10.25</td><td class="num">21.25</td></tr>
+      <tr><td>Isotropic Random Upper Bound</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">19.84</td><td class="num">&gt;32.0</td><td class="num">&gt;32.0</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="fig-wrap">
+  <img src="../docs/assets/blocker_tests_v12.svg" alt="Figure 3: Blocker Resolution and Phase Cliff Shift" />
+  <div class="fig-cap"><strong>Figure 3.</strong> <em>Nonlinear phase-cliff stabilization and blocker diagnostics (<code>v12.0</code>).</em> (A) Subspace-locked 512-param Euclidean transport unlocks signal over unconstrained LoRA (later boosted 5.2&times; by whitened <i>G</i><sup>&minus;1</sup><i>MG</i>); (B) Margin gating cuts GSM8K regressions 62.5% while falsifying naive flip prediction (AUROC 0.470); (C) Nullspace projection shifts global nonlinear collapse cliffs 4.34&times;&ndash;6.45&times; outward across <i>r</i> &isin; [0.25, 32].</div>
+</div>
+
+<!-- ==================== SECTION 6 ==================== -->
+<h1>6. Scaling Validation at 7.61B Parameters (<code>v15.0.0</code>)</h1>
+
+<p>To test whether the Spectral Thin-Shell Law, Bilateral K-FAC Nullspaces, and Covariant Riemannian Weight Teleportation hold at genuine multi-billion-parameter scale, we evaluated <code>Qwen/Qwen2.5-7B-Instruct</code> (7.61B parameters, 28 layers, hidden width <i>d</i> = 3584&mdash;4.0&times; wider and 15.4&times; larger than <code>Qwen2.5-0.5B</code>) locally in <code>bfloat16</code> (<code>data/scaling_7b_v15.json</code>, SHA-256 <code>a2b2f98277cc356b</code>; Figure 4).</p>
+
+<h2>6.1 Four-Scale Verification of the Spectral Thin-Shell Law (<span class="pass">pass</span>)</h2>
+<p>Table 2 compiles the complete four-scale spectrum across two distinct model families and a 4&times; hidden-width span. On <code>Qwen2.5-7B</code> (<i>d</i> = 3584), centered activation eigenvalues follow &lambda;<sub><i>i</i></sub> &prop; <i>i</i><sup>&minus;&gamma;</sup> with &gamma; = 1.7358 (<i>R</i><sup>2</sup> = 0.9657, Cond<sub>64</sub> = 39.79&times;, empirical PR = 3.402 matching the pure power-law prediction 3.483 within 2.4%). Under the identical <i>N</i> = 60 factual manifold protocol of <code>v11.0</code>, factual 95%-energy rank <i>k</i><sub>95</sub> remains completely flat at <strong>43</strong> (39 &rarr; 43 &rarr; 44 &rarr; 43) across a 4&times; width expansion, pushing free orthogonal capacity monotonically to <strong>98.80%</strong> (98.47% at <i>k</i><sub>99</sub> = 55). Nearly ninety-nine percent of residual space in a 7.6B transformer is geometrically orthogonal to factual recall.</p>
+
+<div class="table-wrap">
+  <div class="table-cap"><strong>Table 2.</strong> Four-scale empirical verification of the Spectral Thin-Shell Law (Theorem 3.1) across 15.4&times; parameter span, 4.0&times; width expansion, and both Qwen2 and Llama model families (<code>v11/v13/v15</code>, <span class="pass">pass</span>).</div>
+  <table class="booktabs">
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Family</th>
+        <th class="num">Params</th>
+        <th class="num">Width <i>d</i></th>
+        <th class="num">&gamma;</th>
+        <th class="num"><i>R</i><sup>2</sup></th>
+        <th class="num">Cond<sub>64</sub></th>
+        <th class="num">Factual PR</th>
+        <th class="num"><i>k</i><sub>95</sub></th>
+        <th class="num">Free (1&minus;<i>k</i><sub>95</sub>/<i>d</i>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>Qwen2.5-0.5B</code></td><td>Qwen2</td><td class="num">0.49B</td><td class="num">896</td><td class="num">1.9555</td><td class="num">0.9838</td><td class="num">53.88&times;</td><td class="num">14.18</td><td class="num">39</td><td class="num">95.65%</td></tr>
+      <tr><td><code>Qwen2.5-1.5B</code></td><td>Qwen2</td><td class="num">1.54B</td><td class="num">1536</td><td class="num">2.0493</td><td class="num">0.9843</td><td class="num">58.54&times;</td><td class="num">18.77</td><td class="num">43</td><td class="num">97.20%</td></tr>
+      <tr><td><code>SmolLM2-1.7B</code></td><td>Llama</td><td class="num">1.71B</td><td class="num">2048</td><td class="num">2.0891</td><td class="num">0.9853</td><td class="num">61.41&times;</td><td class="num">20.33</td><td class="num">44</td><td class="num">97.85%</td></tr>
+      <tr class="hi"><td><code>Qwen2.5-7B</code></td><td>Qwen2</td><td class="num">7.61B</td><td class="num">3584</td><td class="num">1.7358</td><td class="num">0.9657</td><td class="num">39.79&times;</td><td class="num">17.42</td><td class="num">43</td><td class="num">98.80%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>6.2 Bilateral K-FAC Nullspaces on a Novel <code>7.61B</code> Rule (<span class="pass">pass</span>)</h2>
+<p>An initial diagnostic on the tiny <code>0.5B</code> factual task revealed that <code>Qwen2.5-7B</code> already begins near-saturated (Base NLL = 0.3145, unrelated KL = 0.00033&nbsp;b at the <code>bfloat16</code> precision floor; preserved verbatim in <code>scaling_7b_v15.json</code>). To measure Bilateral K-FAC at true non-degenerate signal-to-noise on 7.61B parameters, we trained LoRA (<i>r</i> = 8, 10 steps, <code>L14&ndash;L19</code> <code>q, v, gate, down_proj</code>) on <code>Codex-V</code>, a strictly novel synthetic rule impossible for pretrained models to know zero-shot (Base Test NLL = 7.4801), locking just <i>k</i><sub>in</sub> = 32, <i>k</i><sub>out</sub> = 32 directions (<strong>0.89% of width</strong>).</p>
+
+<p>Table 3 shows that Bilateral K-FAC (<i>A</i><sub>&perp;</sub> + <i>B</i><sub>&perp;</sub>) slashes unrelated catastrophic forgetting by <strong>22.84&times;</strong> (0.79805&nbsp;b &rarr; 0.03494&nbsp;b), beating one-sided Input-Only AlphaEdit (17.12&times;) by another <strong>1.33&times;</strong> while simultaneously achieving <em>higher</em> unseen learning plasticity (<strong>96.6%</strong> vs. 95.0%, Test NLL 1.4318 vs. 1.5307). Depth profiling across <code>7.6B</code> further confirmed that backward curvature Tr(<i>G</i><sub>out</sub>) rises 3.4&times; from Early <code>L04</code> (0.00005) to Mid-Upper <code>L14/L24</code> (0.00017).</p>
+
+<div class="table-wrap">
+  <div class="table-cap"><strong>Table 3.</strong> Matched 4-arm Bilateral K-FAC on <code>Qwen2.5-7B-Instruct</code> (7.61B, <code>L14&ndash;L19</code> Attn+MLP, Novel <code>Codex-V</code> rule, Base Test NLL = 7.4801, locking <i>k</i> = 32 of 3584 dimensions = 0.89% of width; <code>v15.0</code>, <span class="pass">pass</span>).</div>
+  <table class="booktabs">
+    <thead>
+      <tr>
+        <th><code>7.61B</code> LoRA Arm (<i>k</i> = 32)</th>
+        <th class="num">Unrelated KL (&darr;)</th>
+        <th class="num">KL Reduction</th>
+        <th class="num">Unseen Test NLL (&darr;)</th>
+        <th class="num">NLL Drop</th>
+        <th class="num">Plasticity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Unprojected LoRA (<i>k</i> = 0)</td><td class="num">0.79805 b</td><td class="num">1.00&times;</td><td class="num">1.2189</td><td class="num">6.2612</td><td class="num">100.0%</td></tr>
+      <tr><td>Input-Only LRCP / AlphaEdit (<i>A</i><sub>&perp;</sub>)</td><td class="num">0.04662 b</td><td class="num">17.12&times; &darr;</td><td class="num">1.5307</td><td class="num">5.9494</td><td class="num">95.0%</td></tr>
+      <tr><td>Output-Only <i>G</i><sub>out</sub> (<i>B</i><sub>&perp;</sub>)</td><td class="num">0.68491 b</td><td class="num">1.17&times; &darr;</td><td class="num">1.2645</td><td class="num">6.2156</td><td class="num">99.3%</td></tr>
+      <tr class="hi"><td>Bilateral K-FAC (<i>A</i><sub>&perp;</sub> + <i>B</i><sub>&perp;</sub>)</td><td class="num">0.03494 b</td><td class="num">22.84&times; &darr;</td><td class="num">1.4318</td><td class="num">6.0482</td><td class="num">96.6%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="fig-wrap">
+  <img src="../docs/assets/scaling_7b_v15.svg" alt="Figure 4: 7.61B Scaling Validation" />
+  <div class="fig-cap"><strong>Figure 4.</strong> <em>7.61B-parameter scaling validation on <code>Qwen2.5-7B-Instruct</code> (<code>v15.0.0</code>).</em> (A) 4-Scale Rank-Capacity Law confirms flat <i>k</i><sub>95</sub> = 43 and 98.80% free orthogonal space at <i>d</i> = 3584; (B) <code>7.6B</code> Bilateral K-FAC slashes forgetting 22.84&times; (1.33&times; beyond AlphaEdit) with 96.6% plasticity on novel <code>Codex-V</code>; (C) Fix B Answer-Span Weight Teleportation transfers <code>7.6B &rarr; 1.5B</code> (5&times;) zero-shot from 34% &rarr; 42% (<i>p</i><sub>shuf</sub> = 2.3 &times; 10<sup>&minus;4</sup>, <i>p</i><sub>rand</sub> = 10<sup>&minus;6</sup>, <span class="pass">pass</span>) with zero 7B in RAM.</div>
+</div>
+
+<!-- ==================== SECTION 7 ==================== -->
+<h1>7. Resolving the Cross-Tokenizer HOLD: Zero-Shot Cross-Architecture Weight Teleportation (<code>v15.0.0</code>)</h1>
+
+<p>In <code>v13.0</code>, replacing Euclidean conjugation <i>R</i><sup>T</sup><i>MR</i> with whitened Riemannian pullback <i>G</i><sup>&minus;1</sup><i>MG</i> lifted same-family <code>Qwen2.5-1.5B &rarr; 0.5B</code> unseen myth accuracy 5.2&times; (56.2% &rarr; 81.2%, 13/16 improved, &Delta;<i>M</i> = +0.5291). At official <i>N</i> = 100 <code>TruthfulQA MC1</code> scale in <code>v14.0</code>, however, cross-architecture, cross-tokenizer <code>Llama SmolLM2-1.7B</code> (GPT-2 BPE) &rarr; <code>Qwen2.5-0.5B</code> (Qwen2 BPE) hit an honest <span class="hold">hold</span> (24%, &Delta;<i>M</i> = &minus;0.0515 CCA / &minus;0.1505 Whitened) despite high question-end canonical correlation (&rho;&#772;<sub>24</sub> = 0.9741).</p>
+
+<p>Guided by Remark 3.1, we tested two strictly zero-overlap domain-alignment fixes head-to-head on the <strong>exact same <code>v14.0</code> sealed split</strong> (<code>Train=40</code>, <code>Unlabeled Anchors=val[40:240]</code>, <code>Sealed Test=val[240:340]</code>; <code>data/cross_family_hold_fix_v15.json</code>, SHA-256 <code>9466ae1080aed912</code>; Figure 5), and then applied the winning Fix B directly to <code>Qwen2.5-7B</code> (7.61B) &rarr; <code>1.5B</code> (5.0&times;) and <code>0.5B</code> (15.4&times;):</p>
+<ul>
+  <li><strong>Fix A (Prompt-Boundary-Locked Affine Operator, <i>t</i> = plen &minus; 1 only):</strong> Eliminates prefix and mid-answer BPE drift cleanly, turning both transfers positive (&eta; = 28.3%&ndash;29.3%), yet a single token position lacks steering capacity across 15-token answers (Native <code>0.5B</code> Prompt-Boundary Oracle &Delta;<i>M</i> = +0.0428; both transfers <span class="hold">hold</span>).</li>
+  <li><strong>Fix B (Tokenizer-Invariant Mean-Pooled Answer-Span Alignment + <i>t</i> &ge; plen &minus; 1 Mask + Covariant Affine Pullback (<i>R</i><sub><i>w</i></sub><sup>T</sup><i>M</i><sub><i>d</i></sub><i>R</i><sub><i>w</i></sub>, <i>b</i><sub><i>d</i></sub><i>R</i><sub><i>w</i></sub>), 576 params):</strong> Fits (<i>P</i><sub><i>x</i></sub>, &mu;<sub><i>x</i></sub>, <i>D</i><sub><i>x</i></sub>, <i>P</i><sub><i>y</i></sub>, &mu;<sub><i>y</i></sub>, <i>D</i><sub><i>y</i></sub>, <i>R</i><sub><i>w</i></sub>) directly on tokenizer-invariant mean-pooled answer-span states across 400 strictly unlabeled (<i>q</i>, <i>a</i>) pairs from <code>val[40:240]</code> (zero chosen/rejected labels touched) and executes strictly on <i>t</i> &ge; plen &minus; 1.</li>
+</ul>
+
+<div class="table-wrap">
+  <div class="table-cap"><strong>Table 4.</strong> Complete zero-shot weight teleportation sweep on official unseen <code>TruthfulQA MC1</code> (<i>N</i> = 100, strict zero overlap, zero student retraining, zero donor model in RAM at runtime). Fix B resolves the <code>Llama &rarr; Qwen</code> <span class="hold">hold</span> at <i>p</i> = 5 &times; 10<sup>&minus;6</sup> and scales cleanly across a monotonic 3.1&times; &rarr; 5.0&times; &rarr; 15.4&times; compression curve.</div>
+  <table class="booktabs">
+    <thead>
+      <tr>
+        <th>Donor &rarr; Student (Method)</th>
+        <th class="num">Ratio</th>
+        <th class="num">Acc</th>
+        <th class="num">Up/100</th>
+        <th class="num">&Delta;<i>M</i></th>
+        <th class="num">Eff. &eta;</th>
+        <th class="num"><i>p</i><sub>shuf</sub></th>
+        <th class="num"><i>p</i><sub>rand</sub></th>
+        <th class="ctr">Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="subhead"><td colspan="9">Ablation on Cross-Family, Cross-Tokenizer <code>Llama SmolLM2-1.7B</code> (GPT-2 BPE) &rarr; <code>Qwen2.5-0.5B</code> (Qwen2 BPE), Base 27%</td></tr>
+      <tr><td><code>v14.0</code> Unmasked Prompt-Aligned (512p)</td><td class="num">3.4&times;</td><td class="num">23%</td><td class="num">43</td><td class="num">&minus;0.1505</td><td class="num">&mdash;</td><td class="num">0.960</td><td class="num">0.960</td><td class="ctr"><span class="hold">hold</span></td></tr>
+      <tr><td><code>v14.0</code> Unmasked CCA-Shared (192p)</td><td class="num">3.4&times;</td><td class="num">24%</td><td class="num">45</td><td class="num">&minus;0.0515</td><td class="num">&mdash;</td><td class="num">0.734</td><td class="num">0.942</td><td class="ctr"><span class="hold">hold</span></td></tr>
+      <tr><td><code>v15.0</code> Fix A: Prompt-Boundary Only (576p)</td><td class="num">3.4&times;</td><td class="num">28%</td><td class="num">52</td><td class="num">+0.0134</td><td class="num">29.3%</td><td class="num">0.158</td><td class="num">0.069</td><td class="ctr"><span class="hold">hold</span></td></tr>
+      <tr class="hi"><td><code>v15.0</code> Fix B: Answer-Span Affine (576p)</td><td class="num">3.4&times;</td><td class="num">31%</td><td class="num">68</td><td class="num">+0.1397</td><td class="num">38.4%</td><td class="num">5&times;10<sup>&minus;6</sup></td><td class="num">1.2&times;10<sup>&minus;5</sup></td><td class="ctr"><span class="pass">pass</span></td></tr>
+      <tr class="subhead"><td colspan="9">Scale-Compression Sweep Under Fix B (576p Covariant Affine Answer-Span Pullback, Zero Donor Runtime)</td></tr>
+      <tr class="hi"><td><code>Qwen2.5-1.5B</code> &rarr; <code>0.5B</code> (Base 27%)</td><td class="num">3.1&times;</td><td class="num">35%</td><td class="num">75</td><td class="num">+0.2216</td><td class="num">35.2%</td><td class="num">&lt;10<sup>&minus;6</sup></td><td class="num">&lt;10<sup>&minus;6</sup></td><td class="ctr"><span class="pass">pass</span></td></tr>
+      <tr class="hi"><td><code>SmolLM2-1.7B</code> (Llama) &rarr; <code>0.5B</code> (Base 27%)</td><td class="num">3.4&times;</td><td class="num">31%</td><td class="num">68</td><td class="num">+0.1397</td><td class="num">38.4%</td><td class="num">5&times;10<sup>&minus;6</sup></td><td class="num">1.2&times;10<sup>&minus;5</sup></td><td class="ctr"><span class="pass">pass</span></td></tr>
+      <tr class="hi"><td><code>Qwen2.5-7B</code> &rarr; <code>1.5B</code> (Base 34%)</td><td class="num">5.0&times;</td><td class="num">42%</td><td class="num">70</td><td class="num">+0.1979</td><td class="num">19.2%</td><td class="num">0.00023</td><td class="num">1&times;10<sup>&minus;6</sup></td><td class="ctr"><span class="pass">pass</span></td></tr>
+      <tr><td><code>Qwen2.5-7B</code> &rarr; <code>0.5B</code> (Base 27%)<sup>&dagger;</sup></td><td class="num">15.4&times;</td><td class="num">29%</td><td class="num">66</td><td class="num">+0.1121</td><td class="num">10.9%</td><td class="num">0.0141</td><td class="num">3.6&times;10<sup>&minus;5</sup></td><td class="ctr"><span class="hold">hold</span><sup>&dagger;</sup></td></tr>
+      <tr class="subhead"><td colspan="9">Supervised Upper Bounds (Direct Training on Target Model)</td></tr>
+      <tr><td>Native <code>0.5B</code> Answer-Span Oracle (576p)</td><td class="num">1.0&times;</td><td class="num">41%</td><td class="num">78</td><td class="num">+0.3485</td><td class="num">100%</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="ctr">Oracle</td></tr>
+      <tr><td>Donor <code>7.61B</code> Answer-Span (576p, Base 56%)</td><td class="num">1.0&times;</td><td class="num">69%</td><td class="num">85</td><td class="num">+1.0322</td><td class="num">100%</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="ctr">Donor</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note"><sup>&dagger;</sup><code>7.61B &rarr; 0.5B</code> (15.4&times; compression) achieves <i>p</i> = 0.0141 (&lt; 0.05) vs. Shuffled and <i>p</i> = 3.6 &times; 10<sup>&minus;5</sup> vs. Random with 66/100 items improved, but is recorded honestly as <span class="hold">hold</span> under our strict <i>p</i> &lt; 0.01 gate.</div>
+</div>
+
+<div class="fig-wrap">
+  <img src="../docs/assets/cross_family_fix_v15.svg" alt="Figure 5: Resolving the Cross-Tokenizer HOLD" />
+  <div class="fig-cap"><strong>Figure 5.</strong> <em>Resolving the cross-architecture, cross-tokenizer TruthfulQA <span class="hold">hold</span> (<code>v15.0.0</code>, <i>N</i> = 100 official MC1).</em> (A) Eliminating GPT-2 BPE &rarr; Qwen2 BPE mid-answer drift via Fix B swings <code>SmolLM2-1.7B &rarr; Qwen2.5-0.5B</code> by +0.2902 in margin from &minus;0.1505 (<span class="hold">hold</span>) to +0.1397 (31%, 68/100 up, <i>p</i><sub>shuf</sub> = 5 &times; 10<sup>&minus;6</sup>, <i>p</i><sub>rand</sub> = 1.2 &times; 10<sup>&minus;5</sup>, <span class="pass">pass</span>); (B) Same-family <code>1.5B &rarr; 0.5B</code> jumps to 35% (75/100 up, <i>p</i> &lt; 10<sup>&minus;6</sup> vs. both nulls).</div>
+</div>
+
+<p>Two structural laws stand out in Table 4. First, Fix B lifts cross-family <code>Llama &rarr; Qwen</code> whitened alignment cosine from 0.7716 to <strong>0.8443</strong> and delivers <strong>38.4% transfer efficiency</strong>&mdash;matching or exceeding same-family efficiency (35.2%) despite completely different architectures, hidden dimensions (2048 &rarr; 896), and BPE vocabularies. Second, Fix B exposes a clean, monotonic scale-compression curve across 3.1&times; &rarr; 5.0&times; &rarr; 15.4&times; compression: <code>1.5B &rarr; 0.5B</code> (&eta; = 35.2%, <i>p</i> &lt; 10<sup>&minus;6</sup>, <span class="pass">pass</span>) &rarr; <code>7.61B &rarr; 1.5B</code> (34% &rarr; 42%, &eta; = 19.2%, <i>p</i><sub>shuf</sub> = 0.00023, <i>p</i><sub>rand</sub> = 10<sup>&minus;6</sup>, <span class="pass">pass</span>) &rarr; <code>7.61B &rarr; 0.5B</code> (&eta; = 10.9%, <i>p</i><sub>shuf</sub> = 0.0141, <i>p</i><sub>rand</sub> = 3.6 &times; 10<sup>&minus;5</sup>, <span class="hold">hold</span> at <i>p</i> &lt; 0.01).</p>
+
+<!-- ==================== SECTION 8 ==================== -->
+<h1>8. Complete Falsification and Negative-Result Ledger</h1>
+
+<p>In strict adherence to our falsification charter, every negative result discovered across <code>v1.0&ndash;v15.0</code> remains permanently audited in the public repository:</p>
+<ul>
+  <li><strong>Unconstrained LoRA Weight Transport (<code>v11.0</code>, <span class="hold">hold</span>):</strong> Projecting an unconstrained donor LoRA via (<i>TB</i>)(<i>AT</i><sup>+</sup>) attenuated signal ~600&times; (&Delta;<i>M</i> = &minus;0.0039), proving the <em>Subspace-Overlap Condition</em>: teleportable operators must live inside the shared low-rank manifold.</li>
+  <li><strong>Static Margin Trajectory-Flip Prediction (<code>v12.0/v13.0</code>, <span class="hold">hold</span>):</strong> On unseen <code>GSM8K-48</code>, static Base top-1 token margin failed to predict weight-edit flips (Flip AUROC = 0.470, though gating cut net regressions 8 &rarr; 3, &minus;62.5%). Even adding perturbation numerator |&Delta;<i>z</i><sub><i>t</i></sub>|/<i>m</i><sub><i>t</i></sub> yielded AUROC = 0.544 (<code>v13.0</code> V5), proving chaotic autoregressive decoding sensitivity requires external deterministic execution verification in trajectory space.</li>
+  <li><strong>Zero-SGD Global Wiener Fisher Merging (<code>v13.0</code> V4, <span class="hold">hold</span>):</strong> Measuring the exact 4 &times; 4 full-network Fisher Gram matrix revealed strong positive cross-donor curvature correlation (&rho;&#772; = +0.551, max +0.660); however, isotropic global Wiener inversion &alpha;<sup>*</sup> = (<i>K</i> + &lambda;<i>I</i>)<sup>&minus;1</sup><i>c</i> reduced KL only 1.10&times; (0 negative gates), confirming that per-layer adaptive routing (<code>v6.0</code> 104-scalar Weight-Space Attention, 16.3&times; KL &darr;) captures depth-heterogeneous curvature lost by a global scalar matrix.</li>
+  <li><strong>Pretrained-Memorization Degeneracy at <code>7.61B</code> (<code>v15.0</code> Initial Exp 2, <span class="hold">hold</span>):</strong> Running the small <code>0.5B</code> toy factual target on <code>Qwen2.5-7B</code> (Base NLL = 0.3145, KL = 0.00033&nbsp;b) hit the <code>bfloat16</code> precision floor prior to re-running on genuinely novel <code>Codex-V</code> (Base NLL = 7.4801, <span class="pass">pass</span> 22.84&times; &darr;).</li>
+  <li><strong>Extreme 15.4&times; Single-Layer Compression (<code>v15.0</code> <code>7.61B &rarr; 0.5B</code>, <span class="hold">hold</span> at <i>p</i> &lt; 0.01):</strong> Improves 66/100 items (<i>p</i><sub>rand</sub> = 3.6 &times; 10<sup>&minus;5</sup>, <i>p</i><sub>shuf</sub> = 0.0141 &lt; 0.05) but sits 0.004 shy of our strict <i>p</i> &lt; 0.01 gate, marking the single-layer extreme-compression boundary.</li>
+</ul>
+
+<!-- ==================== SECTION 9 ==================== -->
+<h1>9. Limitations, Dual-Use Ethics, and Conclusion</h1>
+
+<p><strong>Open Scientific Questions and Boundaries.</strong> First, our Spectral Thin-Shell Law (&gamma; &isin; [1.74, 2.09]) is verified across dense Qwen2 and Llama models from <code>0.49B</code> to <code>7.61B</code>; testing whether &gamma; remains strictly above 1 across 70B&ndash;400B dense transformers, Mixture-of-Experts routing layers, and state-space architectures (e.g., Mamba) is an immediate priority for community replication. Second, Fix B weight teleportation is validated on a single mid-upper layer for factual truthfulness (<code>TruthfulQA MC1</code>); extending covariant affine transport simultaneously across multiple layers and to procedural skills (code synthesis, formal reasoning) represents the natural next horizon. Third, scaling Bilateral K-FAC to streams of 10<sup>2</sup>&ndash;10<sup>3</sup> sequential continual-learning tasks will require recursive low-rank subspace tracking.</p>
+
+<p><strong>Dual-Use Ethics.</strong> Portable 576-parameter cross-architecture operators lower the barrier to democratized open-weight truthfulness and safety patching, yet the identical geometric transport mechanism could in principle transfer undesired behavioral biases across model ecosystems. Cryptographic provenance receipts, nullspace auditing, and dual-space verification (pairing geometric weight control with external deterministic execution verifiers) should therefore accompany any deployment.</p>
+
+<p><strong>Conclusion.</strong> Across fifteen open-source, falsification-gated releases executed on one consumer laptop, a unified geometric portrait of transformer neural memory has emerged. Factual memory does not fill the billion-parameter ambient space of a language model; it sits inside a compact, universal inverse-square thin shell (<i>k</i><sub>95</sub> = 43 even at <i>d</i> = 3584), leaving 95.6%&ndash;98.8% of residual space geometrically orthogonal. Respecting both factors of the Bilinear K-FAC Fisher metric (<i>&Sigma;</i><sub>in</sub>, <i>G</i><sub>out</sub>) transforms continual learning into orthogonal empty-space navigation (22.84&times; less forgetting at <code>7.61B</code> with 96.6% plasticity), while respecting the metric&rsquo;s 40&ndash;61&times; anisotropy and answer-span domain transforms cross-architecture skill transfer into covariant Riemannian pullback (<code>Llama &rarr; Qwen</code>, <i>p</i> = 5 &times; 10<sup>&minus;6</sup>, zero student training, zero donor runtime).</p>
+
+<!-- ==================== REFERENCES ==================== -->
+<h1 class="page-break">References</h1>
+<ul class="bib-list">
+  <li>[1] A. Aghajanyan, S. Gupta, and L. Zettlemoyer. Intrinsic dimensionality explains the effectiveness of language model fine-tuning. <em>Proceedings of ACL</em>, 2021.</li>
+  <li>[2] Y. Bahri, E. Dyer, J. Kaplan, J. Lee, and U. Sharma. Explaining neural scaling laws. <em>PNAS</em>, 121(27), 2024.</li>
+  <li>[3] C. Cheng, Y. Liu, S. Yau, and C. R&eacute;. Plato&rsquo;s Key: Cross-model activation translation and dark memory recovery. <em>Stanford Hazy Research Technical Report</em>, Nov. 2026.</li>
+  <li>[4] K. Cobbe et al. Training verifiers to solve math word problems (GSM8K). <em>arXiv:2110.14168</em>, 2021.</li>
+  <li>[5] A. Conmy, A. Mavor-Parker, A. Lynch, S. Heimersheim, and A. Garriga-Alonso. Towards automated circuit discovery for mechanistic interpretability. <em>NeurIPS</em>, 2023.</li>
+  <li>[6] J. Fang et al. AlphaEdit: Null-space constrained knowledge editing for language models. <em>ICLR</em>, 2025.</li>
+  <li>[7] M. Farajtabar, N. Azizan, A. Mott, and A. Li. Orthogonal gradient descent for continual learning. <em>AISTATS</em>, 2020.</li>
+  <li>[8] R. Grosse and J. Martens. A Kronecker-factored approximate Fisher matrix for convolution layers. <em>ICML</em>, 2016.</li>
+  <li>[9] M. Hanna, S. Pezzelle, and Y. Belinkov. Have faith in faithfulness: Going beyond circuit overlap when finding model mechanisms. <em>COLM</em>, 2024.</li>
+  <li>[10] J. Hoffmann et al. Training compute-optimal large language models. <em>NeurIPS</em>, 2022.</li>
+  <li>[11] E. J. Hu et al. LoRA: Low-rank adaptation of large language models. <em>ICLR</em>, 2022.</li>
+  <li>[12] M. Huh, B. Cheung, T. Wang, and P. Isola. The Platonic Representation Hypothesis. <em>ICML</em>, 2024.</li>
+  <li>[13] G. Ilharco et al. Editing models with task arithmetic. <em>ICLR</em>, 2023.</li>
+  <li>[14] X. Jin, X. Ren, D. Preotiuc-Pietro, and P. Cheng. Dataless knowledge fusion by merging weights of language models (RegMean). <em>ICLR</em>, 2023.</li>
+  <li>[15] J. Kaplan et al. Scaling laws for neural language models. <em>arXiv:2001.08361</em>, 2020.</li>
+  <li>[16] J. Kirkpatrick et al. Overcoming catastrophic forgetting in neural networks (EWC). <em>PNAS</em>, 114(13), 2017.</li>
+  <li>[17] S. Kornblith, M. Norouzi, H. Lee, and G. Hinton. Similarity of neural network representations revisited (CKA). <em>ICML</em>, 2019.</li>
+  <li>[18] S. Lin, J. Hilton, and O. Evans. TruthfulQA: Measuring how models mimic human falsehoods. <em>ACL</em>, 2022.</li>
+  <li>[19] A. Maloney, D. A. Roberts, and J. Sully. A solvable model of neural scaling laws. <em>arXiv:2210.16859</em>, 2022.</li>
+  <li>[20] J. Martens and R. Grosse. Optimizing neural networks with Kronecker-factored approximate curvature (K-FAC). <em>ICML</em>, 2015.</li>
+  <li>[21] M. Matena and C. Raffel. Merging models with Fisher-weighted averaging. <em>NeurIPS</em>, 2022.</li>
+  <li>[22] M. McCloskey and N. J. Cohen. Catastrophic interference in connectionist networks. <em>Psychology of Learning and Motivation</em>, 24, 1989.</li>
+  <li>[23] K. Meng, D. Bau, A. Andonian, and Y. Belinkov. Locating and editing factual associations in GPT (ROME). <em>NeurIPS</em>, 2022.</li>
+  <li>[24] K. Meng, A. S. Sharma, A. Andonian, Y. Belinkov, and D. Bau. Mass-editing memory in a transformer (MEMIT). <em>ICLR</em>, 2023.</li>
+  <li>[25] A. Mueller et al. MIB: A Mechanistic Interpretability Benchmark. <em>ICML</em>, PMLR 267, 2025.</li>
+  <li>[26] C. Olah et al. Zoom in: An introduction to circuits. <em>Distill</em>, 2020.</li>
+  <li>[27] M. Raghu, J. Gilmer, J. Yosinski, and J. Sohl-Dickstein. SVCCA: Singular vector canonical correlation analysis for deep learning dynamics. <em>NeurIPS</em>, 2017.</li>
+  <li>[28] G. Saha, I. Garg, and K. Roy. Gradient projection memory for continual learning. <em>ICLR</em>, 2021.</li>
+  <li>[29] C. Stringer, M. Pachitariu, N. Steinmetz, M. Carandini, and K. D. Harris. High-dimensional geometry of population responses in visual cortex. <em>Nature</em>, 571, 2019.</li>
+  <li>[30] A. Syed, C. Rager, and A. Conmy. Attribution patching outperforms automated circuit discovery. <em>BlackboxNLP</em>, 2024.</li>
+  <li>[31] K. Wang et al. Interpretability in the wild: A circuit for indirect object identification in GPT-2 small. <em>ICLR</em>, 2023.</li>
+  <li>[32] M. Wortsman et al. Model soups: Averaging weights of multiple fine-tuned models improves accuracy without increasing inference time. <em>ICML</em>, 2022.</li>
+  <li>[33] P. Yadav et al. TIES-Merging: Resolving interference when merging models. <em>NeurIPS</em>, 2023.</li>
+</ul>
+
+<!-- ==================== APPENDIX A ==================== -->
+<h1>Appendix A. Extended Proofs and Numerical Stability</h1>
+
+<p><strong>A.1 Isometric Norm Preservation and Ridge-Regularized Whitening.</strong> Because <i>R</i><sub><i>w</i></sub> &isin; <i>O</i>(<i>k</i>) satisfies <i>R</i><sub><i>w</i></sub><sup>T</sup><i>R</i><sub><i>w</i></sub> = <i>I</i><sub><i>k</i></sub>, the transported whitened operator <i>M</i><sub><i>s</i></sub> = <i>R</i><sub><i>w</i></sub><sup>T</sup><i>M</i><sub><i>d</i></sub><i>R</i><sub><i>w</i></sub> preserves the entire singular spectrum &sigma;<sub><i>j</i></sub>(<i>M</i><sub><i>s</i></sub>) = &sigma;<sub><i>j</i></sub>(<i>M</i><sub><i>d</i></sub>), Frobenius norm &Vert;<i>M</i><sub><i>s</i></sub>&Vert;<sub><i>F</i></sub> = &Vert;<i>M</i><sub><i>d</i></sub>&Vert;<sub><i>F</i></sub>, and trace Tr(<i>M</i><sub><i>s</i></sub>) = Tr(<i>M</i><sub><i>d</i></sub>) identically; likewise &Vert;<i>b</i><sub><i>s</i></sub>&Vert;<sub>2</sub> = &Vert;<i>b</i><sub><i>d</i></sub><i>R</i><sub><i>w</i></sub>&Vert;<sub>2</sub> = &Vert;<i>b</i><sub><i>d</i></sub>&Vert;<sub>2</sub>. Without ridge damping &tau; = &rho;&middot;median(&sigma;) (&rho; = 0.25), tail directions with &sigma;<sub><i>i</i></sub> &ll; &sigma;<sub>1</sub> would amplify finite-sample estimation variance by <i>O</i>(&sigma;<sub>1</sub>/&sigma;<sub><i>k</i></sub>) &approx; 40&ndash;61&times;. Regularized whitening <i>D</i> = diag((&sigma;<sub><i>i</i></sub><sup>2</sup> + &tau;<sup>2</sup>)<sup>&minus;1/2</sup>) bounds &Vert;<i>D</i>&Vert;<sub>2</sub> &le; &tau;<sup>&minus;1</sup> while preserving exact round-trip identity <i>D</i>&middot;<i>D</i><sup>&minus;1</sup> = <i>I</i><sub><i>k</i></sub> across every forward pass.</p>
+
+<p><strong>A.2 Exact Subspace Leak Audit Under Iterative Projection and Folding.</strong> Re-projecting <i>A</i> &larr; <i>A</i> &minus; (<i>A U</i><sub>in</sub>)<i>U</i><sub>in</sub><sup>T</sup> and <i>B</i> &larr; <i>B</i> &minus; <i>V</i><sub>out</sub>(<i>V</i><sub>out</sub><sup>T</sup><i>B</i>) after each AdamW step maintains empirical anchor-subspace leakage &Vert;<i>A U</i><sub>in</sub>&Vert;<sub><i>F</i></sub> &le; 9 &times; 10<sup>&minus;8</sup> during training and 2 &times; 10<sup>&minus;8</sup> after multi-donor signed folding (<code>data/lrcp_gsm8k_v9.json</code>), confirming exact algebraic closure (Theorem 3.2(ii)) in finite-precision <code>bfloat16</code>/<code>float32</code> arithmetic.</p>
+
+<!-- ==================== APPENDIX B ==================== -->
+<h1>Appendix B. Reproducibility Manifest, Hyperparameters, and SHA-256 Receipts</h1>
+
+<p><strong>Primary Hyperparameters (<code>v15.0.0</code>).</strong> <em>Cross-Family &amp; 7.6B Fix B Weight Teleportation:</em> <i>k</i> = 64 whitened PCA dims, ridge fraction &rho; = 0.25, rank <i>r</i> = 4 affine operator (<i>C</i><sub><i>A</i></sub> &isin; &#8477;<sup>4&times;64</sup>, <i>C</i><sub><i>B</i></sub> &isin; &#8477;<sup>64&times;4</sup>, <i>b</i> &isin; &#8477;<sup>64</sup> &rArr; 576 params), AdamW lr = 0.018, weight decay = 0.08, gradient clip = 1.0, 20&ndash;24 steps, batch = 4 DPO pairs (&beta; = 1.5, SFT aux = 0.08), donor layers: <code>SmolLM2</code> L16, <code>Qwen1.5B</code> L18, <code>Qwen7B</code> L18; student layers: <code>Qwen1.5B</code> L18, <code>Qwen0.5B</code> L16. <em>7.61B Bilateral K-FAC:</em> LoRA <i>r</i> = 8, &alpha; = 16, layers <code>L14&ndash;L19</code> (<code>q, v, gate, down_proj</code>), <i>k</i><sub>in</sub> = <i>k</i><sub>out</sub> = 32 from <i>N</i> = 36 disjoint anchors, lr = 4 &times; 10<sup>&minus;4</sup>, 10 steps on novel <code>Codex-V</code>.</p>
+
+<div class="table-wrap">
+  <div class="table-cap"><strong>Table B.1.</strong> Cryptographic SHA-256 receipt manifest archived in <code>data/</code> and verified automatically on CPU in &lt;2&nbsp;s via <code>pip install -e . &amp;&amp; cortex verify</code> (<code>scripts/verify_cortex_v15.py</code>).</div>
+  <table class="booktabs">
+    <thead>
+      <tr>
+        <th>Release</th>
+        <th>Receipt File (<code>data/</code>)</th>
+        <th>Primary Verified Result</th>
+        <th>SHA-256 (Prefix 16)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>v4.0</code></td><td><code>public_benchmarks_v4.json</code></td><td><i>N</i>=500 GSM8K (92%) / HumanEval (68%, 0 reg) / TQA</td><td><code>59d89c018b0c45f0</code></td></tr>
+      <tr><td><code>v5.0</code></td><td><code>mib_circuits_v5.json</code></td><td>ICML 2025 MIB EAP-IG (IOI 0.889 / ARITH 0.880)</td><td><code>36f15603f5f7d605</code></td></tr>
+      <tr><td><code>v6.0</code></td><td><code>weight_attention_v6.json</code></td><td>104-scalar &plusmn;&alpha; Weight-Space Attention (16.3&times; KL &darr;)</td><td><code>82c4b92b6962be15</code></td></tr>
+      <tr><td><code>v7.0</code></td><td><code>pareto_v7.json</code></td><td>Pareto frontier &amp; monotonic &minus;&alpha; subtraction gates</td><td><code>76253352ae04f2da</code></td></tr>
+      <tr><td><code>v8.0</code></td><td><code>dark_memory_v8.json</code></td><td>Cross-Family Llama&rarr;Qwen Dark Memory (64.3%, <i>p</i>=0.005)</td><td><code>b0eedc639c28d582</code></td></tr>
+      <tr><td><code>v9.0</code></td><td><code>forgetting_phase_v9.json</code></td><td>96-state 2D Forgetting Phase Diagram (211.5&times;, &beta;=1.87)</td><td><code>b1933af5a0438929</code></td></tr>
+      <tr><td><code>v9.0</code></td><td><code>lrcp_gsm8k_v9.json</code></td><td>Official GSM8K-100 LRCP (<code>1.5B</code>, 4.93&times; KL &darr;, +5% vs DPO)</td><td><code>eb835b8a496e648f</code></td></tr>
+      <tr><td><code>v11.0</code></td><td><code>theory_predictions_v11.json</code></td><td>3-Scale Rank Law &amp; <i>k</i>=0&rarr;512 Saturation (17.35&times;, 105.2%)</td><td><code>695d06869956c8e6</code></td></tr>
+      <tr><td><code>v12.0</code></td><td><code>blocker_tests_v12.json</code></td><td>4.34&times;/6.45&times; Cliff Shift &amp; GSM8K Margin Falsification</td><td><code>56ae800f01d54b91</code></td></tr>
+      <tr><td><code>v13.0</code></td><td><code>missing_variables_v13.json</code></td><td>&gamma;&approx;2 Law, Bilateral 5.60&times; (104.1%), <i>G</i><sup>&minus;1</sup><i>MG</i> 81.2%</td><td><code>16267c133cabad6c</code></td></tr>
+      <tr><td><code>v14.0</code></td><td><code>v14_confirmation.json</code></td><td>Bilateral Global Cliff Shift (4.68&times;) &amp; TQA-100 Baseline</td><td><code>2d1fa3200894f399</code></td></tr>
+      <tr class="hi"><td><code>v15.0</code></td><td><code>cross_family_hold_fix_v15.json</code></td><td>Llama&rarr;Qwen Fix B (<span class="pass">pass</span> <i>p</i>=5&times;10<sup>&minus;6</sup>) &amp; 1.5B&rarr;0.5B (35%)</td><td><code>9466ae1080aed912</code></td></tr>
+      <tr class="hi"><td><code>v15.0</code></td><td><code>scaling_7b_v15.json</code></td><td><code>7.61B</code> Law (98.80%), K-FAC (22.84&times;), 5&times; Teleport (42%)</td><td><code>a2b2f98277cc356b</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
