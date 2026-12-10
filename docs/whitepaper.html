@@ -73,7 +73,7 @@
       </ul>
 
       <h2 id="exp1">2. Experiment 1 &mdash; ICML 2025 MIB Causal Circuit Localization</h2>
-      <p>Following Mueller et al. (<em>MIB: A Mechanistic Interpretability Benchmark</em>, ICML 2025, <code>mueller25a</code>), we instrument all <code>24</code> layers of <code>Qwen/Qwen2.5-0.5B-Instruct</code> into <strong>360 causal nodes</strong> (<code>336</code> attention heads via <code>self_attn.o_proj</code> pre-hooks + <code>24</code> MLP blocks via <code>mlp</code> post-hooks) and evaluate normalized faithfulness curves across sparsity $k \in [0, 1]$ on strictly disjoint held-out pairs (receipt <code>data/mib_circuits_v5.json</code>, SHA-256 <code>36f15603...</code>).</p>
+      <p>Following Mueller et al. (<em>MIB: A Mechanistic Interpretability Benchmark</em>, ICML 2025, <code>mueller25a</code>), we instrument all <code>24</code> layers of <code>Qwen/Qwen2.5-0.5B-Instruct</code> into <strong>360 causal nodes</strong> (<code>336</code> attention heads via <code>self_attn.o_proj</code> pre-hooks + <code>24</code> MLP blocks via <code>mlp</code> post-hooks) and evaluate normalized faithfulness curves across sparsity <em>k</em> &isin; [0, 1] on strictly disjoint held-out pairs (receipt <code>data/mib_circuits_v5.json</code>, SHA-256 <code>36f15603...</code>).</p>
 
       <!-- Figure 1: Exact Verified MIB Faithfulness Curve SVG -->
       <div class="figure-box">
