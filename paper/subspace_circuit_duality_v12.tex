@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=blue!65!black,
+  urlcolor=blue!65!black
+}
+
+\title{\textbf{Subspace-Circuit Duality and Dual-Space Control:}\\
+\large A Geometric Theory of Transformer Memory, Catastrophic Forgetting Phase Transitions, Subspace-Locked Weight Transport, and Cross-Family Latent Transfer}
+
+\author{
+  James Jackson\\
+  \textit{Independent Researcher · CORTEX Open Laboratory}\\
+  \texttt{https://github.com/jacksonjp0311-gif/cortex-artificial-cognition}\\
+  \texttt{https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/}
+}
+
+\date{December 10, 2026 · CORTEX Release v12.0.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Across twelve falsification-gated releases (\texttt{v1.0.0}--\texttt{v12.0.0}) executed entirely on a single consumer workstation (ASUS ROG Flow Z13, 128\,GB unified memory), we establish, stress-test, and refine \textbf{Subspace-Circuit Duality and Dual-Space Control}---a geometric theory of transformer knowledge, catastrophic forgetting phase transitions, subspace-projected adaptation, and cross-family weight and activation transfer.
+
+Testing across \texttt{Qwen2.5-0.5B} ($d{=}896$), \texttt{Qwen2.5-1.5B} ($d{=}1536$), \texttt{SmolLM2-1.7B} (Llama, $d{=}2048$, GPT-2 BPE), and \texttt{Qwen4-35B-A3B} establishes six core empirical laws---including three direct blocker-resolution tests (\texttt{v12.0}):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Fisher Subspace Amplification ($211.5\times$) \& Mid-MLP Bottleneck (\texttt{v9.0}):} Real LoRA updates induce up to $211.5\times$ more unrelated KL forgetting in MLPs than matched-norm isotropic random noise ($\bar{\beta}=1.871$ vs.\ Fisher theory $2.000$), with Mid-MLP (\texttt{L08--L15}) collapsing nearly $2\times$ earlier than Early/Late MLPs.
+  \item \textbf{Global Nonlinear LRCP Phase-Cliff Shift (\texttt{v12.0} \textsc{pass}):} Despite 8-layer RMSNorm/SiLU cascades, LRCP ($k{=}64$) physically shifts the entire catastrophic forgetting boundary outward by $\mathbf{4.34\times}$ at $\mathrm{KL}{=}1.0$\,b ($r: 2.36 \to 10.25$) and $\mathbf{6.45\times}$ at $50\%$ retention collapse ($r: 3.29 \to 21.25$).
+  \item \textbf{Rank-Capacity Scaling \& Continual Super-Plasticity (\texttt{v11.0} \textsc{pass}):} As width more than doubles ($896 \to 1536 \to 2048$), factual $k_{95}$ grows by only $5$ dimensions ($39 \to 44$), expanding free orthogonal capacity monotonically ($95.65\% \to 97.20\% \to 97.85\%$). Sweeping LRCP rank $k \in [0, 512]$ cuts forgetting $\mathbf{17.35\times}$ at $k{=}384$ while lifting unseen plasticity to $\mathbf{105.2\%}$, and retains $104.7\%$ plasticity even with $57.1\%$ of ambient space locked.
+  \item \textbf{Cross-Family Dark Memory (\texttt{v8.0} \textsc{pass}) \& Subspace-Locked Weight Teleportation (\texttt{v12.0}):} Hoisted-SVD Procrustes recovers $64.3\%$ ($18/28$) of Llama$\to$Qwen Dark Memories ($8.2\times$ prob lift). Locking a $512$-parameter rank-4 operator directly inside the centered Procrustes basis ($M_{\text{student}} = R^\top M_{\text{donor}} R$, $100.0\%$ isometric norm preservation, $0$ donor inference at runtime) rescues \texttt{v11.0}'s $-0.0157$ dead conjugation into positive zero-shot transfer on both Same-Family ($56.2\% \to 68.8\%$, $\Delta M = +0.1022$ vs.\ $-0.1047$ random) and \textbf{Cross-Family Llama$\to$Qwen} ($56.2\% \to 62.5\%$, $11/16$ myths improved, $\Delta M = +0.0754$ vs.\ $-0.2288$ shuffled [$+0.304$ gap] and $-0.1696$ random [$+0.245$ gap]; honest \textsc{hold} against pre-registered $+0.10$ floor).
+  \item \textbf{Falsification of Naive Base-Margin Flip Prediction (\texttt{v12.0} \textsc{hold}):} On $N{=}48$ unseen \texttt{GSM8K} derivations, static Base token margins moderately predict Base errors ($\text{AUROC}=0.6241$) and cut regressions $8 \to 3$ under margin gating, but fail to predict which trajectories flip under LRCP ($\text{Flip AUROC}=0.4699$)---showing that bifurcation routing requires the perturbation-to-margin ratio $|\Delta z_t|/m_t$ or deterministic execution verification (\texttt{v4.0}: \texttt{HumanEval} $63\% \to 68\%$, $0$ reg).
+\end{enumerate}
+Every receipt, figure, and PDF is CPU-verifiable in $<2$\,s via \texttt{pip install -e . \&\& cortex verify}.
+\end{abstract}
+
+\section{Formal Theorems \& Refined Post-Blocker Equations}
+
+\subsection{Theorem 1: Second-Order Fisher Subspace Amplification}
+For perturbation $\Delta\theta = r\hat{u}$ around $\theta_0$, $\mathrm{KL}(P_{\theta_0} \| P_{\theta_0 + r\hat{u}}) = \frac{1}{2}r^2(\hat{u}^\top F\hat{u}) + O(r^3)$, yielding $\mathrm{KL}_{\text{struct}} / \mathrm{KL}_{\text{rand}} \approx D / k_{\text{eff}}$ and $\beta = 2$. Measured on \texttt{Qwen2.5-0.5B} MLPs: $68.6\times$--$211.5\times$ and $\beta \in \{1.94, 1.95, 2.11\}$.
+
+\subsection{Theorem 2: LRCP Nullspace Invariance, Composition Closure \& Global Cliff Shift}
+Projecting $A_{d,\perp} = A_d(I - U_k U_k^\top)$ satisfies $(W + \sum_d \alpha_d \Delta W_{d,\perp}) x = Wx$ identically for all $x \in \mathrm{span}(U_k)$ and all signed scalars $\alpha_d \in \mathbb{R}$, with zero-cost algebraic folding. Experiment \texttt{v12.0} (Blocker 3) proves this shifts the global multi-layer nonlinear collapse boundary outward by $\mathbf{4.34\times}$ ($\mathrm{KL}{=}1$\,b) and $\mathbf{6.45\times}$ ($50\%$ retention).
+
+\subsection{Theorem 3: Isometric Subspace-Locked Procrustes Weight Transport}
+Whereas unconstrained conjugation $T(BA)T^+$ attenuates $\sim 600\times$ whenever $BA$ lies outside $\mathrm{span}(P_x)$ (\texttt{v11.0}), training a $512$-parameter rank-4 operator strictly inside centered Procrustes coordinates $\Delta h_x = (h_x - \mu_x) P_x M P_x^\top$ ($M = C_A^\top C_B^\top \in \mathbb{R}^{64 \times 64}$) yields a \textbf{scale-invariant, $100\%$ isometric} zero-shot transport law:
+\begin{equation}
+  M_{\text{student}} = R^\top M_{\text{donor}} R \implies \Delta h_y = (h_y - \mu_y) P_y (R^\top M_{\text{donor}} R) P_y^\top, \qquad \|M_{\text{student}}\|_F = \|M_{\text{donor}}\|_F.
+\end{equation}
+The donor scale $s$ and $s^{-1}$ cancel identically, and the resulting affine operator runs inside the student with zero donor inference overhead.
+
+\subsection{Proposition 4 (Refined by \texttt{v12.0} Falsification): Ratio Bifurcation Condition}
+Blocker 2 (\texttt{v12.0}) falsified static Base-margin flip prediction ($\text{Flip AUROC} = 0.4699$). Greedy Chain-of-Thought trajectories bifurcate according to the dimensionless ratio $\max_{t \le L} |\Delta z_t^{(1)} - \Delta z_t^{(2)}| / m_t > 1$, which depends on both the denominator $m_t$ and the local edit firing strength $|\Delta z_t|$. Static $m_t$ alone predicts Base \emph{errors} ($0.624$ on $1.5\text{B}$, $0.826$ on $35\text{B}$ TruthfulQA), whereas zero-regression routing requires runtime execution verification or two-pass logit-delta scoring.
+
+\section{Blocker-Resolution Empirical Results (\texttt{v12.0})}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Blocker 3 (\textsc{pass}): Global multi-layer nonlinear phase-cliff shift on \texttt{Qwen2.5-0.5B} (\texttt{L16--L23} Attn+MLP).}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Perturbation Direction} & \textbf{$r$ ($\mathrm{KL}{=}0.25\text{b}$)} & \textbf{$r$ ($\mathrm{KL}{=}1.00\text{b}$)} & \textbf{$r$ ($50\%$ Retention)} & \textbf{Shift vs.\ Unproj.} \\
+\midrule
+Unprojected LoRA ($k{=}0$) & 1.46 & 2.36 & 3.29 & $1.00\times$ \\
+\textbf{LRCP Nullspace LoRA ($k{=}64$)} & \textbf{4.65} & \textbf{10.25} & \textbf{21.25} & $\mathbf{4.34\times\text{ (KL)} / 6.45\times\text{ (Ret)}}$ \\
+Isotropic Random Control & 17.77 & $>32$ & $>32$ & Upper Bound \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Blocker 1: Subspace-Locked $512$-param Zero-Shot Weight Teleportation ($M_{\text{student}} = R^\top M R$, $0$ donor runtime, $N{=}16$ unseen myths; Base $56.2\%$).}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Transport Pair (IsoNorm = 1.000)} & \textbf{Unseen Acc} & \textbf{Procrustes $\Delta M$} & \textbf{Shuffled $\Delta M$} & \textbf{Random $\Delta M$} & \textbf{Gap vs.\ Nulls} \\
+\midrule
+\texttt{v11.0} Unconstrained $1.5\text{B}\to 0.5\text{B}$ & 56.2\% & $-0.0039$ & $+0.0024$ & $-0.0029$ & Attenuated $\sim 600\times$ \\
+\texttt{v12.0} Locked $1.5\text{B}\to 0.5\text{B}$ (Same) & \textbf{68.8\%} & $\mathbf{+0.1022}$ & $+0.0540$ & $-0.1047$ & $+0.048$ / $+0.207$ (\textsc{hold}) \\
+\texttt{v12.0} Locked \textbf{Llama$\to$Qwen} (Cross) & \textbf{62.5\% (11/16 up)} & $\mathbf{+0.0754}$ & $-0.2288$ & $-0.1696$ & $\mathbf{+0.304\text{ / }+0.245}$ (\textsc{hold}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility \& Epistemic Non-Claim Charter}
+Run \texttt{pip install -e . \&\& cortex verify} to audit all $40+$ CPU-only checks across \texttt{v1.0}--\texttt{v12.0}. None of our measurements claim consciousness, sentience, or biological brain correspondence.
+
+\end{document}

@@ -59,6 +59,7 @@ def cmd_info(_args: argparse.Namespace) -> int:
         ("v9.0 2D Forgetting Phase Diagram", "data/forgetting_phase_v9.json"),
         ("v9.0 LRCP + 1.5B GSM8K-100", "data/lrcp_gsm8k_v9.json"),
         ("v11.0 Theory Predictions (3 Tests)", "data/theory_predictions_v11.json"),
+        ("v12.0 Blocker Tests (Cliff + 512p dW)", "data/blocker_tests_v12.json"),
     ]
     for label, rel in receipts:
         sha = _file_sha256(rel)
@@ -76,6 +77,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
     target = args.version.lower()
     if target == "latest":
         candidates = [
+            root / "scripts" / "verify_cortex_v12.py",
             root / "scripts" / "verify_cortex_v11.py",
             root / "scripts" / "verify_cortex_v10.py",
             root / "scripts" / "verify_cortex_v9.py",
