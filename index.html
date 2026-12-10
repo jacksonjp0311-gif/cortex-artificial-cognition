@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v4.0.0 · Universal Glass-Box AI Observatory &amp; Forge</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=4.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=4.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=4.0.0" />
+  <title>CORTEX — Artificial Cognition v5.0.0 · From Glass Box to Scalpel</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=5.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=5.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=5.0.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v4.0</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v5.0</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -486,6 +486,35 @@
     <div class="two-col">
       <div class="panel">
         <div class="panel-header">
+          <span class="panel-title">⚡ v5.0 ICML 2025 MIB Causal Circuit Localization (Qwen2.5-0.5B · 360 Nodes)</span>
+          <span class="badge-pass" id="v5-mib-meta">LOADING...</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="v5-mib-table">
+            <thead><tr><th>Task · Localization Method</th><th>CPR ↑</th><th>CMD ↓</th><th>F@5% (18N)</th><th>F@10% (36N)</th><th>Time</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="v5-mib-topnodes" style="padding:8px 10px;font-size:11px;color:var(--text-soft);border-top:1px solid var(--border);font-family:var(--mono);"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">⚡ v5.0 Glass Box to Scalpel · 5-Arm Surgical LoRA (Plasticity vs. Forgetting)</span>
+          <span class="badge-pass" id="v5-clora-meta">LOADING...</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="v5-circuit-lora-table">
+            <thead><tr><th>Arm (Matched 270,336 Params)</th><th>Layers</th><th>Sealed Target</th><th>Retention (30)</th><th>KL Drift (b)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header">
           <span class="panel-title">v4.0 Canonical Public Benchmarks at Scale (N=500 · Official HF)</span>
           <span class="badge-pass" id="v4-pub-meta">LOADING...</span>
         </div>
@@ -499,12 +528,12 @@
 
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title">v4.0 Larger Local Student · Qwen2.5-1.5B-Instruct (GSM8K-50)</span>
+          <span class="panel-title">v4.0 Larger Local Student · Qwen2.5-1.5B-Instruct (GSM8K)</span>
           <span class="badge-pass" id="v4-15b-meta">LOADING...</span>
         </div>
         <div class="table-wrap">
           <table class="data-table" id="v4-lora-15b-table">
-            <thead><tr><th>1.54B Student Variant (50 Unseen GSM8K)</th><th>Layers</th><th>Params</th><th>Accuracy</th><th>Rescued / Reg</th></tr></thead>
+            <thead><tr><th>1.54B Student Variant (Unseen GSM8K)</th><th>Layers</th><th>Params</th><th>Accuracy</th><th>Rescued / Reg</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -1045,7 +1074,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=4.0.0"></script>
-  <script src="js/cortex-ac.js?v=4.0.0"></script>
+  <script src="js/cortex-brain-panel.js?v=5.0.0"></script>
+  <script src="js/cortex-ac.js?v=5.0.0"></script>
 </body>
 </html>
