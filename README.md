@@ -7,16 +7,17 @@
 <p align="center">
   <strong>A Human-First 3D Glass-Box AI Harness &amp; Local Mechanistic Interpretability Lab</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 White Paper: From Glass Box to Scalpel (v5.0.0)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="LETTER_FROM_BLACK_BOX_TO_GLASS_BOX.md">Markdown Letter</a> &nbsp;&middot;&nbsp;
-  <a href="evidence/FROM_GLASS_BOX_TO_SCALPEL_v5.md">Markdown Paper</a>
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 White Paper: From Glass Box to Scalpel (v10.0.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/cortex_glass_box_to_scalpel.tex">arXiv LaTeX Preprint</a> &nbsp;&middot;&nbsp;
+  <a href="evidence/FROM_GLASS_BOX_TO_SCALPEL_v10.md">Markdown Paper</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v8.0.0%20Cross--Family%20Neuralese-2ecae8?style=for-the-badge" alt="Version v8.0.0" />
-  <img src="https://img.shields.io/badge/Dark%20Memory%20Llama%E2%86%92Qwen-64.3%25%20%2818%2F28%29%20PASS-3cd48a?style=for-the-badge" alt="Cross-Family Dark Memory PASS" />
-  <img src="https://img.shields.io/badge/Circuit%20Weight%20Attn-104%20Scalars%20%C2%B7%2016.3x%20KL%20%E2%86%93-d96b27?style=for-the-badge" alt="Circuit Weight Attention PASS" />
+  <img src="https://img.shields.io/badge/version-v10.0.0%20Open%20Standard-2ecae8?style=for-the-badge" alt="Version v10.0.0" />
+  <img src="https://img.shields.io/badge/LRCP%20KL%20Shield-4.93x%20Lower%20%C2%B7%20PASS-3cd48a?style=for-the-badge" alt="LRCP KL Shield PASS" />
+  <img src="https://img.shields.io/badge/Dark%20Memory%20Llama%E2%86%92Qwen-64.3%25%20%2818%2F28%29%20PASS-2563eb?style=for-the-badge" alt="Cross-Family Dark Memory PASS" />
+  <img src="https://img.shields.io/badge/Forgetting%20Law-211.5x%20Subspace%20Amp-d96b27?style=for-the-badge" alt="211.5x Subspace Amplification" />
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--SA%204.0-6b7c93?style=for-the-badge" alt="License" />
 </p>
 
@@ -39,6 +40,34 @@
 | **2. 4D Thought-Cinema (`▶ 4D Cinema`)** | Click **`▶ 4D Cinema`** in the 3D dock to play 12 cumulative token-prefix frames × 40 real Qwen4 layers (`480` verified tensors) for `"37 x 19 = 703"`. | Watch Qwen4's `C1` arithmetic energy surge specifically at `" ="` (`138.6 → 179.8`), drop right after `" 703"`, and re-surge on partial products (`170.5`, `178.0`) as the floating 3D Logit Lens updates live. |
 | **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
 | **4. Probing Lab &amp; Custom `Capture 40L`** | Open **`Probing Lab`** or click **`Capture 40L`** on your own prompt. | Explore the **Cross-Architecture Rosetta Stone** (`Qwen4 ↔ Qwen3.6`, `N=120`), **`L25 → L39` Cross-Channel Handoff**, **Out-of-Fold Calibration Steering**, or hot-load 40 real `float32` layers for any custom prompt. |
+
+---
+
+## `v9.0 → v10.0` — Quantitative Forgetting Phase Law (`211.5×`), LRCP Nullspace Projection (`4.93×` KL ↓ on `1.5B` GSM8K-100), `cortex-lab` CLI SDK &amp; arXiv Preprint
+
+> **arXiv-Ready LaTeX Preprint:** [paper/cortex_glass_box_to_scalpel.tex](paper/cortex_glass_box_to_scalpel.tex) · **Full Technical Summary:** [evidence/FROM_GLASS_BOX_TO_SCALPEL_v10.md](evidence/FROM_GLASS_BOX_TO_SCALPEL_v10.md) · **Governance:** [CONTRIBUTING.md](CONTRIBUTING.md) · [MODEL_CARD.md](MODEL_CARD.md) · [ETHICS_AND_DUAL_USE.md](ETHICS_AND_DUAL_USE.md)  
+> **Zero-Dependency CLI Quickstart:** `pip install -e . && cortex info && cortex verify`
+
+### 1. 2D Catastrophic Forgetting Phase-Transition Diagram ([forgetting_phase_v9.json](data/forgetting_phase_v9.json))
+Sweeping `96` perturbation states (`8` log-spaced Frobenius radii × `3` depth bands × `Attention`/`MLP` × real task LoRA `ΔW` vs. matched-norm isotropic random noise on `Qwen2.5-0.5B`) uncovered two sharp mechanistic laws:
+- **Structured Subspace Amplification (`68.6×–211.5×`):** Real gradient-trained LoRA updates collide directly with the active factual residual manifold, inducing up to **`211.5×` MORE unrelated KL forgetting** than isotropic random matrices of identical Frobenius norm (following Fisher quadratic scaling `β = 1.87` vs. `2.00` theory).
+- **Mid-MLP Factual Bottleneck:** `Mid-MLP (L08–L15)` is the sharpest factual bottleneck (`r(KL=1b) = 2.48`), whereas `Late-Attn (L16–L23)` is **`1.94×`** wider to `KL=1b` and **`3.21×`** more resistant to `50%` retention collapse (`17.33` vs. `5.40` Early-Attn).
+
+<p align="center">
+  <img src="docs/assets/forgetting_phase_v9.svg" alt="CORTEX v9.0 2D Catastrophic Forgetting Phase-Transition Diagram" width="96%" />
+</p>
+
+### 2. True LRCP Nullspace Projection + `168`-Scalar `±α` Scaled to `Qwen2.5-1.5B` on Official GSM8K-100 ([lrcp_gsm8k_v9.json](data/lrcp_gsm8k_v9.json))
+Projecting `lora_A` strictly orthogonal to the top `32–48` disjoint general-knowledge factual-recall input directions (`A ← A(I − U_k U_kᵀ)`, anchor leak `< 10⁻⁷`, captured in `3.5s`) directly neutralized the `211.5×` subspace collision at `3×` larger model scale:
+
+| Matched `Qwen2.5-1.5B` Arm (`L14–L27` Attn+MLP · `2.90M` Params) | Official `GSM8K-100` | `+Resc / -Reg` | Retention (`N=30`) | **Unrelated KL (bits ↓)** |
+| --- | :---: | :---: | :---: | :---: |
+| Untrained Base `Qwen2.5-1.5B-Instruct` | `47.0%` (`47/100`) | `+0 / -0` | `90.0%` (`27/30`) | `0.00000 b` |
+| Unprojected DPO Control (No LRCP, `‖ΔW‖=1.38`) | `43.0%` (`43/100`) | `+14 / -18` | `90.0%` (`27/30`) | `0.01642 b` |
+| **⚡ LRCP Nullspace-Projected DPO (`‖ΔW‖=1.38`)** | **`48.0%` (`48/100`)** | **`+16 / -15` (`+1`)** | `90.0%` (`27/30`) | **`0.00333 b` (`4.93× ↓`, `PASS`)** |
+| LRCP + `168`-Scalar `±α` Folded (`leak 2e-8`, `prob Δ 0.00053`) | `44.0%` (`44/100`) | `+15 / -18` | **`93.3%` (`28/30`)** | **`0.00366 b`** |
+
+- **Two Failure Modes Cleanly Separated:** LRCP solves **cross-domain factual forgetting** in weight space (`4.93×` lower KL, `90%–93.3%` retention, nullspace closure under `±α` folding, spontaneous `1.62×` higher MLP gating), while greedy CoT trajectory variance (`+16/-15`, honest `HOLD` on `≤ 1` reg) explains why CORTEX pairs LRCP with verifier-gated inference (`v4.0`).
 
 ---
 

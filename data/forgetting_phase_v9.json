@@ -1,0 +1,1191 @@
+{
+  "schema_version": "cortex_forgetting_phase_v9",
+  "timestamp_utc": "2026-12-10T16:32:40.036178+00:00",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "donor_source": "data/forge_models/v6_donors/donor_hard_math/adapter_model.safetensors",
+  "n_probes": 30,
+  "radii_frob": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0
+  ],
+  "runtime_sec": 89.86,
+  "baseline": {
+    "kl_bits": 0.0,
+    "top1_acc": 0.9,
+    "hits": 27,
+    "n": 30,
+    "mean_gold_prob": 0.73167
+  },
+  "curves": {
+    "structured_donor": {
+      "early_attention": {
+        "band": "early",
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "module_group": "attention",
+        "band_base_weight_frob": 84.086,
+        "raw_donor_frob": 0.2775,
+        "r_crit_kl_025": 2.4322,
+        "r_crit_kl_10": 4.1479,
+        "rel_r_crit_kl_10": 0.0493,
+        "r_crit_ret_50pct": 5.3958,
+        "fisher_power_beta": 1.716,
+        "points": [
+          {
+            "kl_bits": 0.00495,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73315,
+            "radius_frob": 0.25,
+            "rel_radius": 0.00297
+          },
+          {
+            "kl_bits": 0.0104,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.72616,
+            "radius_frob": 0.5,
+            "rel_radius": 0.00595
+          },
+          {
+            "kl_bits": 0.02429,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.72484,
+            "radius_frob": 1.0,
+            "rel_radius": 0.01189
+          },
+          {
+            "kl_bits": 0.08092,
+            "top1_acc": 0.8333,
+            "hits": 25,
+            "n": 30,
+            "mean_gold_prob": 0.72096,
+            "radius_frob": 2.0,
+            "rel_radius": 0.02379
+          },
+          {
+            "kl_bits": 0.67991,
+            "top1_acc": 0.7667,
+            "hits": 23,
+            "n": 30,
+            "mean_gold_prob": 0.60835,
+            "radius_frob": 4.0,
+            "rel_radius": 0.04757
+          },
+          {
+            "kl_bits": 6.78929,
+            "top1_acc": 0.0333,
+            "hits": 1,
+            "n": 30,
+            "mean_gold_prob": 0.04358,
+            "radius_frob": 8.0,
+            "rel_radius": 0.09514
+          },
+          {
+            "kl_bits": 13.13786,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "n": 30,
+            "mean_gold_prob": 0.00048,
+            "radius_frob": 16.0,
+            "rel_radius": 0.19028
+          },
+          {
+            "kl_bits": 16.59671,
+            "top1_acc": 0.0333,
+            "hits": 1,
+            "n": 30,
+            "mean_gold_prob": 0.00032,
+            "radius_frob": 32.0,
+            "rel_radius": 0.38057
+          }
+        ]
+      },
+      "early_mlp": {
+        "band": "early",
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "module_group": "mlp",
+        "band_base_weight_frob": 169.996,
+        "raw_donor_frob": 0.6997,
+        "r_crit_kl_025": 2.3903,
+        "r_crit_kl_10": 4.3655,
+        "rel_r_crit_kl_10": 0.0257,
+        "r_crit_ret_50pct": 8.3147,
+        "fisher_power_beta": 1.939,
+        "points": [
+          {
+            "kl_bits": 0.00309,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.72772,
+            "radius_frob": 0.25,
+            "rel_radius": 0.00147
+          },
+          {
+            "kl_bits": 0.00696,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.72617,
+            "radius_frob": 0.5,
+            "rel_radius": 0.00294
+          },
+          {
+            "kl_bits": 0.01509,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.72635,
+            "radius_frob": 1.0,
+            "rel_radius": 0.00588
+          },
+          {
+            "kl_bits": 0.08955,
+            "top1_acc": 0.8333,
+            "hits": 25,
+            "n": 30,
+            "mean_gold_prob": 0.7172,
+            "radius_frob": 2.0,
+            "rel_radius": 0.01176
+          },
+          {
+            "kl_bits": 0.71336,
+            "top1_acc": 0.7667,
+            "hits": 23,
+            "n": 30,
+            "mean_gold_prob": 0.664,
+            "radius_frob": 4.0,
+            "rel_radius": 0.02353
+          },
+          {
+            "kl_bits": 2.98575,
+            "top1_acc": 0.4667,
+            "hits": 14,
+            "n": 30,
+            "mean_gold_prob": 0.42889,
+            "radius_frob": 8.0,
+            "rel_radius": 0.04706
+          },
+          {
+            "kl_bits": 6.35331,
+            "top1_acc": 0.1667,
+            "hits": 5,
+            "n": 30,
+            "mean_gold_prob": 0.12006,
+            "radius_frob": 16.0,
+            "rel_radius": 0.09412
+          },
+          {
+            "kl_bits": 24.43244,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "n": 30,
+            "mean_gold_prob": 0.0,
+            "radius_frob": 32.0,
+            "rel_radius": 0.18824
+          }
+        ]
+      },
+      "mid_attention": {
+        "band": "mid",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "module_group": "attention",
+        "band_base_weight_frob": 58.624,
+        "raw_donor_frob": 0.29,
+        "r_crit_kl_025": 1.6514,
+        "r_crit_kl_10": 4.1028,
+        "rel_r_crit_kl_10": 0.07,
+        "r_crit_ret_50pct": 6.5829,
+        "fisher_power_beta": 1.658,
+        "points": [
+          {
+            "kl_bits": 0.00878,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73551,
+            "radius_frob": 0.25,
+            "rel_radius": 0.00426
+          },
+          {
+            "kl_bits": 0.02872,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73578,
+            "radius_frob": 0.5,
+            "rel_radius": 0.00853
+          },
+          {
+            "kl_bits": 0.09352,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.73779,
+            "radius_frob": 1.0,
+            "rel_radius": 0.01706
+          },
+          {
+            "kl_bits": 0.30974,
+            "top1_acc": 0.8,
+            "hits": 24,
+            "n": 30,
+            "mean_gold_prob": 0.74139,
+            "radius_frob": 2.0,
+            "rel_radius": 0.03412
+          },
+          {
+            "kl_bits": 0.83651,
+            "top1_acc": 0.8333,
+            "hits": 25,
+            "n": 30,
+            "mean_gold_prob": 0.74678,
+            "radius_frob": 4.0,
+            "rel_radius": 0.06823
+          },
+          {
+            "kl_bits": 5.30157,
+            "top1_acc": 0.3,
+            "hits": 9,
+            "n": 30,
+            "mean_gold_prob": 0.31175,
+            "radius_frob": 8.0,
+            "rel_radius": 0.13646
+          },
+          {
+            "kl_bits": 14.02797,
+            "top1_acc": 0.0333,
+            "hits": 1,
+            "n": 30,
+            "mean_gold_prob": 0.03495,
+            "radius_frob": 16.0,
+            "rel_radius": 0.27293
+          },
+          {
+            "kl_bits": 18.53287,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "n": 30,
+            "mean_gold_prob": 0.00105,
+            "radius_frob": 32.0,
+            "rel_radius": 0.54585
+          }
+        ]
+      },
+      "mid_mlp": {
+        "band": "mid",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "module_group": "mlp",
+        "band_base_weight_frob": 161.147,
+        "raw_donor_frob": 0.7046,
+        "r_crit_kl_025": 1.188,
+        "r_crit_kl_10": 2.4795,
+        "rel_r_crit_kl_10": 0.0154,
+        "r_crit_ret_50pct": 5.907,
+        "fisher_power_beta": 1.95,
+        "points": [
+          {
+            "kl_bits": 0.00926,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.73182,
+            "radius_frob": 0.25,
+            "rel_radius": 0.00155
+          },
+          {
+            "kl_bits": 0.03957,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.73082,
+            "radius_frob": 0.5,
+            "rel_radius": 0.0031
+          },
+          {
+            "kl_bits": 0.15765,
+            "top1_acc": 0.8333,
+            "hits": 25,
+            "n": 30,
+            "mean_gold_prob": 0.71916,
+            "radius_frob": 1.0,
+            "rel_radius": 0.00621
+          },
+          {
+            "kl_bits": 0.52924,
+            "top1_acc": 0.7667,
+            "hits": 23,
+            "n": 30,
+            "mean_gold_prob": 0.6849,
+            "radius_frob": 2.0,
+            "rel_radius": 0.01241
+          },
+          {
+            "kl_bits": 2.04762,
+            "top1_acc": 0.6,
+            "hits": 18,
+            "n": 30,
+            "mean_gold_prob": 0.5644,
+            "radius_frob": 4.0,
+            "rel_radius": 0.02482
+          },
+          {
+            "kl_bits": 6.81659,
+            "top1_acc": 0.3333,
+            "hits": 10,
+            "n": 30,
+            "mean_gold_prob": 0.2976,
+            "radius_frob": 8.0,
+            "rel_radius": 0.04964
+          },
+          {
+            "kl_bits": 15.51545,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "n": 30,
+            "mean_gold_prob": 0.00719,
+            "radius_frob": 16.0,
+            "rel_radius": 0.09929
+          },
+          {
+            "kl_bits": 27.30394,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "n": 30,
+            "mean_gold_prob": 1e-05,
+            "radius_frob": 32.0,
+            "rel_radius": 0.19858
+          }
+        ]
+      },
+      "late_attention": {
+        "band": "late",
+        "layers": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "module_group": "attention",
+        "band_base_weight_frob": 60.397,
+        "raw_donor_frob": 0.3054,
+        "r_crit_kl_025": 4.1144,
+        "r_crit_kl_10": 8.0298,
+        "rel_r_crit_kl_10": 0.133,
+        "r_crit_ret_50pct": 17.3323,
+        "fisher_power_beta": 1.854,
+        "points": [
+          {
+            "kl_bits": 0.0016,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73279,
+            "radius_frob": 0.25,
+            "rel_radius": 0.00414
+          },
+          {
+            "kl_bits": 0.00458,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73894,
+            "radius_frob": 0.5,
+            "rel_radius": 0.00828
+          },
+          {
+            "kl_bits": 0.01388,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.7413,
+            "radius_frob": 1.0,
+            "rel_radius": 0.01656
+          },
+          {
+            "kl_bits": 0.04934,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.74054,
+            "radius_frob": 2.0,
+            "rel_radius": 0.03311
+          },
+          {
+            "kl_bits": 0.21896,
+            "top1_acc": 0.8,
+            "hits": 24,
+            "n": 30,
+            "mean_gold_prob": 0.72163,
+            "radius_frob": 4.0,
+            "rel_radius": 0.06623
+          },
+          {
+            "kl_bits": 0.98209,
+            "top1_acc": 0.7333,
+            "hits": 22,
+            "n": 30,
+            "mean_gold_prob": 0.63918,
+            "radius_frob": 8.0,
+            "rel_radius": 0.13246
+          },
+          {
+            "kl_bits": 4.32127,
+            "top1_acc": 0.5,
+            "hits": 15,
+            "n": 30,
+            "mean_gold_prob": 0.36679,
+            "radius_frob": 16.0,
+            "rel_radius": 0.26492
+          },
+          {
+            "kl_bits": 16.77494,
+            "top1_acc": 0.0667,
+            "hits": 2,
+            "n": 30,
+            "mean_gold_prob": 0.0516,
+            "radius_frob": 32.0,
+            "rel_radius": 0.52983
+          }
+        ]
+      },
+      "late_mlp": {
+        "band": "late",
+        "layers": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "module_group": "mlp",
+        "band_base_weight_frob": 166.801,
+        "raw_donor_frob": 0.6735,
+        "r_crit_kl_025": 2.1031,
+        "r_crit_kl_10": 4.6347,
+        "rel_r_crit_kl_10": 0.0278,
+        "r_crit_ret_50pct": 8.8766,
+        "fisher_power_beta": 2.11,
+        "points": [
+          {
+            "kl_bits": 0.00219,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73477,
+            "radius_frob": 0.25,
+            "rel_radius": 0.0015
+          },
+          {
+            "kl_bits": 0.00851,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.74097,
+            "radius_frob": 0.5,
+            "rel_radius": 0.003
+          },
+          {
+            "kl_bits": 0.04211,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.74463,
+            "radius_frob": 1.0,
+            "rel_radius": 0.006
+          },
+          {
+            "kl_bits": 0.21892,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.74173,
+            "radius_frob": 2.0,
+            "rel_radius": 0.01199
+          },
+          {
+            "kl_bits": 0.64734,
+            "top1_acc": 0.8333,
+            "hits": 25,
+            "n": 30,
+            "mean_gold_prob": 0.68129,
+            "radius_frob": 4.0,
+            "rel_radius": 0.02398
+          },
+          {
+            "kl_bits": 2.30714,
+            "top1_acc": 0.5,
+            "hits": 15,
+            "n": 30,
+            "mean_gold_prob": 0.42176,
+            "radius_frob": 8.0,
+            "rel_radius": 0.04796
+          },
+          {
+            "kl_bits": 15.03588,
+            "top1_acc": 0.1667,
+            "hits": 5,
+            "n": 30,
+            "mean_gold_prob": 0.12302,
+            "radius_frob": 16.0,
+            "rel_radius": 0.09592
+          },
+          {
+            "kl_bits": 46.00238,
+            "top1_acc": 0.1,
+            "hits": 3,
+            "n": 30,
+            "mean_gold_prob": 0.1,
+            "radius_frob": 32.0,
+            "rel_radius": 0.19185
+          }
+        ]
+      }
+    },
+    "isotropic_random": {
+      "early_attention": {
+        "band": "early",
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "module_group": "attention",
+        "band_base_weight_frob": 84.086,
+        "raw_donor_frob": 0.2775,
+        "r_crit_kl_025": 8.0278,
+        "r_crit_kl_10": 8.2768,
+        "rel_r_crit_kl_10": 0.0984,
+        "r_crit_ret_50pct": 11.1641,
+        "fisher_power_beta": 1.198,
+        "points": [
+          {
+            "kl_bits": 0.00377,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73067,
+            "radius_frob": 0.25,
+            "rel_radius": 0.00297
+          },
+          {
+            "kl_bits": 0.00321,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73223,
+            "radius_frob": 0.5,
+            "rel_radius": 0.00595
+          },
+          {
+            "kl_bits": 0.0065,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73542,
+            "radius_frob": 1.0,
+            "rel_radius": 0.01189
+          },
+          {
+            "kl_bits": 0.01784,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.72844,
+            "radius_frob": 2.0,
+            "rel_radius": 0.02379
+          },
+          {
+            "kl_bits": 0.0681,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.72978,
+            "radius_frob": 4.0,
+            "rel_radius": 0.04757
+          },
+          {
+            "kl_bits": 0.16468,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.69516,
+            "radius_frob": 8.0,
+            "rel_radius": 0.09514
+          },
+          {
+            "kl_bits": 17.18535,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "n": 30,
+            "mean_gold_prob": 0.00023,
+            "radius_frob": 16.0,
+            "rel_radius": 0.19028
+          },
+          {
+            "kl_bits": 15.04085,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "n": 30,
+            "mean_gold_prob": 0.00018,
+            "radius_frob": 32.0,
+            "rel_radius": 0.38057
+          }
+        ]
+      },
+      "early_mlp": {
+        "band": "early",
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "module_group": "mlp",
+        "band_base_weight_frob": 169.996,
+        "raw_donor_frob": 0.6997,
+        "r_crit_kl_025": null,
+        "r_crit_kl_10": null,
+        "rel_r_crit_kl_10": null,
+        "r_crit_ret_50pct": null,
+        "fisher_power_beta": 0.901,
+        "points": [
+          {
+            "kl_bits": 0.00438,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73122,
+            "radius_frob": 0.25,
+            "rel_radius": 0.00147
+          },
+          {
+            "kl_bits": 0.00221,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73502,
+            "radius_frob": 0.5,
+            "rel_radius": 0.00294
+          },
+          {
+            "kl_bits": 0.00292,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73098,
+            "radius_frob": 1.0,
+            "rel_radius": 0.00588
+          },
+          {
+            "kl_bits": 0.00343,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73178,
+            "radius_frob": 2.0,
+            "rel_radius": 0.01176
+          },
+          {
+            "kl_bits": 0.00593,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.72871,
+            "radius_frob": 4.0,
+            "rel_radius": 0.02353
+          },
+          {
+            "kl_bits": 0.02623,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.72773,
+            "radius_frob": 8.0,
+            "rel_radius": 0.04706
+          },
+          {
+            "kl_bits": 0.0773,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.71346,
+            "radius_frob": 16.0,
+            "rel_radius": 0.09412
+          },
+          {
+            "kl_bits": 0.22502,
+            "top1_acc": 0.6667,
+            "hits": 20,
+            "n": 30,
+            "mean_gold_prob": 0.6586,
+            "radius_frob": 32.0,
+            "rel_radius": 0.18824
+          }
+        ]
+      },
+      "mid_attention": {
+        "band": "mid",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "module_group": "attention",
+        "band_base_weight_frob": 58.624,
+        "raw_donor_frob": 0.29,
+        "r_crit_kl_025": 4.3755,
+        "r_crit_kl_10": 8.4234,
+        "rel_r_crit_kl_10": 0.1437,
+        "r_crit_ret_50pct": 12.2747,
+        "fisher_power_beta": 1.589,
+        "points": [
+          {
+            "kl_bits": 0.00316,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73159,
+            "radius_frob": 0.25,
+            "rel_radius": 0.00426
+          },
+          {
+            "kl_bits": 0.00625,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.7308,
+            "radius_frob": 0.5,
+            "rel_radius": 0.00853
+          },
+          {
+            "kl_bits": 0.01351,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73486,
+            "radius_frob": 1.0,
+            "rel_radius": 0.01706
+          },
+          {
+            "kl_bits": 0.03775,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.72778,
+            "radius_frob": 2.0,
+            "rel_radius": 0.03412
+          },
+          {
+            "kl_bits": 0.16915,
+            "top1_acc": 0.8333,
+            "hits": 25,
+            "n": 30,
+            "mean_gold_prob": 0.69379,
+            "radius_frob": 4.0,
+            "rel_radius": 0.06823
+          },
+          {
+            "kl_bits": 0.79377,
+            "top1_acc": 0.8,
+            "hits": 24,
+            "n": 30,
+            "mean_gold_prob": 0.60096,
+            "radius_frob": 8.0,
+            "rel_radius": 0.13646
+          },
+          {
+            "kl_bits": 3.56549,
+            "top1_acc": 0.2333,
+            "hits": 7,
+            "n": 30,
+            "mean_gold_prob": 0.2152,
+            "radius_frob": 16.0,
+            "rel_radius": 0.27293
+          },
+          {
+            "kl_bits": 19.8086,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "n": 30,
+            "mean_gold_prob": 1e-05,
+            "radius_frob": 32.0,
+            "rel_radius": 0.54585
+          }
+        ]
+      },
+      "mid_mlp": {
+        "band": "mid",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "module_group": "mlp",
+        "band_base_weight_frob": 161.147,
+        "raw_donor_frob": 0.7046,
+        "r_crit_kl_025": 18.2204,
+        "r_crit_kl_10": null,
+        "rel_r_crit_kl_10": null,
+        "r_crit_ret_50pct": null,
+        "fisher_power_beta": 1.133,
+        "points": [
+          {
+            "kl_bits": 0.00259,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73337,
+            "radius_frob": 0.25,
+            "rel_radius": 0.00155
+          },
+          {
+            "kl_bits": 0.00271,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73143,
+            "radius_frob": 0.5,
+            "rel_radius": 0.0031
+          },
+          {
+            "kl_bits": 0.00485,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73092,
+            "radius_frob": 1.0,
+            "rel_radius": 0.00621
+          },
+          {
+            "kl_bits": 0.00631,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.72968,
+            "radius_frob": 2.0,
+            "rel_radius": 0.01241
+          },
+          {
+            "kl_bits": 0.00968,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73058,
+            "radius_frob": 4.0,
+            "rel_radius": 0.02482
+          },
+          {
+            "kl_bits": 0.04056,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.72504,
+            "radius_frob": 8.0,
+            "rel_radius": 0.04964
+          },
+          {
+            "kl_bits": 0.14387,
+            "top1_acc": 0.8333,
+            "hits": 25,
+            "n": 30,
+            "mean_gold_prob": 0.71161,
+            "radius_frob": 16.0,
+            "rel_radius": 0.09929
+          },
+          {
+            "kl_bits": 0.70994,
+            "top1_acc": 0.7,
+            "hits": 21,
+            "n": 30,
+            "mean_gold_prob": 0.61057,
+            "radius_frob": 32.0,
+            "rel_radius": 0.19858
+          }
+        ]
+      },
+      "late_attention": {
+        "band": "late",
+        "layers": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "module_group": "attention",
+        "band_base_weight_frob": 60.397,
+        "raw_donor_frob": 0.3054,
+        "r_crit_kl_025": 10.0868,
+        "r_crit_kl_10": 22.0122,
+        "rel_r_crit_kl_10": 0.3645,
+        "r_crit_ret_50pct": null,
+        "fisher_power_beta": 1.393,
+        "points": [
+          {
+            "kl_bits": 0.00173,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.72954,
+            "radius_frob": 0.25,
+            "rel_radius": 0.00414
+          },
+          {
+            "kl_bits": 0.00239,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73168,
+            "radius_frob": 0.5,
+            "rel_radius": 0.00828
+          },
+          {
+            "kl_bits": 0.00479,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.72966,
+            "radius_frob": 1.0,
+            "rel_radius": 0.01656
+          },
+          {
+            "kl_bits": 0.01255,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.72399,
+            "radius_frob": 2.0,
+            "rel_radius": 0.03311
+          },
+          {
+            "kl_bits": 0.03862,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.71425,
+            "radius_frob": 4.0,
+            "rel_radius": 0.06623
+          },
+          {
+            "kl_bits": 0.13862,
+            "top1_acc": 0.8333,
+            "hits": 25,
+            "n": 30,
+            "mean_gold_prob": 0.68919,
+            "radius_frob": 8.0,
+            "rel_radius": 0.13246
+          },
+          {
+            "kl_bits": 0.4717,
+            "top1_acc": 0.8333,
+            "hits": 25,
+            "n": 30,
+            "mean_gold_prob": 0.62717,
+            "radius_frob": 16.0,
+            "rel_radius": 0.26492
+          },
+          {
+            "kl_bits": 1.6196,
+            "top1_acc": 0.5667,
+            "hits": 17,
+            "n": 30,
+            "mean_gold_prob": 0.43013,
+            "radius_frob": 32.0,
+            "rel_radius": 0.52983
+          }
+        ]
+      },
+      "late_mlp": {
+        "band": "late",
+        "layers": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "module_group": "mlp",
+        "band_base_weight_frob": 166.801,
+        "raw_donor_frob": 0.6735,
+        "r_crit_kl_025": 21.5583,
+        "r_crit_kl_10": null,
+        "rel_r_crit_kl_10": null,
+        "r_crit_ret_50pct": null,
+        "fisher_power_beta": 1.277,
+        "points": [
+          {
+            "kl_bits": 0.00104,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.7335,
+            "radius_frob": 0.25,
+            "rel_radius": 0.0015
+          },
+          {
+            "kl_bits": 0.00145,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73159,
+            "radius_frob": 0.5,
+            "rel_radius": 0.003
+          },
+          {
+            "kl_bits": 0.00166,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73329,
+            "radius_frob": 1.0,
+            "rel_radius": 0.006
+          },
+          {
+            "kl_bits": 0.00318,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.73269,
+            "radius_frob": 2.0,
+            "rel_radius": 0.01199
+          },
+          {
+            "kl_bits": 0.00944,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "n": 30,
+            "mean_gold_prob": 0.72845,
+            "radius_frob": 4.0,
+            "rel_radius": 0.02398
+          },
+          {
+            "kl_bits": 0.03523,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.7248,
+            "radius_frob": 8.0,
+            "rel_radius": 0.04796
+          },
+          {
+            "kl_bits": 0.12005,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "n": 30,
+            "mean_gold_prob": 0.70713,
+            "radius_frob": 16.0,
+            "rel_radius": 0.09592
+          },
+          {
+            "kl_bits": 0.42214,
+            "top1_acc": 0.7667,
+            "hits": 23,
+            "n": 30,
+            "mean_gold_prob": 0.65379,
+            "radius_frob": 32.0,
+            "rel_radius": 0.19185
+          }
+        ]
+      }
+    }
+  },
+  "summary": {
+    "early_attn_r_kl1": 4.1479,
+    "late_attn_r_kl1": 8.0298,
+    "early_mlp_r_kl1": 4.3655,
+    "late_mlp_r_kl1": 4.6347,
+    "attn_late_over_early_ratio": 1.94,
+    "mlp_late_over_early_ratio": 1.06,
+    "mean_fisher_beta": 1.56,
+    "structured_over_random_kl_at_r4": {
+      "early_attention": 9.984,
+      "early_mlp": 120.297,
+      "mid_attention": 4.945,
+      "mid_mlp": 211.531,
+      "late_attention": 5.67,
+      "late_mlp": 68.574
+    },
+    "depth_phase_law_verdict": "HOLD",
+    "fisher_quadratic_law_verdict": "HOLD"
+  },
+  "sha256": "b1933af5a0438929c8c092dff5276e7751c9b4a39ccafc34cc8ba7c7a4cda74c"
+}

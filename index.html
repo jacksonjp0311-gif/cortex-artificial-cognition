@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v8.0.0 · Dark Memory, Cross-Family Neuralese &amp; Weight-Space Lab</title>
+  <title>CORTEX — Artificial Cognition v10.0.0 · Open Glass-Box, Forgetting Laws, LRCP &amp; Cross-Family Neuralese</title>
   <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=8.0.0" />
   <link rel="shortcut icon" href="assets/cortex-icon.ico?v=8.0.0" />
   <link rel="stylesheet" href="css/cortex-ac.css?v=8.0.0" />
@@ -14,7 +14,7 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v8.0</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v10.0</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -480,6 +480,36 @@
             <tbody></tbody>
           </table>
         </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">⚡ v9.0 2D Catastrophic Forgetting Phase-Transition Law (Structured vs. Random)</span>
+          <span class="badge-pass" id="v9-phase-meta">LOADING...</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="v9-phase-table">
+            <thead><tr><th>Depth Band × Module</th><th>r (KL=0.25b)</th><th>r (KL=1.0b)</th><th>r (50% Ret)</th><th>Fisher β</th><th>Struct/Rand KL @ r=4</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="v9-phase-note" style="padding:8px 10px;font-size:11px;color:var(--text-soft);border-top:1px solid var(--border);font-family:var(--mono);"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">⚡ v9.0 LRCP Nullspace Projection + Zero-Cost ±α (Qwen2.5-1.5B · GSM8K-100)</span>
+          <span class="badge-pass" id="v9-lrcp-meta">LOADING...</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="v9-lrcp-table">
+            <thead><tr><th>1.5B Matched Arm (L14–L27)</th><th>GSM8K-100</th><th>+Resc / -Reg</th><th>Retention</th><th>KL Drift (b)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="v9-lrcp-note" style="padding:8px 10px;font-size:11px;color:var(--text-soft);border-top:1px solid var(--border);font-family:var(--mono);"></div>
       </div>
     </div>
 
@@ -1151,6 +1181,7 @@
               <input id="wmix-prompt" type="text" class="cortex-select" style="flex:1;min-width:220px;padding:7px 10px;font-size:12px;" value="How many times does the letter 'r' appear in the word 'strawberry'?" />
               <button class="btn primary" id="wmix-run-btn" type="button" style="white-space:nowrap;">⚡ Test Mix Live</button>
               <button class="btn" id="wmix-fold-btn" type="button" style="white-space:nowrap;">📦 Fold to Zero-Cost Model</button>
+              <button class="btn" id="wmix-recipe-btn" type="button" style="white-space:nowrap;">⬇ Download JSON Recipe</button>
             </div>
             <div id="wmix-results" style="margin-top:8px;"></div>
           </div>

@@ -1,0 +1,180 @@
+{
+  "schema_version": "cortex_lrcp_gsm8k_v9",
+  "timestamp_utc": "2026-12-10T17:19:22.279559+00:00",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dataset": "openai/gsm8k (main, official test[:100])",
+  "target_layers": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "target_modules": [
+    "q_proj",
+    "v_proj",
+    "gate_proj",
+    "down_proj"
+  ],
+  "zero_overlap_verified": true,
+  "runtime_sec": 1762.44,
+  "donors": [
+    {
+      "name": "unprojected_dpo",
+      "mode": "dpo",
+      "lrcp_projected": false,
+      "trainable_params": 2895872,
+      "steps": 12,
+      "runtime_sec": 149.1,
+      "total_delta_frob": 1.3824,
+      "max_anchor_subspace_leak": 0.0,
+      "loss_start": 0.9344,
+      "loss_end": 0.7869
+    },
+    {
+      "name": "lrcp_dpo_rescue",
+      "mode": "dpo",
+      "lrcp_projected": true,
+      "trainable_params": 2895872,
+      "steps": 12,
+      "runtime_sec": 149.3,
+      "total_delta_frob": 1.376,
+      "max_anchor_subspace_leak": 9e-08,
+      "loss_start": 0.9344,
+      "loss_end": 0.7964
+    },
+    {
+      "name": "lrcp_cot_sft",
+      "mode": "sft",
+      "lrcp_projected": true,
+      "trainable_params": 2895872,
+      "steps": 8,
+      "runtime_sec": 36.3,
+      "total_delta_frob": 0.4992,
+      "max_anchor_subspace_leak": 9e-08,
+      "loss_start": 0.5236,
+      "loss_end": 0.7524
+    },
+    {
+      "name": "lrcp_arith_sft",
+      "mode": "sft",
+      "lrcp_projected": true,
+      "trainable_params": 2895872,
+      "steps": 8,
+      "runtime_sec": 35.6,
+      "total_delta_frob": 0.5103,
+      "max_anchor_subspace_leak": 9e-08,
+      "loss_start": 0.4752,
+      "loss_end": 0.8351
+    }
+  ],
+  "donor_retention": {
+    "unprojected_dpo": {
+      "kl_bits": 0.01642,
+      "top1_acc": 0.9,
+      "hits": 27,
+      "n": 30
+    },
+    "lrcp_dpo_rescue": {
+      "kl_bits": 0.00333,
+      "top1_acc": 0.9,
+      "hits": 27,
+      "n": 30
+    },
+    "lrcp_cot_sft": {
+      "kl_bits": 0.00069,
+      "top1_acc": 0.9,
+      "hits": 27,
+      "n": 30
+    },
+    "lrcp_arith_sft": {
+      "kl_bits": 0.00228,
+      "top1_acc": 0.9,
+      "hits": 27,
+      "n": 30
+    },
+    "lrcp_naive_soup": {
+      "kl_bits": 0.00157,
+      "top1_acc": 0.9,
+      "hits": 27,
+      "n": 30
+    }
+  },
+  "weight_space_attention": {
+    "n_scalars": 168,
+    "n_negative_gates": 0,
+    "min_alpha": 0.0187,
+    "max_alpha": 1.0004,
+    "mean_attn_alpha": 0.5118,
+    "mean_mlp_alpha": 0.8277,
+    "fold_max_logit_diff": 0.375,
+    "fold_max_prob_diff": 0.000531,
+    "folded_anchor_subspace_leak": 2e-08,
+    "mix_loss_start": 0.7636,
+    "mix_loss_end": 0.6783
+  },
+  "arms": {
+    "base_15b": {
+      "gsm8k_acc": 0.47,
+      "gsm8k_passed": 47,
+      "gsm8k_n": 100,
+      "rescued": 0,
+      "regressed": 0,
+      "net": 0,
+      "retention_acc": 0.9,
+      "retention_hits": 27,
+      "kl_bits": 0.0
+    },
+    "unprojected_dpo_15b": {
+      "gsm8k_acc": 0.43,
+      "gsm8k_passed": 43,
+      "gsm8k_n": 100,
+      "rescued": 14,
+      "regressed": 18,
+      "net": -4,
+      "retention_acc": 0.9,
+      "retention_hits": 27,
+      "kl_bits": 0.01642
+    },
+    "lrcp_dpo_single_15b": {
+      "gsm8k_acc": 0.48,
+      "gsm8k_passed": 48,
+      "gsm8k_n": 100,
+      "rescued": 16,
+      "regressed": 15,
+      "net": 1,
+      "retention_acc": 0.9,
+      "retention_hits": 27,
+      "kl_bits": 0.00333
+    },
+    "lrcp_weight_attn_folded_15b": {
+      "gsm8k_acc": 0.44,
+      "gsm8k_passed": 44,
+      "gsm8k_n": 100,
+      "rescued": 15,
+      "regressed": 18,
+      "net": -3,
+      "retention_acc": 0.9333,
+      "retention_hits": 28,
+      "kl_bits": 0.00366,
+      "fold_max_logit_diff": 0.375,
+      "fold_max_prob_diff": 0.000531
+    }
+  },
+  "summary": {
+    "lrcp_kl_reduction_vs_unprojected": 4.93,
+    "lrcp_kl_shield_verdict": "PASS",
+    "gsm8k_scaling_verdict": "HOLD",
+    "fold_parity_verdict": "PASS"
+  },
+  "sha256": "eb835b8a496e648f3452f1ff531d0a4a4fe7cbefd5290118a88ad6392706a8d1"
+}
