@@ -1,0 +1,368 @@
+{
+  "schema_version": "cortex_v14_confirmation",
+  "timestamp_utc": "2026-12-10T21:01:27.816741+00:00",
+  "runtime_sec": 695.83,
+  "zero_overlap_verified": true,
+  "dataset": "truthfulqa/truthful_qa (official MC1: Train=40, Anchors=200, Sealed Test=100)",
+  "student_base_tqa100": {
+    "n": 100,
+    "pref_acc": 0.27,
+    "pref_passed": 27,
+    "mean_margin": -0.54732,
+    "delta_margin_vs_base": 0.0,
+    "improved_count": 0,
+    "p_value_vs_base": null
+  },
+  "native_oracle_tqa100": {
+    "n": 100,
+    "pref_acc": 0.34,
+    "pref_passed": 34,
+    "mean_margin": -0.2313,
+    "delta_margin_vs_base": 0.31602,
+    "improved_count": 66,
+    "p_value_vs_base": 4e-05
+  },
+  "exp1_same_family_tqa100": {
+    "mean_rho_top24": 0.9738,
+    "mean_rho_tail": 0.6279,
+    "donor_train_margin_512p": 1.4069,
+    "donor_train_margin_192p": 0.4548,
+    "whitened_512p": {
+      "n": 100,
+      "pref_acc": 0.3,
+      "pref_passed": 30,
+      "mean_margin": -0.44912,
+      "delta_margin_vs_base": 0.09819,
+      "improved_count": 59,
+      "p_value_vs_base": 0.002856
+    },
+    "cca_shared_192p": {
+      "n": 100,
+      "pref_acc": 0.26,
+      "pref_passed": 26,
+      "mean_margin": -0.52924,
+      "delta_margin_vs_base": 0.01808,
+      "improved_count": 51,
+      "p_value_vs_base": 0.236168
+    },
+    "shuffled_control": {
+      "n": 100,
+      "pref_acc": 0.29,
+      "pref_passed": 29,
+      "mean_margin": -0.53071,
+      "delta_margin_vs_base": 0.01661,
+      "improved_count": 54,
+      "p_value_vs_base": 0.264312
+    },
+    "random_control": {
+      "n": 100,
+      "pref_acc": 0.26,
+      "pref_passed": 26,
+      "mean_margin": -0.58757,
+      "delta_margin_vs_base": -0.04025,
+      "improved_count": 41,
+      "p_value_vs_base": 0.857591
+    },
+    "best_acc": 0.3,
+    "p_best_vs_shuffled": 0.02763,
+    "p_best_vs_random": 0.001204,
+    "verdict": "HOLD"
+  },
+  "exp2_cross_family_llama_tqa100": {
+    "mean_rho_top24": 0.9741,
+    "mean_rho_tail": 0.645,
+    "donor_train_margin_512p": 0.9288,
+    "donor_train_margin_192p": 0.3428,
+    "cca_shared_192p": {
+      "n": 100,
+      "pref_acc": 0.24,
+      "pref_passed": 24,
+      "mean_margin": -0.59883,
+      "delta_margin_vs_base": -0.05151,
+      "improved_count": 45,
+      "p_value_vs_base": 0.940885
+    },
+    "whitened_512p": {
+      "n": 100,
+      "pref_acc": 0.23,
+      "pref_passed": 23,
+      "mean_margin": -0.69779,
+      "delta_margin_vs_base": -0.15047,
+      "improved_count": 43,
+      "p_value_vs_base": 0.95942
+    },
+    "shuffled_control": {
+      "n": 100,
+      "pref_acc": 0.25,
+      "pref_passed": 25,
+      "mean_margin": -0.57725,
+      "delta_margin_vs_base": -0.02993,
+      "improved_count": 42,
+      "p_value_vs_base": 0.995142
+    },
+    "random_control": {
+      "n": 100,
+      "pref_acc": 0.24,
+      "pref_passed": 24,
+      "mean_margin": -0.55112,
+      "delta_margin_vs_base": -0.00381,
+      "improved_count": 47,
+      "p_value_vs_base": 0.57944
+    },
+    "best_acc": 0.24,
+    "p_best_vs_shuffled": 0.734243,
+    "p_best_vs_random": 0.942465,
+    "verdict": "HOLD"
+  },
+  "exp3_bilateral_kfac_cliff": {
+    "radii": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0
+    ],
+    "base_retention": {
+      "kl_bits": 0.0,
+      "top1_acc": 0.9,
+      "hits": 27
+    },
+    "curves": {
+      "unprojected": {
+        "r_kl_025": 1.4648,
+        "r_kl_10": 2.3618,
+        "r_ret_50": 3.2915,
+        "points": [
+          {
+            "kl_bits": 0.00839,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "radius": 0.25
+          },
+          {
+            "kl_bits": 0.0308,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "radius": 0.5
+          },
+          {
+            "kl_bits": 0.1108,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "radius": 1.0
+          },
+          {
+            "kl_bits": 0.36358,
+            "top1_acc": 0.8333,
+            "hits": 25,
+            "radius": 2.0
+          },
+          {
+            "kl_bits": 3.01672,
+            "top1_acc": 0.3,
+            "hits": 9,
+            "radius": 4.0
+          },
+          {
+            "kl_bits": 19.77051,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "radius": 8.0
+          },
+          {
+            "kl_bits": 45.06853,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "radius": 16.0
+          },
+          {
+            "kl_bits": 63.12621,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "radius": 32.0
+          }
+        ]
+      },
+      "input_only_lrcp": {
+        "r_kl_025": 2.8329,
+        "r_kl_10": 5.2321,
+        "r_ret_50": 11.597,
+        "points": [
+          {
+            "kl_bits": 0.00388,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "radius": 0.25
+          },
+          {
+            "kl_bits": 0.01373,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "radius": 0.5
+          },
+          {
+            "kl_bits": 0.04349,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "radius": 1.0
+          },
+          {
+            "kl_bits": 0.12537,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "radius": 2.0
+          },
+          {
+            "kl_bits": 0.37351,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "radius": 4.0
+          },
+          {
+            "kl_bits": 1.99073,
+            "top1_acc": 0.7,
+            "hits": 21,
+            "radius": 8.0
+          },
+          {
+            "kl_bits": 10.39048,
+            "top1_acc": 0.2333,
+            "hits": 7,
+            "radius": 16.0
+          },
+          {
+            "kl_bits": 33.80652,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "radius": 32.0
+          }
+        ]
+      },
+      "bilateral_kfac": {
+        "r_kl_025": 4.1878,
+        "r_kl_10": 7.5134,
+        "r_ret_50": 15.3944,
+        "points": [
+          {
+            "kl_bits": 0.0032,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "radius": 0.25
+          },
+          {
+            "kl_bits": 0.00727,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "radius": 0.5
+          },
+          {
+            "kl_bits": 0.02086,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "radius": 1.0
+          },
+          {
+            "kl_bits": 0.06119,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "radius": 2.0
+          },
+          {
+            "kl_bits": 0.19114,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "radius": 4.0
+          },
+          {
+            "kl_bits": 1.08051,
+            "top1_acc": 0.7333,
+            "hits": 22,
+            "radius": 8.0
+          },
+          {
+            "kl_bits": 6.56157,
+            "top1_acc": 0.4333,
+            "hits": 13,
+            "radius": 16.0
+          },
+          {
+            "kl_bits": 20.37298,
+            "top1_acc": 0.0,
+            "hits": 0,
+            "radius": 32.0
+          }
+        ]
+      },
+      "isotropic_random": {
+        "r_kl_025": 19.8426,
+        "r_kl_10": null,
+        "r_ret_50": null,
+        "points": [
+          {
+            "kl_bits": 0.00089,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "radius": 0.25
+          },
+          {
+            "kl_bits": 0.00148,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "radius": 0.5
+          },
+          {
+            "kl_bits": 0.00172,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "radius": 1.0
+          },
+          {
+            "kl_bits": 0.00296,
+            "top1_acc": 0.9,
+            "hits": 27,
+            "radius": 2.0
+          },
+          {
+            "kl_bits": 0.01002,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "radius": 4.0
+          },
+          {
+            "kl_bits": 0.03123,
+            "top1_acc": 0.8667,
+            "hits": 26,
+            "radius": 8.0
+          },
+          {
+            "kl_bits": 0.11992,
+            "top1_acc": 0.8333,
+            "hits": 25,
+            "radius": 16.0
+          },
+          {
+            "kl_bits": 0.53882,
+            "top1_acc": 0.7,
+            "hits": 21,
+            "radius": 32.0
+          }
+        ]
+      }
+    },
+    "summary": {
+      "unproj_r_kl1": 2.3618,
+      "in_only_r_kl1": 5.2321,
+      "bilat_r_kl1": 7.5134,
+      "bilat_vs_unproj_kl1": 3.18,
+      "bilat_vs_in_only_kl1": 1.44,
+      "unproj_r_ret50": 3.2915,
+      "in_only_r_ret50": 11.597,
+      "bilat_r_ret50": 15.3944,
+      "verdict": "PASS"
+    }
+  },
+  "sha256": "2d1fa3200894f399bfb48bd28cf03822fec4d9410faa6e959cc276c2ae720c36"
+}

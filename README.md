@@ -7,16 +7,16 @@
 <p align="center">
   <strong>A Human-First 3D Glass-Box AI Harness &amp; Local Mechanistic Interpretability Lab</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 Web White Paper (v12.0.0)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Subspace_Circuit_Duality_v12.pdf"><strong>📕 Official White Paper PDF (v12)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/subspace_circuit_duality_v12.tex">arXiv LaTeX</a>
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 Web White Paper (v14.0.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Subspace_Circuit_Duality_v14.pdf"><strong>📕 Official White Paper PDF (v14)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/subspace_circuit_duality_v14.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v12.0.0%20Blocker--Tested%20Theory-2ecae8?style=for-the-badge" alt="Version v12.0.0" />
-  <img src="https://img.shields.io/badge/LRCP%20Cliff%20Shift-4.34x%20KL%20%C2%B7%206.45x%20Collapse%20PASS-3cd48a?style=for-the-badge" alt="LRCP Cliff Shift PASS" />
-  <img src="https://img.shields.io/badge/Continual%20LRCP-17.35x%20KL%20%E2%86%93%20%C2%B7%20105.2%25%20Plasticity-2563eb?style=for-the-badge" alt="Continual LRCP PASS" />
+  <img src="https://img.shields.io/badge/version-v14.0.0%20Bilateral%20K--FAC%20%26%20G%E2%81%BB%C2%B9MG-2ecae8?style=for-the-badge" alt="Version v14.0.0" />
+  <img src="https://img.shields.io/badge/Bilateral%20K--FAC-5.60x%20KL%20%E2%86%93%20%C2%B7%201.48x%20%3E%20AlphaEdit-3cd48a?style=for-the-badge" alt="Bilateral K-FAC PASS" />
+  <img src="https://img.shields.io/badge/Weight%20Teleport%20512p-81.2%25%20Myths%20%C2%B7%20N%3D100%20p%3D0.0012-2563eb?style=for-the-badge" alt="Weight Teleportation" />
   <img src="https://img.shields.io/badge/Dark%20Memory%20Llama%E2%86%92Qwen-64.3%25%20%2818%2F28%29%20PASS-d96b27?style=for-the-badge" alt="Cross-Family Dark Memory PASS" />
 </p>
 
@@ -39,6 +39,21 @@
 | **2. 4D Thought-Cinema (`▶ 4D Cinema`)** | Click **`▶ 4D Cinema`** in the 3D dock to play 12 cumulative token-prefix frames × 40 real Qwen4 layers (`480` verified tensors) for `"37 x 19 = 703"`. | Watch Qwen4's `C1` arithmetic energy surge specifically at `" ="` (`138.6 → 179.8`), drop right after `" 703"`, and re-surge on partial products (`170.5`, `178.0`) as the floating 3D Logit Lens updates live. |
 | **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
 | **4. Probing Lab &amp; Custom `Capture 40L`** | Open **`Probing Lab`** or click **`Capture 40L`** on your own prompt. | Explore the **Cross-Architecture Rosetta Stone** (`Qwen4 ↔ Qwen3.6`, `N=120`), **`L25 → L39` Cross-Channel Handoff**, **Out-of-Fold Calibration Steering**, or hot-load 40 real `float32` layers for any custom prompt. |
+
+---
+
+## `v13.0 → v14.0` — Master Mathematical Unlock: Universal Inverse-Square Law (`λ_i ∝ i⁻²`), Bilateral K-FAC (`5.60×` KL ↓ · `1.48×` > AlphaEdit) &amp; Official `N=100` Weight Teleportation
+
+> **📕 Download Official v14.0 White Paper PDF:** [paper/CORTEX_Subspace_Circuit_Duality_v14.pdf](paper/CORTEX_Subspace_Circuit_Duality_v14.pdf) ([Live GitHub Pages PDF](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/assets/CORTEX_Subspace_Circuit_Duality_v14.pdf)) · **arXiv LaTeX:** [paper/subspace_circuit_duality_v14.tex](paper/subspace_circuit_duality_v14.tex)  
+> **Receipts:** [missing_variables_v13.json](data/missing_variables_v13.json) (`SHA-256: 16267c13...`) · [v14_confirmation.json](data/v14_confirmation.json) (`SHA-256: 2d1fa320...`)
+
+- **Universal Inverse-Square Representation Law (`λ_i ∝ i⁻²`):** Across `Qwen2.5-0.5B` (`γ=1.96`, `R²=0.984`), `Qwen2.5-1.5B` (`γ=2.05`), and `SmolLM2-1.7B` Llama (`γ=2.09`), hidden activations form a `54×`-stretched inverse-square ellipsoid whose Zeta convergence (`π²/6 < ∞`) explains dimension-independent factual rank (`k_95: 39→44` as `d: 896→2048`).
+- **Bilateral K-FAC Nullspaces Beat One-Sided Input LRCP / AlphaEdit (`PASS`):** Projecting *both* `A_⊥ ⊥ U_in` (`2.63×`) and `B_⊥ ⊥ V_out` (`2.49×`) multiplies forgetting protection to **`5.60× ↓` (`2.13×` beyond AlphaEdit!)** with **`104.1%` super-plasticity**, explains Mid-MLP's `211.5×` vault (`Tr(G_out) = 2.570` peak at `L12`), and shifts every global multi-layer collapse cliff another **`1.33×–1.48×` wider than AlphaEdit** (`r(KL=1b): 2.36 → 5.23 → 7.51`; `r(50%): 3.29 → 11.60 → 15.39`).
+- **Riemannian Metric-Corrected Zero-Shot Weight Teleportation (`G⁻¹ M G`, `512` Params, Zero Donor Runtime):** Restoring `(Σ_x, Σ_y)` jumped `1.5B → 0.5B` unseen myths **`56.2% → 81.2%`** (`13/16` up, `+1.051` vs. Shuffled, `+1.492` vs. Random) and confirmed on **`N=100` official unseen `TruthfulQA MC1`** (**`27% → 30%`**, `59/100` up, `43%` of Native Oracle ceiling, **`p = 0.0012`** vs. Random, **`p = 0.0276`** vs. Shuffled). Cross-family `Llama → Qwen` weight conjugation hit an honest `HOLD` (`24%` vs `27%` Base) isolating cross-tokenizer mid-answer trajectory mismatch.
+
+<p align="center">
+  <img src="docs/assets/v14_confirmation.svg" alt="CORTEX v14.0 Official N=100 TruthfulQA Weight Teleportation & Bilateral K-FAC Cliff Shift" width="96%" />
+</p>
 
 ---
 

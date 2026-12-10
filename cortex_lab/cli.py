@@ -60,6 +60,8 @@ def cmd_info(_args: argparse.Namespace) -> int:
         ("v9.0 LRCP + 1.5B GSM8K-100", "data/lrcp_gsm8k_v9.json"),
         ("v11.0 Theory Predictions (3 Tests)", "data/theory_predictions_v11.json"),
         ("v12.0 Blocker Tests (Cliff + 512p dW)", "data/blocker_tests_v12.json"),
+        ("v13.0 Missing Variables (K-FAC + G-1MG)", "data/missing_variables_v13.json"),
+        ("v14.0 N=100 TruthfulQA & K-FAC Cliff", "data/v14_confirmation.json"),
     ]
     for label, rel in receipts:
         sha = _file_sha256(rel)
@@ -77,6 +79,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
     target = args.version.lower()
     if target == "latest":
         candidates = [
+            root / "scripts" / "verify_cortex_v14.py",
             root / "scripts" / "verify_cortex_v12.py",
             root / "scripts" / "verify_cortex_v11.py",
             root / "scripts" / "verify_cortex_v10.py",
