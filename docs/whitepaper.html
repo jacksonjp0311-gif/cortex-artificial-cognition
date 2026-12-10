@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Subspace-Circuit Duality, Bilateral K-FAC &amp; Weight Teleportation — White Paper | CORTEX v14.0.0</title>
-  <meta name="description" content="CORTEX v10.0.0 Technical White Paper: ICML 2025 MIB Causal Circuits, 2D Forgetting Phase Transitions, LRCP Nullspace Projection, Zero-Cost +-alpha Weight-Space Attention & Cross-Family Plato's Key." />
+  <title>The Geometry of Neural Memory — University Monograph &amp; Web White Paper | CORTEX v15.0.0</title>
+  <meta name="description" content="CORTEX v15.0.0 University Monograph & Technical White Paper: Spectral Thin Shells (98.80% free at 7.61B), Bilateral K-FAC Nullspaces (22.84x KL down), and Zero-Shot Cross-Architecture Weight Teleportation (Llama to Qwen, p=5e-6)." />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -14,14 +14,14 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v14.0.0</span>
+        <span class="brand-tag">v15.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
         <a class="nav-link active" href="whitepaper.html">White Paper</a>
-        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/paper/subspace_circuit_duality_v14.tex" target="_blank" rel="noopener">arXiv LaTeX</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/paper/cortex_university_whitepaper_v15.tex" target="_blank" rel="noopener">arXiv LaTeX (v15)</a>
         <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub Repo</a>
-        <a class="btn-primary no-print" href="assets/CORTEX_Subspace_Circuit_Duality_v14.pdf" download>⬇ Download Official PDF (v14)</a>
+        <a class="btn-primary no-print" href="assets/CORTEX_University_Whitepaper_v15.pdf" download>⬇ University Monograph PDF (19 pp.)</a>
       </nav>
     </div>
   </header>
@@ -39,24 +39,25 @@
       <a href="#exp6">7. v9.0 2D Forgetting Phase Law &amp; LRCP</a>
       <a href="#exp7">8. v11.0 Subspace-Circuit Duality Theory</a>
       <a href="#exp8">9. v12.0 Resolution of All 3 Blockers</a>
-      <a href="#exp9">10. v13/v14 Bilateral K-FAC &amp; Weight Teleportation</a>
-      <a href="#prior">11. Verified v1&ndash;v4 Foundation (N=500)</a>
-      <a href="#repro">12. PDF, SDK &amp; CPU Reproducibility</a>
+      <a href="#exp9">10. v13/v14 Bilateral K-FAC &amp; G<sup>&minus;1</sup>MG</a>
+      <a href="#exp10">11. v15.0 7.61B Scaling &amp; Llama&rarr;Qwen PASS</a>
+      <a href="#prior">12. Verified v1&ndash;v4 Foundation (N=500)</a>
+      <a href="#repro">13. PDF, SDK &amp; CPU Reproducibility</a>
       <a href="#refs">References</a>
     </aside>
 
     <article class="paper-doc">
       <div class="doc-eyebrow">
-        <span>Technical White Paper</span>
+        <span>University Monograph &amp; Web Edition</span>
         <span>&middot;</span>
-        <span>CORTEX v14.0.0</span>
+        <span>CORTEX v15.0.0</span>
         <span>&middot;</span>
         <span>December 10, 2026</span>
         <span>&middot;</span>
-        <a href="assets/CORTEX_Subspace_Circuit_Duality_v14.pdf" download style="font-weight:700;color:#1d4ed8;">Official PDF Edition (v14.0) &darr;</a>
+        <a href="assets/CORTEX_University_Whitepaper_v15.pdf" download style="font-weight:700;color:#1d4ed8;">Full 19-Page University Monograph PDF &darr;</a>
       </div>
 
-      <h1>From Glass Box to Scalpel: Causal Circuit Localization for Surgical Behavioral Adaptation</h1>
+      <h1>The Geometry of Neural Memory: Spectral Thin Shells, Bilateral K-FAC Nullspaces, and Zero-Shot Cross-Architecture Weight Teleportation</h1>
 
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
         <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #1d4ed8;" />
@@ -378,7 +379,20 @@
         <strong>Unified Laws Verified:</strong> (1) All three models across Qwen2 and Llama follow <code>&lambda;_i &prop; i^-2</code> (<code>&gamma; = 1.96, 2.05, 2.09</code>, 53.9&times; ellipsoid stretch); (2) adding <code>B_&perp; &perp; V_out</code> (output-gradient nullspace) multiplies forgetting protection <strong>2.63&times; &rarr; 5.60&times;</strong> with <strong>104.1% plasticity</strong>, explains Mid-MLP&rsquo;s 211.5&times; peak (<code>Tr(G_out) = 2.570</code> at L12), and shifts every global nonlinear collapse cliff another <strong>1.33&times;&ndash;1.48&times;</strong> past one-sided input projection; (3) Riemannian metric pullback <code>G^-1 M G</code> (512 params, 0 donor runtime) jumped <code>1.5B&rarr;0.5B</code> unseen myths <strong>56.2% &rarr; 81.2%</strong> (+1.05 vs. Shuffled) and lifted official <strong>N=100 TruthfulQA 27% &rarr; 30%</strong> (59/100 up, <em>p</em>=0.0012 vs. Random, <em>p</em>=0.0276 vs. Shuffled), while cross-family Llama&rarr;Qwen weight transfer hit an honest <code>HOLD</code> (24% vs. 27% Base) isolating cross-tokenizer mid-answer trajectory mismatch.
       </div>
 
-      <h2 id="prior">11. Verified v1.0&ndash;v4.0 Foundation (N=500 Official Public Benchmarks)</h2>
+      <h2 id="exp10">11. v15.0 University Monograph &mdash; 7.61B Scaling Validation &amp; Resolution of the Cross-Family TruthfulQA HOLD (<em>p</em> = 5&times;10<sup>&minus;6</sup>)</h2>
+      <p>Extending our laws to <code>Qwen/Qwen2.5-7B-Instruct</code> (<strong>7.61B parameters, <em>d</em> = 3584</strong>) and solving the cross-tokenizer drift bug via <strong>Fix B (Tokenizer-Invariant Mean-Pooled Answer-Span Alignment + <em>t</em> &ge; plen&minus;1 Mask + Covariant Affine Pullback <em>G</em><sup>&minus;1</sup>(<em>M, b</em>)<em>G</em>, 576 params)</strong> locked every remaining pillar into place (receipts <code>data/scaling_7b_v15.json</code> &amp; <code>data/cross_family_hold_fix_v15.json</code>). Download the complete 19-page classic black-on-white serif <a href="assets/CORTEX_University_Whitepaper_v15.pdf" download><strong>University Academic Monograph PDF (v15.0)</strong></a> (formal proofs, 33 peer-reviewed references, Appendices A &amp; B).</p>
+
+      <div class="figure-box">
+        <img src="assets/scaling_7b_v15.svg" alt="Figure 6: CORTEX v15.0 7.61B Scaling Validation" style="width:100%;height:auto;display:block;border-radius:8px;margin-bottom:14px;" />
+        <img src="assets/cross_family_fix_v15.svg" alt="Figure 7: CORTEX v15.0 Resolution of Cross-Family Llama to Qwen HOLD" style="width:100%;height:auto;display:block;border-radius:8px;" />
+      </div>
+
+      <div class="callout-honest">
+        <span class="pill-pass">4-SCALE LAW PASS (7.61B: 98.80% FREE)</span> &nbsp; <span class="pill-pass">7.61B BILATERAL K-FAC PASS (22.84&times; &darr;)</span> &nbsp; <span class="pill-pass">LLAMA&rarr;QWEN WEIGHT TELEPORT PASS (p = 5&times;10<sup>&minus;6</sup>)</span><br />
+        <strong>Complete v15.0 Verification:</strong> (1) Across <code>d = 896 &rarr; 1536 &rarr; 2048 &rarr; 3584</code> (4&times; width), factual rank stays completely flat (<code>k_95 = 39 &rarr; 43 &rarr; 44 &rarr; 43</code>), pushing free orthogonal space to <strong>98.80%</strong> (<code>&gamma; = 1.74, R&sup2; = 0.966</code>); (2) on novel <code>Codex-V</code> (<code>7.61B</code> Base NLL 7.48), locking just 0.89% of width (<code>k = 32/3584</code>) with Bilateral K-FAC cuts forgetting <strong>22.84&times;</strong> (1.33&times; past AlphaEdit) with <strong>96.6%</strong> plasticity; (3) Fix B resolves the <code>Llama SmolLM2-1.7B</code> (GPT-2 BPE) &rarr; <code>Qwen2.5-0.5B</code> (Qwen2 BPE) <code>HOLD</code> on official <code>N = 100 TruthfulQA MC1</code>: <strong>27% &rarr; 31%</strong> (68/100 up, &Delta;<em>M</em> = +0.1397, &eta; = 38.4%, <strong><em>p</em> = 5&times;10<sup>&minus;6</sup></strong> vs. Shuffled, <strong><em>p</em> = 1.2&times;10<sup>&minus;5</sup></strong> vs. Random), while <code>1.5B &rarr; 0.5B</code> hits <strong>35%</strong> (75/100 up, <em>p</em> &lt; 10<sup>&minus;6</sup>) and <code>7.61B &rarr; 1.5B</code> (5&times;) hits <strong>34% &rarr; 42%</strong> (70/100 up, <em>p</em><sub>shuf</sub> = 0.00023, <em>p</em><sub>rand</sub> = 10<sup>&minus;6</sup>, <strong>PASS</strong>), with zero student training and zero donor in RAM.
+      </div>
+
+      <h2 id="prior">12. Verified v1.0&ndash;v4.0 Foundation (N=500 Official Public Benchmarks)</h2>
       <div class="table-scroll">
         <table class="sci-table">
           <thead>
@@ -401,19 +415,13 @@
         </table>
       </div>
 
-      <h2 id="repro">12. Official PDF, Pip-Installable SDK &amp; Independent CPU Reproducibility</h2>
-      <p>Every published JSON receipt across <code>v1.0&ndash;v10.0</code> is verified automatically in GitHub Actions CI and locally on any CPU via the zero-dependency <code>cortex-lab</code> CLI package (arXiv LaTeX source in <code>paper/cortex_glass_box_to_scalpel.tex</code>):</p>
-      <div class="code-block">pip install -e .                        # Install zero-dependency cortex-lab v10.0.0 CLI
-cortex info                             # Inspect all sealed SHA-256 empirical receipts
-cortex verify                           # Full CPU-only cryptographic &amp; statistical audit (CI verified)
+      <h2 id="repro">13. Official PDF, Pip-Installable SDK &amp; Independent CPU Reproducibility</h2>
+      <p>Every published JSON receipt across <code>v1.0&ndash;v15.0</code> is verified automatically in GitHub Actions CI and locally on any CPU via the zero-dependency <code>cortex-lab</code> CLI package (arXiv LaTeX monograph in <code>paper/cortex_university_whitepaper_v15.tex</code>):</p>
+      <div class="code-block">pip install -e .                        # Install zero-dependency cortex-lab v15.0.0 CLI
+cortex info                             # Inspect all sealed SHA-256 empirical receipts (v4-v15)
+cortex verify                           # Full CPU-only cryptographic &amp; statistical audit (&lt;2s)
 python -m unittest discover -s tests -v # Full pipeline &amp; API regression tests
-cortex serve --hooks                    # Launch 3D Glass-Box Observatory + Live Hook Server
-
-# Optional: re-run PyTorch experiments locally on CPU (zero datacenter GPU required):
-pip install -e ".[forge]"
-python scripts/run_forgetting_phase_v9.py
-python scripts/run_lrcp_gsm8k_v9.py
-python scripts/run_dark_memory_v8.py</div>
+cortex serve --hooks                    # Launch 3D Glass-Box Observatory + Live Hook Server</div>
 
       <h2 id="refs">References</h2>
       <ol>

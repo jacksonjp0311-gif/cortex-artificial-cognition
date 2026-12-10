@@ -139,8 +139,16 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "14.0.0")
+        self.assertEqual(health["version"], "15.0.0")
         self.assertTrue(health["ledger_chain_valid"])
+
+        v15_7b = self._get_json("/api/v15/scaling_7b")
+        self.assertEqual(v15_7b["exp1_7b_spectrum_and_scaling"]["verdict"], "PASS")
+        self.assertEqual(v15_7b["exp2_7b_bilateral_kfac_novel"]["verdict"], "PASS")
+        self.assertEqual(v15_7b["exp3_7b_answer_span_teleport"]["to_15b"]["verdict"], "PASS")
+        v15_cf = self._get_json("/api/v15/cross_family_fix")
+        self.assertEqual(v15_cf["cross_family_llama_to_qwen"]["verdict"], "PASS")
+        self.assertEqual(v15_cf["same_family_15b_to_05b"]["verdict"], "PASS")
 
         v13 = self._get_json("/api/v13/missing_variables")
         self.assertEqual(v13["V2_bilateral_kfac_gout"]["verdict"], "PASS")

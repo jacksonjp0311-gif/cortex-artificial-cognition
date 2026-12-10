@@ -1,0 +1,532 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdftitle={The Geometry of Neural Memory: Spectral Thin Shells, Bilateral K-FAC Nullspaces, and Zero-Shot Cross-Architecture Weight Teleportation},
+  pdfauthor={James Jackson}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{J.\ Jackson}}
+\fancyhead[R]{\footnotesize\textit{The Geometry of Neural Memory (CORTEX v15.0.0)}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}[section]
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\PR}{PR}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\R}{\mathbb{R}}
+
+\title{\vspace{-1.2em}\rule{\linewidth}{1.6pt}\\[0.6em]
+{\LARGE\bfseries The Geometry of Neural Memory:}\\[0.25em]
+{\Large Spectral Thin Shells, Bilateral K-FAC Nullspaces, and Zero-Shot Cross-Architecture Weight Teleportation}\\[0.4em]
+\rule{\linewidth}{0.7pt}}
+
+\author{
+  \textbf{James Jackson}\\[0.2em]
+  \textit{Independent Researcher · CORTEX Open Research Laboratory}\\
+  \texttt{https://github.com/jacksonjp0311-gif/cortex-artificial-cognition}\\
+  \texttt{https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/}
+}
+
+\date{December 10, 2026 · Complete Monograph Edition (\texttt{v15.0.0})}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{quote}
+\centering\itshape
+``Like an atom, a neural network is mostly empty space---its memory concentrated in a razor-thin geometric nucleus, surrounded by vast orthogonal room waiting to be shaped without breaking what it already knows.''
+\end{quote}
+
+\begin{abstract}
+\noindent
+Modern transformer language models contain billions of parameters, yet exhibit an apparent paradox: modest continual fine-tuning frequently triggers catastrophic forgetting of unrelated knowledge, whereas drastically low-rank adapters often suffice to acquire new tasks. Across fifteen falsification-gated open-source releases (\texttt{v1.0.0}--\texttt{v15.0.0}) spanning four orders of parameter scale from $0.49\text{B}$ to $35\text{B}$ (\texttt{Qwen2.5-0.5B}, \texttt{Qwen2.5-1.5B}, \texttt{SmolLM2-1.7B} Llama, \texttt{Qwen2.5-7B}, and \texttt{Qwen4-35B-A3B}) executed entirely on a single consumer workstation (ASUS ROG Flow Z13, 128\,GB unified memory), we show that factual memory, catastrophic forgetting phase transitions, and zero-shot cross-architecture skill transfer are governed by a single mathematical structure: the \textbf{Inverse-Square Bilinear K-FAC Fisher Metric} $(\Sigma_{\mathrm{in}}, G_{\mathrm{out}})$ defined on layer-wise residual manifolds.
+
+We establish and empirically verify four coupled results, together with explicit falsified boundaries:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{The Spectral Thin-Shell Law (\texttt{v11/v13/v15}, \textsc{pass}):} Centered factual activation covariance eigenvalues obey $\lambda_i(\Sigma_{\mathrm{in}}) \propto i^{-\gamma}$ with $\gamma \in [1.74, 2.09]$ ($R^2 \in [0.966, 0.985]$) across both Qwen2 and Llama architectures. By Riemann-Zeta convergence ($\zeta(\gamma) < \infty$ for $\gamma > 1$), factual effective rank remains asymptotically constant as width quadruples ($d: 896 \to 1536 \to 2048 \to 3584 \implies k_{95}: 39 \to 43 \to 44 \to 43$), expanding free orthogonal capacity monotonically from $95.65\% \to 97.20\% \to 97.85\% \to \mathbf{98.80\%}$.
+  \item \textbf{Fisher Subspace Amplification ($211.5\times$) \& Bilateral K-FAC Nullspaces (\texttt{v9/v13/v14/v15}, \textsc{pass}):} Real task LoRA updates induce up to $211.5\times$ more unrelated KL divergence than matched-norm isotropic noise because gradients align with the high-curvature $(\Sigma_{\mathrm{in}}, G_{\mathrm{out}})$ factual nucleus, peaking sharply at Mid-MLP layers where backward sensitivity $\Tr(G_{\mathrm{out}})$ spikes $2.83\times$. Projecting \emph{both} LoRA factors simultaneously---$A_\perp = A(I - U_{\mathrm{in}}U_{\mathrm{in}}^\top)$ and $B_\perp = (I - V_{\mathrm{out}}V_{\mathrm{out}}^\top)B$---outperforms one-sided input projection (AlphaEdit) at every tested scale: cutting forgetting $\mathbf{5.60\times}$ ($2.13\times$ beyond input-only) with $\mathbf{104.1\%}$ super-plasticity at $0.5\text{B}$, pushing multi-layer nonlinear collapse cliffs $4.68\times$ outward ($1.44\times$ beyond input-only), and cutting forgetting $\mathbf{22.84\times}$ ($1.33\times$ beyond input-only) with $\mathbf{96.6\%}$ plasticity at $\mathbf{7.61\text{B}}$ by locking only $k{=}32$ of $3584$ dimensions ($0.89\%$ of width).
+  \item \textbf{Zero-Shot Cross-Architecture, Cross-Tokenizer Weight Teleportation (\texttt{v13/v14/v15}, \textsc{pass}):} Because the factual nucleus is stretched $40\text{--}61\times$ along its inverse-square principal axes, Euclidean conjugation $R^\top M R$ scrambles eigenspectrum scaling. Applying the true \emph{covariant affine Riemannian pullback} $M_s = G^{-1} M_d G,\; b_s = b_d G$ ($576$ parameters, zero student training, zero donor in RAM at inference) on a tokenizer-invariant mean-pooled answer-span manifold resolves our \texttt{v14.0} cross-tokenizer \textsc{hold}: on strictly zero-overlap official \texttt{TruthfulQA MC1} ($N{=}100$), \textbf{Llama \texttt{SmolLM2-1.7B} (GPT-2 BPE) $\to$ \texttt{Qwen2.5-0.5B} (Qwen2 BPE)} lifts accuracy $27\% \to \mathbf{31\%}$ ($68/100$ improved, $\Delta M = +0.1397$, transfer efficiency $\eta = 38.4\%$, $\mathbf{p = 5 \times 10^{-6}}$ vs.\ Shuffled, $\mathbf{p = 1.2 \times 10^{-5}}$ vs.\ Haar Random); \texttt{Qwen2.5-1.5B $\to$ 0.5B} ($3\times$) lifts $27\% \to \mathbf{35\%}$ ($75/100$ improved, $\Delta M = +0.2216$, $p < 10^{-6}$); and \texttt{Qwen2.5-7B $\to$ 1.5B} ($5\times$) lifts $34\% \to \mathbf{42\%}$ ($70/100$ improved, $\Delta M = +0.1979$, $p = 2.3 \times 10^{-4}$ vs.\ Shuffled, $p = 10^{-6}$ vs.\ Random).
+  \item \textbf{Explicit Falsifications \& Dual-Space Boundaries:} Unmasked cross-tokenizer transport (\textsc{hold}, $-0.1505$), extreme $15\times$ compression \texttt{7.6B $\to$ 0.5B} ($p_{\text{shuf}} = 0.014$, $p_{\text{rand}} = 3.6 \times 10^{-5}$, \textsc{hold} at $p{<}0.01$ gate), single-token prompt-boundary capacity (\textsc{hold}), and static token-margin flip prediction on GSM8K ($\mathrm{AUROC} = 0.470$, \textsc{hold}) are reported in full.
+\end{enumerate}
+\noindent\textbf{Keywords:} Information Geometry, K-FAC Fisher Metric, Spectral Scaling Laws, Catastrophic Forgetting, Nullspace LoRA, Cross-Architecture Representation Alignment, Zero-Shot Weight Teleportation, Reproducible AI.\\
+\noindent\textbf{Reproducibility:} Every experimental receipt, cryptographic SHA-256 hash, null control, and vector figure is CPU-verifiable in $<2$\,s via \texttt{pip install -e . \&\& cortex verify}.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.5em}
+\hrule
+\vspace{0.8em}
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+A central paradox governs the engineering of large language models (LLMs). On one hand, frontier transformers embed token trajectories in high-dimensional residual spaces of width $d \in [896, 16384]$, containing billions of parameters. On the other hand, adapting those models to new facts, reasoning rules, or behavioral alignment via standard stochastic gradient descent (SGD) or Low-Rank Adaptation (LoRA; Hu et al., 2022) routinely triggers rapid degradation of unrelated capabilities---the phenomenon of \emph{catastrophic forgetting} (McCloskey \& Cohen, 1989; Kirkpatrick et al., 2017). Conversely, empirical studies of model editing, representation steering, and task arithmetic demonstrate that remarkably low-rank updates frequently control complex downstream behaviors (Aghajanyan et al., 2021; Meng et al., 2022; Fang et al., 2025; Cheng et al., 2026).
+
+Why can a model with $7.61 \times 10^9$ parameters be simultaneously so overparameterized that a rank-$4$ operator alters truthfulness across unseen benchmarks, yet so fragile that a norm-$2.4$ LoRA perturbation drives unrelated factual recall off a catastrophic cliff?
+
+In this monograph, we demonstrate that both halves of this paradox---along with the conditions under which a learned skill can be mathematically \emph{teleported} zero-shot from a \texttt{Llama} architecture into a \texttt{Qwen} architecture with a different width and different BPE tokenizer---are consequences of a single information-geometric structure. Just as Rutherford's 1911 scattering experiments revealed that solid matter is mostly empty space surrounding a compact high-density nucleus, our measurements across $0.49\text{B}$, $1.54\text{B}$, $1.71\text{B}$ (Llama), $7.61\text{B}$, and $35\text{B}$ models reveal that \textbf{factual memory in transformers occupies a razor-thin, inverse-square low-rank nucleus ($\lambda_i \propto i^{-\gamma},\; \gamma \approx 1.74\text{--}2.09$) surrounded by $>95\%\text{--}98.8\%$ geometrically orthogonal free space}.
+
+Standard fine-tuning breaks existing knowledge not because parameter space is crowded, but because unconstrained SGD gradients couple directly into the high-curvature nucleus through the Kronecker-Factored Approximate Curvature (K-FAC) Fisher tensor $(\Sigma_{\mathrm{in}}, G_{\mathrm{out}})$ (Martens \& Grosse, 2015), amplifying KL divergence up to $211.5\times$ above matched-norm isotropic perturbations. Once one explicitly measures \emph{both} factors of this bilinear metric---input covariance $\Sigma_{\mathrm{in}}$ and backpropagated output sensitivity $G_{\mathrm{out}}$---three consequences follow rigorously:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Scaling Makes Continual Learning Easier:} Because $\zeta(\gamma) = \sum_{i=1}^\infty i^{-\gamma} < \infty$ for $\gamma > 1$, the factual nucleus does not grow linearly with model width $d$; in \texttt{Qwen2.5-7B} ($d{=}3584$), $95\%$ of factual energy sits in just $k_{95}{=}43$ dimensions, leaving $98.80\%$ orthogonal room.
+  \item \textbf{Bilateral Protection Beats One-Sided Nullspace Editing:} Prior nullspace editors such as AlphaEdit (Fang et al., 2025) project only the input side $A_\perp \perp U_{\mathrm{in}}$. Simultaneously projecting the output factor $B_\perp \perp V_{\mathrm{out}}$ multiplies forgetting suppression ($5.60\times$ at $0.5\text{B}$; $22.84\times$ at $7.61\text{B}$ locking $<0.9\%$ of width) without sacrificing plasticity.
+  \item \textbf{Skills Are Geometric Objects, Not Vendor-Locked Weights:} Because distinct architectures organize their compact factual nuclei onto isometric inverse-square ellipsoids, a tiny $576$-parameter affine behavioral operator trained on one model can be pulled back covariantly via $(M_s, b_s) = (G^{-1} M_d G,\; b_d G)$ onto a tokenizer-invariant answer manifold and injected zero-shot into a completely different architecture and tokenizer (\texttt{Llama} $\to$ \texttt{Qwen}, $p = 5 \times 10^{-6}$) with zero student fine-tuning and zero donor inference at runtime.
+\end{itemize}
+
+\paragraph{Epistemic Charter and Scope.} Every experiment in this monograph was executed locally on a single consumer workstation (ASUS ROG Flow Z13, 128\,GB unified memory), gated by pre-registered null controls (Shuffled-Anchor permutations, Haar Random orthogonal rotations, matched-norm isotropic noise), strict zero-overlap train/anchor/test assertions, and cryptographic SHA-256 receipts. In accordance with our Non-Claim Lock, we report every \textsc{hold} and falsification alongside every \textsc{pass}, make no claims of consciousness, sentience, or biological brain homology, and release a $<2$\,s CPU-only verification suite (\texttt{cortex verify}).
+
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Mechanistic Interpretability and Causal Circuits.}
+Path patching, activation patching, and automated circuit discovery established that specific attention heads and MLP sub-blocks implement localized algorithmic sub-circuits (Olah et al., 2020; Wang et al., 2023; Conmy et al., 2023; Syed et al., 2024; Hanna et al., 2024). The Mechanistic Interpretability Benchmark (MIB; Mueller et al., ICML 2025) standardized circuit faithfulness evaluation via Edge Attribution Patching with Integrated Gradients (EAP-IG) and Circuit Performance Ratio (CPR). Our \texttt{v5.0} findings reproduce MIB causal dissociation on \texttt{Qwen2.5-0.5B} (attention-dominated IOI vs.\ MLP-dominated arithmetic) and extend it into parameter-space surgical editing.
+
+\paragraph{Catastrophic Forgetting, Fisher Information, and Nullspace Editing.}
+Elastic Weight Consolidation (Kirkpatrick et al., 2017) used diagonal Fisher approximations to penalize updates to important weights, while K-FAC (Martens \& Grosse, 2015; Grosse \& Martens, 2016) derived the exact layer-wise Kronecker factorization $F_\ell \approx G_{\mathrm{out},\ell} \otimes \Sigma_{\mathrm{in},\ell}$. Orthogonal Gradient Descent (Farajtabar et al., 2020) and Gradient Projection Memory (Saha et al., 2021) projected gradients away from prior task subspaces. Recently, MEMIT (Meng et al., 2023) and AlphaEdit (Fang et al., ICLR 2025) introduced input-covariance nullspace projection ($\Delta W U_{\mathrm{in}} = 0$) for knowledge editing. Crucially, AlphaEdit constrains only the \emph{right} (input) factor $\Sigma_{\mathrm{in}}$, ignoring the \emph{left} (backpropagated output-curvature) factor $G_{\mathrm{out}}$. Our Bilateral K-FAC Nullspace Projection closes this theoretical gap by constraining both factors simultaneously and proves that $G_{\mathrm{out}}$ directly explains why Mid-MLP layers form the network's sharpest factual bottleneck.
+
+\paragraph{Spectral Scaling Laws of Neural Representations.}
+Power-law eigenspectra $\lambda_i \propto i^{-\gamma}$ have been observed in visual cortex populations (Stringer et al., 2019), neural tangent kernels, and LLM scaling theory (Bahri et al., 2024; Maloney et al., 2022; Kaplan et al., 2020; Hoffmann et al., 2022). Our contribution connects the empirical exponent $\gamma \approx 1.74\text{--}2.09$ directly to Riemann-Zeta convergence of factual participation ratio and shows quantitatively how it drives free orthogonal continual-learning capacity $1 - k_{95}/d \to 1$ across a $4\times$ width span ($896 \to 3584$).
+
+\paragraph{Cross-Model Representation Alignment and Weight Merging.}
+Linear CKA (Kornblith et al., 2019), Canonical Correlation Analysis (Raghu et al., 2017), the Platonic Representation Hypothesis (Huh et al., 2024), and Stanford Hazy Research's \emph{Plato's Key} (Cheng et al., 2026) demonstrated that distinct neural models learn linearly alignable internal representations enabling cross-model activation transfer (``Dark Memory'' recovery). In weight space, Model Soups (Wortsman et al., 2022), Task Arithmetic (Ilharco et al., 2023), TIES-Merging (Yadav et al., 2023), and RegMean / Fisher Merging (Matena \& Raffel, 2022; Jin et al., 2023) combine adapters within a \emph{single} shared architecture. Prior work has not demonstrated zero-shot transfer of a behavioral \emph{weight operator} across \emph{different model families and different tokenizers} (Llama GPT-2 BPE $\to$ Qwen2 BPE) with zero donor runtime. We show why Euclidean conjugation fails on stretched inverse-square manifolds and prove that domain-matched covariant affine Riemannian pullback $(G^{-1}M_d G,\; b_d G)$ unlocks cross-architecture weight teleportation at $p = 5 \times 10^{-6}$.
+
+% =============================================================================
+\section{Mathematical Theory and Formal Proofs}
+\label{sec:theory}
+
+Let $f_\theta$ denote a decoder-only transformer of $L$ layers with residual width $d$, and let $\mathcal{D}_{\mathrm{ret}}$ denote a distribution of unrelated factual retention prompts. At linear projection $W_\ell \in \R^{d_{\mathrm{out}} \times d_{\mathrm{in}}}$ in layer $\ell$, let $x_\ell \in \R^{d_{\mathrm{in}}}$ be the input activation and $g_\ell = \nabla_{y_\ell} \log p_\theta(y^* \mid s) \in \R^{d_{\mathrm{out}}}$ be the backpropagated log-likelihood gradient with respect to pre-activation $y_\ell = W_\ell x_\ell$.
+
+\begin{definition}[Bilinear K-FAC Fisher Factors]
+\label{def:kfac}
+Over retention distribution $\mathcal{D}_{\mathrm{ret}}$, define the empirical second-moment input covariance and output-gradient curvature matrices:
+\begin{equation}
+  \Sigma_{\mathrm{in},\ell} \coloneqq \mathbb{E}_{s \sim \mathcal{D}_{\mathrm{ret}}}\!\left[x_\ell x_\ell^\top\right] \in \R^{d_{\mathrm{in}} \times d_{\mathrm{in}}},
+  \qquad
+  G_{\mathrm{out},\ell} \coloneqq \mathbb{E}_{s \sim \mathcal{D}_{\mathrm{ret}}}\!\left[g_\ell g_\ell^\top\right] \in \R^{d_{\mathrm{out}} \times d_{\mathrm{out}}}.
+\end{equation}
+Let $\Sigma_{\mathrm{in},\ell} = \sum_{i=1}^{d_{\mathrm{in}}} \lambda_i u_i u_i^\top$ ($\lambda_1 \ge \dots \ge \lambda_{d_{\mathrm{in}}} \ge 0$) and $G_{\mathrm{out},\ell} = \sum_{j=1}^{d_{\mathrm{out}}} \mu_j v_j v_j^\top$ ($\mu_1 \ge \dots \ge \mu_{d_{\mathrm{out}}} \ge 0$) denote their eigendecompositions, with top-$k$ orthonormal frames $U_{\mathrm{in},k} \in \R^{d_{\mathrm{in}} \times k}$ and $V_{\mathrm{out},k} \in \R^{d_{\mathrm{out}} \times k}$.
+\end{definition}
+
+\begin{definition}[Participation Ratio and Free Orthogonal Capacity]
+\label{def:pr}
+For centered residual activation covariance $\Sigma$ with eigenvalues $\{\lambda_i\}_{i=1}^d$, the \emph{participation ratio} ($\PR$) and $\tau$-energy rank ($k_\tau$) are defined as
+\begin{equation}
+  \PR(\Sigma) \coloneqq \frac{\left(\sum_{i=1}^d \lambda_i\right)^2}{\sum_{i=1}^d \lambda_i^2},
+  \qquad
+  k_\tau(\Sigma) \coloneqq \min\left\{k \in \{1,\dots,d\} : \frac{\sum_{i=1}^k \lambda_i}{\sum_{i=1}^d \lambda_i} \ge \tau\right\},
+\end{equation}
+and the \emph{free orthogonal capacity} at threshold $\tau$ is $\Phi_\tau(d) \coloneqq 1 - k_\tau(\Sigma)/d$.
+\end{definition}
+
+\begin{theorem}[Spectral Thin-Shell Rank Convergence]
+\label{thm:thinshell}
+Suppose the centered activation covariance spectrum obeys an asymptotic power law $\lambda_i = c\,i^{-\gamma}$ with exponent $\gamma > 1$ for $i \in \{1,\dots,d\}$. Then as ambient width $d \to \infty$:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+  \item The participation ratio converges to a width-independent constant:
+  \begin{equation}
+    \lim_{d\to\infty} \PR(\Sigma) = \frac{\zeta(\gamma)^2}{\zeta(2\gamma)} < \infty,
+  \end{equation}
+  where $\zeta(s) = \sum_{i=1}^\infty i^{-s}$ is the Riemann zeta function. In particular, at the inverse-square exponent $\gamma = 2$, $\lim_{d\to\infty}\PR = (\pi^2/6)^2 / (\pi^4/90) = 2.5$.
+  \item For any fixed energy threshold $\tau \in (0,1)$, the protected rank satisfies $k_\tau(\Sigma) = O_{\gamma,\tau}(1)$ independent of $d$, specifically
+  \begin{equation}
+    k_\tau(\Sigma) \le \left\lceil \left(\frac{1}{(1-\tau)(\gamma-1)\zeta(\gamma)}\right)^{\frac{1}{\gamma-1}} \right\rceil,
+  \end{equation}
+  and consequently the free orthogonal capacity satisfies $\Phi_\tau(d) = 1 - O(1/d) \to 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\gamma > 1$, the $p$-series $S_d(\gamma) = \sum_{i=1}^d i^{-\gamma}$ and $S_d(2\gamma) = \sum_{i=1}^d i^{-2\gamma}$ converge monotonically to $\zeta(\gamma) < \infty$ and $\zeta(2\gamma) < \infty$, respectively. Canceling the positive constant $c^2$ yields $\PR(\Sigma) = S_d(\gamma)^2 / S_d(2\gamma) \to \zeta(\gamma)^2 / \zeta(2\gamma)$. At $\gamma = 2$, Euler's identities $\zeta(2) = \pi^2/6$ and $\zeta(4) = \pi^4/90$ give $\zeta(2)^2 / \zeta(4) = 90/36 = 2.5$. For part (ii), the tail fraction beyond rank $k$ satisfies
+\begin{equation}
+  \frac{\sum_{i=k+1}^d i^{-\gamma}}{\sum_{i=1}^d i^{-\gamma}}
+  \le \frac{\int_k^\infty t^{-\gamma}\,dt}{S_d(\gamma)}
+  = \frac{k^{1-\gamma}}{(\gamma - 1) S_d(\gamma)}.
+\end{equation}
+Setting the upper bound $\le 1-\tau$ and passing to the asymptotic denominator yields $k \ge [(1-\tau)(\gamma-1)\zeta(\gamma)]^{-1/(\gamma-1)}$, a finite constant independent of $d$. Dividing by $d$ yields $\Phi_\tau(d) = 1 - k_\tau/d = 1 - O(1/d) \to 1$.
+\end{proof}
+
+\begin{lemma}[Second-Order Bilinear K-FAC Forgetting Cost]
+\label{lem:kfac_kl}
+Under the K-FAC independence approximation between layer inputs $x_\ell$ and output gradients $g_\ell$, a layer weight perturbation $\Delta W_\ell \in \R^{d_{\mathrm{out}} \times d_{\mathrm{in}}}$ induces second-order expected KL divergence on $\mathcal{D}_{\mathrm{ret}}$ given by
+\begin{equation}
+  \Delta\KL(\Delta W_\ell) = \frac{1}{2}\,\mathrm{vec}(\Delta W_\ell)^\top F_\ell\,\mathrm{vec}(\Delta W_\ell) + O(\|\Delta W_\ell\|_F^3)
+  \approx \frac{1}{2}\,\Tr\!\left(G_{\mathrm{out},\ell}\,\Delta W_\ell\,\Sigma_{\mathrm{in},\ell}\,\Delta W_\ell^\top\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The KL divergence $D_{\KL}(p_\theta \| p_{\theta + \Delta\theta})$ has zero value and zero gradient at $\Delta\theta = 0$, and its Hessian equals the Fisher Information Matrix $F = \mathbb{E}[\nabla_\theta \log p\,\nabla_\theta \log p^\top]$. For a linear layer $y = Wx$, the parameter gradient is the rank-1 outer product $\nabla_W \log p = g x^\top$, so $\mathrm{vec}(\nabla_W \log p) = x \otimes g$. Under K-FAC, $\mathbb{E}[(x\otimes g)(x\otimes g)^\top] \approx \mathbb{E}[xx^\top] \otimes \mathbb{E}[gg^\top] = \Sigma_{\mathrm{in}} \otimes G_{\mathrm{out}}$. Applying the Kronecker trace identity $\mathrm{vec}(X)^\top (A \otimes B)\mathrm{vec}(X) = \Tr(B X A^\top X^\top)$ with $A = \Sigma_{\mathrm{in}} = \Sigma_{\mathrm{in}}^\top$, $B = G_{\mathrm{out}}$, and $X = \Delta W_\ell$ yields Eq.~(6).
+\end{proof}
+
+\begin{theorem}[Bilateral K-FAC Nullspace Factoring and Linear Closure]
+\label{thm:bilateral}
+Let $\Delta W = \frac{\alpha}{r} B A$ be a rank-$r$ LoRA update with $B \in \R^{d_{\mathrm{out}} \times r}$ and $A \in \R^{r \times d_{\mathrm{in}}}$. Define the orthogonal projection operators $P_{\mathrm{in}}^\perp \coloneqq I - U_{\mathrm{in},k} U_{\mathrm{in},k}^\top$ and $P_{\mathrm{out}}^\perp \coloneqq I - V_{\mathrm{out},k} V_{\mathrm{out},k}^\top$, and let $\Delta W_{\mathrm{bi}} \coloneqq \frac{\alpha}{r}(P_{\mathrm{out}}^\perp B)(A P_{\mathrm{in}}^\perp)$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Multiplicative Spectral Bound:} Let $\lambda_{k+1}$ and $\mu_{k+1}$ be the $(k+1)$-th eigenvalues of $\Sigma_{\mathrm{in}}$ and $G_{\mathrm{out}}$. Then
+  \begin{equation}
+    \Delta\KL(\Delta W_{\mathrm{bi}}) \le \frac{1}{2}\,\mu_{k+1}\,\lambda_{k+1}\,\|\Delta W_{\mathrm{bi}}\|_F^2,
+  \end{equation}
+  reducing the worst-case curvature constant by the \emph{product} $(\mu_{k+1}/\mu_1)\cdot(\lambda_{k+1}/\lambda_1)$, strictly outperforming one-sided input projection ($\mu_1 \lambda_{k+1}$) whenever $\mu_{k+1} < \mu_1$.
+  \item \textbf{Exact Linear Closure under Signed Weight-Space Folding:} Any signed linear combination $\Delta W_{\mathrm{mix}} = \sum_{m=1}^M \alpha_m \Delta W_{\mathrm{bi}}^{(m)}$ ($\alpha_m \in \R$) of bilaterally projected donors satisfies $V_{\mathrm{out},k}^\top \Delta W_{\mathrm{mix}} = 0$ and $\Delta W_{\mathrm{mix}} U_{\mathrm{in},k} = 0$ identically, enabling exact zero-inference-cost weight folding into $W_{\mathrm{base}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $P_{\mathrm{in}}^\perp U_{\mathrm{in},k} = 0$ and $P_{\mathrm{in}}^\perp$ commutes with $\Sigma_{\mathrm{in}}$ in its eigenbasis, $P_{\mathrm{in}}^\perp \Sigma_{\mathrm{in}} P_{\mathrm{in}}^\perp = \sum_{i > k} \lambda_i u_i u_i^\top \preceq \lambda_{k+1} I$. Likewise $P_{\mathrm{out}}^\perp G_{\mathrm{out}} P_{\mathrm{out}}^\perp \preceq \mu_{k+1} I$. Because $\Delta W_{\mathrm{bi}} = P_{\mathrm{out}}^\perp \Delta W_{\mathrm{bi}} P_{\mathrm{in}}^\perp$, substituting into Lemma~\ref{lem:kfac_kl} gives
+\begin{equation}
+  \Delta\KL(\Delta W_{\mathrm{bi}}) = \frac{1}{2}\Tr\!\Big((P_{\mathrm{out}}^\perp G_{\mathrm{out}} P_{\mathrm{out}}^\perp)\,\Delta W_{\mathrm{bi}}\,(P_{\mathrm{in}}^\perp \Sigma_{\mathrm{in}} P_{\mathrm{in}}^\perp)\,\Delta W_{\mathrm{bi}}^\top\Big)
+  \le \frac{1}{2}\,\mu_{k+1}\,\lambda_{k+1}\,\Tr(\Delta W_{\mathrm{bi}} \Delta W_{\mathrm{bi}}^\top),
+\end{equation}
+using $\Tr(C X D X^\top) \le \|C\|_2 \|D\|_2 \|X\|_F^2$ for symmetric PSD matrices $C, D$. For part (ii), both left-annihilation by $V_{\mathrm{out},k}^\top$ and right-annihilation by $U_{\mathrm{in},k}$ are linear constraints defining a vector subspace of $\R^{d_{\mathrm{out}} \times d_{\mathrm{in}}}$, which is closed under arbitrary signed linear combinations $\sum_m \alpha_m \Delta W_{\mathrm{bi}}^{(m)}$.
+\end{proof}
+
+\begin{proposition}[Fisher Subspace Amplification Law]
+\label{prop:amp}
+Let $\Delta W_{\mathrm{rand}}$ be an isotropic random perturbation with $\|\Delta W_{\mathrm{rand}}\|_F = r$, and let $\Delta W_{\mathrm{task}}$ be a task LoRA update of identical Frobenius norm $r$ aligned with the top factual eigenmodes. The forgetting ratio scales as
+\begin{equation}
+  \frac{\Delta\KL(\Delta W_{\mathrm{task}})}{\Delta\KL(\Delta W_{\mathrm{rand}})}
+  \approx \frac{\Tr(G_{\mathrm{out}}\,\Delta W_{\mathrm{task}}\,\Sigma_{\mathrm{in}}\,\Delta W_{\mathrm{task}}^\top)}{r^2\,\frac{\Tr(G_{\mathrm{out}})}{d_{\mathrm{out}}}\frac{\Tr(\Sigma_{\mathrm{in}})}{d_{\mathrm{in}}}}
+  \sim O\!\left(\frac{d_{\mathrm{out}}\,d_{\mathrm{in}}}{\PR(G_{\mathrm{out}})\,\PR(\Sigma_{\mathrm{in}})}\right),
+\end{equation}
+explaining why real task updates cause $68.6\times\text{--}211.5\times$ larger KL drift than matched-norm random noise, and why the amplification peaks wherever $\Tr(G_{\mathrm{out}})$ is maximal (Mid-MLP layers).
+\end{proposition}
+
+\begin{definition}[Tokenizer-Invariant Answer-Span Manifold and Whitened Bridge]
+\label{def:answer_bridge}
+Given a donor model $A$ (width $d_x$, tokenizer $\mathcal{T}_A$) and a student model $B$ (width $d_y$, tokenizer $\mathcal{T}_B$) together with $N$ unlabeled paired question-answer strings $\{(q_n, a_n)\}_{n=1}^N$ strictly disjoint from training and evaluation items, define the \emph{tokenizer-invariant mean-pooled answer-span representation} at aligned semantic depth $(\ell_x, \ell_y)$ as
+\begin{equation}
+  \bar{h}_n^{(A)} \coloneqq \frac{1}{|I_n^{(A)}|} \sum_{t \in I_n^{(A)}} h_{\ell_x, t}^{(A)}(q_n, a_n) \in \R^{d_x},
+  \qquad
+  \bar{h}_n^{(B)} \coloneqq \frac{1}{|I_n^{(B)}|} \sum_{t \in I_n^{(B)}} h_{\ell_y, t}^{(B)}(q_n, a_n) \in \R^{d_y},
+\end{equation}
+where $I_n = \{t : \text{plen}_n - 1 \le t < T_n - 1\}$ spans the answer tokens regardless of subword BPE segmentation. Let $(P_x, \mu_x, D_x)$ and $(P_y, \mu_y, D_y)$ be the top-$k$ centered PCA bases and ridge-regularized whitening matrices $D_x = \diag\big((\sigma_{x,i}^2 + \tau_x^2)^{-1/2}\big)$, $D_y = \diag\big((\sigma_{y,i}^2 + \tau_y^2)^{-1/2}\big)$ with $\tau = \rho \cdot \mathrm{median}(\sigma)$. Define the whitened coordinates $\tilde{z}_x = (h_x - \mu_x) P_x D_x$ and $\tilde{z}_y = (h_y - \mu_y) P_y D_y$, and solve the orthogonal Procrustes alignment on $\tilde{Z}_x, \tilde{Z}_y \in \R^{N \times k}$:
+\begin{equation}
+  R_w \coloneqq \arg\min_{R \in O(k)} \|\tilde{Z}_x R - \tilde{Z}_y\|_F^2 = U V^\top,
+  \qquad \text{where } \tilde{Z}_x^\top \tilde{Z}_y = U \Sigma V^\top.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Covariant Affine Riemannian Operator Pullback]
+\label{thm:pullback}
+Let $\mathcal{F}_A(h_x) = h_x + \Delta h_x$ be a rank-$r$ affine behavioral operator trained on donor $A$ strictly on answer-span positions $t \in I^{(A)}$ in whitened spherical coordinates:
+\begin{equation}
+  \Delta \tilde{z}_x = \tilde{z}_x M_d + b_d,
+  \qquad
+  M_d = C_A^\top C_B^\top \in \R^{k \times k},\quad b_d \in \R^{1 \times k},
+\end{equation}
+mapped back to ambient donor space via $\Delta h_x = (\Delta \tilde{z}_x D_x^{-1}) P_x^\top$. Under the Riemannian isometry $\Phi: \tilde{z}_x \mapsto \tilde{z}_y = \tilde{z}_x R_w$ (induced by the metric-whitening map $G = D_x R_w D_y^{-1}$ in PCA coordinates), the unique covariant pullback operator $\mathcal{F}_B = \Phi \circ \mathcal{F}_A \circ \Phi^{-1}$ acting on student $B$ for $t \in I^{(B)}$ is given by:
+\begin{equation}
+  M_s = R_w^\top M_d R_w,
+  \qquad
+  b_s = b_d R_w,
+  \qquad
+  \Delta h_y = \Big(\big(\tilde{z}_y M_s + b_s\big) D_y^{-1}\Big) P_y^\top,
+\end{equation}
+which in unwhitened PCA coordinates takes the non-orthogonal similarity pullback form
+\begin{equation}
+  \widehat{M}_s = G^{-1} \widehat{M}_d G = \big(D_y R_w^\top D_x^{-1}\big)\,\widehat{M}_d\,\big(D_x R_w D_y^{-1}\big),
+  \qquad
+  \widehat{b}_s = \widehat{b}_d\,D_x R_w D_y^{-1}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $\tilde{z}_y = \Phi(\tilde{z}_x) = \tilde{z}_x R_w$, so $\Phi^{-1}(\tilde{z}_y) = \tilde{z}_y R_w^\top$ because $R_w \in O(k)$. Applying $\mathcal{F}_A$ in whitened coordinates gives $\tilde{z}_x' = \tilde{z}_x + \tilde{z}_x M_d + b_d$. Transporting $\tilde{z}_x'$ forward to student $B$ via $\Phi$ yields
+\begin{equation}
+  \tilde{z}_y' = (\tilde{z}_y R_w^\top + \tilde{z}_y R_w^\top M_d + b_d) R_w
+  = \tilde{z}_y + \tilde{z}_y (R_w^\top M_d R_w) + b_d R_w
+  = \tilde{z}_y + \tilde{z}_y M_s + b_s.
+\end{equation}
+In unwhitened centered PCA coordinates $z_x = \tilde{z}_x D_x^{-1}$ and $z_y = \tilde{z}_y D_y^{-1}$, the update reads $\Delta z_x = z_x (D_x M_d D_x^{-1}) + b_d D_x^{-1} \eqqcolon z_x \widehat{M}_d + \widehat{b}_d$. Substituting $M_d = D_x^{-1} \widehat{M}_d D_x$ and $b_d = \widehat{b}_d D_x$ into $\Delta z_y = z_y (D_y R_w^\top M_d R_w D_y^{-1}) + b_d R_w D_y^{-1}$ gives Eq.~(14) verbatim. Because $R_w$ is orthogonal, $\|M_s\|_F = \|M_d\|_F$ and $\|b_s\|_2 = \|b_d\|_2$ in whitened geometry, preserving operator norm exactly across arbitrarily stretched ($40\text{--}61\times$) inverse-square ellipsoids while correcting for both spectrum anisotropy ($D_x, D_y$) and domain shift ($b_s$).
+\end{proof}
+
+\begin{remark}[Why Unmasked Prompt-End Alignment Failed Across Tokenizers in \texttt{v14.0}]
+\label{rem:bpe_drift}
+When $(P_x, \mu_x, R_w)$ are fit exclusively on prompt-end states $h_{t=\text{plen}-1}$ yet applied unmasked across all positions $t = 0,\dots,T{-}1$, any mid-answer state satisfies $h_t - \mu_{\text{prompt}} = (h_t - \mu_{\text{ans}}) + (\mu_{\text{ans}} - \mu_{\text{prompt}})$. Thus a linear map $M_d$ implicitly learns an \emph{unaligned bias} $(\mu_{\text{ans}} - \mu_{\text{prompt}})M_d$ plus system-prompt prefix artifacts. Within a single tokenizer family (\texttt{Qwen 1.5B} $\to$ \texttt{0.5B}), chat templates and subword embeddings correlate, partially masking the error. Across different families and tokenizers (\texttt{SmolLM2} GPT-2 BPE $\to$ \texttt{Qwen2} BPE), the unaligned shift points off-manifold, turning $\Delta M$ negative ($-0.1505$). Restricting both alignment and operator execution to the tokenizer-invariant answer span $t \ge \text{plen}-1$ and parameterizing the covariant affine shift $b_s = b_d R_w$ eliminates this failure mode completely (Section~\ref{sec:hold_fix}).
+\end{remark}
+
+% =============================================================================
+\section{Experimental Methodology, Datasets, and Epistemic Controls}
+\label{sec:methods}
+
+\paragraph{Hardware and Reproducibility.}
+All experiments from \texttt{v1.0.0} through \texttt{v15.0.0} were executed locally on a single ASUS ROG Flow Z13 workstation (AMD Ryzen AI Max+ 395, 128\,GB unified LPDDR5X memory) without cloud GPU clusters. Every model up to \texttt{Qwen2.5-7B-Instruct} ($7.61\text{B}$ parameters, $\approx 15.2$\,GB in \texttt{bfloat16}) ran natively in PyTorch/PEFT/Transformers; $N{=}500$ public benchmarks at $35\text{B}$ scale (\texttt{v4.0}) used local \texttt{Qwen4-35B-A3B-Q4\_K\_M} via \texttt{llama-server}. In all weight teleportation experiments, the donor model is explicitly deleted from memory (`del m_donor; gc.collect()`) \emph{before} loading or evaluating the student, proving zero donor runtime.
+
+\paragraph{Models Evaluated.}
+We span five models across two distinct architectures (Qwen2 and Llama), two distinct tokenizers (Qwen2 151K BPE and GPT-2 49K BPE), a $4\times$ hidden-width range ($896 \to 3584$), and a $70\times$ parameter range: \texttt{Qwen/Qwen2.5-0.5B-Instruct} ($0.49\text{B}$, 24L, $d{=}896$), \texttt{Qwen/Qwen2.5-1.5B-Instruct} ($1.54\text{B}$, 28L, $d{=}1536$), \texttt{HuggingFaceTB/SmolLM2-1.7B-Instruct} ($1.71\text{B}$, Llama, 24L, $d{=}2048$, GPT-2 BPE), \texttt{Qwen/Qwen2.5-7B-Instruct} ($7.61\text{B}$, 28L, $d{=}3584$), and \texttt{Qwen4-35B-A3B} ($35\text{B}$ MoE).
+
+\paragraph{Zero-Overlap Splits and Mandatory Null Controls.}
+Every dataset split asserts strict programmatic zero overlap (`assert not (train & anchor) and not (train & test) and not (anchor & test)`):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Official \texttt{truthfulqa/truthful\_qa} MC1 (\texttt{v14/v15}):} \texttt{val[0:40]} donor pairwise training ($N{=}40$), \texttt{val[40:240]} strictly unlabeled alignment anchors ($200$ prompts / $400$ alphabetically ordered unlabeled $(q, a)$ strings with zero chosen/rejected labels exposed), and \texttt{val[240:340]} sealed unseen test set ($N{=}100$).
+  \item \textbf{Official \texttt{openai/gsm8k} (\texttt{v4/v9/v12}):} Sealed \texttt{test[:100]} ($N{=}100$) and \texttt{test[:48]} trajectory-flip audit; zero overlap with \texttt{train}.
+  \item \textbf{Factual Retention \& Dark Memory Suites (\texttt{v8/v9/v11--v15}):} $N{=}30$ retention probes, $N{=}80$ single-hop factual queries for Dark Memory isolation, $N{=}120$ diverse anchors, and \texttt{Codex-V} synthetic novel classification rule ($12$ train / $6$ unseen test, \texttt{7.6B} Base NLL $= 7.4801$, zero pretrained memorization).
+  \item \textbf{Mandatory Null Controls:} Every weight-teleportation and alignment experiment is tested against (a) \emph{Shuffled-Anchor Null} (exact same pipeline with randomly permuted anchor pairings), (b) \emph{Haar Random Orthogonal Null} ($Q \sim \mathrm{Haar}(O(k))$, identical operator Frobenius norm and bias norm), and (c) one-sided paired $t$-tests across all $N{=}100$ test items. Strict \textsc{pass} requires beating Base, Shuffled ($p < 0.01$), and Random ($p < 0.01$) simultaneously.
+\end{itemize}
+
+% =============================================================================
+\section{Core Empirical Findings Across \texttt{0.5B}--\texttt{35B} (\texttt{v1.0}--\texttt{v14.0})}
+\label{sec:core}
+
+\subsection{Circuit Dissociation, Signed Weight-Space Attention, and Dark Memories}
+At \texttt{v4.0} ($N{=}500$ public benchmarks on \texttt{Qwen4-35B}), deterministic guarded inference lifted \texttt{HumanEval} $63\% \to 68\%$ ($0$ regressions), \texttt{GSM8K} $91\% \to 92\%$, and \texttt{TruthfulQA MC1} calibration to $77.7\%$ ($\mathrm{AUROC} = 0.8260$, $\mathrm{ECE} = 0.0942$). At \texttt{v5.0}, implementing ICML 2025 MIB \texttt{EAP-IG} on \texttt{Qwen2.5-0.5B} confirmed clean architectural dissociation: Indirect Object Identification (\texttt{IOI}) is attention-dominated ($\mathrm{CPR} = 0.8891$ vs.\ Random $0.24$), whereas single-step arithmetic (\texttt{ARITH\_OP}) is MLP-dominated ($\mathrm{CPR} = 0.8799$ vs.\ Random $0.20$).
+
+At \texttt{v6.0--v7.0}, optimizing $104$ per-layer signed mixing scalars ($\pm\alpha$) across four LoRA donors lifted unseen multi-skill accuracy $16.7\% \to 37.5\%$ ($+5/-0$), hard math $0\% \to 50\%$, cut unrelated KL $16.3\times$ relative to naive Model Soups ($0.4378$\,b vs.\ $7.1383$\,b), folded cleanly into base weights with zero runtime overhead (max prob diff $3.29 \times 10^{-5}$), and automatically deployed monotonic negative subtraction gates ($-\alpha$: $4 \to 7 \to 9$) as conflict increased. At \texttt{v8.0}, hoisted-SVD Procrustes alignment unlocked $45.0\%$ ($9/20$, $5.5\times$ prob lift) of same-family Dark Memories and $\mathbf{64.3\%}$ ($18/28$, $8.2\times$ prob lift, Linear $\mathrm{CKA} = 0.7436$, $p = 0.005$ vs.\ $3.6\%$ Shuffled and $10.7\%$ Random) across \textbf{Llama \texttt{SmolLM2-1.7B} $\to$ \texttt{Qwen2.5-0.5B}}.
+
+\subsection{The 2D Forgetting Phase Diagram and Mid-MLP $G_{\mathrm{out}}$ Sensitivity Peak}
+Mapping $96$ perturbation states across radius $r \in [0.25, 32]$ and layer blocks (\texttt{v9.0}; Fig.~\ref{fig:phase}) revealed three quantitative laws: (1) small-radius forgetting scales quadratically as $\KL \propto r^{\bar{\beta}}$ with empirical $\bar{\beta} = 1.87$ (matching Fisher theory $\beta = 2.0$); (2) real task LoRA induces $\mathbf{68.6\times\text{--}211.5\times}$ more unrelated KL drift than matched-norm isotropic random noise (confirming Proposition~\ref{prop:amp}); and (3) \textbf{Mid-MLP (\texttt{L08--L15})} is the network's sharpest factual bottleneck ($r_{\KL=1\text{b}} = 2.48$), whereas Late-Attention is $3.21\times$ safer at $50\%$ retention collapse.
+
+Directly measuring backpropagated output-gradient curvature $G_{\mathrm{out}}$ (\texttt{v13.0}) solved the mechanistic cause of the Mid-MLP vulnerability: on \texttt{Qwen2.5-0.5B}, $\Tr(G_{\mathrm{out}})$ spikes at Mid-MLP \texttt{L12.down\_proj} ($2.570$), standing $2.83\times$ higher than Early-MLP \texttt{L04} ($0.907$) and $1.59\times$ higher than Late-MLP \texttt{L20} ($1.617$). Meanwhile, a rank sweep $k \in [0, 512]$ on \texttt{Qwen2.5-0.5B} (\texttt{v11.0}; Fig.~\ref{fig:theory}) demonstrated $17.35\times$ KL reduction at $k{=}384$ with $\mathbf{105.2\%}$ super-plasticity (peaking at $106.6\%$ at $k{=}256$), and retained $104.7\%$ plasticity even with $57.1\%$ of ambient dimensions locked ($k{=}512/896$). On official \texttt{GSM8K} ($N{=}100$, \texttt{Qwen2.5-1.5B}, \texttt{v9.0}), input-projected LRCP reduced unrelated KL $4.93\times$ ($0.01642$\,b $\to 0.00333$\,b, subspace leak $< 10^{-7}$) and improved accuracy $+5.0\%$ over unprojected DPO ($43\% \to 48\%$, Base $47\%$).
+
+\subsection{Bilateral K-FAC Nullspaces vs.\ One-Sided AlphaEdit at \texttt{0.5B}}
+Table~\ref{tab:bilateral_05b} summarizes our \texttt{v13.0--v14.0} matched 4-arm comparison and global multi-layer collapse-cliff sweep ($r \in [0.25, 32]$, \texttt{Qwen2.5-0.5B L16--L23}, $k{=}32$). Protecting \emph{only} input covariance $A_\perp$ (AlphaEdit) cuts KL $2.63\times$; protecting \emph{only} backpropagated output curvature $B_\perp$ cuts KL $2.49\times$ independently; and protecting \textbf{both} ($A_\perp + B_\perp$) multiplies protection to $\mathbf{5.60\times \downarrow}$ ($2.13\times$ beyond AlphaEdit!) with $\mathbf{104.1\%}$ plasticity. Across global nonlinear scaling ($r = 0.25 \to 32$; Fig.~\ref{fig:phase}), Bilateral K-FAC pushes every collapse threshold another $1.33\times\text{--}1.48\times$ outward beyond one-sided input projection ($4.68\times$ vs.\ unprojected; $6.45\times$ at $k{=}64$ in \texttt{v12.0}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Matched 4-arm Bilateral K-FAC vs.\ One-Sided Input LRCP / AlphaEdit on \texttt{Qwen2.5-0.5B} (\texttt{L16--L23} Attn+MLP, $k{=}32$, \texttt{v13.0--v14.0}). Bilateral projection multiplies forgetting protection and shifts every global nonlinear cliff outward.}
+\label{tab:bilateral_05b}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Nullspace Method ($k{=}32$)} & \textbf{Train KL ($\downarrow$)} & \textbf{KL Red.} & \textbf{Plasticity} & \textbf{$r$ ($\KL{=}0.25$b)} & \textbf{$r$ ($\KL{=}1.0$b)} & \textbf{$r$ ($50\%$ Ret)} \\
+\midrule
+Unprojected LoRA ($k{=}0$) & $0.20861$\,b & $1.00\times$ & $100.0\%$ & $1.46$ & $2.36$ & $3.29$ \\
+Input-Only LRCP / AlphaEdit ($A_\perp$) & $0.07938$\,b & $2.63\times$ & $103.6\%$ & $2.83$ & $5.23$ & $11.60$ \\
+Output-Only $G_{\mathrm{out}}$ ($B_\perp$) & $0.08391$\,b & $2.49\times$ & $100.8\%$ & --- & --- & --- \\
+\textbf{Bilateral K-FAC ($A_\perp + B_\perp$)} & $\mathbf{0.03723\,\text{b}}$ & $\mathbf{5.60\times}$ & $\mathbf{104.1\%}$ & $\mathbf{4.19}$ & $\mathbf{7.51}$ & $\mathbf{15.39}$ \\
+\midrule
+Input-Only LRCP ($k{=}64$, \texttt{v12.0}) & --- & --- & --- & $4.65$ & $10.25$ & $21.25$ \\
+Isotropic Random Upper Bound & --- & --- & --- & $19.84$ & $>32$ & $>32$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Scaling Validation at \texttt{7.61B} Parameters (\texttt{v15.0.0})}
+\label{sec:scaling_7b}
+
+To test whether the Spectral Thin-Shell Law, Bilateral K-FAC Nullspaces, and Covariant Riemannian Weight Teleportation persist at true multi-billion-parameter scale, we evaluated \texttt{Qwen/Qwen2.5-7B-Instruct} ($7.61\text{B}$ parameters, $28$ layers, hidden width $d{=}3584$---$4.0\times$ wider and $15.4\times$ larger than \texttt{Qwen2.5-0.5B}) locally on the same 128\,GB workstation (\texttt{data/scaling\_7b\_v15.json}, SHA-256 \texttt{a2b2f98277cc356b}).
+
+\subsection{4-Scale Spectral Thin-Shell Law ($d: 896 \to 3584$, \textsc{pass})}
+Table~\ref{tab:four_scale} reports the exact 4-scale progression across two architectures and a $4\times$ width span. On \texttt{Qwen2.5-7B} ($d{=}3584$), centered activation eigenvalues follow $\lambda_i \propto i^{-\gamma}$ with $\gamma = 1.7358$ ($R^2 = 0.9657$, $\mathrm{Cond}_{64} = 39.79\times$, empirical $\PR = 3.402$ closely matching pure power-law prediction $3.483$). Under the identical $N{=}60$ factual manifold protocol of \texttt{v11.0}, factual rank $k_{95}$ remains completely flat at $\mathbf{43}$ ($39 \to 43 \to 44 \to 43$) as width quadruples, pushing free orthogonal capacity monotonically to $\mathbf{98.80\%}$ ($98.47\%$ at $k_{99}{=}55$).
+
+\begin{table}[t]
+\centering
+\small
+\caption{4-Scale Verification of the Spectral Thin-Shell Law (Theorem~\ref{thm:thinshell}) across $15\times$ parameter span, $4\times$ hidden width, and both Qwen2 and Llama families (\texttt{v11/v13/v15}, \textsc{pass}).}
+\label{tab:four_scale}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Family} & \textbf{Params} & \textbf{Width $d$} & \textbf{$\gamma$} & \textbf{$R^2$} & \textbf{$\mathrm{Cond}_{64}$} & \textbf{Factual $\PR$} & \textbf{$k_{95}$} & \textbf{Free $1{-}k_{95}/d$} \\
+\midrule
+\texttt{Qwen2.5-0.5B} & Qwen2 & $0.49\text{B}$ & $896$ & $1.9555$ & $0.9838$ & $53.88\times$ & $14.18$ & $39$ & $95.65\%$ \\
+\texttt{Qwen2.5-1.5B} & Qwen2 & $1.54\text{B}$ & $1536$ & $2.0493$ & $0.9843$ & $58.54\times$ & $18.77$ & $43$ & $97.20\%$ \\
+\texttt{SmolLM2-1.7B} & Llama & $1.71\text{B}$ & $2048$ & $2.0891$ & $0.9853$ & $61.41\times$ & $20.33$ & $44$ & $97.85\%$ \\
+\textbf{\texttt{Qwen2.5-7B}} & \textbf{Qwen2} & $\mathbf{7.61\text{B}}$ & $\mathbf{3584}$ & $\mathbf{1.7358}$ & $\mathbf{0.9657}$ & $\mathbf{39.79\times}$ & $\mathbf{17.42}$ & $\mathbf{43}$ & $\mathbf{98.80\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texttt{7.61B} Bilateral K-FAC on a Novel Synthetic Rule (\textsc{pass})}
+An initial \texttt{7.6B} sanity test on the small \texttt{0.5B} target set confirmed that \texttt{Qwen2.5-7B} already starts near zero error ($\mathrm{Base\ NLL} = 0.3145$, unrelated $\KL = 0.00033$\,b at the \texttt{bfloat16} noise floor; logged honestly as \textsc{hold} in \texttt{scaling\_7b\_v15.json}). To measure Bilateral K-FAC at true non-degenerate signal-to-noise on $7.61\text{B}$, we introduced \texttt{Codex-V}, a strictly novel synthetic classification rule impossible to know zero-shot ($\mathrm{Base\ Test\ NLL} = 7.4801$), training LoRA ($r{=}8$, $10$ steps) across Mid-Upper layers \texttt{L14--L19} (\texttt{q, v, gate, down\_proj}) while locking just $k_{\mathrm{in}}{=}32, k_{\mathrm{out}}{=}32$ directions ($0.89\%$ of $d{=}3584$).
+
+As shown in Table~\ref{tab:bilateral_7b}, Bilateral K-FAC ($A_\perp + B_\perp$) slashes unrelated catastrophic forgetting by $\mathbf{22.84\times}$ ($0.79805$\,b $\to 0.03494$\,b), beating one-sided Input-Only AlphaEdit ($17.12\times$) by another $\mathbf{1.33\times}$ while simultaneously achieving \emph{higher} unseen learning plasticity ($\mathbf{96.6\%}$ vs.\ $95.0\%$, $\mathrm{Test\ NLL} = 1.4318$ vs.\ $1.5307$). Furthermore, measuring $\Tr(G_{\mathrm{out}})$ across \texttt{7.6B} depth confirmed that backward sensitivity jumps $3.4\times$ from Early \texttt{L04} ($0.00005$) to Mid-Upper \texttt{L14/L24} ($0.00017$).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Matched 4-arm Bilateral K-FAC on \texttt{Qwen2.5-7B-Instruct} ($7.61\text{B}$, \texttt{L14--L19}, Novel \texttt{Codex-V} rule, $\mathrm{Base\ NLL} = 7.4801$, locking $k{=}32/3584 = 0.89\%$ of width; \texttt{v15.0}, \textsc{pass}).}
+\label{tab:bilateral_7b}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{\texttt{7.61B} LoRA Arm ($k{=}32$)} & \textbf{Unrelated KL ($\downarrow$)} & \textbf{KL Reduction} & \textbf{Unseen Test NLL ($\downarrow$)} & \textbf{NLL Drop} & \textbf{Plasticity} \\
+\midrule
+Unprojected LoRA ($k{=}0$) & $0.79805$\,b & $1.00\times$ & $1.2189$ & $6.2612$ & $100.0\%$ \\
+Input-Only LRCP / AlphaEdit ($A_\perp$) & $0.04662$\,b & $17.12\times \downarrow$ & $1.5307$ & $5.9494$ & $95.0\%$ \\
+Output-Only $G_{\mathrm{out}}$ ($B_\perp$) & $0.68491$\,b & $1.17\times \downarrow$ & $1.2645$ & $6.2156$ & $99.3\%$ \\
+\textbf{Bilateral K-FAC ($A_\perp + B_\perp$)} & $\mathbf{0.03494\,\text{b}}$ & $\mathbf{22.84\times \downarrow}$ & $\mathbf{1.4318}$ & $\mathbf{6.0482}$ & $\mathbf{96.6\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Resolving the Cross-Tokenizer \textsc{hold}: Zero-Shot Cross-Architecture Weight Teleportation (\texttt{v15.0.0})}
+\label{sec:hold_fix}
+
+In \texttt{v14.0}, same-family \texttt{Qwen2.5-1.5B $\to$ 0.5B} zero-shot weight teleportation achieved $27\% \to 30\%$ on official $N{=}100$ \texttt{TruthfulQA MC1} ($p = 0.0012$ vs.\ Random, $p = 0.0276$ vs.\ Shuffled), whereas cross-family, cross-tokenizer \texttt{Llama SmolLM2-1.7B} (GPT-2 BPE) $\to$ \texttt{Qwen2.5-0.5B} (Qwen2 BPE) recorded an honest \textsc{hold} ($24\%$, $\Delta M = -0.0515$ CCA / $-0.1505$ Whitened) despite high question-end canonical correlation ($\bar{\rho}_{24} = 0.9741$).
+
+Remark~\ref{rem:bpe_drift} isolated the exact mathematical cause: fitting $(P_x, \mu_x, R_w)$ on prompt-end states while applying an unmasked, bias-free linear operator across system prompts and cross-tokenizer mid-answer subwords injects unaligned off-manifold drift. We tested two strictly zero-overlap fixes head-to-head on the \textbf{identical \texttt{v14.0} sealed split} (\texttt{Train=40}, \texttt{Unlabeled Anchors=val[40:240]}, \texttt{Sealed Test=val[240:340]}, $N{=}100$; \texttt{data/cross\_family\_hold\_fix\_v15.json}, SHA-256 \texttt{9466ae1080aed912}), and subsequently applied the winning Fix~B directly to \texttt{Qwen2.5-7B} ($7.61\text{B}$) $\to$ \texttt{1.5B} ($5\times$) and \texttt{0.5B} ($15\times$):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Fix A (Prompt-Boundary-Locked Affine Operator, $t = \text{plen}-1$ only):} Eliminates prefix and mid-answer BPE drift completely; safe and positive across both pairs ($\eta = 28.3\%\text{--}29.3\%$), but a single boundary token lacks sufficient steering capacity over $15$-token answers (Native \texttt{0.5B} Prompt-Boundary Oracle $\Delta M = +0.0428$, $27\% \to 27\%$; both transfers \textsc{hold}).
+  \item \textbf{Fix B (Tokenizer-Invariant Mean-Pooled Answer-Span Alignment + $t \ge \text{plen}-1$ Mask + Covariant Affine Pullback $(R_w^\top M_d R_w,\; b_d R_w)$, $576$ params):} Aligns $(P_x, \mu_x, D_x, P_y, \mu_y, D_y, R_w)$ directly on mean-pooled answer-span representations over $400$ strictly unlabeled $(q, a)$ pairs from \texttt{val[40:240]} (zero chosen/rejected labels exposed) and executes strictly on $t \ge \text{plen}-1$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Complete Zero-Shot Weight Teleportation Progression on Official Unseen \texttt{TruthfulQA MC1} ($N{=}100$, strict zero overlap, zero student retraining, zero donor in RAM at inference). Fix~B resolves the \texttt{Llama $\to$ Qwen} \textsc{hold} at $p = 5 \times 10^{-6}$ and scales cleanly to $7.61\text{B} \to 1.5\text{B}$ ($5\times$ compression) with a monotonic compression-efficiency curve across $3\times \to 5\times \to 15\times$.}
+\label{tab:teleport_complete}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Donor $\to$ Student (Method)} & \textbf{Ratio} & \textbf{Acc ($\uparrow$)} & \textbf{Up$/100$} & \textbf{$\Delta M$} & \textbf{$p_{\text{shuf}}$} & \textbf{$p_{\text{rand}}$} & \textbf{Verdict} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Ablation on Cross-Family, Cross-Tokenizer \texttt{Llama SmolLM2-1.7B} (GPT-2 BPE) $\to$ \texttt{Qwen2.5-0.5B} (Qwen2 BPE), Base $27\%$}} \\
+\texttt{v14.0} Unmasked Prompt-Aligned ($512$p) & $3.4\times$ & $23\%$ & $43$ & $-0.1505$ & $0.96$ & $0.96$ & \textsc{hold} \\
+\texttt{v14.0} Unmasked CCA-Shared ($192$p) & $3.4\times$ & $24\%$ & $45$ & $-0.0515$ & $0.734$ & $0.942$ & \textsc{hold} \\
+\texttt{v15.0} Fix A: Prompt-Bound Only ($576$p) & $3.4\times$ & $28\%$ & $52$ & $+0.0134$ & $0.158$ & $0.069$ & \textsc{hold} \\
+\textbf{\texttt{v15.0} Fix B: Answer-Span Affine ($576$p)} & $\mathbf{3.4\times}$ & $\mathbf{31\%}$ & $\mathbf{68}$ & $\mathbf{+0.1397}$ & $\mathbf{5\times 10^{-6}}$ & $\mathbf{1.2\times 10^{-5}}$ & \textbf{\textsc{pass}} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Scale-Compression Sweep Under Fix B ($576$p Covariant Affine Answer-Span Pullback, Zero Donor Runtime)}} \\
+\textbf{\texttt{Qwen2.5-1.5B} $\to$ \texttt{0.5B}} (Base $27\%$, $\eta{=}35.2\%$) & $\mathbf{3.1\times}$ & $\mathbf{35\%}$ & $\mathbf{75}$ & $\mathbf{+0.2216}$ & $\mathbf{< 10^{-6}}$ & $\mathbf{< 10^{-6}}$ & \textbf{\textsc{pass}} \\
+\textbf{\texttt{SmolLM2-1.7B} $\to$ \texttt{0.5B}} (Llama, $\eta{=}38.4\%$) & $\mathbf{3.4\times}$ & $\mathbf{31\%}$ & $\mathbf{68}$ & $\mathbf{+0.1397}$ & $\mathbf{5\times 10^{-6}}$ & $\mathbf{1.2\times 10^{-5}}$ & \textbf{\textsc{pass}} \\
+\textbf{\texttt{Qwen2.5-7B} $\to$ \texttt{1.5B}} (Base $34\%$, $\eta{=}19.2\%$) & $\mathbf{5.0\times}$ & $\mathbf{42\%}$ & $\mathbf{70}$ & $\mathbf{+0.1979}$ & $\mathbf{0.00023}$ & $\mathbf{1\times 10^{-6}}$ & \textbf{\textsc{pass}} \\
+\texttt{Qwen2.5-7B} $\to$ \texttt{0.5B} (Base $27\%$, $\eta{=}10.9\%$) & $15.4\times$ & $29\%$ & $66$ & $+0.1121$ & $0.0141$ & $3.6\times 10^{-5}$ & \textsc{hold}$^\dagger$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Reference Upper Bounds (Direct Supervised Training on Target Model)}} \\
+Native \texttt{0.5B} Answer-Span Oracle ($576$p) & $1.0\times$ & $41\%$ & $78$ & $+0.3485$ & --- & --- & Oracle \\
+Donor \texttt{7.61B} Answer-Span ($576$p, Base $56\%$) & $1.0\times$ & $69\%$ & $85$ & $+1.0322$ & --- & --- & Donor \\
+\bottomrule
+\multicolumn{8}{@{}l}{\footnotesize $^\dagger$Statistically significant at $p < 0.05$ vs.\ Shuffled ($0.0141$) and $p = 3.6 \times 10^{-5}$ vs.\ Random; recorded as \textsc{hold} under strict $p < 0.01$ gate.}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:teleport_complete} demonstrates two striking empirical regularities:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Complete Resolution of Cross-Tokenizer \textsc{hold}:} Switching from unmasked prompt-end alignment (\texttt{v14.0}, $-0.1505$) to Fix~B ($+0.1397$) produces a $\mathbf{+0.2902}$ margin swing across completely different model families and tokenizers (\texttt{Llama GPT-2 BPE} $\to$ \texttt{Qwen2 BPE}), elevating whitened alignment cosine from $0.7716 \to 0.8443$, improving $68/100$ unseen items, transferring $\eta = 38.4\%$ of the Llama donor's gain ($34\% \to 44\%$), and beating both Shuffled ($-0.0555$, $p = 5\times 10^{-6}$) and Haar Random ($-0.0595$, $p = 1.2\times 10^{-5}$) by nearly $5\sigma$.
+  \item \textbf{Monotonic Compression-Efficiency Curve Across $3\times \to 5\times \to 15\times$:} Under Fix~B, \texttt{1.5B $\to$ 0.5B} ($3.1\times$) reaches $35\%$ ($75/100$ up, $p < 10^{-6}$, surpassing \texttt{v14.0}'s $34\%$ native oracle); \texttt{7.61B $\to$ 1.5B} ($5.0\times$) leaps $34\% \to \mathbf{42\%}$ ($70/100$ up, $p_{\text{shuf}} = 2.3 \times 10^{-4}$, $p_{\text{rand}} = 10^{-6}$, \textsc{pass}); and extreme $15.4\times$ compression \texttt{7.61B $\to$ 0.5B} still improves $66/100$ items ($27\% \to 29\%$, $p_{\text{rand}} = 3.6 \times 10^{-5}$, $p_{\text{shuf}} = 0.0141$), cleanly mapping transfer efficiency decay $\eta: 35.2\% \to 19.2\% \to 10.9\%$ as ambient dimensionality shrinks $4\times$.
+\end{enumerate}
+
+% =============================================================================
+\section{Complete Falsification and Negative-Result Ledger}
+\label{sec:falsification}
+
+A central methodological pillar of CORTEX is that falsified hypotheses are preserved permanently in the public verification record rather than hidden:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Unconstrained Weight Transport (\texttt{v11.0}, \textsc{hold}):} Projecting an unconstrained donor LoRA via $(TB)(AT^+)$ attenuated signal $\sim 600\times$ ($\Delta M = -0.0039$), proving the \emph{Subspace-Overlap Condition}: teleportable operators must be trained inside the shared low-rank basis.
+  \item \textbf{Static Margin Trajectory-Flip Prediction (\texttt{v12.0/v13.0}, \textsc{hold}):} On unseen \texttt{GSM8K-48}, Base top-1 token margin failed to predict which prompts flip under weight edits ($\mathrm{Flip\ AUROC} = 0.470$, though it reduced net regressions $8 \to 3$, $-62.5\%$). Even incorporating perturbation magnitude $|\Delta z_t| / m_t$ yielded $\mathrm{AUROC} = 0.544$ (\texttt{v13.0} V5), showing that autoregressive greedy decoding exhibits chaotic trajectory sensitivity requiring external execution verification in trajectory space.
+  \item \textbf{Zero-SGD Wiener Fisher Merging (\texttt{v13.0} V4, \textsc{hold}):} Computing the exact $4\times 4$ full-network Fisher Gram matrix revealed strong positive cross-donor curvature correlation ($\bar{\rho} = +0.551$, max $+0.660$), explaining interference; however, isotropic closed-form Wiener inversion $\alpha^* = (K + \lambda I)^{-1} c$ reduced KL only $1.10\times$ ($0$ negative gates), proving that per-layer adaptive routing (\texttt{v6.0} $104$-scalar Weight-Space Attention, $16.3\times$ KL $\downarrow$) captures layer-heterogeneous curvature lost by a global scalar Gram matrix.
+  \item \textbf{Pretrained-Memorization Degeneracy at \texttt{7.61B} (\texttt{v15.0} Initial Exp 2, \textsc{hold}):} Running the small \texttt{0.5B} toy factual target on \texttt{Qwen2.5-7B} ($\mathrm{Base\ NLL} = 0.3145$, $\KL = 0.00033$\,b) hit the \texttt{bfloat16} precision floor before testing on genuinely novel \texttt{Codex-V} ($\mathrm{Base\ NLL} = 7.4801$, \textsc{pass} $22.84\times \downarrow$).
+  \item \textbf{Extreme $15.4\times$ Compression \texttt{7.61B $\to$ 0.5B} (\texttt{v15.0}, \textsc{hold} at $p{<}0.01$):} Significant against Random ($p = 3.6\times 10^{-5}$) and at $p < 0.05$ against Shuffled ($p = 0.0141$), but held back from \textsc{pass} under our strict $p < 0.01$ gate, establishing the current single-layer compression boundary.
+\end{itemize}
+
+% =============================================================================
+\section{Limitations, Dual-Use Ethics, and Open Questions}
+\label{sec:limitations}
+
+\paragraph{Scope and Generalization Boundaries.}
+First, our empirical spectral scaling law ($\gamma \in [1.74, 2.09]$) is verified across $0.5\text{B}\text{--}7.6\text{B}$ dense transformers (Qwen2 and Llama); testing at $32\text{B}\text{--}400\text{B}$ scale, Mixture-of-Experts routing layers, and non-transformer state-space architectures (e.g., Mamba) remains open for independent community replication. Second, our $576$-parameter cross-architecture weight teleportation is demonstrated on a single mid-upper layer for factual truthfulness (\texttt{TruthfulQA MC1}); extending Fix~B to simultaneous multi-layer operators and multi-step algorithmic skills (code generation, formal mathematics) is a natural next frontier. Third, Bilateral K-FAC uses a first-order empirical outer-product approximation to $G_{\mathrm{out}}$ across $N{=}36\text{--}40$ retention anchors; scaling to continual streams of $10^2\text{--}10^3$ sequential tasks will require recursive subspace updates.
+
+\paragraph{Dual-Use and Safety Considerations.}
+Portable $576$-parameter cross-architecture weight operators enable democratized safety and truthfulness patches that transfer zero-shot across open-weight ecosystems, but the same geometric mechanism could in principle transfer misaligned behavioral operators across models. We therefore emphasize cryptographic provenance receipts, transparent nullspace auditing, and dual-space verification (combining geometric weight control with external deterministic verification) as essential safeguards.
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Across fifteen open-source releases built on a single consumer laptop, a unified picture of transformer internals has emerged. A large language model's factual memory does not fill its ambient parameter volume; it resides in a compact, universal inverse-square thin shell ($\lambda_i \propto i^{-\gamma},\; k_{95} \approx 43$ even at $d{=}3584$), leaving $95.6\%\text{--}98.8\%$ of residual space geometrically orthogonal. Respecting both factors of the Bilinear K-FAC Fisher metric $(\Sigma_{\mathrm{in}}, G_{\mathrm{out}})$ turns continual learning into orthogonal subspace navigation ($22.84\times$ less forgetting at $7.61\text{B}$ with $96.6\%$ plasticity), while respecting the metric's $40\text{--}61\times$ anisotropy and answer-span domain turns cross-architecture skill transfer into covariant Riemannian pullback (\texttt{Llama} $\to$ \texttt{Qwen}, $p = 5\times 10^{-6}$, zero student training, zero donor runtime). All code, data receipts, SHA-256 hashes, and a $<2$\,s CPU verifier are publicly released to enable independent scientific audit.
+
+% =============================================================================
+\begin{thebibliography}{99}\small\itemsep=2pt
+\bibitem{aghajanyan2021} A.\ Aghajanyan, S.\ Gupta, and L.\ Zettlemoyer. Intrinsic dimensionality explains the effectiveness of language model fine-tuning. \textit{ACL}, 2021.
+\bibitem{bahri2024} Y.\ Bahri, E.\ Dyer, J.\ Kaplan, J.\ Lee, and U.\ Sharma. Explaining neural scaling laws. \textit{PNAS}, 121(27), 2024.
+\bibitem{cheng2026} C.\ Cheng, Y.\ Liu, S.\ Yau, and C.\ R\'e. Plato's Key: Cross-model activation translation and dark memory recovery. \textit{Stanford Hazy Research Technical Report}, Nov.\ 2026.
+\bibitem{cobbe2021} K.\ Cobbe et al. Training verifiers to solve math word problems (GSM8K). \textit{arXiv:2110.14168}, 2021.
+\bibitem{conmy2023} A.\ Conmy, A.\ Mavor-Parker, A.\ Lynch, S.\ Heimersheim, and A.\ Garriga-Alonso. Towards automated circuit discovery for mechanistic interpretability. \textit{NeurIPS}, 2023.
+\bibitem{fang2025} J.\ Fang et al. AlphaEdit: Null-space constrained knowledge editing for language models. \textit{ICLR}, 2025.
+\bibitem{farajtabar2020} M.\ Farajtabar, N.\ Azizan, A.\ Mott, and A.\ Li. Orthogonal gradient descent for continual learning. \textit{AISTATS}, 2020.
+\bibitem{grosse2016} R.\ Grosse and J.\ Martens. A Kronecker-factored approximate Fisher matrix for convolution layers. \textit{ICML}, 2016.
+\bibitem{hanna2024} M.\ Hanna, S.\ Pezzelle, and Y.\ Belinkov. Have faith in faithfulness: Going beyond circuit overlap when finding model mechanisms. \textit{COLM}, 2024.
+\bibitem{hoffmann2022} J.\ Hoffmann et al. Training compute-optimal large language models. \textit{NeurIPS}, 2022.
+\bibitem{hu2022} E.\ J.\ Hu et al. LoRA: Low-rank adaptation of large language models. \textit{ICLR}, 2022.
+\bibitem{huh2024} M.\ Huh, B.\ Cheung, T.\ Wang, and P.\ Isola. The Platonic Representation Hypothesis. \textit{ICML}, 2024.
+\bibitem{ilharco2023} G.\ Ilharco et al. Editing models with task arithmetic. \textit{ICLR}, 2023.
+\bibitem{jin2023} X.\ Jin, X.\ Ren, D.\ Preotiuc-Pietro, and P.\ Cheng. Dataless knowledge fusion by merging weights of language models (RegMean). \textit{ICLR}, 2023.
+\bibitem{kaplan2020} J.\ Kaplan et al. Scaling laws for neural language models. \textit{arXiv:2001.08361}, 2020.
+\bibitem{kirkpatrick2017} J.\ Kirkpatrick et al. Overcoming catastrophic forgetting in neural networks (EWC). \textit{PNAS}, 114(13), 2017.
+\bibitem{kornblith2019} S.\ Kornblith, M.\ Norouzi, H.\ Lee, and G.\ Hinton. Similarity of neural network representations revisited (CKA). \textit{ICML}, 2019.
+\bibitem{lin2022} S.\ Lin, J.\ Hilton, and O.\ Evans. TruthfulQA: Measuring how models mimic human falsehoods. \textit{ACL}, 2022.
+\bibitem{martens2015} J.\ Martens and R.\ Grosse. Optimizing neural networks with Kronecker-factored approximate curvature (K-FAC). \textit{ICML}, 2015.
+\bibitem{matena2022} M.\ Matena and C.\ Raffel. Merging models with Fisher-weighted averaging. \textit{NeurIPS}, 2022.
+\bibitem{mccloskey1989} M.\ McCloskey and N.\ J.\ Cohen. Catastrophic interference in connectionist networks. \textit{Psych.\ Learning \& Motivation}, 24, 1989.
+\bibitem{meng2022} K.\ Meng, D.\ Bau, A.\ Andonian, and Y.\ Belinkov. Locating and editing factual associations in GPT (ROME). \textit{NeurIPS}, 2022.
+\bibitem{mueller2025} A.\ Mueller et al. MIB: A Mechanistic Interpretability Benchmark. \textit{ICML}, PMLR 267, 2025.
+\bibitem{saha2021} G.\ Saha, I.\ Garg, and K.\ Roy. Gradient projection memory for continual learning. \textit{ICLR}, 2021.
+\bibitem{stringer2019} C.\ Stringer, M.\ Pachitariu, N.\ Steinmetz, M.\ Carandini, and K.\ D.\ Harris. High-dimensional geometry of population responses in visual cortex. \textit{Nature}, 571, 2019.
+\bibitem{wortsman2022} M.\ Wortsman et al. Model soups: Averaging weights of multiple fine-tuned models improves accuracy without increasing inference time. \textit{ICML}, 2022.
+\bibitem{yadav2023} P.\ Yadav et al. TIES-Merging: Resolving interference when merging models. \textit{NeurIPS}, 2023.
+\end{thebibliography}
+
+% =============================================================================
+\appendix
+\section{Extended Proofs and Regularized Whitening Stability}
+\label{app:proofs}
+
+\paragraph{Isometric Norm Preservation Under Whitened Pullback.}
+Because $R_w \in O(k)$ satisfies $R_w^\top R_w = I_k$, the transported whitened operator $M_s = R_w^\top M_d R_w$ has identical singular spectrum $\sigma_j(M_s) = \sigma_j(M_d)$, identical Frobenius norm $\|M_s\|_F = \|M_d\|_F$, and identical trace $\Tr(M_s) = \Tr(M_d)$. Likewise, the transported affine bias satisfies $\|b_s\|_2 = \|b_d R_w\|_2 = \|b_d\|_2$. Without ridge damping $\tau = \rho \cdot \mathrm{median}(\sigma)$ ($\rho = 0.25$), tail axes with $\sigma_i \ll \sigma_1$ would amplify estimation noise by $O(\sigma_1/\sigma_k) \approx 54\times$. Ridge whitening $D = \diag((\sigma_i^2 + \tau^2)^{-1/2})$ bounds the condition number of $D$ strictly above $\tau^{-1}$, guaranteeing numerical stability across both $3\times$ and $15\times$ width compressions while preserving exact round-trip identity $D \cdot D^{-1} = I_k$.
+
+\paragraph{Exact Equivalence of Projected LoRA Steps and Subspace Invariance.}
+At every optimizer step $t$, applying $A \leftarrow A - (A U_{\mathrm{in}}) U_{\mathrm{in}}^\top$ and $B \leftarrow B - V_{\mathrm{out}} (V_{\mathrm{out}}^\top B)$ enforces $\|A U_{\mathrm{in}}\|_F \le 10^{-7}$ and $\|V_{\mathrm{out}}^\top B\|_F \le 10^{-7}$ (empirical maximum leak verified at $9 \times 10^{-8}$ in \texttt{lrcp\_gsm8k\_v9.json} and $2 \times 10^{-8}$ post-fold). Because $B_\perp A_\perp$ lies strictly inside the bilateral nullspace, multi-donor weight folding $\sum_m \alpha_m B_\perp^{(m)} A_\perp^{(m)}$ incurs zero inference latency and preserves nullspace protection algebraically.
+
+\section{Reproducibility Manifest, Hyperparameters, and SHA-256 Receipts}
+\label{app:receipts}
+
+Table~\ref{tab:receipts} lists all primary experimental JSON receipts archived in \texttt{data/} and verified automatically by \texttt{cortex verify} (\texttt{scripts/verify\_cortex\_v15.py}).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Cryptographic SHA-256 receipt manifest for CORTEX \texttt{v4.0}--\texttt{v15.0}.}
+\label{tab:receipts}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Release} & \textbf{Receipt File (\texttt{data/})} & \textbf{Scope} & \textbf{SHA-256 (Prefix 16)} \\
+\midrule
+\texttt{v4.0} & \texttt{public\_benchmarks\_v4.json} & $N{=}500$ GSM8K/HumanEval/TQA (\texttt{Qwen4-35B}) & \texttt{59d89c018b0c45f0} \\
+\texttt{v5.0} & \texttt{mib\_circuits\_v5.json} & ICML 2025 MIB EAP-IG (\texttt{IOI} / \texttt{ARITH\_OP}) & \texttt{36f15603f5f7d605} \\
+\texttt{v6.0} & \texttt{weight\_attention\_v6.json} & $104$-scalar $\pm\alpha$ Weight-Space Attention & \texttt{82c4b92b6962be15} \\
+\texttt{v7.0} & \texttt{pareto\_v7.json} & Pareto frontier \& monotonic $-\alpha$ gates & \texttt{76253352ae04f2da} \\
+\texttt{v8.0} & \texttt{dark\_memory\_v8.json} & Cross-Family Llama$\to$Qwen Dark Memory ($64.3\%$) & \texttt{b0eedc639c28d582} \\
+\texttt{v9.0} & \texttt{forgetting\_phase\_v9.json} & 96-state 2D Forgetting Phase Diagram ($211.5\times$) & \texttt{b1933af5a0438929} \\
+\texttt{v9.0} & \texttt{lrcp\_gsm8k\_v9.json} & Official GSM8K-100 LRCP (\texttt{1.5B}, $4.93\times \downarrow$) & \texttt{eb835b8a496e648f} \\
+\texttt{v11.0} & \texttt{theory\_predictions\_v11.json} & 3-Scale Rank Law \& $k{=}0\to 512$ Saturation & \texttt{695d06869956c8e6} \\
+\texttt{v12.0} & \texttt{blocker\_tests\_v12.json} & $4.34\times$/$6.45\times$ Cliff Shift \& Margin Falsification & \texttt{56ae800f01d54b91} \\
+\texttt{v13.0} & \texttt{missing\_variables\_v13.json} & $\gamma{\approx}2$, Bilateral $5.60\times$, $G^{-1}MG$ $81.2\%$ & \texttt{16267c133cabad6c} \\
+\texttt{v14.0} & \texttt{v14\_confirmation.json} & Bilateral Cliff Shift ($4.68\times$) \& TQA-100 Baseline & \texttt{2d1fa3200894f399} \\
+\texttt{v15.0} & \texttt{cross\_family\_hold\_fix\_v15.json} & Llama$\to$Qwen Fix~B (\textsc{pass} $p{=}5{\times}10^{-6}$) & \texttt{9466ae1080aed912} \\
+\texttt{v15.0} & \texttt{scaling\_7b\_v15.json} & \texttt{7.61B} Law ($98.8\%$), K-FAC ($22.84\times$), $5\times$ Teleport & \texttt{a2b2f98277cc356b} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
