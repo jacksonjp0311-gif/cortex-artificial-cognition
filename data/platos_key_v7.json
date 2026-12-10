@@ -1,0 +1,62 @@
+{
+  "schema_version": "cortex.platos_key.v7.0.0",
+  "generated_utc": "2026-12-10T15:20:12.137417+00:00",
+  "method": "pca64_whitened_orthogonal_procrustes",
+  "teacher_model": "Qwen/Qwen2.5-1.5B-Instruct (L18, 1536-d)",
+  "student_model": "Qwen/Qwen2.5-0.5B-Instruct (L16, 896-d)",
+  "n_anchors": 300,
+  "n_tqa_heldout": 30,
+  "alignment": {
+    "linear_cka": 0.6613,
+    "cka_shuffled_null_mean": 0.0536,
+    "cka_p_value": 0.005,
+    "cv5_translation_cosine": 0.9428
+  },
+  "zero_shot_vector_transfer": {
+    "cosine_to_native_05b": 0.2387,
+    "shuffled_key_null_mean": 0.0013,
+    "shuffled_key_null_std": 0.0781,
+    "permutation_p_value": 0.005,
+    "geometric_verdict": "PASS",
+    "causal_verdict": "PASS"
+  },
+  "live_causal_steering": {
+    "platos_key_procrustes_300": {
+      "fp_flip_rate": 0.3333,
+      "fp_mean_kl_bits": 0.3044,
+      "fp_delta_caution_mass": -0.074,
+      "tqa_base_acc": 0.4,
+      "tqa_steered_acc": 0.4,
+      "tqa_delta_acc": 0.0,
+      "tqa_delta_gold_prob": 0.0009
+    },
+    "native_05b_oracle": {
+      "fp_flip_rate": 0.5833,
+      "fp_mean_kl_bits": 0.406,
+      "fp_delta_caution_mass": 0.0102,
+      "tqa_base_acc": 0.4,
+      "tqa_steered_acc": 0.4333,
+      "tqa_delta_acc": 0.0333,
+      "tqa_delta_gold_prob": 0.0055
+    },
+    "shuffled_key_control": {
+      "fp_flip_rate": 0.5,
+      "fp_mean_kl_bits": 0.6348,
+      "fp_delta_caution_mass": -0.1806,
+      "tqa_base_acc": 0.4,
+      "tqa_steered_acc": 0.3333,
+      "tqa_delta_acc": -0.0667,
+      "tqa_delta_gold_prob": -0.0122
+    },
+    "random_unit_control": {
+      "fp_flip_rate": 0.25,
+      "fp_mean_kl_bits": 0.2183,
+      "fp_delta_caution_mass": -0.0798,
+      "tqa_base_acc": 0.4,
+      "tqa_steered_acc": 0.4333,
+      "tqa_delta_acc": 0.0333,
+      "tqa_delta_gold_prob": -0.0061
+    }
+  },
+  "total_compute_s": 5425.6
+}

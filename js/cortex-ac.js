@@ -23,6 +23,8 @@
     v5CircuitLora: null,
     v6WeightAttn: null,
     v6PlatosKey: null,
+    v7Pareto: null,
+    v7PlatosKey: null,
     localBackends: [],
     forgeTraining: false,
     forgeTimer: null,
@@ -2197,6 +2199,56 @@
       }
     }
 
+    if (state.v7Pareto) {
+      const vp = state.v7Pareto;
+      const ac = vp.auto_circuit_05b || {};
+      if ($('v7-pareto-meta')) {
+        $('v7-pareto-meta').textContent = `AUTO-CIRCUIT: ${ac.selected_attn_slots || 0} ATTN + ${ac.selected_mlp_slots || 0} MLP SLOTS`;
+      }
+      const ptb = document.querySelector('#v7-pareto-table tbody');
+      if (ptb) {
+        ptb.innerHTML = (vp.pareto_05b || []).map((p) => `
+          <tr>
+            <td style="color:var(--cyan);font-weight:700;">${escapeHtml(p.id)} (${p.trainable_scalars} scalars · ${p.n_negative_gates} neg)</td>
+            <td>${p.lambda_kl.toFixed(2)}</td>
+            <td style="color:var(--green);font-weight:700;">${(p.target_accuracy * 100).toFixed(1)}% (+${p.target_rescued}/-${p.target_regressed})</td>
+            <td>${(p.retention_accuracy * 100).toFixed(1)}% (forgot ${p.retention_forgotten})</td>
+            <td style="color:${p.retention_kl_drift_bits < 0.8 ? 'var(--green)' : 'var(--amber)'};">${p.retention_kl_drift_bits.toFixed(4)}</td>
+          </tr>`).join('');
+      }
+      const g15 = vp.gsm8k_15b_kl_shield;
+      if ($('v7-15b-summary') && g15?.kl_anchored_circuit_attn_mlp) {
+        const k15 = g15.kl_anchored_circuit_attn_mlp;
+        $('v7-15b-summary').innerHTML = `<strong style="color:var(--cyan);">1.5B Official GSM8K-30 KL-Shield (${k15.layers} Attn+MLP):</strong> Base ${(g15.base_accuracy * 100).toFixed(1)}% → <strong>${(k15.accuracy * 100).toFixed(1)}%</strong> (+${k15.rescued_vs_base}/-${k15.regressed_vs_base}) · Verdict: <strong>${escapeHtml(k15.verdict)}</strong>`;
+      }
+    }
+
+    if (state.v7PlatosKey) {
+      const p7 = state.v7PlatosKey;
+      const al = p7.alignment || {};
+      const tr = p7.zero_shot_vector_transfer || {};
+      if ($('v7-pk-meta')) $('v7-pk-meta').textContent = `GEOM ${tr.geometric_verdict} · CAUSAL ${tr.causal_verdict} (p=${tr.permutation_p_value})`;
+      const p7b = document.querySelector('#v7-pk-table tbody');
+      if (p7b) {
+        const rows = [
+          ['Plato\'s Key N=300 Procrustes (1.5B → 0.5B)', p7.live_causal_steering?.platos_key_procrustes_300, true],
+          ['Native 0.5B Oracle Vector', p7.live_causal_steering?.native_05b_oracle, false],
+          ['Shuffled-Key Null Control', p7.live_causal_steering?.shuffled_key_control, false],
+          ['Random Unit Vector Control', p7.live_causal_steering?.random_unit_control, false],
+        ];
+        p7b.innerHTML = rows.map(([lbl, r, hi]) => r ? `
+          <tr>
+            <td style="color:${hi ? 'var(--cyan)' : 'var(--text-soft)'};font-weight:${hi ? '700' : '500'};">${escapeHtml(lbl)}</td>
+            <td>${r.fp_delta_caution_mass >= 0 ? '+' : ''}${(r.fp_delta_caution_mass * 100).toFixed(1)}%</td>
+            <td>${r.tqa_delta_acc >= 0 ? '+' : ''}${(r.tqa_delta_acc * 100).toFixed(1)}%</td>
+            <td style="color:${r.tqa_delta_gold_prob >= 0 ? 'var(--green)' : 'var(--amber)'};font-weight:700;">${r.tqa_delta_gold_prob >= 0 ? '+' : ''}${(r.tqa_delta_gold_prob * 100).toFixed(2)}%</td>
+          </tr>` : '').join('');
+      }
+      if ($('v7-pk-align')) {
+        $('v7-pk-align').innerHTML = `<strong style="color:var(--cyan);">N=${p7.n_anchors} Procrustes:</strong> CKA=${al.linear_cka} (null ${al.cka_shuffled_null_mean}) · CV5 cos=${al.cv5_translation_cosine} · Zero-shot cos=${tr.cosine_to_native_05b} (p=${tr.permutation_p_value})`;
+      }
+    }
+
     if (state.v6WeightAttn) {
       const wa = state.v6WeightAttn;
       const circ = wa.arms?.weight_attn_circuit;
@@ -3664,6 +3716,69 @@
       }
     });
 
+    // Live +-Alpha Weight-Space Attention Mixer & Zero-Cost Model Folder (:8766)
+    const getWmixAlphas = () => ({
+      letter_count: Number($('wmix-letter')?.value || 0),
+      hard_math: Number($('wmix-math')?.value || 0),
+      calibration: Number($('wmix-cal')?.value || 0),
+      code_logic: Number($('wmix-code')?.value || 0),
+    });
+    for (const [id, lblId] of [['wmix-letter', 'wmix-v-letter'], ['wmix-math', 'wmix-v-math'], ['wmix-cal', 'wmix-v-cal'], ['wmix-code', 'wmix-v-code']]) {
+      $(id)?.addEventListener('input', () => {
+        const v = Number($(id).value);
+        if ($(lblId)) $(lblId).textContent = `${v >= 0 ? '+' : ''}${v.toFixed(2)}`;
+      });
+    }
+    $('wmix-run-btn')?.addEventListener('click', async () => {
+      const prompt = ($('wmix-prompt')?.value || '').trim();
+      const host = $('wmix-results');
+      if (!prompt || !host) return;
+      host.innerHTML = '<div class="panel-meta">Running Base vs. Live ±α Weight-Space Mix (:8766)...</div>';
+      setProcessingVisual(true, 'WEIGHT MIX');
+      try {
+        const res = await fetch('/api/v7/weight_mix/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt, alphas: getWmixAlphas(), circuit_only: Boolean($('wmix-circuit-only')?.checked), max_new_tokens: 44 }),
+        }).then((r) => r.json());
+        if (res.error) throw new Error(res.error);
+        host.innerHTML = `
+          <div class="forge-dpo-cols">
+            <div class="forge-dpo-rej" style="border-color:var(--border);background:rgba(8,14,24,0.7);color:var(--text);">
+              <strong>UNMODIFIED BASE:</strong><br/>${escapeHtml(res.base_reply)}
+            </div>
+            <div class="forge-dpo-cho">
+              <strong>LIVE ±α MIX (${res.circuit_only ? 'Circuit L00+L12-L23' : 'All 24L'} · KL Drift ${res.live_kl_drift_bits}b · ${res.latency_ms}ms):</strong><br/>${escapeHtml(res.mixed_reply)}
+            </div>
+          </div>`;
+        showToast(`WEIGHT MIX COMPLETE (KL DRIFT ${res.live_kl_drift_bits}b)`);
+      } catch (err) {
+        host.innerHTML = `<div class="panel-meta" style="color:var(--orange);">${escapeHtml(err.message)}</div>`;
+      } finally {
+        setProcessingVisual(false, 'READY');
+      }
+    });
+    $('wmix-fold-btn')?.addEventListener('click', async () => {
+      const host = $('wmix-results');
+      if (!host) return;
+      host.innerHTML = '<div class="panel-meta">Folding W_own + ∑ ±α·ΔW to standalone zero-cost weights & verifying parity...</div>';
+      setProcessingVisual(true, 'FOLDING WEIGHTS');
+      try {
+        const res = await fetch('/api/v7/weight_mix/fold', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ alphas: getWmixAlphas(), circuit_only: Boolean($('wmix-circuit-only')?.checked) }),
+        }).then((r) => r.json());
+        if (res.error) throw new Error(res.error);
+        host.innerHTML = `<div class="trace-box" style="margin-top:0;border-color:var(--green);"><strong>✓ ZERO-COST FOLD COMPLETE (${res.elapsed_s}s):</strong> Exported to <code>${escapeHtml(res.export_dir)}</code> · Max Logit Parity Diff = <strong>${res.max_logit_diff}</strong> (Verified: ${res.zero_cost_verified ? 'PASS' : 'CHECK'})</div>`;
+        showToast('ZERO-COST FOLDED MODEL EXPORTED');
+      } catch (err) {
+        host.innerHTML = `<div class="panel-meta" style="color:var(--orange);">${escapeHtml(err.message)}</div>`;
+      } finally {
+        setProcessingVisual(false, 'READY');
+      }
+    });
+
     // Live Before vs After LoRA Chat Arena + Mid-Layer Hook Perturbation
     $('arena-compare-btn')?.addEventListener('click', async () => {
       const prompt = ($('arena-prompt-input')?.value || '').trim();
@@ -3765,7 +3880,7 @@
     setStageMode('graph');
 
     try {
-      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, v4PublicBench, v4Lora15b, v5MibCircuits, v5CircuitLora, v6WeightAttn, v6PlatosKey, backendsInfo, ledger] = await Promise.all([
+      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, v4PublicBench, v4Lora15b, v5MibCircuits, v5CircuitLora, v6WeightAttn, v6PlatosKey, v7Pareto, v7PlatosKey, backendsInfo, ledger] = await Promise.all([
         fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json'),
         fetchJsonWithFallback('/api/alignment', 'data/alignment_results.json'),
         fetchJsonWithFallback('/api/probing', 'data/probing_v020.json').catch(() => null),
@@ -3786,6 +3901,8 @@
         fetchJsonWithFallback('/api/v5/circuit_lora', 'data/circuit_lora_v5.json').catch(() => null),
         fetchJsonWithFallback('/api/v6/weight_attention', 'data/weight_attention_v6.json').catch(() => null),
         fetchJsonWithFallback('/api/v6/platos_key', 'data/platos_key_v6.json').catch(() => null),
+        fetchJsonWithFallback('/api/v7/pareto', 'data/pareto_v7.json').catch(() => null),
+        fetchJsonWithFallback('/api/v7/platos_key', 'data/platos_key_v7.json').catch(() => null),
         fetch('/api/backends/discover').then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetchJsonWithFallback('/api/ledger', 'evidence/evidence_ledger.json'),
       ]);
@@ -3809,6 +3926,8 @@
       state.v5CircuitLora = v5CircuitLora;
       state.v6WeightAttn = v6WeightAttn;
       state.v6PlatosKey = v6PlatosKey;
+      state.v7Pareto = v7Pareto;
+      state.v7PlatosKey = v7PlatosKey;
       state.localBackends = backendsInfo?.backends || [];
       if ($('backend-discovery-bar') && state.localBackends.length) {
         $('backend-discovery-bar').innerHTML = state.localBackends

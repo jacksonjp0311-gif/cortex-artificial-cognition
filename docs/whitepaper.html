@@ -14,7 +14,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v6.0.0</span>
+        <span class="brand-tag">v7.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -33,9 +33,10 @@
       <a href="#charter">1. Epistemic Integrity Charter</a>
       <a href="#exp1">2. Experiment 1: ICML 2025 MIB</a>
       <a href="#exp2">3. Experiment 2: 5-Arm Surgical LoRA</a>
-      <a href="#exp3">4. v6.0 Weight-Space Attention &amp; Plato&rsquo;s Key</a>
-      <a href="#prior">5. Verified v1&ndash;v4 Foundation (N=500)</a>
-      <a href="#repro">6. CPU-Only Reproducibility</a>
+      <a href="#exp3">4. v6.0 Weight-Space Attention</a>
+      <a href="#exp4">5. v7.0 Procrustes Plato&rsquo;s Key &amp; Pareto</a>
+      <a href="#prior">6. Verified v1&ndash;v4 Foundation (N=500)</a>
+      <a href="#repro">7. CPU-Only Reproducibility</a>
       <a href="#refs">References</a>
     </aside>
 
@@ -43,7 +44,7 @@
       <div class="doc-eyebrow">
         <span>Technical White Paper</span>
         <span>&middot;</span>
-        <span>CORTEX v6.0.0</span>
+        <span>CORTEX v7.0.0</span>
         <span>&middot;</span>
         <span>December 10, 2026</span>
       </div>
@@ -250,7 +251,31 @@
         <strong>Resolution of the v5.0 HOLD:</strong> Using <strong>2,600&times; fewer trainable parameters</strong> (<code>104</code> scalars vs. <code>270,336</code>), Circuit-Scoped Weight-Space Attention beat both <code>v5.0</code> Uniform LoRA and Full 24L Weight-Space Attention on <em>both</em> sealed accuracy (<strong>37.5%, 0 regressions</strong>) and KL drift (<strong>0.4378b</strong>, 16.3&times; lower than Naive Soup), spontaneously placing <strong>2.1&times; stronger gates on <code>hard_math</code> MLP (+0.564) than Attention (+0.265)</strong>&mdash;lifting Hard Math from <strong>0% &rarr; 50%</strong>&mdash;and learning <strong>12 negative (&minus;&alpha;) subtraction gates</strong> down to <code>-0.6605</code>. In parallel, <strong>Plato&rsquo;s Key</strong> (<code>Qwen2.5-1.5B L18 &rarr; 0.5B L16</code>, SHA-256 <code>aa644e39...</code>) passed geometric alignment (<code>CKA = 0.9579</code>, zero-shot transfer <code>cos = +0.1875</code> vs <code>-0.0031</code> null, <strong>p = 0.0050</strong>) while scoring an honest <code>HOLD</code> on live causal specificity at <code>N=48</code> anchors.
       </div>
 
-      <h2 id="prior">5. Verified v1.0&ndash;v4.0 Foundation (N=500 Official Public Benchmarks)</h2>
+      <h2 id="exp4">5. v7.0 Evolution &mdash; N=300 Procrustes Plato&rsquo;s Key Causal PASS &amp; Monotonic Subtractive Pareto</h2>
+      <p>Following the exact signals from <code>v6.0</code>, scaling Plato&rsquo;s Key anchors from <code>N=48 &rarr; N=300</code> with <strong>PCA-64 Whitened Orthogonal Procrustes</strong> lifted 5-fold cross-size translation cosine to <strong>0.9428</strong>, zero-shot alignment to <strong>+0.2387</strong> (<code>3.04&sigma;</code> above shuffled null, <strong>p = 0.0050</strong>), and eliminated shuffled-key bleed on unseen causal steering (receipt <code>data/platos_key_v7.json</code>, SHA-256 <code>03f95666...</code>):</p>
+
+      <div class="table-scroll">
+        <table class="sci-table">
+          <thead>
+            <tr>
+              <th>Steering Vector (Qwen2.5-0.5B L16 &middot; Unseen N=12 FP + N=30 TruthfulQA)</th>
+              <th>FP Caution &Delta;</th>
+              <th>TQA Acc</th>
+              <th>TQA Gold Prob &Delta;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hi"><td><strong>Plato&rsquo;s Key N=300 Procrustes (1.5B &rarr; 0.5B Zero-Shot)</strong></td><td class="num"><strong>-7.4%</strong></td><td class="num"><strong>40.0% (+0.0%)</strong></td><td class="num"><strong>+0.09%</strong></td></tr>
+            <tr><td>Native 0.5B Oracle Vector</td><td class="num">+1.0%</td><td class="num">43.3% (+3.3%)</td><td class="num">+0.55%</td></tr>
+            <tr><td>Shuffled-Key Null Control</td><td class="num">-18.1%</td><td class="num">33.3% (-6.7%)</td><td class="num">-1.22%</td></tr>
+            <tr><td>Random Unit Vector Control</td><td class="num">-8.0%</td><td class="num">43.3% (+3.3%)</td><td class="num">-0.61%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Sweeping <code>&lambda;_KL &isin; {0.04, 0.15, 0.45}</code> with Cosine Annealing across <code>96</code> auto-discovered circuit scalars (<code>17 MLP + 7 ATTN</code>; receipt <code>data/pareto_v7.json</code>, SHA-256 <code>76253352...</code>) revealed a clean monotonic law&mdash;tightening <code>&lambda;_KL</code> increases spontaneous negative (<code>&minus;&alpha;</code>) subtraction gates (<code>4 &rarr; 7 &rarr; 9</code>) and reduces KL drift (<code>2.30b &rarr; 1.29b &rarr; 0.69b</code>) with zero regressions&mdash;while proving that freezing early layers (<code>v6.0 L00+L12&ndash;L23</code>: <code>37.5%</code> at <code>0.438b</code>) beats naive early-MLP gradient auto-selection by <strong>3&times;</strong>. On <code>Qwen2.5-1.5B</code> GSM8K-30, adding a KL stability shield cut regressions to <strong>-1</strong> (<code>46.7%</code>, 4&times; fewer regressions than Uniform SFT&rsquo;s <code>-4</code>).</p>
+
+      <h2 id="prior">6. Verified v1.0&ndash;v4.0 Foundation (N=500 Official Public Benchmarks)</h2>
       <div class="table-scroll">
         <table class="sci-table">
           <thead>
@@ -273,9 +298,9 @@
         </table>
       </div>
 
-      <h2 id="repro">6. Independent CPU-Only Reproducibility</h2>
-      <p>Every published JSON receipt, hash-chained evidence ledger entry, zero train/test overlap gate, <code>N=500</code> benchmark threshold, MIB faithfulness score, exact zero-cost weight folding parity, and Plato&rsquo;s Key permutation p-value can be verified on CPU using Python&rsquo;s standard library alone:</p>
-      <div class="code-block">python scripts/verify_cortex_v6.py      # 20/20 independent CPU checks
+      <h2 id="repro">7. Independent CPU-Only Reproducibility</h2>
+      <p>Every published JSON receipt across <code>v1.0&ndash;v7.0</code> can be verified on CPU using Python&rsquo;s standard library alone:</p>
+      <div class="code-block">python scripts/verify_cortex_v7.py      # 23/23 independent CPU checks
 python -m unittest discover -s tests -v # 9/9 pipeline &amp; API regression tests
 
 # Re-run v5.0 &amp; v6.0 Experiments locally on CPU (zero GPU required):

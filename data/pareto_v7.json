@@ -1,0 +1,169 @@
+{
+  "schema_version": "cortex.pareto.v7.0.0",
+  "generated_utc": "2026-12-10T15:34:09.016139+00:00",
+  "zero_train_test_overlap": true,
+  "auto_circuit_05b": {
+    "total_slots": 48,
+    "selected_slots": 24,
+    "selected_attn_slots": 7,
+    "selected_mlp_slots": 17,
+    "top_slots": [
+      {
+        "slot": "L00.MLP",
+        "score": 620.42
+      },
+      {
+        "slot": "L01.MLP",
+        "score": 399.57
+      },
+      {
+        "slot": "L02.MLP",
+        "score": 387.82
+      },
+      {
+        "slot": "L03.MLP",
+        "score": 373.6
+      },
+      {
+        "slot": "L07.MLP",
+        "score": 360.48
+      },
+      {
+        "slot": "L06.MLP",
+        "score": 346.52
+      },
+      {
+        "slot": "L05.MLP",
+        "score": 345.79
+      },
+      {
+        "slot": "L04.MLP",
+        "score": 338.96
+      },
+      {
+        "slot": "L09.MLP",
+        "score": 329.96
+      },
+      {
+        "slot": "L08.MLP",
+        "score": 320.71
+      },
+      {
+        "slot": "L10.MLP",
+        "score": 282.57
+      },
+      {
+        "slot": "L11.MLP",
+        "score": 275.98
+      }
+    ]
+  },
+  "pareto_05b": [
+    {
+      "id": "high_plasticity",
+      "lambda_kl": 0.04,
+      "trainable_scalars": 96,
+      "best_ema_loss": 0.8474,
+      "zero_cost_fold_max_logit_diff": 2.77e-05,
+      "zero_cost_fold_verified": true,
+      "target_accuracy": 0.375,
+      "target_passed": 9,
+      "target_n": 24,
+      "target_by_category": {
+        "letter_count": 0.5,
+        "hard_math": 0.1667,
+        "code_logic": 0.5,
+        "calibration": 0.3333
+      },
+      "retention_accuracy": 0.9333,
+      "retention_passed": 28,
+      "retention_n": 30,
+      "retention_kl_drift_bits": 2.2969,
+      "mean_ms_per_prompt": 447.0,
+      "target_rescued": 5,
+      "target_regressed": 0,
+      "retention_forgotten": 0,
+      "n_negative_gates": 4,
+      "elapsed_s": 148.1
+    },
+    {
+      "id": "balanced_pareto",
+      "lambda_kl": 0.15,
+      "trainable_scalars": 96,
+      "best_ema_loss": 0.9878,
+      "zero_cost_fold_max_logit_diff": 3.24e-05,
+      "zero_cost_fold_verified": true,
+      "target_accuracy": 0.375,
+      "target_passed": 9,
+      "target_n": 24,
+      "target_by_category": {
+        "letter_count": 0.5,
+        "hard_math": 0.0,
+        "code_logic": 0.5,
+        "calibration": 0.5
+      },
+      "retention_accuracy": 0.9333,
+      "retention_passed": 28,
+      "retention_n": 30,
+      "retention_kl_drift_bits": 1.2876,
+      "mean_ms_per_prompt": 472.8,
+      "target_rescued": 5,
+      "target_regressed": 0,
+      "retention_forgotten": 0,
+      "n_negative_gates": 7,
+      "elapsed_s": 156.8
+    },
+    {
+      "id": "ultra_stable",
+      "lambda_kl": 0.45,
+      "trainable_scalars": 96,
+      "best_ema_loss": 1.1519,
+      "zero_cost_fold_max_logit_diff": 3.05e-05,
+      "zero_cost_fold_verified": true,
+      "target_accuracy": 0.2917,
+      "target_passed": 7,
+      "target_n": 24,
+      "target_by_category": {
+        "letter_count": 0.3333,
+        "hard_math": 0.0,
+        "code_logic": 0.5,
+        "calibration": 0.3333
+      },
+      "retention_accuracy": 0.9333,
+      "retention_passed": 28,
+      "retention_n": 30,
+      "retention_kl_drift_bits": 0.6856,
+      "mean_ms_per_prompt": 648.9,
+      "target_rescued": 3,
+      "target_regressed": 0,
+      "retention_forgotten": 0,
+      "n_negative_gates": 9,
+      "elapsed_s": 163.5
+    }
+  ],
+  "gsm8k_15b_kl_shield": {
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "gsm8k_test_n": 30,
+    "base_accuracy": 0.5,
+    "base_passed": 15,
+    "v4_uniform_sft_ref": 0.4,
+    "v4_targeted_dpo_ref": 0.4667,
+    "kl_anchored_circuit_attn_mlp": {
+      "layers": "L14-L27",
+      "modules": [
+        "q_proj",
+        "v_proj",
+        "gate_proj",
+        "down_proj"
+      ],
+      "trainable_params": 1447936,
+      "accuracy": 0.4667,
+      "passed": 14,
+      "rescued_vs_base": 0,
+      "regressed_vs_base": 1,
+      "verdict": "HOLD"
+    },
+    "elapsed_s": 266.9
+  },
+  "total_compute_s": 806.6
+}

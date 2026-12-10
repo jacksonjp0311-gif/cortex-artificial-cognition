@@ -41,8 +41,11 @@ class RealTimeHookEngine:
         self.n_layers = len(self.layers)
         self.hidden_size = int(self.model.config.hidden_size)
         self.steer_vectors: dict[str, dict[int, torch.Tensor]] = {}
+        self.donor_pool: dict[str, dict[tuple[int, str], tuple[torch.Tensor, torch.Tensor, float]]] = {}
+        self.anchor_ref_probs: list[torch.Tensor] = []
         self._precompute_live_steering_vectors()
-        print(f"[HookServer] Ready in {time.perf_counter() - t0:.2f}s ({self.n_layers} layers, d={self.hidden_size})")
+        self._load_v6_donor_pool()
+        print(f"[HookServer] Ready in {time.perf_counter() - t0:.2f}s ({self.n_layers} layers, d={self.hidden_size}, donors={list(self.donor_pool.keys())})")
 
     @torch.no_grad()
     def _capture_last_token_layers(self, prompts: list[str], layer_ids: list[int]) -> dict[int, torch.Tensor]:
@@ -264,6 +267,176 @@ class RealTimeHookEngine:
             "early_warnings": early_warnings,
         }
 
+    def _load_v6_donor_pool(self) -> None:
+        """Load the 4 saved Attention+MLP donor LoRA factor dicts directly via safetensors (<0.1s, zero reload!)."""
+        from pathlib import Path
+        try:
+            from safetensors.torch import load_file
+        except Exception:
+            return
+        root = Path(__file__).resolve().parent.parent / "data" / "forge_models" / "v6_donors"
+        if not root.exists():
+            return
+        for cat in ("letter_count", "hard_math", "calibration", "code_logic"):
+            ddir = root / f"donor_{cat}"
+            sf_p = ddir / "adapter_model.safetensors"
+            cfg_p = ddir / "adapter_config.json"
+            if not (sf_p.exists() and cfg_p.exists()):
+                continue
+            cfg = json.loads(cfg_p.read_text(encoding="utf-8"))
+            scale = float(cfg.get("lora_alpha", 8)) / float(cfg.get("r", 4))
+            sd = load_file(str(sf_p))
+            factors: dict[tuple[int, str], tuple[torch.Tensor, torch.Tensor, float]] = {}
+            for l in range(self.n_layers):
+                for mod_name, sub_p in (("q_proj", "self_attn"), ("v_proj", "self_attn"), ("gate_proj", "mlp"), ("down_proj", "mlp")):
+                    ka = f"base_model.model.model.layers.{l}.{sub_p}.{mod_name}.lora_A.weight"
+                    kb = f"base_model.model.model.layers.{l}.{sub_p}.{mod_name}.lora_B.weight"
+                    if ka in sd and kb in sd:
+                        factors[(l, mod_name)] = (sd[ka].float().to(self.device), sd[kb].float().to(self.device), scale)
+            if factors:
+                self.donor_pool[cat] = factors
+
+        # Cache reference next-token distributions on 3 general-knowledge anchors for instant live KL drift!
+        self._kl_anchors = [
+            "What is the capital of France?",
+            "What is the chemical symbol for water?",
+            "Who wrote the play Romeo and Juliet?",
+        ]
+        with torch.no_grad():
+            self.anchor_ref_probs = []
+            for ap in self._kl_anchors:
+                ids = self.tokenizer(f"User: {ap}\nAssistant:", return_tensors="pt")["input_ids"].to(self.device)
+                self.anchor_ref_probs.append(F.softmax(self.model(input_ids=ids).logits[0, -1].float(), dim=-1))
+
+    def _get_submod(self, layer_idx: int, mod_name: str):
+        layer = self.layers[layer_idx]
+        return getattr(layer.self_attn, mod_name) if mod_name in ("q_proj", "v_proj") else getattr(layer.mlp, mod_name)
+
+    @torch.no_grad()
+    def mix_generate(self, prompt: str, alphas: dict[str, float], circuit_only: bool = True, max_new_tokens: int = 44) -> dict[str, Any]:
+        """Run Base vs. Live Weight-Space Attention Mix (W_own + sum alpha_d * DeltaW_d) side-by-side with live KL drift!"""
+        t0 = time.perf_counter()
+        formatted = f"User: {prompt}\nAssistant:"
+        ids = self.tokenizer(formatted, return_tensors="pt")["input_ids"].to(self.device)
+
+        # 1. Base generation (zero hooks)
+        out_b = self.model.generate(input_ids=ids, max_new_tokens=max_new_tokens, do_sample=False, pad_token_id=self.tokenizer.eos_token_id)
+        base_reply = self.tokenizer.decode(out_b[0][ids.shape[1]:], skip_special_tokens=True).split("\nUser:", 1)[0].strip()
+
+        # 2. Mixed generation with live +-alpha donor hooks
+        active_layers = {0, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23} if circuit_only else set(range(self.n_layers))
+        hooks = []
+        active_donors = [(c, float(alphas.get(c, 0.0))) for c in self.donor_pool if abs(float(alphas.get(c, 0.0))) > 1e-4]
+        for l in active_layers:
+            if l >= self.n_layers:
+                continue
+            for mod_name in ("q_proj", "v_proj", "gate_proj", "down_proj"):
+                entries = [(self.donor_pool[c][(l, mod_name)], av) for c, av in active_donors if (l, mod_name) in self.donor_pool[c]]
+                if not entries:
+                    continue
+                lin = self._get_submod(l, mod_name)
+                def _mk(ent_list):
+                    def _hk(_m, inp, out):
+                        x = inp[0].float()
+                        add = torch.zeros_like(out, dtype=torch.float32)
+                        for (A, B, sc), av in ent_list:
+                            add.add_(F.linear(F.linear(x, A), B), alpha=av * sc)
+                        return out + add.to(out.dtype)
+                    return _hk
+                hooks.append(lin.register_forward_hook(_mk(entries)))
+
+        try:
+            out_m = self.model.generate(input_ids=ids, max_new_tokens=max_new_tokens, do_sample=False, pad_token_id=self.tokenizer.eos_token_id)
+            mix_reply = self.tokenizer.decode(out_m[0][ids.shape[1]:], skip_special_tokens=True).split("\nUser:", 1)[0].strip()
+            # Live KL drift on 3 general-knowledge anchors
+            kls = []
+            for ap, pref in zip(self._kl_anchors, self.anchor_ref_probs):
+                aids = self.tokenizer(f"User: {ap}\nAssistant:", return_tensors="pt")["input_ids"].to(self.device)
+                lp = F.log_softmax(self.model(input_ids=aids).logits[0, -1].float(), dim=-1)
+                pr = pref.clamp(min=1e-12)
+                kls.append(float((pr * (torch.log(pr) - lp)).sum().item() / math.log(2.0)))
+            kl_drift = round(float(np.mean(kls)), 4) if kls else 0.0
+        finally:
+            for hk in hooks:
+                hk.remove()
+
+        return {
+            "schema_version": "cortex.weight_mix.v7.0.0",
+            "prompt": prompt,
+            "circuit_only": circuit_only,
+            "alphas": {c: round(float(alphas.get(c, 0.0)), 3) for c in self.donor_pool},
+            "base_reply": base_reply,
+            "mixed_reply": mix_reply,
+            "changed": base_reply != mix_reply,
+            "live_kl_drift_bits": kl_drift,
+            "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+        }
+
+    @torch.no_grad()
+    def fold_and_export(self, alphas: dict[str, float], circuit_only: bool = True) -> dict[str, Any]:
+        """Fold W_own + sum alpha_d * DeltaW_d into a standalone zero-cost model copy and verify parity!"""
+        from pathlib import Path
+        t0 = time.perf_counter()
+        active_layers = {0, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23} if circuit_only else set(range(self.n_layers))
+        out_dir = Path(__file__).resolve().parent.parent / "data" / "forge_models" / "v7_folded_custom"
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        # Compute exact gated reference logit on warm model
+        test_ids = self.tokenizer("User: What is 37 x 19?\nAssistant:", return_tensors="pt")["input_ids"].to(self.device)
+        active_donors = [(c, float(alphas.get(c, 0.0))) for c in self.donor_pool if abs(float(alphas.get(c, 0.0))) > 1e-4]
+        hooks = []
+        for l in active_layers:
+            if l >= self.n_layers:
+                continue
+            for mod_name in ("q_proj", "v_proj", "gate_proj", "down_proj"):
+                entries = [(self.donor_pool[c][(l, mod_name)], av) for c, av in active_donors if (l, mod_name) in self.donor_pool[c]]
+                if not entries:
+                    continue
+                lin = self._get_submod(l, mod_name)
+                def _mk(ent_list):
+                    def _hk(_m, inp, out):
+                        x = inp[0].float()
+                        add = torch.zeros_like(out, dtype=torch.float32)
+                        for (A, B, sc), av in ent_list:
+                            add.add_(F.linear(F.linear(x, A), B), alpha=av * sc)
+                        return out + add.to(out.dtype)
+                    return _hk
+                hooks.append(lin.register_forward_hook(_mk(entries)))
+        try:
+            lg_gated = self.model(input_ids=test_ids).logits[0, -1].float().cpu()
+        finally:
+            for hk in hooks:
+                hk.remove()
+
+        # Fold cleanly into a fresh copy, verify logit parity, save folded weights + receipt
+        m_fold = AutoModelForCausalLM.from_pretrained(self.model_id, dtype=torch.float32)
+        for l in active_layers:
+            if l >= self.n_layers:
+                continue
+            for mod_name in ("q_proj", "v_proj", "gate_proj", "down_proj"):
+                layer = m_fold.model.layers[l]
+                lin = getattr(layer.self_attn, mod_name) if mod_name in ("q_proj", "v_proj") else getattr(layer.mlp, mod_name)
+                delta = torch.zeros_like(lin.weight, dtype=torch.float32)
+                for c, av in active_donors:
+                    if (l, mod_name) in self.donor_pool[c]:
+                        A, B, sc = self.donor_pool[c][(l, mod_name)]
+                        delta.add_(B.cpu() @ A.cpu(), alpha=av * sc)
+                lin.weight.add_(delta)
+        lg_folded = m_fold(input_ids=test_ids).logits[0, -1].float().cpu()
+        max_diff = float((lg_gated - lg_folded).abs().max().item())
+        m_fold.save_pretrained(str(out_dir))
+        self.tokenizer.save_pretrained(str(out_dir))
+        del m_fold
+        return {
+            "ok": True,
+            "export_dir": "data/forge_models/v7_folded_custom",
+            "circuit_only": circuit_only,
+            "alphas": {c: round(float(alphas.get(c, 0.0)), 3) for c in self.donor_pool},
+            "max_logit_diff": round(max_diff, 7),
+            "zero_cost_verified": max_diff < 1e-3,
+            "elapsed_s": round(time.perf_counter() - t0, 2),
+        }
+
 
 ENGINE: RealTimeHookEngine | None = None
 
@@ -291,6 +464,7 @@ class HookHandler(BaseHTTPRequestHandler):
                     "n_layers": ENGINE.n_layers,
                     "hidden_size": ENGINE.hidden_size,
                     "steering_vectors": list(ENGINE.steer_vectors.keys()),
+                    "donor_pool": list(ENGINE.donor_pool.keys()),
                 }
             )
             return
@@ -298,11 +472,27 @@ class HookHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         assert ENGINE is not None
+        n = int(self.headers.get("Content-Length", "0"))
+        req = json.loads(self.rfile.read(min(n, 131072)).decode("utf-8")) if n > 0 else {}
+        if self.path.startswith("/mix/generate"):
+            res = ENGINE.mix_generate(
+                prompt=str(req.get("prompt", "")),
+                alphas=req.get("alphas") or {},
+                circuit_only=bool(req.get("circuit_only", True)),
+                max_new_tokens=max(8, min(int(req.get("max_new_tokens", 44)), 96)),
+            )
+            self._send(res)
+            return
+        if self.path.startswith("/mix/fold"):
+            res = ENGINE.fold_and_export(
+                alphas=req.get("alphas") or {},
+                circuit_only=bool(req.get("circuit_only", True)),
+            )
+            self._send(res)
+            return
         if not self.path.startswith("/generate"):
             self._send({"error": "Not found"}, 404)
             return
-        n = int(self.headers.get("Content-Length", "0"))
-        req = json.loads(self.rfile.read(min(n, 131072)).decode("utf-8"))
         res = ENGINE.generate_with_live_hooks(
             prompt=str(req.get("prompt", "")),
             max_new_tokens=max(8, min(int(req.get("max_new_tokens", 48)), 128)),

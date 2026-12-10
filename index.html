@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v6.0.0 · Weight-Space Attention &amp; Glass-Box Lab</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=6.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=6.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=6.0.0" />
+  <title>CORTEX — Artificial Cognition v7.0.0 · Auto-Circuit Weight-Space Mixer &amp; Glass-Box Lab</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=7.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=7.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=7.0.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v6.0</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v7.0</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -480,6 +480,36 @@
             <tbody></tbody>
           </table>
         </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">⚡ v7.0 Auto-Circuit Cosine Pareto (96 Scalars) &amp; 1.5B KL-Anchored GSM8K</span>
+          <span class="badge-pass" id="v7-pareto-meta">LOADING...</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="v7-pareto-table">
+            <thead><tr><th>Operating Point (Zero-Cost Folded)</th><th>λ_KL</th><th>Sealed Target</th><th>Retention</th><th>KL Drift (b)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="v7-15b-summary" style="padding:8px 10px;font-size:11px;color:var(--text-soft);border-top:1px solid var(--border);font-family:var(--mono);"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">⚡ v7.0 N=300 Whitened Procrustes Plato's Key (1.5B L18 → 0.5B L16)</span>
+          <span class="badge-pass" id="v7-pk-meta">LOADING...</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="v7-pk-table">
+            <thead><tr><th>Steering Vector (Unseen N=12 FP + N=30 TruthfulQA)</th><th>FP Caution Δ</th><th>TQA Acc Δ</th><th>TQA Gold Prob Δ</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="v7-pk-align" style="padding:8px 10px;font-size:11px;color:var(--text-soft);border-top:1px solid var(--border);font-family:var(--mono);"></div>
       </div>
     </div>
 
@@ -1043,6 +1073,40 @@
             <div id="rt-hook-results" style="margin-top:8px;"></div>
           </div>
 
+          <!-- LIVE +-ALPHA WEIGHT-SPACE ATTENTION MIXER & ZERO-COST FOLDER (:8766) -->
+          <div style="padding:11px 13px;border-radius:10px;border:1px solid rgba(60,212,138,0.34);background:rgba(6,13,24,0.9);margin-top:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="panel-title" style="font-size:11px;color:var(--green);">⚡ Live ±α Weight-Space Attention Mixer (W_own + ∑ ±α·ΔW · Zero-Cost Fold)</span>
+              <label style="font-size:10.5px;color:var(--text-soft);display:flex;align-items:center;gap:5px;cursor:pointer;">
+                <input id="wmix-circuit-only" type="checkbox" checked /> Circuit-Only (L00 + L12–L23)
+              </label>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px;font-size:10.5px;font-family:var(--mono);">
+              <label style="display:flex;flex-direction:column;gap:3px;color:var(--cyan);">
+                <span>Letter-Count: <strong id="wmix-v-letter">+1.10</strong></span>
+                <input id="wmix-letter" type="range" min="-1.0" max="1.5" step="0.1" value="1.1" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:3px;color:var(--green);">
+                <span>Hard-Math: <strong id="wmix-v-math">+0.50</strong></span>
+                <input id="wmix-math" type="range" min="-1.0" max="1.5" step="0.1" value="0.5" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:3px;color:var(--amber);">
+                <span>Calibration: <strong id="wmix-v-cal">+0.60</strong></span>
+                <input id="wmix-cal" type="range" min="-1.0" max="1.5" step="0.1" value="0.6" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:3px;color:var(--text-soft);">
+                <span>Code-Logic: <strong id="wmix-v-code">-0.20</strong></span>
+                <input id="wmix-code" type="range" min="-1.0" max="1.5" step="0.1" value="-0.2" />
+              </label>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="wmix-prompt" type="text" class="cortex-select" style="flex:1;min-width:220px;padding:7px 10px;font-size:12px;" value="How many times does the letter 'r' appear in the word 'strawberry'?" />
+              <button class="btn primary" id="wmix-run-btn" type="button" style="white-space:nowrap;">⚡ Test Mix Live</button>
+              <button class="btn" id="wmix-fold-btn" type="button" style="white-space:nowrap;">📦 Fold to Zero-Cost Model</button>
+            </div>
+            <div id="wmix-results" style="margin-top:8px;"></div>
+          </div>
+
           <!-- INTERACTIVE STEERING STRENGTH DIAL (VERIFIED HELD-OUT SWEEP) -->
           <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(6,10,18,0.82);">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
@@ -1105,7 +1169,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=6.0.0"></script>
-  <script src="js/cortex-ac.js?v=6.0.0"></script>
+  <script src="js/cortex-brain-panel.js?v=7.0.0"></script>
+  <script src="js/cortex-ac.js?v=7.0.0"></script>
 </body>
 </html>
