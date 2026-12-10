@@ -19,6 +19,8 @@
     v3RosettaBal: null,
     v4PublicBench: null,
     v4Lora15b: null,
+    v5MibCircuits: null,
+    v5CircuitLora: null,
     localBackends: [],
     forgeTraining: false,
     forgeTimer: null,
@@ -2193,6 +2195,61 @@
       }
     }
 
+    if (state.v5MibCircuits) {
+      const mb = state.v5MibCircuits;
+      const top8 = mb.combined_layer_ranking?.top8_causal_layers || [];
+      if ($('v5-mib-meta')) $('v5-mib-meta').textContent = `TOP-8 CAUSAL LAYERS: L${top8.join(', L')}`;
+      const mibBody = document.querySelector('#v5-mib-table tbody');
+      if (mibBody) {
+        const rows = [];
+        for (const [tKey, tObj] of Object.entries(mb.tasks || {})) {
+          for (const mKey of ['random', 'late_heuristic', 'eap_ig', 'cortex_dual']) {
+            const m = tObj.methods?.[mKey];
+            if (!m) continue;
+            const hi = mKey === 'cortex_dual' || mKey === 'eap_ig';
+            rows.push(`
+              <tr>
+                <td style="color:${mKey === 'cortex_dual' ? 'var(--cyan)' : hi ? 'var(--green)' : 'var(--text-soft)'};font-weight:${hi ? '700' : '400'};">${tKey.toUpperCase()} · ${escapeHtml(m.method)}</td>
+                <td style="font-weight:700;color:${hi ? 'var(--green)' : 'var(--text-soft)'};">${m.cpr.toFixed(4)}</td>
+                <td>${m.cmd.toFixed(4)}</td>
+                <td>${(m.faithfulness_at_5pct * 100).toFixed(1)}%</td>
+                <td>${(m.faithfulness_at_10pct * 100).toFixed(1)}%</td>
+                <td>${m.discovery_s.toFixed(1)}s</td>
+              </tr>`);
+          }
+        }
+        mibBody.innerHTML = rows.join('');
+      }
+      if ($('v5-mib-topnodes')) {
+        const ioiNodes = (mb.tasks?.ioi?.methods?.cortex_dual?.top15_nodes || []).slice(0, 6).map((x) => x.node).join(', ');
+        const arNodes = (mb.tasks?.arith_op?.methods?.cortex_dual?.top15_nodes || []).slice(0, 6).map((x) => x.node).join(', ');
+        $('v5-mib-topnodes').innerHTML = `<strong style="color:var(--cyan);">Proven Causal Nodes:</strong> IOI [${escapeHtml(ioiNodes)}] · ARITH [${escapeHtml(arNodes)}]`;
+      }
+    }
+
+    if (state.v5CircuitLora) {
+      const cl = state.v5CircuitLora;
+      if ($('v5-clora-meta')) $('v5-clora-meta').textContent = `MATCHED ${(cl.matched_trainable_params || 0).toLocaleString()} PARAMS · 0 OVERLAP`;
+      const clBody = document.querySelector('#v5-circuit-lora-table tbody');
+      if (clBody) {
+        const order = ['base_untrained', 'uniform_24L', 'random_circuit_8L', 'late_heuristic_8L', 'mib_causal_circuit_8L'];
+        clBody.innerHTML = order.map((k) => {
+          const a = cl.arms?.[k];
+          if (!a) return '';
+          const hi = k === 'mib_causal_circuit_8L';
+          const lyrStr = a.layers?.length ? (a.layers.length === 24 ? 'L00-L23' : a.layers.map((x) => `L${x}`).join(',')) : 'None';
+          return `
+            <tr>
+              <td style="color:${hi ? 'var(--cyan)' : 'var(--text-soft)'};font-weight:${hi ? '700' : '500'};">${escapeHtml(a.label)}</td>
+              <td style="font-size:10px;font-family:var(--mono);">${lyrStr}</td>
+              <td style="color:var(--green);font-weight:700;">${(a.target_accuracy * 100).toFixed(1)}% (+${a.target_rescued}/-${a.target_regressed})</td>
+              <td>${(a.retention_accuracy * 100).toFixed(1)}% (forgot ${a.retention_forgotten})</td>
+              <td style="color:${a.retention_kl_drift_bits < 0.5 ? 'var(--green)' : 'var(--amber)'};">${a.retention_kl_drift_bits.toFixed(4)}</td>
+            </tr>`;
+        }).join('');
+      }
+    }
+
     if (state.v4PublicBench) {
       const pb = state.v4PublicBench;
       if ($('v4-pub-meta')) $('v4-pub-meta').textContent = `N=${pb.total_items} OFFICIAL ITEMS`;
@@ -3647,7 +3704,7 @@
     setStageMode('graph');
 
     try {
-      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, v4PublicBench, v4Lora15b, backendsInfo, ledger] = await Promise.all([
+      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, v4PublicBench, v4Lora15b, v5MibCircuits, v5CircuitLora, backendsInfo, ledger] = await Promise.all([
         fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json'),
         fetchJsonWithFallback('/api/alignment', 'data/alignment_results.json'),
         fetchJsonWithFallback('/api/probing', 'data/probing_v020.json').catch(() => null),
@@ -3664,6 +3721,8 @@
         fetchJsonWithFallback('/api/v3/rosetta_balanced', 'data/rosetta_balanced_v3.json').catch(() => null),
         fetchJsonWithFallback('/api/v4/public_benchmarks', 'data/public_benchmarks_v4.json').catch(() => null),
         fetchJsonWithFallback('/api/v4/lora_15b', 'data/lora_15b_gsm8k_v4.json').catch(() => null),
+        fetchJsonWithFallback('/api/v5/mib_circuits', 'data/mib_circuits_v5.json').catch(() => null),
+        fetchJsonWithFallback('/api/v5/circuit_lora', 'data/circuit_lora_v5.json').catch(() => null),
         fetch('/api/backends/discover').then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetchJsonWithFallback('/api/ledger', 'evidence/evidence_ledger.json'),
       ]);
@@ -3683,6 +3742,8 @@
       state.v3RosettaBal = v3RosettaBal;
       state.v4PublicBench = v4PublicBench;
       state.v4Lora15b = v4Lora15b;
+      state.v5MibCircuits = v5MibCircuits;
+      state.v5CircuitLora = v5CircuitLora;
       state.localBackends = backendsInfo?.backends || [];
       if ($('backend-discovery-bar') && state.localBackends.length) {
         $('backend-discovery-bar').innerHTML = state.localBackends

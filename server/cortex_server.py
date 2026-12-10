@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "4.0.0",
-                    "edition": "World-Ready Closed-Loop Observatory & Training Platform",
+                    "version": "5.0.0",
+                    "edition": "From Glass Box to Scalpel — MIB Causal Circuits & Surgical Adaptation",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1510,6 +1510,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v3/rosetta_balanced": DATA_DIR / "rosetta_balanced_v3.json",
             "/api/v4/public_benchmarks": DATA_DIR / "public_benchmarks_v4.json",
             "/api/v4/lora_15b": DATA_DIR / "lora_15b_gsm8k_v4.json",
+            "/api/v5/mib_circuits": DATA_DIR / "mib_circuits_v5.json",
+            "/api/v5/circuit_lora": DATA_DIR / "circuit_lora_v5.json",
         }
         if path in v3_json_routes:
             fp = v3_json_routes[path]

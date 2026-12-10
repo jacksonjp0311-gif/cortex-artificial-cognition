@@ -139,7 +139,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "4.0.0")
+        self.assertEqual(health["version"], "5.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         replay1 = self._get_json("/api/replay")
@@ -221,6 +221,12 @@ class TestCortexLocalServer(unittest.TestCase):
         l15 = self._get_json("/api/v4/lora_15b")
         self.assertTrue(l15["zero_train_test_overlap"])
         self.assertGreaterEqual(l15["gsm8k_test_n"], 30)
+        mib = self._get_json("/api/v5/mib_circuits")
+        self.assertEqual(mib["schema_version"], "cortex.mib_circuits.v5.0.0")
+        self.assertGreater(mib["tasks"]["ioi"]["methods"]["eap_ig"]["cpr"], 0.8)
+        cl = self._get_json("/api/v5/circuit_lora")
+        self.assertEqual(cl["schema_version"], "cortex.circuit_lora.v5.0.0")
+        self.assertTrue(cl["zero_train_test_overlap"])
 
         ledger = self._get_json("/api/ledger")
         self.assertTrue(ledger["_chain_valid"])
