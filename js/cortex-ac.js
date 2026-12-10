@@ -13,6 +13,10 @@
     forgeCvecs: null,
     forgeDataset: null,
     forgeLora: null,
+    v3SealedLora: null,
+    v3MatchedCompute: null,
+    v3MistakePred: null,
+    v3RosettaBal: null,
     forgeTraining: false,
     forgeTimer: null,
     forgeTargetModel: 'mod_add',
@@ -2181,6 +2185,52 @@
       }
     }
 
+    if (state.v3MistakePred) {
+      const mp = state.v3MistakePred;
+      if ($('v3-mp-verdict')) $('v3-mp-verdict').textContent = `VERDICT: ${mp.scientific_verdict} (${mp.positive_count}/${mp.n_prompts} FRAGILE)`;
+      const mBody = document.querySelector('#v3-mistake-table tbody');
+      if (mBody) {
+        mBody.innerHTML = Object.entries(mp.models || {})
+          .map(
+            ([name, m]) => `
+          <tr>
+            <td style="color:var(--cyan);">${name.replace(/_/g, ' ')}</td>
+            <td style="font-weight:700;">${m.cv5_auroc.toFixed(4)} <span style="color:var(--muted);font-size:10px;">[${m.cv5_auroc_ci95[0].toFixed(2)}, ${m.cv5_auroc_ci95[1].toFixed(2)}]</span></td>
+            <td>${m.lodo_auroc.toFixed(4)}</td>
+            <td>${m.cv5_brier.toFixed(4)}</td>
+          </tr>`
+          )
+          .join('');
+      }
+    }
+
+    if (state.v3RosettaBal) {
+      const rb = state.v3RosettaBal;
+      if ($('v3-rosetta-verdict')) {
+        $('v3-rosetta-verdict').textContent = `${rb.scientific_verdict} · ${rb.unique_true_top1_tokens} UNIQUE TOKENS (MAX ${(rb.max_single_token_share * 100).toFixed(1)}%)`;
+      }
+      const rBody = document.querySelector('#v3-rosetta-bal-table tbody');
+      if (rBody) {
+        const rows = [
+          ['Qwen3.6 → Qwen4 Ridge', rb.translated_q36_to_q4.top1_agreement, rb.translated_q36_to_q4.top5_agreement, rb.translated_q36_to_q4.median_kl_bits, rb.translated_q36_to_q4.mean_cosine],
+          ['Mean-Vector Baseline', rb.mean_vector_baseline.top1_agreement, rb.mean_vector_baseline.top5_agreement, rb.mean_vector_baseline.median_kl_bits, rb.mean_vector_baseline.mean_cosine],
+          [`Shuffled Null (p=${rb.shuffled_null_control.p_value_top1})`, rb.shuffled_null_control.top1_mean, rb.shuffled_null_control.top5_mean, null, rb.shuffled_null_control.cosine_mean],
+        ];
+        rBody.innerHTML = rows
+          .map(
+            ([lbl, t1, t5, kl, cos], idx) => `
+          <tr>
+            <td style="color:${idx === 0 ? 'var(--cyan)' : 'var(--muted)'};font-weight:${idx === 0 ? '700' : '400'};">${lbl}</td>
+            <td style="color:${idx === 0 ? 'var(--green)' : 'var(--text-soft)'};font-weight:700;">${(t1 * 100).toFixed(1)}%</td>
+            <td>${(t5 * 100).toFixed(1)}%</td>
+            <td>${kl != null ? kl.toFixed(2) + ' b' : '--'}</td>
+            <td>${cos.toFixed(4)}</td>
+          </tr>`
+          )
+          .join('');
+      }
+    }
+
     if (state.guardedBench) {
       const gb = state.guardedBench;
       const gSum = $('guarded-bench-summary');
@@ -2945,6 +2995,65 @@
           .join('');
       }
     }
+
+    // v3.0 Sealed Held-Out 4-Way LoRA Table & Matched-Compute Benchmark
+    if (state.v3SealedLora) {
+      const sl = state.v3SealedLora;
+      if ($('v3-sealed-meta')) $('v3-sealed-meta').textContent = `0 OVERLAP · N=${sl.sealed_test_count} SEALED`;
+      const stb = document.querySelector('#v3-sealed-lora-table tbody');
+      if (stb) {
+        const rows = [
+          {
+            label: 'Base Qwen2.5-0.5B (Untrained)',
+            layers: 'None',
+            params: '0',
+            acc: sl.base_sealed.accuracy,
+            passed: sl.base_sealed.passed,
+            rr: '--',
+            hi: false,
+          },
+          ...Object.values(sl.variants || {}).map((v) => ({
+            label: v.mode === 'cortex_targeted_dpo' ? '⚡ CORTEX Targeted + Pivot DPO' : v.mode.replace(/_/g, ' '),
+            layers: v.target_layers,
+            params: v.trainable_params.toLocaleString(),
+            acc: v.sealed_accuracy,
+            passed: v.sealed_passed,
+            rr: `+${v.rescued_vs_base} / -${v.regressed_vs_base}`,
+            hi: v.mode === 'cortex_targeted_dpo',
+          })),
+        ];
+        stb.innerHTML = rows
+          .map(
+            (r) => `
+          <tr>
+            <td style="color:${r.hi ? 'var(--cyan)' : 'var(--text-soft)'};font-weight:${r.hi ? '700' : '500'};">${r.label}</td>
+            <td>${r.layers}</td>
+            <td>${r.params}</td>
+            <td style="color:var(--green);font-weight:700;">${(r.acc * 100).toFixed(1)}% (${r.passed}/24)</td>
+            <td>${r.rr}</td>
+          </tr>`
+          )
+          .join('');
+      }
+    }
+
+    if (state.v3MatchedCompute) {
+      const mc = state.v3MatchedCompute;
+      const mtb = document.querySelector('#v3-matched-compute-table tbody');
+      if (mtb) {
+        mtb.innerHTML = Object.entries(mc.strategies || {})
+          .map(
+            ([name, s]) => `
+          <tr>
+            <td style="color:${name === 'cortex_guarded_auto_heal' ? 'var(--cyan)' : 'var(--text-soft)'};font-weight:700;">${name.replace(/_/g, ' ')}</td>
+            <td style="color:var(--green);font-weight:700;">${(s.accuracy * 100).toFixed(1)}% (${s.passed}/${s.n})</td>
+            <td>+${s.rescued} / -${s.regressed}</td>
+            <td>${s.mean_latency_ms} ms</td>
+          </tr>`
+          )
+          .join('');
+      }
+    }
   }
 
   function initForgeControls() {
@@ -3321,6 +3430,93 @@
     $('forge-perturb-btn')?.addEventListener('click', runPatchSweep);
     $('run-lora-forge-btn')?.addEventListener('click', startLiveLoraJob);
     $('recompile-cvec-btn')?.addEventListener('click', recompileCvecs);
+
+    // Live Before vs After LoRA Chat Arena + Mid-Layer Hook Perturbation
+    $('arena-compare-btn')?.addEventListener('click', async () => {
+      const prompt = ($('arena-prompt-input')?.value || '').trim();
+      const hookLayer = $('arena-hook-select')?.value || '';
+      const host = $('arena-results');
+      if (!prompt || !host) return;
+      host.innerHTML = '<div class="panel-meta">Running Base Qwen2.5-0.5B vs. Your Trained LoRA locally (~12s)...</div>';
+      setProcessingVisual(true, 'ARENA COMPARE');
+      try {
+        const res = await fetch('/api/forge/arena/compare', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt,
+            hook_layer: hookLayer !== '' ? Number(hookLayer) : null,
+            hook_scale: 0.5,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Arena failed');
+        const cards = [data.base, data.trained_lora, data.midlayer_steered].filter(Boolean);
+        host.innerHTML = `<div class="forge-dpo-cols" style="grid-template-columns:repeat(${cards.length},minmax(0,1fr));">` +
+          cards.map((c, idx) => {
+            const v = c.verification || {};
+            const badgeCls = v.passed ? 'badge-pass' : (v.applicable ? 'badge-warn' : 'panel-meta');
+            const badgeTxt = v.verdict || 'OPEN';
+            return `
+              <div class="${idx === 1 ? 'forge-dpo-cho' : 'forge-dpo-rej'}" style="${idx === 2 ? 'border-color:rgba(46,202,232,0.4);background:rgba(12,26,42,0.45);color:var(--text);' : ''}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+                  <strong>${escapeHtml(c.label)}</strong>
+                  <span class="${badgeCls}">${escapeHtml(badgeTxt)}</span>
+                </div>
+                <div style="color:var(--text);">${escapeHtml(c.reply)}</div>
+                <div class="panel-meta" style="margin-top:5px;">${c.latency_ms} ms</div>
+              </div>`;
+          }).join('') + '</div>';
+        showToast(`ARENA COMPLETE (${(data.total_ms / 1000).toFixed(1)}s)`);
+      } catch (err) {
+        host.innerHTML = `<div class="panel-meta" style="color:var(--orange);">Arena error: ${escapeHtml(err.message)}</div>`;
+      } finally {
+        setProcessingVisual(false, 'READY');
+      }
+    });
+
+    // Frontier Teacher -> Local Student Custom Distillation
+    $('distill-run-btn')?.addEventListener('click', async () => {
+      const topic = ($('distill-topic-input')?.value || '').trim();
+      const outEl = $('distill-output');
+      if (!topic || !outEl) {
+        showToast('ENTER A SKILL OR TOPIC FIRST');
+        return;
+      }
+      outEl.innerHTML = 'Asking active Frontier Teacher to synthesize verified curriculum pairs...';
+      setProcessingVisual(true, 'DISTILLING');
+      try {
+        const cfg = state.providerConfig;
+        const res = await fetch('/api/forge/distill/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            topic,
+            n_examples: 5,
+            provider: cfg.provider,
+            api_key: cfg.apiKey,
+            model: cfg.model,
+            base_url: cfg.baseUrl,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Distillation failed');
+        outEl.innerHTML = `<div class="panel-meta" style="margin-bottom:6px;color:var(--green);">Synthesized ${data.count} pairs via ${escapeHtml(data.teacher_model || data.teacher_provider)} → saved to ${data.file} (SHA ${data.sha256.slice(0, 12)})</div>` +
+          (data.examples || []).map((ex) => `
+            <div class="forge-dpo-card">
+              <div class="forge-dpo-prompt">${escapeHtml(ex.prompt)}</div>
+              <div class="forge-dpo-cols">
+                <div class="forge-dpo-cho"><strong>TEACHER CHOSEN:</strong> ${escapeHtml(ex.chosen)}</div>
+                <div class="forge-dpo-rej"><strong>COMMON MISTAKE:</strong> ${escapeHtml(ex.rejected || '--')}</div>
+              </div>
+            </div>`).join('');
+        showToast(`TEACHER SYNTHESIZED ${data.count} PAIRS!`);
+      } catch (err) {
+        outEl.innerHTML = `<span style="color:var(--orange);">Distillation error: ${escapeHtml(err.message)}</span>`;
+      } finally {
+        setProcessingVisual(false, 'READY');
+      }
+    });
   }
 
   /* ===================== BOOTSTRAP ===================== */
@@ -3336,7 +3532,7 @@
     setStageMode('graph');
 
     try {
-      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, ledger] = await Promise.all([
+      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, ledger] = await Promise.all([
         fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json'),
         fetchJsonWithFallback('/api/alignment', 'data/alignment_results.json'),
         fetchJsonWithFallback('/api/probing', 'data/probing_v020.json').catch(() => null),
@@ -3347,6 +3543,10 @@
         fetchJsonWithFallback('/api/forge/control_vectors', 'data/control_vectors_v200.json').catch(() => null),
         fetchJsonWithFallback('/api/forge/dataset', 'data/dataset_forge_v200.json').catch(() => null),
         fetchJsonWithFallback('/api/forge/lora', 'data/lora_forge_v200.json').catch(() => null),
+        fetchJsonWithFallback('/api/v3/sealed_lora', 'data/lora_sealed_v3.json').catch(() => null),
+        fetchJsonWithFallback('/api/v3/matched_compute', 'data/matched_compute_v3.json').catch(() => null),
+        fetchJsonWithFallback('/api/v3/mistake_predictor', 'data/mistake_predictor_v3.json').catch(() => null),
+        fetchJsonWithFallback('/api/v3/rosetta_balanced', 'data/rosetta_balanced_v3.json').catch(() => null),
         fetchJsonWithFallback('/api/ledger', 'evidence/evidence_ledger.json'),
       ]);
       state.telemetry = telemetry;
@@ -3359,6 +3559,10 @@
       state.forgeCvecs = forgeCvecs;
       state.forgeDataset = forgeDataset;
       state.forgeLora = forgeLora;
+      state.v3SealedLora = v3SealedLora;
+      state.v3MatchedCompute = v3MatchedCompute;
+      state.v3MistakePred = v3MistakePred;
+      state.v3RosettaBal = v3RosettaBal;
       state.ledger = ledger;
 
       initCompareSelectors();

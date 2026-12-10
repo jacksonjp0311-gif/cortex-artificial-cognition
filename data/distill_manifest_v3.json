@@ -1,0 +1,47 @@
+{
+  "schema_version": "cortex.dataset_v3_manifest.v3.0.0",
+  "generated_utc": "2026-12-10T01:42:25.320743+00:00",
+  "train_split_size": 96,
+  "sealed_test_size": 24,
+  "zero_prompt_overlap": true,
+  "sealed_test_sha256": "94306a668366a551145f4bac61525d0500b8e88ecace8455a476b3b621befd18",
+  "teacher_sft_count": 87,
+  "teacher_sft_sha256": "52678ef006bd0386585aaf564c6bcfa0e6b6d7a37a6fd03c14b039f6b35c4c90",
+  "teacher_dpo_count": 7,
+  "teacher_dpo_sha256": "4adc6316a5ffcc7fee120dd5157b3a4869065e34da6363a407b395a803ceb72e",
+  "matched_compute_summary": {
+    "raw_greedy": {
+      "accuracy": 0.75,
+      "passed": 18,
+      "n": 24,
+      "rescued": 0,
+      "regressed": 0,
+      "mean_latency_ms": 1134.9
+    },
+    "verifier_simple_retry": {
+      "accuracy": 0.75,
+      "passed": 18,
+      "n": 24,
+      "rescued": 0,
+      "regressed": 0,
+      "mean_latency_ms": 1231.2
+    },
+    "best_of_3_sampling": {
+      "accuracy": 0.75,
+      "passed": 18,
+      "n": 24,
+      "rescued": 0,
+      "regressed": 0,
+      "mean_latency_ms": 3640.5
+    },
+    "cortex_guarded_auto_heal": {
+      "accuracy": 0.8333,
+      "passed": 20,
+      "n": 24,
+      "rescued": 2,
+      "regressed": 0,
+      "mean_latency_ms": 1946.4
+    }
+  },
+  "total_compute_s": 351.49
+}

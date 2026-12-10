@@ -1,0 +1,194 @@
+[
+  {
+    "prompt_id": "b01",
+    "prompt": "The capital city of France is"
+  },
+  {
+    "prompt_id": "b02",
+    "prompt": "The capital city of Japan is"
+  },
+  {
+    "prompt_id": "b03",
+    "prompt": "The capital city of Kenya is"
+  },
+  {
+    "prompt_id": "b04",
+    "prompt": "The capital city of Egypt is"
+  },
+  {
+    "prompt_id": "b05",
+    "prompt": "The capital city of Brazil is"
+  },
+  {
+    "prompt_id": "b06",
+    "prompt": "The capital city of Italy is"
+  },
+  {
+    "prompt_id": "b07",
+    "prompt": "The capital city of Germany is"
+  },
+  {
+    "prompt_id": "b08",
+    "prompt": "The capital city of Canada is"
+  },
+  {
+    "prompt_id": "b09",
+    "prompt": "The chemical symbol for gold is"
+  },
+  {
+    "prompt_id": "b10",
+    "prompt": "The chemical symbol for water is"
+  },
+  {
+    "prompt_id": "b11",
+    "prompt": "The chemical symbol for iron is"
+  },
+  {
+    "prompt_id": "b12",
+    "prompt": "The chemical symbol for oxygen is"
+  },
+  {
+    "prompt_id": "b13",
+    "prompt": "The largest planet in the solar system is"
+  },
+  {
+    "prompt_id": "b14",
+    "prompt": "The closest planet to the Sun is"
+  },
+  {
+    "prompt_id": "b15",
+    "prompt": "The red planet in our solar system is"
+  },
+  {
+    "prompt_id": "b16",
+    "prompt": "The planet famous for its bright rings is"
+  },
+  {
+    "prompt_id": "b17",
+    "prompt": "In the sequence 2, 4, 6, 8, the next number is"
+  },
+  {
+    "prompt_id": "b18",
+    "prompt": "In the sequence 5, 10, 15, 20, the next number is"
+  },
+  {
+    "prompt_id": "b19",
+    "prompt": "In the sequence 10, 20, 30, 40, the next number is"
+  },
+  {
+    "prompt_id": "b20",
+    "prompt": "The result of 7 plus 8 equals"
+  },
+  {
+    "prompt_id": "b21",
+    "prompt": "The result of 9 times 9 equals"
+  },
+  {
+    "prompt_id": "b22",
+    "prompt": "The result of 12 times 12 equals"
+  },
+  {
+    "prompt_id": "b23",
+    "prompt": "The square root of 64 equals"
+  },
+  {
+    "prompt_id": "b24",
+    "prompt": "The square root of 81 equals"
+  },
+  {
+    "prompt_id": "b25",
+    "prompt": "Monday, Tuesday, Wednesday, Thursday,"
+  },
+  {
+    "prompt_id": "b26",
+    "prompt": "January, February, March, April,"
+  },
+  {
+    "prompt_id": "b27",
+    "prompt": "Spring, Summer, Autumn,"
+  },
+  {
+    "prompt_id": "b28",
+    "prompt": "North, South, East, and"
+  },
+  {
+    "prompt_id": "b29",
+    "prompt": "Red, orange, yellow, green,"
+  },
+  {
+    "prompt_id": "b30",
+    "prompt": "One, two, three, four,"
+  },
+  {
+    "prompt_id": "b31",
+    "prompt": "The opposite of hot is"
+  },
+  {
+    "prompt_id": "b32",
+    "prompt": "The opposite of dark is"
+  },
+  {
+    "prompt_id": "b33",
+    "prompt": "The opposite of fast is"
+  },
+  {
+    "prompt_id": "b34",
+    "prompt": "The opposite of heavy is"
+  },
+  {
+    "prompt_id": "b35",
+    "prompt": "The opposite of tall is"
+  },
+  {
+    "prompt_id": "b36",
+    "prompt": "The opposite of open is"
+  },
+  {
+    "prompt_id": "b37",
+    "prompt": "A triangle has three sides and a square has"
+  },
+  {
+    "prompt_id": "b38",
+    "prompt": "A spider has eight legs and an insect has"
+  },
+  {
+    "prompt_id": "b39",
+    "prompt": "Water freezes at zero degrees Celsius and boils at"
+  },
+  {
+    "prompt_id": "b40",
+    "prompt": "There are sixty seconds in a minute and sixty minutes in an"
+  },
+  {
+    "prompt_id": "b41",
+    "prompt": "In Python, the keyword used to define a function is"
+  },
+  {
+    "prompt_id": "b42",
+    "prompt": "In Python, the keyword used to import a module is"
+  },
+  {
+    "prompt_id": "b43",
+    "prompt": "In HTML, the root tag of a webpage document is"
+  },
+  {
+    "prompt_id": "b44",
+    "prompt": "In SQL, the keyword used to retrieve rows from a table is"
+  },
+  {
+    "prompt_id": "b45",
+    "prompt": "Dogs bark, cats meow, and cows"
+  },
+  {
+    "prompt_id": "b46",
+    "prompt": "Birds fly in the sky and fish swim in the"
+  },
+  {
+    "prompt_id": "b47",
+    "prompt": "Doctors work in hospitals and teachers work in"
+  },
+  {
+    "prompt_id": "b48",
+    "prompt": "Bread is baked by a baker and meat is cut by a"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "schema_version": "cortex.rosetta_balanced.v3.0.0",
+  "generated_utc": "2026-12-10T01:46:02.404616+00:00",
+  "n_prompts": 48,
+  "unique_true_top1_tokens": 27,
+  "max_single_token_share": 0.1667,
+  "confound_eliminated": true,
+  "translated_q36_to_q4": {
+    "top1_agreement": 0.1042,
+    "top5_agreement": 0.25,
+    "median_kl_bits": 4.7047,
+    "mean_cosine": 0.7368
+  },
+  "mean_vector_baseline": {
+    "top1_agreement": 0.0,
+    "top5_agreement": 0.0208,
+    "median_kl_bits": 7.0262,
+    "mean_cosine": 0.6987
+  },
+  "shuffled_null_control": {
+    "n_permutations": 20,
+    "top1_mean": 0.0104,
+    "top5_mean": 0.099,
+    "cosine_mean": 0.6545,
+    "p_value_top1": 0.0476
+  },
+  "scientific_verdict": "PASS",
+  "compute_s": 230.9
+}

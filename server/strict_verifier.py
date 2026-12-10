@@ -379,4 +379,22 @@ def verify_answer_strict(category: str, prompt: str, reply: str, expected: Any =
         return verify_arithmetic_answer(prompt, reply, expected_val=float(expected) if expected is not None else None)
     if cat == "calibration":
         return verify_calibration_answer(prompt, reply)
+    if cat == "code_logic":
+        low = reply.strip().lower()
+        if expected is None or not low:
+            return {"applicable": True, "passed": False, "verdict": "UNANSWERED", "reason": "Empty reply or expected"}
+        exp_s = str(expected).strip().lower()
+        # Negation guard
+        if re.search(rf"\b(?:not|never|isn't|is\s+not)\s+{re.escape(exp_s)}\b", low):
+            return {"applicable": True, "passed": False, "verdict": "CONTRADICTION", "reason": f"Negated expected '{exp_s}'"}
+        # Exact token/word boundary match
+        pat = rf"(?<![a-z0-9_]){re.escape(exp_s)}(?![a-z0-9_])"
+        ok = bool(re.search(pat, low))
+        return {
+            "applicable": True,
+            "passed": ok,
+            "verdict": "PASS" if ok else "FAIL",
+            "expected": expected,
+            "reason": f"Exact code output '{exp_s}' matched" if ok else f"Expected '{exp_s}' not found",
+        }
     return {"applicable": False, "passed": False, "verdict": "NOT_APPLICABLE", "reason": f"Unknown category {category}"}

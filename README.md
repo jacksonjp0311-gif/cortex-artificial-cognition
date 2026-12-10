@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v2.1.0%20Human--Guided%20Forge-2ecae8?style=for-the-badge" alt="Version v2.1.0" />
-  <img src="https://img.shields.io/badge/Integrity-STRICT%20LOCK-3cd48a?style=for-the-badge" alt="Strict Integrity" />
-  <img src="https://img.shields.io/badge/Dataset%20Forge-96.7%25%20%28%2B13.3%25%29-d96b27?style=for-the-badge" alt="Dataset Forge 96.7%" />
-  <img src="https://img.shields.io/badge/PEFT%20LoRA-Targeted%20DPO%20%2B0.294-3cd48a?style=for-the-badge" alt="Targeted LoRA" />
+  <img src="https://img.shields.io/badge/version-v3.0.0%20Closed--Loop%20Forge-2ecae8?style=for-the-badge" alt="Version v3.0.0" />
+  <img src="https://img.shields.io/badge/Sealed%20LoRA-16.7%25%20%E2%86%92%2041.7%25%20%282.5x%29-3cd48a?style=for-the-badge" alt="Sealed LoRA 2.5x" />
+  <img src="https://img.shields.io/badge/Matched--Compute-83.3%25%20vs%2075.0%25-d96b27?style=for-the-badge" alt="Matched Compute PASS" />
+  <img src="https://img.shields.io/badge/Balanced%20Rosetta-PASS%20%28p%3D0.0476%29-3cd48a?style=for-the-badge" alt="Balanced Rosetta PASS" />
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--SA%204.0-6b7c93?style=for-the-badge" alt="License" />
 </p>
 
@@ -36,6 +36,43 @@
 | **2. 4D Thought-Cinema (`▶ 4D Cinema`)** | Click **`▶ 4D Cinema`** in the 3D dock to play 12 cumulative token-prefix frames × 40 real Qwen4 layers (`480` verified tensors) for `"37 x 19 = 703"`. | Watch Qwen4's `C1` arithmetic energy surge specifically at `" ="` (`138.6 → 179.8`), drop right after `" 703"`, and re-surge on partial products (`170.5`, `178.0`) as the floating 3D Logit Lens updates live. |
 | **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
 | **4. Probing Lab &amp; Custom `Capture 40L`** | Open **`Probing Lab`** or click **`Capture 40L`** on your own prompt. | Explore the **Cross-Architecture Rosetta Stone** (`Qwen4 ↔ Qwen3.6`, `N=120`), **`L25 → L39` Cross-Channel Handoff**, **Out-of-Fold Calibration Steering**, or hot-load 40 real `float32` layers for any custom prompt. |
+
+---
+
+## `v3.0.0` — Closed-Loop Neural Observatory, Live LoRA Arena &amp; Sealed Scientific Proof
+
+CORTEX `v3.0.0` closes the entire loop on a single laptop (**ASUS ROG Flow Z13, 128 GB unified memory**)—from **observing a 35B model**, to **rescuing errors at lower latency than Best-of-3**, to **Teacher-Student Failure Mining &amp; Real Local LoRA Training**, verified on **24 completely unseen sealed test prompts (zero train/test overlap)** and reproducible on CPU via `python scripts/verify_cortex_v3.py`.
+
+### 1. Sealed Held-Out 4-Way Teacher-Student LoRA Proof (`24` Unseen Prompts · `0` Overlap · [train_lora_v3_sealed.py](scripts/train_lora_v3_sealed.py))
+Mined `87` strictly verified Teacher SFT rows + `16` real Student failure contrastive DPO pairs from a 96-prompt train split, trained 3 matched-parameter LoRA variants on `Qwen/Qwen2.5-0.5B-Instruct` (`270,336` params, `28` steps), and evaluated strictly on **24 completely unseen sealed prompts** ([lora_sealed_v3.json](data/lora_sealed_v3.json), SHA-256 `85de29c3...`):
+
+| Model Variant (`24` Unseen Sealed Prompts) | Sealed Acc | Rescued / Reg | Hard Math | Letter Count | Calibration | Code Logic |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Untrained Base `Qwen2.5-0.5B`** | 16.7% (`4/24`) | -- | 0.0% | 0.0% | 16.7% | 50.0% |
+| **Uniform SFT LoRA** (`L00–L23`, `r=4`) | 33.3% (`8/24`, **2.0×**) | `+4 / -0` | 33.3% | 33.3% | 16.7% | 50.0% |
+| **⚡ CORTEX Targeted + Pivot DPO** (`L12–L23`, `r=8`) | 37.5% (`9/24`, **2.25×**) | `+5 / -0` | **50.0%** *(best)* | 33.3% | 16.7% | 50.0% |
+| **🏆 Uniform SFT + Student-Mined DPO** (`L00–L23`, `r=4`) | **41.7%** (`10/24`, **2.5×**) | **`+6 / -0`** | 16.7% | 33.3% | **66.7%** *(best)* | 50.0% |
+
+> **Emergent Mechanistic Finding:** Both Student-Mined DPO runs beat plain SFT with **zero regressions**. Upper-layer targeting (`L12–L23`) excelled on **Hard Arithmetic (`0% → 50%`)**, while full-depth DPO (`L00–L23`) unlocked **Epistemic Calibration (`16.7% → 66.7%`)**—matching our Qwen4 finding that calibration depends on global depth while arithmetic crystallizes late.
+
+### 2. Matched-Compute Sealed Benchmark (`24` Unseen Prompts · [matched_compute_v3.json](data/matched_compute_v3.json))
+| Strategy (`24` Sealed Unseen Prompts) | Strict Accuracy | Rescued / Reg | Mean Latency |
+| --- | ---: | ---: | ---: |
+| **Raw Qwen4 Greedy (1×)** | 75.0% (`18/24`) | `0 / 0` | `1,135 ms` |
+| **Strict Verifier + Simple Retry** | 75.0% (`18/24`) | `0 / 0` | `1,231 ms` |
+| **Best-of-3 Sampling (3× Compute)** | 75.0% (`18/24`) | `0 / 0` | `3,640 ms` |
+| **⚡ CORTEX Guarded Auto-Heal (KV-Cached Fork)** | **83.3%** (`20/24`) | **`+2 / 0`** | **`1,946 ms`** *(~2× faster than Best-of-3!)* |
+
+### 3. De-Confounded Balanced Rosetta Stone (`N=48`, `27` Unique Next Tokens · [rosetta_balanced_v3.json](data/rosetta_balanced_v3.json))
+Eliminating the `v1.0` `'\n\n'` start-token confound (`max_single_token_share = 16.7%`), zero-shot cross-architecture decoding (`Qwen3.6-35B L39 → Ridge → Qwen4-35B L39 → Qwen4 GGUF Head`) achieved **`10.4%` Top-1 / `25.0%` Top-5 (`p = 0.0476`, PASS)** vs. **`0.0%` / `2.1%` Mean-Vector Baseline** and **`1.0%` / `9.9%` Shuffled Null** (10× above shuffled Top-1, cutting median KL from `7.03b → 4.70b`).
+
+### 4. Pre-Generation Fragility Predictor (`N=120` · Honest `HOLD` · [mistake_predictor_v3.json](data/mistake_predictor_v3.json))
+Pre-crystallization hidden states (`L00–L25`) reached `0.8146` CV5 AUROC (vs. `0.6651` prompt text), and combining hidden states + output confidence improved out-of-domain Leave-One-Domain-Out AUROC (`0.8949 → 0.9233`) and Brier (`0.0905 → 0.0869`), while tying confidence-only on CV5 (`0.9180` vs. `0.9215`)—reported honestly as **`HOLD`**.
+
+### 5. Live Before-vs-After LoRA Chat Arena &amp; Cloud/Local Teacher Distillation Hub
+- **Live Chat Arena (`server/lora_arena.py`):** Chat side-by-side with **Base `Qwen2.5-0.5B`** vs. **Your Trained LoRA** vs. **Live Mid-Layer PyTorch Hooks (`L08`/`L16`/`L22`)** right inside `⚡ Neural Forge`.
+- **Teacher-Student Distillation Hub (`server/teacher_distill.py`):** Pick any Cloud BYOK Teacher (OpenAI, Gemini, Claude) or local `Qwen4-35B` to synthesize custom training curricula for any skill.
+- **CPU-Only Independent Verifier:** Run `python scripts/verify_cortex_v3.py` (stdlib only, zero GPU required).
 
 ---
 
