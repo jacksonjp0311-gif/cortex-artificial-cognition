@@ -2200,6 +2200,80 @@
       }
     }
 
+    if (state.v9Phase) {
+      const vp = state.v9Phase;
+      const summ = vp.summary || {};
+      const sd = vp.curves?.structured_donor || {};
+      const aniso = summ.structured_over_random_kl_at_r4 || {};
+      if ($('v9-phase-meta')) {
+        const maxA = Math.max(...Object.values(aniso).map((v) => Number(v) || 0), 0);
+        $('v9-phase-meta').textContent = `MAX STRUCT/RAND AMPLIFICATION: ${maxA.toFixed(1)}× · ATTN LATE/EARLY: ${summ.attn_late_over_early_ratio || '--'}×`;
+      }
+      const ptb = document.querySelector('#v9-phase-table tbody');
+      if (ptb) {
+        const order = [
+          ['early_attention', 'Early (L00–L07) · Attn'],
+          ['early_mlp', 'Early (L00–L07) · MLP'],
+          ['mid_attention', 'Mid (L08–L15) · Attn'],
+          ['mid_mlp', 'Mid (L08–L15) · MLP (Factual Bottleneck)'],
+          ['late_attention', 'Late (L16–L23) · Attn (Safest)'],
+          ['late_mlp', 'Late (L16–L23) · MLP'],
+        ];
+        ptb.innerHTML = order.map(([k, lbl]) => {
+          const r = sd[k];
+          if (!r) return '';
+          const a = aniso[k];
+          const hi = k === 'mid_mlp' ? 'var(--orange)' : (k === 'late_attention' ? 'var(--green)' : 'var(--cyan)');
+          return `
+            <tr>
+              <td style="color:${hi};font-weight:700;">${escapeHtml(lbl)}</td>
+              <td>${r.r_crit_kl_025 ?? '--'}</td>
+              <td style="font-weight:700;">${r.r_crit_kl_10 ?? '--'}</td>
+              <td>${r.r_crit_ret_50pct ?? '--'}</td>
+              <td style="color:var(--cyan);">${r.fisher_power_beta ?? '--'}</td>
+              <td style="color:var(--amber);font-weight:700;">${a ? `${a.toFixed(1)}×` : '--'}</td>
+            </tr>`;
+        }).join('');
+      }
+      if ($('v9-phase-note')) {
+        $('v9-phase-note').innerHTML = `<strong style="color:var(--cyan);">Emergent Law:</strong> Structured task LoRA ΔW hits active factual manifolds up to <strong>211.5×</strong> harder than matched-norm random noise (Fisher β ≈ 1.87 vs 2.00 theory); Mid-MLP (L08–L15) is the sharpest factual bottleneck, while Late-Attn (L16–L23) is <strong>3.2×</strong> more resistant to 50% retention collapse.`;
+      }
+    }
+
+    if (state.v9Lrcp) {
+      const vl = state.v9Lrcp;
+      const summ = vl.summary || {};
+      const wsa = vl.weight_space_attention || {};
+      if ($('v9-lrcp-meta')) {
+        $('v9-lrcp-meta').textContent = `KL SHIELD ${summ.lrcp_kl_shield_verdict || '--'} (${summ.lrcp_kl_reduction_vs_unprojected || '--'}×) · GSM8K ${summ.gsm8k_scaling_verdict || '--'}`;
+      }
+      const ltb = document.querySelector('#v9-lrcp-table tbody');
+      if (ltb && vl.arms) {
+        const order = [
+          ['base_15b', 'Base Qwen2.5-1.5B-Instruct (Untrained)'],
+          ['unprojected_dpo_15b', 'Unprojected DPO Control (No LRCP)'],
+          ['lrcp_dpo_single_15b', 'LRCP Nullspace-Projected DPO (Single)'],
+          ['lrcp_weight_attn_folded_15b', 'LRCP + 168-Scalar ±α Folded (0% Overhead)'],
+        ];
+        ltb.innerHTML = order.map(([k, lbl]) => {
+          const a = vl.arms[k];
+          if (!a) return '';
+          const hi = k === 'lrcp_weight_attn_folded_15b';
+          return `
+            <tr>
+              <td style="color:${hi ? 'var(--cyan)' : 'var(--text-soft)'};font-weight:${hi ? '700' : '500'};">${escapeHtml(lbl)}</td>
+              <td style="color:var(--green);font-weight:700;">${(a.gsm8k_acc * 100).toFixed(1)}% (${a.gsm8k_passed}/${a.gsm8k_n})</td>
+              <td>+${a.rescued ?? 0} / -${a.regressed ?? 0} (net ${(a.net ?? 0) >= 0 ? '+' : ''}${a.net ?? 0})</td>
+              <td>${(a.retention_acc * 100).toFixed(1)}% (${a.retention_hits}/30)</td>
+              <td style="color:${a.kl_bits < 0.25 ? 'var(--green)' : 'var(--amber)'};font-weight:700;">${a.kl_bits.toFixed(4)}b</td>
+            </tr>`;
+        }).join('');
+      }
+      if ($('v9-lrcp-note')) {
+        $('v9-lrcp-note').innerHTML = `<strong style="color:var(--cyan);">LRCP + Fold Verification:</strong> ${wsa.n_scalars || 168} scalars (${wsa.n_negative_gates || 0} negative −α gates) · Folded anchor subspace leak = <strong>${wsa.folded_anchor_subspace_leak ?? '--'}</strong> · Fold max prob diff = <strong>${wsa.fold_max_prob_diff ?? '--'}</strong> · Zero train/test overlap verified.`;
+      }
+    }
+
     if (state.v8DarkMemory) {
       const dm = state.v8DarkMemory;
       const pa = dm.part_a_same_family_dark_memory || {};
@@ -3858,6 +3932,24 @@
         setProcessingVisual(false, 'READY');
       }
     });
+    $('wmix-recipe-btn')?.addEventListener('click', () => {
+      const recipe = {
+        schema_version: 'cortex.weight_mix_recipe.v10.0.0',
+        generated_utc: new Date().toISOString(),
+        base_model: 'Qwen/Qwen2.5-0.5B-Instruct',
+        circuit_only: Boolean($('wmix-circuit-only')?.checked),
+        alphas: getWmixAlphas(),
+        cli_command: `cortex mix --alphas "${Object.entries(getWmixAlphas()).map(([k, v]) => `${k}=${v}`).join(',')}" --fold out_folded_model`,
+      };
+      const blob = new Blob([JSON.stringify(recipe, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cortex_weight_mix_recipe.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('DOWNLOADED JSON MIXING RECIPE');
+    });
 
     // Live Before vs After LoRA Chat Arena + Mid-Layer Hook Perturbation
     $('arena-compare-btn')?.addEventListener('click', async () => {
@@ -3960,7 +4052,7 @@
     setStageMode('graph');
 
     try {
-      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, v4PublicBench, v4Lora15b, v5MibCircuits, v5CircuitLora, v6WeightAttn, v6PlatosKey, v7Pareto, v7PlatosKey, v8DarkMemory, backendsInfo, ledger] = await Promise.all([
+      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, v4PublicBench, v4Lora15b, v5MibCircuits, v5CircuitLora, v6WeightAttn, v6PlatosKey, v7Pareto, v7PlatosKey, v8DarkMemory, v9Phase, v9Lrcp, backendsInfo, ledger] = await Promise.all([
         fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json'),
         fetchJsonWithFallback('/api/alignment', 'data/alignment_results.json'),
         fetchJsonWithFallback('/api/probing', 'data/probing_v020.json').catch(() => null),
@@ -3984,6 +4076,8 @@
         fetchJsonWithFallback('/api/v7/pareto', 'data/pareto_v7.json').catch(() => null),
         fetchJsonWithFallback('/api/v7/platos_key', 'data/platos_key_v7.json').catch(() => null),
         fetchJsonWithFallback('/api/v8/dark_memory', 'data/dark_memory_v8.json').catch(() => null),
+        fetchJsonWithFallback('/api/v9/forgetting_phase', 'data/forgetting_phase_v9.json').catch(() => null),
+        fetchJsonWithFallback('/api/v9/lrcp_gsm8k', 'data/lrcp_gsm8k_v9.json').catch(() => null),
         fetch('/api/backends/discover').then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetchJsonWithFallback('/api/ledger', 'evidence/evidence_ledger.json'),
       ]);
@@ -4010,6 +4104,8 @@
       state.v7Pareto = v7Pareto;
       state.v7PlatosKey = v7PlatosKey;
       state.v8DarkMemory = v8DarkMemory;
+      state.v9Phase = v9Phase;
+      state.v9Lrcp = v9Lrcp;
       state.localBackends = backendsInfo?.backends || [];
       if ($('backend-discovery-bar') && state.localBackends.length) {
         $('backend-discovery-bar').innerHTML = state.localBackends

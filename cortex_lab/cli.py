@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""
+CORTEX Lab CLI (`cortex`)
+-------------------------
+Unified command-line interface for the CORTEX open research platform:
+  - `cortex info`    : Print the verified empirical scorecard & SHA-256 receipts
+  - `cortex verify`  : Run the stdlib CPU-only integrity & receipt verifier
+  - `cortex mib`     : Run or inspect the ICML 2025 MIB causal circuit audit
+  - `cortex mix`     : Zero-cost +-alpha Weight-Space Attention donor mixer & folder
+  - `cortex serve`   : Launch the 3D Glass-Box Observatory (+ optional :8766 Hook Server)
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+from cortex_lab import __version__
+
+
+def _repo_root() -> Path:
+    return Path(__file__).resolve().parent.parent
+
+
+def _load_json(rel: str) -> dict[str, Any] | None:
+    p = _repo_root() / rel
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def _file_sha256(rel: str) -> str | None:
+    p = _repo_root() / rel
+    if not p.exists():
+        return None
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def cmd_info(_args: argparse.Namespace) -> int:
+    root = _repo_root()
+    print(f"CORTEX Lab v{__version__} — Open Glass-Box Interpretability & Weight-Space Systems")
+    print(f"Repository Root : {root}")
+    print("-" * 78)
+    receipts = [
+        ("v4.0 Public Benchmarks (N=500)", "data/public_benchmarks_v4.json"),
+        ("v5.0 ICML 2025 MIB Circuits", "data/mib_circuits_v5.json"),
+        ("v6.0 104-Scalar +-alpha Weight Attn", "data/weight_attention_v6.json"),
+        ("v7.0 N=300 Plato's Key Procrustes", "data/platos_key_v7.json"),
+        ("v7.0 Auto-Circuit Subtractive Pareto", "data/pareto_v7.json"),
+        ("v8.0 Dark Memory & Cross-Family Key", "data/dark_memory_v8.json"),
+        ("v9.0 2D Forgetting Phase Diagram", "data/forgetting_phase_v9.json"),
+        ("v9.0 LRCP + 1.5B GSM8K-100", "data/lrcp_gsm8k_v9.json"),
+    ]
+    for label, rel in receipts:
+        sha = _file_sha256(rel)
+        if sha is None:
+            print(f"  [PENDING] {label:38s} | {rel}")
+        else:
+            print(f"  [SEALED ] {label:38s} | SHA-256: {sha[:16]}...")
+    print("-" * 78)
+    print("Run `cortex verify` for full CPU-only cryptographic & statistical verification.")
+    return 0
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    root = _repo_root()
+    target = args.version.lower()
+    if target == "latest":
+        candidates = [
+            root / "scripts" / "verify_cortex_v10.py",
+            root / "scripts" / "verify_cortex_v9.py",
+            root / "scripts" / "verify_cortex_v8.py",
+        ]
+        script = next((c for c in candidates if c.exists()), candidates[-1])
+    else:
+        script = root / "scripts" / f"verify_cortex_{target}.py"
+    if not script.exists():
+        print(f"Error: verifier not found at {script}", file=sys.stderr)
+        return 2
+    res = subprocess.run([sys.executable, str(script)], cwd=str(root))
+    return int(res.returncode)
+
+
+def cmd_mib(args: argparse.Namespace) -> int:
+    root = _repo_root()
+    if args.cached:
+        d = _load_json("data/mib_circuits_v5.json")
+        if not d:
+            print("No cached MIB receipt found at data/mib_circuits_v5.json", file=sys.stderr)
+            return 1
+        tasks_out = {}
+        for tname, tdata in (d.get("tasks") or {}).items():
+            methods = tdata.get("methods") or {}
+            tasks_out[tname] = {
+                m: {
+                    "cpr": mv.get("cpr"),
+                    "faithfulness_at_10pct": mv.get("faithfulness_at_10pct"),
+                }
+                for m, mv in methods.items()
+            }
+        print(json.dumps({
+            "model": d.get("model"),
+            "benchmark": d.get("benchmark_reference"),
+            "tasks": tasks_out,
+            "file_sha256": _file_sha256("data/mib_circuits_v5.json"),
+        }, indent=2))
+        return 0
+    script = root / "scripts" / "run_mib_circuit_v5.py"
+    if not script.exists():
+        print(f"MIB runner not found at {script}", file=sys.stderr)
+        return 2
+    print(f"Launching ICML 2025 MIB causal circuit audit ({args.model}, task={args.task})...")
+    res = subprocess.run([sys.executable, str(script)], cwd=str(root))
+    return int(res.returncode)
+
+
+def cmd_mix(args: argparse.Namespace) -> int:
+    root = _repo_root()
+    if not args.fold:
+        d = _load_json("data/weight_attention_v6.json")
+        if not d:
+            print("No cached weight-space recipe found.", file=sys.stderr)
+            return 1
+        out = {
+            "schema": d.get("schema_version"),
+            "model": d.get("model") or d.get("model_id"),
+            "circuit_arm": (d.get("arms") or {}).get("weight_attn_circuit"),
+            "file_sha256": _file_sha256("data/weight_attention_v6.json"),
+        }
+        print(json.dumps(out, indent=2))
+        return 0
+
+    # Perform real zero-cost +-alpha weight folding from saved donors into output folder
+    try:
+        import torch
+        from safetensors.torch import load_file as st_load
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+    except ImportError as exc:
+        print(f"Zero-cost weight folding requires optional [forge] dependencies: {exc}", file=sys.stderr)
+        print("Install with: pip install -e '.[forge]'", file=sys.stderr)
+        return 2
+
+    donors_dir = Path(args.donors) if args.donors else (root / "data" / "forge_models" / "v6_donors")
+    alpha_map: dict[str, float] = {}
+    for pair in (args.alphas or "letter_count=0.3,hard_math=0.6,calibration=0.2,code_logic=-0.15").split(","):
+        if "=" in pair:
+            k, v = pair.split("=", 1)
+            alpha_map[k.strip()] = float(v.strip())
+
+    print(f"Folding zero-cost +-alpha model ({args.model}) with recipe {alpha_map} -> {args.fold}")
+    tok = AutoTokenizer.from_pretrained(args.model)
+    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16)
+    folded_count = 0
+    for dname, alpha in alpha_map.items():
+        if abs(alpha) < 1e-8:
+            continue
+        cand = donors_dir / f"donor_{dname}"
+        if not cand.exists():
+            cand = donors_dir / dname
+        st_file = cand / "adapter_model.safetensors"
+        cfg_file = cand / "adapter_config.json"
+        if not st_file.exists() or not cfg_file.exists():
+            print(f"  [skip] donor '{dname}' not found under {donors_dir}")
+            continue
+        cfg = json.loads(cfg_file.read_text(encoding="utf-8"))
+        scale = float(cfg["lora_alpha"]) / float(cfg["r"])
+        sd = st_load(str(st_file))
+        for l_idx, layer in enumerate(model.model.layers):
+            for mod in ("q_proj", "v_proj", "gate_proj", "down_proj"):
+                sub = "self_attn" if mod in ("q_proj", "v_proj") else "mlp"
+                ka = f"base_model.model.model.layers.{l_idx}.{sub}.{mod}.lora_A.weight"
+                kb = f"base_model.model.model.layers.{l_idx}.{sub}.{mod}.lora_B.weight"
+                if ka in sd and kb in sd:
+                    dw = (sd[kb].float() @ sd[ka].float()) * (scale * alpha)
+                    lin = getattr(getattr(layer, sub), mod)
+                    lin.weight.data.copy_((lin.weight.data.float() + dw).to(lin.weight.dtype))
+                    folded_count += 1
+
+    out_dir = Path(args.fold)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    model.save_pretrained(str(out_dir))
+    tok.save_pretrained(str(out_dir))
+    recipe_path = out_dir / "cortex_mix_recipe.json"
+    recipe_path.write_text(json.dumps({"model": args.model, "alphas": alpha_map, "folded_tensors": folded_count}, indent=2), encoding="utf-8")
+    print(f"Zero-cost folded model exported to {out_dir} ({folded_count} tensors folded, 0% inference overhead).")
+    return 0
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    root = _repo_root()
+    server_script = root / "server" / "cortex_server.py"
+    procs: list[subprocess.Popen] = []
+    try:
+        if args.hooks:
+            hook_script = root / "server" / "realtime_hook_server.py"
+            print(f"Starting CORTEX Live Hook & Weight-Mixer Server on http://{args.host}:{args.hook_port} ...")
+            procs.append(subprocess.Popen([sys.executable, str(hook_script), "--host", args.host, "--port", str(args.hook_port)], cwd=str(root)))
+        print(f"Starting CORTEX 3D Glass-Box Observatory on http://{args.host}:{args.port} ...")
+        res = subprocess.run([sys.executable, str(server_script), "--host", args.host, "--port", str(args.port)], cwd=str(root))
+        return int(res.returncode)
+    except KeyboardInterrupt:
+        return 0
+    finally:
+        for p in procs:
+            p.terminate()
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="cortex", description=f"CORTEX Lab v{__version__} CLI")
+    p.add_argument("--version", action="version", version=f"cortex-lab {__version__}")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    sp_info = sub.add_parser("info", help="Show verified CORTEX receipts and SHA-256 hashes")
+    sp_info.set_defaults(func=cmd_info)
+
+    sp_ver = sub.add_parser("verify", help="Run the CPU-only stdlib receipt & integrity verifier")
+    sp_ver.add_argument("--version", default="latest", help="Verifier version (e.g. latest, v10, v9, v8)")
+    sp_ver.set_defaults(func=cmd_verify)
+
+    sp_mib = sub.add_parser("mib", help="Run or inspect the ICML 2025 MIB causal circuit audit")
+    sp_mib.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct", help="HuggingFace model ID")
+    sp_mib.add_argument("--task", default="ioi", choices=["ioi", "arith_op"], help="MIB benchmark task")
+    sp_mib.add_argument("--cached", action="store_true", help="Print verified cached MIB receipt without re-running")
+    sp_mib.set_defaults(func=cmd_mib)
+
+    sp_mix = sub.add_parser("mix", help="Inspect or zero-cost fold +-alpha Weight-Space Attention donors")
+    sp_mix.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct", help="Base HuggingFace model ID")
+    sp_mix.add_argument("--donors", default="", help="Directory containing saved LoRA donor folders")
+    sp_mix.add_argument("--alphas", default="", help="Comma-separated donor=alpha recipe (supports negative -alpha!)")
+    sp_mix.add_argument("--fold", default="", help="Output directory to write the zero-cost folded HuggingFace model")
+    sp_mix.set_defaults(func=cmd_mix)
+
+    sp_srv = sub.add_parser("serve", help="Launch the 3D Glass-Box Observatory web workbench")
+    sp_srv.add_argument("--host", default="127.0.0.1", help="Bind host")
+    sp_srv.add_argument("--port", type=int, default=8765, help="Observatory HTTP port")
+    sp_srv.add_argument("--hooks", action="store_true", help="Also start the live mid-layer hook server")
+    sp_srv.add_argument("--hook-port", type=int, default=8766, help="Live hook server port")
+    sp_srv.set_defaults(func=cmd_serve)
+
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

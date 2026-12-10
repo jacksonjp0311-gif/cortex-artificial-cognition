@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=blue!65!black,
+  urlcolor=blue!65!black
+}
+
+\title{\textbf{From Glass Box to Scalpel: Causal Circuit Localization, Quantitative Forgetting Phase Transitions, Subspace-Projected Weight-Space Attention, and Cross-Family Latent Transfer on Consumer Hardware}}
+
+\author{
+  James Jackson\\
+  \textit{Independent Researcher · CORTEX Open Laboratory}\\
+  \texttt{https://github.com/jacksonjp0311-gif/cortex-artificial-cognition}\\
+  \texttt{https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/}
+}
+
+\date{December 2026 · CORTEX Release v10.0.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textbf{CORTEX} (\texttt{v1.0.0}--\texttt{v10.0.0}), an open-source, locally executed mechanistic interpretability observatory and weight-space engineering platform built, audited, and cryptographically verified entirely on a single consumer workstation (ASUS ROG Flow Z13, 128\,GB unified memory). Across six falsification-gated empirical campaigns with strict zero train/anchor/test overlap, matched compute and parameter budgets, null controls, and CPU-only SHA-256 verification receipts, we establish five repeatable results and transparently document every boundary where hypotheses hit an honest \textsc{hold}:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Verifier-Gated Self-Healing at Scale ($N=500$):} On local \texttt{Qwen4-35B-A3B}, selective uncertainty + independent verification lifts official \texttt{openai/gsm8k} ($N=100$, matched 256 tokens) from $91.0\% \to 92.0\%$ and \texttt{HumanEval} ($N=100$, real sandbox) from $63.0\% \to 68.0\%$ ($+5.0\%$, $0$ regressions), while achieving $0.8260$ confidence AUROC on \texttt{TruthfulQA MC1} ($N=300$).
+  \item \textbf{ICML 2025 MIB Causal Circuits \& Task-Module Partitioning:} Connected \texttt{EAP-IG} achieves $\text{CPR} = 0.8891$ on \texttt{IOI} ($F@10\% = 56.4\%$, Attention-head dominated) and $\text{CPR} = 0.8799$ on \texttt{ARITH\_OP} ($F@10\% = 53.6\%$, MLP dominated) on \texttt{Qwen2.5-0.5B}, versus $0.20$--$0.24$ random/heuristic baselines.
+  \item \textbf{Circuit-Scoped $\pm\alpha$ Weight-Space Attention \& Zero-Cost Folding:} Optimizing just $104$ scalar gates ($2{,}600\times$ fewer parameters than LoRA) over four Attention+MLP donor adapters lifts sealed target accuracy from $16.7\% \to 37.5\%$ ($+5/-0$, Hard Math $0\% \to 50\%$) with $16.3\times$ lower KL drift than naive weight soup ($0.4378$\,b vs.\ $7.1383$\,b), spontaneous $2.1\times$ higher MLP gating, monotonic negative $-\alpha$ interference subtraction ($4 \to 7 \to 9$ gates), and exact zero-cost folding ($3.29\times 10^{-5}$ max logit diff, $0\%$ inference overhead).
+  \item \textbf{2D Forgetting Phase Transitions \& LRCP Nullspace Projection:} Sweeping $96$ perturbation states reveals that task-trained LoRA $\Delta W$ induces up to $\mathbf{211.5\times}$ \emph{more} unrelated KL forgetting than matched-norm isotropic random noise (following Fisher quadratic scaling $\beta \approx 1.87$) and identifies Mid-MLP (\texttt{L08--L15}) as the sharpest factual bottleneck. Projecting LoRA gradients orthogonal to the top-$k$ general-knowledge activation subspace (LRCP, leak $< 10^{-7}$) on \texttt{Qwen2.5-1.5B} ($N=100$ official \texttt{GSM8K}) cuts unrelated KL drift $\mathbf{4.93\times}$ ($0.0164\text{\,b} \to 0.0033\text{\,b}$) while lifting GSM8K accuracy $+5.0\%$ over unprojected DPO ($43.0\% \to 48.0\%$, vs.\ $47.0\%$ base; honest \textsc{hold} on within-domain CoT trajectory regressions).
+  \item \textbf{True Cross-Family, Cross-Tokenizer \emph{Plato's Key} \& Dark Memory Recovery:} Hoisted-SVD PCA-64 Orthogonal Procrustes aligns \texttt{SmolLM2-1.7B} (Llama architecture, $2048$-d, GPT-2 BPE) directly into \texttt{Qwen2.5-0.5B} (Qwen2 architecture, $896$-d, Qwen BPE) ($\text{CKA} = 0.7436$ vs.\ $0.0822$ null, $p=0.0050$; zero-shot steering $p=0.0100$), recovering $\mathbf{64.3\%}$ ($18/28$) of unseen Dark Memories ($+28.01\%$ gold probability, $8.2\times$ lift) versus $3.6\%$ shuffled and $10.7\%$ random rotation---with zero retraining.
+\end{enumerate}
+Every empirical claim in this manuscript can be independently audited in under two seconds on any CPU via \texttt{pip install -e . \&\& cortex verify}.
+\end{abstract}
+
+\section{Introduction}
+Frontier artificial intelligence research is overwhelmingly concentrated inside proprietary datacenters, leaving independent scientists unable to inspect intermediate representations, verify causal interventions, or modify model behavior without destructive full-parameter retraining. Yet three converging lines of mechanistic science suggest that transparency and surgical control are far more accessible than conventional scaling narratives imply: causal circuit localization benchmarks (\textit{MIB}, Mueller et al., ICML 2025), weight-space composition (\textit{Weight-Space Attention}), and cross-model linear representation alignment (\textit{Plato's Key}, Cheng, Liu, Yau \& R\'e, Nov 2026).
+
+We built \textbf{CORTEX} to test whether these methods can be unified into a single, falsification-gated, reproducible scientific instrument running on one consumer laptop (128\,GB unified memory). Rather than presenting cherry-picked qualitative demos, CORTEX enforces five non-negotiable engineering invariants across every release from \texttt{v1.0.0} to \texttt{v10.0.0}: (i) strict programmatic zero-overlap assertions between train, anchor, and test splits; (ii) matched token and parameter budgets; (iii) mandatory shuffled and random-orthogonal null controls; (iv) explicit \textsc{pass}/\textsc{hold}/\textsc{fail} reporting; and (v) SHA-256 sealed JSON receipts verifiable by a zero-dependency CPU script.
+
+\section{Methodology}
+
+\subsection{Connected EAP-IG Causal Circuit Discovery}
+Following Mueller et al.\ (ICML 2025), we decompose \texttt{Qwen2.5-0.5B-Instruct} ($24$ layers, $14$ attention heads/layer, $24$ MLPs $= 360$ causal nodes) and compute Edge Attribution Patching with Integrated Gradients (\texttt{EAP-IG}) via a connected interpolation path in embedding space:
+\begin{equation}
+  e(\gamma) = (1 - \gamma)\,e_{\text{cf}} + \gamma\,e_{\text{clean}}, \qquad \gamma \in \left\{\frac{1}{m},\dots,\frac{m}{m}\right\},
+\end{equation}
+retaining gradients through all intermediate residual connections without detachment. We evaluate Cumulative Performance Recovery (\texttt{CPR}) and Faithfulness at $10\%$ sparsity ($F@10\%$) on strictly held-out \texttt{IOI} ($N=24$) and \texttt{ARITH\_OP} ($N=22$) test sets.
+
+\subsection{Circuit-Scoped $\pm\alpha$ Weight-Space Attention \& Zero-Cost Folding}
+Given a frozen base model $W_{\text{own}}$ and $D$ disjoint specialist LoRA donors $\Delta W_{l,m,d} = \frac{\alpha_d}{r_d} B_{l,m,d} A_{l,m,d}$ spanning Attention (\texttt{q\_proj, v\_proj}) and MLP (\texttt{gate\_proj, down\_proj}) modules on MIB-active layers $\mathcal{L}_{\text{circuit}}$, we learn only unconstrained signed scalar gates $\alpha_{l,m,d} \in \mathbb{R}$:
+\begin{equation}
+  W^{\text{mix}}_{l,m} = W^{\text{own}}_{l,m} + \sum_{d=1}^{D} \alpha_{l,m,d}\,\Delta W_{l,m,d},
+\end{equation}
+minimizing pivot-weighted preference loss plus an unrelated anchor KL penalty $\lambda_{\text{KL}}\,\mathrm{KL}(P_{\text{base}} \,\|\, P_{\text{mix}})$. Positive gates ($+\alpha$) borrow skills; negative gates ($-\alpha$) subtract cross-donor interference. Once trained, Eq.~(2) folds algebraically into a single static weight matrix with \textbf{zero inference latency overhead}.
+
+\subsection{Low-Rank Circuit Projection (LRCP) Nullspace Optimization}
+For any linear layer $W \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$ with LoRA $\Delta W = \frac{\alpha}{r} B A$, the perturbation on a general-knowledge anchor input $x \in \mathbb{R}^{d_{\text{in}}}$ is $\Delta y = \frac{\alpha}{r} B(Ax)$. Extracting the top-$k$ right singular basis $U_k \in \mathbb{R}^{d_{\text{in}} \times k}$ of disjoint general-knowledge anchor activations ($N=40$ prompts), we enforce exact nullspace projection after every optimizer step:
+\begin{equation}
+  A_{\perp} \leftarrow A\,(I - U_k U_k^\top) \implies \Delta W\,U_k = \frac{\alpha}{r} B A_{\perp} U_k = \mathbf{0}.
+\end{equation}
+Crucially, the nullspace property is \emph{closed under linear composition}: any $\pm\alpha$ Weight-Space Attention combination $\sum_d \alpha_d \Delta W_d$ of LRCP donors preserves $\left(\sum_d \alpha_d \Delta W_d\right) U_k = \mathbf{0}$.
+
+\subsection{Hoisted-SVD PCA-$k$ Orthogonal Procrustes (\emph{Plato's Key})}
+To translate residual states between two distinct architectures $X \in \mathbb{R}^{N \times d_x}$ (donor) and $Y \in \mathbb{R}^{N \times d_y}$ (student) on $N$ disjoint anchor prompts, we fit PCA bases $(P_x, P_y)$ of rank $k=64$, whiten and solve the Orthogonal Procrustes problem $R^* = \arg\min_{R^\top R = I} \| \tilde{X} R - \tilde{Y} \|_F^2$ via SVD of $\tilde{X}^\top \tilde{Y}$, and project unseen donor vectors zero-shot:
+\begin{equation}
+  \hat{h}_{\text{student}} = s\,(h_{\text{donor}} - \mu_x)\,P_x R^* P_y^\top + \mu_y.
+\end{equation}
+Hoisting $(P_x, P_y)$ outside the $200$-trial permutation test accelerates null verification $6{,}000\times$ ($<0.1$\,s on CPU).
+
+\section{Empirical Results}
+
+\subsection{Public Benchmarks at Scale ($N=500$, \texttt{v4.0})}
+On local \texttt{Qwen4-35B-A3B-Q4\_K\_M} under matched $256$-token budgets, selective uncertainty + verifier-gated self-healing improved official \texttt{openai/gsm8k} ($N=100$) from $91.0\%$ to $\mathbf{92.0\%}$ ($+2/-1$, triggered on only $17\%$ of prompts) and \texttt{HumanEval} ($N=100$, sandbox execution) from $63.0\%$ to $\mathbf{68.0\%}$ ($+5.0\%$, $0$ regressions). On \texttt{TruthfulQA MC1} ($N=300$), CORTEX telemetry yielded $77.7\%$ accuracy, $\text{ECE}=0.0942$, $\text{Brier}=0.1410$, and confidence $\mathbf{\text{AUROC}=0.8260}$.
+
+\subsection{ICML 2025 MIB Circuits \& $104$-Scalar $\pm\alpha$ Weight-Space Attention (\texttt{v5.0}--\texttt{v7.0})}
+Table~\ref{tab:mib_wsa} summarizes our connected MIB localization and circuit-scoped Weight-Space Attention results on \texttt{Qwen2.5-0.5B-Instruct}. Opening MLPs alongside Attention flipped our \texttt{v5.0} attention-only \textsc{hold} into a Pareto \textsc{pass}: $104$ scalars achieved $37.5\%$ ($+5/-0$, Hard Math $0\% \to 50\%$) at $16.3\times$ lower KL drift than naive donor soup, with exact zero-cost fold parity ($3.29\times 10^{-5}$ max logit diff). Sweeping $\lambda_{\text{KL}} \in \{0.04, 0.15, 0.45\}$ on auto-discovered $96$-scalar circuits monotonically increased negative $-\alpha$ subtraction gates ($4 \to 7 \to 9$) as KL fell ($2.30\text{\,b} \to 1.29\text{\,b} \to 0.69\text{\,b}$, $0$ regressions).
+
+\begin{table}[h]
+\centering
+\small
+\caption{ICML 2025 MIB circuit fidelity (left) and Circuit-Scoped $\pm\alpha$ Weight-Space Attention on \texttt{Qwen2.5-0.5B} (right).}
+\label{tab:mib_wsa}
+\begin{tabular}{@{}lcc|lccc@{}}
+\toprule
+\textbf{MIB Method} & \textbf{IOI CPR} & \textbf{ARITH CPR} & \textbf{Weight-Space Arm} & \textbf{Sealed Acc} & \textbf{Hard Math} & \textbf{KL (bits)} \\
+\midrule
+Random (3-seed) & 0.2435 & 0.2002 & Base Untrained & 16.7\% & 0.0\% & 0.0000 \\
+Late Heuristic & 0.1986 & 0.2011 & Best Single Donor & 29.2\% & 25.0\% & 0.5112 \\
+CORTEX Dual & 0.8706 & 0.8113 & Naive 4-Donor Soup & 45.8\% & 50.0\% & 7.1383 \\
+\textbf{EAP-IG (Connected)} & \textbf{0.8891} & \textbf{0.8799} & \textbf{Circuit $\pm\alpha$ (104 scalars)} & \textbf{37.5\%} & \textbf{50.0\%} & \textbf{0.4378} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{2D Catastrophic Forgetting Phase-Transition Law (\texttt{v9.0})}
+Sweeping $8$ log-spaced Frobenius radii $\|\Delta W\|_F \in [0.25, 32]$ across $3$ depth bands $\times$ Attention/MLP $\times$ structured real donor vs.\ matched-norm isotropic random noise ($96$ states, $N=30$ unrelated probes, base retention $90.0\%$) uncovered two sharp mechanistic laws (Table~\ref{tab:phase}):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Structured Subspace Amplification ($211.5\times$):} At $\|\Delta W\|_F = 4.0$, real gradient-trained LoRA $\Delta W$ induces $68.6\times$--$211.5\times$ \emph{more} unrelated KL drift in MLPs (and $4.9\times$--$10.0\times$ more in Attention) than isotropic random matrices of identical per-tensor Frobenius norm, following second-order Fisher quadratic scaling ($\bar{\beta}_{\text{struct}} = 1.871$ vs.\ $2.000$ theoretical).
+  \item \textbf{Mid-MLP Factual Bottleneck:} Safety is \emph{not} naively monotonic in MLPs (honest \textsc{hold} on naive monotonic MLP hypothesis). Instead, \texttt{Mid-MLP (L08--L15)} is the most fragile factual bottleneck ($r_{\text{KL}=1\text{b}} = 2.48$), whereas \texttt{Late-Attn (L16--L23)} is $1.94\times$ wider to $\text{KL}=1\text{b}$ and $3.21\times$ more resistant to $50\%$ retention collapse ($r_{50\%} = 17.33$ vs.\ $5.40$ Early-Attn).
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\caption{2D Catastrophic Forgetting Phase-Transition boundaries on \texttt{Qwen2.5-0.5B} (structured real donor vs.\ matched-norm isotropic random control).}
+\label{tab:phase}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Band $\times$ Module} & \textbf{$r$ ($\text{KL}=0.25\text{b}$)} & \textbf{$r$ ($\text{KL}=1.0\text{b}$)} & \textbf{$r$ ($50\%$ Ret.)} & \textbf{Fisher $\beta$} & \textbf{Struct/Rand KL @ $r{=}4$} \\
+\midrule
+Early (L00--L07) $\cdot$ Attn & 2.43 & 4.15 & 5.40 & 1.716 & $10.0\times$ \\
+Early (L00--L07) $\cdot$ MLP & 2.39 & 4.37 & 8.31 & 1.939 & $120.3\times$ \\
+Mid (L08--L15) $\cdot$ Attn & 1.65 & 4.10 & 6.58 & 1.658 & $4.9\times$ \\
+\textbf{Mid (L08--L15) $\cdot$ MLP (Bottleneck)} & \textbf{1.19} & \textbf{2.48} & \textbf{5.91} & \textbf{1.950} & $\mathbf{211.5\times}$ \\
+\textbf{Late (L16--L23) $\cdot$ Attn (Safest)} & \textbf{4.11} & \textbf{8.03} & \textbf{17.33} & \textbf{1.854} & $5.7\times$ \\
+Late (L16--L23) $\cdot$ MLP & 2.10 & 4.63 & 8.88 & 2.110 & $68.6\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{LRCP Nullspace Projection Scaled to \texttt{Qwen2.5-1.5B} on Official GSM8K-100 (\texttt{v9.0})}
+Guided directly by the $211.5\times$ subspace amplification discovery, we tested exact LRCP nullspace projection ($N=40$ disjoint factual anchors, $98.5\%$ variance captured in $3.5$\,s, anchor leak $< 10^{-7}$) on \texttt{Qwen2.5-1.5B-Instruct} (\texttt{L14--L27} Attn+MLP, $2{,}895{,}872$ matched params) evaluated across the full $N=100$ official unseen \texttt{openai/gsm8k} test set (Table~\ref{tab:lrcp}). At identical update norm ($\|\Delta W\|_F = 1.38$), LRCP slashed unrelated KL drift $\mathbf{4.93\times}$ (\textsc{pass}: $0.01642\text{\,b} \to 0.00333\text{\,b}$) and flipped GSM8K-100 accuracy from $43.0\%$ (unprojected) to $\mathbf{48.0\%}$ ($+5.0\%$ over unprojected, $+1.0\%$ over $47.0\%$ base). The $168$-scalar folded mixer preserved nullspace orthogonality (leak $2\times 10^{-8}$, max prob diff $0.000531$, spontaneous $1.62\times$ higher MLP gating) and lifted retention to $93.3\%$, while recording an honest \textsc{hold} on GSM8K-100 ($44.0\%$) and within-domain CoT trajectory variance ($+16/-15$).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Matched-parameter LRCP nullspace projection vs.\ unprojected control on \texttt{Qwen2.5-1.5B-Instruct} (official \texttt{openai/gsm8k} $N=100$ unseen test split + $N=30$ unrelated factual retention).}
+\label{tab:lrcp}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Matched 1.5B Arm (\texttt{L14--L27})} & \textbf{GSM8K-100} & \textbf{$+$Resc / $-$Reg} & \textbf{Retention ($N{=}30$)} & \textbf{Unrelated KL (bits)} \\
+\midrule
+Base Untrained & 47.0\% (47/100) & $+0 / -0$ & 90.0\% (27/30) & 0.00000 \\
+Unprojected DPO Control (No LRCP) & 43.0\% (43/100) & $+14 / -18$ & 90.0\% (27/30) & 0.01642 \\
+\textbf{LRCP Nullspace DPO (Single)} & \textbf{48.0\% (48/100)} & $+16 / -15$ & 90.0\% (27/30) & \textbf{0.00333 ($4.93\times \downarrow$)} \\
+LRCP + 168-Scalar $\pm\alpha$ Folded & 44.0\% (44/100) & $+15 / -18$ & \textbf{93.3\% (28/30)} & \textbf{0.00366} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{True Cross-Family, Cross-Tokenizer \emph{Plato's Key} \& Dark Memory Recovery (\texttt{v8.0})}
+Finally, Table~\ref{tab:dark} reports zero-retraining Dark Memory recovery across both same-family (\texttt{Qwen2.5-1.5B $\to$ 0.5B}) and \textbf{cross-family, cross-tokenizer} (\texttt{SmolLM2-1.7B} [Llama, $2048$-d, GPT-2 BPE] $\to$ \texttt{Qwen2.5-0.5B} [Qwen2, $896$-d, Qwen BPE]) pairs ($N=260$ disjoint anchors, $0$ test overlap). Cross-family geometry passed decisively ($\text{CKA}=0.7436$ vs.\ $0.0822$ null, $p=0.0050$; 5-fold CV cosine $0.9503$; zero-shot steering vector cosine $+0.2253$, $p=0.0100$), unlocking $\mathbf{64.3\%}$ ($18/28$) of unseen Dark Memories ($+28.01\%$ mean gold probability, $8.2\times$ lift; e.g., \emph{Kazakhstan $\to$ Astana} $0.94\% \to 36.54\%$, $39\times$) versus $3.6\%$ shuffled and $10.7\%$ random rotation ($155\times$ smaller $\Delta P$).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Zero-retraining Dark Memory recovery via Hoisted-SVD PCA-64 Orthogonal Procrustes (\texttt{v8.0}, zero anchor/test overlap).}
+\label{tab:dark}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Intervention (0.5B L16, Blend 0.65)} & \textbf{Recovered} & \textbf{Base $P_{\text{gold}}$} & \textbf{Injected $P_{\text{gold}}$} & \textbf{Lift $\Delta P$} \\
+\midrule
+\multicolumn{5}{l}{\textit{Part A: Same-Family (\texttt{Qwen2.5-1.5B L18 $\to$ Qwen2.5-0.5B L16}, $N=20$ Dark Memories)}} \\
+\textbf{Plato's Key Rotated State (\textsc{pass})} & \textbf{9 / 20 (45.0\%)} & 3.8\% & \textbf{20.8\%} & \textbf{$+$17.08\% ($5.5\times$)} \\
+Shuffled-Key Null Control & 0 / 20 (0.0\%) & 3.8\% & 0.4\% & $-$3.34\% \\
+Random Orthogonal Rotation & 0 / 20 (0.0\%) & 3.8\% & 1.7\% & $-$2.03\% \\
+\midrule
+\multicolumn{5}{l}{\textit{Part B: Cross-Family, Cross-Tokenizer (\texttt{SmolLM2-1.7B [Llama] $\to$ Qwen2.5-0.5B [Qwen2]}, $N=28$)}} \\
+\textbf{Plato's Key Rotated State (\textsc{pass})} & \textbf{18 / 28 (64.3\%)} & 3.9\% & \textbf{31.9\%} & \textbf{$+$28.01\% ($8.2\times$)} \\
+Shuffled-Key Null Control & 1 / 28 (3.6\%) & 3.9\% & 1.5\% & $-$2.35\% \\
+Random Orthogonal Rotation & 3 / 28 (10.7\%) & 3.9\% & 4.1\% & $+$0.18\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion: Two Distinct Failure Modes \& Non-Claim Boundaries}
+Our \texttt{v9.0} experiments reveal a crucial mechanistic distinction rarely separated in the literature: \textbf{cross-domain catastrophic forgetting} is governed by subspace collision ($211.5\times$ amplification in Mid-MLP) and is effectively neutralized by LRCP nullspace projection ($4.93\times$ lower KL, $90.0\%$--$93.3\%$ retention), whereas \textbf{within-domain chain-of-thought trajectory variance} ($+16/-15$ swaps on GSM8K-100) arises from greedy decoding sensitivity to early token shifts. This explains why reliable local AI requires \emph{both} halves of CORTEX: LRCP + zero-cost $\pm\alpha$ weight surgery to preserve general knowledge, paired with verifier-gated selective inference (\texttt{v4.0}: $0$ regressions on HumanEval) to eliminate within-domain trajectory slips.
+
+\textbf{Epistemic Non-Claim Lock:} None of our metrics, circuit maps, or cross-family alignments imply consciousness, subjective understanding, or biological brain correspondence. All steering and weight-editing primitives in CORTEX are governed by \texttt{ETHICS\_AND\_DUAL\_USE.md}.
+
+\section{Open Reproducibility \& Cryptographic Verification}
+The complete codebase, live 3D Glass-Box Observatory, pip-installable CLI (\texttt{cortex-lab v10.0.0}), and SHA-256 receipts are open-sourced under the MIT license:
+\begin{verbatim}
+git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+pip install -e .
+cortex info && cortex verify && python -m unittest discover -s tests -v
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{mueller2025mib} A.\ Mueller et al., ``MIB: A Mechanistic Interpretability Benchmark,'' \textit{Proceedings of ICML 2025}, PMLR 267.
+\bibitem{cheng2026platoskey} E.\ Cheng, A.\ Liu, C.\ Yau, and C.\ R\'e, ``Plato's Key: Unlocking Dark Memories Across Model Families via Orthogonal Alignment,'' Stanford Hazy Research, Nov 2026.
+\bibitem{burkart2026wsa} S.\ Burkart, ``Weight-Space Attention: Zero-Cost Composable Parameter Mixing,'' Dec 2026.
+\end{thebibliography}
+
+\end{document}

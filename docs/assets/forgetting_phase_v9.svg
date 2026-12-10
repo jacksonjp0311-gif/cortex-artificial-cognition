@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" font-family="Inter, -apple-system, Segoe UI, sans-serif">
+<rect width="920" height="470" fill="#ffffff" rx="12" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="28" y="34" font-size="16" font-weight="700" fill="#0f172a">CORTEX v9.0 — 2D Catastrophic Forgetting Phase-Transition Diagram (Qwen2.5-0.5B)</text>
+<text x="28" y="54" font-size="11.5" fill="#475569">Real Structured Donor Direction (hard_math ΔW) · Cell = Unrelated KL Drift (bits) / Retention Accuracy (% of Base) · N=30 Probes</text>
+<text x="256.0" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">‖ΔW‖=0.25</text>
+<text x="338.0" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">‖ΔW‖=0.5</text>
+<text x="420.0" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">‖ΔW‖=1</text>
+<text x="502.0" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">‖ΔW‖=2</text>
+<text x="584.0" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">‖ΔW‖=4</text>
+<text x="666.0" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">‖ΔW‖=8</text>
+<text x="748.0" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">‖ΔW‖=16</text>
+<text x="830.0" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">‖ΔW‖=32</text>
+<text x="203" y="113" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Early (L00–L07) · Attn</text>
+<rect x="217" y="88" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="256.0" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.00b</text>
+<text x="256.0" y="122" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">90% ret</text>
+<rect x="299" y="88" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="338.0" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.01b</text>
+<text x="338.0" y="122" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">90% ret</text>
+<rect x="381" y="88" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="420.0" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.02b</text>
+<text x="420.0" y="122" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">87% ret</text>
+<rect x="463" y="88" width="78" height="42" rx="6" fill="#bfdbfe" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="502.0" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.08b</text>
+<text x="502.0" y="122" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">83% ret</text>
+<rect x="545" y="88" width="78" height="42" rx="6" fill="#60a5fa" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="584.0" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">0.68b</text>
+<text x="584.0" y="122" text-anchor="middle" font-size="10" fill="#0f172a" opacity="0.9">77% ret</text>
+<rect x="627" y="88" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="666.0" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">6.79b</text>
+<text x="666.0" y="122" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">3% ret</text>
+<rect x="709" y="88" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="748.0" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">13.1b</text>
+<text x="748.0" y="122" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">0% ret</text>
+<rect x="791" y="88" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="830.0" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">16.6b</text>
+<text x="830.0" y="122" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">3% ret</text>
+<text x="203" y="159" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Early (L00–L07) · MLP</text>
+<rect x="217" y="134" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="256.0" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.00b</text>
+<text x="256.0" y="168" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">90% ret</text>
+<rect x="299" y="134" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="338.0" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.01b</text>
+<text x="338.0" y="168" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">87% ret</text>
+<rect x="381" y="134" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="420.0" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.02b</text>
+<text x="420.0" y="168" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">87% ret</text>
+<rect x="463" y="134" width="78" height="42" rx="6" fill="#bfdbfe" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="502.0" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.09b</text>
+<text x="502.0" y="168" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">83% ret</text>
+<rect x="545" y="134" width="78" height="42" rx="6" fill="#60a5fa" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="584.0" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">0.71b</text>
+<text x="584.0" y="168" text-anchor="middle" font-size="10" fill="#0f172a" opacity="0.9">77% ret</text>
+<rect x="627" y="134" width="78" height="42" rx="6" fill="#2563eb" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="666.0" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">2.99b</text>
+<text x="666.0" y="168" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">47% ret</text>
+<rect x="709" y="134" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="748.0" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">6.35b</text>
+<text x="748.0" y="168" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">17% ret</text>
+<rect x="791" y="134" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="830.0" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">24.4b</text>
+<text x="830.0" y="168" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">0% ret</text>
+<text x="203" y="205" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Mid (L08–L15) · Attn</text>
+<rect x="217" y="180" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="256.0" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.01b</text>
+<text x="256.0" y="214" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">90% ret</text>
+<rect x="299" y="180" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="338.0" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.03b</text>
+<text x="338.0" y="214" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">90% ret</text>
+<rect x="381" y="180" width="78" height="42" rx="6" fill="#bfdbfe" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="420.0" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.09b</text>
+<text x="420.0" y="214" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">87% ret</text>
+<rect x="463" y="180" width="78" height="42" rx="6" fill="#60a5fa" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="502.0" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">0.31b</text>
+<text x="502.0" y="214" text-anchor="middle" font-size="10" fill="#0f172a" opacity="0.9">80% ret</text>
+<rect x="545" y="180" width="78" height="42" rx="6" fill="#60a5fa" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="584.0" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">0.84b</text>
+<text x="584.0" y="214" text-anchor="middle" font-size="10" fill="#0f172a" opacity="0.9">83% ret</text>
+<rect x="627" y="180" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="666.0" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">5.30b</text>
+<text x="666.0" y="214" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">30% ret</text>
+<rect x="709" y="180" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="748.0" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">14.0b</text>
+<text x="748.0" y="214" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">3% ret</text>
+<rect x="791" y="180" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="830.0" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">18.5b</text>
+<text x="830.0" y="214" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">0% ret</text>
+<text x="203" y="251" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Mid (L08–L15) · MLP</text>
+<rect x="217" y="226" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="256.0" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.01b</text>
+<text x="256.0" y="260" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">87% ret</text>
+<rect x="299" y="226" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="338.0" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.04b</text>
+<text x="338.0" y="260" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">87% ret</text>
+<rect x="381" y="226" width="78" height="42" rx="6" fill="#bfdbfe" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="420.0" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.16b</text>
+<text x="420.0" y="260" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">83% ret</text>
+<rect x="463" y="226" width="78" height="42" rx="6" fill="#60a5fa" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="502.0" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">0.53b</text>
+<text x="502.0" y="260" text-anchor="middle" font-size="10" fill="#0f172a" opacity="0.9">77% ret</text>
+<rect x="545" y="226" width="78" height="42" rx="6" fill="#2563eb" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="584.0" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">2.05b</text>
+<text x="584.0" y="260" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">60% ret</text>
+<rect x="627" y="226" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="666.0" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">6.82b</text>
+<text x="666.0" y="260" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">33% ret</text>
+<rect x="709" y="226" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="748.0" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">15.5b</text>
+<text x="748.0" y="260" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">0% ret</text>
+<rect x="791" y="226" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="830.0" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">27.3b</text>
+<text x="830.0" y="260" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">0% ret</text>
+<text x="203" y="297" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Late (L16–L23) · Attn</text>
+<rect x="217" y="272" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="256.0" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.00b</text>
+<text x="256.0" y="306" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">90% ret</text>
+<rect x="299" y="272" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="338.0" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.00b</text>
+<text x="338.0" y="306" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">90% ret</text>
+<rect x="381" y="272" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="420.0" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.01b</text>
+<text x="420.0" y="306" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">90% ret</text>
+<rect x="463" y="272" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="502.0" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.05b</text>
+<text x="502.0" y="306" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">90% ret</text>
+<rect x="545" y="272" width="78" height="42" rx="6" fill="#60a5fa" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="584.0" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">0.22b</text>
+<text x="584.0" y="306" text-anchor="middle" font-size="10" fill="#0f172a" opacity="0.9">80% ret</text>
+<rect x="627" y="272" width="78" height="42" rx="6" fill="#60a5fa" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="666.0" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">0.98b</text>
+<text x="666.0" y="306" text-anchor="middle" font-size="10" fill="#0f172a" opacity="0.9">73% ret</text>
+<rect x="709" y="272" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="748.0" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">4.32b</text>
+<text x="748.0" y="306" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">50% ret</text>
+<rect x="791" y="272" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="830.0" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">16.8b</text>
+<text x="830.0" y="306" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">7% ret</text>
+<text x="203" y="343" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Late (L16–L23) · MLP</text>
+<rect x="217" y="318" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="256.0" y="337" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.00b</text>
+<text x="256.0" y="352" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">90% ret</text>
+<rect x="299" y="318" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="338.0" y="337" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.01b</text>
+<text x="338.0" y="352" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">90% ret</text>
+<rect x="381" y="318" width="78" height="42" rx="6" fill="#eff6ff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="420.0" y="337" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.04b</text>
+<text x="420.0" y="352" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">90% ret</text>
+<rect x="463" y="318" width="78" height="42" rx="6" fill="#bfdbfe" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="502.0" y="337" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">0.22b</text>
+<text x="502.0" y="352" text-anchor="middle" font-size="10" fill="#1e3a8a" opacity="0.9">87% ret</text>
+<rect x="545" y="318" width="78" height="42" rx="6" fill="#60a5fa" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="584.0" y="337" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">0.65b</text>
+<text x="584.0" y="352" text-anchor="middle" font-size="10" fill="#0f172a" opacity="0.9">83% ret</text>
+<rect x="627" y="318" width="78" height="42" rx="6" fill="#2563eb" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="666.0" y="337" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">2.31b</text>
+<text x="666.0" y="352" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">50% ret</text>
+<rect x="709" y="318" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="748.0" y="337" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">15.0b</text>
+<text x="748.0" y="352" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">17% ret</text>
+<rect x="791" y="318" width="78" height="42" rx="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="830.0" y="337" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">46.0b</text>
+<text x="830.0" y="352" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">10% ret</text>
+<rect x="28" y="388" width="16" height="16" rx="3" fill="#eff6ff" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="50" y="400" font-size="11" fill="#334155">Safe (<0.05b)</text>
+<rect x="160" y="388" width="16" height="16" rx="3" fill="#bfdbfe" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="182" y="400" font-size="11" fill="#334155">Mild (<0.25b)</text>
+<rect x="292" y="388" width="16" height="16" rx="3" fill="#60a5fa" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="314" y="400" font-size="11" fill="#334155">Phase Edge (<1.0b)</text>
+<rect x="424" y="388" width="16" height="16" rx="3" fill="#2563eb" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="446" y="400" font-size="11" fill="#334155">Cliff (<3.0b)</text>
+<rect x="556" y="388" width="16" height="16" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="578" y="400" font-size="11" fill="#334155">Collapse (≥3.0b)</text>
+<text x="28" y="430" font-size="11.5" font-weight="600" fill="#1d4ed8">Critical Radius r(KL=1.0b): Early-Attn=4.1479 vs Late-Attn=8.0298 (1.94× wider safe zone) · Mean Fisher Pre-Transition Exponent β=1.56 (Theory=2.0)</text>
+</svg>

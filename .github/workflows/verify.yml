@@ -18,8 +18,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run standalone CPU-only stdlib receipt & integrity verifier
-        run: python scripts/verify_cortex_v8.py
+      - name: Install zero-dependency cortex-lab CLI
+        run: pip install --no-deps -e .
+
+      - name: Run cortex info & standalone CPU-only receipt verifier (v10.0.0)
+        run: |
+          cortex info
+          cortex verify
 
       - name: Run full pipeline & API regression test suite
         run: python -m unittest discover -s tests -v

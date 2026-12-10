@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cortex-lab"
+version = "10.0.0"
+description = "CORTEX — Open-source 3D mechanistic interpretability observatory, ICML 2025 MIB causal circuit lab, zero-cost ±α Weight-Space Attention mixer, LRCP nullspace projector, and cross-family Plato's Key workbench."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+  { name = "James Jackson", email = "local@cortex.research" },
+]
+keywords = [
+  "mechanistic-interpretability",
+  "causal-circuits",
+  "weight-space-attention",
+  "platos-key",
+  "lrcp",
+  "catastrophic-forgetting",
+  "llm-evaluation",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+forge = [
+  "torch>=2.3.0",
+  "transformers>=4.45.0",
+  "peft>=0.12.0",
+  "datasets>=2.20.0",
+  "safetensors>=0.4.3",
+  "numpy>=1.26.0",
+]
+
+[project.urls]
+Homepage = "https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"
+Repository = "https://github.com/jacksonjp0311-gif/cortex-artificial-cognition"
+Whitepaper = "https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"
+
+[project.scripts]
+cortex = "cortex_lab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cortex_lab*", "server*"]
