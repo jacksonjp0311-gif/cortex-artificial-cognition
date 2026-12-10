@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Subspace-Circuit Duality, Bilateral K-FAC &amp; Riemannian Weight Teleportation — James Jackson (CORTEX v14.0.0)</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.54in 0.65in 0.60in 0.65in;
+      @bottom-center {
+        content: "CORTEX Open Laboratory · Subspace-Circuit Duality & Bilateral K-FAC (v14.0.0) · Page " counter(page) " of " counter(pages);
+        font-family: 'Segoe UI', Inter, sans-serif;
+        font-size: 8.2pt;
+        color: #64748b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #0f172a;
+      background: #ffffff;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 9.5pt;
+      line-height: 1.45;
+    }
+    .header-band { border-bottom: 2.5px solid #1d4ed8; padding-bottom: 10px; margin-bottom: 12px; }
+    .kicker { font-family: 'Segoe UI', Inter, sans-serif; font-size: 8.1pt; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #1d4ed8; margin-bottom: 4px; }
+    h1 { font-family: 'Segoe UI', Inter, sans-serif; font-size: 18.8pt; line-height: 1.15; color: #0b1f44; margin: 0 0 5px 0; letter-spacing: -0.02em; }
+    .subtitle { font-family: 'Segoe UI', Inter, sans-serif; font-size: 10.3pt; color: #334155; margin: 0 0 9px 0; }
+    .author-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Segoe UI', Inter, sans-serif; font-size: 8.6pt; color: #334155; }
+    .author-left { display: flex; align-items: center; gap: 9px; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1.8px solid #1d4ed8; }
+    .meta-right { text-align: right; font-family: Consolas, monospace; font-size: 7.7pt; color: #475569; }
+    .abstract { background: #f5f9ff; border: 1px solid #bfdbfe; border-left: 4px solid #1d4ed8; border-radius: 6px; padding: 10px 14px; margin: 10px 0 13px 0; font-size: 9.1pt; }
+    .abstract-title { font-family: 'Segoe UI', Inter, sans-serif; font-size: 8.1pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #1d4ed8; margin-bottom: 4px; }
+    h2 { font-family: 'Segoe UI', Inter, sans-serif; font-size: 12.2pt; color: #0f295c; border-bottom: 1px solid #dbeafe; padding-bottom: 3px; margin: 14px 0 7px 0; page-break-after: avoid; }
+    p { margin: 0 0 6.5px 0; text-align: justify; }
+    .theorem-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 3.5px solid #0f295c; border-radius: 5px; padding: 8px 12px; margin: 7px 0 9px 0; page-break-inside: avoid; }
+    .theorem-label { font-family: 'Segoe UI', Inter, sans-serif; font-size: 8.8pt; font-weight: 700; color: #0f295c; margin-bottom: 3px; }
+    .eq { font-family: 'Cambria Math', Georgia, serif; font-size: 9.9pt; text-align: center; margin: 5px 0; padding: 4px 7px; background: #ffffff; border-radius: 4px; border: 1px solid #e2e8f0; color: #0b1f44; }
+    .pill-pass { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; font-family: Consolas, monospace; font-size: 7.3pt; font-weight: 700; padding: 1px 5px; border-radius: 99px; }
+    .pill-hold { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-family: Consolas, monospace; font-size: 7.3pt; font-weight: 700; padding: 1px 5px; border-radius: 99px; }
+    table { width: 100%; border-collapse: collapse; margin: 7px 0 10px 0; font-family: 'Segoe UI', Inter, sans-serif; font-size: 8.2pt; page-break-inside: avoid; }
+    th { background: #0f295c; color: #ffffff; text-align: left; padding: 5px 6.5px; font-weight: 600; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 4.5px 6.5px; vertical-align: top; }
+    tr.hi td { background: #eff6ff; font-weight: 600; color: #0b1f44; }
+    .num { font-family: Consolas, monospace; white-space: nowrap; }
+    .fig { margin: 9px 0 11px 0; padding: 6px; border: 1px solid #dbeafe; border-radius: 7px; background: #ffffff; page-break-inside: avoid; }
+    .fig img { width: 100%; height: auto; display: block; }
+    .fig-cap { font-family: 'Segoe UI', Inter, sans-serif; font-size: 8pt; color: #475569; margin-top: 4px; line-height: 1.36; }
+    code { font-family: Consolas, monospace; font-size: 8.4pt; background: #f1f5f9; padding: 1px 3.5px; border-radius: 3px; color: #1e3a8a; }
+    .code-block { font-family: Consolas, monospace; font-size: 8pt; background: #0f172a; color: #e2e8f0; padding: 8px 11px; border-radius: 6px; white-space: pre-wrap; margin: 6px 0 9px 0; page-break-inside: avoid; }
+    .footer-sign { margin-top: 10px; padding-top: 7px; border-top: 1.5px solid #cbd5e1; font-family: 'Segoe UI', Inter, sans-serif; font-size: 8pt; color: #475569; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+
+  <header class="header-band">
+    <div class="kicker">CORTEX Open Laboratory &middot; Complete Unified White Paper &middot; Release v14.0.0</div>
+    <h1>Subspace-Circuit Duality, Bilateral K-FAC Nullspaces, and Riemannian Weight Teleportation</h1>
+    <div class="subtitle">A Unified Information-Geometric Theory of Transformer Memory, Global Forgetting Phase Transitions, and Cross-Model Transfer on Consumer Hardware</div>
+    <div class="author-row">
+      <div class="author-left">
+        <img class="avatar" src="../docs/assets/x_avatar.jpg" alt="James Jackson" />
+        <div>
+          <strong>James Jackson</strong> (<code>@unifiedenergy11</code>) &middot; Independent AI Systems Researcher<br />
+          Repository: <code>github.com/jacksonjp0311-gif/cortex-artificial-cognition</code>
+        </div>
+      </div>
+      <div class="meta-right">
+        December 10, 2026<br />
+        ASUS ROG Flow Z13 (128 GB)<br />
+        CPU-Verifiable SHA-256 Receipts
+      </div>
+    </div>
+  </header>
+
+  <section class="abstract">
+    <div class="abstract-title">Abstract</div>
+    <p>Across fourteen falsification-gated releases of <strong>CORTEX</strong> (<code>v1.0.0 &rarr; v14.0.0</code>), executed entirely on one consumer workstation, we uncover a single unifying information-geometric object governing transformer memory, catastrophic forgetting, and zero-shot skill transfer: the <strong>Inverse-Square Bilinear K-FAC Fisher Metric (&Sigma;<sub>in</sub>, G<sub>out</sub>)</strong>.</p>
+    <p style="margin-bottom:0;">Testing across <code>Qwen2.5-0.5B</code> (<em>d</em>=896), <code>Qwen2.5-1.5B</code> (<em>d</em>=1536), <code>SmolLM2-1.7B</code> (Llama, <em>d</em>=2048, GPT-2 BPE), and <code>Qwen4-35B-A3B</code> establishes six quantitative laws: (1) <strong>Universal Inverse-Square Law:</strong> all three models obey &lambda;<sub><em>i</em></sub> &prop; <em>i</em><sup>&minus;2</sup> (&gamma; &isin; {1.96, 2.05, 2.09}, <em>R</em><sup>2</sup>=0.984, 53.9&times; ellipsoid stretch), forcing factual rank <em>k</em><sub>95</sub> to stay nearly invariant (39 &rarr; 44) as width more than doubles and expanding free orthogonal capacity monotonically (<strong>95.65% &rarr; 97.20% &rarr; 97.85%</strong>, <span class="pill-pass">PASS</span>); (2) <strong>Bilateral K-FAC Nullspaces Beat AlphaEdit (<span class="pill-pass">PASS</span>):</strong> projecting <em>both</em> <em>A</em><sub>&perp;</sub> &perp; <em>U</em><sub>in</sub> (2.63&times;) and <em>B</em><sub>&perp;</sub> &perp; <em>V</em><sub>out</sub> (2.49&times;) multiplies forgetting protection to <strong>5.60&times; &darr;</strong> (2.13&times; beyond one-sided input projection) with <strong>104.1% super-plasticity</strong>, explains Mid-MLP&rsquo;s 211.5&times; fragility peak (<code>Tr(G_out) = 2.570</code> at L12), and shifts every global multi-layer collapse cliff another <strong>1.33&times;&ndash;1.48&times;</strong> past one-sided LRCP (<strong>4.68&times;</strong> vs. unprojected, <strong>6.45&times;</strong> at <em>k</em>=64); (3) <strong>Riemannian Weight Teleportation (<em>G</em><sup>&minus;1</sup><em>M</em><em>G</em>):</strong> correcting for the 54&times; ellipsoid metric lets a 512-parameter skill matrix trained in <code>1.5B</code> teleport zero-shot into <code>0.5B</code> (0 student fine-tuning, 0 donor runtime), jumping unseen myths <strong>56.2% &rarr; 81.2%</strong> (+1.05 vs. Shuffled, +1.49 vs. Random) and confirming on <strong>N=100 official unseen TruthfulQA</strong> (<strong>27% &rarr; 30%</strong>, 59/100 improved, 43% of Oracle ceiling; <strong>p=0.0012</strong> vs. Random, <strong>p=0.0276</strong> vs. Shuffled); and (4) <strong>Cross-Family Activation vs. Tokenizer-Bound Weight Transport:</strong> Procrustes unlocks <strong>64.3% (18/28)</strong> of Llama &rarr; Qwen prompt-end Dark Memories (<span class="pill-pass">PASS</span>), while cross-tokenizer answer-level weight transfer records an honest <span class="pill-hold">HOLD</span> on N=100 TruthfulQA (24% vs. 27% Base despite top-24 &rho;=0.974).</p>
+  </section>
+
+  <h2>1. The Three Master Equations (Everything Unlocks From One Metric Pair)</h2>
+
+  <div class="theorem-box">
+    <div class="theorem-label">Theorem 1 &mdash; Universal Inverse-Square Spectrum &amp; Zeta Rank Convergence (v11 &amp; v13 PASS)</div>
+    <div class="eq">&lambda;<sub>i</sub>(&Sigma;<sub>in</sub>) &prop; i<sup>&minus;&gamma;</sup> , &nbsp; &gamma; &isin; {1.96, 2.05, 2.09} &nbsp;&rArr;&nbsp; &sum;<sub>i=1..&infin;</sub> i<sup>&minus;2</sup> = &pi;<sup>2</sup>/6 &lt; &infin; &nbsp;&rArr;&nbsp; 1 &minus; k<sub>95</sub>/d = 1 &minus; O(1/d) &rarr; 1</div>
+    <p style="margin-bottom:0;">Because the inverse-square spectrum converges independently of width <em>d</em>, factual manifolds stay thin (<em>k</em><sub>95</sub> = 39 &rarr; 44 as <em>d</em> grows 896 &rarr; 2048), leaving 95.7%&ndash;97.9% free orthogonal space and enabling continual LRCP to lock 57.1% of <em>d</em> while retaining <strong>104.7% plasticity</strong> (<strong>17.35&times; KL &darr;</strong> at <em>k</em>=384).</p>
+  </div>
+
+  <div class="theorem-box">
+    <div class="theorem-label">Theorem 2 &mdash; Bilateral K-FAC Nullspace Factoring &amp; Global Cliff Shift (v13 &amp; v14 PASS)</div>
+    <div class="eq">&Delta;KL &approx; &frac12; Tr( G<sub>out</sub> &Delta;W &Sigma;<sub>in</sub> &Delta;W<sup>T</sup> ) &nbsp;&nbsp;|&nbsp;&nbsp; A<sub>&perp;</sub> = A(I &minus; U<sub>in</sub>U<sub>in</sub><sup>T</sup>) , &nbsp; B<sub>&perp;</sub> = (I &minus; V<sub>out</sub>V<sub>out</sub><sup>T</sup>)B &nbsp;&rArr;&nbsp; &epsilon;<sub>total</sub> &approx; &epsilon;<sub>out</sub> &middot; &epsilon;<sub>in</sub></div>
+    <p style="margin-bottom:0;">One-sided input projection (AlphaEdit / v9 LRCP) cuts KL 2.63&times;; output-only <em>G</em><sub>out</sub> cuts KL 2.49&times;; projecting <strong>both</strong> multiplies protection to <strong>5.60&times; &darr;</strong> (2.13&times; better than input-only) with <strong>104.1% plasticity</strong>, and pushes every global multi-layer collapse boundary (<code>KL=0.25b, 1.0b, 50% ret</code>) <strong>1.33&times;&ndash;1.48&times;</strong> past one-sided input projection.</p>
+  </div>
+
+  <div class="theorem-box">
+    <div class="theorem-label">Theorem 3 &mdash; Riemannian Metric Pullback G<sup>&minus;1</sup>MG for Zero-Shot Weight Teleportation (v13 &amp; v14)</div>
+    <div class="eq">G = &Sigma;<sub>x</sub><sup>&minus;1/2</sup> R<sub>w</sub> &Sigma;<sub>y</sub><sup>1/2</sup> &nbsp;&rArr;&nbsp; M<sub>student</sub> = G<sup>&minus;1</sup> M<sub>donor</sub> G = &Sigma;<sub>y</sub><sup>&minus;1/2</sup> R<sub>w</sub><sup>T</sup> &Sigma;<sub>x</sub><sup>1/2</sup> M<sub>donor</sub> &Sigma;<sub>x</sub><sup>&minus;1/2</sup> R<sub>w</sub> &Sigma;<sub>y</sub><sup>1/2</sup></div>
+    <p style="margin-bottom:0;">A residual linear operator is a (1,1)-tensor on a 54&times;-stretched ellipsoid. Restoring the metric tensor (&Sigma;<sub>x</sub>, &Sigma;<sub>y</sub>) jumped 512-param zero-shot <code>1.5B &rarr; 0.5B</code> transfer 5.2&times; (<code>68.8% &rarr; 81.2%</code> on myths, +1.05 vs. Shuffled) and confirmed at official <strong>N=100 TruthfulQA</strong> (<code>27% &rarr; 30%</code>, <em>p</em>=0.0012 vs. Random, <em>p</em>=0.0276 vs. Shuffled, 0 donor runtime).</p>
+  </div>
+
+  <h2>2. Empirical Proof Across Official Benchmarks (v9.0 &rarr; v14.0)</h2>
+
+  <div class="fig">
+    <img src="../docs/assets/v14_confirmation.svg" alt="Figure 1: Official N=100 TruthfulQA Weight Teleportation and Bilateral K-FAC Cliff Shift" />
+    <div class="fig-cap"><strong>Figure 1 (v14.0 Official Scale Confirmation):</strong> <strong>(A)</strong> Same-family <code>1.5B &rarr; 0.5B</code> 512-param Riemannian <code>G<sup>&minus;1</sup>MG</code> lifts official N=100 unseen TruthfulQA <code>27% &rarr; 30%</code> (59/100 up, <em>p</em>=0.0012 vs. Random, <em>p</em>=0.0276 vs. Shuffled, 43% of Oracle ceiling, 0 donor runtime). <strong>(B)</strong> Cross-family Llama &rarr; Qwen CCA-192p cuts tail noise 3&times; over uniform whitening but hits an honest <code>HOLD</code> (24% vs. 27% Base) due to cross-tokenizer mid-answer mismatch. <strong>(C)</strong> Bilateral K-FAC (<code>A<sub>&perp;</sub>+B<sub>&perp;</sub></code>, dark blue) shifts the global nonlinear collapse cliff <strong>1.44&times;&ndash;1.48&times;</strong> beyond one-sided Input LRCP (sky blue) and <strong>3.18&times;&ndash;4.68&times;</strong> beyond Unprojected (red).</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Bilateral K-FAC Ablation (Qwen2.5-0.5B L16&ndash;L23, k=32)</th>
+        <th>Train KL (&darr;)</th>
+        <th>Plasticity</th>
+        <th>r (KL=0.25b)</th>
+        <th>r (KL=1.00b)</th>
+        <th>r (50% Collapse)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Unprojected LoRA (k=0)</td><td class="num">0.2086b (1.00&times;)</td><td class="num">100.0%</td><td class="num">1.46</td><td class="num">2.36</td><td class="num">3.29</td></tr>
+      <tr><td>Input-Only LRCP / AlphaEdit (A<sub>&perp;</sub> only)</td><td class="num">0.0794b (2.63&times;)</td><td class="num">103.6%</td><td class="num">2.83</td><td class="num">5.23</td><td class="num">11.60</td></tr>
+      <tr><td>Output-Only G<sub>out</sub> (B<sub>&perp;</sub> only &mdash; Missing Variable)</td><td class="num">0.0839b (2.49&times;)</td><td class="num">100.8%</td><td class="num">--</td><td class="num">--</td><td class="num">--</td></tr>
+      <tr class="hi"><td><strong>Bilateral K-FAC (BOTH A<sub>&perp;</sub> &amp; B<sub>&perp;</sub>)</strong></td><td class="num"><strong>0.0372b (5.60&times; &darr;)</strong></td><td class="num"><strong>104.1%</strong></td><td class="num"><strong>4.19 (1.48&times;)</strong></td><td class="num"><strong>7.51 (1.44&times;)</strong></td><td class="num"><strong>15.39 (1.33&times;)</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="fig">
+    <img src="../docs/assets/forgetting_phase_v9.svg" alt="Figure 2: 2D Forgetting Phase Diagram" />
+    <div class="fig-cap"><strong>Figure 2 (v9.0 &amp; v13.0):</strong> 2D Forgetting Phase Diagram (96 states on <code>Qwen2.5-0.5B</code>). Mid-MLP (<code>L08&ndash;L15</code>) exhibits <strong>211.5&times;</strong> Struct/Rand KL amplification, explained directly by v13.0&rsquo;s measurement of backward output-gradient sensitivity peaking at <code>L12.down_proj</code> (<code>Tr(G_out) = 2.570</code> vs. Early <code>0.907</code> and Late <code>1.617</code>).</div>
+  </div>
+
+  <div class="fig">
+    <img src="../docs/assets/theory_predictions_v11.svg" alt="Figure 3: Rank-Capacity Scaling and Continual Super-Plasticity" />
+    <div class="fig-cap"><strong>Figure 3 (v11.0):</strong> Free orthogonal capacity scales monotonically <code>95.65% &rarr; 97.20% &rarr; 97.85%</code> across <code>d=896 &rarr; 1536 &rarr; 2048</code> (Panel A); continual LRCP cuts forgetting <strong>17.35&times;</strong> at <em>k</em>=384 with <strong>105.2% super-plasticity</strong> and retains 104.7% even at 57.1% locked (Panel B).</div>
+  </div>
+
+  <h2>3. Master Verified Empirical Record (CORTEX v4.0 &rarr; v14.0)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Ver.</th>
+        <th>Campaign (All Zero Overlap)</th>
+        <th>Verified Headline Result</th>
+        <th>Null Control / Comparison</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hi"><td class="num">v4.0</td><td>Public Benchmarks (N=500, Qwen4-35B)</td><td>GSM8K 91%&rarr;92%; HumanEval 63%&rarr;68%; TQA AUROC 0.826</td><td>Matched 256 tok; 0 reg</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr class="hi"><td class="num">v5.0</td><td>ICML 2025 MIB Causal Circuits (0.5B)</td><td>EAP-IG: IOI 0.8891 (Attn), ARITH 0.8799 (MLP)</td><td>Random 0.20&ndash;0.24</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr class="hi"><td class="num">v6.0</td><td>Circuit &plusmn;&alpha; Weight Attn (104 scalars)</td><td>16.7%&rarr;37.5% (+5/-0), Hard Math 0%&rarr;50%, KL 0.438b</td><td>16.3&times; &lt; Soup; Fold 3.3e-5</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr class="hi"><td class="num">v7.0</td><td>N=300 Plato&rsquo;s Key &amp; Subtractive Pareto</td><td>CV5 cos 0.9428, zero-shot p=0.005; &minus;&alpha; gates 4&rarr;7&rarr;9</td><td>Beat Shuf &amp; Random</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr class="hi"><td class="num">v8.0</td><td>Cross-Family Dark Memory (Llama&rarr;Qwen)</td><td><strong>64.3% (18/28)</strong> recovered, +28.0% prob (8.2&times; lift)</td><td>Shuf 3.6%; Rand 10.7%</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td class="num">v9.0</td><td>2D Forgetting Law &amp; LRCP 1.5B GSM8K</td><td><strong>211.5&times;</strong> Struct/Rand KL; LRCP <strong>4.93&times;</strong> KL &darr;, 43%&rarr;48%</td><td>CoT +16/-15 HOLD</td><td><span class="pill-pass">KL PASS</span></td></tr>
+      <tr class="hi"><td class="num">v11/12</td><td>Rank Scaling, Saturation &amp; Cliff Shift</td><td>Free <strong>95.7%&rarr;97.9%</strong>; 17.35&times; KL &darr;; <strong>6.45&times;</strong> cliff shift</td><td>Falsified static flip m<sub>t</sub></td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr class="hi"><td class="num">v13.0</td><td>Missing Variables: &gamma;&approx;2, G<sub>out</sub> &amp; G<sup>&minus;1</sup>MG</td><td>Bilateral K-FAC <strong>5.60&times;</strong> (104.1% plast); 1.5B&rarr;0.5B <strong>81.2%</strong></td><td>+1.05 Shuf; +1.49 Rand</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr class="hi"><td class="num">v14.0</td><td>Official N=100 TruthfulQA &amp; K-FAC Cliff</td><td>Bilateral Cliff <strong>1.48&times;&gt;AlphaEdit</strong>; 1.5B&rarr;0.5B <strong>27%&rarr;30%</strong></td><td>p=0.0012 Rand / 0.028 Shuf</td><td><span class="pill-pass">B3 PASS</span></td></tr>
+      <tr><td class="num">v14.0</td><td>Cross-Family Llama&rarr;Qwen &Delta;W (N=100)</td><td>CCA-192p 24% (&minus;0.052) vs. Uniform (&minus;0.151)</td><td>Tokenizer trajectory mismatch</td><td><span class="pill-hold">HOLD</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Independent CPU-Only Reproducibility &amp; Epistemic Charter</h2>
+  <div class="code-block">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+pip install -e . &amp;&amp; cortex info &amp;&amp; cortex verify   # 45+ CPU-only checks across v1.0 -> v14.0</div>
+  <p><strong>Epistemic Non-Claim Lock:</strong> All metrics, circuits, K-FAC projections, and cross-model maps describe strictly mathematical properties of neural tensors&mdash;never consciousness, mind reading, or biological brain correspondence. Governed by <code>ETHICS_AND_DUAL_USE.md</code>.</p>
+
+  <div class="footer-sign">
+    <span>&copy; 2026 James Jackson &middot; MIT License &middot; CORTEX v14.0.0</span>
+    <span>Live Site: https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/</span>
+  </div>
+
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>From Glass Box to Scalpel &amp; Subspace-Circuit Duality — White Paper | CORTEX v12.0.0</title>
+  <title>Subspace-Circuit Duality, Bilateral K-FAC &amp; Weight Teleportation — White Paper | CORTEX v14.0.0</title>
   <meta name="description" content="CORTEX v10.0.0 Technical White Paper: ICML 2025 MIB Causal Circuits, 2D Forgetting Phase Transitions, LRCP Nullspace Projection, Zero-Cost +-alpha Weight-Space Attention & Cross-Family Plato's Key." />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
   <link rel="stylesheet" href="styles.css" />
@@ -14,14 +14,14 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v12.0.0</span>
+        <span class="brand-tag">v14.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
         <a class="nav-link active" href="whitepaper.html">White Paper</a>
-        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/paper/subspace_circuit_duality_v12.tex" target="_blank" rel="noopener">arXiv LaTeX</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/paper/subspace_circuit_duality_v14.tex" target="_blank" rel="noopener">arXiv LaTeX</a>
         <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub Repo</a>
-        <a class="btn-primary no-print" href="assets/CORTEX_Subspace_Circuit_Duality_v12.pdf" download>⬇ Download Official PDF (v12)</a>
+        <a class="btn-primary no-print" href="assets/CORTEX_Subspace_Circuit_Duality_v14.pdf" download>⬇ Download Official PDF (v14)</a>
       </nav>
     </div>
   </header>
@@ -39,8 +39,9 @@
       <a href="#exp6">7. v9.0 2D Forgetting Phase Law &amp; LRCP</a>
       <a href="#exp7">8. v11.0 Subspace-Circuit Duality Theory</a>
       <a href="#exp8">9. v12.0 Resolution of All 3 Blockers</a>
-      <a href="#prior">10. Verified v1&ndash;v4 Foundation (N=500)</a>
-      <a href="#repro">11. PDF, SDK &amp; CPU Reproducibility</a>
+      <a href="#exp9">10. v13/v14 Bilateral K-FAC &amp; Weight Teleportation</a>
+      <a href="#prior">11. Verified v1&ndash;v4 Foundation (N=500)</a>
+      <a href="#repro">12. PDF, SDK &amp; CPU Reproducibility</a>
       <a href="#refs">References</a>
     </aside>
 
@@ -48,11 +49,11 @@
       <div class="doc-eyebrow">
         <span>Technical White Paper</span>
         <span>&middot;</span>
-        <span>CORTEX v12.0.0</span>
+        <span>CORTEX v14.0.0</span>
         <span>&middot;</span>
         <span>December 10, 2026</span>
         <span>&middot;</span>
-        <a href="assets/CORTEX_Subspace_Circuit_Duality_v12.pdf" download style="font-weight:700;color:#1d4ed8;">Official PDF Edition (v12.0) &darr;</a>
+        <a href="assets/CORTEX_Subspace_Circuit_Duality_v14.pdf" download style="font-weight:700;color:#1d4ed8;">Official PDF Edition (v14.0) &darr;</a>
       </div>
 
       <h1>From Glass Box to Scalpel: Causal Circuit Localization for Surgical Behavioral Adaptation</h1>
@@ -365,7 +366,19 @@
         <strong>Three Sharp Outcomes:</strong> (1) <strong>Blocker 3 (<span class="pill-pass">PASS</span>):</strong> Across 8 nonlinear layers (<code>L16&ndash;L23</code>), LRCP (<em>k</em>=64) physically shifts the catastrophic forgetting cliff outward <strong>4.34&times;</strong> at KL=1.0b (<code>2.36 &rarr; 10.25</code>) and <strong>6.45&times;</strong> at 50% collapse (<code>3.29 &rarr; 21.25</code>); (2) <strong>Blocker 1:</strong> Locking a 512-param operator strictly inside centered Procrustes coordinates (<code>M_student = R<sup>T</sup>MR</code>, 100% isometric, 0 donor runtime) rescued v11&rsquo;s dead transfer into positive unseen gains on both <code>1.5B&rarr;0.5B</code> (<code>56.2% &rarr; 68.8%</code>) and cross-family <code>Llama&rarr;Qwen</code> (<code>56.2% &rarr; 62.5%</code>, 11/16 up, <strong>+0.304 above Shuffled</strong>, <strong>+0.245 above Random</strong>; honest <code>HOLD</code> vs. +0.10 floor); (3) <strong>Blocker 2:</strong> Margin gating cut regressions <code>8 &rarr; 3</code> (-62.5%) while <em>falsifying</em> naive Base-margin flip prediction (<code>Flip AUROC = 0.470</code> vs. <code>Error AUROC = 0.624</code>)&mdash;proving routing needs <code>|&Delta;z|/m</code> or deterministic execution verification.
       </div>
 
-      <h2 id="prior">10. Verified v1.0&ndash;v4.0 Foundation (N=500 Official Public Benchmarks)</h2>
+      <h2 id="exp9">10. v13.0 &rarr; v14.0 Breakthrough &mdash; Universal Inverse-Square Law (&lambda;<sub>i</sub> &prop; i<sup>&minus;2</sup>), Bilateral K-FAC &amp; Official N=100 Weight Teleportation</h2>
+      <p>Putting the missing <strong>left half of K-FAC (<em>G</em><sub>out</sub>)</strong> and the missing <strong>Riemannian metric tensor (&Sigma;<sub>x</sub>, &Sigma;<sub>y</sub>)</strong> back into the equations cracked open two walls simultaneously (receipts <code>data/missing_variables_v13.json</code> &amp; <code>data/v14_confirmation.json</code>; complete <a href="assets/CORTEX_Subspace_Circuit_Duality_v14.pdf" download><strong>Official v14.0 PDF</strong></a>):</p>
+
+      <div class="figure-box">
+        <img src="assets/v14_confirmation.svg" alt="Figure 5: CORTEX v14.0 Official N=100 TruthfulQA Weight Teleportation and Bilateral K-FAC Cliff Shift" style="width:100%;height:auto;display:block;border-radius:8px;" />
+      </div>
+
+      <div class="callout-honest">
+        <span class="pill-pass">BILATERAL K-FAC PASS (5.60&times; &darr; &middot; 1.48&times; &gt; ALPHAEDIT)</span> &nbsp; <span class="pill-pass">RIEMANNIAN G<sup>&minus;1</sup>MG 1.5B&rarr;0.5B (81.2% MYTHS / N=100 p=0.0012)</span> &nbsp; <span class="pill-hold">CROSS-TOKENIZER &Delta;W HOLD</span><br />
+        <strong>Unified Laws Verified:</strong> (1) All three models across Qwen2 and Llama follow <code>&lambda;_i &prop; i^-2</code> (<code>&gamma; = 1.96, 2.05, 2.09</code>, 53.9&times; ellipsoid stretch); (2) adding <code>B_&perp; &perp; V_out</code> (output-gradient nullspace) multiplies forgetting protection <strong>2.63&times; &rarr; 5.60&times;</strong> with <strong>104.1% plasticity</strong>, explains Mid-MLP&rsquo;s 211.5&times; peak (<code>Tr(G_out) = 2.570</code> at L12), and shifts every global nonlinear collapse cliff another <strong>1.33&times;&ndash;1.48&times;</strong> past one-sided input projection; (3) Riemannian metric pullback <code>G^-1 M G</code> (512 params, 0 donor runtime) jumped <code>1.5B&rarr;0.5B</code> unseen myths <strong>56.2% &rarr; 81.2%</strong> (+1.05 vs. Shuffled) and lifted official <strong>N=100 TruthfulQA 27% &rarr; 30%</strong> (59/100 up, <em>p</em>=0.0012 vs. Random, <em>p</em>=0.0276 vs. Shuffled), while cross-family Llama&rarr;Qwen weight transfer hit an honest <code>HOLD</code> (24% vs. 27% Base) isolating cross-tokenizer mid-answer trajectory mismatch.
+      </div>
+
+      <h2 id="prior">11. Verified v1.0&ndash;v4.0 Foundation (N=500 Official Public Benchmarks)</h2>
       <div class="table-scroll">
         <table class="sci-table">
           <thead>
@@ -388,7 +401,7 @@
         </table>
       </div>
 
-      <h2 id="repro">11. Official PDF, Pip-Installable SDK &amp; Independent CPU Reproducibility</h2>
+      <h2 id="repro">12. Official PDF, Pip-Installable SDK &amp; Independent CPU Reproducibility</h2>
       <p>Every published JSON receipt across <code>v1.0&ndash;v10.0</code> is verified automatically in GitHub Actions CI and locally on any CPU via the zero-dependency <code>cortex-lab</code> CLI package (arXiv LaTeX source in <code>paper/cortex_glass_box_to_scalpel.tex</code>):</p>
       <div class="code-block">pip install -e .                        # Install zero-dependency cortex-lab v10.0.0 CLI
 cortex info                             # Inspect all sealed SHA-256 empirical receipts
