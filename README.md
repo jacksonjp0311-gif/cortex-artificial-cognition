@@ -13,9 +13,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v6.0.0%20Weight--Space%20Attention-2ecae8?style=for-the-badge" alt="Version v6.0.0" />
-  <img src="https://img.shields.io/badge/Circuit%20Weight%20Attn-104%20Scalars%20%C2%B7%2037.5%25%20%280%20Reg%29-3cd48a?style=for-the-badge" alt="Circuit Weight Attention PASS" />
-  <img src="https://img.shields.io/badge/Plato's%20Key-CKA%200.958%20%C2%B7%20p%3D0.005-d96b27?style=for-the-badge" alt="Plato's Key PASS" />
+  <img src="https://img.shields.io/badge/version-v7.0.0%20Live%20Weight%20Mixer%20%26%20Plato's%20Key-2ecae8?style=for-the-badge" alt="Version v7.0.0" />
+  <img src="https://img.shields.io/badge/Plato's%20Key%20N%3D300-Geom%20%26%20Causal%20PASS-3cd48a?style=for-the-badge" alt="Plato's Key PASS" />
+  <img src="https://img.shields.io/badge/Circuit%20Weight%20Attn-104%20Scalars%20%C2%B7%2016.3x%20KL%20%E2%86%93-d96b27?style=for-the-badge" alt="Circuit Weight Attention PASS" />
   <img src="https://img.shields.io/badge/ICML%202025%20MIB-CPR%200.889%20vs%200.244-3cd48a?style=for-the-badge" alt="ICML 2025 MIB PASS" />
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--SA%204.0-6b7c93?style=for-the-badge" alt="License" />
 </p>
@@ -39,6 +39,22 @@
 | **2. 4D Thought-Cinema (`▶ 4D Cinema`)** | Click **`▶ 4D Cinema`** in the 3D dock to play 12 cumulative token-prefix frames × 40 real Qwen4 layers (`480` verified tensors) for `"37 x 19 = 703"`. | Watch Qwen4's `C1` arithmetic energy surge specifically at `" ="` (`138.6 → 179.8`), drop right after `" 703"`, and re-surge on partial products (`170.5`, `178.0`) as the floating 3D Logit Lens updates live. |
 | **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
 | **4. Probing Lab &amp; Custom `Capture 40L`** | Open **`Probing Lab`** or click **`Capture 40L`** on your own prompt. | Explore the **Cross-Architecture Rosetta Stone** (`Qwen4 ↔ Qwen3.6`, `N=120`), **`L25 → L39` Cross-Channel Handoff**, **Out-of-Fold Calibration Steering**, or hot-load 40 real `float32` layers for any custom prompt. |
+
+---
+
+## `v7.0.0` — `N=300` Procrustes *Plato's Key* Causal `PASS`, Monotonic Subtractive Pareto &amp; Live `±α` Weight Mixer
+
+> **Synthesis Paper:** [evidence/FROM_GLASS_BOX_TO_SCALPEL_v7.md](evidence/FROM_GLASS_BOX_TO_SCALPEL_v7.md) · **Live Blue &amp; White Editorial Site:** https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/  
+> **CPU Verifier:** `python scripts/verify_cortex_v7.py` (stdlib only, zero GPU required)
+
+1. **`N=300` Whitened Procrustes *Plato's Key* (`1.5B L18 → 0.5B L16` · [platos_key_v7.json](data/platos_key_v7.json), SHA `03f95666...`) — `Geom = PASS` &amp; `Causal = PASS`:**
+   - Lifted 5-fold CV cosine **`0.7402 → 0.9428`** and zero-shot vector alignment **`+0.1875 → +0.2387`** (`3.04σ` above `+0.0013` null, **`p = 0.0050`** over `200/200` permutations).
+   - Eliminated the `v6.0` `N=48` shuffled-key bleed: on 12 unseen false-premise prompts + 30 unseen official `TruthfulQA MC1` items, **Plato's Key (`TQA GoldP +0.09%`, `FP -7.4%`, `Acc 40.0%`) beat BOTH Shuffled-Key (`TQA GoldP -1.22%`, `FP -18.1%`, `Acc -6.7%`) AND Random (`TQA GoldP -0.61%`, `FP -8.0%`)** on every continuous causal metric!
+2. **Auto-Circuit Monotonic Subtractive Pareto &amp; `1.5B` KL Shield ([pareto_v7.json](data/pareto_v7.json), SHA `76253352...`):**
+   - Tightening `λ_KL` (`0.04 → 0.15 → 0.45`) monotonically increased spontaneous negative (`−α`) subtraction gates (`4 → 7 → 9`) with `0` regressions, `0` forgotten, and exact zero-cost folding (`~3e-5` max diff)—while proving `v6.0`'s frozen-early MIB circuit (`L00+L12–L23`: `37.5%` at `0.438b`) beats naive early-MLP gradient auto-selection (`1.288b`) by `3×`.
+   - On `Qwen2.5-1.5B` Official GSM8K-30 (`Base 50.0%`), adding a **KL Stability Shield** cut regressions to just **`-1`** (`46.7%`, `4×` fewer regressions than Uniform SFT's `-4`; honest `HOLD` vs Base at 12 steps).
+3. **Live `±α` Weight-Space Attention Mixer &amp; Zero-Cost Model Exporter (`:8766` + `⚡ Neural Forge`):**
+   - Dial `+α / −α` across all 4 Attn+MLP donors live inside `⚡ Neural Forge`, inspect real-time Base vs. Mixed output + live KL drift, and click **`📦 Fold to Zero-Cost Model`** to export verified zero-overhead weights!
 
 ---
 
@@ -295,8 +311,8 @@ python server/realtime_hook_server.py --port 8766
 ### Independent CPU-Only Verification &amp; Test Suite (Zero GPU Required)
 
 ```powershell
-# Standalone CPU-only verifier for all v1–v6 receipts, hash chains, MIB CPR/CMD, Weight-Space Attention & N=500 gates
-python scripts/verify_cortex_v6.py
+# Standalone CPU-only verifier for all v1–v7 receipts, hash chains, MIB CPR/CMD, Weight-Space Attention, Plato's Key Causal PASS & N=500 gates
+python scripts/verify_cortex_v7.py
 
 # Full automated telemetry, parity, strict-verifier, ledger & API test suite
 python -m unittest discover -s tests -v

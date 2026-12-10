@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "6.0.0",
-                    "edition": "Weight-Space Attention, Plato's Key & MIB Surgical Platform",
+                    "version": "7.0.0",
+                    "edition": "Auto-Circuit Pareto, N=300 Procrustes Plato's Key & Live ±α Weight Mixer",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1514,6 +1514,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v5/circuit_lora": DATA_DIR / "circuit_lora_v5.json",
             "/api/v6/weight_attention": DATA_DIR / "weight_attention_v6.json",
             "/api/v6/platos_key": DATA_DIR / "platos_key_v6.json",
+            "/api/v7/pareto": DATA_DIR / "pareto_v7.json",
+            "/api/v7/platos_key": DATA_DIR / "platos_key_v7.json",
         }
         if path in v3_json_routes:
             fp = v3_json_routes[path]
@@ -1678,6 +1680,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/forge/arena/compare",
             "/api/forge/distill/generate",
             "/api/hooks/generate",
+            "/api/v7/weight_mix/generate",
+            "/api/v7/weight_mix/fold",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -1778,6 +1782,20 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(json.loads(lines[-1]))
             except Exception as exc:
                 self._send_json({"error": f"LoRA Arena error: {exc}"}, status=500)
+            return
+
+        if path in ("/api/v7/weight_mix/generate", "/api/v7/weight_mix/fold"):
+            sub = "/mix/generate" if path.endswith("/generate") else "/mix/fold"
+            try:
+                out = http_json(f"{HOOK_SERVER_URL}{sub}", req, timeout=120.0)
+                self._send_json(out)
+            except urllib.error.URLError as exc:
+                self._send_json(
+                    {"error": f"Real-Time Hook & Weight-Mixer Server unreachable at {HOOK_SERVER_URL}: {exc}"},
+                    status=503,
+                )
+            except Exception as exc:
+                self._send_json({"error": f"Weight-Mixer error: {exc}"}, status=500)
             return
 
         if path == "/api/hooks/generate":
