@@ -21,6 +21,8 @@
     v4Lora15b: null,
     v5MibCircuits: null,
     v5CircuitLora: null,
+    v6WeightAttn: null,
+    v6PlatosKey: null,
     localBackends: [],
     forgeTraining: false,
     forgeTimer: null,
@@ -2195,6 +2197,65 @@
       }
     }
 
+    if (state.v6WeightAttn) {
+      const wa = state.v6WeightAttn;
+      const circ = wa.arms?.weight_attn_circuit;
+      if ($('v6-wa-meta')) {
+        $('v6-wa-meta').textContent = circ?.zero_cost_fold_verified
+          ? `ZERO-COST FOLD VERIFIED (Δ=${circ.zero_cost_fold_max_logit_diff.toExponential(1)})`
+          : '4 DONORS · ATTN+MLP';
+      }
+      const waBody = document.querySelector('#v6-wa-table tbody');
+      if (waBody) {
+        const order = ['base_untrained', 'best_single_donor', 'naive_uniform_merge', 'weight_attn_full', 'weight_attn_circuit'];
+        waBody.innerHTML = order.map((k) => {
+          const a = wa.arms?.[k];
+          if (!a) return '';
+          const hi = k === 'weight_attn_circuit' || k === 'weight_attn_full';
+          return `
+            <tr>
+              <td style="color:${k === 'weight_attn_circuit' ? 'var(--cyan)' : hi ? 'var(--green)' : 'var(--text-soft)'};font-weight:${hi ? '700' : '500'};">${escapeHtml(a.label)}</td>
+              <td>${a.trainable_scalars || 0}</td>
+              <td style="color:var(--green);font-weight:700;">${(a.target_accuracy * 100).toFixed(1)}% (${a.target_passed}/24)</td>
+              <td>${(a.retention_accuracy * 100).toFixed(1)}%</td>
+              <td style="color:${a.retention_kl_drift_bits < 0.25 ? 'var(--green)' : 'var(--amber)'};">${a.retention_kl_drift_bits.toFixed(4)}</td>
+            </tr>`;
+        }).join('');
+      }
+      if ($('v6-wa-gates') && circ?.gate_summary) {
+        const gs = Object.entries(circ.gate_summary)
+          .map(([cat, g]) => `${cat}: Attn ${g.mean_attn_alpha >= 0 ? '+' : ''}${g.mean_attn_alpha.toFixed(2)} / MLP ${g.mean_mlp_alpha >= 0 ? '+' : ''}${g.mean_mlp_alpha.toFixed(2)} (${g.n_negative_gates} neg)`)
+          .join(' · ');
+        $('v6-wa-gates').innerHTML = `<strong style="color:var(--cyan);">Learned ±α Gates:</strong> ${escapeHtml(gs)}`;
+      }
+    }
+
+    if (state.v6PlatosKey) {
+      const pk = state.v6PlatosKey;
+      const al = pk.alignment || {};
+      const tr = pk.zero_shot_vector_transfer || {};
+      if ($('v6-pk-meta')) $('v6-pk-meta').textContent = `CKA ${al.linear_cka} (p=${al.cka_p_value}) · TRANSFER p=${tr.permutation_p_value}`;
+      const pkBody = document.querySelector('#v6-pk-table tbody');
+      if (pkBody) {
+        const rows = [
+          ['Plato\'s Key (1.5B → 0.5B Zero-Shot)', pk.live_causal_steering?.platos_key_zero_shot, true],
+          ['Native 0.5B Oracle Vector', pk.live_causal_steering?.native_05b_oracle, false],
+          ['Shuffled-Key Null Control', pk.live_causal_steering?.shuffled_key_control, false],
+          ['Random Unit Vector Control', pk.live_causal_steering?.random_unit_control, false],
+        ];
+        pkBody.innerHTML = rows.map(([lbl, st, hi]) => st ? `
+          <tr>
+            <td style="color:${hi ? 'var(--cyan)' : 'var(--text-soft)'};font-weight:${hi ? '700' : '500'};">${escapeHtml(lbl)}</td>
+            <td>${(st.top1_flip_rate * 100).toFixed(1)}% (${st.flips}/12)</td>
+            <td>${st.mean_kl_bits.toFixed(3)}</td>
+            <td style="color:${st.delta_caution_mass >= 0 ? 'var(--green)' : 'var(--amber)'};font-weight:700;">${st.delta_caution_mass >= 0 ? '+' : ''}${(st.delta_caution_mass * 100).toFixed(1)}%</td>
+          </tr>` : '').join('');
+      }
+      if ($('v6-pk-align')) {
+        $('v6-pk-align').innerHTML = `<strong style="color:var(--cyan);">Zero-Shot Alignment:</strong> cos(T(v_1.5B), v_0.5B)=${tr.cosine_to_native_05b} vs shuffled ${tr.shuffled_key_null_mean} (p=${tr.permutation_p_value}) · CV5 cos=${al.cv5_translation_cosine}`;
+      }
+    }
+
     if (state.v5MibCircuits) {
       const mb = state.v5MibCircuits;
       const top8 = mb.combined_layer_ranking?.top8_causal_layers || [];
@@ -3704,7 +3765,7 @@
     setStageMode('graph');
 
     try {
-      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, v4PublicBench, v4Lora15b, v5MibCircuits, v5CircuitLora, backendsInfo, ledger] = await Promise.all([
+      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, v4PublicBench, v4Lora15b, v5MibCircuits, v5CircuitLora, v6WeightAttn, v6PlatosKey, backendsInfo, ledger] = await Promise.all([
         fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json'),
         fetchJsonWithFallback('/api/alignment', 'data/alignment_results.json'),
         fetchJsonWithFallback('/api/probing', 'data/probing_v020.json').catch(() => null),
@@ -3723,6 +3784,8 @@
         fetchJsonWithFallback('/api/v4/lora_15b', 'data/lora_15b_gsm8k_v4.json').catch(() => null),
         fetchJsonWithFallback('/api/v5/mib_circuits', 'data/mib_circuits_v5.json').catch(() => null),
         fetchJsonWithFallback('/api/v5/circuit_lora', 'data/circuit_lora_v5.json').catch(() => null),
+        fetchJsonWithFallback('/api/v6/weight_attention', 'data/weight_attention_v6.json').catch(() => null),
+        fetchJsonWithFallback('/api/v6/platos_key', 'data/platos_key_v6.json').catch(() => null),
         fetch('/api/backends/discover').then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetchJsonWithFallback('/api/ledger', 'evidence/evidence_ledger.json'),
       ]);
@@ -3744,6 +3807,8 @@
       state.v4Lora15b = v4Lora15b;
       state.v5MibCircuits = v5MibCircuits;
       state.v5CircuitLora = v5CircuitLora;
+      state.v6WeightAttn = v6WeightAttn;
+      state.v6PlatosKey = v6PlatosKey;
       state.localBackends = backendsInfo?.backends || [];
       if ($('backend-discovery-bar') && state.localBackends.length) {
         $('backend-discovery-bar').innerHTML = state.localBackends

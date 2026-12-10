@@ -13,10 +13,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v5.0.0%20Glass%20Box%20to%20Scalpel-2ecae8?style=for-the-badge" alt="Version v5.0.0" />
-  <img src="https://img.shields.io/badge/ICML%202025%20MIB-CPR%200.889%20vs%200.244%20Rand-3cd48a?style=for-the-badge" alt="ICML 2025 MIB PASS" />
-  <img src="https://img.shields.io/badge/Surgical%20KL%20Drift-6.5x%E2%80%9311.5x%20Lower-d96b27?style=for-the-badge" alt="6.5x-11.5x Lower KL Drift" />
-  <img src="https://img.shields.io/badge/Public%20Benchmarks-N%3D500%20Official%20HF-3cd48a?style=for-the-badge" alt="Public Benchmarks N=500" />
+  <img src="https://img.shields.io/badge/version-v6.0.0%20Weight--Space%20Attention-2ecae8?style=for-the-badge" alt="Version v6.0.0" />
+  <img src="https://img.shields.io/badge/Circuit%20Weight%20Attn-104%20Scalars%20%C2%B7%2037.5%25%20%280%20Reg%29-3cd48a?style=for-the-badge" alt="Circuit Weight Attention PASS" />
+  <img src="https://img.shields.io/badge/Plato's%20Key-CKA%200.958%20%C2%B7%20p%3D0.005-d96b27?style=for-the-badge" alt="Plato's Key PASS" />
+  <img src="https://img.shields.io/badge/ICML%202025%20MIB-CPR%200.889%20vs%200.244-3cd48a?style=for-the-badge" alt="ICML 2025 MIB PASS" />
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--SA%204.0-6b7c93?style=for-the-badge" alt="License" />
 </p>
 
@@ -39,6 +39,27 @@
 | **2. 4D Thought-Cinema (`▶ 4D Cinema`)** | Click **`▶ 4D Cinema`** in the 3D dock to play 12 cumulative token-prefix frames × 40 real Qwen4 layers (`480` verified tensors) for `"37 x 19 = 703"`. | Watch Qwen4's `C1` arithmetic energy surge specifically at `" ="` (`138.6 → 179.8`), drop right after `" 703"`, and re-surge on partial products (`170.5`, `178.0`) as the floating 3D Logit Lens updates live. |
 | **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
 | **4. Probing Lab &amp; Custom `Capture 40L`** | Open **`Probing Lab`** or click **`Capture 40L`** on your own prompt. | Explore the **Cross-Architecture Rosetta Stone** (`Qwen4 ↔ Qwen3.6`, `N=120`), **`L25 → L39` Cross-Channel Handoff**, **Out-of-Fold Calibration Steering**, or hot-load 40 real `float32` layers for any custom prompt. |
+
+---
+
+## `v6.0.0` — Circuit-Scoped Weight-Space Attention (`104` Scalars, Zero-Cost Folded) &amp; Plato's Key (`1.5B → 0.5B`)
+
+> **Breakthrough White Paper Addendum:** [evidence/FROM_GLASS_BOX_TO_SCALPEL_v6.md](evidence/FROM_GLASS_BOX_TO_SCALPEL_v6.md) · **Live Web Edition:** https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html  
+> **CPU Verifier:** `python scripts/verify_cortex_v6.py` (stdlib only, zero GPU required)
+
+Following our `v5.0` MIB discovery that **Arithmetic is MLP-dominated**, `v6.0.0` resolves the `v5.0` attention-only `HOLD` via **Circuit-Scoped Weight-Space Attention (`W_target = W_own + ∑ ±α · ΔW`)** across 4 specialized Attention+MLP donors ([weight_attention_v6.json](data/weight_attention_v6.json), SHA-256 `82c4b92b...`):
+
+| Arm (`Qwen2.5-0.5B` · `0` Overlap · Attention + MLP Donors) | Trainable Params | Sealed Target (`N=24`) | Hard Math | Retention (`N=30`) | **KL Drift (bits ↓)** | Zero-Cost Fold Δ |
+| --- | ---: | :---: | :---: | :---: | :---: | :---: |
+| Untrained Base `Qwen2.5-0.5B` | `0` | `16.7%` (`4/24`) | `0.0%` | `93.3%` | `0.0000 b` | -- |
+| Best Single Donor (`calibration`) | `0` | `29.2%` (`7/24`) | `16.7%` | `90.0%` | `0.1020 b` | -- |
+| Naive Uniform 4-Donor Soup (`α=+0.5`) | `0` | `45.8%` (`11/24`) | `33.3%` | `93.3%` | `7.1383 b` | -- |
+| `v5.0` Uniform 24L LoRA *(ref)* | `270,336` | `33.3%` (`+4/-0`) | `0.0%` | `93.3%` | `0.4804 b` | -- |
+| Full 24L Weight-Space Attention | `192` scalars | `33.3%` (`+5/-1`) | `33.3%` | `93.3%` (`0` forgot) | `0.4508 b` | `3.91e-05` |
+| **⚡ Circuit-Scoped Weight-Space Attention (`L00+L12–L23`)** | **`104` scalars** | **`37.5%` (`+5/-0`)** | **`50.0%`** | **`93.3%` (`0` forgot)** | **`0.4378 b` (`16.3×` ↓)** | **`3.29e-05`** |
+
+- **Spontaneous MIB Confirmation &amp; Subtraction:** The optimizer spontaneously placed **`2.1×` stronger gates on `hard_math` MLP (`+0.564`) than Attention (`+0.265`)** (lifting Hard Math `0% → 50%`), learned **`12` negative (`−α`) subtraction gates** (down to `-0.66`), beat `v5.0` `270,336`-param LoRA on BOTH accuracy and KL drift with **`2,600×` fewer parameters**, and folded into base weights at **`3.29e-05` max logit diff (`0%` inference overhead)**.
+- **Plato's Key (`Qwen2.5-1.5B` `L18` → `Qwen2.5-0.5B` `L16` · [platos_key_v6.json](data/platos_key_v6.json)):** Geometric alignment **`PASS` (`CKA = 0.9579`, `p = 0.0050`; zero-shot vector transfer `cos = +0.1875` vs `-0.0031` shuffled null, beating `200/200` permutations!)**; live causal specificity honest **`HOLD`** at `N=48` anchors (`+2.6%` caution mass vs `-8.1%` random, while shuffled control also shifted `+7.1%`). Exported live to `:8766` hook server!
 
 ---
 
@@ -274,8 +295,8 @@ python server/realtime_hook_server.py --port 8766
 ### Independent CPU-Only Verification &amp; Test Suite (Zero GPU Required)
 
 ```powershell
-# Standalone CPU-only verifier for all v1–v5 receipts, hash chains, MIB CPR/CMD & N=500 gates
-python scripts/verify_cortex_v5.py
+# Standalone CPU-only verifier for all v1–v6 receipts, hash chains, MIB CPR/CMD, Weight-Space Attention & N=500 gates
+python scripts/verify_cortex_v6.py
 
 # Full automated telemetry, parity, strict-verifier, ledger & API test suite
 python -m unittest discover -s tests -v
