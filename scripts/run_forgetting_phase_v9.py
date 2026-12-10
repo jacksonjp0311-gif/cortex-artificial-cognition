@@ -248,10 +248,10 @@ def _render_svg(results: dict[str, Any]) -> str:
     # Legend & key phase-transition takeaway
     ly = y0 + len(rows_spec) * ch + 26
     legend = [
-        ("#eff6ff", "#1e3a8a", "Safe (<0.05b)"),
-        ("#bfdbfe", "#1e3a8a", "Mild (<0.25b)"),
-        ("#60a5fa", "#0f172a", "Phase Edge (<1.0b)"),
-        ("#2563eb", "#ffffff", "Cliff (<3.0b)"),
+        ("#eff6ff", "#1e3a8a", "Safe (&lt;0.05b)"),
+        ("#bfdbfe", "#1e3a8a", "Mild (&lt;0.25b)"),
+        ("#60a5fa", "#0f172a", "Phase Edge (&lt;1.0b)"),
+        ("#2563eb", "#ffffff", "Cliff (&lt;3.0b)"),
         ("#0f172a", "#ffffff", "Collapse (≥3.0b)"),
     ]
     lx = 28

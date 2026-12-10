@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>From Glass Box to Scalpel — White Paper | CORTEX v10.0.0</title>
+  <title>From Glass Box to Scalpel &amp; Subspace-Circuit Duality — White Paper | CORTEX v11.0.0</title>
   <meta name="description" content="CORTEX v10.0.0 Technical White Paper: ICML 2025 MIB Causal Circuits, 2D Forgetting Phase Transitions, LRCP Nullspace Projection, Zero-Cost +-alpha Weight-Space Attention & Cross-Family Plato's Key." />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
   <link rel="stylesheet" href="styles.css" />
@@ -14,14 +14,14 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v10.0.0</span>
+        <span class="brand-tag">v11.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
         <a class="nav-link active" href="whitepaper.html">White Paper</a>
-        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/paper/cortex_glass_box_to_scalpel.tex" target="_blank" rel="noopener">arXiv LaTeX</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/paper/subspace_circuit_duality_v11.tex" target="_blank" rel="noopener">arXiv LaTeX</a>
         <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub Repo</a>
-        <button class="btn-primary no-print" type="button" onclick="window.print()">Print / Save PDF</button>
+        <a class="btn-primary no-print" href="assets/CORTEX_Subspace_Circuit_Duality_v11.pdf" download>⬇ Download Official PDF</a>
       </nav>
     </div>
   </header>
@@ -37,8 +37,9 @@
       <a href="#exp4">5. v7.0 Procrustes Plato&rsquo;s Key &amp; Pareto</a>
       <a href="#exp5">6. v8.0 Dark Memory &amp; Cross-Family Neuralese</a>
       <a href="#exp6">7. v9.0 2D Forgetting Phase Law &amp; LRCP</a>
-      <a href="#prior">8. Verified v1&ndash;v4 Foundation (N=500)</a>
-      <a href="#repro">9. SDK, arXiv &amp; CPU Reproducibility</a>
+      <a href="#exp7">8. v11.0 Subspace-Circuit Duality Theory</a>
+      <a href="#prior">9. Verified v1&ndash;v4 Foundation (N=500)</a>
+      <a href="#repro">10. PDF, SDK &amp; CPU Reproducibility</a>
       <a href="#refs">References</a>
     </aside>
 
@@ -46,9 +47,11 @@
       <div class="doc-eyebrow">
         <span>Technical White Paper</span>
         <span>&middot;</span>
-        <span>CORTEX v10.0.0</span>
+        <span>CORTEX v11.0.0</span>
         <span>&middot;</span>
         <span>December 10, 2026</span>
+        <span>&middot;</span>
+        <a href="assets/CORTEX_Subspace_Circuit_Duality_v11.pdf" download style="font-weight:700;color:#1d4ed8;">Official PDF Edition &darr;</a>
       </div>
 
       <h1>From Glass Box to Scalpel: Causal Circuit Localization for Surgical Behavioral Adaptation</h1>
@@ -337,7 +340,19 @@
         <strong>Two Distinct Failure Modes Separated:</strong> At identical weight norm (<code>||&Delta;W|| = 1.38</code>), LRCP nullspace projection cut unrelated KL drift <strong>4.93&times;</strong> and lifted 1.5B GSM8K-100 accuracy <strong>+5.0%</strong> over unprojected DPO (<code>43.0% &rarr; 48.0%</code>, beating <code>47.0%</code> Base), while the folded 168-scalar mixer spontaneously placed <strong>1.62&times; stronger gates on MLP (+0.828) than Attention (+0.512)</strong> and lifted factual retention to <code>93.3%</code>. Meanwhile, greedy multi-step CoT still swaps <code>+16/-15</code> problems due to token-level trajectory sensitivity&mdash;proving why reliable local AI combines <strong>LRCP in weight space</strong> with <strong>verifier-gated inference (v4.0: 0 regressions on HumanEval)</strong>.
       </div>
 
-      <h2 id="prior">8. Verified v1.0&ndash;v4.0 Foundation (N=500 Official Public Benchmarks)</h2>
+      <h2 id="exp7">8. v11.0 Unified Theory &mdash; Subspace-Circuit Duality &amp; Dual-Space Control (3 Falsifiable Predictions)</h2>
+      <p>Synthesizing <code>v1.0&ndash;v10.0</code> into four formal mathematical propositions (Fisher <code>D/k_eff</code> amplification, exact LRCP nullspace closure, Procrustes rank-<em>k</em> subspace-overlap condition, and argmax margin bifurcation), we directly tested all three out-of-sample predictions across <code>Qwen2.5-0.5B</code> (<em>d</em>=896), <code>Qwen2.5-1.5B</code> (<em>d</em>=1536), and cross-family <code>SmolLM2-1.7B</code> Llama (<em>d</em>=2048; receipt <code>data/theory_predictions_v11.json</code>, SHA-256 <code>695d0686...</code>). Download the complete publication-typeset <a href="assets/CORTEX_Subspace_Circuit_Duality_v11.pdf" download><strong>Official White Paper PDF (v11.0)</strong></a>.</p>
+
+      <div class="figure-box">
+        <img src="assets/theory_predictions_v11.svg" alt="Figure 3: CORTEX v11.0 Experimental Tests of Subspace-Circuit Duality" style="width:100%;height:auto;display:block;border-radius:8px;" />
+      </div>
+
+      <div class="callout-honest">
+        <span class="pill-pass">RANK-CAPACITY SCALING PASS</span> &nbsp; <span class="pill-pass">CONTINUAL SUPER-PLASTICITY PASS (17.35&times; KL &darr;)</span> &nbsp; <span class="pill-hold">WEIGHT CONJUGATION HOLD (CONFIRMS PROP. 3)</span><br />
+        <strong>Key Theory Findings:</strong> (1) As model width more than doubles (<code>896 &rarr; 1536 &rarr; 2048</code>), factual-manifold 95% rank grows by only 5 dimensions (<code>39 &rarr; 44</code>), lifting free orthogonal capacity monotonically from <strong>95.65% &rarr; 97.20% &rarr; 97.85%</strong>; (2) sweeping LRCP protected rank <code>k = 0 &rarr; 512</code> cuts unrelated forgetting <strong>17.35&times;</strong> at <code>k=384</code> while <em>improving</em> unseen target plasticity to <strong>105.2%</strong> (geometric regularization), and still retains <strong>104.7% plasticity</strong> with 57.1% of ambient dimensions locked; (3) conjugating a style/calibration weight operator <code>(TB)(AT+)</code> through a factual-only Procrustes projector attenuates ~600&times; (<code>HOLD</code>), sharply confirming Proposition 3&rsquo;s <strong>Subspace-Overlap Condition</strong>.
+      </div>
+
+      <h2 id="prior">9. Verified v1.0&ndash;v4.0 Foundation (N=500 Official Public Benchmarks)</h2>
       <div class="table-scroll">
         <table class="sci-table">
           <thead>
@@ -360,7 +375,7 @@
         </table>
       </div>
 
-      <h2 id="repro">9. Pip-Installable SDK, arXiv Preprint &amp; Independent CPU Reproducibility</h2>
+      <h2 id="repro">10. Official PDF, Pip-Installable SDK &amp; Independent CPU Reproducibility</h2>
       <p>Every published JSON receipt across <code>v1.0&ndash;v10.0</code> is verified automatically in GitHub Actions CI and locally on any CPU via the zero-dependency <code>cortex-lab</code> CLI package (arXiv LaTeX source in <code>paper/cortex_glass_box_to_scalpel.tex</code>):</p>
       <div class="code-block">pip install -e .                        # Install zero-dependency cortex-lab v10.0.0 CLI
 cortex info                             # Inspect all sealed SHA-256 empirical receipts

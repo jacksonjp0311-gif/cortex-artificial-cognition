@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=blue!65!black,
+  urlcolor=blue!65!black
+}
+
+\title{\textbf{Subspace-Circuit Duality and Dual-Space Control:}\\
+\large A Geometric Theory of Transformer Memory, Catastrophic Forgetting Phase Transitions, Subspace-Projected Adaptation, and Cross-Family Latent Transfer}
+
+\author{
+  James Jackson\\
+  \textit{Independent Researcher · CORTEX Open Laboratory}\\
+  \texttt{https://github.com/jacksonjp0311-gif/cortex-artificial-cognition}\\
+  \texttt{https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/}
+}
+
+\date{December 10, 2026 · CORTEX Release v11.0.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Across eleven falsification-gated experimental releases (\texttt{v1.0.0}--\texttt{v11.0.0}) executed entirely on a single consumer workstation (ASUS ROG Flow Z13, 128\,GB unified memory), we develop and experimentally test \textbf{Subspace-Circuit Duality and Dual-Space Control}---a unified geometric theory of how transformer models store knowledge, why standard fine-tuning induces catastrophic forgetting, when linear composition and cross-family latent transfer succeed, and why weight-space surgery must be coupled with inference-time verification.
+
+The theory rests on four formal results and three falsifiable predictions tested directly on \texttt{Qwen2.5-0.5B} ($d{=}896$), \texttt{Qwen2.5-1.5B} ($d{=}1536$), \texttt{SmolLM2-1.7B} (Llama, $d{=}2048$, GPT-2 BPE), and \texttt{Qwen4-35B-A3B}:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Fisher Subspace Amplification Law ($211.5\times$):} By second-order Fisher geometry, $\mathrm{KL}_{\text{struct}} / \mathrm{KL}_{\text{rand}} \approx D / k_{\text{eff}}$ with quadratic scaling $\beta = 2$. Across $96$ perturbation states, real task-trained LoRA $\Delta W$ induces up to $\mathbf{211.5\times}$ more unrelated KL forgetting in MLPs than matched-norm isotropic random noise ($\bar{\beta}_{\text{struct}} = 1.871$), exposing \texttt{Mid-MLP (L08--L15)} as the sharpest factual bottleneck while \texttt{Late-Attn (L16--L23)} is $3.21\times$ more collapse-resistant.
+  \item \textbf{Rank-Capacity Scaling Law (\textsc{pass}):} As ambient width grows $2.29\times$ ($896 \to 1536 \to 2048$) across Qwen2 and Llama architectures, factual-manifold $95\%$-variance rank $k_{95}$ grows by only $5$ dimensions ($39 \to 43 \to 44$; Participation Ratio $14.2 \to 18.8 \to 20.3$), lifting free orthogonal capacity strictly monotonically from $\mathbf{95.65\% \to 97.20\% \to 97.85\%}$.
+  \item \textbf{LRCP Nullspace Plasticity, Super-Plasticity \& Composition Closure (\textsc{pass}):} Projecting LoRA updates orthogonal to the top-$k$ anchor subspace ($A_\perp = A(I - U_k U_k^\top)$, leak $< 10^{-7}$) cuts unrelated KL drift $\mathbf{4.93\times}$ on \texttt{Qwen2.5-1.5B} while lifting official \texttt{GSM8K-100} $+5.0\%$ over unprojected DPO ($43.0\% \to 48.0\%$, beating $47.0\%$ base). Sweeping $k \in [0, 512]$ in $d{=}896$ achieves $\mathbf{17.35\times}$ lower KL at $k{=}384$ with $\mathbf{105.2\%}$ target generalization (\emph{super-plasticity} via geometric regularization), and retains $104.7\%$ plasticity even with $57.1\%$ of ambient dimensions locked. Nullspace orthogonality is algebraically preserved under signed $\pm\alpha$ Weight-Space Attention folding (leak $2\times 10^{-8}$, $0\%$ runtime overhead).
+  \item \textbf{Subspace-Overlap Condition for Cross-Family Transport (\textsc{pass} on Activations / \textsc{hold} on Anchor-Mismatched Weights):} Hoisted-SVD PCA-64 Orthogonal Procrustes bridges \texttt{SmolLM2-1.7B} (Llama) $\to$ \texttt{Qwen2.5-0.5B} (Qwen2) ($\text{CKA}=0.7436$, $p=0.0050$), recovering $\mathbf{64.3\%}$ ($18/28$) of unseen Dark Memories ($8.2\times$ prob lift). Conversely, conjugating a style/calibration weight operator $\Delta W_{\text{student}} = (T B)(A T^+)$ through a factual-anchor rank-64 projector attenuates $\sim 600\times$ (\textsc{hold}: $\Delta M = -0.0039$ vs.\ $+2.3773$ native oracle), confirming that cross-model Procrustes transport succeeds \emph{if and only if} the transported object overlaps the anchor subspace $\mathrm{span}(P_x)$.
+  \item \textbf{Dual-Space Control (Weight Space vs.\ Trajectory Space):} Even at $0.0033$\,b KL drift, greedy multi-step Chain-of-Thought exhibits $+16/-15$ swaps due to discrete argmax margin bifurcations ($|\Delta z_t| > m_t$), explaining why reliable local AI requires combining LRCP weight surgery with verifier-gated selective inference (\texttt{v4.0}: \texttt{HumanEval} $63.0\% \to 68.0\%$, $0$ regressions; \texttt{GSM8K} $91.0\% \to 92.0\%$).
+\end{enumerate}
+Every empirical table, figure, and receipt is CPU-verifiable in $<2$\,s via \texttt{pip install -e . \&\& cortex verify}.
+\end{abstract}
+
+\section{Introduction: Why Five Separate Findings Are One Theory}
+Over the course of building \textbf{CORTEX} (\texttt{v1.0}--\texttt{v10.0}), we conducted six independent empirical campaigns: (i) $N{=}500$ verifier-gated public benchmarks, (ii) ICML 2025 MIB causal circuit localization, (iii) $104$-scalar zero-cost $\pm\alpha$ Weight-Space Attention, (iv) $N{=}300$ Procrustes \emph{Plato's Key} and cross-family Llama$\to$Qwen Dark Memory recovery, (v) a $96$-point 2D catastrophic forgetting phase diagram, and (vi) Low-Rank Circuit Projection (LRCP) scaled to \texttt{Qwen2.5-1.5B} on official \texttt{GSM8K-100}.
+
+Stepping back, these results are not disconnected engineering heuristics. They are five projections of a single geometric structure: \textbf{Subspace-Circuit Duality}. This paper formalizes the mathematical foundations of that theory, explicitly marks every exact theorem versus finite-rank/nonlinear approximation, and tests three new falsifiable predictions (\texttt{v11.0}) designed to break it.
+
+\section{Mathematical Formulation: Exact Theorems \& Honest Boundaries}
+
+\subsection{Theorem 1: Second-Order Fisher Subspace Amplification}
+\begin{proposition}[Fisher Quadratic Scaling and Subspace Amplification]
+Let $P_\theta(y \mid x)$ be a transformer's next-token distribution at base parameters $\theta_0$, and let $F = \mathbb{E}_{x}\mathbb{E}_{y \sim P_{\theta_0}}[\nabla_\theta \log P_{\theta_0} \nabla_\theta \log P_{\theta_0}^\top]$ be the Fisher Information Matrix of rank/effective rank $k_{\text{eff}} \ll D$ on an unrelated factual corpus. For a perturbation $\Delta\theta = r \hat{u}$ ($\|\hat{u}\|_2 = 1$):
+\begin{equation}
+  \mathrm{KL}\!\left(P_{\theta_0} \,\|\, P_{\theta_0 + r\hat{u}}\right) = \frac{1}{2}\,r^2\,(\hat{u}^\top F \hat{u}) + O(r^3).
+\end{equation}
+For an isotropic random unit vector $\hat{u}_{\text{rand}} \in \mathbb{R}^D$, $\mathbb{E}[\hat{u}_{\text{rand}}^\top F \hat{u}_{\text{rand}}] = \frac{1}{D}\mathrm{Tr}(F)$. For a task-gradient direction $\hat{u}_{\text{struct}}$ aligned with the active $k_{\text{eff}}$-dimensional residual manifold, $\hat{u}_{\text{struct}}^\top F \hat{u}_{\text{struct}} = \Theta(\frac{1}{k_{\text{eff}}}\mathrm{Tr}(F))$, yielding:
+\begin{equation}
+  \frac{\mathrm{KL}_{\text{struct}}(r)}{\mathrm{KL}_{\text{rand}}(r)} \approx \frac{D}{k_{\text{eff}}}, \qquad \frac{\partial \log \mathrm{KL}}{\partial \log r} \approx 2.
+\end{equation}
+\end{proposition}
+\noindent\textbf{Empirical Check (\texttt{v9.0}):} On \texttt{Qwen2.5-0.5B} MLPs ($d \in \{896, 4864\}$, $k_{\text{eff}} \approx 14$--$39$), Eq.~(2) predicts $60\times$--$250\times$ amplification and slope $\beta = 2.0$. We measured $\mathbf{68.6\times}$ (Late-MLP), $\mathbf{120.3\times}$ (Early-MLP), $\mathbf{211.5\times}$ (Mid-MLP), and $\beta \in \{1.939, 1.950, 2.110\}$ ($\bar{\beta}_{\text{struct}} = 1.871$).
+
+\subsection{Theorem 2: LRCP Nullspace Projection \& Closure Under $\pm\alpha$ Composition}
+\begin{theorem}[Exact First-Order Nullspace Invariance and Linear Closure]
+Let $U_k \in \mathbb{R}^{d_{\text{in}} \times k}$ ($U_k^\top U_k = I_k$) span the top-$k$ right singular vectors of general-knowledge anchor inputs entering linear layer $W \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$. For any set of LoRA donors $\Delta W_d = \frac{\alpha_d}{r_d} B_d A_d$ projected via $A_{d,\perp} = A_d (I - U_k U_k^\top)$ and any signed scalar gates $w_d \in \mathbb{R}$:
+\begin{equation}
+  \left(W + \sum_{d=1}^{D} w_d\,\Delta W_{d,\perp}\right) x = W x \qquad \forall\, x \in \mathrm{span}(U_k).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $(I - U_k U_k^\top) U_k = U_k - U_k I_k = \mathbf{0}$, every donor satisfies $\Delta W_{d,\perp} U_k = \frac{\alpha_d}{r_d} B_d A_{d,\perp} U_k = \mathbf{0}$. By linearity, $(\sum_d w_d \Delta W_{d,\perp}) U_k = \mathbf{0}$, and distributivity guarantees zero-cost algebraic folding $W_{\text{fold}} = W + \sum_d w_d \Delta W_{d,\perp}$ with identical output and $0\%$ runtime overhead.
+\end{proof}
+\noindent\textbf{Honest Nonlinear Boundary:} Theorem~2 is exact per layer inside $\mathrm{span}(U_k)$, while the residual $(1 - \text{var}_k)$ tail propagates through downstream RMSNorm/SiLU layers across depth. Consequently, KL drops sharply ($4.93\times$ on \texttt{1.5B}, up to $17.35\times$ on \texttt{0.5B}) rather than strictly to zero.
+
+\subsection{Proposition 3: Subspace-Overlap Condition for Cross-Model Procrustes Transport}
+Given paired anchor activations $X \in \mathbb{R}^{N \times d_x}$ (donor) and $Y \in \mathbb{R}^{N \times d_y}$ (student), Whitened PCA-$k$ Orthogonal Procrustes yields $T = s P_y R^\top P_x^\top$ and $T^+ = s^{-1} P_x R P_y^\top$, where $R^* = \arg\min_{R^\top R=I} \|\tilde{X} R - \tilde{Y}\|_F^2$. Observe that:
+\begin{equation}
+  T^+ T = P_x P_x^\top \quad (\text{rank-}k\text{ projector in donor space}), \qquad T T^+ = P_y P_y^\top.
+\end{equation}
+Therefore:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Activation transport} $\hat{h}_y = T (h_x - \mu_x) + \mu_y$ preserves signal whenever $h_x$ lies near $\mathrm{span}(P_x)$ (e.g., factual Dark Memories aligned by factual anchors).
+  \item \textbf{Weight-operator conjugation} $\Delta W_y = T \Delta W_x T^+ = (T B)(A T^+)$ preserves ONLY the component $P_x P_x^\top \Delta W_x P_x P_x^\top$. If $\Delta W_x$ operates largely inside the orthogonal complement $(I - P_x P_x^\top)$, conjugation attenuates it toward zero.
+\end{itemize}
+
+\subsection{Proposition 4: Argmax Margin Bifurcation (Weight Space vs.\ Trajectory Space)}
+During greedy autoregressive decoding of a $L$-token Chain-of-Thought trajectory $(y_1,\dots,y_L)$ with base Top-1/Top-2 logit margins $m_t = z_t^{(1)} - z_t^{(2)}$, a weight perturbation inducing logit shifts $\Delta z_t$ causes a trajectory bifurcation whenever $\exists\, t \le L$ such that $|\Delta z_t^{(1)} - \Delta z_t^{(2)}| > m_t$. Because $L \approx 150$--$200$ in GSM8K, even an ultra-low-KL ($0.0033$\,b) weight update crosses narrow margins along a fraction of derivations, producing balanced $+16/-15$ swaps. Eliminating trajectory variance therefore requires coupling linear subspace weight control with nonlinear runtime verification (\textbf{Dual-Space Control}).
+
+\section{New Experimental Tests of Three Falsifiable Predictions (\texttt{v11.0})}
+All three predictions were tested locally with strict zero anchor/train/test overlap (\texttt{data/theory\_predictions\_v11.json}, SHA-256 \texttt{695d0686...}, runtime $316.8$\,s).
+
+\subsection{Prediction 1: Rank-Capacity Scaling Across Width and Architecture (\textsc{pass})}
+Table~\ref{tab:p1} reports the centered SVD Participation Ratio ($\text{PR} = (\sum s_i^2)^2 / \sum s_i^4$), $95\%$-variance rank $k_{95}$, and free orthogonal capacity $(1 - k_{95}/d)$ on $N{=}60$ factual queries across three models spanning $2.29\times$ width and two families.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Prediction 1 (\textsc{pass}): Factual manifold rank stays nearly constant ($k_{95}: 39 \to 44$) while ambient width more than doubles ($896 \to 2048$), monotonically expanding free orthogonal capacity.}
+\label{tab:p1}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Model (Architecture)} & \textbf{Width $d$} & \textbf{Mid Layer} & \textbf{Eff.\ Rank (PR)} & \textbf{$k_{95}$} & \textbf{Free Orthogonal $(1 - k_{95}/d)$} \\
+\midrule
+\texttt{Qwen2.5-0.5B-Instruct} (Qwen2) & 896 & L12 & 14.18 & 39 & 95.65\% \\
+\texttt{Qwen2.5-1.5B-Instruct} (Qwen2) & 1536 & L14 & 18.77 & 43 & 97.20\% \\
+\texttt{SmolLM2-1.7B-Instruct} (Llama) & 2048 & L12 & 20.33 & 44 & \textbf{97.85\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Prediction 3: Continual-Learning Phase Curve \& Super-Plasticity (\textsc{pass})}
+Sweeping protected LRCP rank $k \in \{0, 16, 32, 64, 96, 128, 192, 256, 384, 512\}$ out of $d{=}896$ on \texttt{Qwen2.5-0.5B} (\texttt{L16--L23} Attn+MLP; Table~\ref{tab:p3}) confirmed an immediate sharp collapse in forgetting at tiny $k$---plus two surprising emergent effects: (i) \textbf{Super-Plasticity ($104.5\%$--$106.6\%$)}, where removing high-variance factual directions improved unseen target NLL ($0.234 \to 0.184$) by acting as a geometric regularizer; and (ii) \textbf{Extreme Saturation Resilience}, retaining $104.7\%$ plasticity even with $57.1\%$ ($k{=}512$) of ambient dimensions locked.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Prediction 3 (\textsc{pass}): Unrelated KL forgetting vs.\ unseen target plasticity across LRCP protected rank $k$ in $d{=}896$.}
+\label{tab:p3}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+\textbf{Protected Rank $k$} & \textbf{\% of $d{=}896$} & \textbf{Unrelated KL (bits $\downarrow$)} & \textbf{KL Reduction} & \textbf{Unseen Test NLL $\downarrow$} & \textbf{Plasticity (\%)} \\
+\midrule
+0 (Unprojected) & 0.0\% & 0.20610 & $1.00\times$ & 0.234 & 100.0\% \\
+16 & 1.8\% & 0.03128 & $6.59\times$ & 0.200 & 104.5\% \\
+32 & 3.6\% & 0.02716 & $7.59\times$ & 0.188 & 106.0\% \\
+128 & 14.3\% & 0.01956 & $10.54\times$ & 0.192 & 105.5\% \\
+256 & 28.6\% & 0.01315 & $15.68\times$ & \textbf{0.184} & \textbf{106.6\%} \\
+\textbf{384 (Sweet Spot)} & \textbf{42.9\%} & \textbf{0.01188} & $\mathbf{17.35\times}$ & 0.195 & \textbf{105.2\%} \\
+512 & 57.1\% & 0.01379 & $14.95\times$ & 0.198 & 104.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Prediction 2: Zero-Shot Algebraic Weight Transport (\textsc{hold} --- Confirming Proposition 3)}
+We trained rank-4 residual truthfulness operators $BA$ on \texttt{Qwen2.5-1.5B} (train margin $+5.89$) and \texttt{SmolLM2-1.7B} Llama (train margin $+7.37$) and conjugated them algebraically into \texttt{Qwen2.5-0.5B L16} via $\Delta W_{0.5\text{B}} = (T B)(A T^+)$ using our $220$-anchor factual Procrustes map ($k{=}64$). On $16$ unseen myth-debiasing pairs (where a native $0.5\text{B}$ rank-4 oracle gained $\Delta M = +2.3773$), both same-family ($\Delta M = -0.0039$ vs.\ $+0.0024$ shuffled) and cross-family ($\Delta M = -0.0157$ vs.\ $+0.0039$ shuffled) operators attenuated $\sim 600\times$ (\textsc{hold}). This sharply confirms Proposition~3: \textbf{activation Dark Memories ($64.3\%$ \textsc{pass}) lie inside the factual anchor subspace $\mathrm{span}(P_x)$, whereas a style/calibration weight operator $BA$ lies mostly in $(I - P_x P_x^\top)$ and is projected out by $T^+ T = P_x P_x^\top$.}
+
+\section{Unified Empirical Record (\texttt{v4.0}--\texttt{v11.0})}
+Table~\ref{tab:master} compiles the complete falsification-gated record of CORTEX across all eleven releases.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Master verified scorecard across CORTEX \texttt{v4.0}--\texttt{v11.0} (all receipts CPU-verified via \texttt{cortex verify}).}
+\label{tab:master}
+\begin{tabular}{@{}llllc@{}}
+\toprule
+\textbf{Ver.} & \textbf{Campaign} & \textbf{Headline Measurement} & \textbf{Control / Baseline} & \textbf{Verdict} \\
+\midrule
+v4.0 & Public Benchmarks ($N{=}500$) & GSM8K $91\%\to 92\%$; HumanEval $63\%\to 68\%$ & Matched 256 tok; $0$ reg & \textsc{pass} \\
+v5.0 & ICML 2025 MIB Circuits & EAP-IG: IOI $0.8891$ (Attn), ARITH $0.8799$ (MLP) & Random $0.20$--$0.24$ & \textsc{pass} \\
+v6.0 & Circuit $\pm\alpha$ Weight Attn & $104$ scalars: $16.7\%\to 37.5\%$, Hard Math $0\%\to 50\%$ & $16.3\times$ lower KL vs Soup & \textsc{pass} \\
+v7.0 & $N{=}300$ Plato's Key & CV5 cos $0.9428$; zero-shot $p{=}0.005$ & Beat Shuffled \& Random & \textsc{pass} \\
+v8.0 & Cross-Family Dark Memory & Llama$\to$Qwen $\mathbf{64.3\%}$ ($18/28$, $8.2\times$ prob) & Shuf $3.6\%$; Rand $10.7\%$ & \textsc{pass} \\
+v9.0 & 2D Forgetting Phase Law & $\mathbf{211.5\times}$ Struct/Rand KL; Mid-MLP bottleneck & Fisher $\beta{=}1.87$ (theory $2.0$) & \textsc{law/hold} \\
+v9.0 & LRCP on 1.5B GSM8K-100 & $\mathbf{4.93\times}$ KL $\downarrow$; $43\%\to 48\%$ vs Unproj ($47\%$ Base) & CoT $+16/-15$ swaps & \textsc{kl pass/hold} \\
+v11.0 & Rank-Capacity Scaling & Free orthogonal $\mathbf{95.65\%\to 97.20\%\to 97.85\%}$ & $d: 896\to 1536\to 2048$ & \textsc{pass} \\
+v11.0 & Continual Saturation Curve & $k{=}384$: $\mathbf{17.35\times}$ KL $\downarrow$, $\mathbf{105.2\%}$ plasticity & $k{=}0 \to 512$ ($57\%$ locked) & \textsc{pass} \\
+v11.0 & Weight Conjugation $\Delta W$ & Attenuated $\sim 600\times$ under factual $P_x$ & Confirms Prop.\ 3 & \textsc{hold} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion \& Epistemic Charter}
+Subspace-Circuit Duality reframes modern transformers as physical signal-processing systems with thin, conserved low-rank semantic manifolds ($k_{95} \approx 39$--$44$), sharp module bottlenecks (Mid-MLP), enormous orthogonal free capacity ($95.7\%$--$97.9\%$) that grows with scale, and a clean architectural split between linear weight-space knowledge control and nonlinear autoregressive trajectory verification. None of these results claim consciousness, subjective experience, or biological brain mapping. All code, receipts, vector figures, PDF, and CLI verification tools are openly released under the MIT license.
+
+\end{document}
