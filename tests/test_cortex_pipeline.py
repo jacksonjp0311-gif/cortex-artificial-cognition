@@ -139,7 +139,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "2.2.1")
+        self.assertEqual(health["version"], "3.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         replay1 = self._get_json("/api/replay")
@@ -195,6 +195,21 @@ class TestCortexLocalServer(unittest.TestCase):
 
         lora_job = self._get_json("/api/forge/lora/job")
         self.assertIn(lora_job["status"], ("idle", "running", "completed", "failed"))
+
+        # v3.0.0 Closed-loop sealed & scientific endpoints
+        mc = self._get_json("/api/v3/matched_compute")
+        self.assertEqual(mc["n_sealed_prompts"], 24)
+
+        sl = self._get_json("/api/v3/sealed_lora")
+        self.assertTrue(sl["zero_train_test_overlap"])
+        self.assertEqual(sl["sealed_test_count"], 24)
+
+        mp = self._get_json("/api/v3/mistake_predictor")
+        self.assertEqual(mp["n_prompts"], 120)
+
+        rb = self._get_json("/api/v3/rosetta_balanced")
+        self.assertTrue(rb["confound_eliminated"])
+        self.assertEqual(rb["n_prompts"], 48)
 
         ledger = self._get_json("/api/ledger")
         self.assertTrue(ledger["_chain_valid"])

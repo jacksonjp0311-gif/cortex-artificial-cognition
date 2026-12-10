@@ -1356,8 +1356,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "2.2.1",
-                    "edition": "Calm Human-Guided Neural Forge",
+                    "version": "3.0.0",
+                    "edition": "Closed-Loop Neural Observatory & Training Forge",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1478,6 +1478,22 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
         if path == "/api/forge/lora/job":
             with _LORA_JOB_LOCK:
                 self._send_json(dict(_LORA_JOB))
+            return
+
+        v3_json_routes = {
+            "/api/v3/sealed_lora": DATA_DIR / "lora_sealed_v3.json",
+            "/api/v3/matched_compute": DATA_DIR / "matched_compute_v3.json",
+            "/api/v3/mistake_predictor": DATA_DIR / "mistake_predictor_v3.json",
+            "/api/v3/rosetta_balanced": DATA_DIR / "rosetta_balanced_v3.json",
+        }
+        if path in v3_json_routes:
+            fp = v3_json_routes[path]
+            if not fp.exists():
+                self._send_json({"error": f"{fp.name} not found"}, status=404)
+                return
+            doc = json.loads(fp.read_text(encoding="utf-8"))
+            doc["_verified_sha256"] = file_sha256_cached(fp)
+            self._send_json(doc)
             return
 
         if path == "/api/ledger":
@@ -1630,6 +1646,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/forge/control_vectors/compile",
             "/api/forge/lora/run",
             "/api/forge/copilot",
+            "/api/forge/arena/compare",
+            "/api/forge/distill/generate",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -1694,6 +1712,62 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json({"error": f"Co-Pilot provider unreachable: {exc}"}, status=503)
             except Exception as exc:
                 self._send_json({"error": f"Forge Co-Pilot error: {exc}"}, status=500)
+            return
+
+        if path == "/api/forge/arena/compare":
+            prompt = str(req.get("prompt", "")).strip()
+            if not prompt:
+                self._send_json({"error": "Prompt cannot be empty"}, status=400)
+                return
+            if not FORGE_ENV_PYTHON.exists():
+                self._send_json({"error": "PyTorch .forge-env not installed"}, status=503)
+                return
+            adapter = str(req.get("adapter", "qwen25_05b_v3_cortex_targeted_dpo")).strip()
+            if not (DATA_DIR / "forge_models" / adapter).exists():
+                adapter = "qwen25_05b_cortex_targeted_dpo"
+            cmd = [
+                str(FORGE_ENV_PYTHON),
+                str(REPO_ROOT / "server" / "lora_arena.py"),
+                "--prompt",
+                prompt,
+                "--adapter",
+                adapter,
+                "--max-tokens",
+                str(max(16, min(int(req.get("max_tokens", 48)), 96))),
+            ]
+            if req.get("hook_layer") is not None and str(req.get("hook_layer")) != "":
+                cmd += ["--hook-layer", str(int(req["hook_layer"])), "--hook-scale", str(float(req.get("hook_scale", 0.5)))]
+            try:
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120, check=False, cwd=str(REPO_ROOT))
+                if proc.returncode != 0:
+                    raise RuntimeError((proc.stderr or proc.stdout)[-400:])
+                # Parse last JSON line emitted by lora_arena.py
+                lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip().startswith("{")]
+                if not lines:
+                    raise RuntimeError("Arena worker returned no JSON output")
+                self._send_json(json.loads(lines[-1]))
+            except Exception as exc:
+                self._send_json({"error": f"LoRA Arena error: {exc}"}, status=500)
+            return
+
+        if path == "/api/forge/distill/generate":
+            topic = str(req.get("topic", "")).strip()
+            if not topic:
+                self._send_json({"error": "Topic cannot be empty"}, status=400)
+                return
+            try:
+                from server.teacher_distill import synthesize_teacher_curriculum
+                out = synthesize_teacher_curriculum(
+                    topic=topic,
+                    n_examples=int(req.get("n_examples", 6)),
+                    chat_fn=handle_harness_chat,
+                    provider_cfg=req,
+                )
+                self._send_json(out)
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except Exception as exc:
+                self._send_json({"error": f"Teacher distillation error: {exc}"}, status=500)
             return
 
         if path == "/api/harness/guarded":

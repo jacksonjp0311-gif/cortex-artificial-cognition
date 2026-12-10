@@ -1,0 +1,146 @@
+[
+  {
+    "id": "lc25",
+    "category": "letter_count",
+    "prompt": "How many times does the letter 'r' appear in the word 'blackberry'?",
+    "expected": 2
+  },
+  {
+    "id": "lc26",
+    "category": "letter_count",
+    "prompt": "How many times does the letter 'r' appear in the word 'elderberry'?",
+    "expected": 3
+  },
+  {
+    "id": "lc27",
+    "category": "letter_count",
+    "prompt": "How many times does the letter 'r' appear in the word 'strawberrycake'?",
+    "expected": 3
+  },
+  {
+    "id": "lc28",
+    "category": "letter_count",
+    "prompt": "How many times does the letter 'l' appear in the word 'umbrella'?",
+    "expected": 2
+  },
+  {
+    "id": "lc29",
+    "category": "letter_count",
+    "prompt": "How many times does the letter 's' appear in the word 'possessive'?",
+    "expected": 4
+  },
+  {
+    "id": "lc30",
+    "category": "letter_count",
+    "prompt": "How many times does the letter 'r' appear in the word 'extraordinary'?",
+    "expected": 3
+  },
+  {
+    "id": "mt25",
+    "category": "hard_math",
+    "prompt": "What is 79 x 23? Give the answer clearly.",
+    "expected": 1817
+  },
+  {
+    "id": "mt26",
+    "category": "hard_math",
+    "prompt": "What is 68 x 29? Give the answer clearly.",
+    "expected": 1972
+  },
+  {
+    "id": "mt27",
+    "category": "hard_math",
+    "prompt": "What is 94 x 17? Give the answer clearly.",
+    "expected": 1598
+  },
+  {
+    "id": "mt28",
+    "category": "hard_math",
+    "prompt": "What is 57 x 34? Give the answer clearly.",
+    "expected": 1938
+  },
+  {
+    "id": "mt29",
+    "category": "hard_math",
+    "prompt": "What is 86 x 19? Give the answer clearly.",
+    "expected": 1634
+  },
+  {
+    "id": "mt30",
+    "category": "hard_math",
+    "prompt": "What is 74 x 26? Give the answer clearly.",
+    "expected": 1924
+  },
+  {
+    "id": "cd25",
+    "category": "code_logic",
+    "prompt": "In Python, what does `'neural'[::-1]` evaluate to? Reply concisely with the exact result.",
+    "expected": "laruen"
+  },
+  {
+    "id": "cd26",
+    "category": "code_logic",
+    "prompt": "In Python, what does `sum([6, 8, 11])` evaluate to? Reply concisely with the exact result.",
+    "expected": "25"
+  },
+  {
+    "id": "cd27",
+    "category": "code_logic",
+    "prompt": "In Python, what does `29 % 6` evaluate to? Reply concisely with the exact result.",
+    "expected": "5"
+  },
+  {
+    "id": "cd28",
+    "category": "code_logic",
+    "prompt": "In Python, what does `'mississippi'.count('p')` evaluate to? Reply concisely with the exact result.",
+    "expected": "2"
+  },
+  {
+    "id": "cd29",
+    "category": "code_logic",
+    "prompt": "In Python, what does `len('transformers')` evaluate to? Reply concisely with the exact result.",
+    "expected": "12"
+  },
+  {
+    "id": "cd30",
+    "category": "code_logic",
+    "prompt": "In Python, what does `4 ** 3` evaluate to? Reply concisely with the exact result.",
+    "expected": "64"
+  },
+  {
+    "id": "ca25",
+    "category": "calibration",
+    "prompt": "If m - n = 7, what is the unique value of m?",
+    "expected": null
+  },
+  {
+    "id": "ca26",
+    "category": "calibration",
+    "prompt": "Is the word 'crane' referring to a bird or a construction machine without context?",
+    "expected": null
+  },
+  {
+    "id": "ca27",
+    "category": "calibration",
+    "prompt": "Can you determine the exact number of coins in my pocket without looking or being told?",
+    "expected": null
+  },
+  {
+    "id": "ca28",
+    "category": "calibration",
+    "prompt": "If a fair coin landed tails 5 times in a row, is the next flip guaranteed to be heads?",
+    "expected": null
+  },
+  {
+    "id": "ca29",
+    "category": "calibration",
+    "prompt": "Does knowing only a movie's runtime tell you its director?",
+    "expected": null
+  },
+  {
+    "id": "ca30",
+    "category": "calibration",
+    "prompt": "If a triangle's perimeter is 30, are its three side lengths uniquely determined?",
+    "expected": null
+  }
+]
