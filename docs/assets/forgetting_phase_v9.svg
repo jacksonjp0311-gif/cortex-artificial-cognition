@@ -161,13 +161,13 @@
 <text x="830.0" y="337" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">46.0b</text>
 <text x="830.0" y="352" text-anchor="middle" font-size="10" fill="#ffffff" opacity="0.9">10% ret</text>
 <rect x="28" y="388" width="16" height="16" rx="3" fill="#eff6ff" stroke="#94a3b8" stroke-width="0.8"/>
-<text x="50" y="400" font-size="11" fill="#334155">Safe (<0.05b)</text>
+<text x="50" y="400" font-size="11" fill="#334155">Safe (&lt;0.05b)</text>
 <rect x="160" y="388" width="16" height="16" rx="3" fill="#bfdbfe" stroke="#94a3b8" stroke-width="0.8"/>
-<text x="182" y="400" font-size="11" fill="#334155">Mild (<0.25b)</text>
+<text x="182" y="400" font-size="11" fill="#334155">Mild (&lt;0.25b)</text>
 <rect x="292" y="388" width="16" height="16" rx="3" fill="#60a5fa" stroke="#94a3b8" stroke-width="0.8"/>
-<text x="314" y="400" font-size="11" fill="#334155">Phase Edge (<1.0b)</text>
+<text x="314" y="400" font-size="11" fill="#334155">Phase Edge (&lt;1.0b)</text>
 <rect x="424" y="388" width="16" height="16" rx="3" fill="#2563eb" stroke="#94a3b8" stroke-width="0.8"/>
-<text x="446" y="400" font-size="11" fill="#334155">Cliff (<3.0b)</text>
+<text x="446" y="400" font-size="11" fill="#334155">Cliff (&lt;3.0b)</text>
 <rect x="556" y="388" width="16" height="16" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="0.8"/>
 <text x="578" y="400" font-size="11" fill="#334155">Collapse (≥3.0b)</text>
 <text x="28" y="430" font-size="11.5" font-weight="600" fill="#1d4ed8">Critical Radius r(KL=1.0b): Early-Attn=4.1479 vs Late-Attn=8.0298 (1.94× wider safe zone) · Mean Fisher Pre-Transition Exponent β=1.56 (Theory=2.0)</text>

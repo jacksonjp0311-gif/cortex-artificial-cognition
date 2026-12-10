@@ -7,18 +7,17 @@
 <p align="center">
   <strong>A Human-First 3D Glass-Box AI Harness &amp; Local Mechanistic Interpretability Lab</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 White Paper: From Glass Box to Scalpel (v10.0.0)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/cortex_glass_box_to_scalpel.tex">arXiv LaTeX Preprint</a> &nbsp;&middot;&nbsp;
-  <a href="evidence/FROM_GLASS_BOX_TO_SCALPEL_v10.md">Markdown Paper</a>
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 Web White Paper (v11.0.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Subspace_Circuit_Duality_v11.pdf"><strong>📕 Official White Paper PDF</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/subspace_circuit_duality_v11.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v10.0.0%20Open%20Standard-2ecae8?style=for-the-badge" alt="Version v10.0.0" />
-  <img src="https://img.shields.io/badge/LRCP%20KL%20Shield-4.93x%20Lower%20%C2%B7%20PASS-3cd48a?style=for-the-badge" alt="LRCP KL Shield PASS" />
-  <img src="https://img.shields.io/badge/Dark%20Memory%20Llama%E2%86%92Qwen-64.3%25%20%2818%2F28%29%20PASS-2563eb?style=for-the-badge" alt="Cross-Family Dark Memory PASS" />
-  <img src="https://img.shields.io/badge/Forgetting%20Law-211.5x%20Subspace%20Amp-d96b27?style=for-the-badge" alt="211.5x Subspace Amplification" />
-  <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--SA%204.0-6b7c93?style=for-the-badge" alt="License" />
+  <img src="https://img.shields.io/badge/version-v11.0.0%20Subspace--Circuit%20Duality-2ecae8?style=for-the-badge" alt="Version v11.0.0" />
+  <img src="https://img.shields.io/badge/Continual%20LRCP-17.35x%20KL%20%E2%86%93%20%C2%B7%20105.2%25%20Plasticity-3cd48a?style=for-the-badge" alt="Continual LRCP PASS" />
+  <img src="https://img.shields.io/badge/Rank--Capacity-95.65%25%E2%86%9297.85%25%20Free%20PASS-2563eb?style=for-the-badge" alt="Rank-Capacity PASS" />
+  <img src="https://img.shields.io/badge/Dark%20Memory%20Llama%E2%86%92Qwen-64.3%25%20%2818%2F28%29%20PASS-d96b27?style=for-the-badge" alt="Cross-Family Dark Memory PASS" />
 </p>
 
 ---
@@ -40,6 +39,22 @@
 | **2. 4D Thought-Cinema (`▶ 4D Cinema`)** | Click **`▶ 4D Cinema`** in the 3D dock to play 12 cumulative token-prefix frames × 40 real Qwen4 layers (`480` verified tensors) for `"37 x 19 = 703"`. | Watch Qwen4's `C1` arithmetic energy surge specifically at `" ="` (`138.6 → 179.8`), drop right after `" 703"`, and re-surge on partial products (`170.5`, `178.0`) as the floating 3D Logit Lens updates live. |
 | **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
 | **4. Probing Lab &amp; Custom `Capture 40L`** | Open **`Probing Lab`** or click **`Capture 40L`** on your own prompt. | Explore the **Cross-Architecture Rosetta Stone** (`Qwen4 ↔ Qwen3.6`, `N=120`), **`L25 → L39` Cross-Channel Handoff**, **Out-of-Fold Calibration Steering**, or hot-load 40 real `float32` layers for any custom prompt. |
+
+---
+
+## `v11.0.0` — Flagship Theory White Paper (PDF + arXiv LaTeX): *Subspace-Circuit Duality &amp; Dual-Space Control*
+
+> **📕 Download Official White Paper PDF:** [paper/CORTEX_Subspace_Circuit_Duality_v11.pdf](paper/CORTEX_Subspace_Circuit_Duality_v11.pdf) (also live on [GitHub Pages PDF](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/assets/CORTEX_Subspace_Circuit_Duality_v11.pdf)) · **arXiv LaTeX Source:** [paper/subspace_circuit_duality_v11.tex](paper/subspace_circuit_duality_v11.tex)  
+> **Receipt:** [theory_predictions_v11.json](data/theory_predictions_v11.json) (`SHA-256: 695d0686...`) · **CPU Verifier:** `cortex verify` (`scripts/verify_cortex_v11.py`)
+
+Testing three falsifiable predictions of our unified geometric theory across `Qwen2.5-0.5B` (`d=896`), `Qwen2.5-1.5B` (`d=1536`), and cross-family `SmolLM2-1.7B` [Llama, `d=2048`]:
+- **Prediction 1 — Rank-Capacity Scaling Law (`PASS`):** Ambient width grows `+129%` (`896 → 1536 → 2048`), yet factual 95%-variance rank `k_95` grows by only **5 dimensions (`39 → 43 → 44`, `PR 14.2 → 20.3`)**, expanding free orthogonal capacity monotonically from **`95.65% → 97.20% → 97.85%`**.
+- **Prediction 3 — Continual-Learning Saturation &amp; Super-Plasticity (`PASS`):** Sweeping protected LRCP rank `k = 0 → 512` in `d=896` slashes unrelated forgetting **`17.35×` at `k=384`** while *improving* unseen target generalization to **`105.2%` plasticity** (and still retaining **`104.7%` plasticity** with `57.1%` of ambient dimensions locked!).
+- **Prediction 2 — Zero-Shot Algebraic Weight Conjugation (`HOLD` — Confirms Proposition 3):** Conjugating a style/calibration rank-4 operator `(T·B)(A·T⁺)` through a factual-only rank-64 Procrustes projector attenuates `~600×` (`ΔM = -0.0039` vs. `+2.3773` native oracle), confirming that Procrustes transport succeeds **if and only if** the transported object overlaps the anchor basis `span(P_x)`.
+
+<p align="center">
+  <img src="docs/assets/theory_predictions_v11.svg" alt="CORTEX v11.0 Experimental Tests of Subspace-Circuit Duality" width="96%" />
+</p>
 
 ---
 
