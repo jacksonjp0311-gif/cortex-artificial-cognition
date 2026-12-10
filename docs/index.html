@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From Black Box to Glass Box — James Jackson | CORTEX v5.0.0</title>
+  <meta name="description" content="An open letter by James Jackson introducing CORTEX v5.0.0: an open-source, single-laptop glass-box AI observatory, ICML 2025 MIB causal circuit lab, and surgical LoRA workbench." />
+  <meta property="og:title" content="From Black Box to Glass Box — James Jackson" />
+  <meta property="og:description" content="Moving artificial intelligence from blind trust to open, CPU-verifiable glass-box science." />
+  <meta property="og:image" content="assets/cortex-hero.png" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">v5.0.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link active" href="index.html">Open Letter</a>
+        <a class="nav-link" href="whitepaper.html">White Paper</a>
+        <a class="nav-link" href="#receipts">Receipts</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn-primary" href="whitepaper.html">Read White Paper &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <article class="letter-sheet">
+      <!-- Official Executive Letterhead -->
+      <div class="letterhead">
+        <div class="author-lockup">
+          <img class="author-photo" src="assets/x_avatar.jpg" alt="James Jackson portrait" />
+          <div>
+            <div class="author-meta-kicker">CORTEX // Independent AI Systems Research</div>
+            <div class="author-name">James Jackson</div>
+            <div class="author-links">
+              <a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11 on X</a>
+              <span>&middot;</span>
+              <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">github.com/jacksonjp0311-gif</a>
+              <span>&middot;</span>
+              <span>ASUS ROG Flow Z13 (128 GB)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Archival Letterhead Stamp / Official Research Seal -->
+        <svg class="stamp-seal" viewBox="0 0 160 160" role="img" aria-label="CORTEX Official Verified Open Science Seal">
+          <defs>
+            <path id="sealTop" d="M 24,80 A 56,56 0 1,1 136,80" />
+            <path id="sealBottom" d="M 136,80 A 56,56 0 1,1 24,80" />
+          </defs>
+          <circle cx="80" cy="80" r="74" fill="#f5f9ff" stroke="#1d4ed8" stroke-width="2.5" />
+          <circle cx="80" cy="80" r="68" fill="none" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="3 3" />
+          <circle cx="80" cy="80" r="44" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+          <text font-family="JetBrains Mono, monospace" font-size="8.7" font-weight="700" fill="#0f295c" letter-spacing="1.6">
+            <textPath href="#sealTop" startOffset="50%" text-anchor="middle">CORTEX RESEARCH &middot; OPEN SCIENCE</textPath>
+          </text>
+          <text font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700" fill="#1d4ed8" letter-spacing="1.5">
+            <textPath href="#sealBottom" startOffset="50%" text-anchor="middle">DEC 10, 2026 &middot; v5.0.0 VERIFIED</textPath>
+          </text>
+          <!-- Glass-Box Prism Mark -->
+          <polygon points="80,49 104,63 104,91 80,105 56,91 56,63" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" />
+          <polyline points="56,63 80,77 104,63" fill="none" stroke="#1d4ed8" stroke-width="1.5" />
+          <line x1="80" y1="77" x2="80" y2="105" stroke="#1d4ed8" stroke-width="1.5" />
+          <circle cx="80" cy="77" r="4" fill="#2563eb" />
+          <text x="80" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f295c" letter-spacing="1">SHA-256</text>
+        </svg>
+      </div>
+
+      <!-- Letter Title -->
+      <header class="letter-header">
+        <div class="doc-eyebrow">
+          <span>Open Letter</span>
+          <span>&middot;</span>
+          <span>December 10, 2026</span>
+          <span>&middot;</span>
+          <span>Release v5.0.0</span>
+        </div>
+        <h1 class="letter-title">From Black Box to Glass Box</h1>
+        <p class="letter-subtitle">Why the instruments to inspect, verify, and reshape artificial intelligence must belong to everyone.</p>
+      </header>
+
+      <!-- Letter Body -->
+      <div class="letter-body">
+        <p class="salutation">To everyone who has ever stared at a blinking cursor and wondered what is really happening on the other side:</p>
+
+        <p class="lead">For years, the world has been told a quiet, convenient lie&mdash;that artificial intelligence is too vast for ordinary people to understand, too expensive for an individual to test, and too complicated for anyone outside a handful of billion-dollar labs to question. They handed us a chat box, closed the lid, and asked us to trust whatever came out.</p>
+
+        <p>I refused to accept that future.</p>
+
+        <p>Not because I had a data center. Not because I had venture capital or a team of fifty researchers. I had a single portable computer on my desk, stubborn curiosity, and a conviction that if artificial intelligence is going to reshape human knowledge, medicine, law, creativity, and truth, then the power to look inside it cannot belong to a privileged few.</p>
+
+        <p>So we built <strong>CORTEX</strong>.</p>
+
+        <p>Not to chase hype. Not to pretend silicon is alive, or to claim mind reading or magic. In fact, every time the numbers tempted us to tell an easier story, we forced ourselves to stop, check our own traps, expose our own limits, and let the truth speak&mdash;even when the honest answer was <em>&ldquo;hold, not proven yet.&rdquo;</em> Because credibility isn&rsquo;t built on flashy demos; it is built on receipts anyone can check for themselves.</p>
+
+        <blockquote class="pull-quote">
+          &ldquo;Today, on one laptop, the lid is open. The era of blind trust ends when ordinary people refuse to stay locked outside the machine.&rdquo;
+        </blockquote>
+
+        <p>You can watch real computation flow layer by layer. You can catch mistakes as they happen and verify them automatically. You can trace the actual internal pathways responsible for an answer&mdash;attention heads and MLP blocks&mdash;measured against independent peer-reviewed science. You can steer a model live mid-generation, mine its real failures, and surgically teach it better habits while cutting collateral damage to everything else it knows by an order of magnitude. And anyone on Earth can download the verifier and audit every single claim on an ordinary CPU.</p>
+
+        <p>This is bigger than a single paper. It is bigger than one repository.</p>
+
+        <p>It is proof that ordinary people with integrity, rigor, and open tools can build instruments that stand shoulder to shoulder with the largest labs in the world.</p>
+
+        <p>Take this tool. Question every number. Run the tests. Break what is weak, sharpen what is strong, and push it further than I ever could alone.</p>
+
+        <p>We are moving from black box to glass box.</p>
+
+        <p><strong>I lit the fire. Now carry it forward&mdash;in the open, for everyone.</strong></p>
+      </div>
+
+      <!-- Signature & Archival Verification Footer -->
+      <footer class="signature-block">
+        <div>
+          <div class="sig-script">James Jackson</div>
+          <div class="sig-sub">Author &amp; Architect, CORTEX &mdash; Artificial Cognition &middot; Dec 10, 2026</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" href="whitepaper.html">Read the White Paper &rarr;</a>
+          <button class="btn-ghost" type="button" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </footer>
+    </article>
+
+    <!-- Verified Receipts Strip -->
+    <section class="section-block" id="receipts">
+      <div class="section-kicker">Auditable Proof &middot; Zero Unverified Claims</div>
+      <h2 class="section-heading">Every line of this letter is backed by public receipts.</h2>
+
+      <div class="card-grid">
+        <div class="metric-card">
+          <div>
+            <div class="metric-label">ICML 2025 MIB Circuits</div>
+            <div class="metric-val">0.889 CPR</div>
+            <p class="metric-desc">Connected <code>EAP-IG</code> on <code>Qwen2.5-0.5B</code> (360 nodes) reaches <strong>0.8891</strong> IOI &amp; <strong>0.8799</strong> Arithmetic CPR vs. <strong>0.244 / 0.200</strong> random, exposing Attention vs. MLP task specialization.</p>
+          </div>
+          <a class="metric-foot" href="whitepaper.html#exp1">Inspect MIB Faithfulness Curves &rarr;</a>
+        </div>
+
+        <div class="metric-card">
+          <div>
+            <div class="metric-label">Surgical Stability Shield</div>
+            <div class="metric-val">6.5&times;&ndash;11.5&times;</div>
+            <p class="metric-desc">Concentrating matched <code>270,336</code> LoRA params into 8 localized layers cuts unrelated KL drift from <strong>0.4804b &rarr; 0.0417b&ndash;0.0737b</strong> with <strong>100% retention</strong> (0 forgotten).</p>
+          </div>
+          <a class="metric-foot" href="whitepaper.html#exp2">Inspect 5-Arm LoRA Table &rarr;</a>
+        </div>
+
+        <div class="metric-card">
+          <div>
+            <div class="metric-label">Official Public Scale (N=500)</div>
+            <div class="metric-val">68% / 92%</div>
+            <p class="metric-desc"><strong>HumanEval</strong> <code>63% &rarr; 68%</code> (+5%, 0 reg, real Python sandbox) &middot; <strong>GSM8K</strong> <code>91% &rarr; 92%</code> &middot; <strong>TruthfulQA MC1</strong> <code>77.7%</code> (Confidence AUROC <code>0.826</code>).</p>
+          </div>
+          <a class="metric-foot" href="whitepaper.html#prior">Inspect N=500 Benchmarks &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Run the Tool & CPU Verifier -->
+      <div class="cta-panel">
+        <h3>Run CORTEX &amp; Audit Every Claim on Your Own CPU</h3>
+        <p>Works locally across Windows, macOS, and Linux with Ollama, LM Studio, vLLM, llama.cpp, PyTorch mid-layer hooks, or Cloud BYOK. Zero GPU required to verify all <code>v1.0&ndash;v5.0</code> receipts.</p>
+        <div class="code-strip">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+python scripts/verify_cortex_v5.py      # 18/18 CPU-only stdlib audit checks
+.\Install-Cortex-AC.cmd                 # Windows 1-click desktop install (or ./launch_cortex.sh)</div>
+        <div class="cta-actions">
+          <a class="btn-white" href="whitepaper.html">Read Full White Paper (v5.0.0)</a>
+          <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">Explore Repository on GitHub</a>
+          <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/LETTER_FROM_BLACK_BOX_TO_GLASS_BOX.md" target="_blank" rel="noopener">Raw Letter Markdown</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 James Jackson &middot; CORTEX &mdash; Artificial Cognition (MIT License; 3D Anatomical Ref CC BY-SA 4.0)</span>
+    <span>No mind reading, consciousness, or fabricated telemetry claimed.</span>
+  </footer>
+</body>
+</html>

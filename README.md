@@ -6,7 +6,10 @@
 
 <p align="center">
   <strong>A Human-First 3D Glass-Box AI Harness &amp; Local Mechanistic Interpretability Lab</strong><br/>
-  Talk naturally to your local 35B model (or any BYOK API) while watching live token predictions, counterfactual forking paths, 3D floating Logit-Lens word emergence, and causal 4-channel knockouts in real time.
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 White Paper: From Glass Box to Scalpel (v5.0.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="LETTER_FROM_BLACK_BOX_TO_GLASS_BOX.md">Markdown Letter</a> &nbsp;&middot;&nbsp;
+  <a href="evidence/FROM_GLASS_BOX_TO_SCALPEL_v5.md">Markdown Paper</a>
 </p>
 
 <p align="center">
