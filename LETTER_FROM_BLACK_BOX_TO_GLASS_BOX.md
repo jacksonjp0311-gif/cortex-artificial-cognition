@@ -19,7 +19,7 @@ Not to chase hype. Not to pretend silicon is alive, or to claim mind reading or 
 
 Today, on one laptop, the lid is open.
 
-You can watch real computation flow layer by layer. You can catch mistakes as they happen and verify them automatically. You can trace the actual internal pathways responsible for an answer—attention heads and MLP blocks—measured against independent peer-reviewed science. You can steer a model live mid-thought, mine its real failures, and surgically teach it better habits while cutting collateral damage to everything else it knows by an order of magnitude. And anyone on Earth can download the verifier and audit every single claim on an ordinary CPU.
+You can watch real computation flow layer by layer. You can catch mistakes as they happen and verify them automatically. You can trace the actual internal pathways responsible for an answer—attention heads and MLP blocks—measured against independent peer-reviewed science. You can steer a model live mid-generation, mine its real failures, and surgically teach it better habits while cutting collateral damage to everything else it knows by an order of magnitude. And anyone on Earth can download the verifier and audit every single claim on an ordinary CPU.
 
 This is bigger than a single paper. It is bigger than one repository.
 
