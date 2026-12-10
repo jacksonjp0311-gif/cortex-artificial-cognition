@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v2.2.0 · Calm Human-Guided Forge</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=2.2.0" />
-  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=2.2.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=2.2.0" />
+  <title>CORTEX — Artificial Cognition v2.2.1 · Calm Human-Guided Forge</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=2.2.1" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=2.2.1" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=2.2.1" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
@@ -831,10 +831,34 @@
 
         <!-- STAGE C: QWEN4-35B GGUF v3 CONTROL VECTOR STEERING -->
         <div class="forge-stage-pane" id="forge-stage-cvec">
-          <div class="panel-header" style="margin-bottom:0;">
-            <span class="panel-title">Qwen4-35B Steering Forge · 39-Layer Binary GGUF v3 Vectors</span>
+          <div class="panel-header" style="margin-bottom:0;flex-wrap:wrap;gap:8px;">
+            <span class="panel-title">Qwen4-35B Activation Steering (No Retraining · 39-Layer GGUF v3)</span>
             <button class="btn primary" id="recompile-cvec-btn" type="button" style="padding:7px 14px;">⚡ Recompile 3 GGUF Vectors</button>
           </div>
+
+          <div class="trace-box" style="margin-top:0;">
+            <strong>What is Qwen4 Steering?</strong> Instead of retraining Qwen4's 35B weights, we subtract two brain states (e.g. <em>Calibration − Factual</em> across 4,800 captures) to extract a steering vector. Adding that vector at inference time nudges Qwen4's behavior without touching its weights.
+          </div>
+
+          <!-- INTERACTIVE STEERING STRENGTH DIAL (VERIFIED HELD-OUT SWEEP) -->
+          <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(6,10,18,0.82);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="panel-title" style="font-size:11px;">Interactive Calibration Steering Strength (α · Held-Out Qwen4 Readout)</span>
+              <div class="forge-layer-pills" id="cvec-alpha-pills">
+                <button class="forge-layer-pill" data-alpha="-1.0" type="button">α = -1.0</button>
+                <button class="forge-layer-pill" data-alpha="0.5" type="button">α = +0.5</button>
+                <button class="forge-layer-pill" data-alpha="1.0" type="button">α = +1.0</button>
+                <button class="forge-layer-pill active" data-alpha="2.0" type="button">α = +2.0 (Strong)</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="cvec-steering-preview-table">
+                <thead><tr><th>Qwen4 Lane</th><th>Top-1 Word Flip %</th><th>KL Shift (bits)</th><th>Uncertainty Δ (bits)</th><th>Steering Role</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
           <div id="forge-cvec-list">Loading compiled GGUF v3 control vectors...</div>
         </div>
       </div>
@@ -878,7 +902,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=2.2.0"></script>
-  <script src="js/cortex-ac.js?v=2.2.0"></script>
+  <script src="js/cortex-brain-panel.js?v=2.2.1"></script>
+  <script src="js/cortex-ac.js?v=2.2.1"></script>
 </body>
 </html>

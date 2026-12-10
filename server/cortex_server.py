@@ -148,6 +148,21 @@ def start_lora_forge_job() -> dict[str, Any]:
         return dict(_LORA_JOB)
 
 
+def _normalize_target_model(raw: str) -> str | None:
+    s = str(raw or "").strip().lower().replace("-", "_").replace(" ", "_")
+    if s in ("mod_add", "char_count", "qwen25_05b_lora", "qwen4_35b_cvec"):
+        return s
+    if any(k in s for k in ("qwen4", "35b", "steer", "cvec", "control_vector")):
+        return "qwen4_35b_cvec"
+    if any(k in s for k in ("qwen2", "lora", "0.5b", "05b", "peft")):
+        return "qwen25_05b_lora"
+    if any(k in s for k in ("char", "letter", "count", "strawberry")):
+        return "char_count"
+    if any(k in s for k in ("mod", "clock", "math", "grok")):
+        return "mod_add"
+    return None
+
+
 def handle_forge_copilot(req: dict[str, Any]) -> dict[str, Any]:
     """
     Human-Guided Neural Forge Co-Pilot:
@@ -158,7 +173,7 @@ def handle_forge_copilot(req: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(user_messages, list) or not user_messages:
         raise ValueError("messages must be a non-empty list")
 
-    target_model = str(req.get("target_model", "mod_add"))
+    target_model = _normalize_target_model(str(req.get("target_model", "mod_add"))) or "mod_add"
     forge_st = get_forge_manager().status()
     lat = forge_st.get("latest") or {}
     cfg = forge_st.get("config") or {}
@@ -182,25 +197,32 @@ def handle_forge_copilot(req: dict[str, Any]) -> dict[str, Any]:
             pass
 
     system_brief = (
-        "You are the CORTEX Neural Forge Co-Pilot helping a human train and perturb AI models interactively.\n"
+        "You are the CORTEX Neural Forge Co-Pilot helping a human explore, perturb, steer, and train AI models.\n"
+        "THE 4 MODES IN THIS APP (NEVER CONFUSE THEM):\n"
+        "  1. 'mod_add' (1. Clock-Math AI) & 2. 'char_count' (2. Letter-Counter AI): Instant 4-layer baby AIs trained live with AdamW. "
+        "ONLY these two have training sliders (channel_dropout, noise_sigma, weight_decay, pivot_weighted, target_layers) and 'patch_sweep'.\n"
+        "  3. 'qwen25_05b_lora' (3. Real Qwen2.5-0.5B LoRA): Real 494M LLM fine-tuned locally with PyTorch PEFT LoRA. Action: 'run_lora_forge' (NO sliders!).\n"
+        "  4. 'qwen4_35b_cvec' (4. Qwen4-35B Steering): NOT weight training! It extracts 39-layer binary GGUF v3 Control Vectors "
+        "(calibration_vs_factual, arithmetic_vs_creative, code_vs_syntactic) from 4,800 verified Qwen4 tensors to steer Qwen4's activations "
+        "at inference time WITHOUT modifying weights, plus lets the user dial steering strength alpha (-1.0 to +2.0) to inspect C0-C3 flip/KL impact. "
+        "Valid action: 'compile_control_vectors' (NEVER emit 'configure_and_train' for qwen4_35b_cvec!).\n"
+        "LIVE TELEMETRY RIGHT NOW:\n"
+        f"  - Active screen tab: {target_model}\n"
+        f"  - Baby-Net state: task={cfg.get('task')} | step={forge_st.get('step')} | flashcards={round(float(lat.get('train_acc', 0)) * 100, 1)}% | unseen_exam={round(float(lat.get('val_acc', 0)) * 100, 1)}%\n"
+        f"  - Baby-Net layers: {layer_summary}\n"
+        f"  - Real LLM LoRA result: {lora_summary}\n"
         "RULES:\n"
-        "1. Speak in warm, crystal-clear, plain English (no dense math jargon). Keep replies concise (3-6 sentences).\n"
-        "2. Ground every explanation in this LIVE telemetry snapshot:\n"
-        f"   - Selected target model: {target_model}\n"
-        f"   - Live Baby-Net task: {cfg.get('task')} | Step: {forge_st.get('step')}\n"
-        f"   - Practice flashcards score (Train): {round(float(lat.get('train_acc', 0)) * 100, 1)}% | Unseen exam score (Val): {round(float(lat.get('val_acc', 0)) * 100, 1)}% (guessing=7.7%)\n"
-        f"   - Active perturbations: channel_dropout={cfg.get('channel_dropout')}, noise_sigma={cfg.get('noise_sigma')}, weight_decay={cfg.get('weight_decay')}, pivot_weighted={cfg.get('pivot_weighted')}, trainable_layers={cfg.get('target_layers')}\n"
-        f"   - Inside the 4 layers: {layer_summary}\n"
-        f"   - Latest Real LLM LoRA run: {lora_summary}\n"
-        "3. If the human asks you to change settings, switch models, train steps, stress-test/patch, or run LoRA training, "
-        "append ONE fenced block at the very end using this exact format:\n"
+        "1. Speak in warm, crystal-clear, plain English (3-5 short sentences). Never invent UI buttons or sliders that don't exist on the active tab.\n"
+        "2. When the user wants to switch tabs, train, stress-test, or compile vectors, append ONE fenced JSON block at the very end:\n"
         "```cortex-action\n"
-        '{"actions":[{"type":"configure_and_train","steps":50,"channel_dropout":0.2,"noise_sigma":0.05,"pivot_weighted":true,"target_layers":[0,1,2,3]}]}\n'
+        '{"actions":[{"type":"select_model","target_model":"qwen4_35b_cvec"}]}\n'
         "```\n"
-        "Valid action types: 'select_model' (target_model: mod_add|char_count|qwen25_05b_lora|qwen4_35b_cvec), "
-        "'configure_and_train' (optional: steps, channel_dropout, noise_sigma, weight_decay, pivot_weighted, target_layers), "
-        "'patch_sweep' (mode: zero|noise), 'reset', 'run_lora_forge', 'compile_control_vectors'.\n"
-        "Only emit a cortex-action block when the user asks to perform/change/train/test something."
+        "Valid actions ONLY: "
+        "'select_model' (target_model MUST be exact: mod_add | char_count | qwen25_05b_lora | qwen4_35b_cvec), "
+        "'configure_and_train' (ONLY for mod_add/char_count: steps, channel_dropout, noise_sigma, weight_decay, pivot_weighted, target_layers), "
+        "'patch_sweep' (ONLY for mod_add/char_count), 'reset' (ONLY for mod_add/char_count), "
+        "'run_lora_forge' (for qwen25_05b_lora), 'compile_control_vectors' (for qwen4_35b_cvec).\n"
+        "Do NOT say 'Here is the action:' unless you actually output the ```cortex-action``` block."
     )
 
     merged_msgs = [{"role": "system", "content": system_brief}] + user_messages[-8:]
@@ -210,13 +232,13 @@ def handle_forge_copilot(req: dict[str, Any]) -> dict[str, Any]:
         "model": req.get("model", ""),
         "base_url": req.get("base_url", ""),
         "messages": merged_msgs,
-        "max_tokens": 260,
-        "temperature": 0.25,
+        "max_tokens": 340,
+        "temperature": 0.2,
     }
     res = handle_harness_chat(chat_req)
     raw_reply = str(res.get("reply", "")).strip()
 
-    # Extract optional fenced cortex-action JSON block cleanly
+    # Extract & sanitize optional fenced cortex-action JSON block
     proposed_actions: list[dict[str, Any]] = []
     clean_reply = raw_reply
     m = re.search(r"```(?:cortex-action|json)\s*(\{.*?\})\s*```", raw_reply, re.DOTALL | re.IGNORECASE)
@@ -224,16 +246,30 @@ def handle_forge_copilot(req: dict[str, Any]) -> dict[str, Any]:
         try:
             parsed = json.loads(m.group(1))
             acts = parsed.get("actions") if isinstance(parsed, dict) else None
-            if isinstance(acts, list):
-                proposed_actions = [a for a in acts if isinstance(a, dict) and "type" in a][:4]
-            elif isinstance(parsed, dict) and "type" in parsed:
-                proposed_actions = [parsed]
+            raw_acts = acts if isinstance(acts, list) else ([parsed] if isinstance(parsed, dict) and "type" in parsed else [])
+            for a in raw_acts[:4]:
+                if not isinstance(a, dict) or not a.get("type"):
+                    continue
+                atype = str(a["type"]).strip().lower()
+                if atype == "select_model":
+                    norm_t = _normalize_target_model(str(a.get("target_model", "")))
+                    if norm_t:
+                        proposed_actions.append({"type": "select_model", "target_model": norm_t})
+                elif atype in ("configure_and_train", "patch_sweep", "reset"):
+                    # Only valid on baby circuits; never emit bogus slider actions on Qwen4 Steering or LoRA
+                    if target_model in ("mod_add", "char_count"):
+                        proposed_actions.append(a)
+                elif atype in ("run_lora_forge", "compile_control_vectors"):
+                    proposed_actions.append({"type": atype})
             clean_reply = (raw_reply[: m.start()] + raw_reply[m.end() :]).strip()
         except Exception:
             pass
 
+    if not proposed_actions:
+        clean_reply = re.sub(r"\s*Here(?:'s| is) the action[^:\n]*:\s*$", "", clean_reply, flags=re.IGNORECASE).strip()
+
     return {
-        "schema_version": "cortex.forge_copilot.v2.1.0",
+        "schema_version": "cortex.forge_copilot.v2.2.1",
         "provider": res.get("provider"),
         "model": res.get("model"),
         "reply": clean_reply or raw_reply,
@@ -1320,7 +1356,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "2.2.0",
+                    "version": "2.2.1",
                     "edition": "Calm Human-Guided Neural Forge",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
