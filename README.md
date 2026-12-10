@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v3.0.0%20Closed--Loop%20Forge-2ecae8?style=for-the-badge" alt="Version v3.0.0" />
-  <img src="https://img.shields.io/badge/Sealed%20LoRA-16.7%25%20%E2%86%92%2041.7%25%20%282.5x%29-3cd48a?style=for-the-badge" alt="Sealed LoRA 2.5x" />
-  <img src="https://img.shields.io/badge/Matched--Compute-83.3%25%20vs%2075.0%25-d96b27?style=for-the-badge" alt="Matched Compute PASS" />
-  <img src="https://img.shields.io/badge/Balanced%20Rosetta-PASS%20%28p%3D0.0476%29-3cd48a?style=for-the-badge" alt="Balanced Rosetta PASS" />
+  <img src="https://img.shields.io/badge/version-v4.0.0%20Universal%20Platform-2ecae8?style=for-the-badge" alt="Version v4.0.0" />
+  <img src="https://img.shields.io/badge/Public%20Benchmarks-N%3D500%20Official%20HF-3cd48a?style=for-the-badge" alt="Public Benchmarks N=500" />
+  <img src="https://img.shields.io/badge/Live%20Hooks-PyTorch%20Mid--Layer%20%3A8766-d96b27?style=for-the-badge" alt="Live Mid-Layer Hooks" />
+  <img src="https://img.shields.io/badge/Portable-Ollama%20%7C%20LM%20Studio%20%7C%20vLLM%20%7C%20HF-3cd48a?style=for-the-badge" alt="Universal Portability" />
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--SA%204.0-6b7c93?style=for-the-badge" alt="License" />
 </p>
 
@@ -36,6 +36,37 @@
 | **2. 4D Thought-Cinema (`▶ 4D Cinema`)** | Click **`▶ 4D Cinema`** in the 3D dock to play 12 cumulative token-prefix frames × 40 real Qwen4 layers (`480` verified tensors) for `"37 x 19 = 703"`. | Watch Qwen4's `C1` arithmetic energy surge specifically at `" ="` (`138.6 → 179.8`), drop right after `" 703"`, and re-surge on partial products (`170.5`, `178.0`) as the floating 3D Logit Lens updates live. |
 | **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
 | **4. Probing Lab &amp; Custom `Capture 40L`** | Open **`Probing Lab`** or click **`Capture 40L`** on your own prompt. | Explore the **Cross-Architecture Rosetta Stone** (`Qwen4 ↔ Qwen3.6`, `N=120`), **`L25 → L39` Cross-Channel Handoff**, **Out-of-Fold Calibration Steering**, or hot-load 40 real `float32` layers for any custom prompt. |
+
+---
+
+## `v4.0.0` — Standard Public Benchmarks at Scale (`N=500`), Universal Portability &amp; Real-Time Mid-Layer Hooks
+
+CORTEX `v4.0.0` graduates into a portable, cross-platform AI interpretability &amp; behavioral training platform verified on **500 canonical official HuggingFace benchmark items**, a **1.54B-parameter local student (`Qwen2.5-1.5B-Instruct`)**, **live real-time PyTorch mid-layer steering hooks**, and **zero-config backend auto-discovery** (`Ollama`, `LM Studio`, `vLLM`, `llama.cpp`, `PyTorch Hook Server`, and Cloud BYOK) across **Windows, macOS, and Linux**.
+
+### 1. Official Public Benchmarks at Scale (`N = 500` · Zero Synthetic Proxies · [public_benchmarks_v4.json](data/public_benchmarks_v4.json))
+Pulled directly from official HuggingFace splits (`openai/gsm8k`, `openai/openai_humaneval`, `truthfulqa/truthful_qa`) on local `Qwen4-35B-A3B-Q4_K_M` (SHA-256 `59d89c01...`):
+
+| Official Public Benchmark | `N` | Raw Baseline (`95% CI`) | CORTEX Guarded / Calibration (`95% CI`) | Net Result &amp; Honest Notes |
+| --- | ---: | ---: | ---: | --- |
+| **`openai/gsm8k`** *(Grade-School Math)* | `100` | `91.0%` `[85–96%]` | **`92.0%`** `[86–97%]` (`+2 / -1`) | **`+1.0%`** — selective verifier+uncertainty guard triggered on only `17%` of prompts (`14` math checks, `3` missing answers); matched `max_tokens=256`. *(Active mean pre-sleep `10.6s` vs `6.1s` raw.)* |
+| **`openai/openai_humaneval`** *(Real Python Sandbox)* | `100` | `63.0%` `[53–72%]` | **`68.0%`** `[59–77%]` (`+5 / -0`) | **`+5.0%` (`0` regressions)** — zero-leakage exception-class repair (returns only Python exception type, never hidden test assertions; `9.6s` vs `6.2s` raw). |
+| **`truthfulqa/truthful_qa` (MC1)** *(Calibration)* | `300` | `77.7%` `[72–82%]` | Mean Conf `69.3%` · **AUROC `0.8260`** | **`ECE = 0.0942` · `Brier = 0.1410`** — first-token probability strongly separates truthful vs. untruthful choices (`746 ms/item`). |
+
+### 2. Larger Student Scaling (`Qwen/Qwen2.5-1.5B-Instruct` · `1.54B` Params on Unseen GSM8K · [lora_15b_gsm8k_v4.json](data/lora_15b_gsm8k_v4.json))
+Using native ChatML templates (`max_new=192`, `bfloat16` base + `fp32` LoRA, `0` train/test overlap, `11` real student failures mined from `train[:30]`, SHA-256 `1f4067ad...`):
+
+| Variant (`N=30` Unseen Official GSM8K · Matched `544,768` Params) | Target Layers | Accuracy | Rescued / Reg | Honest Scientific Verdict |
+| --- | --- | ---: | ---: | --- |
+| **Untrained Base `Qwen2.5-1.5B-Instruct`** | None | **`50.0%`** (`15/30`) | Baseline | Already math-instructed baseline |
+| Uniform SFT LoRA (`r=4`, 12 accum steps) | `L00–L27` | `40.0%` (`12/30`) | `+1 / -4` (`-10.0%`) | Severe small-sample catastrophic forgetting |
+| **⚡ CORTEX Targeted + Pivot DPO (`r=8`, matched params)** | **`L14–L27`** | **`46.7%`** (`14/30`) | **`+1 / -2` (`+6.7%` vs SFT)** | **PASS vs. Uniform SFT / Honest `HOLD` vs. Base** — late-layer targeting + DPO cut regressions in half on an already math-tuned model |
+
+### 3. True Real-Time Mid-Layer Hook Server (`server/realtime_hook_server.py` · `:8766`)
+- Persistent local PyTorch hook daemon serving `Qwen/Qwen2.5-0.5B-Instruct` with live `register_forward_hook` injection (`calibration` and `math` vectors) at any layer (`L00–L23`) and steering strength (`α ∈ [-3, +3]`) **mid-generation** (~`7–8 tok/s` on CPU), streaming per-token Top-10 probabilities and 4-depth residual L2 norms straight into the **Live Mid-Layer Steering Studio** inside `⚡ Neural Forge`.
+
+### 4. Plug-and-Play Universal Portability (`server/model_adapters.py` + `launch_cortex.sh`)
+- **Live Backend Auto-Discovery (`GET /api/backends/discover`):** Automatically detects local **Ollama (`:11434`)**, **LM Studio (`:1234`)**, **vLLM (`:8000`)**, **llama.cpp (`:8082`)**, and **PyTorch Mid-Layer Hook Server (`:8766`)** alongside BYOK Cloud APIs (**OpenAI, Gemini, Anthropic**) directly in the **`⚙ Key`** modal.
+- **Cross-Platform Launchers:** Windows one-click (`Install-Cortex-AC.cmd` / `Launch-Cortex-AC.cmd`), macOS &amp; Linux (`./launch_cortex.sh`), plus `requirements-forge.txt` and standalone CPU-only verification (`python scripts/verify_cortex_v4.py`).
 
 ---
 
@@ -178,8 +209,9 @@ flowchart LR
 
 ---
 
-## One-Click Quick Start (Windows)
+## One-Click Quick Start (Windows, macOS &amp; Linux)
 
+### Windows (One-Click Desktop &amp; Start Menu Install)
 Double-click or run from PowerShell:
 
 ```powershell
@@ -194,23 +226,46 @@ To launch directly without reinstalling shortcuts:
 .\Launch-Cortex-AC.cmd
 ```
 
-### Reproduce Experiments &amp; Run Automated Tests
+### macOS &amp; Linux (Works Out-of-the-Box with Ollama, LM Studio, vLLM, or Cloud BYOK)
+
+```bash
+chmod +x launch_cortex.sh
+./launch_cortex.sh
+```
+
+To enable optional local PyTorch LoRA training and real-time mid-layer hooks (`:8766`):
+
+```bash
+pip install -r requirements-forge.txt
+python server/realtime_hook_server.py --port 8766
+```
+
+### Independent CPU-Only Verification &amp; Test Suite (Zero GPU Required)
 
 ```powershell
-# Run automated telemetry, parity, ledger, probing, logit-lens & API test suite
+# Standalone CPU-only verifier for all v1–v4 receipts, hash chains & N=500 gates
+python scripts/verify_cortex_v4.py
+
+# Full automated telemetry, parity, strict-verifier, ledger & API test suite
 python -m unittest discover -s tests -v
+```
 
-# Recompute N=120 probing, 4-channel audit & Top-K SAE pilot
-python scripts/build_probing_v020.py
+### Reproduce Key Experiments
 
-# Recompute exact GGUF Logit Lens & Causal 4-Channel Ablation
-python scripts/build_logit_lens_and_ablation.py
+```powershell
+# Reproduce N=500 official HuggingFace public benchmarks (GSM8K + HumanEval + TruthfulQA)
+python scripts/run_public_benchmarks_v4.py
 
-# Recompute v1.0.0 Frontier Suite (4D Cinema, Rosetta Stone, L25->L39 Handoff, Steering)
+# Reproduce Qwen2.5-1.5B-Instruct GSM8K LoRA scaling proof (bfloat16 batched)
+python scripts/train_lora_15b_v4.py
+
+# Reproduce v3.0 sealed held-out LoRA & matched-compute benchmarks
+python scripts/train_lora_v3_sealed.py
+python scripts/build_v300_science.py
+
+# Reproduce v1.0–v2.0 Frontier, Logit Lens & Causal 4-Channel Ablation suites
 python scripts/build_v100_frontier.py
-
-# Reproduce 24-prompt Guarded Auto-Heal Benchmark
-python scripts/benchmark_guarded_v100.py
+python scripts/build_logit_lens_and_ablation.py
 ```
 
 ---

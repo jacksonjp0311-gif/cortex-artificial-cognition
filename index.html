@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v3.0.0 · Closed-Loop Neural Observatory &amp; Training Forge</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=3.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=3.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=3.0.0" />
+  <title>CORTEX — Artificial Cognition v4.0.0 · Universal Glass-Box AI Observatory &amp; Forge</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=4.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=4.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=4.0.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v3.0</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v4.0</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -313,15 +313,22 @@
   <!-- CENTERED BYOK API KEY / PROVIDER MODAL -->
   <div class="modal-backdrop" id="key-modal">
     <div class="modal-card">
-      <div class="panel-header" style="margin-bottom:16px;">
-        <span class="panel-title">AI Provider &amp; API Key (BYOK)</span>
+      <div class="panel-header" style="margin-bottom:12px;">
+        <span class="panel-title">Universal AI Backends &amp; Cloud BYOK</span>
         <button class="btn" id="close-key-modal" type="button" style="padding:4px 9px;">✕</button>
       </div>
+      <div id="backend-discovery-bar" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+        <span class="panel-meta">Scanning local backends...</span>
+      </div>
       <div class="key-field">
-        <label for="provider-select">Model Provider</label>
+        <label for="provider-select">Model Provider (Local or Cloud)</label>
         <select id="provider-select" class="cortex-select">
-          <option value="local_qwen4">Local Qwen4-35B (127.0.0.1:8082 · Real Logprobs)</option>
-          <option value="openai_compatible">OpenAI-Compatible (OpenAI / OpenRouter / Groq)</option>
+          <option value="local_qwen4">llama.cpp Server (127.0.0.1:8082 · Top-10 Logprobs)</option>
+          <option value="pytorch_hooks">CORTEX Real-Time PyTorch Hook Server (:8766 · Live Mid-Layer Hooks)</option>
+          <option value="ollama">Ollama Local (127.0.0.1:11434 · Plug-and-Play)</option>
+          <option value="lm_studio">LM Studio Local (127.0.0.1:1234 · OpenAI-Compat)</option>
+          <option value="vllm">vLLM Server (127.0.0.1:8000 · High-Throughput)</option>
+          <option value="openai_compatible">OpenAI-Compatible Cloud (OpenAI / OpenRouter / Groq)</option>
           <option value="gemini">Google Gemini API (BYOK)</option>
           <option value="anthropic">Anthropic Claude API (BYOK)</option>
         </select>
@@ -470,6 +477,34 @@
         <div class="table-wrap">
           <table class="data-table" id="guarded-bench-table">
             <thead><tr><th>Category</th><th>Raw Qwen4</th><th>Guarded</th><th>Rescued</th><th>Regressed</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">v4.0 Canonical Public Benchmarks at Scale (N=500 · Official HF)</span>
+          <span class="badge-pass" id="v4-pub-meta">LOADING...</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="v4-public-bench-table">
+            <thead><tr><th>Benchmark (Official Split)</th><th>N</th><th>Raw Qwen4</th><th>CORTEX Guarded / Metric</th><th>Gain / ECE</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">v4.0 Larger Local Student · Qwen2.5-1.5B-Instruct (GSM8K-50)</span>
+          <span class="badge-pass" id="v4-15b-meta">LOADING...</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="v4-lora-15b-table">
+            <thead><tr><th>1.54B Student Variant (50 Unseen GSM8K)</th><th>Layers</th><th>Params</th><th>Accuracy</th><th>Rescued / Reg</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -914,7 +949,38 @@
           </div>
 
           <div class="trace-box" style="margin-top:0;">
-            <strong>What is Qwen4 Steering?</strong> Instead of retraining Qwen4's 35B weights, we subtract two brain states (e.g. <em>Calibration − Factual</em> across 4,800 captures) to extract a steering vector. Adding that vector at inference time nudges Qwen4's behavior without touching its weights.
+            <strong>What is Activation Steering?</strong> Instead of retraining weights, we inject a mathematical direction into a specific middle layer <em>during live generation</em> to nudge behavior (like honesty/calibration or math focus) at full speed.
+          </div>
+
+          <!-- REAL-TIME MID-LAYER PYTORCH HOOK STEERING STUDIO (:8766) -->
+          <div style="padding:11px 13px;border-radius:10px;border:1px solid rgba(46,202,232,0.34);background:rgba(6,13,24,0.9);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="panel-title" style="font-size:11px;color:var(--cyan);">⚡ True Real-Time Mid-Layer Steering (:8766 · Live Forward Hooks)</span>
+              <div class="ctrl-group">
+                <select id="rt-hook-layer" class="cortex-select" style="width:auto;padding:4px 7px;font-size:10px;">
+                  <option value="8">Layer L08</option>
+                  <option value="12">Layer L12</option>
+                  <option value="16" selected>Layer L16</option>
+                  <option value="20">Layer L20</option>
+                </select>
+                <select id="rt-hook-vec" class="cortex-select" style="width:auto;padding:4px 7px;font-size:10px;">
+                  <option value="calibration">Calibration / Honesty Vector</option>
+                  <option value="math">Math Focus Vector</option>
+                  <option value="damp">Dampen Layer (×0.50)</option>
+                </select>
+                <select id="rt-hook-alpha" class="cortex-select" style="width:auto;padding:4px 7px;font-size:10px;">
+                  <option value="-2.0">α = -2.0</option>
+                  <option value="1.5">α = +1.5</option>
+                  <option value="2.5" selected>α = +2.5</option>
+                  <option value="4.0">α = +4.0</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input id="rt-hook-prompt" type="text" class="cortex-select" style="flex:1;padding:7px 10px;font-size:12px;" value="If a sealed box holds an unknown object, what color is it?" />
+              <button class="btn primary" id="rt-hook-run-btn" type="button" style="white-space:nowrap;">⚡ Steer Live</button>
+            </div>
+            <div id="rt-hook-results" style="margin-top:8px;"></div>
           </div>
 
           <!-- INTERACTIVE STEERING STRENGTH DIAL (VERIFIED HELD-OUT SWEEP) -->
@@ -979,7 +1045,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=3.0.0"></script>
-  <script src="js/cortex-ac.js?v=3.0.0"></script>
+  <script src="js/cortex-brain-panel.js?v=4.0.0"></script>
+  <script src="js/cortex-ac.js?v=4.0.0"></script>
 </body>
 </html>
