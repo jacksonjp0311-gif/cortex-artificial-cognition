@@ -139,7 +139,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "2.0.0")
+        self.assertEqual(health["version"], "2.1.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         replay1 = self._get_json("/api/replay")
@@ -189,6 +189,12 @@ class TestCortexLocalServer(unittest.TestCase):
             lora["comparison"]["cortex_targeted_dpo"]["margin_gain"],
             lora["comparison"]["uniform_sft"]["margin_gain"],
         )
+
+        f_models = self._get_json("/api/forge/models")
+        self.assertEqual(len(f_models["models"]), 4)
+
+        lora_job = self._get_json("/api/forge/lora/job")
+        self.assertIn(lora_job["status"], ("idle", "running", "completed", "failed"))
 
         ledger = self._get_json("/api/ledger")
         self.assertTrue(ledger["_chain_valid"])

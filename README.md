@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v2.0.0%20Neural%20Forge-2ecae8?style=for-the-badge" alt="Version v2.0.0" />
+  <img src="https://img.shields.io/badge/version-v2.1.0%20Human--Guided%20Forge-2ecae8?style=for-the-badge" alt="Version v2.1.0" />
   <img src="https://img.shields.io/badge/Integrity-STRICT%20LOCK-3cd48a?style=for-the-badge" alt="Strict Integrity" />
   <img src="https://img.shields.io/badge/Dataset%20Forge-96.7%25%20%28%2B13.3%25%29-d96b27?style=for-the-badge" alt="Dataset Forge 96.7%" />
   <img src="https://img.shields.io/badge/PEFT%20LoRA-Targeted%20DPO%20%2B0.294-3cd48a?style=for-the-badge" alt="Targeted LoRA" />
@@ -39,7 +39,11 @@
 
 ---
 
-## `v2.0.0` — The Neural Forge (Observe → Perturb → Harvest → Train → Re-Verify)
+## `v2.1.0` — The Human-Guided Neural Forge (Co-Pilot + Model Selector + Live Narrator)
+
+CORTEX `v2.1.0` adds a **Human-in-the-Loop AI Training Co-Pilot** (powered by your local `Qwen4-35B` or any BYOK Cloud model—OpenAI, Gemini, Claude) right inside the **`⚡ Neural Forge`** tab alongside a **4-Model Target Selector** (`Baby Clock-Math AI`, `Baby Letter-Counter AI`, `Real Qwen2.5-0.5B PyTorch LoRA`, and `Qwen4-35B GGUF v3 Control Vectors`), an automatic **Plain-English Live Narrator**, and **3 One-Click Guided Missions**—so anyone can guide training, run mid-layer perturbations, and launch live PyTorch LoRA fine-tuning in plain English with explicit proposal approval (`Auto-Run: OFF` by default).
+
+### `v2.0.0` Core Engine (Observe → Perturb → Harvest → Train → Re-Verify)
 
 CORTEX `v2.0.0` evolves from a passive microscope into an **active neural perturbation and training laboratory** while locking strict measurement integrity:
 

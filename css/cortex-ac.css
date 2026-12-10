@@ -1714,9 +1714,174 @@ details.collapsible-panel summary::-webkit-details-marker { display: none; }
 
 .forge-grid {
   display: grid;
-  grid-template-columns: minmax(320px, 34%) minmax(0, 1fr);
+  grid-template-columns: minmax(340px, 38%) minmax(0, 1fr);
   gap: 16px;
   margin-bottom: 16px;
+}
+
+.forge-narrator-banner {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(46, 202, 232, 0.34);
+  background: linear-gradient(125deg, rgba(11, 26, 39, 0.92), rgba(14, 18, 30, 0.92) 60%, rgba(36, 19, 10, 0.72));
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.forge-narrator-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.forge-narrator-text {
+  font: 13px/1.5 var(--sans);
+  color: var(--text);
+}
+
+.forge-narrator-text strong {
+  color: var(--cyan);
+}
+
+.forge-missions-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.forge-model-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.forge-model-card {
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: rgba(9, 15, 26, 0.84);
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-fluid), border-color 0.18s ease, background 0.18s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.forge-model-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.forge-model-card.active {
+  border-color: var(--cyan);
+  background: linear-gradient(155deg, rgba(16, 44, 62, 0.82), rgba(9, 17, 29, 0.94));
+  box-shadow: 0 0 0 1px rgba(46, 202, 232, 0.25), 0 8px 22px rgba(46, 202, 232, 0.1);
+}
+
+.forge-model-name {
+  font: 12px/1.25 var(--sans);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.forge-model-meta {
+  font: 10px/1.25 var(--mono);
+  color: var(--cyan);
+}
+
+.forge-model-desc {
+  font: 11px/1.35 var(--sans);
+  color: var(--muted);
+}
+
+.forge-copilot-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 410px;
+}
+
+.forge-copilot-thread {
+  flex: 1 1 auto;
+  min-height: 210px;
+  max-height: 310px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(4, 8, 15, 0.86);
+  margin-bottom: 10px;
+}
+
+.copilot-msg {
+  padding: 9px 11px;
+  border-radius: 9px;
+  font: 12px/1.45 var(--sans);
+}
+
+.copilot-msg.user {
+  align-self: flex-end;
+  max-width: 88%;
+  background: rgba(24, 96, 126, 0.35);
+  border: 1px solid rgba(46, 202, 232, 0.34);
+  color: var(--text);
+}
+
+.copilot-msg.ai {
+  align-self: flex-start;
+  max-width: 96%;
+  background: rgba(12, 20, 34, 0.9);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.copilot-actions-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.forge-quick-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.forge-lora-log {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(3, 6, 12, 0.92);
+  border: 1px solid rgba(46, 202, 232, 0.22);
+  font: 10px/1.4 var(--mono);
+  color: var(--text-soft);
+  max-height: 110px;
+  overflow-y: auto;
+  display: none;
+}
+
+.forge-lora-log.show {
+  display: block;
+}
+
+@media (max-width: 1180px) {
+  .forge-model-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .forge-slider-row {

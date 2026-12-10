@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v2.0.0 · The Neural Forge</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=2.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=2.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=2.0.0" />
+  <title>CORTEX — Artificial Cognition v2.1.0 · Human-Guided Neural Forge</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=2.1.0" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=2.1.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=2.1.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v2.0</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v2.1</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -616,119 +616,177 @@
     </div>
   </section>
 
-  <!-- VIEW 1B: v2.0.0 NEURAL FORGE — LIVE TRAINING, PERTURBATION, DATASET FORGE & PYTORCH LORA -->
+  <!-- VIEW 1B: v2.1.0 HUMAN-GUIDED NEURAL FORGE -->
   <section id="view-forge" class="view">
+    <!-- PLAIN-ENGLISH LIVE NARRATOR + 3 GUIDED MISSIONS -->
+    <div class="forge-narrator-banner">
+      <div class="forge-narrator-top">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge-pass" id="forge-phase-badge">LIVE NARRATOR</span>
+          <span style="font:11px/1 var(--mono);color:var(--muted);" id="forge-selected-label">TARGET: BABY 4-CHANNEL CLOCK-MATH AI</span>
+        </div>
+        <div class="forge-missions-row">
+          <span style="font:10px/1 var(--mono);color:var(--muted);">GUIDED MISSIONS:</span>
+          <button class="chip-btn" id="mission-discover-btn" type="button">1. Watch It Discover a Rule</button>
+          <button class="chip-btn" id="mission-damage-btn" type="button">2. Damage Brain &amp; Force Backups</button>
+          <button class="chip-btn" id="mission-lora-btn" type="button">3. Train Real Qwen2.5-0.5B (LoRA)</button>
+        </div>
+      </div>
+      <div class="forge-narrator-text" id="forge-narrator-text">
+        Welcome to the <strong>Human-Guided Neural Forge</strong>. Pick any AI below, hit <strong>Train</strong>, or just tell the <strong>Co-Pilot</strong> in plain English what you want to test or train.
+      </div>
+    </div>
+
+    <!-- SELECT WHICH AI MODEL TO TRAIN OR PERTURB -->
+    <div class="forge-model-picker" id="forge-model-picker" aria-label="Select Model to Train">
+      <button class="forge-model-card active" data-target="mod_add" type="button">
+        <div class="forge-model-name">1. Baby Clock-Math AI</div>
+        <div class="forge-model-meta">4 LAYERS × 4 LANES · INSTANT</div>
+        <div class="forge-model-desc">Learns clock-math (a+b mod 13) from pure static. Watch it invent a rule live.</div>
+      </button>
+      <button class="forge-model-card" data-target="char_count" type="button">
+        <div class="forge-model-name">2. Baby Letter-Counter AI</div>
+        <div class="forge-model-meta">4 LAYERS × 4 LANES · INSTANT</div>
+        <div class="forge-model-desc">Learns exact symbol counting (the "strawberry" failure in miniature).</div>
+      </button>
+      <button class="forge-model-card" data-target="qwen25_05b_lora" type="button">
+        <div class="forge-model-name">3. Real LLM: Qwen2.5-0.5B</div>
+        <div class="forge-model-meta">494M WEIGHTS · PYTORCH PEFT LoRA</div>
+        <div class="forge-model-desc">Fine-tunes real open weights locally using your harvested DPO rescues.</div>
+      </button>
+      <button class="forge-model-card" data-target="qwen4_35b_cvec" type="button">
+        <div class="forge-model-name">4. Qwen4-35B Steering Forge</div>
+        <div class="forge-model-meta">35B MoE · 39-LAYER GGUF v3</div>
+        <div class="forge-model-desc">Compiles verified binary GGUF control vectors from 4,800 Qwen4 tensors.</div>
+      </button>
+    </div>
+
+    <!-- 4 HUMAN-READABLE KPI CARDS -->
     <div class="forge-hero-strip">
       <div class="forge-stat-card">
-        <div class="stat-label">Live Forge Step</div>
+        <div class="stat-label">Study Steps Completed</div>
         <div class="stat-val" id="forge-kpi-step">0</div>
-        <div class="panel-meta" id="forge-kpi-task">MOD-13 GROKKING · 4-CH RESIDUAL</div>
+        <div class="panel-meta" id="forge-kpi-task">BABY CLOCK-MATH AI</div>
       </div>
       <div class="forge-stat-card">
-        <div class="stat-label">Held-Out Val Acc</div>
+        <div class="stat-label">Unseen Exam Score (Real Understanding)</div>
         <div class="stat-val" style="color:var(--green);" id="forge-kpi-valacc">--</div>
-        <div class="panel-meta" id="forge-kpi-trainacc">TRAIN: -- · LOSS: --</div>
+        <div class="panel-meta" id="forge-kpi-trainacc">FLASHCARDS: -- · GUESSING: 7.7%</div>
       </div>
       <div class="forge-stat-card">
-        <div class="stat-label">Dataset Forge (Strict)</div>
+        <div class="stat-label">Self-Healing Dataset Forge</div>
         <div class="stat-val orange" id="forge-kpi-ds">--</div>
         <div class="panel-meta" id="forge-kpi-dpo">SFT + DPO RESCUE PAIRS</div>
       </div>
       <div class="forge-stat-card">
-        <div class="stat-label">PyTorch PEFT LoRA Gain</div>
+        <div class="stat-label">Real Qwen2.5 LoRA Advantage</div>
         <div class="stat-val" id="forge-kpi-lora">--</div>
         <div class="panel-meta" id="forge-kpi-lora-sub">TARGETED DPO VS UNIFORM SFT</div>
       </div>
     </div>
 
+    <!-- MAIN INTERACTIVE ROW: LEFT = CO-PILOT CHAT + CONTROLS, RIGHT = LIVE VISUALS -->
     <div class="forge-grid">
-      <!-- LEFT: LIVE TRAINING & MID-TRAINING PERTURBATION CONSOLE -->
-      <div class="panel">
+      <!-- LEFT COLUMN: HUMAN-GUIDED AI TRAINING CO-PILOT (LOCAL QWEN4 OR CLOUD BYOK) -->
+      <div class="panel forge-copilot-panel">
         <div class="panel-header">
-          <span class="panel-title">⚡ Live Training &amp; Perturbation Console</span>
-          <span class="panel-meta">EXACT BACKPROP + ADAMW</span>
-        </div>
-
-        <div class="forge-slider-row">
-          <div class="forge-slider-head"><span>Circuit Task</span></div>
-          <select id="forge-task-select" class="cortex-select" style="padding:7px 10px;font-size:12px;">
-            <option value="mod_add">Modular Addition (a + b) mod 13 · Grokking</option>
-            <option value="char_count">Symbol Counting Circuit (Length-6 · Strawberry Analog)</option>
-          </select>
-        </div>
-
-        <div class="ctrl-group" style="margin-bottom:14px;flex-wrap:wrap;">
-          <button class="btn primary" id="forge-train-toggle" type="button">▶ Train Live</button>
-          <button class="btn" id="forge-step-btn" type="button">Step +25</button>
-          <button class="btn orange" id="forge-perturb-btn" type="button">⚡ Mid-Layer Patch Sweep</button>
-          <button class="btn" id="forge-reset-btn" type="button">Reset</button>
-        </div>
-
-        <div class="forge-slider-row">
-          <div class="forge-slider-head">
-            <span>Causal Channel Dropout (Mid-Training)</span>
-            <strong id="forge-drop-val">0.00</strong>
+          <span class="panel-title">💬 AI Training Co-Pilot</span>
+          <div class="ctrl-group">
+            <span class="provider-pill" id="copilot-provider-chip" style="font-size:9px;">LOCAL QWEN4</span>
+            <button class="btn" id="copilot-key-btn" type="button" style="padding:3px 7px;font-size:10px;">⚙ Cloud/Local</button>
+            <button class="btn" id="copilot-auto-btn" type="button" style="padding:3px 7px;font-size:10px;" title="When ON, Co-Pilot training proposals execute automatically">Auto-Run: OFF</button>
           </div>
-          <input type="range" id="forge-drop-slider" class="layer-slider" min="0" max="0.5" step="0.05" value="0" />
         </div>
 
-        <div class="forge-slider-row">
-          <div class="forge-slider-head">
-            <span>Mid-Layer Activation Noise (σ)</span>
-            <strong id="forge-noise-val">0.00</strong>
+        <div class="forge-copilot-thread" id="forge-copilot-thread">
+          <div class="copilot-msg ai">
+            <strong>Hi! I'm your Training Co-Pilot.</strong> Tell me in plain English what you want to understand, test, or train—using your local Qwen4 or any cloud model via <strong>⚙ Cloud/Local</strong>. Try asking me to explain what the AI is doing, damage a lane, or train real <strong>Qwen2.5-0.5B LoRA</strong> weights!
           </div>
-          <input type="range" id="forge-noise-slider" class="layer-slider" min="0" max="0.35" step="0.05" value="0" />
         </div>
 
-        <div class="forge-slider-row">
-          <div class="forge-slider-head">
-            <span>Weight Decay (Grokking Regularizer)</span>
-            <strong id="forge-wd-val">0.22</strong>
-          </div>
-          <input type="range" id="forge-wd-slider" class="layer-slider" min="0" max="0.4" step="0.02" value="0.22" />
+        <div class="forge-quick-chips">
+          <button class="chip-btn copilot-quick" data-q="Explain in simple plain English what is happening inside this AI right now." type="button">What's happening?</button>
+          <button class="chip-btn copilot-quick" data-q="Turn on 25% channel dropout and pivot-weighted loss, then train 50 steps so it builds backup pathways." type="button">Force backup lanes</button>
+          <button class="chip-btn copilot-quick" data-q="Run a mid-layer patch sweep to see which lane carries the math." type="button">Stress-test lanes</button>
+          <button class="chip-btn copilot-quick" data-q="Train real Qwen2.5-0.5B LoRA weights on our harvested DPO rescue pairs." type="button">Train Real LoRA</button>
         </div>
 
-        <div class="forge-slider-row">
-          <div class="forge-slider-head"><span>Pivot-Weighted Loss (Upweight High-Entropy)</span></div>
-          <button class="btn" id="forge-pivot-btn" type="button" style="width:100%;text-align:center;">Uniform Loss (Click for Pivot-Weighted)</button>
-        </div>
-
-        <div class="forge-slider-row" style="margin-bottom:0;">
-          <div class="forge-slider-head"><span>Circuit-Targeted Trainable Layers</span></div>
-          <div class="forge-layer-pills" id="forge-target-layers">
-            <button class="forge-layer-pill active" data-fl="0" type="button">L0</button>
-            <button class="forge-layer-pill active" data-fl="1" type="button">L1</button>
-            <button class="forge-layer-pill active" data-fl="2" type="button">L2</button>
-            <button class="forge-layer-pill active" data-fl="3" type="button">L3</button>
-          </div>
+        <div style="display:flex;gap:8px;align-items:flex-end;">
+          <textarea id="copilot-input" class="chat-input" rows="2" style="min-height:44px;border:1px solid var(--border);border-radius:9px;padding:8px 10px;background:rgba(4,8,15,0.85);" placeholder="Guide the training in plain English... (Enter to send)"></textarea>
+          <button class="btn primary" id="copilot-send-btn" type="button" style="height:44px;white-space:nowrap;">Guide ▶</button>
         </div>
       </div>
 
-      <!-- RIGHT: LIVE GROKKING OSCILLOSCOPE + TRUE MID-LAYER CAUSAL PATCHING MATRIX -->
+      <!-- RIGHT COLUMN: LIVE CONTROLS + GROKKING CURVE + HOURGLASS + CAUSAL PATCHING -->
       <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">Live Training Curves (Train Acc · Val Acc · CKA Drift from Step 0)</span>
-          <span class="panel-meta" id="forge-curve-meta">CYAN=TRAIN · GREEN=VAL · ORANGE=CKA(INIT)</span>
+        <div class="panel-header" style="flex-wrap:wrap;gap:8px;">
+          <span class="panel-title">Live Brain Growth (Green = Unseen Exam · Cyan = Flashcards · Orange = Still Unchanged)</span>
+          <div class="ctrl-group">
+            <button class="btn primary" id="forge-train-toggle" type="button" style="padding:6px 12px;">▶ Train Live</button>
+            <button class="btn" id="forge-step-btn" type="button" style="padding:6px 10px;">+25 Steps</button>
+            <button class="btn orange" id="forge-perturb-btn" type="button" style="padding:6px 10px;">⚡ Stress-Test Lanes</button>
+            <button class="btn" id="forge-reset-btn" type="button" style="padding:6px 10px;">Reset</button>
+          </div>
         </div>
-        <canvas id="forge-curve-canvas" class="data-canvas" width="760" height="210"></canvas>
 
-        <div class="two-col" style="margin-top:14px;margin-bottom:0;">
+        <canvas id="forge-curve-canvas" class="data-canvas" width="760" height="190"></canvas>
+        <div class="forge-lora-log" id="forge-lora-log"></div>
+
+        <!-- COMPACT HUMAN-LABELED PERTURBATION KNOBS -->
+        <div class="two-col" style="margin-top:12px;margin-bottom:10px;gap:12px;">
+          <div>
+            <div class="forge-slider-row">
+              <div class="forge-slider-head">
+                <span title="Randomly shuts off a lane during study so the AI builds backup pathways">Lane Knockout While Studying (Dropout)</span>
+                <strong id="forge-drop-val">0.00</strong>
+              </div>
+              <input type="range" id="forge-drop-slider" class="layer-slider" min="0" max="0.5" step="0.05" value="0" />
+            </div>
+            <div class="forge-slider-row" style="margin-bottom:0;">
+              <div class="forge-slider-head">
+                <span title="Injects random static into mid-layer thoughts to test resilience">Thought Static / Interference (Noise σ)</span>
+                <strong id="forge-noise-val">0.00</strong>
+              </div>
+              <input type="range" id="forge-noise-slider" class="layer-slider" min="0" max="0.35" step="0.05" value="0" />
+            </div>
+          </div>
+          <div>
+            <div class="forge-slider-row">
+              <div class="forge-slider-head">
+                <span title="Penalizes lazy flashcard memorization so the AI is forced to discover the clean rule">Simplicity Pressure (Weight Decay)</span>
+                <strong id="forge-wd-val">0.22</strong>
+              </div>
+              <input type="range" id="forge-wd-slider" class="layer-slider" min="0" max="0.4" step="0.02" value="0.22" />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn" id="forge-pivot-btn" type="button" style="padding:5px 9px;font-size:10px;">Focus Hard Questions: OFF</button>
+              <div class="forge-layer-pills" id="forge-target-layers" title="Toggle which layers are allowed to learn">
+                <button class="forge-layer-pill active" data-fl="0" type="button">L0</button>
+                <button class="forge-layer-pill active" data-fl="1" type="button">L1</button>
+                <button class="forge-layer-pill active" data-fl="2" type="button">L2</button>
+                <button class="forge-layer-pill active" data-fl="3" type="button">L3</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top:8px;margin-bottom:0;">
           <div>
             <div class="panel-header" style="margin-bottom:6px;">
-              <span class="panel-title" style="font-size:10px;">Live 4-Layer × 4-Channel Geometry</span>
-              <span class="panel-meta">PR · LOGIT-LENS ACC</span>
+              <span class="panel-title" style="font-size:10px;">Inside the 4 Layers (Hourglass View)</span>
+              <span class="panel-meta">WIDTH · REWIRED · EXAM PEEK</span>
             </div>
             <div class="table-wrap">
               <table class="data-table" id="forge-layers-table">
-                <thead><tr><th>L</th><th>C0–C3 L2</th><th>PR</th><th>CKA0</th><th>LL Val</th></tr></thead>
+                <thead><tr><th>Layer</th><th>4-Lane Strength</th><th>Brain Width</th><th>Rewired</th><th>Exam Peek</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
           </div>
           <div>
             <div class="panel-header" style="margin-bottom:6px;">
-              <span class="panel-title" style="font-size:10px;">True Causal Mid-Layer Handoff (Ablate L1 → L3 Shift)</span>
-              <span class="panel-meta" id="forge-perturb-meta">CLICK PATCH SWEEP</span>
+              <span class="panel-title" style="font-size:10px;">Lane Stress-Test (Cut L1 Lane → L3 Disruption)</span>
+              <span class="panel-meta" id="forge-perturb-meta">CLICK STRESS-TEST</span>
             </div>
             <div class="causal-matrix-grid" id="forge-causal-matrix"></div>
           </div>
@@ -736,12 +794,15 @@
       </div>
     </div>
 
-    <!-- SECOND ROW: PYTORCH PEFT LORA FORGE + GGUF v3 CONTROL VECTOR FORGE -->
+    <!-- SECOND ROW: REAL PYTORCH PEFT LoRA FORGE + GGUF v3 CONTROL VECTOR FORGE -->
     <div class="two-col">
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title">PyTorch + PEFT LoRA Forge (Qwen2.5-0.5B · Matched Params)</span>
-          <span class="panel-meta" id="lora-forge-meta">LOADING...</span>
+          <span class="panel-title">Real LLM Training: PyTorch + PEFT LoRA (Qwen2.5-0.5B)</span>
+          <div class="ctrl-group">
+            <span class="panel-meta" id="lora-forge-meta">READY</span>
+            <button class="btn primary" id="run-lora-forge-btn" type="button" style="padding:4px 9px;font-size:10px;">▶ Run Live LoRA Train</button>
+          </div>
         </div>
         <div class="table-wrap" style="margin-bottom:12px;">
           <table class="data-table" id="lora-compare-table">
@@ -755,7 +816,7 @@
         </div>
         <div class="table-wrap">
           <table class="data-table" id="lora-hook-table">
-            <thead><tr><th>Layer</th><th>Top-1 Flip Rate</th><th>Mean KL (bits)</th><th>Mechanistic Note</th></tr></thead>
+            <thead><tr><th>Layer</th><th>Top-1 Flip Rate</th><th>Mean KL (bits)</th><th>Plain-English Meaning</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -763,7 +824,7 @@
 
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title">Qwen4-35B Binary GGUF v3 Control Vectors (39 Layers)</span>
+          <span class="panel-title">Qwen4-35B Steering Vectors (Binary GGUF v3 · 39 Layers)</span>
           <button class="btn" id="recompile-cvec-btn" type="button" style="padding:4px 9px;font-size:10px;">Recompile GGUF</button>
         </div>
         <div id="forge-cvec-list">Loading compiled GGUF v3 control vectors...</div>
@@ -773,7 +834,7 @@
     <!-- THIRD ROW: SELF-HEALING DATASET FORGE (STRICT VERIFIER + HARVESTED DPO PAIRS) -->
     <div class="panel">
       <div class="panel-header">
-        <span class="panel-title">Self-Healing Dataset Forge · Verified DPO Contrastive Rescue Pairs (Strict Verifier)</span>
+        <span class="panel-title">Self-Healing Dataset Forge · Harvested DPO Training Pairs (Strict Verifier)</span>
         <span class="panel-meta" id="forge-dataset-meta">LOADING...</span>
       </div>
       <div id="forge-dpo-list">Loading harvested SFT/DPO pairs...</div>
@@ -817,7 +878,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=2.0.0"></script>
-  <script src="js/cortex-ac.js?v=2.0.0"></script>
+  <script src="js/cortex-brain-panel.js?v=2.1.0"></script>
+  <script src="js/cortex-ac.js?v=2.1.0"></script>
 </body>
 </html>

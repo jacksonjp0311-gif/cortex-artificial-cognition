@@ -2,7 +2,7 @@
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $Root
 $Port = 8765
-$Url = "http://127.0.0.1:$Port/index.html?v=2.0.0"
+$Url = "http://127.0.0.1:$Port/index.html?v=2.1.0"
 $ServerScript = Join-Path $Root 'server\cortex_server.py'
 
 # If CORTEX is already listening on :8765, open the browser directly

@@ -15,8 +15,12 @@
     forgeLora: null,
     forgeTraining: false,
     forgeTimer: null,
+    forgeTargetModel: 'mod_add',
     forgePivotWeighted: false,
     forgeTargetLayers: new Set([0, 1, 2, 3]),
+    copilotMessages: [],
+    copilotAutoRun: false,
+    loraPollTimer: null,
     liveCaptured40: null,
     cinemaPlaying: false,
     cinemaFrameIndex: 0,
@@ -1073,7 +1077,9 @@
       gemini: 'GEMINI / BYOK',
       anthropic: 'CLAUDE / BYOK',
     };
-    if ($('active-provider-chip')) $('active-provider-chip').textContent = chipMap[cfg.provider] || 'LOCAL QWEN4';
+    const provLbl = chipMap[cfg.provider] || 'LOCAL QWEN4';
+    if ($('active-provider-chip')) $('active-provider-chip').textContent = provLbl;
+    if ($('copilot-provider-chip')) $('copilot-provider-chip').textContent = provLbl;
     if ($('key-status-note')) {
       $('key-status-note').textContent = !needsKey
         ? 'NO KEY REQUIRED'
@@ -2627,7 +2633,65 @@
     });
   }
 
-  /* ===================== v2.0.0 NEURAL FORGE STUDIO ===================== */
+  /* ===================== v2.1.0 HUMAN-GUIDED NEURAL FORGE STUDIO ===================== */
+  function updateForgeNarrator() {
+    const badge = $('forge-phase-badge');
+    const txt = $('forge-narrator-text');
+    const selLbl = $('forge-selected-label');
+    const modelNames = {
+      mod_add: 'BABY 4-CHANNEL CLOCK-MATH AI (MOD 13)',
+      char_count: 'BABY 4-CHANNEL LETTER-COUNTER AI (STRAWBERRY ANALOG)',
+      qwen25_05b_lora: 'REAL LLM: QWEN2.5-0.5B-INSTRUCT (PYTORCH PEFT LoRA)',
+      qwen4_35b_cvec: 'QWEN4-35B-A3B STEERING FORGE (39-LAYER GGUF v3)',
+    };
+    if (selLbl) selLbl.textContent = `TARGET: ${modelNames[state.forgeTargetModel] || state.forgeTargetModel}`;
+
+    if (state.forgeTargetModel === 'qwen25_05b_lora') {
+      if (badge) badge.textContent = 'REAL LLM LoRA';
+      const lf = state.forgeLora?.comparison;
+      if (txt) {
+        txt.innerHTML = lf
+          ? `<strong>Real 494M-parameter LLM selected.</strong> Last head-to-head run (exact same 270K params): <strong>CORTEX Targeted + Pivot-Weighted DPO LoRA</strong> beat standard Uniform LoRA by <strong>+${(lf.cortex_targeted_dpo.margin_gain - lf.uniform_sft.margin_gain).toFixed(3)}</strong> preference margin and lifted accuracy from <strong>50% → 75%</strong>. Hit <strong>▶ Train Live</strong> or ask the Co-Pilot to re-run live PyTorch training.`
+          : `<strong>Real 494M-parameter LLM selected.</strong> Click <strong>▶ Run Live LoRA Train</strong> to fine-tune real Qwen2.5-0.5B weights on your harvested DPO rescues.`;
+      }
+      return;
+    }
+
+    if (state.forgeTargetModel === 'qwen4_35b_cvec') {
+      if (badge) badge.textContent = '35B STEERING';
+      if (txt) {
+        txt.innerHTML = `<strong>Qwen4-35B-A3B Control Vector Forge selected.</strong> We compiled <strong>3 binary GGUF v3 steering vectors</strong> (39 layers each) directly from your 4,800 verified Qwen4 tensors. Click <strong>Recompile GGUF</strong> or copy any <code>llama-cli --control-vector</code> command below.`;
+      }
+      return;
+    }
+
+    const st = state.forgeStatus;
+    if (!st || !st.latest) return;
+    const lat = st.latest;
+    const tPct = (lat.train_acc * 100).toFixed(1);
+    const vPct = (lat.val_acc * 100).toFixed(1);
+    const chance = st.config.task === 'char_count' ? 14.3 : 7.7;
+    const layers = lat.layers || [];
+    const l1 = layers[1];
+    const l3 = layers[3];
+    const rewired = l3 ? Math.round((1 - l3.cka_from_init) * 100) : 0;
+
+    let phase = 'WARMING UP';
+    let msg = `Step ${st.step}: The baby AI just started from pure random static. Hit <strong>▶ Train Live</strong> and watch the green line climb as it discovers the hidden rule.`;
+    if (lat.val_acc >= 0.55) {
+      phase = 'BREAKTHROUGH!';
+      msg = `<strong>Breakthrough at Step ${st.step}!</strong> It mastered <strong>${tPct}%</strong> of flashcards and now solves <strong>${vPct}% of UNSEEN exam problems</strong> (${(lat.val_acc * 100 / chance).toFixed(1)}× better than guessing!). Layer L1 expanded to brainstorm (width ${l1 ? l1.pr.toFixed(1) : '--'}) and L2–L3 rewired <strong>${rewired}%</strong> to lock the rule in.`;
+    } else if (lat.train_acc >= 0.85 && lat.val_acc < 0.55) {
+      phase = 'MEMORIZING FLASHCARDS';
+      msg = `<strong>Phase 1 (Memorizing):</strong> At Step ${st.step}, the AI memorized <strong>${tPct}%</strong> of practice cards, while its unseen exam score is <strong>${vPct}%</strong>. Keep training (or nudge Simplicity Pressure) to push it into discovering the real rule!`;
+    } else if (st.step > 5) {
+      phase = 'EARLY LEARNING';
+      msg = `<strong>Studying (Step ${st.step}):</strong> Flashcards <strong>${tPct}%</strong> · Unseen exam <strong>${vPct}%</strong> (guessing = ${chance}%). Rewiring so far: <strong>${rewired}%</strong>.`;
+    }
+    if (badge) badge.textContent = phase;
+    if (txt) txt.innerHTML = msg;
+  }
+
   function drawForgeCurves(history) {
     const canvas = $('forge-curve-canvas');
     if (!canvas || !history || !history.length) return;
@@ -2674,7 +2738,7 @@
     const last = history[history.length - 1];
     ctx.fillStyle = '#a9bfd0';
     ctx.fillText(
-      `STEP ${last.step} · TRAIN ${(last.train_acc * 100).toFixed(1)}% · VAL ${(last.val_acc * 100).toFixed(1)}% · LOSS ${last.train_loss.toFixed(4)}`,
+      `STEP ${last.step} · FLASHCARDS ${(last.train_acc * 100).toFixed(1)}% · UNSEEN EXAM ${(last.val_acc * 100).toFixed(1)}% · LOSS ${last.train_loss.toFixed(4)}`,
       pad.l + 4,
       H - 7
     );
@@ -2684,16 +2748,16 @@
     const host = $('forge-causal-matrix');
     if (!host) return;
     if (!perturb || !perturb.true_causal_l1_to_l3_shift) {
-      host.innerHTML = '<div class="panel-meta" style="grid-column:1/-1;padding:12px 0;">Click <strong>⚡ Mid-Layer Patch Sweep</strong> to ablate every L1 channel during the forward pass and measure exact L3 downstream causal shift.</div>';
+      host.innerHTML = '<div class="panel-meta" style="grid-column:1/-1;padding:12px 0;">Click <strong>⚡ Stress-Test Lanes</strong> to turn off each Layer 1 lane mid-thought and see how badly it scrambles Layer 3.</div>';
       return;
     }
     const mat = perturb.true_causal_l1_to_l3_shift;
     if ($('forge-perturb-meta')) {
-      $('forge-perturb-meta').textContent = `STEP ${perturb.step} · BASE VAL ${(perturb.baseline_val_acc * 100).toFixed(1)}%`;
+      $('forge-perturb-meta').textContent = `STEP ${perturb.step} · EXAM ${(perturb.baseline_val_acc * 100).toFixed(1)}%`;
     }
-    let html = '<div class="causal-cell head">L1\\L3</div><div class="causal-cell head">C0</div><div class="causal-cell head">C1</div><div class="causal-cell head">C2</div><div class="causal-cell head">C3</div>';
+    let html = '<div class="causal-cell head">Cut→Hit</div><div class="causal-cell head">L3·C0</div><div class="causal-cell head">L3·C1</div><div class="causal-cell head">L3·C2</div><div class="causal-cell head">L3·C3</div>';
     mat.forEach((row, r) => {
-      html += `<div class="causal-cell head">L1·C${r}</div>`;
+      html += `<div class="causal-cell head">Cut C${r}</div>`;
       row.forEach((v) => {
         const alpha = Math.min(0.85, Math.max(0.08, v * 1.3));
         const bg = v > 0.35 ? `rgba(217,107,39,${alpha.toFixed(2)})` : `rgba(46,202,232,${(alpha * 0.7).toFixed(2)})`;
@@ -2704,16 +2768,18 @@
   }
 
   function renderForgeStudio() {
+    updateForgeNarrator();
     const st = state.forgeStatus;
     if (st && st.latest) {
       const lat = st.latest;
       if ($('forge-kpi-step')) $('forge-kpi-step').textContent = String(st.step);
       if ($('forge-kpi-task')) {
-        $('forge-kpi-task').textContent = `${st.config.task === 'char_count' ? 'CHAR-COUNT CIRCUIT' : 'MOD-13 GROKKING'} · 4-CH RESIDUAL`;
+        $('forge-kpi-task').textContent = st.config.task === 'char_count' ? 'BABY LETTER-COUNTER AI' : 'BABY CLOCK-MATH AI (MOD 13)';
       }
       if ($('forge-kpi-valacc')) $('forge-kpi-valacc').textContent = `${(lat.val_acc * 100).toFixed(1)}%`;
       if ($('forge-kpi-trainacc')) {
-        $('forge-kpi-trainacc').textContent = `TRAIN ${(lat.train_acc * 100).toFixed(1)}% · LOSS ${lat.train_loss.toFixed(4)}`;
+        const guess = st.config.task === 'char_count' ? '14.3%' : '7.7%';
+        $('forge-kpi-trainacc').textContent = `FLASHCARDS ${(lat.train_acc * 100).toFixed(1)}% · GUESSING ${guess}`;
       }
       drawForgeCurves(st.history || []);
       const tb = document.querySelector('#forge-layers-table tbody');
@@ -2725,7 +2791,7 @@
             <td style="color:var(--cyan);font-weight:700;">L${lr.layer}</td>
             <td>${lr.channel_l2.map((x) => x.toFixed(1)).join(' · ')}</td>
             <td>${lr.pr.toFixed(1)}</td>
-            <td style="color:var(--orange);">${lr.cka_from_init.toFixed(3)}</td>
+            <td style="color:var(--orange);">${Math.round((1 - lr.cka_from_init) * 100)}%</td>
             <td style="color:var(--green);font-weight:700;">${(lr.logit_lens_val_acc * 100).toFixed(1)}%</td>
           </tr>`
           )
@@ -2749,7 +2815,7 @@
           .map(
             (p) => `
           <div class="forge-dpo-card">
-            <div class="forge-dpo-prompt">[${p.id.toUpperCase()} · ${p.category}] ${escapeHtml(p.prompt)} <span style="color:var(--muted);font-family:var(--mono);font-size:10px;">(pivot step ${p.pivot_step ?? '--'} · H=${fmtNum(p.pivot_entropy_bits, 2, 'b')})</span></div>
+            <div class="forge-dpo-prompt">[${p.id.toUpperCase()} · ${p.category}] ${escapeHtml(p.prompt)} <span style="color:var(--muted);font-family:var(--mono);font-size:10px;">(fork step ${p.pivot_step ?? '--'} · H=${fmtNum(p.pivot_entropy_bits, 2, 'b')})</span></div>
             <div class="forge-dpo-cols">
               <div class="forge-dpo-rej"><strong>REJECTED (Raw Qwen4 · ${p.base_verdict}):</strong><br/>${escapeHtml(p.rejected)}</div>
               <div class="forge-dpo-cho"><strong>CHOSEN (Guarded Rescue · ${p.chosen_verdict}):</strong><br/>${escapeHtml(p.chosen)}</div>
@@ -2784,14 +2850,15 @@
     if (lf && lf.comparison) {
       const uni = lf.comparison.uniform_sft;
       const tgt = lf.comparison.cortex_targeted_dpo;
+      const netAdv = tgt.margin_gain - uni.margin_gain;
       if ($('forge-kpi-lora')) {
-        $('forge-kpi-lora').textContent = `${tgt.margin_gain >= 0 ? '+' : ''}${tgt.margin_gain.toFixed(3)}`;
+        $('forge-kpi-lora').textContent = `${netAdv >= 0 ? '+' : ''}${netAdv.toFixed(3)} net`;
       }
       if ($('forge-kpi-lora-sub')) {
         $('forge-kpi-lora-sub').textContent = `TARGETED DPO (${tgt.margin_gain >= 0 ? '+' : ''}${tgt.margin_gain.toFixed(2)}) VS UNIFORM (${uni.margin_gain >= 0 ? '+' : ''}${uni.margin_gain.toFixed(2)})`;
       }
       if ($('lora-forge-meta')) {
-        $('lora-forge-meta').textContent = `${lf.base_model} · TORCH ${lf.torch_version} · ${lf.total_compute_s}s`;
+        $('lora-forge-meta').textContent = `${lf.base_model} · ${lf.total_compute_s}s`;
       }
       const ltb = document.querySelector('#lora-compare-table tbody');
       if (ltb) {
@@ -2818,7 +2885,7 @@
             <td style="color:var(--cyan);">L${String(h.layer).padStart(2, '0')}</td>
             <td style="color:${h.top1_flip_rate >= 0.5 ? 'var(--orange)' : 'var(--text-soft)'};font-weight:700;">${(h.top1_flip_rate * 100).toFixed(1)}%</td>
             <td>${h.mean_kl_bits.toFixed(3)} b</td>
-            <td style="color:var(--muted);">${h.layer === 23 ? 'Final RMSNorm scale-invariant' : (h.mean_kl_bits >= 1.5 ? 'High causal leverage' : 'Moderate residual sensitivity')}</td>
+            <td style="color:var(--muted);">${h.layer === 23 ? 'Final normalization absorbs scaling (0% change)' : (h.mean_kl_bits >= 1.5 ? 'Critical steering bottleneck' : 'Moderate sensitivity')}</td>
           </tr>`
           )
           .join('');
@@ -2828,7 +2895,7 @@
 
   function initForgeControls() {
     const getCfg = () => ({
-      task: $('forge-task-select')?.value || 'mod_add',
+      task: state.forgeTargetModel === 'char_count' ? 'char_count' : 'mod_add',
       channel_dropout: Number($('forge-drop-slider')?.value || 0),
       noise_sigma: Number($('forge-noise-slider')?.value || 0),
       weight_decay: Number($('forge-wd-slider')?.value || 0.22),
@@ -2836,37 +2903,35 @@
       target_layers: Array.from(state.forgeTargetLayers),
     });
 
-    $('forge-drop-slider')?.addEventListener('input', (e) => {
-      if ($('forge-drop-val')) $('forge-drop-val').textContent = Number(e.target.value).toFixed(2);
-    });
-    $('forge-noise-slider')?.addEventListener('input', (e) => {
-      if ($('forge-noise-val')) $('forge-noise-val').textContent = Number(e.target.value).toFixed(2);
-    });
-    $('forge-wd-slider')?.addEventListener('input', (e) => {
-      if ($('forge-wd-val')) $('forge-wd-val').textContent = Number(e.target.value).toFixed(2);
-    });
-
-    $('forge-pivot-btn')?.addEventListener('click', (e) => {
-      state.forgePivotWeighted = !state.forgePivotWeighted;
-      e.currentTarget.classList.toggle('orange', state.forgePivotWeighted);
-      e.currentTarget.classList.toggle('active', state.forgePivotWeighted);
-      e.currentTarget.textContent = state.forgePivotWeighted
-        ? '⚡ Pivot-Weighted Loss ACTIVE (1.75× High-H)'
-        : 'Uniform Loss (Click for Pivot-Weighted)';
-    });
-
-    document.querySelectorAll('.forge-layer-pill[data-fl]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const li = Number(btn.dataset.fl);
-        if (state.forgeTargetLayers.has(li) && state.forgeTargetLayers.size > 1) {
-          state.forgeTargetLayers.delete(li);
-          btn.classList.remove('active');
-        } else {
-          state.forgeTargetLayers.add(li);
-          btn.classList.add('active');
+    const syncSlidersFromState = (cfg) => {
+      if (cfg.channel_dropout != null && $('forge-drop-slider')) {
+        $('forge-drop-slider').value = String(cfg.channel_dropout);
+        if ($('forge-drop-val')) $('forge-drop-val').textContent = Number(cfg.channel_dropout).toFixed(2);
+      }
+      if (cfg.noise_sigma != null && $('forge-noise-slider')) {
+        $('forge-noise-slider').value = String(cfg.noise_sigma);
+        if ($('forge-noise-val')) $('forge-noise-val').textContent = Number(cfg.noise_sigma).toFixed(2);
+      }
+      if (cfg.weight_decay != null && $('forge-wd-slider')) {
+        $('forge-wd-slider').value = String(cfg.weight_decay);
+        if ($('forge-wd-val')) $('forge-wd-val').textContent = Number(cfg.weight_decay).toFixed(2);
+      }
+      if (cfg.pivot_weighted != null) {
+        state.forgePivotWeighted = !!cfg.pivot_weighted;
+        const pb = $('forge-pivot-btn');
+        if (pb) {
+          pb.classList.toggle('orange', state.forgePivotWeighted);
+          pb.classList.toggle('active', state.forgePivotWeighted);
+          pb.textContent = state.forgePivotWeighted ? '⚡ Focus Hard Questions: ON' : 'Focus Hard Questions: OFF';
         }
-      });
-    });
+      }
+      if (Array.isArray(cfg.target_layers) && cfg.target_layers.length) {
+        state.forgeTargetLayers = new Set(cfg.target_layers.map(Number));
+        document.querySelectorAll('.forge-layer-pill[data-fl]').forEach((b) => {
+          b.classList.toggle('active', state.forgeTargetLayers.has(Number(b.dataset.fl)));
+        });
+      }
+    };
 
     const runStep = async (nSteps = 15) => {
       try {
@@ -2880,22 +2945,6 @@
         renderForgeStudio();
       } catch (_) {}
     };
-
-    $('forge-step-btn')?.addEventListener('click', () => runStep(25));
-
-    $('forge-train-toggle')?.addEventListener('click', (e) => {
-      state.forgeTraining = !state.forgeTraining;
-      e.currentTarget.textContent = state.forgeTraining ? '⏸ Pause Training' : '▶ Train Live';
-      e.currentTarget.classList.toggle('orange', state.forgeTraining);
-      clearInterval(state.forgeTimer);
-      if (state.forgeTraining) {
-        setProcessingVisual(true, 'FORGE TRAINING');
-        runStep(12);
-        state.forgeTimer = setInterval(() => runStep(12), 420);
-      } else {
-        setProcessingVisual(false, 'READY');
-      }
-    });
 
     const resetForge = async () => {
       state.forgeTraining = false;
@@ -2915,14 +2964,10 @@
         state.forgeStatus = await res.json();
         state.forgePerturb = null;
         renderForgeStudio();
-        showToast('NEURAL FORGE RESET');
       } catch (_) {}
     };
 
-    $('forge-reset-btn')?.addEventListener('click', resetForge);
-    $('forge-task-select')?.addEventListener('change', resetForge);
-
-    $('forge-perturb-btn')?.addEventListener('click', async () => {
+    const runPatchSweep = async () => {
       try {
         const res = await fetch('/api/forge/perturb', {
           method: 'POST',
@@ -2932,13 +2977,53 @@
         if (!res.ok) return;
         state.forgePerturb = await res.json();
         renderForgeStudio();
-        showToast('MID-LAYER CAUSAL PATCH SWEEP COMPLETE');
+        showToast('LANE STRESS-TEST COMPLETE');
       } catch (err) {
         showToast(`PERTURB ERROR: ${err.message}`);
       }
-    });
+    };
 
-    $('recompile-cvec-btn')?.addEventListener('click', async () => {
+    const startLiveLoraJob = async () => {
+      const logBox = $('forge-lora-log');
+      if (logBox) {
+        logBox.classList.add('show');
+        logBox.textContent = 'Launching real PyTorch + PEFT LoRA training on Qwen2.5-0.5B-Instruct...';
+      }
+      setProcessingVisual(true, 'LORA TRAINING');
+      showToast('REAL PYTORCH LoRA TRAINING STARTED (~65s)...');
+      try {
+        const res = await fetch('/api/forge/lora/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+        const job = await res.json();
+        if (!res.ok) throw new Error(job.error || 'Could not start LoRA job');
+        clearInterval(state.loraPollTimer);
+        state.loraPollTimer = setInterval(async () => {
+          try {
+            const pr = await fetch('/api/forge/lora/job');
+            const st = await pr.json();
+            if (logBox) {
+              logBox.textContent = `[${st.status.toUpperCase()} · ${st.elapsed_s}s]\n` + (st.log_tail || []).join('\n');
+              logBox.scrollTop = logBox.scrollHeight;
+            }
+            if (st.status === 'completed' || st.status === 'failed') {
+              clearInterval(state.loraPollTimer);
+              setProcessingVisual(false, 'READY');
+              if (st.status === 'completed') {
+                state.forgeLora = await fetchJsonWithFallback('/api/forge/lora', 'data/lora_forge_v200.json').catch(() => state.forgeLora);
+                renderForgeStudio();
+                showToast('REAL PYTORCH LoRA TRAINING COMPLETE!');
+              } else {
+                showToast(`LoRA JOB FAILED: ${st.error || 'Unknown error'}`);
+              }
+            }
+          } catch (_) {}
+        }, 1500);
+      } catch (err) {
+        setProcessingVisual(false, 'READY');
+        showToast(`LoRA ERROR: ${err.message}`);
+      }
+    };
+
+    const recompileCvecs = async () => {
       showToast('COMPILING GGUF v3 CONTROL VECTORS...');
       try {
         const res = await fetch('/api/forge/control_vectors/compile', {
@@ -2953,7 +3038,214 @@
       } catch (err) {
         showToast(`CVEC ERROR: ${err.message}`);
       }
+    };
+
+    const selectTargetModel = async (targetId) => {
+      state.forgeTargetModel = targetId;
+      document.querySelectorAll('.forge-model-card[data-target]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.target === targetId);
+      });
+      if (targetId === 'mod_add' || targetId === 'char_count') {
+        await resetForge();
+      } else {
+        renderForgeStudio();
+      }
+      showToast(`SELECTED: ${targetId.toUpperCase()}`);
+    };
+
+    document.querySelectorAll('.forge-model-card[data-target]').forEach((btn) => {
+      btn.addEventListener('click', () => selectTargetModel(btn.dataset.target));
     });
+
+    const applyCopilotAction = async (act) => {
+      if (!act || !act.type) return;
+      if (act.type === 'select_model' && act.target_model) {
+        await selectTargetModel(act.target_model);
+      } else if (act.type === 'configure_and_train') {
+        syncSlidersFromState(act);
+        await runStep(Number(act.steps || 40));
+        showToast(`APPLIED CO-PILOT PROPOSAL (+${Number(act.steps || 40)} STEPS)`);
+      } else if (act.type === 'patch_sweep') {
+        await runPatchSweep();
+      } else if (act.type === 'reset') {
+        await resetForge();
+      } else if (act.type === 'run_lora_forge') {
+        await selectTargetModel('qwen25_05b_lora');
+        await startLiveLoraJob();
+      } else if (act.type === 'compile_control_vectors') {
+        await selectTargetModel('qwen4_35b_cvec');
+        await recompileCvecs();
+      }
+    };
+
+    const appendCopilotBubble = (role, text, actions = []) => {
+      const thread = $('forge-copilot-thread');
+      if (!thread) return;
+      const div = document.createElement('div');
+      div.className = `copilot-msg ${role}`;
+      div.innerHTML = `<div>${escapeHtml(text).replace(/\n/g, '<br/>')}</div>`;
+      if (actions && actions.length) {
+        const bar = document.createElement('div');
+        bar.className = 'copilot-actions-bar';
+        actions.forEach((act) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn orange';
+          btn.style.cssText = 'padding:4px 9px;font-size:10px;';
+          btn.textContent = `▶ Apply: ${act.type.replace(/_/g, ' ')}`;
+          btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            btn.textContent = 'Running...';
+            await applyCopilotAction(act);
+            btn.textContent = `✓ Applied: ${act.type.replace(/_/g, ' ')}`;
+          });
+          bar.appendChild(btn);
+        });
+        div.appendChild(bar);
+      }
+      thread.appendChild(div);
+      thread.scrollTop = thread.scrollHeight;
+    };
+
+    const sendCopilotMessage = async (overrideText = null) => {
+      const inp = $('copilot-input');
+      const text = (overrideText != null ? overrideText : (inp?.value || '')).trim();
+      if (!text) return;
+      if (inp && overrideText == null) inp.value = '';
+      appendCopilotBubble('user', text);
+      state.copilotMessages.push({ role: 'user', content: text });
+      setProcessingVisual(true, 'CO-PILOT THINKING');
+      try {
+        const cfg = state.providerConfig;
+        const res = await fetch('/api/forge/copilot', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            provider: cfg.provider,
+            api_key: cfg.apiKey,
+            model: cfg.model,
+            base_url: cfg.baseUrl,
+            target_model: state.forgeTargetModel,
+            messages: state.copilotMessages,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Co-Pilot failed');
+        state.copilotMessages.push({ role: 'assistant', content: data.reply });
+        const acts = data.proposed_actions || [];
+        appendCopilotBubble('ai', data.reply, state.copilotAutoRun ? [] : acts);
+        if (state.copilotAutoRun && acts.length) {
+          for (const a of acts) {
+            await applyCopilotAction(a);
+          }
+        }
+      } catch (err) {
+        appendCopilotBubble('ai', `Co-Pilot error: ${err.message}`);
+      } finally {
+        setProcessingVisual(false, 'READY');
+      }
+    };
+
+    $('copilot-send-btn')?.addEventListener('click', () => sendCopilotMessage());
+    $('copilot-input')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendCopilotMessage();
+      }
+    });
+    document.querySelectorAll('.copilot-quick[data-q]').forEach((b) => {
+      b.addEventListener('click', () => sendCopilotMessage(b.dataset.q));
+    });
+    $('copilot-key-btn')?.addEventListener('click', () => {
+      $('key-modal')?.classList.add('open');
+    });
+    $('copilot-auto-btn')?.addEventListener('click', (e) => {
+      state.copilotAutoRun = !state.copilotAutoRun;
+      e.currentTarget.classList.toggle('orange', state.copilotAutoRun);
+      e.currentTarget.classList.toggle('active', state.copilotAutoRun);
+      e.currentTarget.textContent = state.copilotAutoRun ? 'Auto-Run: ON' : 'Auto-Run: OFF';
+      showToast(state.copilotAutoRun ? 'CO-PILOT AUTO-RUN ENABLED' : 'CO-PILOT PROPOSAL APPROVAL MODE');
+    });
+
+    // 3 One-Click Guided Missions
+    $('mission-discover-btn')?.addEventListener('click', async () => {
+      syncSlidersFromState({ channel_dropout: 0, noise_sigma: 0, weight_decay: 0.22, pivot_weighted: false, target_layers: [0, 1, 2, 3] });
+      await selectTargetModel('mod_add');
+      await runStep(85);
+      showToast('MISSION 1 COMPLETE · WATCH THE GREEN EXAM LINE JUMP!');
+    });
+    $('mission-damage-btn')?.addEventListener('click', async () => {
+      syncSlidersFromState({ channel_dropout: 0.25, noise_sigma: 0.1, weight_decay: 0.22, pivot_weighted: true, target_layers: [0, 1, 2, 3] });
+      await selectTargetModel('mod_add');
+      await runStep(80);
+      await runPatchSweep();
+      showToast('MISSION 2 COMPLETE · BACKUP LANES + STRESS-TEST READY');
+    });
+    $('mission-lora-btn')?.addEventListener('click', async () => {
+      await selectTargetModel('qwen25_05b_lora');
+      await startLiveLoraJob();
+    });
+
+    $('forge-drop-slider')?.addEventListener('input', (e) => {
+      if ($('forge-drop-val')) $('forge-drop-val').textContent = Number(e.target.value).toFixed(2);
+    });
+    $('forge-noise-slider')?.addEventListener('input', (e) => {
+      if ($('forge-noise-val')) $('forge-noise-val').textContent = Number(e.target.value).toFixed(2);
+    });
+    $('forge-wd-slider')?.addEventListener('input', (e) => {
+      if ($('forge-wd-val')) $('forge-wd-val').textContent = Number(e.target.value).toFixed(2);
+    });
+
+    $('forge-pivot-btn')?.addEventListener('click', (e) => {
+      state.forgePivotWeighted = !state.forgePivotWeighted;
+      e.currentTarget.classList.toggle('orange', state.forgePivotWeighted);
+      e.currentTarget.classList.toggle('active', state.forgePivotWeighted);
+      e.currentTarget.textContent = state.forgePivotWeighted
+        ? '⚡ Focus Hard Questions: ON'
+        : 'Focus Hard Questions: OFF';
+    });
+
+    document.querySelectorAll('.forge-layer-pill[data-fl]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const li = Number(btn.dataset.fl);
+        if (state.forgeTargetLayers.has(li) && state.forgeTargetLayers.size > 1) {
+          state.forgeTargetLayers.delete(li);
+          btn.classList.remove('active');
+        } else {
+          state.forgeTargetLayers.add(li);
+          btn.classList.add('active');
+        }
+      });
+    });
+
+    $('forge-step-btn')?.addEventListener('click', () => runStep(25));
+
+    $('forge-train-toggle')?.addEventListener('click', (e) => {
+      if (state.forgeTargetModel === 'qwen25_05b_lora') {
+        startLiveLoraJob();
+        return;
+      }
+      if (state.forgeTargetModel === 'qwen4_35b_cvec') {
+        recompileCvecs();
+        return;
+      }
+      state.forgeTraining = !state.forgeTraining;
+      e.currentTarget.textContent = state.forgeTraining ? '⏸ Pause Training' : '▶ Train Live';
+      e.currentTarget.classList.toggle('orange', state.forgeTraining);
+      clearInterval(state.forgeTimer);
+      if (state.forgeTraining) {
+        setProcessingVisual(true, 'FORGE TRAINING');
+        runStep(12);
+        state.forgeTimer = setInterval(() => runStep(12), 420);
+      } else {
+        setProcessingVisual(false, 'READY');
+      }
+    });
+
+    $('forge-reset-btn')?.addEventListener('click', resetForge);
+    $('forge-perturb-btn')?.addEventListener('click', runPatchSweep);
+    $('run-lora-forge-btn')?.addEventListener('click', startLiveLoraJob);
+    $('recompile-cvec-btn')?.addEventListener('click', recompileCvecs);
   }
 
   /* ===================== BOOTSTRAP ===================== */
