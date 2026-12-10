@@ -139,7 +139,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "5.0.0")
+        self.assertEqual(health["version"], "6.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         replay1 = self._get_json("/api/replay")
@@ -227,6 +227,12 @@ class TestCortexLocalServer(unittest.TestCase):
         cl = self._get_json("/api/v5/circuit_lora")
         self.assertEqual(cl["schema_version"], "cortex.circuit_lora.v5.0.0")
         self.assertTrue(cl["zero_train_test_overlap"])
+        wa = self._get_json("/api/v6/weight_attention")
+        self.assertEqual(wa["schema_version"], "cortex.weight_attention.v6.0.0")
+        self.assertTrue(wa["arms"]["weight_attn_circuit"]["zero_cost_fold_verified"])
+        pk = self._get_json("/api/v6/platos_key")
+        self.assertEqual(pk["schema_version"], "cortex.platos_key.v6.0.0")
+        self.assertLessEqual(pk["alignment"]["cka_p_value"], 0.01)
 
         ledger = self._get_json("/api/ledger")
         self.assertTrue(ledger["_chain_valid"])

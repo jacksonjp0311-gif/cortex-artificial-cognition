@@ -1,0 +1,57 @@
+{
+  "schema_version": "cortex.platos_key.v6.0.0",
+  "generated_utc": "2026-12-10T13:16:55.965537+00:00",
+  "teacher_model": "Qwen/Qwen2.5-1.5B-Instruct (L18, 1536-d)",
+  "student_model": "Qwen/Qwen2.5-0.5B-Instruct (L16, 896-d)",
+  "n_anchors": 48,
+  "n_heldout_steering_prompts": 12,
+  "alignment": {
+    "linear_cka": 0.9579,
+    "cka_shuffled_null_mean": 0.5572,
+    "cka_p_value": 0.005,
+    "cv5_translation_cosine": 0.7402
+  },
+  "zero_shot_vector_transfer": {
+    "cosine_to_native_05b": 0.1875,
+    "shuffled_key_null_mean": -0.0031,
+    "shuffled_key_null_std": 0.0579,
+    "permutation_p_value": 0.005,
+    "scientific_verdict": "HOLD"
+  },
+  "live_causal_steering": {
+    "platos_key_zero_shot": {
+      "top1_flip_rate": 0.25,
+      "flips": 3,
+      "mean_kl_bits": 0.4413,
+      "base_caution_mass": 0.3629,
+      "steered_caution_mass": 0.3884,
+      "delta_caution_mass": 0.0256
+    },
+    "native_05b_oracle": {
+      "top1_flip_rate": 0.5833,
+      "flips": 7,
+      "mean_kl_bits": 0.4951,
+      "base_caution_mass": 0.3629,
+      "steered_caution_mass": 0.382,
+      "delta_caution_mass": 0.0191
+    },
+    "shuffled_key_control": {
+      "top1_flip_rate": 0.3333,
+      "flips": 4,
+      "mean_kl_bits": 0.3015,
+      "base_caution_mass": 0.3629,
+      "steered_caution_mass": 0.4342,
+      "delta_caution_mass": 0.0713
+    },
+    "random_unit_control": {
+      "top1_flip_rate": 0.5833,
+      "flips": 7,
+      "mean_kl_bits": 0.3964,
+      "base_caution_mass": 0.3629,
+      "steered_caution_mass": 0.2822,
+      "delta_caution_mass": -0.0807
+    }
+  },
+  "exported_hook_vector": "data/platos_key_vec_15b_to_05b.npy",
+  "total_compute_s": 50.7
+}

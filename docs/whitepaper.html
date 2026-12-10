@@ -14,7 +14,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v5.0.0</span>
+        <span class="brand-tag">v6.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -33,8 +33,9 @@
       <a href="#charter">1. Epistemic Integrity Charter</a>
       <a href="#exp1">2. Experiment 1: ICML 2025 MIB</a>
       <a href="#exp2">3. Experiment 2: 5-Arm Surgical LoRA</a>
-      <a href="#prior">4. Verified v1&ndash;v4 Foundation (N=500)</a>
-      <a href="#repro">5. CPU-Only Reproducibility</a>
+      <a href="#exp3">4. v6.0 Weight-Space Attention &amp; Plato&rsquo;s Key</a>
+      <a href="#prior">5. Verified v1&ndash;v4 Foundation (N=500)</a>
+      <a href="#repro">6. CPU-Only Reproducibility</a>
       <a href="#refs">References</a>
     </aside>
 
@@ -42,7 +43,7 @@
       <div class="doc-eyebrow">
         <span>Technical White Paper</span>
         <span>&middot;</span>
-        <span>CORTEX v5.0.0</span>
+        <span>CORTEX v6.0.0</span>
         <span>&middot;</span>
         <span>December 10, 2026</span>
       </div>
@@ -218,7 +219,38 @@
         <strong>Key Scientific Insight:</strong> 8-layer localization cleanly dominates uniform LoRA on stability (<strong>6.5&times;&ndash;11.5&times; lower KL drift</strong>, <strong>100% retention</strong>). However, applying <em>attention-only</em> (<code>q_proj, v_proj</code>) LoRA to layers localized from <code>IOI + ARITH_OP</code> achieved <code>25.0%</code> vs. <code>29.2%</code> (Late-8) and <code>33.3%</code> (Uniform) on unrelated sealed prompts&mdash;showing that true surgical dominance requires <strong>task-matched</strong> and <strong>module-matched (Attention + MLP)</strong> targeting.
       </div>
 
-      <h2 id="prior">4. Verified v1.0&ndash;v4.0 Foundation (N=500 Official Public Benchmarks)</h2>
+      <h2 id="exp3">4. v6.0 Breakthrough &mdash; Circuit-Scoped Weight-Space Attention &amp; Plato&rsquo;s Key</h2>
+      <p>Directly testing the prescription uncovered in Section 3 (opening <strong>both Attention and MLP</strong> pathways inside the MIB-localized circuit), we compose 4 specialized Attn+MLP donors using <strong>Weight-Space Attention</strong> (<code>W_target = W_own + &sum; &plusmn;&alpha; &middot; &Delta;W</code>) and fold the result directly into base weights for <strong>zero inference overhead</strong> (receipt <code>data/weight_attention_v6.json</code>, SHA-256 <code>82c4b92b...</code>).</p>
+
+      <div class="table-scroll">
+        <table class="sci-table">
+          <thead>
+            <tr>
+              <th>Arm (Qwen2.5-0.5B &middot; 0 Overlap)</th>
+              <th>Params</th>
+              <th>Sealed Target</th>
+              <th>Hard Math</th>
+              <th>KL Drift (b &darr;)</th>
+              <th>Fold Max &Delta;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Untrained Base</td><td class="num">0</td><td class="num">16.7% (4/24)</td><td class="num">0.0%</td><td class="num">0.0000</td><td class="num">--</td></tr>
+            <tr><td>Best Single Donor (Calibration)</td><td class="num">0</td><td class="num">29.2% (7/24)</td><td class="num">16.7%</td><td class="num">0.1020</td><td class="num">--</td></tr>
+            <tr><td>Naive Uniform 4-Donor Soup (&alpha;=+0.5)</td><td class="num">0</td><td class="num">45.8% (11/24)</td><td class="num">33.3%</td><td class="num">7.1383</td><td class="num">--</td></tr>
+            <tr><td>v5.0 Uniform 24L LoRA (ref)</td><td class="num">270,336</td><td class="num">33.3% (+4/-0)</td><td class="num">0.0%</td><td class="num">0.4804</td><td class="num">--</td></tr>
+            <tr><td>Full 24L Weight-Space Attention</td><td class="num">192 scalars</td><td class="num">33.3% (+5/-1)</td><td class="num">33.3%</td><td class="num">0.4508</td><td class="num">3.91e-05</td></tr>
+            <tr class="hi"><td><strong>Circuit-Scoped Weight-Space Attention (L00+L12&ndash;L23)</strong></td><td class="num"><strong>104 scalars</strong></td><td class="num"><strong>37.5% (+5/-0)</strong></td><td class="num"><strong>50.0%</strong></td><td class="num"><strong>0.4378 (16.3&times; &darr;)</strong></td><td class="num"><strong>3.29e-05</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-honest">
+        <span class="pill-pass">v6.0 PARETO PASS (104 SCALARS)</span> &nbsp; <span class="pill-pass">PLATO&rsquo;S KEY GEOMETRY p=0.005</span> &nbsp; <span class="pill-hold">PLATO&rsquo;S KEY CAUSAL HOLD</span><br />
+        <strong>Resolution of the v5.0 HOLD:</strong> Using <strong>2,600&times; fewer trainable parameters</strong> (<code>104</code> scalars vs. <code>270,336</code>), Circuit-Scoped Weight-Space Attention beat both <code>v5.0</code> Uniform LoRA and Full 24L Weight-Space Attention on <em>both</em> sealed accuracy (<strong>37.5%, 0 regressions</strong>) and KL drift (<strong>0.4378b</strong>, 16.3&times; lower than Naive Soup), spontaneously placing <strong>2.1&times; stronger gates on <code>hard_math</code> MLP (+0.564) than Attention (+0.265)</strong>&mdash;lifting Hard Math from <strong>0% &rarr; 50%</strong>&mdash;and learning <strong>12 negative (&minus;&alpha;) subtraction gates</strong> down to <code>-0.6605</code>. In parallel, <strong>Plato&rsquo;s Key</strong> (<code>Qwen2.5-1.5B L18 &rarr; 0.5B L16</code>, SHA-256 <code>aa644e39...</code>) passed geometric alignment (<code>CKA = 0.9579</code>, zero-shot transfer <code>cos = +0.1875</code> vs <code>-0.0031</code> null, <strong>p = 0.0050</strong>) while scoring an honest <code>HOLD</code> on live causal specificity at <code>N=48</code> anchors.
+      </div>
+
+      <h2 id="prior">5. Verified v1.0&ndash;v4.0 Foundation (N=500 Official Public Benchmarks)</h2>
       <div class="table-scroll">
         <table class="sci-table">
           <thead>
@@ -241,15 +273,17 @@
         </table>
       </div>
 
-      <h2 id="repro">5. Independent CPU-Only Reproducibility</h2>
-      <p>Every published JSON receipt, hash-chained evidence ledger entry, zero train/test overlap gate, <code>N=500</code> benchmark threshold, MIB faithfulness score, and exact LoRA parameter match can be verified on CPU using Python&rsquo;s standard library alone:</p>
-      <div class="code-block">python scripts/verify_cortex_v5.py      # 18/18 independent CPU checks
+      <h2 id="repro">6. Independent CPU-Only Reproducibility</h2>
+      <p>Every published JSON receipt, hash-chained evidence ledger entry, zero train/test overlap gate, <code>N=500</code> benchmark threshold, MIB faithfulness score, exact zero-cost weight folding parity, and Plato&rsquo;s Key permutation p-value can be verified on CPU using Python&rsquo;s standard library alone:</p>
+      <div class="code-block">python scripts/verify_cortex_v6.py      # 20/20 independent CPU checks
 python -m unittest discover -s tests -v # 9/9 pipeline &amp; API regression tests
 
-# Re-run Experiments 1 &amp; 2 locally (~10 min on CPU, zero GPU required):
+# Re-run v5.0 &amp; v6.0 Experiments locally on CPU (zero GPU required):
 pip install -r requirements-forge.txt
 python scripts/run_mib_circuit_v5.py
-python scripts/run_circuit_lora_v5.py</div>
+python scripts/run_circuit_lora_v5.py
+python scripts/run_weight_attention_v6.py
+python scripts/run_platos_key_v6.py</div>
 
       <h2 id="refs">References</h2>
       <ol>

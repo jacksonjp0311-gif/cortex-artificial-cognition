@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "5.0.0",
-                    "edition": "From Glass Box to Scalpel — MIB Causal Circuits & Surgical Adaptation",
+                    "version": "6.0.0",
+                    "edition": "Weight-Space Attention, Plato's Key & MIB Surgical Platform",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1512,6 +1512,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v4/lora_15b": DATA_DIR / "lora_15b_gsm8k_v4.json",
             "/api/v5/mib_circuits": DATA_DIR / "mib_circuits_v5.json",
             "/api/v5/circuit_lora": DATA_DIR / "circuit_lora_v5.json",
+            "/api/v6/weight_attention": DATA_DIR / "weight_attention_v6.json",
+            "/api/v6/platos_key": DATA_DIR / "platos_key_v6.json",
         }
         if path in v3_json_routes:
             fp = v3_json_routes[path]
