@@ -43,6 +43,203 @@ if str(REPO_ROOT) not in sys.path:
 from server.strict_verifier import verify_letter_count_answer, verify_answer_strict
 
 _FORGE_MANAGER = None
+_LORA_JOB_LOCK = threading.Lock()
+_LORA_JOB: dict[str, Any] = {
+    "status": "idle",
+    "started_utc": None,
+    "finished_utc": None,
+    "elapsed_s": 0.0,
+    "log_tail": [],
+    "error": None,
+}
+
+FORGE_ENV_PYTHON = REPO_ROOT / ".forge-env" / "Scripts" / "python.exe"
+
+FORGE_TARGET_MODELS: list[dict[str, Any]] = [
+    {
+        "id": "mod_add",
+        "name": "Baby 4-Channel Clock-Math AI",
+        "kind": "LIVE_BACKPROP_CIRCUIT",
+        "params": "~58K params · 4 layers × 4 channels",
+        "speed": "Instant (milliseconds)",
+        "description": "Learns clock-math (a + b) mod 13 from pure random static so you can watch memorization turn into true rule discovery live.",
+    },
+    {
+        "id": "char_count",
+        "name": "Baby 4-Channel Letter-Counter AI",
+        "kind": "LIVE_BACKPROP_CIRCUIT",
+        "params": "~58K params · 4 layers × 4 channels",
+        "speed": "Instant (milliseconds)",
+        "description": "Learns exact symbol counting (the strawberry failure mode in miniature) with live mid-training perturbations.",
+    },
+    {
+        "id": "qwen25_05b_lora",
+        "name": "Qwen2.5-0.5B-Instruct (Real PyTorch PEFT LoRA)",
+        "kind": "PYTORCH_PEFT_LORA",
+        "params": "494M base · 270K trainable LoRA (0.055%)",
+        "speed": "~65s local CPU on Z13 (128 GB RAM)",
+        "description": "Trains real open-weights LLM LoRA adapters head-to-head (Uniform SFT vs CORTEX Targeted + Pivot-Weighted DPO) on your harvested rescue pairs.",
+    },
+    {
+        "id": "qwen4_35b_cvec",
+        "name": "Qwen4-35B-A3B (GGUF v3 Control Vector Forge)",
+        "kind": "GGUF_CONTROL_VECTOR",
+        "params": "35B MoE · 39 steering layers (2048-dim)",
+        "speed": "~2s compile from 4,800 Aperture tensors",
+        "description": "Compiles verified binary GGUF v3 steering vectors from your local Qwen4-35B captures for live multi-token control.",
+    },
+]
+
+
+def start_lora_forge_job() -> dict[str, Any]:
+    """Run scripts/train_lora_forge.py asynchronously inside .forge-env with live log tail."""
+    with _LORA_JOB_LOCK:
+        if _LORA_JOB["status"] == "running":
+            return dict(_LORA_JOB)
+        if not FORGE_ENV_PYTHON.exists():
+            raise FileNotFoundError(f"Missing isolated PyTorch environment at {FORGE_ENV_PYTHON}")
+        _LORA_JOB.update(
+            {
+                "status": "running",
+                "started_utc": datetime.now(timezone.utc).isoformat(),
+                "finished_utc": None,
+                "elapsed_s": 0.0,
+                "log_tail": ["Starting PyTorch + PEFT LoRA Forge (Qwen/Qwen2.5-0.5B-Instruct)..."],
+                "error": None,
+            }
+        )
+
+    def _worker() -> None:
+        t0 = time.perf_counter()
+        try:
+            proc = subprocess.Popen(
+                [str(FORGE_ENV_PYTHON), str(REPO_ROOT / "scripts" / "train_lora_forge.py")],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                cwd=str(REPO_ROOT),
+            )
+            assert proc.stdout is not None
+            for line in proc.stdout:
+                clean = line.strip()
+                if clean:
+                    with _LORA_JOB_LOCK:
+                        _LORA_JOB["log_tail"] = (_LORA_JOB["log_tail"] + [clean])[-18:]
+                        _LORA_JOB["elapsed_s"] = round(time.perf_counter() - t0, 1)
+            rc = proc.wait()
+            with _LORA_JOB_LOCK:
+                _LORA_JOB["elapsed_s"] = round(time.perf_counter() - t0, 1)
+                _LORA_JOB["finished_utc"] = datetime.now(timezone.utc).isoformat()
+                if rc == 0:
+                    _LORA_JOB["status"] = "completed"
+                else:
+                    _LORA_JOB["status"] = "failed"
+                    _LORA_JOB["error"] = f"Process exited with code {rc}"
+        except Exception as exc:
+            with _LORA_JOB_LOCK:
+                _LORA_JOB["status"] = "failed"
+                _LORA_JOB["error"] = str(exc)
+                _LORA_JOB["finished_utc"] = datetime.now(timezone.utc).isoformat()
+
+    threading.Thread(target=_worker, daemon=True).start()
+    with _LORA_JOB_LOCK:
+        return dict(_LORA_JOB)
+
+
+def handle_forge_copilot(req: dict[str, Any]) -> dict[str, Any]:
+    """
+    Human-Guided Neural Forge Co-Pilot:
+    Uses either local Qwen4-35B or the user's selected Cloud BYOK model (OpenAI / Gemini / Anthropic)
+    to explain live training telemetry in plain English and propose safe, structured Forge actions.
+    """
+    user_messages = req.get("messages") or []
+    if not isinstance(user_messages, list) or not user_messages:
+        raise ValueError("messages must be a non-empty list")
+
+    target_model = str(req.get("target_model", "mod_add"))
+    forge_st = get_forge_manager().status()
+    lat = forge_st.get("latest") or {}
+    cfg = forge_st.get("config") or {}
+    layer_summary = "; ".join(
+        f"L{lr['layer']}: width(PR)={lr['pr']}, rewired={round((1.0 - lr['cka_from_init']) * 100)}%, peek_exam={round(lr['logit_lens_val_acc'] * 100)}%"
+        for lr in (lat.get("layers") or [])
+    )
+
+    lora_summary = "Not run yet"
+    lora_path = DATA_DIR / "lora_forge_v200.json"
+    if lora_path.exists():
+        try:
+            ld = json.loads(lora_path.read_text(encoding="utf-8"))
+            u = ld["comparison"]["uniform_sft"]
+            t = ld["comparison"]["cortex_targeted_dpo"]
+            lora_summary = (
+                f"Qwen2.5-0.5B-Instruct (270K params): Uniform SFT margin {u['margin_gain']:+.3f} (pref {u['after_dpo']['pref_acc']*100:.0f}%) "
+                f"vs CORTEX Targeted+DPO margin {t['margin_gain']:+.3f} (pref {t['after_dpo']['pref_acc']*100:.0f}%)"
+            )
+        except Exception:
+            pass
+
+    system_brief = (
+        "You are the CORTEX Neural Forge Co-Pilot helping a human train and perturb AI models interactively.\n"
+        "RULES:\n"
+        "1. Speak in warm, crystal-clear, plain English (no dense math jargon). Keep replies concise (3-6 sentences).\n"
+        "2. Ground every explanation in this LIVE telemetry snapshot:\n"
+        f"   - Selected target model: {target_model}\n"
+        f"   - Live Baby-Net task: {cfg.get('task')} | Step: {forge_st.get('step')}\n"
+        f"   - Practice flashcards score (Train): {round(float(lat.get('train_acc', 0)) * 100, 1)}% | Unseen exam score (Val): {round(float(lat.get('val_acc', 0)) * 100, 1)}% (guessing=7.7%)\n"
+        f"   - Active perturbations: channel_dropout={cfg.get('channel_dropout')}, noise_sigma={cfg.get('noise_sigma')}, weight_decay={cfg.get('weight_decay')}, pivot_weighted={cfg.get('pivot_weighted')}, trainable_layers={cfg.get('target_layers')}\n"
+        f"   - Inside the 4 layers: {layer_summary}\n"
+        f"   - Latest Real LLM LoRA run: {lora_summary}\n"
+        "3. If the human asks you to change settings, switch models, train steps, stress-test/patch, or run LoRA training, "
+        "append ONE fenced block at the very end using this exact format:\n"
+        "```cortex-action\n"
+        '{"actions":[{"type":"configure_and_train","steps":50,"channel_dropout":0.2,"noise_sigma":0.05,"pivot_weighted":true,"target_layers":[0,1,2,3]}]}\n'
+        "```\n"
+        "Valid action types: 'select_model' (target_model: mod_add|char_count|qwen25_05b_lora|qwen4_35b_cvec), "
+        "'configure_and_train' (optional: steps, channel_dropout, noise_sigma, weight_decay, pivot_weighted, target_layers), "
+        "'patch_sweep' (mode: zero|noise), 'reset', 'run_lora_forge', 'compile_control_vectors'.\n"
+        "Only emit a cortex-action block when the user asks to perform/change/train/test something."
+    )
+
+    merged_msgs = [{"role": "system", "content": system_brief}] + user_messages[-8:]
+    chat_req = {
+        "provider": req.get("provider", "local_qwen4"),
+        "api_key": req.get("api_key", ""),
+        "model": req.get("model", ""),
+        "base_url": req.get("base_url", ""),
+        "messages": merged_msgs,
+        "max_tokens": 260,
+        "temperature": 0.25,
+    }
+    res = handle_harness_chat(chat_req)
+    raw_reply = str(res.get("reply", "")).strip()
+
+    # Extract optional fenced cortex-action JSON block cleanly
+    proposed_actions: list[dict[str, Any]] = []
+    clean_reply = raw_reply
+    m = re.search(r"```(?:cortex-action|json)\s*(\{.*?\})\s*```", raw_reply, re.DOTALL | re.IGNORECASE)
+    if m:
+        try:
+            parsed = json.loads(m.group(1))
+            acts = parsed.get("actions") if isinstance(parsed, dict) else None
+            if isinstance(acts, list):
+                proposed_actions = [a for a in acts if isinstance(a, dict) and "type" in a][:4]
+            elif isinstance(parsed, dict) and "type" in parsed:
+                proposed_actions = [parsed]
+            clean_reply = (raw_reply[: m.start()] + raw_reply[m.end() :]).strip()
+        except Exception:
+            pass
+
+    return {
+        "schema_version": "cortex.forge_copilot.v2.1.0",
+        "provider": res.get("provider"),
+        "model": res.get("model"),
+        "reply": clean_reply or raw_reply,
+        "proposed_actions": proposed_actions,
+        "latency_ms": res.get("latency_ms", 0.0),
+    }
 
 
 def get_forge_manager():
@@ -562,16 +759,20 @@ def handle_harness_chat(req: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("API key is required for Gemini provider")
         mdl = model or "gemini-2.5-flash"
         endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{mdl}:generateContent?key={api_key}"
+        sys_texts = [str(m.get("content", "")) for m in messages if m.get("role") == "system"]
         contents = []
         for m in messages[-12:]:
+            if m.get("role") == "system":
+                continue
             role = "model" if m.get("role") == "assistant" else "user"
             contents.append({"role": role, "parts": [{"text": str(m.get("content", ""))}]})
-        res = http_json_headers(
-            endpoint,
-            {"contents": contents, "generationConfig": {"maxOutputTokens": max_tokens, "temperature": temperature}},
-            {},
-            timeout=60.0,
-        )
+        gem_payload: dict[str, Any] = {
+            "contents": contents,
+            "generationConfig": {"maxOutputTokens": max_tokens, "temperature": temperature},
+        }
+        if sys_texts:
+            gem_payload["systemInstruction"] = {"parts": [{"text": "\n\n".join(sys_texts)}]}
+        res = http_json_headers(endpoint, gem_payload, {}, timeout=60.0)
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         parts = (((res.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
         reply = "".join(str(p.get("text", "")) for p in parts).strip()
@@ -592,13 +793,23 @@ def handle_harness_chat(req: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("API key is required for Anthropic provider")
         mdl = model or "claude-3-5-sonnet-latest"
         endpoint = (base_url or "https://api.anthropic.com") + "/v1/messages"
+        sys_texts = [str(m.get("content", "")) for m in messages if m.get("role") == "system"]
         anth_msgs = [
             {"role": "assistant" if m.get("role") == "assistant" else "user", "content": str(m.get("content", ""))}
             for m in messages[-12:]
+            if m.get("role") != "system"
         ]
+        anth_payload: dict[str, Any] = {
+            "model": mdl,
+            "max_tokens": max_tokens,
+            "temperature": temperature,
+            "messages": anth_msgs,
+        }
+        if sys_texts:
+            anth_payload["system"] = "\n\n".join(sys_texts)
         res = http_json_headers(
             endpoint,
-            {"model": mdl, "max_tokens": max_tokens, "temperature": temperature, "messages": anth_msgs},
+            anth_payload,
             {"x-api-key": api_key, "anthropic-version": "2023-06-01"},
             timeout=60.0,
         )
@@ -1109,8 +1320,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "2.0.0",
-                    "edition": "The Neural Forge",
+                    "version": "2.1.0",
+                    "edition": "The Human-Guided Neural Forge",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1216,6 +1427,21 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             doc = json.loads(lora_path.read_text(encoding="utf-8"))
             doc["_verified_sha256"] = file_sha256_cached(lora_path)
             self._send_json(doc)
+            return
+
+        if path == "/api/forge/models":
+            self._send_json(
+                {
+                    "schema_version": "cortex.forge_models.v2.1.0",
+                    "pytorch_env_ready": FORGE_ENV_PYTHON.exists(),
+                    "models": FORGE_TARGET_MODELS,
+                }
+            )
+            return
+
+        if path == "/api/forge/lora/job":
+            with _LORA_JOB_LOCK:
+                self._send_json(dict(_LORA_JOB))
             return
 
         if path == "/api/ledger":
@@ -1366,6 +1592,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/forge/step",
             "/api/forge/perturb",
             "/api/forge/control_vectors/compile",
+            "/api/forge/lora/run",
+            "/api/forge/copilot",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -1409,6 +1637,27 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(compile_qwen4_control_vectors())
             except Exception as exc:
                 self._send_json({"error": str(exc)}, status=500)
+            return
+
+        if path == "/api/forge/lora/run":
+            try:
+                self._send_json(start_lora_forge_job())
+            except Exception as exc:
+                self._send_json({"error": str(exc)}, status=500)
+            return
+
+        if path == "/api/forge/copilot":
+            try:
+                self._send_json(handle_forge_copilot(req))
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="replace")[:300]
+                self._send_json({"error": f"Co-Pilot provider HTTP {exc.code}: {err_body}"}, status=502)
+            except urllib.error.URLError as exc:
+                self._send_json({"error": f"Co-Pilot provider unreachable: {exc}"}, status=503)
+            except Exception as exc:
+                self._send_json({"error": f"Forge Co-Pilot error: {exc}"}, status=500)
             return
 
         if path == "/api/harness/guarded":
