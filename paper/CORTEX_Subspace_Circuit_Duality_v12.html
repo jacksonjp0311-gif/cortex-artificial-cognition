@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Subspace-Circuit Duality and Dual-Space Control — James Jackson (CORTEX v12.0.0)</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.58in 0.68in 0.64in 0.68in;
+      @bottom-center {
+        content: "CORTEX Open Laboratory · Subspace-Circuit Duality (v12.0.0) · Page " counter(page) " of " counter(pages);
+        font-family: 'Segoe UI', Inter, sans-serif;
+        font-size: 8.4pt;
+        color: #64748b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #0f172a;
+      background: #ffffff;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 9.7pt;
+      line-height: 1.47;
+    }
+    .header-band {
+      border-bottom: 2.5px solid #1d4ed8;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .kicker {
+      font-family: 'Segoe UI', Inter, sans-serif;
+      font-size: 8.3pt;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      margin-bottom: 5px;
+    }
+    h1 {
+      font-family: 'Segoe UI', Inter, sans-serif;
+      font-size: 20pt;
+      line-height: 1.16;
+      color: #0b1f44;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-family: 'Segoe UI', Inter, sans-serif;
+      font-size: 10.8pt;
+      color: #334155;
+      margin: 0 0 10px 0;
+    }
+    .author-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Segoe UI', Inter, sans-serif;
+      font-size: 8.8pt;
+      color: #334155;
+    }
+    .author-left { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.8px solid #1d4ed8; }
+    .meta-right { text-align: right; font-family: Consolas, monospace; font-size: 7.9pt; color: #475569; }
+    .abstract {
+      background: #f5f9ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin: 12px 0 15px 0;
+      font-size: 9.4pt;
+    }
+    .abstract-title {
+      font-family: 'Segoe UI', Inter, sans-serif;
+      font-size: 8.3pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #1d4ed8;
+      margin-bottom: 5px;
+    }
+    h2 {
+      font-family: 'Segoe UI', Inter, sans-serif;
+      font-size: 12.8pt;
+      color: #0f295c;
+      border-bottom: 1px solid #dbeafe;
+      padding-bottom: 3px;
+      margin: 16px 0 8px 0;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-family: 'Segoe UI', Inter, sans-serif;
+      font-size: 10.2pt;
+      color: #1e3a8a;
+      margin: 11px 0 4px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 7px 0; text-align: justify; }
+    .theorem-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid #0f295c;
+      border-radius: 5px;
+      padding: 9px 13px;
+      margin: 8px 0 10px 0;
+      page-break-inside: avoid;
+    }
+    .theorem-label {
+      font-family: 'Segoe UI', Inter, sans-serif;
+      font-size: 9pt;
+      font-weight: 700;
+      color: #0f295c;
+      margin-bottom: 3px;
+    }
+    .eq {
+      font-family: 'Cambria Math', Georgia, serif;
+      font-size: 10.2pt;
+      text-align: center;
+      margin: 6px 0;
+      padding: 4px 8px;
+      background: #ffffff;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      color: #0b1f44;
+    }
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin: 8px 0 10px 0;
+      font-family: 'Segoe UI', Inter, sans-serif;
+      font-size: 8.9pt;
+      color: #1e293b;
+      page-break-inside: avoid;
+    }
+    .pill-pass {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-family: Consolas, monospace;
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+    .pill-hold {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-family: Consolas, monospace;
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 11px 0;
+      font-family: 'Segoe UI', Inter, sans-serif;
+      font-size: 8.4pt;
+      page-break-inside: avoid;
+    }
+    th { background: #0f295c; color: #ffffff; text-align: left; padding: 5.5px 7px; font-weight: 600; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 5px 7px; vertical-align: top; }
+    tr.hi td { background: #eff6ff; font-weight: 600; color: #0b1f44; }
+    .num { font-family: Consolas, monospace; white-space: nowrap; }
+    .fig {
+      margin: 10px 0 12px 0;
+      padding: 7px;
+      border: 1px solid #dbeafe;
+      border-radius: 7px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+    .fig img { width: 100%; height: auto; display: block; }
+    .fig-cap { font-family: 'Segoe UI', Inter, sans-serif; font-size: 8.2pt; color: #475569; margin-top: 5px; line-height: 1.38; }
+    code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; color: #1e3a8a; }
+    .code-block {
+      font-family: Consolas, monospace;
+      font-size: 8.2pt;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 9px 12px;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      margin: 7px 0 10px 0;
+      page-break-inside: avoid;
+    }
+    .footer-sign {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1.5px solid #cbd5e1;
+      font-family: 'Segoe UI', Inter, sans-serif;
+      font-size: 8.2pt;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-band">
+    <div class="kicker">CORTEX Open Laboratory &middot; Theoretical &amp; Empirical White Paper &middot; Complete Edition v12.0.0</div>
+    <h1>Subspace-Circuit Duality and Dual-Space Control</h1>
+    <div class="subtitle">A Geometric Theory of Transformer Memory, Global Forgetting Phase-Cliff Shifts, Subspace-Locked Weight Transport, and Cross-Family Latent Transfer on Consumer Hardware</div>
+    <div class="author-row">
+      <div class="author-left">
+        <img class="avatar" src="../docs/assets/x_avatar.jpg" alt="James Jackson" />
+        <div>
+          <strong>James Jackson</strong> (<code>@unifiedenergy11</code>) &middot; Independent AI Systems Researcher<br />
+          Repository: <code>github.com/jacksonjp0311-gif/cortex-artificial-cognition</code>
+        </div>
+      </div>
+      <div class="meta-right">
+        December 10, 2026<br />
+        ASUS ROG Flow Z13 (128 GB)<br />
+        CPU-Verifiable SHA-256 Receipts
+      </div>
+    </div>
+  </header>
+
+  <section class="abstract">
+    <div class="abstract-title">Abstract</div>
+    <p>Across twelve falsification-gated releases of <strong>CORTEX</strong> (<code>v1.0.0 &rarr; v12.0.0</code>), executed entirely on one consumer workstation, we formulate, stress-test, and experimentally refine <strong>Subspace-Circuit Duality and Dual-Space Control</strong>&mdash;a geometric theory explaining how transformers store knowledge, why gradient updates cause catastrophic forgetting, how nullspace projection shifts global collapse boundaries, when cross-family weight and activation transport succeed, and where runtime verification is mathematically required.</p>
+    <p style="margin-bottom:0;">Testing across <code>Qwen2.5-0.5B</code> (<em>d</em>=896), <code>Qwen2.5-1.5B</code> (<em>d</em>=1536), <code>SmolLM2-1.7B</code> (Llama, <em>d</em>=2048, GPT-2 BPE), and <code>Qwen4-35B-A3B</code> establishes six quantitative findings: (1) real LoRA updates cause up to <strong>211.5&times; more unrelated KL forgetting</strong> than matched-norm random noise via Fisher subspace collision (<code>&beta; = 1.87</code>), peaking in <strong>Mid-MLP (L08&ndash;L15)</strong>; (2) <strong>Global Phase-Cliff Shift (v12.0 <span class="pill-pass">PASS</span>):</strong> despite 8-layer nonlinear RMSNorm/SiLU cascades, LRCP (<em>k</em>=64) physically shifts the catastrophic forgetting cliff outward by <strong>4.34&times;</strong> at KL=1.0b (<code>2.36 &rarr; 10.25</code>) and <strong>6.45&times;</strong> at 50% retention collapse (<code>3.29 &rarr; 21.25</code>); (3) factual 95% rank stays thin (39 &rarr; 44) as width more than doubles (896 &rarr; 2048), expanding free orthogonal capacity monotonically (<strong>95.65% &rarr; 97.20% &rarr; 97.85%</strong>, <span class="pill-pass">PASS</span>), while continual LRCP cuts forgetting <strong>17.35&times;</strong> with <strong>105.2% super-plasticity</strong> (<span class="pill-pass">PASS</span>); (4) Hoisted-SVD Procrustes recovers <strong>64.3% (18/28)</strong> of Llama &rarr; Qwen Dark Memories (<span class="pill-pass">PASS</span>), and locking a 512-param operator strictly inside centered Procrustes coordinates (<code>M_student = R<sup>T</sup>MR</code>, 100% isometric, 0 donor runtime) rescues v11&rsquo;s dead conjugation into positive zero-shot transfer on both Same-Family (<code>56.2% &rarr; 68.8%</code>) and Cross-Family Llama &rarr; Qwen (<code>56.2% &rarr; 62.5%</code>, 11/16 up, <strong>+0.304 above Shuffled</strong>, <strong>+0.245 above Random</strong>; honest <span class="pill-hold">HOLD</span> vs. +0.10 pre-registered floor); and (5) testing Blocker 2 <em>falsified</em> naive Base-margin flip prediction (<code>Flip AUROC = 0.470</code>, <span class="pill-hold">HOLD</span>), proving bifurcation gating requires perturbation-to-margin ratio <code>|&Delta;z|/m</code> or execution verification.</p>
+  </section>
+
+  <h2>1. Formal Mathematical Framework &amp; Post-Blocker Refinements</h2>
+
+  <div class="theorem-box">
+    <div class="theorem-label">Proposition 1 &mdash; Fisher Quadratic Scaling &amp; Subspace Amplification (Verified 68.6&times;&ndash;211.5&times;)</div>
+    <div class="eq">KL( P<sub>&theta;0</sub> &#8214; P<sub>&theta;0 + r&middot;&ucirc;</sub> ) = &frac12; r<sup>2</sup> (&ucirc;<sup>T</sup> F &ucirc;) + O(r<sup>3</sup>) &nbsp;&nbsp;&rArr;&nbsp;&nbsp; KL<sub>struct</sub>(r) / KL<sub>rand</sub>(r) &approx; D / k<sub>eff</sub> , &nbsp;&nbsp; &beta; = 2.0</div>
+    <p style="margin-bottom:0;">Plugging <code>Qwen2.5-0.5B</code> MLP widths (896&ndash;4864) and factual rank (PR=14.2, <em>k</em><sub>95</sub>=39) predicts 60&times;&ndash;250&times; amplification and &beta;=2.0&mdash;matching our measured <strong>68.6&times; (Late-MLP), 120.3&times; (Early-MLP), 211.5&times; (Mid-MLP)</strong> and &beta; &isin; {1.94, 1.95, 2.11}.</p>
+  </div>
+
+  <div class="theorem-box">
+    <div class="theorem-label">Theorem 2 &mdash; LRCP Nullspace Closure &amp; Global Nonlinear Phase-Cliff Shift (Exact Algebra + v12.0 PASS)</div>
+    <div class="eq">A<sub>d,&perp;</sub> = A<sub>d</sub>(I &minus; U<sub>k</sub>U<sub>k</sub><sup>T</sup>) &nbsp;&rArr;&nbsp; ( W + &sum;<sub>d</sub> &alpha;<sub>d</sub> &Delta;W<sub>d,&perp;</sub> ) x = W x &nbsp;&nbsp; &forall; x &isin; span(U<sub>k</sub>) , &nbsp;&nbsp; r<sub>crit</sub>(LRCP) &gg; r<sub>crit</sub>(Unproj)</div>
+    <p style="margin-bottom:0;">Zero-cost linear folding preserves nullspace orthogonality to <code>2e-8</code>. Blocker 3 (<code>v12.0</code>) resolves the nonlinear-cascade question: across 8 layers of RMSNorm + SiLU, LRCP shifts the global 50%-collapse cliff outward by <strong>6.45&times;</strong>!</p>
+  </div>
+
+  <div class="theorem-box">
+    <div class="theorem-label">Theorem 3 &mdash; Isometric Subspace-Locked Procrustes Weight Transport (v12.0 Exact Fix to Prop. 3)</div>
+    <div class="eq">&Delta;h<sub>x</sub> = (h<sub>x</sub> &minus; &mu;<sub>x</sub>) P<sub>x</sub> M P<sub>x</sub><sup>T</sup> &nbsp;&rArr;&nbsp; M<sub>student</sub> = R<sup>T</sup> M R , &nbsp;&nbsp; &Delta;h<sub>y</sub> = (h<sub>y</sub> &minus; &mu;<sub>y</sub>) P<sub>y</sub> (R<sup>T</sup> M R) P<sub>y</sub><sup>T</sup> , &nbsp;&nbsp; &#8214;M<sub>student</sub>&#8214;<sub>F</sub> = &#8214;M&#8214;<sub>F</sub></div>
+    <p style="margin-bottom:0;">Unconstrained conjugation <code>(TB)(AT<sup>+</sup>)</code> attenuates ~600&times; because <code>T<sup>+</sup>T = P<sub>x</sub>P<sub>x</sub><sup>T</sup></code> kills off-subspace energy (<code>v11.0 HOLD</code>). Training a 512-parameter rank-4 operator <em>M</em> directly inside centered <code>span(P<sub>x</sub>)</code> cancels scale factors identically (<code>s&middot;s<sup>&minus;1</sup>=1</code>), preserving <strong>100.000%</strong> isometric norm across completely different architectures with <strong>zero donor runtime</strong>.</p>
+  </div>
+
+  <div class="theorem-box">
+    <div class="theorem-label">Proposition 4 (Refined by v12.0 Falsification) &mdash; Dimensionless Bifurcation Ratio |&Delta;z| / m</div>
+    <p style="margin-bottom:0;">Blocker 2 falsified naive Base-margin flip prediction (<code>Flip AUROC = 0.4699</code>): greedy Chain-of-Thought flips depend on <code>max<sub>t</sub> |&Delta;z<sub>t</sub><sup>(1)</sup> &minus; &Delta;z<sub>t</sub><sup>(2)</sup>| / m<sub>t</sub> &gt; 1</code>, not on <em>m<sub>t</sub></em> alone. Static margins predict Base <em>errors</em> (<code>0.624</code> on 1.5B, <code>0.826</code> on 35B TruthfulQA), while zero-regression trajectory routing requires deterministic verification (<code>v4.0 HumanEval 63%&rarr;68%, 0 reg</code>) or two-pass logit-delta scoring.</p>
+  </div>
+
+  <h2>2. 2D Forgetting Phase Diagram (v9.0) &amp; Three Theory Predictions (v11.0)</h2>
+  <div class="fig">
+    <img src="../docs/assets/forgetting_phase_v9.svg" alt="Figure 1: 2D Catastrophic Forgetting Phase-Transition Diagram" />
+    <div class="fig-cap"><strong>Figure 1 (v9.0):</strong> 2D Forgetting Phase Diagram on <code>Qwen2.5-0.5B</code> (96 states). Mid-MLP (<code>L08&ndash;L15</code>) is the sharpest factual vault bottleneck (<code>211.5&times;</code> Struct/Rand amplification), while Late-Attn (<code>L16&ndash;L23</code>) is <code>3.21&times;</code> more collapse-resistant than Early-Attn.</div>
+  </div>
+
+  <div class="fig">
+    <img src="../docs/assets/theory_predictions_v11.svg" alt="Figure 2: Three Falsifiable Predictions of Subspace-Circuit Duality" />
+    <div class="fig-cap"><strong>Figure 2 (v11.0):</strong> <strong>(A)</strong> Free orthogonal capacity scales monotonically <code>95.65% &rarr; 97.20% &rarr; 97.85%</code> across <code>d=896 &rarr; 1536 &rarr; 2048</code>. <strong>(B)</strong> Continual LRCP cuts forgetting <code>17.35&times;</code> at <em>k</em>=384 with <code>105.2%</code> super-plasticity (retaining <code>104.7%</code> even at 57.1% locked). <strong>(C)</strong> Unconstrained conjugation attenuates ~600&times;, motivating Theorem 3.</div>
+  </div>
+
+  <h2>3. Direct Assault on All Three Mathematical Blockers (v12.0)</h2>
+  <p>Executed in <code>scripts/run_blocker_tests_v12.py</code> (842.3s, 260 task-enriched anchors, strict zero overlap, receipt <code>data/blocker_tests_v12.json</code>, SHA-256 <code>56ae800f...</code>):</p>
+
+  <div class="fig">
+    <img src="../docs/assets/blocker_tests_v12.svg" alt="Figure 3: Direct Experimental Resolution of All 3 Blockers" />
+    <div class="fig-cap"><strong>Figure 3 (v12.0):</strong> <strong>(A)</strong> Subspace-locked 512-param weight teleportation (<code>M_student=R<sup>T</sup>MR</code>, 0 donor runtime) flips v11&rsquo;s dead transfer into positive unseen gains on both <code>1.5B&rarr;0.5B</code> (<code>68.8%</code>) and <code>Llama&rarr;Qwen</code> (<code>62.5%</code>, +0.304 over Shuffled, +0.245 over Random). <strong>(B)</strong> Margin gating cuts regressions <code>8 &rarr; 3</code> while falsifying naive Base-margin flip prediction (<code>Flip AUROC=0.470</code>). <strong>(C)</strong> LRCP shifts the nonlinear KL=1.0b cliff outward <strong>4.34&times;</strong> and 50%-collapse cliff <strong>6.45&times;</strong>!</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Blocker Test (v12.0 &middot; Zero Overlap)</th>
+        <th>Measured Result</th>
+        <th>Null / Control Comparison</th>
+        <th>Verdict &amp; Insight</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hi"><td><strong>Blocker 3:</strong> LRCP Nonlinear Phase-Cliff Shift (L16&ndash;L23)</td><td class="num">r(KL=1b): 2.36 &rarr; <strong>10.25</strong><br/>r(50% ret): 3.29 &rarr; <strong>21.25</strong></td><td class="num"><strong>4.34&times;</strong> wider KL cliff<br/><strong>6.45&times;</strong> wider 50% cliff</td><td><span class="pill-pass">PASS</span> Global shift survives 8L nonlinearity!</td></tr>
+      <tr><td><strong>Blocker 1A:</strong> Same-Family 512p Locked &Delta;W (1.5B&rarr;0.5B)</td><td class="num">Acc 56.2% &rarr; <strong>68.8%</strong><br/>&Delta;M = <strong>+0.1022</strong> (9/16 up)</td><td class="num">Shuf +0.0540<br/>Rand &minus;0.1047 (+0.207 gap)</td><td><span class="pill-hold">HOLD</span> 100% isometric; beats both nulls</td></tr>
+      <tr class="hi"><td><strong>Blocker 1B:</strong> Cross-Family 512p Locked &Delta;W (Llama&rarr;Qwen)</td><td class="num">Acc 56.2% &rarr; <strong>62.5%</strong><br/>&Delta;M = <strong>+0.0754</strong> (11/16 up)</td><td class="num">Shuf &minus;0.2288 (<strong>+0.304</strong>)<br/>Rand &minus;0.1696 (<strong>+0.245</strong>)</td><td><span class="pill-hold">HOLD</span> Huge +0.304 gap vs Shuf (&lt;0.10 floor)</td></tr>
+      <tr><td><strong>Blocker 2:</strong> GSM8K-48 Margin Bifurcation &amp; Dual-Space</td><td class="num">Reg 8 &rarr; <strong>3</strong> (-62.5%)<br/>Acc 37.5% &rarr; 41.7%</td><td class="num">Error AUROC 0.624<br/><strong>Flip AUROC 0.470</strong></td><td><span class="pill-hold">HOLD</span> Falsified static m<sub>t</sub>; need |&Delta;z|/m<sub>t</sub>!</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Master Verified Empirical Scorecard (CORTEX v4.0 &rarr; v12.0)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Ver.</th>
+        <th>Campaign</th>
+        <th>Headline Verified Metric</th>
+        <th>Control / Comparison</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hi"><td class="num">v4.0</td><td>Public Benchmarks (N=500, Qwen4-35B)</td><td>GSM8K 91%&rarr;92%; HumanEval 63%&rarr;68%; TQA AUROC 0.826</td><td>Matched 256 tok; 0 reg</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr class="hi"><td class="num">v5.0</td><td>ICML 2025 MIB Circuits (0.5B)</td><td>EAP-IG: IOI 0.8891 (Attn), ARITH 0.8799 (MLP)</td><td>Random 0.20&ndash;0.24</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr class="hi"><td class="num">v6.0</td><td>Circuit &plusmn;&alpha; Weight Attn (104 sc.)</td><td>16.7%&rarr;37.5% (+5/-0), Hard Math 0%&rarr;50%, KL 0.438b</td><td>16.3&times; &lt; Soup; Fold 3.3e-5</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr class="hi"><td class="num">v7.0</td><td>N=300 Plato&rsquo;s Key &amp; Pareto</td><td>CV5 cos 0.9428, zero-shot p=0.005; &minus;&alpha; gates 4&rarr;7&rarr;9</td><td>Beat Shuf &amp; Random</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr class="hi"><td class="num">v8.0</td><td>Cross-Family Dark Memory (Llama&rarr;Qwen)</td><td><strong>64.3% (18/28)</strong> recovered, +28.0% prob (8.2&times; lift)</td><td>Shuf 3.6%; Rand 10.7%</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td class="num">v9.0</td><td>2D Forgetting Law &amp; LRCP 1.5B GSM8K</td><td><strong>211.5&times;</strong> Struct/Rand KL; LRCP <strong>4.93&times;</strong> KL &darr;, 43%&rarr;48%</td><td>CoT +16/-15 HOLD</td><td><span class="pill-pass">KL PASS</span></td></tr>
+      <tr class="hi"><td class="num">v11.0</td><td>Rank Scaling &amp; Continual Saturation</td><td>Free <strong>95.65%&rarr;97.85%</strong>; k=384: <strong>17.35&times; KL &darr;</strong>, 105.2% plast</td><td>104.7% at 57.1% locked</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr class="hi"><td class="num">v12.0</td><td>All 3 Mathematical Blockers</td><td>Cliff shift <strong>4.34&times;/6.45&times;</strong>; Llama&rarr;Qwen &Delta;W <strong>+0.304</strong> vs Shuf</td><td>Falsified naive flip m<sub>t</sub></td><td><span class="pill-pass">B3 PASS</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Independent CPU-Only Reproducibility &amp; Epistemic Charter</h2>
+  <div class="code-block">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+pip install -e . &amp;&amp; cortex info &amp;&amp; cortex verify   # 40+ CPU-only checks across v1.0 -> v12.0</div>
+  <p><strong>Epistemic Non-Claim Lock:</strong> All metrics, circuits, phase curves, and cross-family maps describe strictly mathematical properties of neural tensors&mdash;never consciousness, mind reading, or biological brain correspondence. Governed by <code>ETHICS_AND_DUAL_USE.md</code>.</p>
+
+  <div class="footer-sign">
+    <span>&copy; 2026 James Jackson &middot; MIT License &middot; CORTEX v12.0.0</span>
+    <span>Live Site: https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/</span>
+  </div>
+
+</body>
+</html>

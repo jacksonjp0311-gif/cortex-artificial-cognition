@@ -139,8 +139,11 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "11.0.0")
+        self.assertEqual(health["version"], "12.0.0")
         self.assertTrue(health["ledger_chain_valid"])
+
+        b12 = self._get_json("/api/v12/blocker_tests")
+        self.assertEqual(b12["blocker_3_lrcp_phase_cliff_shift"]["summary"]["verdict"], "PASS")
 
         th11 = self._get_json("/api/v11/theory_predictions")
         self.assertEqual(th11["prediction_1_rank_capacity"]["verdict"], "PASS")

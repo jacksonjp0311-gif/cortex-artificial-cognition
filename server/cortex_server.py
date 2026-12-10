@@ -1370,7 +1370,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "11.0.0",
+                    "version": "12.0.0",
                     "edition": "Phase Transition: Dark Memory Recovery, Cross-Family Neuralese & Live ±α Flow Mixer",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
@@ -1520,6 +1520,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v9/forgetting_phase": DATA_DIR / "forgetting_phase_v9.json",
             "/api/v9/lrcp_gsm8k": DATA_DIR / "lrcp_gsm8k_v9.json",
             "/api/v11/theory_predictions": DATA_DIR / "theory_predictions_v11.json",
+            "/api/v12/blocker_tests": DATA_DIR / "blocker_tests_v12.json",
         }
         if path in v3_json_routes:
             fp = v3_json_routes[path]

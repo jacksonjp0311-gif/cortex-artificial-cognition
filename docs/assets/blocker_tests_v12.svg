@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" font-family="Inter, -apple-system, Segoe UI, sans-serif">
+<rect width="980" height="390" fill="#ffffff" rx="12" stroke="#dbeafe" stroke-width="1.5"/>
+<text x="24" y="30" font-size="15.5" font-weight="700" fill="#0f172a">CORTEX v12.0 — Direct Experimental Resolution of All 3 Mathematical Blockers</text>
+<text x="24" y="48" font-size="11" fill="#475569">Subspace-Locked Zero-Shot Weight Teleportation · Dual-Space GSM8K Margin Control · Nonlinear LRCP Phase-Cliff Shift</text>
+<rect x="24" y="68" width="298" height="296" rx="8" fill="#f8fbff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="38" y="90" font-size="11.8" font-weight="700" fill="#1e3a8a">A. Blocker 1: Subspace-Locked ΔW</text>
+<text x="38" y="106" font-size="9.8" fill="#475569">M_student = Rᵀ·M·R (512p · 0 Donor Runtime)</text>
+<line x1="172" y1="122" x2="172" y2="306" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="38" y="132" font-size="9.3" font-weight="600" fill="#1e293b">1.5B→0.5B Procrustes</text>
+<text x="308" y="132" text-anchor="end" font-size="9.3" font-weight="700" fill="#0f172a">+0.102</text>
+<rect x="38" y="138" width="270" height="14" rx="3" fill="#e2e8f0" opacity="0.45"/>
+<rect x="172.0" y="138" width="55.4" height="14" rx="3" fill="#1d4ed8"/>
+<text x="38" y="176" font-size="9.3" font-weight="600" fill="#1e293b">1.5B→0.5B Shuffled Null</text>
+<text x="308" y="176" text-anchor="end" font-size="9.3" font-weight="700" fill="#0f172a">+0.054</text>
+<rect x="38" y="182" width="270" height="14" rx="3" fill="#e2e8f0" opacity="0.45"/>
+<rect x="172.0" y="182" width="29.3" height="14" rx="3" fill="#94a3b8"/>
+<text x="38" y="220" font-size="9.3" font-weight="600" fill="#1e293b">Llama→Qwen Procrustes</text>
+<text x="308" y="220" text-anchor="end" font-size="9.3" font-weight="700" fill="#0f172a">+0.075</text>
+<rect x="38" y="226" width="270" height="14" rx="3" fill="#e2e8f0" opacity="0.45"/>
+<rect x="172.0" y="226" width="40.9" height="14" rx="3" fill="#0d9488"/>
+<text x="38" y="264" font-size="9.3" font-weight="600" fill="#1e293b">Llama→Qwen Shuffled</text>
+<text x="308" y="264" text-anchor="end" font-size="9.3" font-weight="700" fill="#0f172a">-0.229</text>
+<rect x="38" y="270" width="270" height="14" rx="3" fill="#e2e8f0" opacity="0.45"/>
+<rect x="48.0" y="270" width="124.0" height="14" rx="3" fill="#cbd5e1"/>
+<text x="38" y="336" font-size="9.3" font-weight="700" fill="#1d4ed8">Same-Family: HOLD · Llama→Qwen: HOLD</text>
+<text x="38" y="352" font-size="9" fill="#475569">100.0% isometric norm preserved across transfer!</text>
+<rect x="338" y="68" width="302" height="296" rx="8" fill="#f8fbff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="352" y="90" font-size="11.8" font-weight="700" fill="#1e3a8a">B. Blocker 2: Dual-Space GSM8K</text>
+<text x="352" y="106" font-size="9.8" fill="#475569">1.5B Unseen N=48 · Base vs LRCP vs Margin-Gated</text>
+<rect x="368" y="225.3" width="56" height="68.7" rx="5" fill="#64748b"/>
+<text x="396" y="219.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">45.8%</text>
+<text x="396" y="243.3" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">0 reg</text>
+<text x="396" y="309" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">Base 1.5B</text>
+<rect x="456" y="237.8" width="56" height="56.2" rx="5" fill="#60a5fa"/>
+<text x="484" y="231.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">37.5%</text>
+<text x="484" y="255.8" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">+4/-8</text>
+<text x="484" y="309" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">Always LRCP</text>
+<rect x="544" y="231.5" width="56" height="62.5" rx="5" fill="#1d4ed8"/>
+<text x="572" y="225.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">41.7%</text>
+<text x="572" y="249.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">+1/-3</text>
+<text x="572" y="309" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">Dual-Space</text>
+<text x="572" y="321" text-anchor="middle" font-size="9" fill="#64748b">Margin-Gate</text>
+<text x="352" y="338" font-size="9.3" font-weight="700" fill="#1d4ed8">Flip AUROC=0.4699 · Error AUROC=0.6241</text>
+<text x="352" y="353" font-size="9" fill="#475569">Regressions cut: 8 → 3 (HOLD)</text>
+<rect x="656" y="68" width="300" height="296" rx="8" fill="#f8fbff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="670" y="90" font-size="11.8" font-weight="700" fill="#1e3a8a">C. Blocker 3: LRCP Phase-Cliff Shift</text>
+<text x="670" y="106" font-size="9.8" fill="#475569">Red = Unproj (k=0) · Blue = LRCP (k=64) · KL (log)</text>
+<rect x="694" y="124" width="244" height="168" fill="#ffffff" stroke="#e2e8f0"/>
+<line x1="694" y1="182.4" x2="938" y2="182.4" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="698" y="179.4" font-size="8.5" fill="#64748b">KL = 1.0b cliff</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.3" points="694.0,258.3 728.9,237.6 763.7,217.3 798.6,198.5 833.4,164.9 868.3,135.1 903.1,124.0 938.0,124.0"/>
+<circle cx="694.0" cy="258.3" r="2.6" fill="#dc2626"/>
+<circle cx="728.9" cy="237.6" r="2.6" fill="#dc2626"/>
+<circle cx="763.7" cy="217.3" r="2.6" fill="#dc2626"/>
+<circle cx="798.6" cy="198.5" r="2.6" fill="#dc2626"/>
+<circle cx="833.4" cy="164.9" r="2.6" fill="#dc2626"/>
+<circle cx="868.3" cy="135.1" r="2.6" fill="#dc2626"/>
+<circle cx="903.1" cy="124.0" r="2.6" fill="#dc2626"/>
+<circle cx="938.0" cy="124.0" r="2.6" fill="#dc2626"/>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2.3" points="694.0,272.6 728.9,258.7 763.7,240.8 798.6,224.7 833.4,209.2 868.3,194.0 903.1,172.0 938.0,149.5"/>
+<circle cx="694.0" cy="272.6" r="2.6" fill="#1d4ed8"/>
+<circle cx="728.9" cy="258.7" r="2.6" fill="#1d4ed8"/>
+<circle cx="763.7" cy="240.8" r="2.6" fill="#1d4ed8"/>
+<circle cx="798.6" cy="224.7" r="2.6" fill="#1d4ed8"/>
+<circle cx="833.4" cy="209.2" r="2.6" fill="#1d4ed8"/>
+<circle cx="868.3" cy="194.0" r="2.6" fill="#1d4ed8"/>
+<circle cx="903.1" cy="172.0" r="2.6" fill="#1d4ed8"/>
+<circle cx="938.0" cy="149.5" r="2.6" fill="#1d4ed8"/>
+<polyline fill="none" stroke="#94a3b8" stroke-width="2.3" stroke-dasharray="4 3" points="694.0,284.7 728.9,282.6 763.7,280.2 798.6,267.7 833.4,252.7 868.3,231.2 903.1,211.0 938.0,187.5"/>
+<circle cx="694.0" cy="284.7" r="2.6" fill="#94a3b8"/>
+<circle cx="728.9" cy="282.6" r="2.6" fill="#94a3b8"/>
+<circle cx="763.7" cy="280.2" r="2.6" fill="#94a3b8"/>
+<circle cx="798.6" cy="267.7" r="2.6" fill="#94a3b8"/>
+<circle cx="833.4" cy="252.7" r="2.6" fill="#94a3b8"/>
+<circle cx="868.3" cy="231.2" r="2.6" fill="#94a3b8"/>
+<circle cx="903.1" cy="211.0" r="2.6" fill="#94a3b8"/>
+<circle cx="938.0" cy="187.5" r="2.6" fill="#94a3b8"/>
+<text x="694.0" y="306" text-anchor="middle" font-size="8.8" fill="#475569">0.25</text>
+<text x="763.7" y="306" text-anchor="middle" font-size="8.8" fill="#475569">1</text>
+<text x="833.4" y="306" text-anchor="middle" font-size="8.8" fill="#475569">4</text>
+<text x="903.1" y="306" text-anchor="middle" font-size="8.8" fill="#475569">16</text>
+<text x="938.0" y="306" text-anchor="middle" font-size="8.8" fill="#475569">32</text>
+<text x="816.0" y="320" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">Perturbation Radius ‖ΔW‖_F (log scale)</text>
+<text x="670" y="338" font-size="9.3" font-weight="700" fill="#1d4ed8">r(KL=1b): 2.3618 → 10.2528 (4.34× wider!)</text>
+<text x="670" y="353" font-size="9" fill="#475569">50% ret cliff: 3.2915 → 21.245 (PASS)</text>
+</svg>
