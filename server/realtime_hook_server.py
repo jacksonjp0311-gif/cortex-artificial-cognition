@@ -103,13 +103,18 @@ class RealTimeHookEngine:
             dm = mth_m[li] - fac_m[li]
             self.steer_vectors["math"][li] = dm / (dm.norm() + 1e-8)
 
-        # Load Plato's Key zero-shot transferred 1.5B -> 0.5B steering vector if exported
+        # Load Plato's Key zero-shot transferred steering vectors (1.5B -> 0.5B & Cross-Family SmolLM2 -> 0.5B)
         from pathlib import Path
-        pk_path = Path(__file__).resolve().parent.parent / "data" / "platos_key_vec_15b_to_05b.npy"
-        if pk_path.exists():
-            pk_v = torch.tensor(np.load(pk_path), dtype=torch.float32, device=self.device)
-            pk_v = pk_v / (pk_v.norm() + 1e-8)
-            self.steer_vectors["platos_key"] = {li: pk_v for li in target_layers}
+        data_root = Path(__file__).resolve().parent.parent / "data"
+        for vec_key, fname in (
+            ("platos_key", "platos_key_vec_15b_to_05b.npy"),
+            ("platos_key_smollm2", "platos_key_smollm2_to_qwen05b.npy"),
+        ):
+            pk_path = data_root / fname
+            if pk_path.exists():
+                pk_v = torch.tensor(np.load(pk_path), dtype=torch.float32, device=self.device)
+                pk_v = pk_v / (pk_v.norm() + 1e-8)
+                self.steer_vectors[vec_key] = {li: pk_v for li in target_layers}
 
     @torch.no_grad()
     def generate_with_live_hooks(

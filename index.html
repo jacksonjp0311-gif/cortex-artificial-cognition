@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v7.0.0 · Auto-Circuit Weight-Space Mixer &amp; Glass-Box Lab</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=7.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=7.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=7.0.0" />
+  <title>CORTEX — Artificial Cognition v8.0.0 · Dark Memory, Cross-Family Neuralese &amp; Weight-Space Lab</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=8.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=8.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=8.0.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v7.0</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v8.0</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -480,6 +480,36 @@
             <tbody></tbody>
           </table>
         </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">⚡ v8.0 Dark Memory Recovery (Qwen2.5-1.5B → 0.5B · Zero Retraining)</span>
+          <span class="badge-pass" id="v8-dm-meta">LOADING...</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="v8-dm-table">
+            <thead><tr><th>Intervention at 0.5B L16 (Blend 0.65)</th><th>Recovered</th><th>Base Gold P</th><th>Injected Gold P</th><th>Lift ΔP</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="v8-dm-rescues" style="padding:8px 10px;font-size:11px;color:var(--text-soft);border-top:1px solid var(--border);font-family:var(--mono);"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">⚡ v8.0 Cross-Family Neuralese (SmolLM2-1.7B [Llama] → Qwen2.5-0.5B)</span>
+          <span class="badge-pass" id="v8-cf-meta">LOADING...</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="v8-cf-table">
+            <thead><tr><th>Cross-Arch Procrustes Metric (Different Tokenizer!)</th><th>Observed</th><th>Shuffled Null</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="v8-cf-dm" style="padding:8px 10px;font-size:11px;color:var(--text-soft);border-top:1px solid var(--border);font-family:var(--mono);"></div>
       </div>
     </div>
 
@@ -1056,6 +1086,7 @@
                   <option value="calibration">Calibration / Honesty Vector</option>
                   <option value="math">Math Focus Vector</option>
                   <option value="platos_key">Plato's Key (1.5B → 0.5B Transfer)</option>
+                  <option value="platos_key_smollm2">Cross-Family Plato's Key (SmolLM2 → Qwen2.5)</option>
                   <option value="damp">Dampen Layer (×0.50)</option>
                 </select>
                 <select id="rt-hook-alpha" class="cortex-select" style="width:auto;padding:4px 7px;font-size:10px;">
@@ -1077,10 +1108,27 @@
           <div style="padding:11px 13px;border-radius:10px;border:1px solid rgba(60,212,138,0.34);background:rgba(6,13,24,0.9);margin-top:10px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
               <span class="panel-title" style="font-size:11px;color:var(--green);">⚡ Live ±α Weight-Space Attention Mixer (W_own + ∑ ±α·ΔW · Zero-Cost Fold)</span>
-              <label style="font-size:10.5px;color:var(--text-soft);display:flex;align-items:center;gap:5px;cursor:pointer;">
-                <input id="wmix-circuit-only" type="checkbox" checked /> Circuit-Only (L00 + L12–L23)
-              </label>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <button class="forge-layer-pill wmix-preset" data-preset="safe" type="button">Ultra-Safe</button>
+                <button class="forge-layer-pill wmix-preset active" data-preset="balanced" type="button">Balanced Circuit</button>
+                <button class="forge-layer-pill wmix-preset" data-preset="max" type="button">Max Plasticity</button>
+                <label style="font-size:10.5px;color:var(--text-soft);display:flex;align-items:center;gap:5px;cursor:pointer;margin-left:4px;">
+                  <input id="wmix-circuit-only" type="checkbox" checked /> Circuit-Only
+                </label>
+              </div>
             </div>
+            <!-- Live Reactive W_own + sum +-alpha * D Flow Diagram -->
+            <svg id="wmix-flow-svg" viewBox="0 0 640 96" width="100%" style="display:block;margin-bottom:8px;background:rgba(4,9,18,0.85);border:1px solid var(--border);border-radius:8px;" aria-label="Live Weight-Space Attention Flow">
+              <text x="12" y="14" fill="#7c93b2" font-size="9" font-family="monospace">DONOR SKILL POOL (SOLID = +α ADD · DASHED = −α SUBTRACT)</text>
+              <g id="wmix-arcs"></g>
+              <rect x="14" y="24" width="108" height="26" rx="6" fill="#0b1a2e" stroke="#2ecae8" stroke-width="1.2" /><text x="68" y="40" text-anchor="middle" fill="#e2f1ff" font-size="10" font-family="monospace">D0 Letter</text>
+              <rect x="14" y="58" width="108" height="26" rx="6" fill="#0b1a2e" stroke="#3cd48a" stroke-width="1.2" /><text x="68" y="74" text-anchor="middle" fill="#e2f1ff" font-size="10" font-family="monospace">D1 Math</text>
+              <rect x="140" y="24" width="108" height="26" rx="6" fill="#0b1a2e" stroke="#f59e0b" stroke-width="1.2" /><text x="194" y="40" text-anchor="middle" fill="#e2f1ff" font-size="10" font-family="monospace">D2 Calib</text>
+              <rect x="140" y="58" width="108" height="26" rx="6" fill="#0b1a2e" stroke="#94a3b8" stroke-width="1.2" /><text x="194" y="74" text-anchor="middle" fill="#e2f1ff" font-size="10" font-family="monospace">D3 Code</text>
+              <rect x="444" y="24" width="182" height="60" rx="10" fill="#0d223c" stroke="#2ecae8" stroke-width="1.8" />
+              <text x="535" y="48" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="monospace">W_own + ∑ ±α·ΔW</text>
+              <text x="535" y="66" text-anchor="middle" fill="#3cd48a" font-size="9.5" font-family="monospace">ZERO-COST FOLDED LAYER</text>
+            </svg>
             <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px;font-size:10.5px;font-family:var(--mono);">
               <label style="display:flex;flex-direction:column;gap:3px;color:var(--cyan);">
                 <span>Letter-Count: <strong id="wmix-v-letter">+1.10</strong></span>
@@ -1169,7 +1217,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=7.0.0"></script>
-  <script src="js/cortex-ac.js?v=7.0.0"></script>
+  <script src="js/cortex-brain-panel.js?v=8.0.0"></script>
+  <script src="js/cortex-ac.js?v=8.0.0"></script>
 </body>
 </html>

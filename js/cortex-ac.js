@@ -25,6 +25,7 @@
     v6PlatosKey: null,
     v7Pareto: null,
     v7PlatosKey: null,
+    v8DarkMemory: null,
     localBackends: [],
     forgeTraining: false,
     forgeTimer: null,
@@ -2199,6 +2200,45 @@
       }
     }
 
+    if (state.v8DarkMemory) {
+      const dm = state.v8DarkMemory;
+      const pa = dm.part_a_same_family_dark_memory || {};
+      const pb = dm.part_b_cross_family_neuralese || {};
+      if ($('v8-dm-meta')) $('v8-dm-meta').textContent = `VERDICT: ${pa.verdict || '--'} (N=${pa.dark_memory_n || 0} DARK MEMORIES)`;
+      const dmb = document.querySelector('#v8-dm-table tbody');
+      if (dmb && pa.platos_key) {
+        const rows = [
+          ['Plato\'s Key Rotated 1.5B State', pa.platos_key, true],
+          ['Shuffled-Key Null Control', pa.shuffled_key_control, false],
+          ['Random Orthogonal Rotation Control', pa.random_rotation_control, false],
+        ];
+        dmb.innerHTML = rows.map(([lbl, r, hi]) => r ? `
+          <tr>
+            <td style="color:${hi ? 'var(--cyan)' : 'var(--text-soft)'};font-weight:${hi ? '700' : '500'};">${escapeHtml(lbl)}</td>
+            <td style="color:var(--green);font-weight:700;">${r.recovered_count}/${r.n} (${(r.recovery_rate * 100).toFixed(1)}%)</td>
+            <td>${(r.mean_base_gold_prob * 100).toFixed(1)}%</td>
+            <td>${(r.mean_injected_gold_prob * 100).toFixed(1)}%</td>
+            <td style="color:${r.delta_gold_prob > 0 ? 'var(--green)' : 'var(--amber)'};font-weight:700;">${r.delta_gold_prob >= 0 ? '+' : ''}${(r.delta_gold_prob * 100).toFixed(2)}%</td>
+          </tr>` : '').join('');
+      }
+      if ($('v8-dm-rescues') && pa.platos_key?.sample_rescues) {
+        const exs = pa.platos_key.sample_rescues.slice(0, 3).map((x) => `"${x.prompt}" → ${x.expected} (${(x.p_before * 100).toFixed(0)}%→${(x.p_after * 100).toFixed(0)}%)`).join(' · ');
+        $('v8-dm-rescues').innerHTML = `<strong style="color:var(--cyan);">Sample Dark Memory Rescues:</strong> ${escapeHtml(exs || 'None')}`;
+      }
+      const al = pb.alignment || {};
+      if ($('v8-cf-meta')) $('v8-cf-meta').textContent = `GEOM ${al.geometric_verdict || '--'} · DM ${pb.dark_memory_verdict || '--'}`;
+      const cfb = document.querySelector('#v8-cf-table tbody');
+      if (cfb && al.linear_cka !== undefined) {
+        cfb.innerHTML = `
+          <tr><td style="color:var(--cyan);font-weight:700;">Linear CKA (Llama 2048-d ↔ Qwen 896-d)</td><td style="font-weight:700;color:var(--green);">${al.linear_cka}</td><td>${al.cka_shuffled_null_mean}</td><td>p = ${al.cka_p_value}</td></tr>
+          <tr><td style="color:var(--cyan);font-weight:700;">5-Fold CV Translation Cosine</td><td style="font-weight:700;color:var(--green);">${al.cv5_translation_cosine}</td><td>--</td><td>N=${dm.n_anchors} anchors</td></tr>
+          <tr><td style="color:var(--cyan);font-weight:700;">Zero-Shot Calibration Vector Transfer</td><td style="font-weight:700;color:var(--green);">${al.zero_shot_cal_cosine >= 0 ? '+' : ''}${al.zero_shot_cal_cosine}</td><td>${al.zero_shot_cal_null_mean}</td><td>p = ${al.zero_shot_cal_p_value}</td></tr>`;
+      }
+      if ($('v8-cf-dm') && pb.platos_key) {
+        $('v8-cf-dm').innerHTML = `<strong style="color:var(--cyan);">Cross-Family Dark Memory (N=${pb.dark_memory_n}):</strong> Plato's Key ${pb.platos_key.recovered_count}/${pb.dark_memory_n} (ΔP ${pb.platos_key.delta_gold_prob >= 0 ? '+' : ''}${(pb.platos_key.delta_gold_prob * 100).toFixed(2)}%) vs Shuffled ${pb.shuffled_key_control.recovered_count}/${pb.dark_memory_n} (ΔP ${(pb.shuffled_key_control.delta_gold_prob * 100).toFixed(2)}%)`;
+      }
+    }
+
     if (state.v7Pareto) {
       const vp = state.v7Pareto;
       const ac = vp.auto_circuit_05b || {};
@@ -3723,12 +3763,52 @@
       calibration: Number($('wmix-cal')?.value || 0),
       code_logic: Number($('wmix-code')?.value || 0),
     });
+    const renderWmixFlowSvg = () => {
+      const g = $('wmix-arcs');
+      if (!g) return;
+      const a = getWmixAlphas();
+      const specs = [
+        [122, 37, 444, 38, a.letter_count, '#2ecae8'],
+        [122, 71, 444, 68, a.hard_math, '#3cd48a'],
+        [248, 37, 444, 48, a.calibration, '#f59e0b'],
+        [248, 71, 444, 58, a.code_logic, '#94a3b8'],
+      ];
+      g.innerHTML = specs.map(([x1, y1, x2, y2, val, col]) => {
+        const neg = val < 0;
+        const w = Math.max(1.0, Math.min(5.0, Math.abs(val) * 3.4));
+        const op = Math.max(0.18, Math.min(0.98, Math.abs(val) * 0.75 + 0.15));
+        const stroke = neg ? '#f97316' : col;
+        const dash = neg ? 'stroke-dasharray="6 4"' : '';
+        const mx = (x1 + x2) * 0.5;
+        return `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="${w.toFixed(1)}" stroke-opacity="${op.toFixed(2)}" ${dash} /><text x="${(x2 - 44)}" y="${(y2 - 3)}" fill="${stroke}" font-size="9" font-family="monospace">${val >= 0 ? '+' : ''}${val.toFixed(1)}</text>`;
+      }).join('');
+    };
+    const applyWmixPreset = (vals) => {
+      const map = [['wmix-letter', 'wmix-v-letter', vals.letter_count], ['wmix-math', 'wmix-v-math', vals.hard_math], ['wmix-cal', 'wmix-v-cal', vals.calibration], ['wmix-code', 'wmix-v-code', vals.code_logic]];
+      for (const [id, lid, v] of map) {
+        if ($(id)) $(id).value = String(v);
+        if ($(lid)) $(lid).textContent = `${v >= 0 ? '+' : ''}${Number(v).toFixed(2)}`;
+      }
+      renderWmixFlowSvg();
+    };
+    document.querySelectorAll('.wmix-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wmix-preset').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = btn.dataset.preset;
+        if (p === 'safe') applyWmixPreset({ letter_count: 0.4, hard_math: 0.2, calibration: 0.5, code_logic: -0.3 });
+        else if (p === 'max') applyWmixPreset({ letter_count: 1.2, hard_math: 0.9, calibration: 0.9, code_logic: 0.4 });
+        else applyWmixPreset({ letter_count: 1.1, hard_math: 0.5, calibration: 0.6, code_logic: -0.2 });
+      });
+    });
     for (const [id, lblId] of [['wmix-letter', 'wmix-v-letter'], ['wmix-math', 'wmix-v-math'], ['wmix-cal', 'wmix-v-cal'], ['wmix-code', 'wmix-v-code']]) {
       $(id)?.addEventListener('input', () => {
         const v = Number($(id).value);
         if ($(lblId)) $(lblId).textContent = `${v >= 0 ? '+' : ''}${v.toFixed(2)}`;
+        renderWmixFlowSvg();
       });
     }
+    renderWmixFlowSvg();
     $('wmix-run-btn')?.addEventListener('click', async () => {
       const prompt = ($('wmix-prompt')?.value || '').trim();
       const host = $('wmix-results');
@@ -3880,7 +3960,7 @@
     setStageMode('graph');
 
     try {
-      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, v4PublicBench, v4Lora15b, v5MibCircuits, v5CircuitLora, v6WeightAttn, v6PlatosKey, v7Pareto, v7PlatosKey, backendsInfo, ledger] = await Promise.all([
+      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, v4PublicBench, v4Lora15b, v5MibCircuits, v5CircuitLora, v6WeightAttn, v6PlatosKey, v7Pareto, v7PlatosKey, v8DarkMemory, backendsInfo, ledger] = await Promise.all([
         fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json'),
         fetchJsonWithFallback('/api/alignment', 'data/alignment_results.json'),
         fetchJsonWithFallback('/api/probing', 'data/probing_v020.json').catch(() => null),
@@ -3903,6 +3983,7 @@
         fetchJsonWithFallback('/api/v6/platos_key', 'data/platos_key_v6.json').catch(() => null),
         fetchJsonWithFallback('/api/v7/pareto', 'data/pareto_v7.json').catch(() => null),
         fetchJsonWithFallback('/api/v7/platos_key', 'data/platos_key_v7.json').catch(() => null),
+        fetchJsonWithFallback('/api/v8/dark_memory', 'data/dark_memory_v8.json').catch(() => null),
         fetch('/api/backends/discover').then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetchJsonWithFallback('/api/ledger', 'evidence/evidence_ledger.json'),
       ]);
@@ -3928,6 +4009,7 @@
       state.v6PlatosKey = v6PlatosKey;
       state.v7Pareto = v7Pareto;
       state.v7PlatosKey = v7PlatosKey;
+      state.v8DarkMemory = v8DarkMemory;
       state.localBackends = backendsInfo?.backends || [];
       if ($('backend-discovery-bar') && state.localBackends.length) {
         $('backend-discovery-bar').innerHTML = state.localBackends

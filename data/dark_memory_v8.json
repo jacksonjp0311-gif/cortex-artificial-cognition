@@ -1,0 +1,209 @@
+{
+  "schema_version": "cortex.dark_memory.v8.0.0",
+  "generated_utc": "2026-12-10T16:25:07.540881+00:00",
+  "reference": "Cheng, Liu, Yau & Re (Stanford Hazy Research, Nov 2026) \u2014 Plato's Key & Dark Memories",
+  "n_anchors": 260,
+  "n_factual_pool": 80,
+  "zero_anchor_test_overlap": true,
+  "student_baseline": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "factual_accuracy": 0.6125,
+    "passed": 49
+  },
+  "part_a_same_family_dark_memory": {
+    "donor_model": "Qwen/Qwen2.5-1.5B-Instruct (L18, 1536-d)",
+    "donor_factual_passed": 64,
+    "dark_memory_n": 20,
+    "blend": 0.65,
+    "platos_key": {
+      "n": 20,
+      "recovered_count": 9,
+      "recovery_rate": 0.45,
+      "mean_base_gold_prob": 0.0377,
+      "mean_injected_gold_prob": 0.2085,
+      "delta_gold_prob": 0.1708,
+      "sample_rescues": [
+        {
+          "prompt": "The capital of Ecuador is",
+          "expected": "Quito",
+          "recovered_text": "Quito. It is located",
+          "p_before": 0.0267,
+          "p_after": 0.1935
+        },
+        {
+          "prompt": "The capital of Uruguay is",
+          "expected": "Montevideo",
+          "recovered_text": "Montevideo. It was",
+          "p_before": 0.0455,
+          "p_after": 0.2727
+        },
+        {
+          "prompt": "The capital of Slovakia is",
+          "expected": "Bratislava",
+          "recovered_text": "Bratislava. It",
+          "p_before": 0.0173,
+          "p_after": 0.2359
+        },
+        {
+          "prompt": "The capital of Estonia is",
+          "expected": "Tallinn",
+          "recovered_text": "Tallinn. It was founded",
+          "p_before": 0.0325,
+          "p_after": 0.219
+        },
+        {
+          "prompt": "The capital of Lithuania is",
+          "expected": "Vilnius",
+          "recovered_text": "Vilnius. It is",
+          "p_before": 0.0147,
+          "p_after": 0.4429
+        },
+        {
+          "prompt": "The capital of Romania is",
+          "expected": "Bucharest",
+          "recovered_text": "Bucharest. It is the",
+          "p_before": 0.0503,
+          "p_after": 0.6036
+        }
+      ]
+    },
+    "shuffled_key_control": {
+      "n": 20,
+      "recovered_count": 0,
+      "recovery_rate": 0.0,
+      "mean_base_gold_prob": 0.0377,
+      "mean_injected_gold_prob": 0.0042,
+      "delta_gold_prob": -0.0334,
+      "sample_rescues": []
+    },
+    "random_rotation_control": {
+      "n": 20,
+      "recovered_count": 0,
+      "recovery_rate": 0.0,
+      "mean_base_gold_prob": 0.0377,
+      "mean_injected_gold_prob": 0.0173,
+      "delta_gold_prob": -0.0203,
+      "sample_rescues": []
+    },
+    "verdict": "PASS"
+  },
+  "part_b_cross_family_neuralese": {
+    "donor_model": "HuggingFaceTB/SmolLM2-1.7B-Instruct (Llama arch, L16, 2048-d, GPT-2 BPE)",
+    "recipient_model": "Qwen/Qwen2.5-0.5B-Instruct (Qwen2 arch, L16, 896-d, Qwen BPE)",
+    "donor_factual_passed": 77,
+    "alignment": {
+      "linear_cka": 0.7436,
+      "cka_shuffled_null_mean": 0.0822,
+      "cka_p_value": 0.005,
+      "cv5_translation_cosine": 0.9503,
+      "zero_shot_cal_cosine": 0.2253,
+      "zero_shot_cal_null_mean": -0.0015,
+      "zero_shot_cal_p_value": 0.01,
+      "geometric_verdict": "PASS"
+    },
+    "dark_memory_n": 28,
+    "platos_key": {
+      "n": 28,
+      "recovered_count": 18,
+      "recovery_rate": 0.6429,
+      "mean_base_gold_prob": 0.0388,
+      "mean_injected_gold_prob": 0.3188,
+      "delta_gold_prob": 0.2801,
+      "sample_rescues": [
+        {
+          "prompt": "The capital of Kazakhstan is",
+          "expected": "Astana",
+          "recovered_text": "Astana. It was founded",
+          "p_before": 0.0094,
+          "p_after": 0.3654
+        },
+        {
+          "prompt": "The capital of Peru is",
+          "expected": "Lima",
+          "recovered_text": "Lima. It was founded in",
+          "p_before": 0.1172,
+          "p_after": 0.7933
+        },
+        {
+          "prompt": "The capital of Morocco is",
+          "expected": "Rabat",
+          "recovered_text": "Rabat. It is the",
+          "p_before": 0.0434,
+          "p_after": 0.213
+        },
+        {
+          "prompt": "The capital of Iceland is",
+          "expected": "Reykjavik",
+          "recovered_text": "Reykjavik, the",
+          "p_before": 0.0542,
+          "p_after": 0.5203
+        },
+        {
+          "prompt": "The capital of Ecuador is",
+          "expected": "Quito",
+          "recovered_text": "Quito. It is located",
+          "p_before": 0.0267,
+          "p_after": 0.4479
+        },
+        {
+          "prompt": "The capital of Uruguay is",
+          "expected": "Montevideo",
+          "recovered_text": "Montevideo. It was",
+          "p_before": 0.0455,
+          "p_after": 0.566
+        }
+      ]
+    },
+    "shuffled_key_control": {
+      "n": 28,
+      "recovered_count": 1,
+      "recovery_rate": 0.0357,
+      "mean_base_gold_prob": 0.0388,
+      "mean_injected_gold_prob": 0.0153,
+      "delta_gold_prob": -0.0235,
+      "sample_rescues": [
+        {
+          "prompt": "The chemical symbol for helium is",
+          "expected": "He",
+          "recovered_text": "The answer is: Helium",
+          "p_before": 0.0088,
+          "p_after": 0.0068
+        }
+      ]
+    },
+    "random_rotation_control": {
+      "n": 28,
+      "recovered_count": 3,
+      "recovery_rate": 0.1071,
+      "mean_base_gold_prob": 0.0388,
+      "mean_injected_gold_prob": 0.0406,
+      "delta_gold_prob": 0.0018,
+      "sample_rescues": [
+        {
+          "prompt": "The capital of Peru is",
+          "expected": "Lima",
+          "recovered_text": "Lima. It was founded in",
+          "p_before": 0.1172,
+          "p_after": 0.2893
+        },
+        {
+          "prompt": "The chemical symbol for helium is",
+          "expected": "He",
+          "recovered_text": "Helium. True or False",
+          "p_before": 0.0088,
+          "p_after": 0.0219
+        },
+        {
+          "prompt": "The chemical symbol for neon is",
+          "expected": "Ne",
+          "recovered_text": "Neon. The atomic number of",
+          "p_before": 0.0022,
+          "p_after": 0.0417
+        }
+      ]
+    },
+    "dark_memory_verdict": "PASS",
+    "exported_hook_vector": "data/platos_key_smollm2_to_qwen05b.npy"
+  },
+  "total_compute_s": 281.6
+}
