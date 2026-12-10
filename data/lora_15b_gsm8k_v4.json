@@ -1,0 +1,43 @@
+{
+  "schema_version": "cortex.lora_15b_gsm8k.v4.0.0",
+  "generated_utc": "2026-12-10T02:35:50.943349+00:00",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dtype": "bfloat16_base_fp32_lora",
+  "chat_template": "qwen25_native_chatml",
+  "max_new_tokens": 192,
+  "n_layers": 28,
+  "zero_train_test_overlap": true,
+  "mined_dpo_pairs": 11,
+  "gsm8k_test_n": 30,
+  "base_gsm8k_50": {
+    "accuracy": 0.5,
+    "passed": 15
+  },
+  "variants": {
+    "uniform_sft": {
+      "mode": "uniform_sft",
+      "target_layers": "L00-L27",
+      "trainable_params": 544768,
+      "n_steps": 12,
+      "gsm8k_50_accuracy": 0.4,
+      "gsm8k_50_passed": 12,
+      "rescued_vs_base": 1,
+      "regressed_vs_base": 4,
+      "elapsed_s": 260.7,
+      "adapter_dir": "data/forge_models/qwen25_15b_gsm8k_uniform_sft"
+    },
+    "cortex_targeted_dpo": {
+      "mode": "cortex_targeted_dpo",
+      "target_layers": "L14-L27",
+      "trainable_params": 544768,
+      "n_steps": 12,
+      "gsm8k_50_accuracy": 0.4667,
+      "gsm8k_50_passed": 14,
+      "rescued_vs_base": 1,
+      "regressed_vs_base": 2,
+      "elapsed_s": 295.3,
+      "adapter_dir": "data/forge_models/qwen25_15b_gsm8k_cortex_targeted_dpo"
+    }
+  },
+  "total_compute_s": 937.9
+}

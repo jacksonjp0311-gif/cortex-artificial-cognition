@@ -41,6 +41,9 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from server.strict_verifier import verify_letter_count_answer, verify_answer_strict
+from server.model_adapters import chat_via_portable_backend, discover_local_backends
+
+HOOK_SERVER_URL = os.environ.get("CORTEX_HOOK_URL", "http://127.0.0.1:8766").rstrip("/")
 
 _FORGE_MANAGER = None
 _LORA_JOB_LOCK = threading.Lock()
@@ -864,6 +867,17 @@ def handle_harness_chat(req: dict[str, Any]) -> dict[str, Any]:
             "has_logprobs": False,
         }
 
+    if provider in ("ollama", "lm_studio", "vllm", "pytorch_hooks"):
+        return chat_via_portable_backend(
+            provider=provider,
+            messages=messages,
+            model=model,
+            base_url=base_url,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            parse_openai_logprobs_fn=parse_openai_logprobs,
+        )
+
     raise ValueError(f"Unsupported provider: {provider}")
 
 
@@ -1356,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "3.0.0",
-                    "edition": "Closed-Loop Neural Observatory & Training Forge",
+                    "version": "4.0.0",
+                    "edition": "World-Ready Closed-Loop Observatory & Training Platform",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1480,11 +1494,22 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(dict(_LORA_JOB))
             return
 
+        if path == "/api/backends/discover":
+            self._send_json(
+                {
+                    "schema_version": "cortex.backends.v4.0.0",
+                    "backends": discover_local_backends(LLAMA_SERVER_URL, HOOK_SERVER_URL),
+                }
+            )
+            return
+
         v3_json_routes = {
             "/api/v3/sealed_lora": DATA_DIR / "lora_sealed_v3.json",
             "/api/v3/matched_compute": DATA_DIR / "matched_compute_v3.json",
             "/api/v3/mistake_predictor": DATA_DIR / "mistake_predictor_v3.json",
             "/api/v3/rosetta_balanced": DATA_DIR / "rosetta_balanced_v3.json",
+            "/api/v4/public_benchmarks": DATA_DIR / "public_benchmarks_v4.json",
+            "/api/v4/lora_15b": DATA_DIR / "lora_15b_gsm8k_v4.json",
         }
         if path in v3_json_routes:
             fp = v3_json_routes[path]
@@ -1648,6 +1673,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/forge/copilot",
             "/api/forge/arena/compare",
             "/api/forge/distill/generate",
+            "/api/hooks/generate",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -1748,6 +1774,19 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(json.loads(lines[-1]))
             except Exception as exc:
                 self._send_json({"error": f"LoRA Arena error: {exc}"}, status=500)
+            return
+
+        if path == "/api/hooks/generate":
+            try:
+                out = http_json(f"{HOOK_SERVER_URL}/generate", req, timeout=90.0)
+                self._send_json(out)
+            except urllib.error.URLError as exc:
+                self._send_json(
+                    {"error": f"Real-Time PyTorch Hook Server unreachable at {HOOK_SERVER_URL}: {exc}"},
+                    status=503,
+                )
+            except Exception as exc:
+                self._send_json({"error": f"Hook server error: {exc}"}, status=500)
             return
 
         if path == "/api/forge/distill/generate":

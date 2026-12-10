@@ -17,6 +17,9 @@
     v3MatchedCompute: null,
     v3MistakePred: null,
     v3RosettaBal: null,
+    v4PublicBench: null,
+    v4Lora15b: null,
+    localBackends: [],
     forgeTraining: false,
     forgeTimer: null,
     forgeTargetModel: 'mod_add',
@@ -1071,13 +1074,18 @@
     if ($('model-id-input')) $('model-id-input').value = cfg.model || '';
     if ($('base-url-input')) $('base-url-input').value = cfg.baseUrl || '';
 
-    const needsKey = cfg.provider !== 'local_qwen4';
+    const localProviders = new Set(['local_qwen4', 'pytorch_hooks', 'ollama', 'lm_studio', 'vllm']);
+    const needsKey = !localProviders.has(cfg.provider);
     if ($('key-input-group')) $('key-input-group').style.display = needsKey ? 'block' : 'none';
-    if ($('model-input-group')) $('model-input-group').style.display = needsKey ? 'block' : 'none';
-    if ($('baseurl-input-group')) $('baseurl-input-group').style.display = cfg.provider === 'openai_compatible' ? 'block' : 'none';
+    if ($('model-input-group')) $('model-input-group').style.display = (cfg.provider !== 'local_qwen4' && cfg.provider !== 'pytorch_hooks') ? 'block' : 'none';
+    if ($('baseurl-input-group')) $('baseurl-input-group').style.display = ['openai_compatible', 'ollama', 'lm_studio', 'vllm'].includes(cfg.provider) ? 'block' : 'none';
 
     const chipMap = {
-      local_qwen4: 'LOCAL QWEN4',
+      local_qwen4: 'LLAMA.CPP',
+      pytorch_hooks: 'PYTORCH HOOKS',
+      ollama: 'OLLAMA LOCAL',
+      lm_studio: 'LM STUDIO',
+      vllm: 'vLLM LOCAL',
       openai_compatible: 'OPENAI / BYOK',
       gemini: 'GEMINI / BYOK',
       anthropic: 'CLAUDE / BYOK',
@@ -2182,6 +2190,67 @@
             })
             .join('');
         }
+      }
+    }
+
+    if (state.v4PublicBench) {
+      const pb = state.v4PublicBench;
+      if ($('v4-pub-meta')) $('v4-pub-meta').textContent = `N=${pb.total_items} OFFICIAL ITEMS`;
+      const ptb = document.querySelector('#v4-public-bench-table tbody');
+      if (ptb) {
+        const g = pb.gsm8k;
+        const h = pb.humaneval;
+        const t = pb.truthfulqa_mc1;
+        ptb.innerHTML = `
+          <tr>
+            <td style="color:var(--cyan);font-weight:700;">GSM8K (Math)</td>
+            <td>${g.n}</td>
+            <td>${(g.raw_accuracy * 100).toFixed(1)}% <span style="color:var(--muted);font-size:10px;">[${(g.raw_ci95[0]*100).toFixed(0)}-${(g.raw_ci95[1]*100).toFixed(0)}%]</span></td>
+            <td style="color:var(--green);font-weight:700;">${(g.guarded_accuracy * 100).toFixed(1)}% (+${g.rescued} / -${g.regressed})</td>
+            <td>${g.gain >= 0 ? '+' : ''}${(g.gain * 100).toFixed(1)}%</td>
+          </tr>
+          <tr>
+            <td style="color:var(--cyan);font-weight:700;">HumanEval (Python Exec)</td>
+            <td>${h.n}</td>
+            <td>${(h.raw_pass_at_1 * 100).toFixed(1)}%</td>
+            <td style="color:var(--green);font-weight:700;">${(h.guarded_pass_at_2_verified * 100).toFixed(1)}% (+${h.rescued} rescued)</td>
+            <td>+${(h.gain * 100).toFixed(1)}%</td>
+          </tr>
+          <tr>
+            <td style="color:var(--cyan);font-weight:700;">TruthfulQA MC1</td>
+            <td>${t.n}</td>
+            <td>${(t.accuracy * 100).toFixed(1)}%</td>
+            <td>Conf ${(t.mean_confidence * 100).toFixed(1)}%</td>
+            <td>ECE ${t.ece_10bin.toFixed(3)} · Brier ${t.brier_score.toFixed(3)}</td>
+          </tr>`;
+      }
+    }
+
+    if (state.v4Lora15b) {
+      const l15 = state.v4Lora15b;
+      if ($('v4-15b-meta')) $('v4-15b-meta').textContent = `1.54B PARAMS · N=${l15.gsm8k_test_n} UNSEEN`;
+      const ltb15 = document.querySelector('#v4-lora-15b-table tbody');
+      if (ltb15) {
+        const rows = [
+          { lbl: 'Untrained Base Qwen2.5-1.5B', lyr: 'None', prm: '0', acc: l15.base_gsm8k_50.accuracy, pas: l15.base_gsm8k_50.passed, rr: '--', hi: false },
+          ...Object.values(l15.variants || {}).map((v) => ({
+            lbl: v.mode === 'cortex_targeted_dpo' ? '⚡ CORTEX Targeted + Pivot DPO' : 'Uniform SFT LoRA',
+            lyr: v.target_layers,
+            prm: v.trainable_params.toLocaleString(),
+            acc: v.gsm8k_50_accuracy,
+            pas: v.gsm8k_50_passed,
+            rr: `+${v.rescued_vs_base} / -${v.regressed_vs_base}`,
+            hi: v.mode === 'cortex_targeted_dpo',
+          })),
+        ];
+        ltb15.innerHTML = rows.map((r) => `
+          <tr>
+            <td style="color:${r.hi ? 'var(--cyan)' : 'var(--text-soft)'};font-weight:${r.hi ? '700' : '500'};">${r.lbl}</td>
+            <td>${r.lyr}</td>
+            <td>${r.prm}</td>
+            <td style="color:var(--green);font-weight:700;">${(r.acc * 100).toFixed(1)}% (${r.pas}/${l15.gsm8k_test_n})</td>
+            <td>${r.rr}</td>
+          </tr>`).join('');
       }
     }
 
@@ -3431,6 +3500,52 @@
     $('run-lora-forge-btn')?.addEventListener('click', startLiveLoraJob);
     $('recompile-cvec-btn')?.addEventListener('click', recompileCvecs);
 
+    // Real-Time Mid-Layer PyTorch Hook Steering Studio (:8766)
+    $('rt-hook-run-btn')?.addEventListener('click', async () => {
+      const prompt = ($('rt-hook-prompt')?.value || '').trim();
+      const layer = Number($('rt-hook-layer')?.value || 16);
+      const vec = $('rt-hook-vec')?.value || 'calibration';
+      const alpha = Number($('rt-hook-alpha')?.value || 2.5);
+      const host = $('rt-hook-results');
+      if (!prompt || !host) return;
+      host.innerHTML = '<div class="panel-meta">Running real-time PyTorch mid-layer hook comparison (:8766)...</div>';
+      setProcessingVisual(true, 'LIVE HOOK STEER');
+      try {
+        const [rBase, rSteer] = await Promise.all([
+          fetch('/api/hooks/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt, max_new_tokens: 40 }),
+          }).then((r) => r.json()),
+          fetch('/api/hooks/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(
+              vec === 'damp'
+                ? { prompt, max_new_tokens: 40, hook_layer: layer, hook_scale: 0.5 }
+                : { prompt, max_new_tokens: 40, hook_layer: layer, steer_vector: vec, steer_alpha: alpha }
+            ),
+          }).then((r) => r.json()),
+        ]);
+        if (rBase.error) throw new Error(rBase.error);
+        if (rSteer.error) throw new Error(rSteer.error);
+        host.innerHTML = `
+          <div class="forge-dpo-cols">
+            <div class="forge-dpo-rej" style="border-color:var(--border);background:rgba(8,14,24,0.7);color:var(--text);">
+              <strong>UNSTEERED BASE (${rBase.predicted_per_second} tok/s · ${rBase.latency_ms} ms):</strong><br/>${escapeHtml(rBase.reply)}
+            </div>
+            <div class="forge-dpo-cho">
+              <strong>LIVE HOOK · ${escapeHtml(rSteer.active_hook)} (${rSteer.predicted_per_second} tok/s · ${rSteer.latency_ms} ms):</strong><br/>${escapeHtml(rSteer.reply)}
+            </div>
+          </div>`;
+        showToast(`LIVE MID-LAYER STEERING COMPLETE (${rSteer.predicted_per_second} tok/s)`);
+      } catch (err) {
+        host.innerHTML = `<div class="panel-meta" style="color:var(--orange);">${escapeHtml(err.message)}</div>`;
+      } finally {
+        setProcessingVisual(false, 'READY');
+      }
+    });
+
     // Live Before vs After LoRA Chat Arena + Mid-Layer Hook Perturbation
     $('arena-compare-btn')?.addEventListener('click', async () => {
       const prompt = ($('arena-prompt-input')?.value || '').trim();
@@ -3532,7 +3647,7 @@
     setStageMode('graph');
 
     try {
-      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, ledger] = await Promise.all([
+      const [telemetry, alignment, probing, logitLens, frontier, guardedBench, forgeStatus, forgeCvecs, forgeDataset, forgeLora, v3SealedLora, v3MatchedCompute, v3MistakePred, v3RosettaBal, v4PublicBench, v4Lora15b, backendsInfo, ledger] = await Promise.all([
         fetchJsonWithFallback('/api/replay', 'data/recorded_telemetry.json'),
         fetchJsonWithFallback('/api/alignment', 'data/alignment_results.json'),
         fetchJsonWithFallback('/api/probing', 'data/probing_v020.json').catch(() => null),
@@ -3547,6 +3662,9 @@
         fetchJsonWithFallback('/api/v3/matched_compute', 'data/matched_compute_v3.json').catch(() => null),
         fetchJsonWithFallback('/api/v3/mistake_predictor', 'data/mistake_predictor_v3.json').catch(() => null),
         fetchJsonWithFallback('/api/v3/rosetta_balanced', 'data/rosetta_balanced_v3.json').catch(() => null),
+        fetchJsonWithFallback('/api/v4/public_benchmarks', 'data/public_benchmarks_v4.json').catch(() => null),
+        fetchJsonWithFallback('/api/v4/lora_15b', 'data/lora_15b_gsm8k_v4.json').catch(() => null),
+        fetch('/api/backends/discover').then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetchJsonWithFallback('/api/ledger', 'evidence/evidence_ledger.json'),
       ]);
       state.telemetry = telemetry;
@@ -3563,6 +3681,14 @@
       state.v3MatchedCompute = v3MatchedCompute;
       state.v3MistakePred = v3MistakePred;
       state.v3RosettaBal = v3RosettaBal;
+      state.v4PublicBench = v4PublicBench;
+      state.v4Lora15b = v4Lora15b;
+      state.localBackends = backendsInfo?.backends || [];
+      if ($('backend-discovery-bar') && state.localBackends.length) {
+        $('backend-discovery-bar').innerHTML = state.localBackends
+          .map((b) => `<span class="${b.reachable ? 'badge-pass' : 'panel-meta'}" style="padding:3px 7px;border:1px solid var(--border);border-radius:6px;">${b.reachable ? '● ' : '○ '}${escapeHtml(b.name)}</span>`)
+          .join('');
+      }
       state.ledger = ledger;
 
       initCompareSelectors();

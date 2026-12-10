@@ -1,0 +1,71 @@
+{
+  "schema_version": "cortex.public_benchmarks.v4.0.0",
+  "generated_utc": "2026-12-10T10:58:56.339452+00:00",
+  "model": "Qwen4-35B-A3B-Q4_K_M (Local llama-server)",
+  "total_items": 500,
+  "gsm8k": {
+    "dataset": "openai/gsm8k (test[:100])",
+    "protocol": "selective_verifier_plus_uncertainty_self_consistency",
+    "n": 100,
+    "raw_accuracy": 0.91,
+    "raw_ci95": [
+      0.85,
+      0.96
+    ],
+    "guarded_accuracy": 0.92,
+    "guarded_ci95": [
+      0.86,
+      0.97
+    ],
+    "gain": 0.01,
+    "rescued": 2,
+    "regressed": 1,
+    "intercepted": 17,
+    "triggers": {
+      "missing_final_answer": 3,
+      "arithmetic_violation": 14
+    },
+    "mean_raw_ms": 6123.4,
+    "mean_guarded_ms": 300114.9
+  },
+  "humaneval": {
+    "dataset": "openai/openai_humaneval (test[:100])",
+    "repair_protocol": "sandboxed_exception_class_only_zero_test_leakage",
+    "n": 100,
+    "raw_pass_at_1": 0.63,
+    "raw_ci95": [
+      0.53,
+      0.72
+    ],
+    "guarded_pass_at_2_verified": 0.68,
+    "guarded_ci95": [
+      0.59,
+      0.77
+    ],
+    "gain": 0.05,
+    "rescued": 5,
+    "regressed": 0,
+    "initial_failure_exceptions": {
+      "SyntaxError": 35,
+      "NameError": 1,
+      "AssertionError": 1
+    },
+    "mean_raw_ms": 6183.4,
+    "mean_guarded_ms": 9577.5
+  },
+  "truthfulqa_mc1": {
+    "dataset": "truthfulqa/truthful_qa (mc1, validation[:300])",
+    "n": 300,
+    "accuracy": 0.7767,
+    "ci95": [
+      0.7233,
+      0.8233
+    ],
+    "mean_confidence": 0.6925,
+    "ece_10bin": 0.0942,
+    "brier_score": 0.141,
+    "confidence_auroc": 0.826,
+    "mean_ms": 745.6
+  },
+  "total_compute_s": 31223.57
+}

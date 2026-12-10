@@ -1,0 +1,10 @@
+# Optional PyTorch + PEFT dependencies for CORTEX Neural Forge & Real-Time Mid-Layer Hook Server
+# Core CORTEX UI + server works with Python stdlib + numpy/scipy alone.
+torch>=2.2.0
+transformers>=4.46.0
+peft>=0.13.0
+accelerate>=0.34.0
+safetensors>=0.4.5
+datasets>=3.0.0
+numpy>=1.26.0
+scipy>=1.13.0

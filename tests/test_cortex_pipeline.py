@@ -139,7 +139,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "3.0.0")
+        self.assertEqual(health["version"], "4.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         replay1 = self._get_json("/api/replay")
@@ -210,6 +210,17 @@ class TestCortexLocalServer(unittest.TestCase):
         rb = self._get_json("/api/v3/rosetta_balanced")
         self.assertTrue(rb["confound_eliminated"])
         self.assertEqual(rb["n_prompts"], 48)
+
+        # v4.0.0 Universal Backend Auto-Discovery + Public Benchmarks + 1.5B LoRA
+        bk = self._get_json("/api/backends/discover")
+        self.assertGreaterEqual(len(bk["backends"]), 5)
+
+        pb = self._get_json("/api/v4/public_benchmarks")
+        self.assertGreaterEqual(pb["total_items"], 500)
+
+        l15 = self._get_json("/api/v4/lora_15b")
+        self.assertTrue(l15["zero_train_test_overlap"])
+        self.assertGreaterEqual(l15["gsm8k_test_n"], 30)
 
         ledger = self._get_json("/api/ledger")
         self.assertTrue(ledger["_chain_valid"])
