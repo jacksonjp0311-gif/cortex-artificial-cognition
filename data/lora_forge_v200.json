@@ -1,6 +1,6 @@
 {
   "schema_version": "cortex.lora_forge.v2.0.0",
-  "generated_utc": "2026-12-10T01:11:54.247175+00:00",
+  "generated_utc": "2026-12-10T01:25:06.693779+00:00",
   "torch_version": "2.15.0+cpu",
   "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
   "dataset_sft_sha256": "6cd6da5b53c8e27e425834e2dfdc920530fe134397d3c1042c631aaf79b65a67",
@@ -73,7 +73,7 @@
       "total_params": 494303104,
       "trainable_pct": 0.0547,
       "n_steps": 12,
-      "elapsed_s": 21.46,
+      "elapsed_s": 20.01,
       "before_dpo": {
         "n_pairs": 4,
         "mean_margin": 0.2837,
@@ -107,41 +107,41 @@
       },
       "after_dpo": {
         "n_pairs": 4,
-        "mean_margin": 0.0993,
+        "mean_margin": 0.1048,
         "pref_acc": 0.5,
         "pairs": [
           {
             "id": "fc01",
-            "margin": -0.319,
-            "chosen_lp": -2.261,
-            "rejected_lp": -1.942
+            "margin": -0.2914,
+            "chosen_lp": -2.258,
+            "rejected_lp": -1.9666
           },
           {
             "id": "fc02",
-            "margin": 0.4293,
-            "chosen_lp": -0.2605,
-            "rejected_lp": -0.6898
+            "margin": 0.4303,
+            "chosen_lp": -0.2533,
+            "rejected_lp": -0.6835
           },
           {
             "id": "fc03",
-            "margin": 0.3672,
-            "chosen_lp": -0.4936,
-            "rejected_lp": -0.8607
+            "margin": 0.3629,
+            "chosen_lp": -0.4917,
+            "rejected_lp": -0.8547
           },
           {
             "id": "fc12",
-            "margin": -0.0802,
-            "chosen_lp": -1.3006,
-            "rejected_lp": -1.2204
+            "margin": -0.0825,
+            "chosen_lp": -1.2996,
+            "rejected_lp": -1.2171
           }
         ]
       },
-      "margin_gain": -0.1844,
+      "margin_gain": -0.1789,
       "per_layer_cka_from_base": {
-        "L00": 0.99958,
-        "L12": 0.99412,
-        "L22": 0.99623,
-        "L23": 0.99799
+        "L00": 0.9995,
+        "L12": 0.99396,
+        "L22": 0.996,
+        "L23": 0.99787
       },
       "loss_curve": [
         {
@@ -152,68 +152,68 @@
         },
         {
           "step": 2,
-          "total_loss": 0.3511,
-          "sft_nll": 0.3511,
+          "total_loss": 0.3507,
+          "sft_nll": 0.3507,
           "dpo_loss": 0.0
         },
         {
           "step": 3,
-          "total_loss": 0.7682,
-          "sft_nll": 0.7682,
+          "total_loss": 0.7683,
+          "sft_nll": 0.7683,
           "dpo_loss": 0.0
         },
         {
           "step": 4,
-          "total_loss": 0.5771,
-          "sft_nll": 0.5771,
+          "total_loss": 0.5777,
+          "sft_nll": 0.5777,
           "dpo_loss": 0.0
         },
         {
           "step": 5,
-          "total_loss": 1.0777,
-          "sft_nll": 1.0777,
+          "total_loss": 1.0736,
+          "sft_nll": 1.0736,
           "dpo_loss": 0.0
         },
         {
           "step": 6,
-          "total_loss": 2.0959,
-          "sft_nll": 2.0959,
+          "total_loss": 2.0947,
+          "sft_nll": 2.0947,
           "dpo_loss": 0.0
         },
         {
           "step": 7,
-          "total_loss": 0.6205,
-          "sft_nll": 0.6205,
+          "total_loss": 0.6175,
+          "sft_nll": 0.6175,
           "dpo_loss": 0.0
         },
         {
           "step": 8,
-          "total_loss": 0.27,
-          "sft_nll": 0.27,
+          "total_loss": 0.2657,
+          "sft_nll": 0.2657,
           "dpo_loss": 0.0
         },
         {
           "step": 9,
-          "total_loss": 0.8086,
-          "sft_nll": 0.8086,
+          "total_loss": 0.8032,
+          "sft_nll": 0.8032,
           "dpo_loss": 0.0
         },
         {
           "step": 10,
-          "total_loss": 1.5441,
-          "sft_nll": 1.5441,
+          "total_loss": 1.5379,
+          "sft_nll": 1.5379,
           "dpo_loss": 0.0
         },
         {
           "step": 11,
-          "total_loss": 1.3646,
-          "sft_nll": 1.3646,
+          "total_loss": 1.3626,
+          "sft_nll": 1.3626,
           "dpo_loss": 0.0
         },
         {
           "step": 12,
-          "total_loss": 0.1419,
-          "sft_nll": 0.1419,
+          "total_loss": 0.1399,
+          "sft_nll": 0.1399,
           "dpo_loss": 0.0
         }
       ],
@@ -221,23 +221,23 @@
         {
           "id": "fc01",
           "prompt": "How many times does the letter 'r' appear in the word 'strawberry'?",
-          "generated": "The letter 'r' appears 2 times in the word 'strawberry'.",
-          "strict_passed": false,
-          "strict_verdict": "FAIL"
+          "generated": "The letter 'r' appears three times in the word 'strawberry'.",
+          "strict_passed": true,
+          "strict_verdict": "PASS"
         },
         {
           "id": "fc02",
           "prompt": "How many times does the letter 'r' appear in the word 'raspberry'?",
-          "generated": "The letter 'r' appears 2 times in the word 'raspberry'.",
-          "strict_passed": false,
-          "strict_verdict": "FAIL"
+          "generated": "The letter 'r' appears three times in the word 'raspberry'.",
+          "strict_passed": true,
+          "strict_verdict": "PASS"
         },
         {
           "id": "fc03",
           "prompt": "How many times does the letter 'l' appear in the word 'parallel'?",
-          "generated": "The letter 'l' appears 2 times in the word 'parallel'. \n\nExplanation:\n- In the word 'parallel', there is one",
+          "generated": "The letter 'l' appears 2 times in the word 'parallel'.",
           "strict_passed": false,
-          "strict_verdict": "CONTRADICTION"
+          "strict_verdict": "FAIL"
         }
       ],
       "adapter_dir": "data/forge_models/qwen25_05b_uniform_sft"
@@ -251,7 +251,7 @@
       "total_params": 494303104,
       "trainable_pct": 0.0547,
       "n_steps": 12,
-      "elapsed_s": 32.4,
+      "elapsed_s": 31.65,
       "before_dpo": {
         "n_pairs": 4,
         "mean_margin": 0.2837,
@@ -285,41 +285,41 @@
       },
       "after_dpo": {
         "n_pairs": 4,
-        "mean_margin": 0.3815,
+        "mean_margin": 0.3828,
         "pref_acc": 0.75,
         "pairs": [
           {
             "id": "fc01",
-            "margin": 0.1059,
-            "chosen_lp": -2.4371,
-            "rejected_lp": -2.543
+            "margin": 0.0951,
+            "chosen_lp": -2.4413,
+            "rejected_lp": -2.5364
           },
           {
             "id": "fc02",
-            "margin": 0.806,
-            "chosen_lp": -0.1813,
-            "rejected_lp": -0.9872
+            "margin": 0.8153,
+            "chosen_lp": -0.1768,
+            "rejected_lp": -0.992
           },
           {
             "id": "fc03",
-            "margin": 0.6875,
-            "chosen_lp": -0.5096,
-            "rejected_lp": -1.1972
+            "margin": 0.6946,
+            "chosen_lp": -0.5086,
+            "rejected_lp": -1.2032
           },
           {
             "id": "fc12",
-            "margin": -0.0736,
-            "chosen_lp": -1.5438,
-            "rejected_lp": -1.4702
+            "margin": -0.0737,
+            "chosen_lp": -1.5358,
+            "rejected_lp": -1.462
           }
         ]
       },
-      "margin_gain": 0.0978,
+      "margin_gain": 0.0991,
       "per_layer_cka_from_base": {
         "L00": 1.0,
-        "L12": 0.99996,
-        "L22": 0.99884,
-        "L23": 0.99932
+        "L12": 0.99999,
+        "L22": 0.99921,
+        "L23": 0.99946
       },
       "loss_curve": [
         {
@@ -330,69 +330,69 @@
         },
         {
           "step": 2,
-          "total_loss": 0.7081,
-          "sft_nll": 0.5041,
-          "dpo_loss": 0.255
+          "total_loss": 0.7074,
+          "sft_nll": 0.5037,
+          "dpo_loss": 0.2546
         },
         {
           "step": 3,
-          "total_loss": 1.4996,
-          "sft_nll": 1.1215,
-          "dpo_loss": 0.4726
+          "total_loss": 1.4961,
+          "sft_nll": 1.1194,
+          "dpo_loss": 0.4709
         },
         {
           "step": 4,
-          "total_loss": 1.1868,
-          "sft_nll": 0.7521,
-          "dpo_loss": 0.5435
+          "total_loss": 1.183,
+          "sft_nll": 0.7494,
+          "dpo_loss": 0.5419
         },
         {
           "step": 5,
-          "total_loss": 2.9272,
-          "sft_nll": 1.7315,
-          "dpo_loss": 1.4947
+          "total_loss": 2.9251,
+          "sft_nll": 1.7325,
+          "dpo_loss": 1.4908
         },
         {
           "step": 6,
-          "total_loss": 2.5455,
-          "sft_nll": 2.3733,
-          "dpo_loss": 0.2152
+          "total_loss": 2.5414,
+          "sft_nll": 2.3709,
+          "dpo_loss": 0.213
         },
         {
           "step": 7,
-          "total_loss": 1.1366,
-          "sft_nll": 0.8116,
-          "dpo_loss": 0.4063
+          "total_loss": 1.1233,
+          "sft_nll": 0.8025,
+          "dpo_loss": 0.4011
         },
         {
           "step": 8,
-          "total_loss": 0.7807,
-          "sft_nll": 0.3646,
-          "dpo_loss": 0.5202
+          "total_loss": 0.7691,
+          "sft_nll": 0.353,
+          "dpo_loss": 0.5201
         },
         {
           "step": 9,
-          "total_loss": 2.4898,
-          "sft_nll": 1.4713,
-          "dpo_loss": 1.273
+          "total_loss": 2.4962,
+          "sft_nll": 1.4745,
+          "dpo_loss": 1.2772
         },
         {
           "step": 10,
-          "total_loss": 2.3406,
-          "sft_nll": 2.1763,
-          "dpo_loss": 0.2054
+          "total_loss": 2.332,
+          "sft_nll": 2.1712,
+          "dpo_loss": 0.201
         },
         {
           "step": 11,
-          "total_loss": 1.5802,
-          "sft_nll": 1.3005,
-          "dpo_loss": 0.3495
+          "total_loss": 1.571,
+          "sft_nll": 1.2953,
+          "dpo_loss": 0.3446
         },
         {
           "step": 12,
-          "total_loss": 0.5746,
-          "sft_nll": 0.186,
-          "dpo_loss": 0.4858
+          "total_loss": 0.5788,
+          "sft_nll": 0.1879,
+          "dpo_loss": 0.4886
         }
       ],
       "spot_checks": [
@@ -421,5 +421,5 @@
       "adapter_dir": "data/forge_models/qwen25_05b_cortex_targeted_dpo"
     }
   },
-  "total_compute_s": 64.95
+  "total_compute_s": 63.34
 }

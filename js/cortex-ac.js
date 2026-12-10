@@ -16,6 +16,7 @@
     forgeTraining: false,
     forgeTimer: null,
     forgeTargetModel: 'mod_add',
+    cvecAlpha: 2.0,
     forgePivotWeighted: false,
     forgeTargetLayers: new Set([0, 1, 2, 3]),
     copilotMessages: [],
@@ -2843,23 +2844,59 @@
       }
     }
 
-    // GGUF Control Vectors Card
+    // GGUF Control Vectors Card + Interactive Alpha Steering Preview
+    const steerData = state.frontier?.handoff_and_steering?.calibration_steering_heldout?.by_channel;
+    const sPreviewBody = document.querySelector('#cvec-steering-preview-table tbody');
+    if (steerData && sPreviewBody) {
+      const roles = {
+        C0: 'Primary steering lever (strongest control)',
+        C1: 'Secondary decision lane',
+        C2: 'Low readout disruption (representation lane)',
+        C3: 'Minimal readout shift (lexical entry lane)',
+      };
+      sPreviewBody.innerHTML = steerData
+        .map((ch) => {
+          const pt = (ch.sweep || []).find((s) => Math.abs(s.alpha - state.cvecAlpha) < 0.05) || ch.sweep?.[ch.sweep.length - 1];
+          if (!pt) return '';
+          return `
+            <tr>
+              <td style="color:var(--cyan);font-weight:700;">${ch.channel}</td>
+              <td style="color:${pt.top1_flip_rate >= 0.3 ? 'var(--orange)' : 'var(--text)'};font-weight:700;">${(pt.top1_flip_rate * 100).toFixed(0)}%</td>
+              <td>${pt.mean_kl_bits.toFixed(3)} b</td>
+              <td style="color:${pt.mean_entropy_delta_bits >= 0 ? 'var(--cyan)' : 'var(--green)'};">${pt.mean_entropy_delta_bits >= 0 ? '+' : ''}${pt.mean_entropy_delta_bits.toFixed(3)} b</td>
+              <td style="color:var(--muted);">${roles[ch.channel] || ''}</td>
+            </tr>`;
+        })
+        .join('');
+    }
+
     const cv = state.forgeCvecs;
     const cvHost = $('forge-cvec-list');
     if (cv && cvHost) {
       cvHost.innerHTML = (cv.vectors || [])
         .map(
-          (v) => `
+          (v, idx) => `
         <div class="forge-cvec-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong style="color:var(--cyan);font-size:12px;">${escapeHtml(v.name)}</strong>
-            <span class="badge-pass">GGUF v${v.gguf_version} · ${v.n_layers}L · ${(v.size_bytes / 1024).toFixed(1)} KB</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="badge-pass">GGUF v${v.gguf_version} · ${v.n_layers}L · ${(v.size_bytes / 1024).toFixed(1)} KB</span>
+              <button class="btn copy-cvec-btn" data-cvec-idx="${idx}" type="button" style="padding:3px 8px;font-size:10px;">Copy Cmd</button>
+            </div>
           </div>
           <div class="panel-meta" style="margin-top:4px;">${escapeHtml(v.description)} · Peak Contrast: L${v.peak_contrast_layer} (L2=${v.peak_contrast_l2}) · SHA ${v.sha256.slice(0, 12)}</div>
           <div class="forge-cmd">${escapeHtml(v.llama_cli_example)}</div>
         </div>`
         )
         .join('');
+      cvHost.querySelectorAll('.copy-cvec-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = cv.vectors[Number(btn.dataset.cvecIdx)];
+          if (v && navigator.clipboard) {
+            navigator.clipboard.writeText(v.llama_cli_example).then(() => showToast(`COPIED ${v.name.toUpperCase()} COMMAND`));
+          }
+        });
+      });
     }
 
     // PyTorch + PEFT LoRA Forge Card
@@ -3059,7 +3096,18 @@
       }
     };
 
-    const selectTargetModel = async (targetId) => {
+    const normalizeTargetId = (raw) => {
+      const s = String(raw || '').trim().toLowerCase().replace(/[-\s]+/g, '_');
+      if (['mod_add', 'char_count', 'qwen25_05b_lora', 'qwen4_35b_cvec'].includes(s)) return s;
+      if (s.includes('qwen4') || s.includes('35b') || s.includes('steer') || s.includes('cvec')) return 'qwen4_35b_cvec';
+      if (s.includes('qwen2') || s.includes('lora') || s.includes('05b') || s.includes('0.5b')) return 'qwen25_05b_lora';
+      if (s.includes('char') || s.includes('letter') || s.includes('count') || s.includes('strawberry')) return 'char_count';
+      if (s.includes('mod') || s.includes('clock') || s.includes('math')) return 'mod_add';
+      return 'mod_add';
+    };
+
+    const selectTargetModel = async (rawTargetId) => {
+      const targetId = normalizeTargetId(rawTargetId);
       state.forgeTargetModel = targetId;
       document.querySelectorAll('.forge-model-card[data-target]').forEach((b) => {
         b.classList.toggle('active', b.dataset.target === targetId);
@@ -3069,8 +3117,16 @@
       } else {
         renderForgeStudio();
       }
-      showToast(`SELECTED: ${targetId.toUpperCase()}`);
+      showToast(`SWITCHED TO: ${targetId.toUpperCase()}`);
     };
+
+    document.querySelectorAll('#cvec-alpha-pills [data-alpha]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.cvecAlpha = Number(btn.dataset.alpha);
+        document.querySelectorAll('#cvec-alpha-pills [data-alpha]').forEach((b) => b.classList.toggle('active', b === btn));
+        renderForgeStudio();
+      });
+    });
 
     document.querySelectorAll('.forge-model-card[data-target]').forEach((btn) => {
       btn.addEventListener('click', () => selectTargetModel(btn.dataset.target));

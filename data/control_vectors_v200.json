@@ -1,6 +1,6 @@
 {
   "schema_version": "cortex.control_vectors.v2.0.0",
-  "generated_utc": "2026-12-10T00:47:24.208103+00:00",
+  "generated_utc": "2026-12-10T01:23:46.943122+00:00",
   "source_corpus": "data/aperture_n120 (4,800 verified Qwen4-35B tensors)",
   "vectors": [
     {
