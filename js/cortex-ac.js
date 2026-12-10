@@ -2768,18 +2768,35 @@
   }
 
   function renderForgeStudio() {
+    // Show ONLY the active model's dedicated stage pane (zero visual clutter!)
+    const isBaby = state.forgeTargetModel === 'mod_add' || state.forgeTargetModel === 'char_count';
+    $('forge-stage-baby')?.classList.toggle('active', isBaby);
+    $('forge-stage-lora')?.classList.toggle('active', state.forgeTargetModel === 'qwen25_05b_lora');
+    $('forge-stage-cvec')?.classList.toggle('active', state.forgeTargetModel === 'qwen4_35b_cvec');
+
     updateForgeNarrator();
     const st = state.forgeStatus;
     if (st && st.latest) {
       const lat = st.latest;
       if ($('forge-kpi-step')) $('forge-kpi-step').textContent = String(st.step);
       if ($('forge-kpi-task')) {
-        $('forge-kpi-task').textContent = st.config.task === 'char_count' ? 'BABY LETTER-COUNTER AI' : 'BABY CLOCK-MATH AI (MOD 13)';
+        $('forge-kpi-task').textContent = st.config.task === 'char_count'
+          ? 'Baby Letter-Counter AI · Live Brain Growth'
+          : 'Baby Clock-Math AI · Live Brain Growth';
       }
       if ($('forge-kpi-valacc')) $('forge-kpi-valacc').textContent = `${(lat.val_acc * 100).toFixed(1)}%`;
       if ($('forge-kpi-trainacc')) {
         const guess = st.config.task === 'char_count' ? '14.3%' : '7.7%';
         $('forge-kpi-trainacc').textContent = `FLASHCARDS ${(lat.train_acc * 100).toFixed(1)}% · GUESSING ${guess}`;
+      }
+      const lrs = lat.layers || [];
+      const l3 = lrs[lrs.length - 1];
+      if ($('forge-kpi-rewired') && l3) {
+        $('forge-kpi-rewired').textContent = `${Math.round((1 - l3.cka_from_init) * 100)}%`;
+      }
+      if ($('forge-kpi-width') && lrs.length) {
+        const maxPr = Math.max(...lrs.map((x) => x.pr || 0));
+        $('forge-kpi-width').textContent = `PEAK WIDTH: ${maxPr.toFixed(1)}`;
       }
       drawForgeCurves(st.history || []);
       const tb = document.querySelector('#forge-layers-table tbody');
@@ -2858,7 +2875,7 @@
         $('forge-kpi-lora-sub').textContent = `TARGETED DPO (${tgt.margin_gain >= 0 ? '+' : ''}${tgt.margin_gain.toFixed(2)}) VS UNIFORM (${uni.margin_gain >= 0 ? '+' : ''}${uni.margin_gain.toFixed(2)})`;
       }
       if ($('lora-forge-meta')) {
-        $('lora-forge-meta').textContent = `${lf.base_model} · ${lf.total_compute_s}s`;
+        $('lora-forge-meta').textContent = `${lf.total_compute_s}s`;
       }
       const ltb = document.querySelector('#lora-compare-table tbody');
       if (ltb) {
@@ -2976,6 +2993,8 @@
         });
         if (!res.ok) return;
         state.forgePerturb = await res.json();
+        const det = $('forge-inside-drawer');
+        if (det) det.open = true;
         renderForgeStudio();
         showToast('LANE STRESS-TEST COMPLETE');
       } catch (err) {

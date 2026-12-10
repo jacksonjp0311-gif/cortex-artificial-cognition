@@ -1320,8 +1320,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "2.1.0",
-                    "edition": "The Human-Guided Neural Forge",
+                    "version": "2.2.0",
+                    "edition": "Calm Human-Guided Neural Forge",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
