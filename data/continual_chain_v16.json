@@ -1,0 +1,320 @@
+{
+  "schema_version": "cortex_continual_chain_v16",
+  "timestamp_utc": "2026-12-11T00:40:11.264428+00:00",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "n_tasks": 5,
+  "layers": [
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "runtime_sec": 646.09,
+  "base_task_nlls": {
+    "T1_orbital_codex": 8.3173,
+    "T2_bioma_guild": 9.7222,
+    "T3_chronos_protocol": 10.6343,
+    "T4_aether_ledger": 10.7263,
+    "T5_forge_cipher": 11.1861
+  },
+  "arms": {
+    "unprojected": {
+      "mode": "unprojected",
+      "final_general_kl_bits": 0.01458,
+      "final_mean_prior_forgetting_nll": 3.1004,
+      "final_t1_nll": 5.9635,
+      "final_mean_5task_nll": 3.3585,
+      "mean_5task_nll_drop": 6.7587,
+      "steps": [
+        {
+          "task_index": 1,
+          "task_id": "T1_orbital_codex",
+          "task_name": "T1: Orbital Codex (Planets vs Metals)",
+          "base_nll": 8.3173,
+          "post_nll": 1.9758,
+          "nll_drop": 6.3415,
+          "general_kl_bits": 0.00682,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 1.9758
+          },
+          "mean_prior_task_forgetting_nll": 0.0,
+          "max_in_leak": 0.0,
+          "max_out_leak": 0.0
+        },
+        {
+          "task_index": 2,
+          "task_id": "T2_bioma_guild",
+          "task_name": "T2: Bioma Guild (Trees vs Ocean Fauna)",
+          "base_nll": 9.7222,
+          "post_nll": 0.7973,
+          "nll_drop": 8.9249,
+          "general_kl_bits": 0.00987,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 2.3692,
+            "T2_bioma_guild": 0.7973
+          },
+          "mean_prior_task_forgetting_nll": 0.3934,
+          "max_in_leak": 0.0,
+          "max_out_leak": 0.0
+        },
+        {
+          "task_index": 3,
+          "task_id": "T3_chronos_protocol",
+          "task_name": "T3: Chronos Protocol (Seasons vs Instruments)",
+          "base_nll": 10.6343,
+          "post_nll": 0.1517,
+          "nll_drop": 10.4826,
+          "general_kl_bits": 0.01301,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 3.1112,
+            "T2_bioma_guild": 3.0994,
+            "T3_chronos_protocol": 0.1517
+          },
+          "mean_prior_task_forgetting_nll": 1.7188,
+          "max_in_leak": 0.0,
+          "max_out_leak": 0.0
+        },
+        {
+          "task_index": 4,
+          "task_id": "T4_aether_ledger",
+          "task_name": "T4: Aether Ledger (Cities vs Rivers)",
+          "base_nll": 10.7263,
+          "post_nll": 1.1803,
+          "nll_drop": 9.546,
+          "general_kl_bits": 0.01454,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 3.787,
+            "T2_bioma_guild": 3.2704,
+            "T3_chronos_protocol": 2.9286,
+            "T4_aether_ledger": 1.1803
+          },
+          "mean_prior_task_forgetting_nll": 2.3537,
+          "max_in_leak": 0.0,
+          "max_out_leak": 0.0
+        },
+        {
+          "task_index": 5,
+          "task_id": "T5_forge_cipher",
+          "task_name": "T5: Forge Cipher (Colors vs Shapes)",
+          "base_nll": 11.1861,
+          "post_nll": 0.2857,
+          "nll_drop": 10.9004,
+          "general_kl_bits": 0.01458,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 5.9635,
+            "T2_bioma_guild": 4.7473,
+            "T3_chronos_protocol": 3.8999,
+            "T4_aether_ledger": 1.8959,
+            "T5_forge_cipher": 0.2857
+          },
+          "mean_prior_task_forgetting_nll": 3.1004,
+          "max_in_leak": 0.0,
+          "max_out_leak": 0.0
+        }
+      ]
+    },
+    "input_only": {
+      "mode": "input_only",
+      "final_general_kl_bits": 0.00192,
+      "final_mean_prior_forgetting_nll": 3.6507,
+      "final_t1_nll": 6.1575,
+      "final_mean_5task_nll": 3.9762,
+      "mean_5task_nll_drop": 6.141,
+      "steps": [
+        {
+          "task_index": 1,
+          "task_id": "T1_orbital_codex",
+          "task_name": "T1: Orbital Codex (Planets vs Metals)",
+          "base_nll": 8.3173,
+          "post_nll": 2.0395,
+          "nll_drop": 6.2778,
+          "general_kl_bits": 0.00172,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 2.0395
+          },
+          "mean_prior_task_forgetting_nll": 0.0,
+          "max_in_leak": 5.23e-08,
+          "max_out_leak": 0.0
+        },
+        {
+          "task_index": 2,
+          "task_id": "T2_bioma_guild",
+          "task_name": "T2: Bioma Guild (Trees vs Ocean Fauna)",
+          "base_nll": 9.7222,
+          "post_nll": 1.0312,
+          "nll_drop": 8.691,
+          "general_kl_bits": 0.00188,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 1.9488,
+            "T2_bioma_guild": 1.0312
+          },
+          "mean_prior_task_forgetting_nll": 0.0,
+          "max_in_leak": 7.35e-08,
+          "max_out_leak": 0.0
+        },
+        {
+          "task_index": 3,
+          "task_id": "T3_chronos_protocol",
+          "task_name": "T3: Chronos Protocol (Seasons vs Instruments)",
+          "base_nll": 10.6343,
+          "post_nll": 0.7543,
+          "nll_drop": 9.88,
+          "general_kl_bits": 0.00172,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 3.0901,
+            "T2_bioma_guild": 2.6732,
+            "T3_chronos_protocol": 0.7543
+          },
+          "mean_prior_task_forgetting_nll": 1.3463,
+          "max_in_leak": 7.8e-08,
+          "max_out_leak": 0.0
+        },
+        {
+          "task_index": 4,
+          "task_id": "T4_aether_ledger",
+          "task_name": "T4: Aether Ledger (Cities vs Rivers)",
+          "base_nll": 10.7263,
+          "post_nll": 1.3328,
+          "nll_drop": 9.3935,
+          "general_kl_bits": 0.00179,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 3.2868,
+            "T2_bioma_guild": 3.1556,
+            "T3_chronos_protocol": 3.333,
+            "T4_aether_ledger": 1.3328
+          },
+          "mean_prior_task_forgetting_nll": 1.9835,
+          "max_in_leak": 8.16e-08,
+          "max_out_leak": 0.0
+        },
+        {
+          "task_index": 5,
+          "task_id": "T5_forge_cipher",
+          "task_name": "T5: Forge Cipher (Colors vs Shapes)",
+          "base_nll": 11.1861,
+          "post_nll": 0.1206,
+          "nll_drop": 11.0655,
+          "general_kl_bits": 0.00192,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 6.1575,
+            "T2_bioma_guild": 5.0916,
+            "T3_chronos_protocol": 4.2021,
+            "T4_aether_ledger": 4.3094,
+            "T5_forge_cipher": 0.1206
+          },
+          "mean_prior_task_forgetting_nll": 3.6507,
+          "max_in_leak": 8.18e-08,
+          "max_out_leak": 0.0
+        }
+      ]
+    },
+    "bilateral": {
+      "mode": "bilateral",
+      "final_general_kl_bits": 0.00157,
+      "final_mean_prior_forgetting_nll": 2.3761,
+      "final_t1_nll": 4.5239,
+      "final_mean_5task_nll": 2.921,
+      "mean_5task_nll_drop": 7.1962,
+      "steps": [
+        {
+          "task_index": 1,
+          "task_id": "T1_orbital_codex",
+          "task_name": "T1: Orbital Codex (Planets vs Metals)",
+          "base_nll": 8.3173,
+          "post_nll": 2.0684,
+          "nll_drop": 6.2489,
+          "general_kl_bits": 0.0017,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 2.0684
+          },
+          "mean_prior_task_forgetting_nll": 0.0,
+          "max_in_leak": 5.33e-08,
+          "max_out_leak": 6.89e-08
+        },
+        {
+          "task_index": 2,
+          "task_id": "T2_bioma_guild",
+          "task_name": "T2: Bioma Guild (Trees vs Ocean Fauna)",
+          "base_nll": 9.7222,
+          "post_nll": 1.0797,
+          "nll_drop": 8.6425,
+          "general_kl_bits": 0.00134,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 1.9358,
+            "T2_bioma_guild": 1.0797
+          },
+          "mean_prior_task_forgetting_nll": 0.0,
+          "max_in_leak": 6.92e-08,
+          "max_out_leak": 8.16e-08
+        },
+        {
+          "task_index": 3,
+          "task_id": "T3_chronos_protocol",
+          "task_name": "T3: Chronos Protocol (Seasons vs Instruments)",
+          "base_nll": 10.6343,
+          "post_nll": 0.1835,
+          "nll_drop": 10.4508,
+          "general_kl_bits": 0.00138,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 3.5996,
+            "T2_bioma_guild": 3.2138,
+            "T3_chronos_protocol": 0.1835
+          },
+          "mean_prior_task_forgetting_nll": 1.8327,
+          "max_in_leak": 7.69e-08,
+          "max_out_leak": 8.46e-08
+        },
+        {
+          "task_index": 4,
+          "task_id": "T4_aether_ledger",
+          "task_name": "T4: Aether Ledger (Cities vs Rivers)",
+          "base_nll": 10.7263,
+          "post_nll": 1.3765,
+          "nll_drop": 9.3498,
+          "general_kl_bits": 0.00168,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 3.7498,
+            "T2_bioma_guild": 3.6839,
+            "T3_chronos_protocol": 2.3785,
+            "T4_aether_ledger": 1.3765
+          },
+          "mean_prior_task_forgetting_nll": 2.1602,
+          "max_in_leak": 8.16e-08,
+          "max_out_leak": 9.24e-08
+        },
+        {
+          "task_index": 5,
+          "task_id": "T5_forge_cipher",
+          "task_name": "T5: Forge Cipher (Colors vs Shapes)",
+          "base_nll": 11.1861,
+          "post_nll": 0.3925,
+          "nll_drop": 10.7936,
+          "general_kl_bits": 0.00157,
+          "seen_task_nlls": {
+            "T1_orbital_codex": 4.5239,
+            "T2_bioma_guild": 4.0044,
+            "T3_chronos_protocol": 2.7806,
+            "T4_aether_ledger": 2.9036,
+            "T5_forge_cipher": 0.3925
+          },
+          "mean_prior_task_forgetting_nll": 2.3761,
+          "max_in_leak": 7.27e-08,
+          "max_out_leak": 8.14e-08
+        }
+      ]
+    }
+  },
+  "summary": {
+    "verdict": "PASS",
+    "bilateral_kl_reduction_vs_unprojected": 9.29,
+    "bilateral_gain_over_input_only_alphaedit": 1.22,
+    "bilateral_5task_plasticity_pct": 106.5,
+    "unproj_final_gen_kl_bits": 0.01458,
+    "input_only_final_gen_kl_bits": 0.00192,
+    "bilateral_final_gen_kl_bits": 0.00157,
+    "unproj_prior_task_forgetting": 3.1004,
+    "bilateral_prior_task_forgetting": 2.3761
+  },
+  "sha256": "d0d2c242591ef590f2d93a8a1b511dfb229d9f724def66daf49787138238fdbe"
+}

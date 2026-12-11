@@ -13,17 +13,46 @@ so mid-layer forward hooks (`register_forward_hook`) execute at FULL SPEED durin
 from __future__ import annotations
 
 import argparse
+import gc
 import hashlib
 import json
 import math
+import sys
+import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
+
+from cortex_lab.cartridge import LiveCartridgeMixer, list_cartridges, load_cartridge
+from cortex_lab.crucible import evaluate_crucible_gate, issue_model_passport
+from cortex_lab.genesis import train_genesis_model
+from cortex_lab.kfac import (
+    DEFAULT_RETENTION_ANCHORS,
+    compute_bilateral_subspaces,
+    measure_retention_kl,
+    merge_recursive_subspaces,
+    train_bilateral_kfac_skill,
+)
+from cortex_lab.spectral import analyze_matrix_mri, extract_layer_states_fast, scan_layer_curvature_vaults
+
+CARTRIDGE_DIR = REPO_ROOT / "cartridges"
+MODELS_FORGED_DIR = REPO_ROOT / "models_forged"
+STUDIO_MODEL_CATALOG = [
+    {"id": "Qwen/Qwen2.5-0.5B-Instruct", "label": "Qwen2.5-0.5B (Fast Local)", "params": "0.49B", "d": 896},
+    {"id": "Qwen/Qwen2.5-1.5B-Instruct", "label": "Qwen2.5-1.5B (Balanced)", "params": "1.54B", "d": 1536},
+    {"id": "HuggingFaceTB/SmolLM2-1.7B-Instruct", "label": "SmolLM2-1.7B (Llama Family)", "params": "1.71B", "d": 2048},
+    {"id": "Qwen/Qwen2.5-7B-Instruct", "label": "Qwen2.5-7B (7.61B Flagship)", "params": "7.61B", "d": 3584},
+]
 
 
 class RealTimeHookEngine:
@@ -43,9 +72,17 @@ class RealTimeHookEngine:
         self.steer_vectors: dict[str, dict[int, torch.Tensor]] = {}
         self.donor_pool: dict[str, dict[tuple[int, str], tuple[torch.Tensor, torch.Tensor, float]]] = {}
         self.anchor_ref_probs: list[torch.Tensor] = []
+        self._lock = threading.Lock()
+        self.cartridge_mixer = LiveCartridgeMixer(self.model)
+        self.kfac_base_state: dict[str, torch.Tensor] | None = None
+        self.kfac_subspaces: dict[str, dict[str, Any]] | None = None
+        self.kfac_ref_probs: list[torch.Tensor] | None = None
+        self.kfac_skill_stack: list[dict[str, Any]] = []
+        self.last_mri: dict[str, Any] | None = None
         self._precompute_live_steering_vectors()
         self._load_v6_donor_pool()
-        print(f"[HookServer] Ready in {time.perf_counter() - t0:.2f}s ({self.n_layers} layers, d={self.hidden_size}, donors={list(self.donor_pool.keys())})")
+        self._reload_studio_cartridges()
+        print(f"[HookServer] Ready in {time.perf_counter() - t0:.2f}s ({self.n_layers} layers, d={self.hidden_size}, donors={list(self.donor_pool.keys())}, cartridges={len(self.cartridge_mixer.mounted)})")
 
     @torch.no_grad()
     def _capture_last_token_layers(self, prompts: list[str], layer_ids: list[int]) -> dict[int, torch.Tensor]:
@@ -442,6 +479,279 @@ class RealTimeHookEngine:
             "elapsed_s": round(time.perf_counter() - t0, 2),
         }
 
+    # -------------------------------------------------------------------------
+    # CORTEX Studio v16.0 Live Methods (Hot-Swap, MRI, .ctx Cartridges, K-FAC, Genesis)
+    # -------------------------------------------------------------------------
+    def _reload_studio_cartridges(self) -> list[dict[str, Any]]:
+        self.cartridge_mixer = LiveCartridgeMixer(self.model)
+        catalog = list_cartridges(CARTRIDGE_DIR)
+        for item in catalog:
+            if item.get("error"):
+                continue
+            try:
+                doc = load_cartridge(CARTRIDGE_DIR / item["filename"])
+                # Mount all cartridges whose target hidden_dim matches current model
+                ops = doc.get("layer_ops") or []
+                if ops and int(ops[0].get("d_target", -1)) == self.hidden_size:
+                    self.cartridge_mixer.mount(doc)
+            except Exception:
+                pass
+        return catalog
+
+    def studio_status(self) -> dict[str, Any]:
+        catalog = self._reload_studio_cartridges()
+        mounted_ids = set(self.cartridge_mixer.mounted.keys())
+        for c in catalog:
+            c["compatible_with_active"] = c.get("id") in mounted_ids
+        forged = []
+        if MODELS_FORGED_DIR.exists():
+            for p in sorted(MODELS_FORGED_DIR.iterdir()):
+                forged.append({"name": p.name, "is_dir": p.is_dir(), "size_kb": round(p.stat().st_size / 1024, 1) if p.is_file() else None})
+        return {
+            "status": "ok",
+            "version": "16.0.0",
+            "active_model": self.model_id,
+            "device": self.device,
+            "n_layers": self.n_layers,
+            "hidden_size": self.hidden_size,
+            "model_catalog": STUDIO_MODEL_CATALOG,
+            "cartridges": catalog,
+            "mounted_cartridges": sorted(mounted_ids),
+            "kfac_skill_stack": self.kfac_skill_stack,
+            "forged_models": forged,
+            "last_mri": self.last_mri,
+        }
+
+    def studio_switch_model(self, model_id: str) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        with self._lock:
+            if model_id == self.model_id:
+                return {"ok": True, "switched": False, "status": self.studio_status(), "elapsed_s": 0.0}
+            del self.model
+            self.kfac_base_state = None
+            self.kfac_subspaces = None
+            self.kfac_ref_probs = None
+            self.kfac_skill_stack = []
+            self.last_mri = None
+            gc.collect()
+            self.model_id = model_id
+            dtype = torch.bfloat16 if ("7B" in model_id or "1.7B" in model_id or "1.5B" in model_id) else torch.float32
+            self.tokenizer = AutoTokenizer.from_pretrained(model_id)
+            if self.tokenizer.pad_token is None:
+                self.tokenizer.pad_token = self.tokenizer.eos_token
+            self.model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype).to(self.device)
+            self.model.eval()
+            self.layers = self.model.model.layers
+            self.n_layers = len(self.layers)
+            self.hidden_size = int(self.model.config.hidden_size)
+            st = self.studio_status()
+        return {"ok": True, "switched": True, "status": st, "elapsed_s": round(time.perf_counter() - t0, 2)}
+
+    def studio_run_mri(self, layer_idx: int | None = None, n_prompts: int = 96) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        with self._lock:
+            li = int(layer_idx) if layer_idx is not None else (self.n_layers // 2)
+            li = max(0, min(li, self.n_layers - 1))
+            base_qs = list(DEFAULT_RETENTION_ANCHORS) + [
+                "Explain why seasons change on Earth over the course of a year.",
+                "What is the difference between a virus and a bacterium?",
+                "How does orthogonal projection prevent catastrophic forgetting?",
+                "Compute 47 multiplied by 23 step by step.",
+                "Why does the sky appear blue during midday?",
+                "What makes a prime number fundamental to arithmetic?",
+                "Describe how transformers route information across attention heads.",
+                "Why is Antarctica classified as the largest desert on Earth?",
+                "What happens when you drop two unequal masses in a vacuum?",
+                "Explain the difference between correlation and causation.",
+                "How do submarines control buoyancy underwater?",
+                "What is the Pythagorean theorem in Euclidean geometry?",
+                "Why do astronauts float in low Earth orbit?",
+                "Explain how public-key cryptography secures internet traffic.",
+                "What is the role of mitochondria inside eukaryotic cells?",
+                "How does ridge regularization stabilize matrix inversion?",
+            ]
+            # Expand diverse prompts deterministically up to requested n_prompts
+            prompts = []
+            templates = [
+                "{}",
+                "Briefly explain: {}",
+                "Scientifically verify: {}",
+                "Give a precise summary of: {}",
+            ]
+            for ti, tpl in enumerate(templates):
+                for q in base_qs:
+                    prompts.append(tpl.format(q))
+                    if len(prompts) >= n_prompts:
+                        break
+                if len(prompts) >= n_prompts:
+                    break
+            X = extract_layer_states_fast(self.model, self.tokenizer, prompts, layer_idx=li, batch_size=16)
+            mri = analyze_matrix_mri(X, seed=202616, compute_cv=True)
+            vaults = scan_layer_curvature_vaults(self.model, self.tokenizer, DEFAULT_RETENTION_ANCHORS[:10])
+            res = {
+                "ok": True,
+                "model_id": self.model_id,
+                "layer_scanned": li,
+                "n_layers": self.n_layers,
+                "hidden_size": self.hidden_size,
+                "mri": mri,
+                "curvature_vaults": vaults,
+                "elapsed_s": round(time.perf_counter() - t0, 2),
+            }
+            self.last_mri = res
+            return res
+
+    def studio_cartridge_mix(self, prompt: str, alphas: dict[str, float], max_new_tokens: int = 64) -> dict[str, Any]:
+        with self._lock:
+            self._reload_studio_cartridges()
+            res = self.cartridge_mixer.generate_side_by_side(
+                self.tokenizer, prompt, alphas=alphas, max_new_tokens=max(16, min(max_new_tokens, 96))
+            )
+            res["model_id"] = self.model_id
+            res["ok"] = True
+            return res
+
+    def studio_kfac_teach(
+        self,
+        skill_name: str,
+        train_pairs: list[tuple[str, str]],
+        mode: str = "bilateral",
+        steps: int = 10,
+        rank: int = 8,
+        lr: float = 5e-4,
+        test_prompt: str = "",
+    ) -> dict[str, Any]:
+        with self._lock:
+            mid = self.n_layers // 2
+            layer_indices = list(range(max(0, mid - 2), min(self.n_layers, mid + 2)))
+            if self.kfac_base_state is None:
+                # Snapshot only target layer weights for instant low-RAM reset!
+                self.kfac_base_state = {
+                    k: v.detach().cpu().clone()
+                    for k, v in self.model.state_dict().items()
+                    if any(f".layers.{li}." in k for li in layer_indices)
+                }
+            if self.kfac_ref_probs is None:
+                _, self.kfac_ref_probs = measure_retention_kl(self.model, self.tokenizer, DEFAULT_RETENTION_ANCHORS[:10])
+            if self.kfac_subspaces is None and mode != "unprojected":
+                self.kfac_subspaces = compute_bilateral_subspaces(
+                    self.model, self.tokenizer, DEFAULT_RETENTION_ANCHORS[:12], layer_indices, k_in=32, k_out=32
+                )
+
+            # Capture Base reply on test_prompt before surgical fold
+            probe_q = test_prompt.strip() or train_pairs[0][0]
+            base_reply = self.cartridge_mixer.generate_side_by_side(self.tokenizer, probe_q, alphas={}, max_new_tokens=48)["base_text"]
+
+            res = train_bilateral_kfac_skill(
+                self.model,
+                self.tokenizer,
+                train_pairs,
+                subspaces=self.kfac_subspaces,
+                mode=mode,
+                layer_indices=layer_indices,
+                rank=rank,
+                steps=max(4, min(steps, 18)),
+                lr=lr,
+                fold_into_model=True,
+                seed=202616 + len(self.kfac_skill_stack),
+            )
+            gen_kl, _ = measure_retention_kl(
+                self.model, self.tokenizer, DEFAULT_RETENTION_ANCHORS[:10], ref_logits_list=self.kfac_ref_probs
+            )
+            post_reply = self.cartridge_mixer.generate_side_by_side(self.tokenizer, probe_q, alphas={}, max_new_tokens=48)["base_text"]
+
+            # Recursively protect the newly taught skill inside SVD-compressed (U_in, V_out)!
+            if mode != "unprojected":
+                new_sub = compute_bilateral_subspaces(
+                    self.model, self.tokenizer, [f"{q} {a}" for q, a in train_pairs], layer_indices, k_in=16, k_out=16
+                )
+                self.kfac_subspaces = merge_recursive_subspaces(self.kfac_subspaces, new_sub, k_in_max=64, k_out_max=64)
+
+            gate = evaluate_crucible_gate(kl_bits=gen_kl, kl_budget_bits=0.25)
+            skill_entry = {
+                "index": len(self.kfac_skill_stack) + 1,
+                "skill_name": skill_name,
+                "mode": mode,
+                "n_pairs": len(train_pairs),
+                "base_nll": res["base_nll"],
+                "post_nll": res["post_nll"],
+                "nll_drop": res["nll_drop"],
+                "general_kl_bits": round(gen_kl, 5),
+                "max_in_leak": res["max_input_nullspace_leak"],
+                "max_out_leak": res["max_output_nullspace_leak"],
+                "verdict": gate["verdict"],
+                "elapsed_sec": res["elapsed_sec"],
+            }
+            self.kfac_skill_stack.append(skill_entry)
+            return {
+                "ok": True,
+                "model_id": self.model_id,
+                "skill": skill_entry,
+                "loss_curve": res["loss_curve"],
+                "crucible_gate": gate,
+                "probe_prompt": probe_q,
+                "before_reply": base_reply,
+                "after_reply": post_reply,
+                "skill_stack": self.kfac_skill_stack,
+            }
+
+    def studio_kfac_reset(self) -> dict[str, Any]:
+        with self._lock:
+            if self.kfac_base_state is not None:
+                sd = self.model.state_dict()
+                for k, v in self.kfac_base_state.items():
+                    sd[k].copy_(v.to(sd[k].device))
+            self.kfac_subspaces = None
+            self.kfac_skill_stack = []
+            return {"ok": True, "reset": True, "model_id": self.model_id}
+
+    def studio_bake_export(self, export_name: str = "cortex_engineered_model") -> dict[str, Any]:
+        t0 = time.perf_counter()
+        with self._lock:
+            safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in export_name.strip()) or "cortex_engineered_model"
+            out_dir = MODELS_FORGED_DIR / safe
+            out_dir.mkdir(parents=True, exist_ok=True)
+            self.model.save_pretrained(str(out_dir))
+            self.tokenizer.save_pretrained(str(out_dir))
+            last_kl = self.kfac_skill_stack[-1]["general_kl_bits"] if self.kfac_skill_stack else 0.0
+            gate = evaluate_crucible_gate(kl_bits=last_kl, kl_budget_bits=0.25)
+            passport = issue_model_passport(
+                artifact_name=safe,
+                artifact_type="huggingface_folded_checkpoint",
+                base_model=self.model_id,
+                lineage=[s["skill_name"] for s in self.kfac_skill_stack] or ["base_verified"],
+                metrics={"skills_stacked": len(self.kfac_skill_stack), "general_kl_bits": last_kl},
+                crucible_gate=gate,
+                out_path=out_dir / "cortex_passport.json",
+            )
+            return {
+                "ok": True,
+                "export_dir": str(out_dir.relative_to(REPO_ROOT)).replace("\\", "/"),
+                "passport": passport,
+                "gguf_hint": f"python llama.cpp/convert_hf_to_gguf.py {out_dir} --outtype q8_0",
+                "elapsed_s": round(time.perf_counter() - t0, 2),
+            }
+
+    def studio_genesis_train(self, req: dict[str, Any]) -> dict[str, Any]:
+        res = train_genesis_model(
+            name=str(req.get("name", "Genesis-Custom")),
+            task=str(req.get("task", "mod_add_grok")),
+            d_model=max(32, min(int(req.get("d_model", 96)), 192)),
+            n_layers=max(1, min(int(req.get("n_layers", 2)), 4)),
+            n_heads=max(2, min(int(req.get("n_heads", 4)), 8)),
+            activation=str(req.get("activation", "swiglu")),
+            steps=max(60, min(int(req.get("steps", 360)), 900)),
+            lr=float(req.get("lr", 2.2e-3)),
+            weight_decay=float(req.get("weight_decay", 1.0)),
+            modulus=max(17, min(int(req.get("modulus", 53)), 97)),
+            custom_corpus=str(req.get("custom_corpus", "")),
+            mri_every=max(15, int(req.get("steps", 360)) // 12),
+            save_dir=MODELS_FORGED_DIR,
+            seed=int(req.get("seed", 202616)),
+        )
+        res["ok"] = True
+        return res
+
 
 ENGINE: RealTimeHookEngine | None = None
 
@@ -464,21 +774,72 @@ class HookHandler(BaseHTTPRequestHandler):
             self._send(
                 {
                     "status": "ok",
+                    "version": "16.0.0",
                     "model": ENGINE.model_id,
                     "device": ENGINE.device,
                     "n_layers": ENGINE.n_layers,
                     "hidden_size": ENGINE.hidden_size,
                     "steering_vectors": list(ENGINE.steer_vectors.keys()),
                     "donor_pool": list(ENGINE.donor_pool.keys()),
+                    "mounted_cartridges": sorted(ENGINE.cartridge_mixer.mounted.keys()),
                 }
             )
+            return
+        if self.path.startswith("/studio/status"):
+            self._send(ENGINE.studio_status())
             return
         self._send({"error": "Not found"}, 404)
 
     def do_POST(self) -> None:
         assert ENGINE is not None
         n = int(self.headers.get("Content-Length", "0"))
-        req = json.loads(self.rfile.read(min(n, 131072)).decode("utf-8")) if n > 0 else {}
+        req = json.loads(self.rfile.read(min(n, 524288)).decode("utf-8")) if n > 0 else {}
+        try:
+            if self.path.startswith("/studio/switch_model"):
+                self._send(ENGINE.studio_switch_model(str(req.get("model_id", "Qwen/Qwen2.5-0.5B-Instruct"))))
+                return
+            if self.path.startswith("/studio/mri"):
+                self._send(ENGINE.studio_run_mri(layer_idx=req.get("layer_idx"), n_prompts=int(req.get("n_prompts", 96))))
+                return
+            if self.path.startswith("/studio/cartridge/mix"):
+                self._send(
+                    ENGINE.studio_cartridge_mix(
+                        prompt=str(req.get("prompt", "")),
+                        alphas=req.get("alphas") or {},
+                        max_new_tokens=int(req.get("max_new_tokens", 64)),
+                    )
+                )
+                return
+            if self.path.startswith("/studio/kfac/teach"):
+                raw_pairs = req.get("train_pairs") or []
+                pairs = [(str(r.get("prompt", "")), str(r.get("answer", ""))) for r in raw_pairs if r.get("prompt") and r.get("answer")]
+                if not pairs:
+                    self._send({"error": "Provide at least 1 valid (prompt, answer) training pair"}, 400)
+                    return
+                self._send(
+                    ENGINE.studio_kfac_teach(
+                        skill_name=str(req.get("skill_name", "Custom Skill")),
+                        train_pairs=pairs,
+                        mode=str(req.get("mode", "bilateral")),
+                        steps=int(req.get("steps", 10)),
+                        rank=int(req.get("rank", 8)),
+                        lr=float(req.get("lr", 5e-4)),
+                        test_prompt=str(req.get("test_prompt", "")),
+                    )
+                )
+                return
+            if self.path.startswith("/studio/kfac/reset"):
+                self._send(ENGINE.studio_kfac_reset())
+                return
+            if self.path.startswith("/studio/bake_export"):
+                self._send(ENGINE.studio_bake_export(export_name=str(req.get("export_name", "cortex_engineered_model"))))
+                return
+            if self.path.startswith("/studio/genesis/train"):
+                self._send(ENGINE.studio_genesis_train(req))
+                return
+        except Exception as exc:
+            self._send({"error": f"Studio engine error: {exc}"}, 500)
+            return
         if self.path.startswith("/mix/generate"):
             res = ENGINE.mix_generate(
                 prompt=str(req.get("prompt", "")),

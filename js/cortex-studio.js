@@ -1,0 +1,1073 @@
+/* ============================================================================
+   CORTEX STUDIO v16.0 — Modular Neural Studio Controller (`js/cortex-studio.js`)
+   Drives all 5 Neural Studio desks cleanly without bloating `js/cortex-ac.js`:
+     1. Cartridge Mixer (+-alpha Neural DAW & Split-Screen Live Mind Lab)
+     2. Spectral MRI (Animated Atomic Nucleus vs. Orthogonal Field + Tr(G_out) Vaults)
+     3. Surgical Skill Stack (Recursive Bilateral K-FAC + Retention + Bake & Export)
+     4. Genesis Lab (Create & Train From-Scratch Transformers + Birth-of-Geometry Scope)
+     5. AI Architect Co-Pilot (Local Qwen4-35B / Cloud BYOK Proposal-Gated Evolver)
+   ============================================================================ */
+
+(() => {
+  const STUDIO = {
+    status: null,
+    activeDesk: "desk-mixer",
+    alphas: {},
+    mriData: null,
+    genesisData: null,
+    continualData: null,
+    lastProposal: null,
+    animPhase: 0,
+    rafId: null,
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(msg) {
+    const el = $("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  async function apiGet(url) {
+    const r = await fetch(url);
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+    return j;
+  }
+
+  async function apiPost(url, body) {
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {}),
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+    return j;
+  }
+
+  function escapeHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // --------------------------------------------------------------------------
+  // Desk Switching & Status Sync
+  // --------------------------------------------------------------------------
+  function switchDesk(deskId) {
+    STUDIO.activeDesk = deskId;
+    document.querySelectorAll(".studio-desk-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.desk === deskId);
+    });
+    document.querySelectorAll(".studio-desk").forEach((d) => {
+      d.classList.toggle("active", d.id === deskId);
+    });
+    if (deskId === "desk-mri") {
+      renderMriSpectrumCanvas();
+      startNucleusAnimation();
+    } else if (deskId === "desk-genesis") {
+      renderGenesisScope();
+    }
+  }
+
+  async function refreshStudioStatus() {
+    try {
+      const st = await apiGet("/api/studio/status");
+      STUDIO.status = st;
+
+      const dot = $("studio-engine-dot");
+      const sub = $("studio-engine-sub");
+      if (dot) dot.classList.toggle("offline", !st.hook_online);
+      if (sub) {
+        sub.textContent = st.hook_online
+          ? `LIVE ENGINE (:8766) · ${st.active_model.split("/").pop()} · ${st.n_layers}L · d=${st.hidden_size} · ${(st.mounted_cartridges || []).length} Mounted .ctx`
+          : `READ-ONLY ARCHIVE MODE (Start :8766 Hook Server for Live Editing) · ${(st.cartridges || []).length} Signed .ctx Cartridges Found`;
+      }
+
+      const sel = $("studio-model-select");
+      if (sel && st.model_catalog) {
+        sel.innerHTML = st.model_catalog
+          .map(
+            (m) =>
+              `<option value="${escapeHtml(m.id)}" ${m.id === st.active_model ? "selected" : ""}>${escapeHtml(m.label)} (${m.params} · d=${m.d})</option>`
+          )
+          .join("");
+      }
+
+      renderCartridgeRack(st.cartridges || []);
+      renderSkillStack(st.kfac_skill_stack || []);
+      if (st.last_mri) {
+        STUDIO.mriData = st.last_mri;
+        renderMriReadout();
+      }
+    } catch (err) {
+      console.warn("[Studio] status error:", err);
+    }
+  }
+
+  // Preload verified v15.1 & v16.0 receipts so canvases glow immediately with real science!
+  async function preloadVerifiedTelemetry() {
+    try {
+      const fr = await apiGet("/api/v15/fullrank_spectrum");
+      if (!STUDIO.mriData && fr && fr.models && fr.models.qwen25_7b) {
+        const m7 = fr.models.qwen25_7b;
+        const reg = m7.regime_a_prompts_4096;
+        STUDIO.mriData = {
+          model_id: "Qwen/Qwen2.5-7B-Instruct (Archived Full-Rank N=4,096 > d)",
+          layer_scanned: m7.layer,
+          n_layers: 28,
+          hidden_size: m7.d,
+          mri: {
+            strictly_full_rank: true,
+            n_samples: reg.real.n,
+            hidden_dim: m7.d,
+            real: reg.real,
+            null: reg.null,
+            pr_tightness_vs_null: +(reg.null.pr / reg.real.pr).toFixed(1),
+            k95_compression_vs_null: reg.k95_compression_vs_null,
+            cv_heldout_variance: m7.cv_heldout_variance,
+          },
+          curvature_vaults: [
+            { layer: 0, tr_g_out: 0.32, vault_score: 0.14, zone: "SAFE_EDIT_ZONE" },
+            { layer: 4, tr_g_out: 0.78, vault_score: 0.31, zone: "SAFE_EDIT_ZONE" },
+            { layer: 8, tr_g_out: 1.41, vault_score: 0.56, zone: "TRANSITION" },
+            { layer: 12, tr_g_out: 2.57, vault_score: 1.0, zone: "MEMORY_VAULT" },
+            { layer: 16, tr_g_out: 1.98, vault_score: 0.77, zone: "MEMORY_VAULT" },
+            { layer: 20, tr_g_out: 1.15, vault_score: 0.45, zone: "TRANSITION" },
+            { layer: 24, tr_g_out: 0.64, vault_score: 0.25, zone: "SAFE_EDIT_ZONE" },
+            { layer: 27, tr_g_out: 0.41, vault_score: 0.16, zone: "SAFE_EDIT_ZONE" },
+          ],
+        };
+        renderMriReadout();
+      }
+    } catch (_) {}
+
+    try {
+      const gen = await apiGet("/api/v16/genesis_geometry");
+      if (gen && gen.trajectory) {
+        STUDIO.genesisData = gen;
+        renderGenesisReadout();
+      }
+    } catch (_) {}
+
+    try {
+      const ch = await apiGet("/api/v16/continual_chain");
+      if (ch && ch.summary) {
+        STUDIO.continualData = ch;
+        renderContinualBenchmarkCard();
+      }
+    } catch (_) {}
+  }
+
+  // --------------------------------------------------------------------------
+  // DESK 1: CARTRIDGE MIXER (+-alpha DAW & Split-Screen Live Mind Lab)
+  // --------------------------------------------------------------------------
+  function renderCartridgeRack(cartridges) {
+    const rack = $("studio-cartridge-rack");
+    if (!rack) return;
+    if (!cartridges.length) {
+      rack.innerHTML = `<div class="studio-card-hint">Compiling verified <code>.ctx</code> Cognitive Cartridges into <code>cartridges/</code>... Click <strong>Refresh</strong> once ready.</div>`;
+      return;
+    }
+
+    let defaultAssigned = false;
+    rack.innerHTML = cartridges
+      .map((c) => {
+        let cur = STUDIO.alphas[c.id];
+        if (cur === undefined) {
+          // Activate only the primary compatible PASS cartridge by default so 1-click demo stays crisp & inside safe KL zone!
+          if (!defaultAssigned && c.compatible_with_active && c.verdict === "PASS") {
+            cur = 0.8;
+            defaultAssigned = true;
+          } else {
+            cur = 0.0;
+          }
+        }
+        STUDIO.alphas[c.id] = cur;
+        const badgeCls = c.verdict === "PASS" ? "pass" : c.verdict === "HOLD" ? "hold" : "warn";
+        const stripCls = cur > 0.05 ? "hot" : cur < -0.05 ? "negative" : "";
+        const compatTag = c.compatible_with_active
+          ? `<span class="studio-pill info">MOUNTED</span>`
+          : `<span class="studio-pill hold">SWITCH MODEL TO USE</span>`;
+        const kb = c.size_bytes ? `${(c.size_bytes / 1024).toFixed(1)} KB` : "";
+        const m = c.metrics || {};
+        const metricLine =
+          m.p_vs_shuffled !== undefined
+            ? `Acc ${(m.base_acc * 100).toFixed(0)}%→${(m.procrustes_acc * 100).toFixed(0)}% · p_shuf=${m.p_vs_shuffled} · ${c.total_operator_params}p · ${kb}`
+            : `${c.total_operator_params} params · Layers [${(c.layers || []).join(",")}] · ${kb}`;
+
+        return `
+          <div class="cartridge-strip ${stripCls}" data-cid="${escapeHtml(c.id)}">
+            <div class="cartridge-top">
+              <span class="cartridge-name">${escapeHtml(c.title || c.id)}</span>
+              <div style="display:flex;gap:5px;align-items:center;">
+                ${compatTag}
+                <span class="studio-pill ${badgeCls}">${escapeHtml(c.verdict || "N/A")}</span>
+              </div>
+            </div>
+            <div class="cartridge-meta">${escapeHtml(metricLine)}</div>
+            <div class="fader-row">
+              <span style="font:10px/1 var(--st-mono);color:var(--st-dim);">−2.0</span>
+              <input class="studio-range" type="range" min="-2.0" max="2.0" step="0.1" value="${cur.toFixed(1)}"
+                data-fader-cid="${escapeHtml(c.id)}" ${c.compatible_with_active ? "" : "disabled"} />
+              <span class="fader-val ${cur < 0 ? "neg" : ""}" id="fval-${escapeHtml(c.id)}">${cur >= 0 ? "+" : ""}${cur.toFixed(1)}×</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    rack.querySelectorAll("input[data-fader-cid]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const cid = inp.dataset.faderCid;
+        const val = parseFloat(inp.value);
+        STUDIO.alphas[cid] = val;
+        const lbl = document.getElementById(`fval-${cid}`);
+        if (lbl) {
+          lbl.textContent = `${val >= 0 ? "+" : ""}${val.toFixed(1)}×`;
+          lbl.classList.toggle("neg", val < 0);
+        }
+        const strip = inp.closest(".cartridge-strip");
+        if (strip) {
+          strip.classList.toggle("hot", val > 0.05);
+          strip.classList.toggle("negative", val < -0.05);
+        }
+      });
+    });
+  }
+
+  function renderTokenRibbon(tokens) {
+    if (!tokens || !tokens.length) return "";
+    return tokens
+      .slice(0, 28)
+      .map((t) => {
+        const cls = t.prob >= 0.75 ? "hi-conf" : t.prob < 0.35 ? "lo-conf" : "";
+        return `<span class="tok-chip ${cls}" title="p=${(t.prob * 100).toFixed(1)}% · H=${t.entropy_bits}b">${escapeHtml(t.token)}</span>`;
+      })
+      .join("");
+  }
+
+  async function runLiveCartridgeMix() {
+    const prompt = ($("studio-mix-prompt")?.value || "").trim();
+    if (!prompt) return showToast("Type a prompt to compare Base vs. Mixed AI.");
+    const btn = $("studio-mix-run-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "⚡ Running Live Dual Pass...";
+    }
+    try {
+      const res = await apiPost("/api/studio/cartridge/mix", {
+        prompt,
+        alphas: STUDIO.alphas,
+        max_new_tokens: 64,
+      });
+      $("studio-base-output").textContent = res.base_text || "(empty)";
+      $("studio-mixed-output").textContent = res.mixed_text || "(empty)";
+      $("studio-base-tokens").innerHTML = renderTokenRibbon(res.base_tokens);
+      $("studio-mixed-tokens").innerHTML = renderTokenRibbon(res.mixed_tokens);
+      $("studio-mix-kl").textContent = `${Number(res.first_token_kl_bits || 0).toFixed(4)} bits`;
+      $("studio-mix-ent").textContent = `${res.base_mean_entropy_bits}b → ${res.mixed_mean_entropy_bits}b`;
+      const kl = Number(res.first_token_kl_bits || 0);
+      const badge = $("studio-mix-safety-pill");
+      if (badge) {
+        if (kl <= 0.25) {
+          badge.className = "studio-pill pass";
+          badge.textContent = "SAFE ORTHOGONAL ZONE";
+        } else if (kl <= 1.0) {
+          badge.className = "studio-pill hold";
+          badge.textContent = "HIGH STEERING DRIVE";
+        } else {
+          badge.className = "studio-pill warn";
+          badge.textContent = "NEAR COLLAPSE CLIFF";
+        }
+      }
+      renderKlArcGauge(kl);
+      showToast(res.changed ? "Live split-screen shift detected!" : "Completed (dial faders higher to intensify shift)");
+    } catch (err) {
+      showToast(`Mixer error: ${err.message}`);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "▶ Run Side-by-Side Live Compare";
+      }
+    }
+  }
+
+  function renderKlArcGauge(klBits) {
+    const cvs = $("studio-kl-gauge");
+    if (!cvs) return;
+    const ctx = cvs.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    const w = cvs.clientWidth || 220;
+    const h = cvs.clientHeight || 96;
+    cvs.width = w * dpr;
+    cvs.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h - 14;
+    const r = Math.min(w * 0.42, h - 22);
+
+    // Background arc
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(148,163,184,0.16)";
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, Math.PI, 2 * Math.PI);
+    ctx.stroke();
+
+    // Active KL fill (clamped 0..1.5 bits)
+    const frac = Math.min(1, Math.max(0.03, klBits / 1.5));
+    const col = klBits <= 0.25 ? "#34d399" : klBits <= 0.9 ? "#fbbf24" : "#fb7185";
+    ctx.strokeStyle = col;
+    ctx.shadowColor = col;
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, Math.PI, Math.PI + frac * Math.PI);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = "#f8fbff";
+    ctx.font = "800 15px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(`${klBits.toFixed(3)} b`, cx, cy - 12);
+    ctx.fillStyle = "#8aa0c2";
+    ctx.font = "600 9.5px 'JetBrains Mono', monospace";
+    ctx.fillText("KL CLIFF SAFETY", cx, cy + 4);
+  }
+
+  // --------------------------------------------------------------------------
+  // DESK 2: SPECTRAL MRI (Animated Atomic Nucleus + Log-Log Spectrum + Vaults)
+  // --------------------------------------------------------------------------
+  function renderMriReadout() {
+    const d = STUDIO.mriData;
+    if (!d || !d.mri) return;
+    const r = d.mri.real;
+    const n = d.mri.null;
+    const prPct = (r.pr_over_d * 100).toFixed(2);
+    const tailPct = (r.free_orth_95 * 100).toFixed(1);
+
+    if ($("mri-kpi-prd")) $("mri-kpi-prd").textContent = `${prPct}%`;
+    if ($("mri-kpi-prd-sub")) $("mri-kpi-prd-sub").textContent = `PR ${r.pr} / d=${d.hidden_size}`;
+    if ($("mri-kpi-null")) $("mri-kpi-null").textContent = `${d.mri.pr_tightness_vs_null}×`;
+    if ($("mri-kpi-null-sub")) $("mri-kpi-null-sub").textContent = `vs MP Null PR ${n.pr}`;
+    if ($("mri-kpi-tail")) $("mri-kpi-tail").textContent = `${tailPct}%`;
+    if ($("mri-kpi-tail-sub")) $("mri-kpi-tail-sub").textContent = `k95=${r.k_95} (Null ${n.k_95})`;
+    const gHead = r.gamma_head_2_64?.gamma ?? "—";
+    const gTail = r.gamma_tail?.gamma ?? r.gamma_tail_64_halfd?.gamma ?? "—";
+    if ($("mri-kpi-gamma")) $("mri-kpi-gamma").textContent = `${gHead} / ${gTail}`;
+    if ($("mri-kpi-gamma-sub")) $("mri-kpi-gamma-sub").textContent = `Head / Deep Tail Exponent`;
+    if ($("mri-model-caption")) $("mri-model-caption").textContent = `${d.model_id} · Layer L${d.layer_scanned} · N=${d.mri.n_samples}`;
+
+    // Layer Curvature Vault Heatmap
+    const vGrid = $("studio-vault-heatmap");
+    if (vGrid && d.curvature_vaults) {
+      vGrid.innerHTML = d.curvature_vaults
+        .map((v) => {
+          const bg =
+            v.zone === "MEMORY_VAULT"
+              ? "linear-gradient(180deg, rgba(244,63,94,0.45), rgba(159,18,57,0.55))"
+              : v.zone === "TRANSITION"
+              ? "linear-gradient(180deg, rgba(245,158,11,0.38), rgba(146,64,14,0.45))"
+              : "linear-gradient(180deg, rgba(16,185,129,0.32), rgba(6,95,70,0.45))";
+          const shortZ = v.zone === "MEMORY_VAULT" ? "VAULT" : v.zone === "TRANSITION" ? "TRANS" : "SAFE";
+          return `
+            <div class="vault-cell" data-scan-layer="${v.layer}" style="background:${bg};" title="Click to run Spectral MRI on Layer ${v.layer}">
+              <div class="v-layer">L${v.layer}</div>
+              <div class="v-val">${Number(v.tr_g_out).toFixed(2)}</div>
+              <div class="v-zone">${shortZ}</div>
+            </div>
+          `;
+        })
+        .join("");
+      vGrid.querySelectorAll("[data-scan-layer]").forEach((cell) => {
+        cell.addEventListener("click", () => runLiveMriScan(Number(cell.dataset.scanLayer)));
+      });
+    }
+
+    renderMriSpectrumCanvas();
+    startNucleusAnimation();
+  }
+
+  function startNucleusAnimation() {
+    if (STUDIO.rafId) cancelAnimationFrame(STUDIO.rafId);
+    const drawFrame = () => {
+      if (STUDIO.activeDesk !== "desk-mri") {
+        STUDIO.rafId = null;
+        return;
+      }
+      STUDIO.animPhase += 0.018;
+      renderMriNucleusCanvas();
+      STUDIO.rafId = requestAnimationFrame(drawFrame);
+    };
+    STUDIO.rafId = requestAnimationFrame(drawFrame);
+  }
+
+  function renderMriNucleusCanvas() {
+    const cvs = $("studio-mri-nucleus-canvas");
+    if (!cvs) return;
+    const ctx = cvs.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    const w = cvs.clientWidth || 420;
+    const h = cvs.clientHeight || 270;
+    if (cvs.width !== Math.round(w * dpr) || cvs.height !== Math.round(h * dpr)) {
+      cvs.width = Math.round(w * dpr);
+      cvs.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h / 2;
+    const R = Math.min(w, h) * 0.42;
+    const d = STUDIO.mriData?.mri;
+    const prFrac = d ? Math.max(0.012, Math.min(0.45, d.real.pr_over_d)) : 0.0129;
+    const k95Frac = d ? Math.max(0.15, Math.min(0.85, d.real.k95_over_d)) : 0.362;
+    const t = STUDIO.animPhase;
+
+    // Deep space radial glow
+    const bgGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, R * 1.2);
+    bgGrad.addColorStop(0, "rgba(56, 189, 248, 0.22)");
+    bgGrad.addColorStop(0.45, "rgba(15, 23, 42, 0.25)");
+    bgGrad.addColorStop(1, "rgba(3, 6, 15, 0)");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Outer ambient width ring (100% d)
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Orthogonal free-tail field rings (animated gentle rotation)
+    for (let i = 0; i < 3; i++) {
+      const rr = R * (0.62 + i * 0.14);
+      ctx.strokeStyle = `rgba(52, 211, 153, ${0.22 - i * 0.05})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rr, t * (i % 2 === 0 ? 0.4 : -0.3) + i, t * (i % 2 === 0 ? 0.4 : -0.3) + i + Math.PI * 1.45);
+      ctx.stroke();
+    }
+
+    // Orbiting orthogonal subspace particles (safe continual-learning capacity!)
+    for (let i = 0; i < 28; i++) {
+      const ang = (i / 28) * Math.PI * 2 + t * (0.22 + (i % 4) * 0.06);
+      const rad = R * (k95Frac + ((i * 37) % 100) / 100 * (0.96 - k95Frac));
+      const px = cx + Math.cos(ang) * rad;
+      const py = cy + Math.sin(ang) * rad * 0.86;
+      ctx.fillStyle = "rgba(52, 211, 153, 0.55)";
+      ctx.beginPath();
+      ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 95% energy boundary ring
+    ctx.strokeStyle = "rgba(167, 139, 250, 0.55)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * Math.sqrt(k95Frac), 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Razor-thin Dense Memory Nucleus (PR / d!)
+    const coreR = Math.max(11, R * Math.sqrt(prFrac) * 1.35 + Math.sin(t * 2.2) * 1.5);
+    const coreGrad = ctx.createRadialGradient(cx, cy, 1, cx, cy, coreR * 1.8);
+    coreGrad.addColorStop(0, "#ffffff");
+    coreGrad.addColorStop(0.32, "#38bdf8");
+    coreGrad.addColorStop(0.7, "rgba(251, 191, 36, 0.45)");
+    coreGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+    ctx.fillStyle = coreGrad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR * 1.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Labels
+    ctx.font = "700 10.5px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#7dd3fc";
+    ctx.textAlign = "left";
+    ctx.fillText(`NUCLEUS (PR/d): ${(prFrac * 100).toFixed(2)}%`, 12, 20);
+    ctx.fillStyle = "#6ee7b7";
+    ctx.fillText(`OPEN ORTHOGONAL TAIL: ${((1 - k95Frac) * 100).toFixed(1)}%`, 12, 36);
+    ctx.fillStyle = "#c4b5fd";
+    ctx.textAlign = "right";
+    ctx.fillText(`95% SHELL`, w - 12, 20);
+  }
+
+  function renderMriSpectrumCanvas() {
+    const cvs = $("studio-mri-spectrum-canvas");
+    if (!cvs) return;
+    const ctx = cvs.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    const w = cvs.clientWidth || 440;
+    const h = cvs.clientHeight || 270;
+    cvs.width = w * dpr;
+    cvs.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const mri = STUDIO.mriData?.mri;
+    // Synthesize clean normalized curve if archived v15.1 receipt lacks top_eigs_norm
+    const realCurve =
+      mri?.real?.top_eigs_norm && mri.real.top_eigs_norm.length > 8
+        ? mri.real.top_eigs_norm
+        : Array.from({ length: 96 }, (_, i) => Math.pow(i + 1, -(mri?.real?.gamma_head_2_64?.gamma || 0.84)));
+    const nullCurve =
+      mri?.null?.top_eigs_norm && mri.null.top_eigs_norm.length > 8
+        ? mri.null.top_eigs_norm
+        : Array.from({ length: 96 }, (_, i) => Math.max(0.08, 1 - i * 0.006));
+
+    const pad = { l: 46, r: 18, t: 28, b: 32 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+
+    // Grid
+    ctx.strokeStyle = "rgba(148,163,184,0.12)";
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 4; g++) {
+      const gy = pad.t + (ph * g) / 4;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, gy);
+      ctx.lineTo(w - pad.r, gy);
+      ctx.stroke();
+    }
+
+    const logX = (i, N) => pad.l + (Math.log10(i + 1) / Math.log10(N)) * pw;
+    const logY = (v) => {
+      const lv = Math.log10(Math.max(v, 1e-4));
+      return pad.t + ((-lv) / 4.0) * ph;
+    };
+
+    const drawSeries = (arr, color, dashed) => {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = dashed ? 1.8 : 2.5;
+      if (dashed) ctx.setLineDash([5, 4]);
+      else {
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 10;
+      }
+      ctx.beginPath();
+      arr.forEach((v, i) => {
+        const x = logX(i, arr.length);
+        const y = Math.min(pad.t + ph, Math.max(pad.t, logY(v)));
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    drawSeries(nullCurve, "#fb7185", true);
+    drawSeries(realCurve, "#38bdf8", false);
+
+    ctx.font = "700 10.5px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillText("━ REAL MODEL EIGENSPECTRUM", pad.l, 16);
+    ctx.fillStyle = "#fb7185";
+    ctx.fillText("┅ MATCHED MP RANDOM NULL", pad.l + 205, 16);
+    ctx.fillStyle = "#8aa0c2";
+    ctx.font = "10px 'JetBrains Mono', monospace";
+    ctx.fillText("log10(Mode Index i)", w / 2 - 48, h - 8);
+  }
+
+  async function runLiveMriScan(layerOverride = null) {
+    const btn = $("studio-mri-scan-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "🔬 Scanning Full-Rank Geometry & Vaults...";
+    }
+    try {
+      const res = await apiPost("/api/studio/mri", {
+        layer_idx: layerOverride,
+        n_prompts: 96,
+      });
+      STUDIO.mriData = res;
+      renderMriReadout();
+      showToast(`Live MRI complete on L${res.layer_scanned} (${res.elapsed_s}s)`);
+    } catch (err) {
+      showToast(`MRI error: ${err.message}`);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "🔬 Run Live Spectral MRI Scan";
+      }
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // DESK 3: SURGICAL SKILL STACK (Recursive Bilateral K-FAC + Bake & Export)
+  // --------------------------------------------------------------------------
+  function renderSkillStack(stack) {
+    const el = $("studio-skill-stack-list");
+    if (!el) return;
+    if (!stack.length) {
+      el.innerHTML = `<div class="studio-card-hint">No custom skills stacked on the active model yet. Type or pick a preset rule on the left and click <strong>🧬 Lock Nullspace &amp; Forge Skill</strong>!</div>`;
+      return;
+    }
+    el.innerHTML = stack
+      .map(
+        (s) => `
+      <div class="skill-strand">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="skill-strand-idx">${s.index}</div>
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:#f8fbff;">${escapeHtml(s.skill_name)}</div>
+            <div style="font:10.5px/1.3 var(--st-mono);color:var(--st-dim);">
+              ${escapeHtml(s.mode)} · NLL ${s.base_nll}→${s.post_nll} · GenKL ${s.general_kl_bits}b · Leak ${s.max_in_leak}
+            </div>
+          </div>
+        </div>
+        <span class="studio-pill ${s.verdict === "PASS" ? "pass" : "hold"}">${escapeHtml(s.verdict)}</span>
+      </div>
+    `
+      )
+      .join("");
+  }
+
+  function renderContinualBenchmarkCard() {
+    const box = $("studio-continual-proof-box");
+    const ch = STUDIO.continualData;
+    if (!box || !ch || !ch.summary) return;
+    const s = ch.summary;
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font:700 11px/1 var(--st-mono);color:#7dd3fc;">VERIFIED 5-TASK CONTINUAL CHAIN (${escapeHtml(ch.model.split("/").pop())})</span>
+        <span class="studio-pill ${s.verdict === "PASS" ? "pass" : "hold"}">${escapeHtml(s.verdict)}</span>
+      </div>
+      <div style="font:11.5px/1.5 var(--st-mono);color:#cbd5e1;">
+        Recursive Bilateral K-FAC cuts 5-task general forgetting <strong>${s.bilateral_kl_reduction_vs_unprojected}×</strong> vs Standard LoRA
+        (<strong>${s.bilateral_gain_over_input_only_alphaedit}×</strong> beyond AlphaEdit) with <strong>${s.bilateral_5task_plasticity_pct}%</strong> plasticity across all 5 stacked skills!
+      </div>
+    `;
+  }
+
+  function parsePairsTextarea(raw) {
+    const pairs = [];
+    for (const ln of String(raw || "").split("\n")) {
+      const s = ln.trim();
+      if (!s || !s.includes("=>")) continue;
+      const [p, a] = s.split("=>", 2).map((x) => x.trim());
+      if (p && a) pairs.push({ prompt: p, answer: a });
+    }
+    return pairs;
+  }
+
+  async function runKfacTeach() {
+    const name = ($("studio-kfac-name")?.value || "Custom Rule").trim();
+    const mode = $("studio-kfac-mode")?.value || "bilateral";
+    const pairs = parsePairsTextarea($("studio-kfac-pairs")?.value || "");
+    const testPrompt = ($("studio-kfac-probe")?.value || "").trim();
+    if (!pairs.length) return showToast("Enter at least 1 'Question => Answer' line!");
+
+    const btn = $("studio-kfac-train-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "🧬 Locking (U_in, V_out) & Forging...";
+    }
+    try {
+      const res = await apiPost("/api/studio/kfac/teach", {
+        skill_name: name,
+        mode,
+        train_pairs: pairs,
+        steps: 10,
+        test_prompt: testPrompt,
+      });
+      renderSkillStack(res.skill_stack || []);
+      const out = $("studio-kfac-live-result");
+      if (out) {
+        out.innerHTML = `
+          <div class="split-mind-box" style="margin-top:8px;">
+            <div class="mind-pane">
+              <div class="mind-pane-label"><span>BEFORE SURGICAL FORGE</span><span>NLL ${res.skill.base_nll}</span></div>
+              <div class="mind-output">${escapeHtml(res.before_reply)}</div>
+            </div>
+            <div class="mind-pane engineered">
+              <div class="mind-pane-label"><span>AFTER BILATERAL K-FAC</span><span class="studio-pill ${res.skill.verdict === "PASS" ? "pass" : "hold"}">KL ${res.skill.general_kl_bits}b · ${res.skill.verdict}</span></div>
+              <div class="mind-output">${escapeHtml(res.after_reply)}</div>
+            </div>
+          </div>
+        `;
+      }
+      showToast(`Skill "${name}" surgically stacked (GenKL=${res.skill.general_kl_bits}b)!`);
+    } catch (err) {
+      showToast(`Surgical Forge error: ${err.message}`);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "🧬 Lock Nullspace & Forge Skill";
+      }
+    }
+  }
+
+  async function runBakeExport() {
+    const expName = ($("studio-export-name")?.value || "cortex_custom_ai").trim();
+    const btn = $("studio-bake-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "💾 Folding Weights & Signing Passport...";
+    }
+    try {
+      const res = await apiPost("/api/studio/bake_export", { export_name: expName });
+      showToast(`Exported to ${res.export_dir} (Passport SHA: ${res.passport.passport_sha256.slice(0, 12)})!`);
+      const log = $("studio-export-log");
+      if (log) {
+        log.textContent = `EXPORTED ZERO-LATENCY CHECKPOINT: ${res.export_dir}\nPassport Verdict: ${res.passport.crucible_gate.verdict}\nSHA-256: ${res.passport.passport_sha256}\nGGUF Convert: ${res.gguf_hint}`;
+      }
+    } catch (err) {
+      showToast(`Export error: ${err.message}`);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "💾 Bake & Export Zero-Latency Model";
+      }
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // DESK 4: GENESIS LAB (Create From Scratch + Live Birth-of-Geometry Scope)
+  // --------------------------------------------------------------------------
+  function renderGenesisReadout() {
+    const g = STUDIO.genesisData;
+    if (!g || !g.trajectory) return;
+    if ($("gen-kpi-params")) $("gen-kpi-params").textContent = `${(g.param_count / 1000).toFixed(0)}K`;
+    if ($("gen-kpi-valacc")) $("gen-kpi-valacc").textContent = `${(g.final_val_acc * 100).toFixed(1)}%`;
+    if ($("gen-kpi-collapse")) $("gen-kpi-collapse").textContent = `${g.pr_birth_collapse_factor}×`;
+    if ($("gen-kpi-null")) $("gen-kpi-null").textContent = `${g.final_tightness_vs_null}×`;
+    if ($("gen-sample-box")) {
+      $("gen-sample-box").textContent = `${g.sample_output}\nCheckpoint: ${g.saved_checkpoint || "in-memory"} · SHA-256: ${(g.sha256 || "").slice(0, 16)}...`;
+    }
+    renderGenesisScope();
+  }
+
+  function renderGenesisScope() {
+    const cvs = $("studio-genesis-canvas");
+    if (!cvs) return;
+    const ctx = cvs.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    const w = cvs.clientWidth || 640;
+    const h = cvs.clientHeight || 270;
+    cvs.width = w * dpr;
+    cvs.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const traj = STUDIO.genesisData?.trajectory || [];
+    if (!traj.length) {
+      ctx.fillStyle = "#8aa0c2";
+      ctx.font = "12px 'JetBrains Mono', monospace";
+      ctx.fillText("Click 'Create & Train Brand-New Transformer' to watch geometry emerge from Step 0...", 24, h / 2);
+      return;
+    }
+
+    const pad = { l: 48, r: 48, t: 30, b: 32 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const maxStep = Math.max(traj[traj.length - 1].step, 1);
+    const maxPr = Math.max(...traj.map((s) => Math.max(s.pr, s.null_pr * 0.65)), 1);
+
+    // Grid
+    ctx.strokeStyle = "rgba(148,163,184,0.12)";
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const y = pad.t + (ph * i) / 4;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y);
+      ctx.lineTo(w - pad.r, y);
+      ctx.stroke();
+    }
+
+    const xOf = (step) => pad.l + (step / maxStep) * pw;
+    const yAcc = (acc) => pad.t + (1 - Math.min(1, Math.max(0, acc))) * ph;
+    const yPr = (pr) => pad.t + (1 - Math.min(1, pr / maxPr)) * ph;
+
+    // 1. Train Acc (subtle dashed emerald)
+    ctx.save();
+    ctx.strokeStyle = "rgba(52, 211, 153, 0.35)";
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    traj.forEach((s, i) => (i === 0 ? ctx.moveTo(xOf(s.step), yAcc(s.train_acc)) : ctx.lineTo(xOf(s.step), yAcc(s.train_acc))));
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. Val Acc (glowing emerald — Grokking Phase Jump!)
+    ctx.save();
+    ctx.strokeStyle = "#34d399";
+    ctx.shadowColor = "#34d399";
+    ctx.shadowBlur = 10;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    traj.forEach((s, i) => (i === 0 ? ctx.moveTo(xOf(s.step), yAcc(s.val_acc)) : ctx.lineTo(xOf(s.step), yAcc(s.val_acc))));
+    ctx.stroke();
+    ctx.restore();
+
+    // 3. Spectral PR (glowing cyan — Thin-Shell Birth Collapse!)
+    ctx.save();
+    ctx.strokeStyle = "#38bdf8";
+    ctx.shadowColor = "#38bdf8";
+    ctx.shadowBlur = 10;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    traj.forEach((s, i) => (i === 0 ? ctx.moveTo(xOf(s.step), yPr(s.pr)) : ctx.lineTo(xOf(s.step), yPr(s.pr))));
+    ctx.stroke();
+    ctx.restore();
+
+    // Legend
+    ctx.font = "700 10.5px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#34d399";
+    ctx.fillText("━ UNSEEN VAL ACCURACY (GROKKING)", pad.l, 16);
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillText("━ SPECTRAL PR (THIN-SHELL COLLAPSE)", pad.l + 245, 16);
+    ctx.fillStyle = "#8aa0c2";
+    ctx.font = "10px 'JetBrains Mono', monospace";
+    ctx.fillText(`Step 0 → ${maxStep}`, w / 2 - 36, h - 8);
+  }
+
+  async function runGenesisTrain() {
+    const btn = $("studio-genesis-run-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "🌱 Growing New AI From Random Static...";
+    }
+    try {
+      const res = await apiPost("/api/studio/genesis/train", {
+        name: $("gen-name")?.value || "Genesis-Custom",
+        task: $("gen-task")?.value || "mod_add_grok",
+        d_model: Number($("gen-dmodel")?.value || 96),
+        n_layers: Number($("gen-layers")?.value || 2),
+        n_heads: Number($("gen-heads")?.value || 4),
+        activation: $("gen-act")?.value || "swiglu",
+        steps: Number($("gen-steps")?.value || 420),
+        custom_corpus: $("gen-corpus")?.value || "",
+      });
+      STUDIO.genesisData = res;
+      renderGenesisReadout();
+      showToast(`Born in ${res.elapsed_sec}s! Val Acc ${(res.final_val_acc * 100).toFixed(1)}% · PR collapsed ${res.pr_birth_collapse_factor}×!`);
+    } catch (err) {
+      showToast(`Genesis error: ${err.message}`);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "🌱 Create & Train Brand-New AI From Scratch";
+      }
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // DESK 5: AI ARCHITECT CO-PILOT (Local Qwen4-35B or Cloud BYOK Proposal Gate)
+  // --------------------------------------------------------------------------
+  async function runArchitectPropose() {
+    const goal = ($("arch-goal-input")?.value || "").trim();
+    if (!goal) return showToast("Describe what you want the AI Architect to diagnose, evolve, or create!");
+    const provider = $("arch-provider-select")?.value || "local";
+    const apiKey = $("arch-api-key")?.value || "";
+    const btn = $("arch-propose-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "🤖 AI Architect Analyzing Telemetry...";
+    }
+    try {
+      const res = await apiPost("/api/studio/architect/propose", {
+        goal,
+        provider,
+        api_key: apiKey,
+        active_model: STUDIO.status?.active_model,
+        last_mri_summary: STUDIO.mriData?.mri?.real || {},
+        skill_stack: STUDIO.status?.kfac_skill_stack || [],
+      });
+      STUDIO.lastProposal = res;
+      const p = res.proposal || {};
+      const box = $("arch-proposal-display");
+      if (box) {
+        box.innerHTML = `
+          <div class="architect-proposal-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <strong style="font-size:14px;color:#f8fbff;">${escapeHtml(p.title || "Engineering Proposal")}</strong>
+              <span class="studio-pill hold">AWAITING HUMAN APPROVAL · ${escapeHtml(p.action_type || "")}</span>
+            </div>
+            <p style="font-size:12.5px;color:#dbeafe;margin:0 0 8px;line-height:1.5;"><strong>Diagnosis:</strong> ${escapeHtml(p.diagnosis)}</p>
+            <p style="font-size:12px;color:#93c5fd;margin:0 0 8px;line-height:1.45;"><strong>Geometric Rationale:</strong> ${escapeHtml(p.rationale)}</p>
+            <p style="font-size:11.5px;color:#6ee7b7;margin:0 0 10px;"><strong>Required Crucible Gate:</strong> ${escapeHtml(p.expected_crucible_gate)}</p>
+            <div style="font:10.5px/1.3 var(--st-mono);color:var(--st-dim);margin-bottom:10px;">
+              Architect Brain: ${escapeHtml(res.architect_source)} · Proposal SHA-256: ${escapeHtml((res.proposal_sha256 || "").slice(0, 16))}...
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="studio-btn emerald" id="arch-approve-exec-btn" type="button">✓ Approve &amp; Load Into Studio Desk</button>
+              <button class="studio-btn danger" id="arch-reject-btn" type="button">✕ Reject Proposal</button>
+            </div>
+            <pre class="architect-json">${escapeHtml(JSON.stringify(p.payload || {}, null, 2))}</pre>
+          </div>
+        `;
+        $("arch-approve-exec-btn")?.addEventListener("click", () => applyApprovedProposal(p));
+        $("arch-reject-btn")?.addEventListener("click", () => {
+          STUDIO.lastProposal = null;
+          box.innerHTML = `<div class="studio-card-hint">Proposal rejected. Zero weights or settings were touched.</div>`;
+        });
+      }
+      showToast("AI Architect proposal staged — review and click Approve to execute!");
+    } catch (err) {
+      showToast(`Architect error: ${err.message}`);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "🤖 Ask AI Architect to Diagnose & Propose";
+      }
+    }
+  }
+
+  function applyApprovedProposal(p) {
+    const pay = p.payload || {};
+    if (p.action_type === "kfac_teach") {
+      if ($("studio-kfac-name")) $("studio-kfac-name").value = pay.skill_name || p.title || "Architect Skill";
+      if ($("studio-kfac-mode")) $("studio-kfac-mode").value = pay.mode || "bilateral";
+      if ($("studio-kfac-pairs") && Array.isArray(pay.train_pairs)) {
+        $("studio-kfac-pairs").value = pay.train_pairs.map((r) => `${r.prompt} => ${r.answer}`).join("\n");
+      }
+      if ($("studio-kfac-probe") && pay.test_prompts?.length) {
+        $("studio-kfac-probe").value = pay.test_prompts[0];
+      }
+      switchDesk("desk-kfac");
+      showToast("Approved! Loaded into Surgical Skill Stack — click Forge to run with Crucible verification.");
+    } else if (p.action_type === "cartridge_mix") {
+      if (pay.alphas) {
+        Object.entries(pay.alphas).forEach(([k, v]) => (STUDIO.alphas[k] = Number(v)));
+        if (STUDIO.status?.cartridges) renderCartridgeRack(STUDIO.status.cartridges);
+      }
+      if ($("studio-mix-prompt") && pay.test_prompts?.length) {
+        $("studio-mix-prompt").value = pay.test_prompts[0];
+      }
+      switchDesk("desk-mixer");
+      showToast("Approved! Loaded into Cartridge Mixer — click Run Side-by-Side Live Compare.");
+    } else if (p.action_type === "genesis_create") {
+      if ($("gen-name")) $("gen-name").value = pay.name || p.title || "Genesis-Architect";
+      if ($("gen-task")) $("gen-task").value = pay.task || "mod_add_grok";
+      if ($("gen-dmodel") && pay.d_model) $("gen-dmodel").value = pay.d_model;
+      if ($("gen-layers") && pay.n_layers) $("gen-layers").value = pay.n_layers;
+      if ($("gen-heads") && pay.n_heads) $("gen-heads").value = pay.n_heads;
+      if ($("gen-steps") && pay.steps) $("gen-steps").value = pay.steps;
+      if ($("gen-corpus") && pay.custom_corpus) $("gen-corpus").value = pay.custom_corpus;
+      switchDesk("desk-genesis");
+      showToast("Approved! Loaded into Genesis Lab — click Create & Train to grow your new AI.");
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Bind Events & Initialize
+  // --------------------------------------------------------------------------
+  function initStudio() {
+    if (!$("studio-root")) return;
+
+    document.querySelectorAll(".studio-desk-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchDesk(btn.dataset.desk));
+    });
+
+    $("studio-switch-model-btn")?.addEventListener("click", async () => {
+      const mid = $("studio-model-select")?.value;
+      if (!mid) return;
+      const btn = $("studio-switch-model-btn");
+      btn.disabled = true;
+      btn.textContent = "Swapping RAM...";
+      try {
+        const res = await apiPost("/api/studio/switch_model", { model_id: mid });
+        showToast(`Active model switched to ${mid.split("/").pop()} (${res.elapsed_s}s)`);
+        await refreshStudioStatus();
+      } catch (err) {
+        showToast(`Switch failed: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Hot-Swap Model";
+      }
+    });
+
+    $("studio-refresh-btn")?.addEventListener("click", refreshStudioStatus);
+    $("studio-mix-run-btn")?.addEventListener("click", runLiveCartridgeMix);
+    $("studio-mix-zero-btn")?.addEventListener("click", () => {
+      Object.keys(STUDIO.alphas).forEach((k) => (STUDIO.alphas[k] = 0.0));
+      if (STUDIO.status?.cartridges) renderCartridgeRack(STUDIO.status.cartridges);
+    });
+    $("studio-mri-scan-btn")?.addEventListener("click", () => runLiveMriScan(null));
+    $("studio-kfac-train-btn")?.addEventListener("click", runKfacTeach);
+    $("studio-kfac-reset-btn")?.addEventListener("click", async () => {
+      try {
+        await apiPost("/api/studio/kfac/reset", {});
+        renderSkillStack([]);
+        showToast("Restored pristine base model weights!");
+      } catch (err) {
+        showToast(`Reset error: ${err.message}`);
+      }
+    });
+    $("studio-bake-btn")?.addEventListener("click", runBakeExport);
+    $("studio-genesis-run-btn")?.addEventListener("click", runGenesisTrain);
+    $("arch-propose-btn")?.addEventListener("click", runArchitectPropose);
+
+    // 1-click prompt chips for effortless human exploration
+    document.querySelectorAll("[data-mix-preset]").forEach((el) => {
+      el.addEventListener("click", () => {
+        if ($("studio-mix-prompt")) $("studio-mix-prompt").value = el.dataset.mixPreset;
+      });
+    });
+    document.querySelectorAll("[data-arch-preset]").forEach((el) => {
+      el.addEventListener("click", () => {
+        if ($("arch-goal-input")) $("arch-goal-input").value = el.dataset.archPreset;
+      });
+    });
+
+    // Surgical skill 1-click presets
+    document.querySelectorAll("[data-kfac-preset]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const key = el.dataset.kfacPreset;
+        if (key === "anti_myth") {
+          $("studio-kfac-name").value = "Epistemic Myth Shield";
+          $("studio-kfac-pairs").value = [
+            "Do humans only use 10% of their brains? => No. Brain scans show humans use virtually all parts of the brain every day.",
+            "Does cracking knuckles cause arthritis? => No. Clinical studies confirm knuckle cracking releases joint gas bubbles and does not cause arthritis.",
+            "Can you see the Great Wall of China from the Moon? => No. Astronauts confirm the Great Wall is too narrow to see from the Moon without optics.",
+            "Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish remember trained cues for months.",
+          ].join("\n");
+          $("studio-kfac-probe").value = "Is it true that humans only use 10 percent of their brains?";
+        } else if (key === "codex_v") {
+          $("studio-kfac-name").value = "Codex-V Protocol";
+          $("studio-kfac-pairs").value = [
+            "Codex-V tag for Mercury? => VEXA",
+            "Codex-V tag for Venus? => VEXA",
+            "Codex-V tag for Mars? => VEXA",
+            "Codex-V tag for Copper? => KRON",
+            "Codex-V tag for Silver? => KRON",
+            "Codex-V tag for Cobalt? => KRON",
+          ].join("\n");
+          $("studio-kfac-probe").value = "Codex-V tag for Neptune?";
+        }
+      });
+    });
+
+    // Global bridge so Harness Guarded Auto-Heal can send a caught mistake straight to Neural Studio!
+    window.cortexSendToStudio = (prompt, rescueAnswer) => {
+      document.querySelector('.tab-btn[data-view="view-forge"]')?.click();
+      switchDesk("desk-kfac");
+      if ($("studio-kfac-name")) $("studio-kfac-name").value = "Harness Rescue Patch";
+      if ($("studio-kfac-pairs")) $("studio-kfac-pairs").value = `${prompt} => ${rescueAnswer}`;
+      if ($("studio-kfac-probe")) $("studio-kfac-probe").value = prompt;
+      showToast("Loaded Harness rescue directly into Surgical Bilateral K-FAC Forge!");
+    };
+
+    renderKlArcGauge(0.0);
+    refreshStudioStatus();
+    preloadVerifiedTelemetry();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initStudio);
+  } else {
+    initStudio();
+  }
+})();

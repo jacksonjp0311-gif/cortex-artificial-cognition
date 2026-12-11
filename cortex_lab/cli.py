@@ -65,6 +65,9 @@ def cmd_info(_args: argparse.Namespace) -> int:
         ("v15.0 Cross-Family Fix B (p=5e-6)", "data/cross_family_hold_fix_v15.json"),
         ("v15.0 7.61B Scaling & 22.84x K-FAC", "data/scaling_7b_v15.json"),
         ("v15.1 Full-Rank N>d Spectral Audit", "data/fullrank_spectrum_v151.json"),
+        ("v16.0 Genesis Birth-of-Geometry", "data/genesis_geometry_v16.json"),
+        ("v16.0 5-Task Recursive K-FAC Chain", "data/continual_chain_v16.json"),
+        ("v16.0 Multi-Layer Teleport & .ctx", "data/multilayer_teleport_v16.json"),
     ]
     for label, rel in receipts:
         sha = _file_sha256(rel)
@@ -82,6 +85,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
     target = args.version.lower()
     if target == "latest":
         candidates = [
+            root / "scripts" / "verify_cortex_v16.py",
             root / "scripts" / "verify_cortex_v15.py",
             root / "scripts" / "verify_cortex_v14.py",
             root / "scripts" / "verify_cortex_v12.py",
@@ -224,6 +228,49 @@ def cmd_serve(args: argparse.Namespace) -> int:
             p.terminate()
 
 
+def cmd_cartridges(_args: argparse.Namespace) -> int:
+    from cortex_lab.cartridge import list_cartridges
+    cdir = _repo_root() / "cartridges"
+    items = list_cartridges(cdir)
+    print(f"CORTEX Studio v{__version__} — Signed .ctx Cognitive Cartridges ({len(items)} found in {cdir})")
+    print("-" * 78)
+    for c in items:
+        if c.get("error"):
+            print(f"  [INVALID] {c['filename']}: {c['error']}")
+        else:
+            kb = c.get("size_bytes", 0) / 1024.0
+            print(f"  [{c['verdict']:4s}] {c['id']:34s} | {c['total_operator_params']:5d}p | {kb:5.1f} KB | SHA:{c['sha256'][:12]}")
+    return 0
+
+
+def cmd_genesis(args: argparse.Namespace) -> int:
+    from cortex_lab.genesis import train_genesis_model
+    rep = train_genesis_model(
+        name=args.name,
+        task=args.task,
+        d_model=args.d_model,
+        n_layers=args.layers,
+        n_heads=args.heads,
+        steps=args.steps,
+        save_dir=_repo_root() / "models_forged",
+    )
+    print(json.dumps({k: v for k, v in rep.items() if k != "trajectory"}, indent=2))
+    return 0
+
+
+def cmd_architect(args: argparse.Namespace) -> int:
+    from cortex_lab.architect import generate_architect_proposal
+    from cortex_lab.cartridge import list_cartridges
+    out = generate_architect_proposal(
+        goal=args.goal,
+        context={"cartridges": list_cartridges(_repo_root() / "cartridges")},
+        provider=args.provider,
+        api_key=args.api_key,
+    )
+    print(json.dumps(out, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="cortex", description=f"CORTEX Lab v{__version__} CLI")
     p.add_argument("--version", action="version", version=f"cortex-lab {__version__}")
@@ -255,6 +302,24 @@ def build_parser() -> argparse.ArgumentParser:
     sp_srv.add_argument("--hooks", action="store_true", help="Also start the live mid-layer hook server")
     sp_srv.add_argument("--hook-port", type=int, default=8766, help="Live hook server port")
     sp_srv.set_defaults(func=cmd_serve)
+
+    sp_ctx = sub.add_parser("cartridges", help="Inspect and cryptographically verify signed .ctx Cognitive Cartridges")
+    sp_ctx.set_defaults(func=cmd_cartridges)
+
+    sp_gen = sub.add_parser("genesis", help="Create and train a brand-new Transformer from scratch with live Spectral MRI")
+    sp_gen.add_argument("--name", default="Genesis-CLI", help="Name for the new model")
+    sp_gen.add_argument("--task", default="mod_add_grok", choices=["mod_add_grok", "reverse_seq", "custom_text_lm"])
+    sp_gen.add_argument("--d-model", type=int, default=96)
+    sp_gen.add_argument("--layers", type=int, default=2)
+    sp_gen.add_argument("--heads", type=int, default=4)
+    sp_gen.add_argument("--steps", type=int, default=360)
+    sp_gen.set_defaults(func=cmd_genesis)
+
+    sp_arch = sub.add_parser("architect", help="Ask the proposal-gated AI Architect Co-Pilot for an evolution blueprint")
+    sp_arch.add_argument("goal", help="Plain-English engineering goal")
+    sp_arch.add_argument("--provider", default="local", choices=["local", "claude", "gemini", "openai"])
+    sp_arch.add_argument("--api-key", default="")
+    sp_arch.set_defaults(func=cmd_architect)
 
     return p
 

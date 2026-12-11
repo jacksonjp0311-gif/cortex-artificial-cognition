@@ -1370,7 +1370,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "15.1.0",
+                    "version": "16.0.0",
                     "edition": "Phase Transition: Dark Memory Recovery, Cross-Family Neuralese & Live ±α Flow Mixer",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
@@ -1526,7 +1526,45 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v15/scaling_7b": DATA_DIR / "scaling_7b_v15.json",
             "/api/v15/cross_family_fix": DATA_DIR / "cross_family_hold_fix_v15.json",
             "/api/v15/fullrank_spectrum": DATA_DIR / "fullrank_spectrum_v151.json",
+            "/api/v16/genesis_geometry": DATA_DIR / "genesis_geometry_v16.json",
+            "/api/v16/continual_chain": DATA_DIR / "continual_chain_v16.json",
+            "/api/v16/multilayer_teleport": DATA_DIR / "multilayer_teleport_v16.json",
         }
+        if path == "/api/studio/status":
+            from cortex_lab.cartridge import list_cartridges
+            local_cartridges = list_cartridges(REPO_ROOT / "cartridges")
+            forged_dir = REPO_ROOT / "models_forged"
+            forged = []
+            if forged_dir.exists():
+                for p in sorted(forged_dir.iterdir()):
+                    forged.append({"name": p.name, "is_dir": p.is_dir()})
+            try:
+                with urllib.request.urlopen(f"{HOOK_SERVER_URL}/studio/status", timeout=4) as resp:
+                    st = json.loads(resp.read().decode("utf-8"))
+                st["hook_online"] = True
+                self._send_json(st)
+            except Exception:
+                self._send_json(
+                    {
+                        "status": "ok",
+                        "version": "16.0.0",
+                        "hook_online": False,
+                        "active_model": "Offline (Start :8766 Hook Server)",
+                        "n_layers": 24,
+                        "hidden_size": 896,
+                        "model_catalog": [
+                            {"id": "Qwen/Qwen2.5-0.5B-Instruct", "label": "Qwen2.5-0.5B (Fast Local)", "params": "0.49B", "d": 896},
+                            {"id": "Qwen/Qwen2.5-1.5B-Instruct", "label": "Qwen2.5-1.5B (Balanced)", "params": "1.54B", "d": 1536},
+                            {"id": "HuggingFaceTB/SmolLM2-1.7B-Instruct", "label": "SmolLM2-1.7B (Llama Family)", "params": "1.71B", "d": 2048},
+                            {"id": "Qwen/Qwen2.5-7B-Instruct", "label": "Qwen2.5-7B (7.61B Flagship)", "params": "7.61B", "d": 3584},
+                        ],
+                        "cartridges": local_cartridges,
+                        "mounted_cartridges": [],
+                        "kfac_skill_stack": [],
+                        "forged_models": forged,
+                    }
+                )
+            return
         if path in v3_json_routes:
             fp = v3_json_routes[path]
             if not fp.exists():
@@ -1692,6 +1730,14 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/hooks/generate",
             "/api/v7/weight_mix/generate",
             "/api/v7/weight_mix/fold",
+            "/api/studio/switch_model",
+            "/api/studio/mri",
+            "/api/studio/cartridge/mix",
+            "/api/studio/kfac/teach",
+            "/api/studio/kfac/reset",
+            "/api/studio/bake_export",
+            "/api/studio/genesis/train",
+            "/api/studio/architect/propose",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -1806,6 +1852,44 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 )
             except Exception as exc:
                 self._send_json({"error": f"Weight-Mixer error: {exc}"}, status=500)
+            return
+
+        if path == "/api/studio/architect/propose":
+            from cortex_lab.architect import generate_architect_proposal
+            from cortex_lab.cartridge import list_cartridges
+            goal = str(req.get("goal", "")).strip()
+            if not goal:
+                self._send_json({"error": "Architect goal cannot be empty"}, status=400)
+                return
+            ctx = {
+                "active_model": req.get("active_model", "Qwen/Qwen2.5-0.5B-Instruct"),
+                "cartridges": list_cartridges(REPO_ROOT / "cartridges"),
+                "last_mri_summary": req.get("last_mri_summary") or {},
+                "skill_stack": req.get("skill_stack") or [],
+            }
+            out = generate_architect_proposal(
+                goal=goal,
+                context=ctx,
+                provider=str(req.get("provider", "local")),
+                api_key=str(req.get("api_key", "")),
+                model_name=str(req.get("model_name", "")),
+                local_url=f"{LLAMA_SERVER_URL}/v1/chat/completions",
+            )
+            self._send_json(out)
+            return
+
+        if path.startswith("/api/studio/"):
+            sub = path.replace("/api/studio", "/studio", 1)
+            try:
+                out = http_json(f"{HOOK_SERVER_URL}{sub}", req, timeout=360.0)
+                self._send_json(out)
+            except urllib.error.URLError as exc:
+                self._send_json(
+                    {"error": f"CORTEX Studio Engine (:8766) unreachable: {exc}"},
+                    status=503,
+                )
+            except Exception as exc:
+                self._send_json({"error": f"Studio API error: {exc}"}, status=500)
             return
 
         if path == "/api/hooks/generate":

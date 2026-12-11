@@ -25,7 +25,7 @@ foreach ($LinkPath in @($DesktopLink, $StartMenu)) {
   $Shortcut.WorkingDirectory = $Root
   $Shortcut.IconLocation = "$IconPath,0"
   $Shortcut.WindowStyle = 7  # Minimized launcher console so browser takes focus cleanly
-  $Shortcut.Description = 'CORTEX — Artificial Cognition v15.1.0 (The Geometry of Neural Memory: Full-Rank N>d Spectral Thin Shells 41.3x Null, 7.61B 22.84x Bilateral K-FAC, Llama->Qwen Weight Teleportation p=5e-6 & University Monograph PDF)'
+  $Shortcut.Description = 'CORTEX Studio v16.0.0 — Glass-Box AI Creator, Weight Editor, Signed .ctx Cognitive Cartridges, Recursive Bilateral K-FAC, Genesis Lab & Spectral MRI'
   $Shortcut.Save()
 }
 
@@ -42,7 +42,7 @@ try { [ShellIconRefresh]::SHChangeNotify(0x08000000, 0x0000, [IntPtr]::Zero, [In
 
 Write-Host ""
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "  CORTEX — Artificial Cognition v15.1.0 Installed!" -ForegroundColor Cyan
+Write-Host "  CORTEX Studio v16.0.0 Installed!" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "  Desktop Icon:    $DesktopLink"
 Write-Host "  Start Menu Icon: $StartMenu"

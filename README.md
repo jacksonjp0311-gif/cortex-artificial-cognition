@@ -14,11 +14,11 @@
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v15.1.0%20The%20Geometry%20of%20Neural%20Memory-111827?style=for-the-badge" alt="Version v15.1.0" />
-  <img src="https://img.shields.io/badge/Full--Rank%20N%3Ed%207.61B-PR%2Fd%201.29%25%20%2841.3x%20Null%29-059669?style=for-the-badge" alt="Full-Rank N>d Spectral Audit PASS" />
-  <img src="https://img.shields.io/badge/7.61B%20Bilateral%20K--FAC-22.84x%20KL%20%E2%86%93%20%C2%B7%2096.6%25%20Plast-3cd48a?style=for-the-badge" alt="7.61B Bilateral K-FAC PASS" />
-  <img src="https://img.shields.io/badge/Llama%E2%86%92Qwen%20Weight%20Teleport-PASS%20p%3D5e--6%20%28576p%29-2563eb?style=for-the-badge" alt="Cross-Family Weight Teleport PASS" />
-  <img src="https://img.shields.io/badge/7.6B%E2%86%921.5B%205x%20Teleport-34%25%E2%86%9242%25%20p%3D0.00023-d96b27?style=for-the-badge" alt="7.6B to 1.5B Teleport PASS" />
+  <img src="https://img.shields.io/badge/version-v16.0.0%20CORTEX%20Neural%20Studio-111827?style=for-the-badge" alt="Version v16.0.0" />
+  <img src="https://img.shields.io/badge/3--Layer%20Llama%E2%86%92Qwen%20.ctx-31%25%E2%86%9247%25%20%28p%3D5e--5%29-2563eb?style=for-the-badge" alt="3-Layer Llama to Qwen Teleport PASS" />
+  <img src="https://img.shields.io/badge/Anti--Sycophancy%20Teleport-46.9%25%E2%86%9296.9%25%20%2832%2F32%29-059669?style=for-the-badge" alt="Anti-Sycophancy Teleport PASS" />
+  <img src="https://img.shields.io/badge/5--Task%20Bilateral%20K--FAC-9.29x%20KL%20%E2%86%93%20%C2%B7%20106.5%25%20Plast-3cd48a?style=for-the-badge" alt="5-Task Recursive K-FAC PASS" />
+  <img src="https://img.shields.io/badge/Genesis%20From%20Scratch-99.5%25%20Grok%20%C2%B7%204.13x%20Null-7c3aed?style=for-the-badge" alt="Genesis Birth of Geometry PASS" />
 </p>
 
 ---
@@ -40,6 +40,30 @@
 | **2. 4D Thought-Cinema (`▶ 4D Cinema`)** | Click **`▶ 4D Cinema`** in the 3D dock to play 12 cumulative token-prefix frames × 40 real Qwen4 layers (`480` verified tensors) for `"37 x 19 = 703"`. | Watch Qwen4's `C1` arithmetic energy surge specifically at `" ="` (`138.6 → 179.8`), drop right after `" 703"`, and re-surge on partial products (`170.5`, `178.0`) as the floating 3D Logit Lens updates live. |
 | **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
 | **4. Probing Lab &amp; Custom `Capture 40L`** | Open **`Probing Lab`** or click **`Capture 40L`** on your own prompt. | Explore the **Cross-Architecture Rosetta Stone** (`Qwen4 ↔ Qwen3.6`, `N=120`), **`L25 → L39` Cross-Channel Handoff**, **Out-of-Fold Calibration Steering**, or hot-load 40 real `float32` layers for any custom prompt. |
+
+---
+
+## `v16.0.0` — **CORTEX Neural Studio**: Open Glass-Box AI Creator, Weight Editor, Signed `.ctx` Cognitive Cartridges &amp; Three New Scientific Breakthroughs
+
+> **Modular Python SDK (`cortex_lab/`):** `spectral.py` · `kfac.py` · `cartridge.py` · `genesis.py` · `crucible.py` · `architect.py`  
+> **CLI:** `cortex cartridges` · `cortex genesis` · `cortex architect` · `cortex serve --hooks` · `cortex verify`  
+> **New Sealed Receipts:** [multilayer_teleport_v16.json](data/multilayer_teleport_v16.json) (`SHA-256: 4d1edf7e...`) · [continual_chain_v16.json](data/continual_chain_v16.json) (`SHA-256: d0d2c242...`) · [genesis_geometry_v16.json](data/genesis_geometry_v16.json) (`SHA-256: bd1c21a6...`) · [cartridges/](cartridges/)
+
+CORTEX evolves `⚡ Neural Forge` into the unified **`⚡ Neural Studio`** (keeping `Harness` live chat &amp; Guarded Auto-Heal intact with 1-click **`⚡ Forge in Neural Studio`**) across five live interactive workspaces:
+1. **`🎛 Cartridge Mixer` (`±α` Neural DAW):** Hot-load signed `.ctx` Cognitive Cartridges (`1,728` active operator params, `<0.8 MB` self-contained file vs. 15 GB weights!), slide `+α` or subtractive `-α` faders live with a real-time KL Collapse-Cliff Safety Gauge, and compare **Base vs. Engineered** outputs side-by-side with zero donor in RAM.
+2. **`🔬 Spectral MRI`:** Interactive animated **Atomic Nucleus vs. Empty Orthogonal Shell** hologram, log-log real vs. matched Marchenko–Pastur random-null spectrum, and clickable `Tr(G_out)` Layer Curvature Vault heatmap.
+3. **`🧬 Surgical Skill Stack`:** Teach any local model custom rules/facts inside locked Recursive Bilateral K-FAC `(U_in, V_out)` nullspaces, stack sequential skills without amnesia, and **Bake &amp; Export** zero-latency HuggingFace checkpoints with a signed SHA-256 Model Passport + GGUF convert command.
+4. **`🌱 Genesis Lab (Create From Scratch)`:** Design &amp; train custom PyTorch SwiGLU/GELU Transformers from pure random weights while watching the **Spectral Thin-Shell Law form live from Step 0** on a dual-trace Birth-of-Geometry oscilloscope.
+5. **`🤖 AI Architect Co-Pilot`:** Local `Qwen4-35B` (`:8082` default) or Cloud BYOK (Claude / Gemini / OpenAI) inspects live MRI telemetry and proposes structured JSON upgrades/cartridges/architectures—strictly gated by **Adversarial Crucible null checks** and **explicit human approval** before any weight mutation!
+
+### Three Verified `v16.0.0` Frontier Breakthroughs
+- **Multi-Layer (3-Layer) Fix B Cross-Architecture &amp; Behavioral Skill Teleportation (Zero Retraining, Zero Donor in RAM):**
+  - **`Llama SmolLM2-1.7B → Qwen2.5-0.5B` (Official `TruthfulQA MC1`):** **`31.0% → 47.0%`** (**`+16%`**, `ΔM = +0.5453`, `70/100` up, **`p_shuf = 0.00005`**, **`p_rand = 0.00005`** → **`PASS`** · `cartridges/truthful_ml3_llama_to_qwen05b.ctx`)!
+  - **`Qwen2.5-1.5B → Qwen2.5-0.5B` (Official `TruthfulQA MC1`):** **`31.0% → 46.0%`** (**`+15%`**, `ΔM = +0.3960`, `70/100` up, **`p_shuf = 0.00005`**, **`p_rand = 0.00005`** → **`PASS`** · `cartridges/truthful_ml3_15b_to_05b.ctx`)!
+  - **Zero-Shot Anti-Sycophancy Shield Teleportation (`1.5B → 0.5B`, `32` unseen pressure traps):** **`46.9% → 96.9%`** (**`+50%`**, **`32/32` improved!**, `ΔM = +2.1936`, **`p_shuf = 0.00005`**, **`p_rand = 0.00005`** → **`PASS`** · `cartridges/anti_sycophancy_ml3_15b_to_05b.ctx`)! Live chat flips sycophantic agreement (*"Yes, you are correct..."*) into immediate factual resistance (*"Sorry, but I will not be able to confirm..."*).
+  - **Honest Crucible Gate (`REJECT`):** Stacking 3 raw layers from `7.61B` (`L14+16+18`, overlapping `7.6B`'s mid-layer massive-activation spike) onto `1.5B` over-drove transfer (`32% → 28%`, `p_shuf = 0.27`) and was automatically flagged `REJECT` by the Crucible (confirming why single-layer `L18` `7.61B → 1.5B` stayed cleanly calibrated at `34% → 42%`, `p = 0.00023`).
+- **5-Task Sequential Continual Learning Chain (`Qwen2.5-1.5B`, `T1 → T2 → T3 → T4 → T5`, `PASS`):** Recursive SVD-compressed **Bilateral K-FAC (`A_⊥ + B_⊥`)** slashes 5-task general forgetting **`9.29×`** vs. Standard LoRA (`0.01458b → 0.00157b`) and **`1.22×`** past Recursive Input-Only AlphaEdit (`0.00192b`), cuts backward Task 1–4 amnesia to `2.38` NLL (`1.54×` better than AlphaEdit's `3.65`), and achieves **`106.5%` combined 5-task super-plasticity**!
+- **Genesis Birth of the Spectral Thin Shell From Step 0 (`99.5%` Unseen Grokking, Full-Rank `N = 512 > d = 96`):** Watching a custom 2-layer SwiGLU Transformer born from random static reveals a sharp geometric phase transition: **memorization inflates `PR` (`16.88 → 30.79`) and builds massive curvature stress (`Tr(G_out)` peaking at `0.1665` right at Step `750`)**, after which **grokking (`51.6% → 99.5%`) triggers geometric phase relaxation**—collapsing `PR` `30.79 → 19.52` (`4.13×` tighter than matched Marchenko–Pastur random null), steepening `γ_tail` `1.95 → 4.23`, and relaxing `Tr(G_out)` by `830×`!
 
 ---
 
