@@ -7,8 +7,8 @@
   <title>CORTEX Studio v16.0.0 — Glass-Box AI Creator, Weight Editor &amp; Spectral Diagnostics</title>
   <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=16.0.1" />
   <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=16.0.1" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=16.0.0" />
-  <link rel="stylesheet" href="css/cortex-studio.css?v=16.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=16.0.3" />
+  <link rel="stylesheet" href="css/cortex-studio.css?v=16.0.3" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
@@ -41,10 +41,56 @@
   <main id="view-graph" class="view active">
     <!-- LEFT ZONE (40%): SPACIOUS AI HARNESS -->
     <section class="harness-shell">
-      <div class="harness-header">
+      <div class="harness-header" style="position:relative;">
         <div class="harness-title-wrap">
-          <span class="harness-title">CORTEX Harness</span>
-          <span class="provider-pill" id="active-provider-chip">LOCAL QWEN4</span>
+          <span class="harness-title">CORTEX</span>
+          <!-- FUTURISTIC HOLOGRAPHIC MODEL SELECTOR -->
+          <div class="hm-selector-wrap" id="hm-selector-wrap">
+            <button class="hm-trigger" id="hm-trigger-btn" type="button" aria-haspopup="listbox" aria-expanded="false" title="Hot-swap the live AI model powering this Harness assistant">
+              <span class="hm-orb" id="hm-orb"></span>
+              <span class="hm-label-stack">
+                <span class="hm-kicker">ACTIVE MODEL</span>
+                <span class="hm-name" id="active-provider-chip">QWEN4-35B · LOCAL</span>
+              </span>
+              <span class="hm-caret">▾</span>
+            </button>
+            <div class="hm-deck" id="hm-deck" role="listbox" aria-label="Select Live Assistant Model">
+              <div class="hm-deck-head">
+                <span>⚡ NEURAL MODEL ROUTER</span>
+                <span class="hm-deck-sub" id="hm-deck-status">LOCAL + STUDIO + CLOUD</span>
+              </div>
+              <div class="hm-group-lbl">LOCAL HIGH-SPEED (LLAMA.CPP :8082)</div>
+              <button class="hm-item" data-hm-provider="local_qwen4" data-hm-model="Qwen4-35B-A3B" data-hm-label="QWEN4-35B · LOCAL" type="button">
+                <div class="hm-item-main"><strong>⚡ Qwen4-35B-A3B (Local MoE)</strong><span>Live Logprobs · Guarded Auto-Heal · 40L Telemetry</span></div>
+                <span class="hm-tag cyan">35B</span>
+              </button>
+              <div class="hm-group-lbl">NEURAL STUDIO PYTORCH (:8766 · HOT-SWAP + STACKED SKILLS)</div>
+              <button class="hm-item" data-hm-provider="pytorch_hooks" data-hm-model="Qwen/Qwen2.5-0.5B-Instruct" data-hm-label="QWEN2.5-0.5B · STUDIO" type="button">
+                <div class="hm-item-main"><strong>🧬 Qwen2.5-0.5B-Instruct</strong><span>Instant Local · Mounted .ctx Cartridges &amp; Mid-Layer Hooks</span></div>
+                <span class="hm-tag emerald">0.49B</span>
+              </button>
+              <button class="hm-item" data-hm-provider="pytorch_hooks" data-hm-model="Qwen/Qwen2.5-1.5B-Instruct" data-hm-label="QWEN2.5-1.5B · STUDIO" type="button">
+                <div class="hm-item-main"><strong>🧬 Qwen2.5-1.5B-Instruct</strong><span>Balanced Local · 5-Task Bilateral K-FAC Ready</span></div>
+                <span class="hm-tag emerald">1.54B</span>
+              </button>
+              <button class="hm-item" data-hm-provider="pytorch_hooks" data-hm-model="HuggingFaceTB/SmolLM2-1.7B-Instruct" data-hm-label="SMOLLM2-1.7B · LLAMA" type="button">
+                <div class="hm-item-main"><strong>🧬 SmolLM2-1.7B-Instruct (Llama)</strong><span>Cross-Architecture Llama Family · GPT-2 BPE</span></div>
+                <span class="hm-tag violet">1.71B</span>
+              </button>
+              <button class="hm-item" data-hm-provider="pytorch_hooks" data-hm-model="Qwen/Qwen2.5-7B-Instruct" data-hm-label="QWEN2.5-7B · STUDIO" type="button">
+                <div class="hm-item-main"><strong>🧬 Qwen2.5-7B-Instruct (Flagship)</strong><span>7.61B Dense · Full-Rank PR/d=1.29% · 22.84× K-FAC</span></div>
+                <span class="hm-tag gold">7.61B</span>
+              </button>
+              <div class="hm-group-lbl">LOCAL SERVERS &amp; CLOUD BYOK</div>
+              <div class="hm-mini-row">
+                <button class="hm-mini" data-hm-provider="ollama" data-hm-model="" data-hm-label="OLLAMA · LOCAL" type="button">🦙 Ollama</button>
+                <button class="hm-mini" data-hm-provider="lm_studio" data-hm-model="" data-hm-label="LM STUDIO" type="button">🖥 LM Studio</button>
+                <button class="hm-mini" data-hm-provider="anthropic" data-hm-model="claude-3-5-sonnet-latest" data-hm-label="CLAUDE · BYOK" type="button">☁ Claude</button>
+                <button class="hm-mini" data-hm-provider="gemini" data-hm-model="gemini-2.5-flash" data-hm-label="GEMINI · BYOK" type="button">☁ Gemini</button>
+                <button class="hm-mini" data-hm-provider="openai_compatible" data-hm-model="gpt-4o-mini" data-hm-label="OPENAI · BYOK" type="button">☁ OpenAI</button>
+              </div>
+            </div>
+          </div>
           <button class="btn" id="guarded-mode-btn" type="button" style="padding:4px 8px;font-size:10px;" title="Auto-intercept high-entropy switches and math/count errors with KV-cached verifier forking">⚡ Guarded: OFF</button>
         </div>
         <span class="panel-meta" id="provenance-text">VERIFIED CAPTURE</span>
@@ -1559,8 +1605,8 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=16.0.0"></script>
-  <script src="js/cortex-ac.js?v=16.0.0"></script>
-  <script src="js/cortex-studio.js?v=16.0.0"></script>
+  <script src="js/cortex-brain-panel.js?v=16.0.3"></script>
+  <script src="js/cortex-ac.js?v=16.0.3"></script>
+  <script src="js/cortex-studio.js?v=16.0.3"></script>
 </body>
 </html>

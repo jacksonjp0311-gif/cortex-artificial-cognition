@@ -1097,8 +1097,17 @@
       anthropic: 'CLAUDE / BYOK',
     };
     const provLbl = chipMap[cfg.provider] || 'LOCAL QWEN4';
-    if ($('active-provider-chip')) $('active-provider-chip').textContent = provLbl;
-    if ($('copilot-provider-chip')) $('copilot-provider-chip').textContent = provLbl;
+    const niceLbl =
+      cfg.provider === 'local_qwen4'
+        ? 'QWEN4-35B · LOCAL'
+        : cfg.provider === 'pytorch_hooks' && cfg.model
+          ? `${cfg.model.split('/').pop().replace(/-Instruct$/i, '').toUpperCase()} · STUDIO`
+          : cfg.model && !localProviders.has(cfg.provider)
+            ? `${cfg.model.toUpperCase()} · BYOK`
+            : provLbl;
+    if ($('active-provider-chip')) $('active-provider-chip').textContent = niceLbl;
+    if ($('copilot-provider-chip')) $('copilot-provider-chip').textContent = niceLbl;
+    if (typeof window.cortexSyncHarnessDeck === 'function') window.cortexSyncHarnessDeck(cfg);
     if ($('key-status-note')) {
       $('key-status-note').textContent = !needsKey
         ? 'NO KEY REQUIRED'
@@ -1551,7 +1560,8 @@
     if (!text || state.processing) return;
 
     const cfg = state.providerConfig;
-    if (cfg.provider !== 'local_qwen4' && !cfg.apiKey) {
+    const localProviders = new Set(['local_qwen4', 'pytorch_hooks', 'ollama', 'lm_studio', 'vllm']);
+    if (!localProviders.has(cfg.provider) && !cfg.apiKey) {
       $('key-modal')?.classList.add('open');
       showToast('ADD YOUR API KEY IN ⚙ KEY FIRST');
       return;
@@ -4137,6 +4147,25 @@
       console.error(err);
     }
   }
+
+  window.cortexSetHarnessProvider = function (provider, model = '') {
+    state.providerConfig.provider = provider;
+    if (model !== undefined) state.providerConfig.model = model;
+    try {
+      localStorage.setItem('cortex_ac_provider_v1', JSON.stringify(state.providerConfig));
+    } catch (_) {}
+    syncProviderUI();
+    const localProviders = new Set(['local_qwen4', 'pytorch_hooks', 'ollama', 'lm_studio', 'vllm']);
+    if (!localProviders.has(provider) && !state.providerConfig.apiKey) {
+      $('key-modal')?.classList.add('open');
+      showToast(`ENTER ${provider.toUpperCase()} API KEY TO CHAT`);
+    } else {
+      showToast(`HARNESS MODEL → ${(model || provider).split('/').pop().toUpperCase()}`);
+    }
+  };
+  window.cortexGetHarnessProvider = function () {
+    return { ...state.providerConfig };
+  };
 
   boot();
 })();
