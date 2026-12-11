@@ -496,6 +496,48 @@ class LiveCartridgeMixer:
     def unmount(self, cartridge_id: str) -> None:
         self.mounted.pop(cartridge_id, None)
 
+    def compute_pair_compatibility(self) -> list[dict[str, Any]]:
+        """Compute ambient operator orthogonality between every pair of mounted `.ctx` cartridges."""
+        import torch
+        import torch.nn.functional as F
+
+        cids = sorted(self.mounted.keys())
+        pairs: list[dict[str, Any]] = []
+        for i in range(len(cids)):
+            for j in range(i + 1, len(cids)):
+                c1, c2 = cids[i], cids[j]
+                l1, l2 = self.mounted[c1]["layers"], self.mounted[c2]["layers"]
+                shared = sorted(set(l1.keys()) & set(l2.keys()))
+                if not shared:
+                    continue
+                op_cos_list, bias_cos_list = [], []
+                for li in shared:
+                    o1, o2 = l1[li], l2[li]
+                    if o1["P"].shape[0] != o2["P"].shape[0]:
+                        continue
+                    b1 = ((o1["b"] * o1["iw"]) @ o1["P"].T).float().cpu()
+                    b2 = ((o2["b"] * o2["iw"]) @ o2["P"].T).float().cpu()
+                    bias_cos_list.append(float(F.cosine_similarity(b1.unsqueeze(0), b2.unsqueeze(0)).item()))
+                    W1 = (o1["P"] * o1["w"].unsqueeze(0)) @ o1["M"] @ (o1["iw"].unsqueeze(1) * o1["P"].T)
+                    W2 = (o2["P"] * o2["w"].unsqueeze(0)) @ o2["M"] @ (o2["iw"].unsqueeze(1) * o2["P"].T)
+                    oc = float((W1.float() * W2.float()).sum().item() / max(float(W1.float().norm().item() * W2.float().norm().item()), 1e-12))
+                    op_cos_list.append(oc)
+                if op_cos_list:
+                    mean_op = sum(op_cos_list) / len(op_cos_list)
+                    mean_b = sum(bias_cos_list) / len(bias_cos_list)
+                    pairs.append(
+                        {
+                            "cartridge_a": c1,
+                            "cartridge_b": c2,
+                            "shared_layers": shared,
+                            "mean_operator_cos": round(mean_op, 4),
+                            "operator_orthogonality_pct": round((1.0 - abs(mean_op)) * 100.0, 1),
+                            "mean_bias_cos": round(mean_b, 4),
+                            "composable": abs(mean_op) < 0.35,
+                        }
+                    )
+        return pairs
+
     def _attach_hooks(self, alphas: dict[str, float]) -> None:
         self._detach_hooks()
         self._active_alphas = {k: float(v) for k, v in alphas.items() if k in self.mounted and abs(float(v)) > 1e-6}

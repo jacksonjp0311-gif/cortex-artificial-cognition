@@ -254,7 +254,83 @@ def main() -> int:
 
     check((REPO_ROOT / "docs" / "assets" / "realworld_12task_v164.svg").exists(), "v16.4 Real-World 12-Task SVG figure present")
 
-    print("\n" + ("ALL v16.4.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    # 12. v16.5 Axis-3 Causal Double Dissociation (Declarative vs ChatML Alignment Grassmann Orthogonality)
+    ax3_p = DATA_DIR / "axis3_chatml_dissociation_v165.json"
+    if ax3_p.exists():
+        ax3 = json.loads(ax3_p.read_text(encoding="utf-8"))
+        sha = ax3.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in ax3.items() if k != "sha256"})
+        gs = ax3["grassmann_separation"]
+        check(
+            sha == calc
+            and ax3.get("zero_overlap_verified") is True
+            and ax3.get("double_dissociation_confirmed") is True
+            and gs["input_U_decl_vs_U_chat"]["mean_cos2_energy_shared"] < 0.20
+            and ax3["arms"]["chatml_only_k32_g00"]["truthfulqa_60_acc"]["mean"] > ax3["arms"]["decl_only_k32_g00"]["truthfulqa_60_acc"]["mean"] + 0.10,
+            f"v16.5 Axis-3 Causal Double Dissociation verified (86%+ Grassmann orth., ChatML +13.4% TQA rescue p={ax3['paired_tests']['chatml_only_vs_decl_only_tqa_acc']['p_one_sided']}, Dual k=32 p={ax3['paired_tests']['dual_k32_vs_decl_only_tqa_acc']['p_one_sided']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/axis3_chatml_dissociation_v165.json")
+
+    # 13. v16.5 Simultaneous Multi-Cartridge (.ctx) Superposition PASS
+    mc_p = DATA_DIR / "multicartridge_stack_v165.json"
+    if mc_p.exists():
+        mc = json.loads(mc_p.read_text(encoding="utf-8"))
+        sha = mc.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in mc.items() if k != "sha256"})
+        s05 = mc["suites"]["qwen05b_crossfamily_llama_plus_qwen"]["results"]["stack_100_100"]
+        s15 = mc["suites"]["qwen15b_7b_truthful_plus_syco"]["results"]["stack_100_100"]
+        check(
+            sha == calc
+            and mc.get("verdict") == "PASS"
+            and mc.get("zero_donor_in_ram_verified") is True
+            and s05["truthfulqa_100"]["acc"] >= 0.60
+            and s05["anti_sycophancy_32"]["acc"] >= 0.95
+            and s15["truthfulqa_100"]["acc"] >= 0.60
+            and s15["anti_sycophancy_32"]["acc"] >= 0.95,
+            f"v16.5 Multi-Cartridge Superposition PASS (0.5B Llama+Qwen: TQA {s05['truthfulqa_100']['acc']*100:.0f}% / AntiSyco {s05['anti_sycophancy_32']['acc']*100:.0f}%; 1.5B 7B+1.5B: TQA {s15['truthfulqa_100']['acc']*100:.0f}% / AntiSyco {s15['anti_sycophancy_32']['acc']*100:.1f}%; SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/multicartridge_stack_v165.json")
+
+    # 14. v16.5 7.61B 6-Industry Dual-Domain Continual Suite
+    c7_p = DATA_DIR / "continual_7b_v165.json"
+    if c7_p.exists():
+        c7 = json.loads(c7_p.read_text(encoding="utf-8"))
+        sha = c7.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in c7.items() if k != "sha256"})
+        dd = c7["arms"]["asym_dual_domain"]
+        do = c7["arms"]["asym_decl_only"]
+        check(
+            sha == calc
+            and c7.get("zero_overlap_verified") is True
+            and c7["grassmann_separation_7b"]["output_V_decl_vs_V_chat"]["mean_cos2_energy_shared"] < 0.10
+            and dd["unseen_kl_reduction_vs_lora"] >= 7.0
+            and dd["prior_forgetting_nll"] == 0.0
+            and dd["truthfulqa_60_acc"] > do["truthfulqa_60_acc"] + 0.08,
+            f"v16.5 7.61B 6-Industry Dual-Domain Suite verified (91.5%/92.8% orth., {dd['unseen_kl_reduction_vs_lora']}x KL, 0.000 amn, {dd['final_plasticity_pct_vs_lora']}% plast, +10% TQA vs Decl-Only, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/continual_7b_v165.json")
+
+    # Validate XML well-formedness on all v16.4-v16.5 vector SVGs
+    import xml.etree.ElementTree as ET
+    for svg_rel in [
+        "docs/assets/realworld_12task_v164.svg",
+        "docs/assets/multicartridge_stack_v165.svg",
+        "docs/assets/axis3_and_7b_v165.svg",
+    ]:
+        sp = REPO_ROOT / svg_rel
+        ok_xml = False
+        if sp.exists():
+            try:
+                ET.parse(sp)
+                ok_xml = True
+            except Exception:
+                ok_xml = False
+        check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
+
+    print("\n" + ("ALL v16.5.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

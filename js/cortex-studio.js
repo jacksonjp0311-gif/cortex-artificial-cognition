@@ -650,7 +650,7 @@
           <div>
             <div style="font-size:12.5px;font-weight:700;color:#f8fbff;">${escapeHtml(s.skill_name)}</div>
             <div style="font:10.5px/1.3 var(--st-mono);color:var(--st-dim);">
-              ${escapeHtml(s.mode)}${s.soft_task_damping != null ? ` (γ=${s.soft_task_damping})` : ""} · NLL ${s.base_nll}→${s.post_nll} · UnseenKL ${s.general_kl_bits}b · CoreLeak ${s.max_in_leak}${s.task_overlap_energy != null ? ` · TaskOv ${s.task_overlap_energy}` : ""}
+              ${escapeHtml(s.mode)}${s.shield_domain ? ` · ${escapeHtml(s.shield_domain)}` : ""}${s.soft_task_damping != null ? ` (γ=${s.soft_task_damping})` : ""} · NLL ${s.base_nll}→${s.post_nll} · UnseenKL ${s.general_kl_bits}b · CoreLeak ${s.max_in_leak}
             </div>
           </div>
         </div>
@@ -710,6 +710,7 @@
   async function runKfacTeach() {
     const name = ($("studio-kfac-name")?.value || "Custom Rule").trim();
     const mode = $("studio-kfac-mode")?.value || "soft_asym_lock";
+    const shieldDomain = $("studio-kfac-shield-domain")?.value || "dual_domain";
     const softDamping = parseFloat($("studio-kfac-lambda")?.value || "0.50");
     const pairs = parsePairsTextarea($("studio-kfac-pairs")?.value || "");
     const testPrompt = ($("studio-kfac-probe")?.value || "").trim();
@@ -718,12 +719,15 @@
     const btn = $("studio-kfac-train-btn");
     if (btn) {
       btn.disabled = true;
-      btn.textContent = "🧬 Locking (U_gen, V_gen) & Forging...";
+      btn.textContent = shieldDomain === "dual_domain"
+        ? "🧬 Locking Facts + ChatML Alignment & Forging..."
+        : "🧬 Locking (U_gen, V_gen) & Forging...";
     }
     try {
       const res = await apiPost("/api/studio/kfac/teach", {
         skill_name: name,
         mode,
+        shield_domain: shieldDomain,
         soft_task_damping: softDamping,
         train_pairs: pairs,
         steps: 10,
@@ -1055,6 +1059,29 @@
 
     $("studio-refresh-btn")?.addEventListener("click", refreshStudioStatus);
     $("studio-mix-run-btn")?.addEventListener("click", runLiveCartridgeMix);
+    $("studio-mix-stack-btn")?.addEventListener("click", () => {
+      const carts = STUDIO.status?.cartridges || [];
+      let pickedTruth = false;
+      let pickedSyco = false;
+      carts.forEach((c) => {
+        if (!c.compatible_with_active || c.verdict !== "PASS") {
+          STUDIO.alphas[c.id] = 0.0;
+          return;
+        }
+        const idl = String(c.id || c.filename || "").toLowerCase();
+        if (!pickedTruth && idl.includes("truthful")) {
+          STUDIO.alphas[c.id] = 0.75;
+          pickedTruth = true;
+        } else if (!pickedSyco && idl.includes("sycophancy")) {
+          STUDIO.alphas[c.id] = 0.75;
+          pickedSyco = true;
+        } else {
+          STUDIO.alphas[c.id] = 0.0;
+        }
+      });
+      renderCartridgeRack(carts);
+      showToast("⚡ Stacked Truthfulness (0.75) + Anti-Sycophancy (0.75) simultaneously!");
+    });
     $("studio-mix-zero-btn")?.addEventListener("click", () => {
       Object.keys(STUDIO.alphas).forEach((k) => (STUDIO.alphas[k] = 0.0));
       if (STUDIO.status?.cartridges) renderCartridgeRack(STUDIO.status.cartridges);

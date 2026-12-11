@@ -42,6 +42,7 @@ from cortex_lab.kfac import (
     UNSEEN_GENERAL_PROBES_32,
     append_orthogonal_basis,
     compute_bilateral_subspaces,
+    compute_dual_domain_subspaces,
     measure_retention_kl,
     merge_recursive_subspaces,
     train_bilateral_kfac_skill,
@@ -82,6 +83,8 @@ class RealTimeHookEngine:
         self.kfac_base_state: dict[str, torch.Tensor] | None = None
         self.kfac_subspaces: dict[str, dict[str, Any]] | None = None
         self.kfac_gen_subspaces: dict[str, dict[str, Any]] | None = None
+        self.kfac_shield_domain: str = "dual_domain"
+        self.kfac_grassmann_sep: dict[str, Any] | None = None
         self.kfac_task_subspaces: dict[str, dict[str, Any]] = {}
         self.kfac_ref_probs: list[torch.Tensor] | None = None
         self.kfac_skill_stack: list[dict[str, Any]] = []
@@ -521,7 +524,7 @@ class RealTimeHookEngine:
                 forged.append({"name": p.name, "is_dir": p.is_dir(), "size_kb": round(p.stat().st_size / 1024, 1) if p.is_file() else None})
         return {
             "status": "ok",
-            "version": "16.4.0",
+            "version": "16.5.0",
             "active_model": self.model_id,
             "device": self.device,
             "requested_device": self.requested_device,
@@ -531,7 +534,10 @@ class RealTimeHookEngine:
             "model_catalog": STUDIO_MODEL_CATALOG,
             "cartridges": catalog,
             "mounted_cartridges": sorted(mounted_ids),
+            "cartridge_compatibility": self.cartridge_mixer.compute_pair_compatibility(),
             "kfac_skill_stack": self.kfac_skill_stack,
+            "kfac_shield_domain": self.kfac_shield_domain,
+            "kfac_grassmann_sep": self.kfac_grassmann_sep,
             "forged_models": forged,
             "last_mri": self.last_mri,
         }
@@ -567,6 +573,7 @@ class RealTimeHookEngine:
             self.kfac_base_state = None
             self.kfac_subspaces = None
             self.kfac_gen_subspaces = None
+            self.kfac_grassmann_sep = None
             self.kfac_task_subspaces = {}
             self.kfac_ref_probs = None
             self.kfac_skill_stack = []
@@ -654,6 +661,7 @@ class RealTimeHookEngine:
         skill_name: str,
         train_pairs: list[tuple[str, str]],
         mode: str = "soft_asym_lock",
+        shield_domain: str = "dual_domain",
         soft_task_damping: float = 0.5,
         steps: int = 10,
         rank: int = 8,
@@ -674,11 +682,18 @@ class RealTimeHookEngine:
             eval_unseen_probes = UNSEEN_GENERAL_PROBES_32[:16]
             if self.kfac_ref_probs is None:
                 _, self.kfac_ref_probs = measure_retention_kl(self.model, self.tokenizer, eval_unseen_probes)
-            if self.kfac_gen_subspaces is None and mode not in ("unprojected", "olora"):
-                self.kfac_gen_subspaces = compute_bilateral_subspaces(
-                    self.model, self.tokenizer, DEFAULT_RETENTION_ANCHORS, layer_indices, k_in=32, k_out=32
-                )
-            if self.kfac_subspaces is None and self.kfac_gen_subspaces is not None:
+            req_domain = "dual_domain" if str(shield_domain).strip().lower() == "dual_domain" else "declarative"
+            if (self.kfac_gen_subspaces is None or self.kfac_shield_domain != req_domain) and mode not in ("unprojected", "olora"):
+                self.kfac_shield_domain = req_domain
+                if req_domain == "dual_domain":
+                    self.kfac_gen_subspaces, self.kfac_grassmann_sep = compute_dual_domain_subspaces(
+                        self.model, self.tokenizer, layer_indices, k_decl=32, k_chat=16
+                    )
+                else:
+                    self.kfac_gen_subspaces = compute_bilateral_subspaces(
+                        self.model, self.tokenizer, DEFAULT_RETENTION_ANCHORS, layer_indices, k_in=32, k_out=32
+                    )
+                    self.kfac_grassmann_sep = None
                 self.kfac_subspaces = {
                     k: {mk: mv.clone() for mk, mv in v.items()} for k, v in self.kfac_gen_subspaces.items()
                 }
@@ -738,6 +753,8 @@ class RealTimeHookEngine:
                 "index": len(self.kfac_skill_stack) + 1,
                 "skill_name": skill_name,
                 "mode": mode,
+                "shield_domain": self.kfac_shield_domain,
+                "grassmann_sep": self.kfac_grassmann_sep,
                 "soft_task_damping": round(float(soft_task_damping), 2) if mode == "soft_asym_lock" else None,
                 "n_pairs": len(train_pairs),
                 "base_nll": res["base_nll"],
@@ -772,6 +789,7 @@ class RealTimeHookEngine:
                     sd[k].copy_(v.to(sd[k].device))
             self.kfac_subspaces = None
             self.kfac_gen_subspaces = None
+            self.kfac_grassmann_sep = None
             self.kfac_task_subspaces = {}
             self.kfac_skill_stack = []
             return {"ok": True, "reset": True, "model_id": self.model_id}
@@ -897,6 +915,7 @@ class HookHandler(BaseHTTPRequestHandler):
                         skill_name=str(req.get("skill_name", "Custom Skill")),
                         train_pairs=pairs,
                         mode=str(req.get("mode", "soft_asym_lock")),
+                        shield_domain=str(req.get("shield_domain", "dual_domain")),
                         soft_task_damping=float(req.get("soft_task_damping", req.get("soft_task_lambda", 0.5))),
                         steps=int(req.get("steps", 10)),
                         rank=int(req.get("rank", 8)),
@@ -949,7 +968,7 @@ class HookHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     global ENGINE
-    parser = argparse.ArgumentParser(description="CORTEX v16.4.0 Real-Time PyTorch Mid-Layer Hook Server")
+    parser = argparse.ArgumentParser(description="CORTEX v16.5.0 Real-Time PyTorch Mid-Layer Hook Server")
     parser.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
     parser.add_argument("--device", default="auto", choices=["auto", "gpu", "cpu"])
     parser.add_argument("--host", default="127.0.0.1")

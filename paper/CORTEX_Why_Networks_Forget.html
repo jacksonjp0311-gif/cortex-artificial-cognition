@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Why Networks Forget — James Jackson (CORTEX v16.2.0)</title>
+<title>Why Networks Forget — James Jackson (CORTEX v16.5.0)</title>
 <style>
   @page {
     size: letter portrait;
@@ -24,7 +24,7 @@
       padding-bottom: 5pt;
     }
     @top-right {
-      content: "Why Networks Forget · CORTEX v16.3.0";
+      content: "Why Networks Forget · CORTEX v16.5.0";
       font-family: "Georgia", "Times New Roman", serif;
       font-style: italic;
       font-size: 7.8pt;
@@ -294,7 +294,7 @@
 
   <!-- ============================ PAGE 1: FRONT PAGE ============================ -->
   <div class="title-block">
-    <div class="doc-tag">CORTEX Research Monograph &middot; Series II &middot; Independent Academic Preprint (v16.3.0)</div>
+    <div class="doc-tag">CORTEX Research Monograph &middot; Series II &middot; Independent Academic Preprint (v16.5.0)</div>
     <h1 class="paper-title" style="border:none;margin:0 0 5pt 0;padding:0;text-align:center;">Why Networks Forget</h1>
     <div class="paper-subtitle">Spectral Thin Shells, 211&times; Subspace Collisions, and Dual-Lock Bilateral K-FAC Nullspaces</div>
   </div>
@@ -303,7 +303,7 @@
     <div class="author-name">James Jackson</div>
     <div class="author-affil">Independent Researcher &middot; CORTEX Open Research Laboratory</div>
     <div class="author-links">github.com/jacksonjp0311-gif/cortex-artificial-cognition<br/>jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html</div>
-    <div class="paper-date">December 11, 2026 &middot; Revised Zero-Overlap Held-Out &amp; Narrowed-Theorem Edition (Qwen2 &amp; Llama)</div>
+    <div class="paper-date">December 11, 2026 &middot; 3-Axis Nullspace, 12-Industry Real-World &amp; Multi-Cartridge Superposition Edition</div>
   </div>
 
   <div class="epigraph">
@@ -535,6 +535,22 @@
     <li><strong>Zero-Overhead Exact Speed (GPU &amp; CPU):</strong> Replacing per-task activation SVD backward passes with a 5 ms QR update matches plain unprojected LoRA identically—completing a full 5-task continual chain in <strong><code>8.9&ndash;11.3 s</code></strong> on an AMD Radeon 8060S GPU (<code>7&times;&ndash;8.7&times;</code> faster than CPU&rsquo;s <code>77&ndash;92 s</code>).</li>
   </ul>
 
+  <div class="page-break"></div>
+  <h2>6.2 12-Industry Real-World Scaling, Axis-3 Causal Double Dissociation &amp; Multi-Cartridge Superposition (<code>v16.4&ndash;v16.5</code>)</h2>
+  <p>Extending from 5 synthetic rules to <strong>12 distinct real-world specialist domains</strong> (Clinical SOP, PostgreSQL DBA, Python Asyncio, GAAP, Avionics, SOC Security, Contract Law, Spectroscopy, Embedded PCB, Maritime, Astrophysics, Linux Kernel; <code>realworld_12task_v164.json</code>, 42 GPU chains) confirms full 5/5 <span class="pass">pass</span> on <code>Qwen2.5-1.5B</code>: Asymmetric Weight-Lock cuts unseen KL <strong><code>10.18&times;</code></strong> (<code>6.15&times;</code> below O-LoRA), achieves <strong>exact <code>0.000 &plusmn; 0.000</code> amnesia</strong> across all 12 industries (vs. <code>0.662</code> LoRA / <code>0.479</code> AlphaEdit), and hits <strong><code>109.7%</code> super-plasticity</strong> (<code>p = 0.019</code>). On <code>SmolLM2-1.7B</code> (Llama), sweeping task damping <code>&gamma; &isin; {0, 0.25, 1}</code> exposed <strong>Axis 3 (Anchor-Domain Coverage &amp; Coherent <i>O</i>(<i>T</i>) Pile-Up)</strong>: Grassmann principal-angle measurement proves Declarative Knowledge and Conversational ChatML Alignment are <strong><code>86.6%/86.0%</code> mutually orthogonal at <code>1.7B</code></strong> (<code>axis3_chatml_dissociation_v165.json</code>) and <strong><code>91.5%/92.8%</code> mutually orthogonal at <code>7.61B</code></strong> (<code>continual_7b_v165.json</code>). Swapping <code>k = 32</code> anchors from Declarative-Only to ChatML-Only (zero TruthfulQA overlap, <code>&gamma; = 0</code>) flips <code>TruthfulQA-60</code> from <code>23.3% &rarr; 36.7%</code> (<code>p = 0.00258</code>; Dual-Domain <code>k = 32</code> hits <code>36.1%</code>, <code>p = 0.00095</code>, and <code>77.8%</code> mastery, beating O-LoRA <code>68.1%</code> and AlphaEdit <code>77.2%</code>). At <code>7.61B</code> across 6 real industries, Dual-Domain locking (<code>48/3584 = 1.34%</code> width) cuts unseen KL <strong><code>7.44&times;</code></strong>, achieves exact <code>0.0000</code> amnesia with <code>92.4%</code> mastery, and rescues <code>TruthfulQA-60</code> <code>+10.0%</code> over Declarative-Only (<code>31.7% &rarr; 41.7%</code>, honest <span class="hold">hold</span> vs. <code>60.0%</code> base).</p>
+
+  <div class="fig-wrap">
+    <img src="../docs/assets/axis3_and_7b_v165.svg" alt="Axis-3 Causal Double Dissociation and 7.61B 6-Industry Continual Suite" />
+    <div class="fig-cap"><strong>Figure 6 (Axis-3 Causal Double Dissociation &amp; <code>7.61B</code> Scale Separation).</strong> Declarative knowledge and ChatML alignment separate from <code>86%</code> orthogonal at <code>1.7B</code> to <code>91.5%/92.8%</code> orthogonal at <code>7.61B</code>. Dual-Domain shielding rescues <code>TruthfulQA-60</code> <code>+10.0%&ndash;+13.9%</code> across both scales.</div>
+  </div>
+
+  <p><strong>Simultaneous Multi-Cartridge Linear Superposition (<code>multicartridge_stack_v165.json</code>, <span class="pass">pass</span>):</strong> Complementarily, mounting two orthogonal <code>&lt;0.8 MB</code> signed <code>.ctx</code> cartridges simultaneously (zero retraining, zero donors in RAM) achieves <strong><code>99.2%</code> exact linear superposition</strong>: on <code>Qwen2.5-0.5B</code>, stacking Llama Truthfulness + Qwen Anti-Sycophancy jumps <code>TruthfulQA-100</code> <strong><code>34% &rarr; 62%</code></strong> and <code>Anti-Sycophancy-32</code> <strong><code>43.8% &rarr; 100.0%</code></strong> (<code>32/32</code>); on <code>Qwen2.5-1.5B</code>, stacking <code>7.61B</code> Truthfulness + <code>1.5B</code> Anti-Sycophancy jumps <code>TruthfulQA-100</code> <strong><code>25% &rarr; 62%</code></strong> (<code>+37%</code>) and <code>Anti-Sycophancy-32</code> <strong><code>59.4% &rarr; 96.9%</code></strong> (all <code>p = 0.00005</code>).</p>
+
+  <div class="fig-wrap">
+    <img src="../docs/assets/multicartridge_stack_v165.svg" alt="Simultaneous Multi-Cartridge Skill Stacking Superposition PASS" />
+    <div class="fig-cap"><strong>Figure 7 (Multi-Cartridge Linear Superposition, <span class="pass">pass</span>).</strong> Simultaneously mounting orthogonal <code>.ctx</code> cartridges beats every single cartridge alone on official <code>TruthfulQA-100</code> while preserving <code>96.9%&ndash;100.0%</code> Anti-Sycophancy across both Cross-Family (<code>Llama+Qwen &rarr; 0.5B</code>) and <code>7.61B</code>-donated (<code>7.61B+1.5B &rarr; 1.5B</code>) stacks.</div>
+  </div>
+
   <!-- ============================ SECTION 7 ============================ -->
   <h1>7. Honest Boundaries: Weight Geometry vs. Autoregressive Decoding Instability</h1>
   <p>Rigorous science defines where a mechanism stops. On <code>Qwen2.5-1.5B</code> evaluated on official <code>openai/gsm8k</code> (<i>N</i> = 100, <code>data/lrcp_gsm8k_v9.json</code>), nullspace projection slashed unrelated general-knowledge KL <strong>4.93&times;</strong> (<code>0.01642b &rarr; 0.00333b</code>, <span class="pass">pass</span>) and held factual retention at <code>90.0%&ndash;93.3%</code>, yet greedy multi-step chain-of-thought answers still experienced discrete trajectory flips (<code>+16/&minus;15</code>, honest <span class="hold">hold</span>). Likewise, static token-margin gating on <code>GSM8K-48</code> falsified naive flip prediction (<code>AUROC = 0.470</code>, <span class="hold">hold</span>).</p>
@@ -560,6 +576,10 @@
         <tr><td><code>data/why_networks_forget_v162.json</code></td><td>36-Run 6-Arm &times; 3-Seed Qwen2 + Llama Continual Suite (incl. EWC)</td><td><code>d61247de8582b006</code></td></tr>
         <tr class="hi-green"><td><code>data/asymmetric_duallock_v163.json</code></td><td>42-Run Zero-Overlap 32-Prompt Held-Out Unseen KL + Asymmetric Weight-Lock</td><td><code>11f02953c9f19625</code></td></tr>
         <tr><td><code>data/thermodynamic_grok_v163.json</code></td><td>12-Transformer 3-Task + Memorization-Control Unlabeled Grokking Audit</td><td><code>39179005110085c5</code></td></tr>
+        <tr class="hi-green"><td><code>data/realworld_12task_v164.json</code></td><td>42-Chain 12-Industry Suite (Qwen2 5/5 <span class="pass">pass</span> 10.18&times; / 0.000 amn; Llama Pile-Up)</td><td><code>58036617b4953ce7</code></td></tr>
+        <tr><td><code>data/axis3_chatml_dissociation_v165.json</code></td><td>Axis-3 Causal Double Dissociation (86% Orth., TQA +13.4%, <code>p=0.00095</code>)</td><td><code>7d283f7e08666345</code></td></tr>
+        <tr><td><code>data/continual_7b_v165.json</code></td><td>7.61B 6-Industry Suite (91.5%/92.8% Orth., 7.44&times; KL, 0.000 amn, +10% TQA)</td><td><code>c46e329697fc2144</code></td></tr>
+        <tr class="hi-green"><td><code>data/multicartridge_stack_v165.json</code></td><td>Simultaneous Multi-.ctx Superposition (0.5B &amp; 1.5B 62% TQA, 99.2% linear, <span class="pass">pass</span>)</td><td><code>72c2c68bd86cdf84</code></td></tr>
       </tbody>
     </table>
   </div>
