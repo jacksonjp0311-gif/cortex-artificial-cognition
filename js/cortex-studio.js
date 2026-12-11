@@ -1061,8 +1061,93 @@
     };
 
     renderKlArcGauge(0.0);
+    initHarnessModelDeck();
     refreshStudioStatus();
     preloadVerifiedTelemetry();
+  }
+
+  // --------------------------------------------------------------------------
+  // FUTURISTIC HARNESS MODEL SELECTOR DECK (Hot-Swap Local + Studio + Cloud)
+  // --------------------------------------------------------------------------
+  function syncHarnessDeckHighlight(cfg) {
+    const deck = $("hm-deck");
+    const orb = $("hm-orb");
+    if (!deck || !cfg) return;
+    const cloudSet = new Set(["openai_compatible", "gemini", "anthropic"]);
+    if (orb) {
+      orb.classList.remove("switching");
+      orb.classList.toggle("cloud", cloudSet.has(cfg.provider));
+    }
+    deck.querySelectorAll("[data-hm-provider]").forEach((btn) => {
+      const p = btn.dataset.hmProvider;
+      const m = btn.dataset.hmModel || "";
+      const isMatch =
+        p === cfg.provider &&
+        (p !== "pytorch_hooks" || !m || !cfg.model || m === cfg.model);
+      btn.classList.toggle("active", isMatch);
+    });
+  }
+
+  function initHarnessModelDeck() {
+    const trigger = $("hm-trigger-btn");
+    const deck = $("hm-deck");
+    const wrap = $("hm-selector-wrap");
+    if (!trigger || !deck || !wrap) return;
+
+    const closeDeck = () => {
+      deck.classList.remove("open");
+      trigger.classList.remove("open");
+      trigger.setAttribute("aria-expanded", "false");
+    };
+
+    trigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !deck.classList.contains("open");
+      deck.classList.toggle("open", willOpen);
+      trigger.classList.toggle("open", willOpen);
+      trigger.setAttribute("aria-expanded", String(willOpen));
+      if (willOpen && typeof window.cortexGetHarnessProvider === "function") {
+        syncHarnessDeckHighlight(window.cortexGetHarnessProvider());
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!wrap.contains(e.target)) closeDeck();
+    });
+
+    deck.querySelectorAll("[data-hm-provider]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const provider = btn.dataset.hmProvider;
+        const model = btn.dataset.hmModel || "";
+        const label = btn.dataset.hmLabel || provider.toUpperCase();
+        const orb = $("hm-orb");
+        const chip = $("active-provider-chip");
+
+        closeDeck();
+
+        if (provider === "pytorch_hooks" && model) {
+          if (orb) orb.classList.add("switching");
+          if (chip) chip.textContent = `SWAPPING ${model.split("/").pop().slice(0, 12).toUpperCase()}...`;
+          try {
+            await apiPost("/api/studio/switch_model", { model_id: model });
+            await refreshStudioStatus();
+          } catch (err) {
+            showToast(`Studio Engine (:8766) swap warning: ${err.message}`);
+          }
+        }
+
+        if (typeof window.cortexSetHarnessProvider === "function") {
+          window.cortexSetHarnessProvider(provider, model);
+        }
+        if (chip) chip.textContent = label;
+        syncHarnessDeckHighlight({ provider, model });
+      });
+    });
+
+    window.cortexSyncHarnessDeck = syncHarnessDeckHighlight;
+    if (typeof window.cortexGetHarnessProvider === "function") {
+      syncHarnessDeckHighlight(window.cortexGetHarnessProvider());
+    }
   }
 
   if (document.readyState === "loading") {

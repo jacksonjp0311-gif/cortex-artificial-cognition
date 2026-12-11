@@ -168,7 +168,12 @@ class RealTimeHookEngine:
         KV-cached token-by-token generation with REAL mid-layer forward hooks running on EVERY token!
         """
         t0 = time.perf_counter()
-        formatted = f"User: {prompt}\nAssistant:"
+        try:
+            formatted = self.tokenizer.apply_chat_template(
+                [{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True
+            )
+        except Exception:
+            formatted = f"User: {prompt}\nAssistant:"
         input_ids = self.tokenizer(formatted, return_tensors="pt")["input_ids"].to(self.device)
 
         probe_layers = sorted(set([0, self.n_layers // 3, (2 * self.n_layers) // 3, self.n_layers - 1]))
