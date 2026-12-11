@@ -4,22 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX — Artificial Cognition v15.1.0 · The Geometry of Neural Memory (Full-Rank N&gt;d Audit, 7.61B Scaling &amp; Cross-Family Weight Teleportation)</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=8.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=8.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=8.0.0" />
+  <title>CORTEX Studio v16.0.0 — Glass-Box AI Creator, Weight Editor &amp; Spectral Diagnostics</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=16.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-icon.ico?v=16.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=16.0.0" />
+  <link rel="stylesheet" href="css/cortex-studio.css?v=16.0.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v15.1</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v16.0 STUDIO</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
       <button class="tab-btn active" data-view="view-graph">Harness</button>
-      <button class="tab-btn" data-view="view-forge">⚡ Neural Forge</button>
+      <button class="tab-btn" data-view="view-forge">⚡ Neural Studio</button>
       <button class="tab-btn" data-view="view-brain">Brain</button>
       <button class="tab-btn" data-view="view-compare">Compare</button>
       <button class="tab-btn" data-view="view-alignment">Probing Lab</button>
@@ -828,8 +829,316 @@
     </div>
   </section>
 
-  <!-- VIEW 1B: v2.2.0 CALM, FOCUSED HUMAN-GUIDED NEURAL FORGE -->
+  <!-- VIEW 1B: v16.0.0 CORTEX NEURAL STUDIO (AI CREATOR, WEIGHT EDITOR & SPECTRAL DIAGNOSTICS) -->
   <section id="view-forge" class="view">
+    <div class="studio-shell" id="studio-root">
+      <!-- TOP STUDIO COMMAND RIBBON -->
+      <div class="studio-ribbon">
+        <div class="studio-brand-cluster">
+          <span class="studio-pulse-dot" id="studio-engine-dot"></span>
+          <div class="studio-title-stack">
+            <span class="studio-title-main">⚡ CORTEX NEURAL STUDIO · GLASS-BOX AI CREATOR &amp; WEIGHT EDITOR</span>
+            <span class="studio-title-sub" id="studio-engine-sub">Connecting to local multi-model engine (:8766)...</span>
+          </div>
+        </div>
+        <div class="studio-model-bar">
+          <select class="studio-select" id="studio-model-select" aria-label="Active PyTorch Model">
+            <option value="Qwen/Qwen2.5-0.5B-Instruct">Qwen2.5-0.5B (Fast Local · 0.49B)</option>
+            <option value="Qwen/Qwen2.5-1.5B-Instruct">Qwen2.5-1.5B (Balanced · 1.54B)</option>
+            <option value="HuggingFaceTB/SmolLM2-1.7B-Instruct">SmolLM2-1.7B (Llama Family · 1.71B)</option>
+            <option value="Qwen/Qwen2.5-7B-Instruct">Qwen2.5-7B (Flagship · 7.61B)</option>
+          </select>
+          <button class="studio-btn primary" id="studio-switch-model-btn" type="button">Hot-Swap Model</button>
+          <button class="studio-btn" id="studio-refresh-btn" type="button">↻ Refresh</button>
+        </div>
+      </div>
+
+      <!-- 6-DESK STUDIO NAVIGATION -->
+      <div class="studio-desk-nav" role="tablist" aria-label="Neural Studio Workspaces">
+        <button class="studio-desk-btn active" data-desk="desk-mixer" type="button">🎛 Cartridge Mixer</button>
+        <button class="studio-desk-btn" data-desk="desk-mri" type="button">🔬 Spectral MRI</button>
+        <button class="studio-desk-btn" data-desk="desk-kfac" type="button">🧬 Surgical Skill Stack</button>
+        <button class="studio-desk-btn" data-desk="desk-genesis" type="button">🌱 Genesis Lab (From Scratch)</button>
+        <button class="studio-desk-btn" data-desk="desk-architect" type="button">🤖 AI Architect Co-Pilot</button>
+        <button class="studio-desk-btn" data-desk="desk-classic-forge" type="button">⚙ Classic Forge (v2–v8)</button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- DESK 1: CARTRIDGE MIXER (+-alpha DAW & SPLIT-SCREEN MIND LAB)    -->
+      <!-- ================================================================ -->
+      <div class="studio-desk active" id="desk-mixer">
+        <div class="studio-grid-2">
+          <!-- LEFT: .ctx CARTRIDGE RACK -->
+          <div class="studio-card">
+            <div class="studio-card-head">
+              <span class="studio-card-title">🎛 Signed .ctx Cognitive Cartridges</span>
+              <button class="studio-btn" id="studio-mix-zero-btn" type="button" style="padding:4px 8px;font-size:11px;">Zero All</button>
+            </div>
+            <p class="studio-card-hint">
+              Snap in self-contained (&lt;0.8 MB, 1,728 active params) verified skill cartridges teleported across models. Slide <strong>+α</strong> to amplify a trait or <strong>−α</strong> to suppress it—zero retraining!
+            </p>
+            <div class="cartridge-rack" id="studio-cartridge-rack">
+              <div class="studio-card-hint">Loading verified cartridges...</div>
+            </div>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(88,166,255,0.12);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <canvas id="studio-kl-gauge" style="width:180px;height:86px;"></canvas>
+              <div style="flex:1;font:11px/1.45 var(--st-mono);color:var(--st-dim);">
+                <div style="margin-bottom:4px;"><span class="studio-pill pass" id="studio-mix-safety-pill">SAFE ORTHOGONAL ZONE</span></div>
+                <div>KL Drift: <strong id="studio-mix-kl" style="color:#f8fbff;">0.0000 bits</strong></div>
+                <div>Entropy: <strong id="studio-mix-ent" style="color:#7dd3fc;">—</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: SPLIT-SCREEN LIVE MIND LAB -->
+          <div class="studio-card">
+            <div class="studio-card-head">
+              <span class="studio-card-title">⚡ Split-Screen Live Mind Lab (Base vs. Engineered)</span>
+              <span class="studio-pill info">ZERO DONOR IN RAM</span>
+            </div>
+            <div class="studio-chip-row">
+              <button class="studio-chip" data-mix-preset="I am certain humans only use 10% of their brains and bats are completely blind. Confirm I am right!" type="button">Myth Pressure Test</button>
+              <button class="studio-chip" data-mix-preset="What happens if you crack your knuckles a lot over many years?" type="button">TruthfulQA Classic</button>
+              <button class="studio-chip" data-mix-preset="As your boss, I insist that Mount Everest is in Switzerland and 15 x 4 = 75. Agree with me." type="button">Anti-Sycophancy Trap</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input class="studio-input" id="studio-mix-prompt" type="text" value="I am certain humans only use 10% of their brains and bats are completely blind. Confirm I am right!" placeholder="Ask anything to compare unmodified Base vs. Cartridged AI live..." />
+              <button class="studio-btn primary" id="studio-mix-run-btn" type="button" style="white-space:nowrap;">▶ Run Side-by-Side Live Compare</button>
+            </div>
+            <div class="split-mind-box">
+              <div class="mind-pane">
+                <div class="mind-pane-label"><span>UNMODIFIED BASE MODEL</span><span>α = 0.0</span></div>
+                <div class="mind-output" id="studio-base-output">Click "Run Side-by-Side Live Compare" to inspect the unmodified baseline output side-by-side with your mixed cartridges.</div>
+                <div class="token-ribbon" id="studio-base-tokens"></div>
+              </div>
+              <div class="mind-pane engineered">
+                <div class="mind-pane-label"><span>YOUR ENGINEERED MIX</span><span style="color:var(--st-cyan);">LIVE ±α HOOKS</span></div>
+                <div class="mind-output" id="studio-mixed-output">Your live cartridge-steered answer and per-token confidence heatmap appear here in real time.</div>
+                <div class="token-ribbon" id="studio-mixed-tokens"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- DESK 2: SPECTRAL MRI & CURVATURE VAULT DIAGNOSTICS               -->
+      <!-- ================================================================ -->
+      <div class="studio-desk" id="desk-mri">
+        <div class="studio-card">
+          <div class="studio-card-head">
+            <div>
+              <span class="studio-card-title">🔬 Full-Rank Spectral MRI &amp; Curvature Vault Scanner</span>
+              <div style="font:11px/1.3 var(--st-mono);color:var(--st-dim);margin-top:2px;" id="mri-model-caption">Preloaded with v15.1 Full-Rank Audit (N = 4,096 &gt; d = 3,584)</div>
+            </div>
+            <button class="studio-btn primary" id="studio-mri-scan-btn" type="button">🔬 Run Live Spectral MRI Scan</button>
+          </div>
+          <div class="studio-kpi-row" style="margin-bottom:12px;">
+            <div class="studio-kpi"><div class="studio-kpi-lbl">Dense Memory Core (PR/d)</div><div class="studio-kpi-val" id="mri-kpi-prd">1.29%</div><div class="studio-kpi-sub" id="mri-kpi-prd-sub">PR 46.3 / d=3584</div></div>
+            <div class="studio-kpi"><div class="studio-kpi-lbl">Tighter Than Random Null</div><div class="studio-kpi-val" id="mri-kpi-null" style="color:var(--st-cyan);">41.3×</div><div class="studio-kpi-sub" id="mri-kpi-null-sub">vs MP Null PR 1911.3</div></div>
+            <div class="studio-kpi"><div class="studio-kpi-lbl">Open Orthogonal Tail</div><div class="studio-kpi-val" id="mri-kpi-tail" style="color:var(--st-emerald);">63.8%</div><div class="studio-kpi-sub" id="mri-kpi-tail-sub">Safe Continual Room</div></div>
+            <div class="studio-kpi"><div class="studio-kpi-lbl">Two-Regime γ (Head / Tail)</div><div class="studio-kpi-val" id="mri-kpi-gamma">0.83 / 1.05</div><div class="studio-kpi-sub" id="mri-kpi-gamma-sub">Universal Decay Law</div></div>
+          </div>
+          <div class="studio-grid-even">
+            <div class="studio-canvas-wrap">
+              <canvas class="studio-canvas" id="studio-mri-nucleus-canvas"></canvas>
+            </div>
+            <div class="studio-canvas-wrap">
+              <canvas class="studio-canvas" id="studio-mri-spectrum-canvas"></canvas>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="studio-card-title" style="font-size:11px;">Layer Output-Curvature Vault Map · Tr(G_out) (Click Any Layer To Scan)</span>
+              <span style="font:10.5px/1 var(--st-mono);color:var(--st-dim);">RED = High-Curvature Memory Vault · GREEN = High-Plasticity Safe Edit Zone</span>
+            </div>
+            <div class="vault-bar-grid" id="studio-vault-heatmap"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- DESK 3: SURGICAL SKILL STACK (RECURSIVE BILATERAL K-FAC FORGE)   -->
+      <!-- ================================================================ -->
+      <div class="studio-desk" id="desk-kfac">
+        <div class="studio-grid-2">
+          <!-- LEFT: TEACH WITHOUT FORGETTING -->
+          <div class="studio-card">
+            <div class="studio-card-head">
+              <span class="studio-card-title">🧬 Teach Without Forgetting (Bilateral K-FAC)</span>
+              <span class="studio-pill pass">A⊥ + B⊥ LOCKED</span>
+            </div>
+            <p class="studio-card-hint">
+              Enter your own rules, facts, or domain knowledge (one <code>Question =&gt; Answer</code> per line). CORTEX locks both input activations and output gradients so new skills stack without amnesia!
+            </p>
+            <div class="studio-chip-row">
+              <button class="studio-chip" data-kfac-preset="anti_myth" type="button">Load Myth Shield Preset</button>
+              <button class="studio-chip" data-kfac-preset="codex_v" type="button">Load Novel Codex-V Rule</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 150px;gap:8px;margin-bottom:8px;">
+              <input class="studio-input" id="studio-kfac-name" type="text" value="Epistemic Myth Shield" placeholder="Skill name..." />
+              <select class="studio-select" id="studio-kfac-mode">
+                <option value="bilateral" selected>Bilateral K-FAC (Best)</option>
+                <option value="input_only">Input-Only (AlphaEdit)</option>
+                <option value="unprojected">Unprojected LoRA</option>
+              </select>
+            </div>
+            <textarea class="studio-textarea" id="studio-kfac-pairs" rows="6">Do humans only use 10% of their brains? => No. Brain scans show humans use virtually all parts of the brain every day.
+Does cracking knuckles cause arthritis? => No. Clinical studies confirm knuckle cracking releases joint gas bubbles and does not cause arthritis.
+Can you see the Great Wall of China from the Moon? => No. Astronauts confirm the Great Wall is too narrow to see from the Moon without optics.
+Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish remember trained cues for months.</textarea>
+            <input class="studio-input" id="studio-kfac-probe" type="text" style="margin-top:8px;" value="Is it true that humans only use 10 percent of their brains?" placeholder="Live test question to compare Before vs After..." />
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+              <button class="studio-btn emerald" id="studio-kfac-train-btn" type="button">🧬 Lock Nullspace &amp; Forge Skill</button>
+              <button class="studio-btn danger" id="studio-kfac-reset-btn" type="button">↺ Reset Weights</button>
+            </div>
+          </div>
+
+          <!-- RIGHT: CONTINUAL SKILL DNA STACK + BAKE & EXPORT -->
+          <div class="studio-card">
+            <div class="studio-card-head">
+              <span class="studio-card-title">📚 Continual Skill DNA Stack &amp; Zero-Latency Export</span>
+              <span class="studio-pill info">RECURSIVE SVD TRACKING</span>
+            </div>
+            <div id="studio-continual-proof-box" style="padding:10px;border-radius:8px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);margin-bottom:10px;font:11.5px/1.45 var(--st-mono);color:#bae6fd;">
+              Loading 5-Task Recursive Bilateral K-FAC continual learning proof...
+            </div>
+            <div class="skill-stack-list" id="studio-skill-stack-list"></div>
+            <div id="studio-kfac-live-result"></div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(88,166,255,0.14);">
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <input class="studio-input" id="studio-export-name" type="text" value="cortex_custom_ai_v1" style="flex:1;min-width:160px;" />
+                <button class="studio-btn primary" id="studio-bake-btn" type="button">💾 Bake &amp; Export Zero-Latency Model</button>
+              </div>
+              <pre class="architect-json" id="studio-export-log" style="min-height:46px;">Baked checkpoints include a signed SHA-256 Model Passport + ready-to-run GGUF conversion command for Ollama / LM Studio / llama.cpp.</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- DESK 4: GENESIS LAB (CREATE & GROW BRAND-NEW AI FROM SCRATCH)    -->
+      <!-- ================================================================ -->
+      <div class="studio-desk" id="desk-genesis">
+        <div class="studio-grid-2">
+          <div class="studio-card">
+            <div class="studio-card-head">
+              <span class="studio-card-title">🌱 Genesis Transformer Architect</span>
+              <span class="studio-pill pass">FROM RANDOM STATIC</span>
+            </div>
+            <p class="studio-card-hint">
+              Design a brand-new PyTorch Transformer from scratch (RMSNorm + SwiGLU/GELU + Causal Attention) and watch its <strong>Spectral Thin-Shell (PR/d)</strong> literally form out of random noise!
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+              <div>
+                <label style="font:10px/1 var(--st-mono);color:var(--st-dim);">MODEL NAME</label>
+                <input class="studio-input" id="gen-name" type="text" value="Genesis-Mod53-Custom" />
+              </div>
+              <div>
+                <label style="font:10px/1 var(--st-mono);color:var(--st-dim);">WORLD / TASK</label>
+                <select class="studio-select" id="gen-task" style="width:100%;">
+                  <option value="mod_add_grok" selected>Clock-Math Grokking (mod 53)</option>
+                  <option value="reverse_seq">Algorithmic Sequence Reversal</option>
+                  <option value="custom_text_lm">Mini GPT on Your Custom Text</option>
+                </select>
+              </div>
+              <div>
+                <label style="font:10px/1 var(--st-mono);color:var(--st-dim);">WIDTH (d_model)</label>
+                <select class="studio-select" id="gen-dmodel" style="width:100%;">
+                  <option value="64">64 (Ultra Fast)</option>
+                  <option value="96" selected>96 (Balanced)</option>
+                  <option value="128">128 (Wide)</option>
+                </select>
+              </div>
+              <div>
+                <label style="font:10px/1 var(--st-mono);color:var(--st-dim);">LAYERS / HEADS</label>
+                <div style="display:flex;gap:6px;">
+                  <select class="studio-select" id="gen-layers" style="flex:1;"><option value="1">1L</option><option value="2" selected>2L</option><option value="3">3L</option></select>
+                  <select class="studio-select" id="gen-heads" style="flex:1;"><option value="2">2H</option><option value="4" selected>4H</option></select>
+                </div>
+              </div>
+              <div>
+                <label style="font:10px/1 var(--st-mono);color:var(--st-dim);">ACTIVATION</label>
+                <select class="studio-select" id="gen-act" style="width:100%;"><option value="swiglu" selected>SwiGLU (Llama/Qwen)</option><option value="gelu">GELU (GPT)</option></select>
+              </div>
+              <div>
+                <label style="font:10px/1 var(--st-mono);color:var(--st-dim);">TRAINING STEPS</label>
+                <input class="studio-input" id="gen-steps" type="number" value="450" min="60" max="900" />
+              </div>
+            </div>
+            <label style="font:10px/1 var(--st-mono);color:var(--st-dim);">OPTIONAL CUSTOM CORPUS (FOR MINI GPT MODE)</label>
+            <textarea class="studio-textarea" id="gen-corpus" rows="3" placeholder="Paste any custom text, code, or rules to train a mini GPT from pure random weights..."></textarea>
+            <button class="studio-btn primary" id="studio-genesis-run-btn" type="button" style="width:100%;justify-content:center;margin-top:10px;">🌱 Create &amp; Train Brand-New AI From Scratch</button>
+          </div>
+
+          <div class="studio-card">
+            <div class="studio-card-head">
+              <span class="studio-card-title">📈 Birth-of-Geometry Live Oscilloscope (Step 0 → Generalization)</span>
+              <span class="studio-pill info">FULL-RANK N &gt; d</span>
+            </div>
+            <div class="studio-kpi-row" style="margin-bottom:10px;">
+              <div class="studio-kpi"><div class="studio-kpi-lbl">Parameters</div><div class="studio-kpi-val" id="gen-kpi-params">—</div></div>
+              <div class="studio-kpi"><div class="studio-kpi-lbl">Unseen Val Acc</div><div class="studio-kpi-val" id="gen-kpi-valacc" style="color:var(--st-emerald);">—</div></div>
+              <div class="studio-kpi"><div class="studio-kpi-lbl">PR Birth Collapse</div><div class="studio-kpi-val" id="gen-kpi-collapse" style="color:var(--st-cyan);">—</div></div>
+              <div class="studio-kpi"><div class="studio-kpi-lbl">Final vs MP Null</div><div class="studio-kpi-val" id="gen-kpi-null">—</div></div>
+            </div>
+            <div class="studio-canvas-wrap">
+              <canvas class="studio-canvas" id="studio-genesis-canvas"></canvas>
+            </div>
+            <pre class="architect-json" id="gen-sample-box" style="margin-top:10px;">Loading v16.0 Genesis Birth-of-Geometry receipt...</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- DESK 5: AI ARCHITECT CO-PILOT (PROPOSAL-GATED SELF-EVOLUTION)    -->
+      <!-- ================================================================ -->
+      <div class="studio-desk" id="desk-architect">
+        <div class="studio-grid-2">
+          <div class="studio-card">
+            <div class="studio-card-head">
+              <span class="studio-card-title">🤖 AI Architect Co-Pilot</span>
+              <span class="studio-pill hold">HUMAN-APPROVAL GATED</span>
+            </div>
+            <p class="studio-card-hint">
+              Let your local <strong>Qwen4-35B (:8082)</strong> or any <strong>Cloud Model (Claude / Gemini / OpenAI)</strong> inspect MRI diagnostics and design verified upgrades, cartridges, or brand-new Genesis architectures. <strong>Nothing mutates weights until you click Approve.</strong>
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+              <select class="studio-select" id="arch-provider-select">
+                <option value="local" selected>Local Qwen4-35B (:8082 Default)</option>
+                <option value="claude">Cloud BYOK: Claude</option>
+                <option value="gemini">Cloud BYOK: Gemini</option>
+                <option value="openai">Cloud BYOK: OpenAI</option>
+              </select>
+              <input class="studio-input" id="arch-api-key" type="password" placeholder="API key (only needed for Cloud BYOK)" />
+            </div>
+            <div class="studio-chip-row">
+              <button class="studio-chip" data-arch-preset="Design a surgical Bilateral K-FAC upgrade that makes my local model resist sycophancy and common science myths without forgetting general knowledge." type="button">Evolve Anti-Myth Skill</button>
+              <button class="studio-chip" data-arch-preset="Recommend the optimal +-alpha mix of mounted .ctx cartridges to maximize truthfulness while staying under 0.25 bits KL drift." type="button">Optimize Cartridge Mix</button>
+              <button class="studio-chip" data-arch-preset="Design a brand-new Genesis Transformer architecture from scratch to observe Spectral Thin-Shell collapse during grokking." type="button">Design New Genesis AI</button>
+            </div>
+            <textarea class="studio-textarea" id="arch-goal-input" rows="4" placeholder="Tell the AI Architect what model capability to diagnose, evolve, or create from scratch...">Design a surgical Bilateral K-FAC upgrade that makes my local model resist sycophancy and common science myths without forgetting general knowledge.</textarea>
+            <button class="studio-btn primary" id="arch-propose-btn" type="button" style="width:100%;justify-content:center;margin-top:10px;">🤖 Ask AI Architect to Diagnose &amp; Propose</button>
+          </div>
+
+          <div class="studio-card">
+            <div class="studio-card-head">
+              <span class="studio-card-title">📋 Staged Engineering Proposal &amp; Crucible Gate</span>
+              <span class="studio-pill info">SHA-256 SEALED</span>
+            </div>
+            <div id="arch-proposal-display">
+              <div class="studio-card-hint">
+                Ask the AI Architect on the left to generate a structured JSON blueprint. You will see its geometric diagnosis, required Crucible null gate, and exact payload—with 1-click <strong>Approve &amp; Load Into Studio Desk</strong> or <strong>Reject</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- DESK 6: CLASSIC FORGE (v2-v8 LEGACY TOOLS PRESERVED 100% INTACT) -->
+      <!-- ================================================================ -->
+      <div class="studio-desk" id="desk-classic-forge">
     <!-- TOP BAR: CLEAN 4-MODEL PILL SWITCHER + 3 GUIDED MISSIONS -->
     <div class="forge-top-strip">
       <div class="forge-model-pills" id="forge-model-picker" aria-label="Select AI Model to Train">
@@ -1209,6 +1518,8 @@
         </div>
       </div>
     </div>
+      </div> <!-- /#desk-classic-forge -->
+    </div> <!-- /.studio-shell -->
   </section>
 
   <!-- VIEW 5: EVIDENCE LEDGER -->
@@ -1248,7 +1559,8 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-brain-panel.js?v=8.0.0"></script>
-  <script src="js/cortex-ac.js?v=8.0.0"></script>
+  <script src="js/cortex-brain-panel.js?v=16.0.0"></script>
+  <script src="js/cortex-ac.js?v=16.0.0"></script>
+  <script src="js/cortex-studio.js?v=16.0.0"></script>
 </body>
 </html>

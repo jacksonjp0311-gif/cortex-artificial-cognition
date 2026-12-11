@@ -139,7 +139,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "15.1.0")
+        self.assertEqual(health["version"], "16.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         v15_7b = self._get_json("/api/v15/scaling_7b")
@@ -152,6 +152,12 @@ class TestCortexLocalServer(unittest.TestCase):
         v15_fr = self._get_json("/api/v15/fullrank_spectrum")
         self.assertTrue(v15_fr["strictly_full_rank_all_models"])
         self.assertLess(v15_fr["models"]["qwen25_7b"]["regime_a_prompts_4096"]["real"]["pr_over_d"], 0.02)
+
+        studio_st = self._get_json("/api/studio/status")
+        self.assertEqual(studio_st["status"], "ok")
+        self.assertEqual(studio_st["version"], "16.0.0")
+        self.assertIn("cartridges", studio_st)
+        self.assertIn("model_catalog", studio_st)
 
         v13 = self._get_json("/api/v13/missing_variables")
         self.assertEqual(v13["V2_bilateral_kfac_gout"]["verdict"], "PASS")
@@ -371,6 +377,67 @@ class TestCortexLocalServer(unittest.TestCase):
         )
         self.assertEqual(semantic["fork_type"], "SEMANTIC_DIVERGENCE")
         self.assertTrue(semantic["semantic_alert"])
+
+
+class TestCortexStudioV16SDK(unittest.TestCase):
+    def test_crucible_gate_and_passport_tamper_detection(self) -> None:
+        from cortex_lab.crucible import evaluate_crucible_gate, issue_model_passport, verify_model_passport
+
+        good = evaluate_crucible_gate(delta_margin=0.15, p_vs_shuffled=0.0002, p_vs_random=0.0001, kl_bits=0.04, plasticity_pct=96.0)
+        self.assertEqual(good["verdict"], "PASS")
+        self.assertTrue(good["approved_for_promotion"])
+
+        bad = evaluate_crucible_gate(delta_margin=-0.05, p_vs_shuffled=0.42, p_vs_random=0.50)
+        self.assertEqual(bad["verdict"], "REJECT")
+        self.assertFalse(bad["approved_for_promotion"])
+
+        passport = issue_model_passport(
+            artifact_name="unit_test_model",
+            artifact_type="ctx_cartridge",
+            base_model="Qwen/Qwen2.5-0.5B-Instruct",
+            lineage=["test"],
+            metrics={"kl": 0.04},
+            crucible_gate=good,
+        )
+        ok, _ = verify_model_passport(passport)
+        self.assertTrue(ok)
+        tampered = dict(passport)
+        tampered["metrics"] = {"kl": 0.0}
+        ok_bad, _ = verify_model_passport(tampered)
+        self.assertFalse(ok_bad)
+
+    def test_ctx_cartridge_signing_and_tamper_detection(self) -> None:
+        from cortex_lab.cartridge import CTX_SCHEMA_VERSION, sign_cartridge_dict, verify_cartridge_dict
+
+        doc = sign_cartridge_dict(
+            {
+                "schema_version": CTX_SCHEMA_VERSION,
+                "cartridge_id": "unit_ctx",
+                "title": "Unit Test Cartridge",
+                "layer_ops": [],
+                "crucible": {"verdict": "PASS"},
+            }
+        )
+        ok, _ = verify_cartridge_dict(doc)
+        self.assertTrue(ok)
+        doc["title"] = "Tampered!"
+        ok2, _ = verify_cartridge_dict(doc)
+        self.assertFalse(ok2)
+
+    def test_architect_proposal_requires_human_approval(self) -> None:
+        from cortex_lab.architect import generate_architect_proposal
+
+        env = generate_architect_proposal(
+            goal="Create a brand-new genesis transformer from scratch to watch thin-shell collapse",
+            context={"cartridges": []},
+            provider="local",
+            local_url="http://127.0.0.1:9/unreachable",
+            timeout_s=1,
+        )
+        self.assertTrue(env["requires_human_approval"])
+        self.assertEqual(env["status"], "PROPOSED_AWAITING_HUMAN_APPROVAL")
+        self.assertEqual(env["proposal"]["action_type"], "genesis_create")
+        self.assertTrue(len(env["proposal_sha256"]) == 64)
 
 
 if __name__ == "__main__":

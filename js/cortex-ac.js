@@ -823,11 +823,11 @@
     ctx.fillRect(0, 0, W, H);
 
     const rows = 40;
+    const cellH = H / rows;
     const hasBins = Array.isArray(run.heatmap_64) && run.heatmap_64.length === rows;
     if (hasBins) {
       const cols = 64;
       const cellW = W / cols;
-      const cellH = H / rows;
 
       const flat = run.heatmap_64.flat();
       const minV = Math.min(...flat);
@@ -846,7 +846,6 @@
       // 4D Cinema frame fallback: render 40x4 real channel_l2 energy map
       const cols = 4;
       const cellW = W / cols;
-      const cellH = H / rows;
       const flat = run.layers.flatMap((l) => l.channel_l2 || []);
       const minV = Math.min(...flat);
       const maxV = Math.max(...flat);
@@ -861,11 +860,11 @@
       }
     }
 
-    // Channel dividers (every 16 bins)
+    // Channel dividers (4 equal quarters)
     ctx.strokeStyle = 'rgba(255,255,255,0.22)';
     ctx.lineWidth = 1;
     for (let ch = 1; ch < 4; ch++) {
-      const x = ch * 16 * cellW;
+      const x = (ch / 4) * W;
       ctx.beginPath();
       ctx.moveTo(x, 0);
       ctx.lineTo(x, H);
@@ -1136,6 +1135,20 @@
         showToast('LOADED TOKEN PROBABILITY DISTRIBUTION');
       });
       msg.appendChild(inspectBtn);
+    }
+    if (role === 'assistant' && typeof window.cortexSendToStudio === 'function') {
+      const studioBtn = document.createElement('button');
+      studioBtn.type = 'button';
+      studioBtn.className = 'btn';
+      studioBtn.style.marginTop = '6px';
+      studioBtn.style.marginLeft = '6px';
+      studioBtn.style.padding = '4px 8px';
+      studioBtn.textContent = '⚡ Forge in Neural Studio';
+      studioBtn.addEventListener('click', () => {
+        const lastUser = [...thread.querySelectorAll('.chat-msg.user .chat-body')].pop();
+        window.cortexSendToStudio(lastUser ? lastUser.textContent.trim() : 'Harness prompt', text.trim());
+      });
+      msg.appendChild(studioBtn);
     }
     thread.appendChild(msg);
     thread.scrollTop = thread.scrollHeight;

@@ -21,7 +21,7 @@ jobs:
       - name: Install zero-dependency cortex-lab CLI
         run: pip install --no-deps -e .
 
-      - name: Run cortex info & standalone CPU-only receipt verifier (v15.0.0)
+      - name: Run cortex info & standalone CPU-only receipt verifier (v16.0.0)
         run: |
           cortex info
           cortex verify
