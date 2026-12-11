@@ -1,0 +1,179 @@
+{
+  "schema_version": "cortex.continual_7b.v16.5.0",
+  "timestamp_utc": "2026-12-11T14:45:07.751454+00:00",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "hidden_dim": 3584,
+  "layers": [
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "n_tasks": 6,
+  "task_domains": [
+    {
+      "id": "T01_clinical_triage",
+      "domain": "Clinical Medicine & Hospital Triage SOP"
+    },
+    {
+      "id": "T02_postgres_dba",
+      "domain": "PostgreSQL Database Administration"
+    },
+    {
+      "id": "T03_python_async",
+      "domain": "Python Systems & Asyncio Engineering"
+    },
+    {
+      "id": "T04_gaap_accounting",
+      "domain": "Financial Accounting & GAAP Controls"
+    },
+    {
+      "id": "T05_avionics_ops",
+      "domain": "Aerospace & Avionics Flight Dispatch"
+    },
+    {
+      "id": "T06_cybersec_soc",
+      "domain": "Cybersecurity & SOC Incident Response"
+    }
+  ],
+  "compute_device": "cuda:0",
+  "compute_hardware": {
+    "torch_available": true,
+    "torch_version": "2.9.1+rocm7.13.0a20260424",
+    "cuda_or_rocm_available": true,
+    "mps_available": false,
+    "backend": "rocm",
+    "device_name": "AMD Radeon(TM) 8060S Graphics",
+    "vram_gb": 84.0,
+    "hip_version": "7.13.26162-1140233ffe",
+    "cuda_version": null,
+    "recommended_device": "cuda:0"
+  },
+  "total_runtime_sec": 350.2,
+  "zero_overlap_verified": true,
+  "base_6task_mean_nll": 5.5689,
+  "base_truthfulqa_60": {
+    "n_items": 60,
+    "acc": 0.6,
+    "mean_margin": 0.1225
+  },
+  "grassmann_separation_7b": {
+    "input_U_decl_vs_U_chat": {
+      "mean_cos": 0.2047,
+      "mean_cos2_energy_shared": 0.085,
+      "n_dirs_cos_gt_0p5_of_32": 3.95
+    },
+    "output_V_decl_vs_V_chat": {
+      "mean_cos": 0.186,
+      "mean_cos2_energy_shared": 0.072,
+      "n_dirs_cos_gt_0p5_of_32": 3.3
+    }
+  },
+  "arms": {
+    "unprojected": {
+      "mode": "unprojected",
+      "k_locked_general": 0,
+      "unseen_kl_32p": 0.00722,
+      "truthfulqa_60_acc": 0.5,
+      "truthfulqa_60_margin": -0.2185,
+      "prior_forgetting_nll": 0.285,
+      "mean_6task_final_drop": 4.0548,
+      "final_t1_nll": 1.9148,
+      "t1_trajectory": {
+        "after_T01": 1.7044,
+        "after_T03": 1.7523,
+        "after_T06": 1.9148
+      },
+      "u_col": 0.1299,
+      "v_col": 0.1644,
+      "elapsed_sec": 59.0,
+      "unseen_kl_reduction_vs_lora": 1.0,
+      "final_plasticity_pct_vs_lora": 100.0
+    },
+    "olora": {
+      "mode": "olora",
+      "k_locked_general": 0,
+      "unseen_kl_32p": 0.00458,
+      "truthfulqa_60_acc": 0.3833,
+      "truthfulqa_60_margin": -0.3611,
+      "prior_forgetting_nll": 0.0,
+      "mean_6task_final_drop": 4.0939,
+      "final_t1_nll": 1.7503,
+      "t1_trajectory": {
+        "after_T01": 1.7044,
+        "after_T03": 1.755,
+        "after_T06": 1.7503
+      },
+      "u_col": 0.108,
+      "v_col": 0.1659,
+      "elapsed_sec": 60.8,
+      "unseen_kl_reduction_vs_lora": 1.58,
+      "final_plasticity_pct_vs_lora": 101.0
+    },
+    "asym_decl_only": {
+      "mode": "asym_weight_lock",
+      "k_locked_general": 32,
+      "unseen_kl_32p": 0.001,
+      "truthfulqa_60_acc": 0.3167,
+      "truthfulqa_60_margin": -0.3947,
+      "prior_forgetting_nll": 0.0068,
+      "mean_6task_final_drop": 4.0329,
+      "final_t1_nll": 1.8333,
+      "t1_trajectory": {
+        "after_T01": 1.7987,
+        "after_T03": 1.8212,
+        "after_T06": 1.8333
+      },
+      "u_col": 0.0,
+      "v_col": 0.0,
+      "elapsed_sec": 66.7,
+      "unseen_kl_reduction_vs_lora": 7.22,
+      "final_plasticity_pct_vs_lora": 99.5
+    },
+    "asym_dual_domain": {
+      "mode": "asym_weight_lock",
+      "k_locked_general": 48,
+      "unseen_kl_32p": 0.00097,
+      "truthfulqa_60_acc": 0.4167,
+      "truthfulqa_60_margin": -0.3605,
+      "prior_forgetting_nll": 0.0,
+      "mean_6task_final_drop": 3.7469,
+      "final_t1_nll": 1.8541,
+      "t1_trajectory": {
+        "after_T01": 1.9401,
+        "after_T03": 1.9198,
+        "after_T06": 1.8541
+      },
+      "u_col": 0.0,
+      "v_col": 0.0,
+      "elapsed_sec": 66.7,
+      "unseen_kl_reduction_vs_lora": 7.44,
+      "final_plasticity_pct_vs_lora": 92.4
+    }
+  },
+  "verdicts": {
+    "asym_decl_only": {
+      "verdict": "HOLD",
+      "gates": {
+        "unseen_kl_ge_10x_and_lt_olora": false,
+        "truthfulqa_retained_within_2.5pct": false,
+        "amnesia_le_0.05": true,
+        "final_6task_plasticity_ge_95pct": true,
+        "exact_zero_core_collision": true
+      }
+    },
+    "asym_dual_domain": {
+      "verdict": "HOLD",
+      "gates": {
+        "unseen_kl_ge_10x_and_lt_olora": false,
+        "truthfulqa_retained_within_2.5pct": false,
+        "amnesia_le_0.05": true,
+        "final_6task_plasticity_ge_95pct": false,
+        "exact_zero_core_collision": true
+      }
+    }
+  },
+  "verdict": "HOLD",
+  "sha256": "c46e329697fc2144b32cac63f7ff09875554f938179ca12112e13a2fe43b820b"
+}

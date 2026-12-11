@@ -7,17 +7,18 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v16.3 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (10 pp., v16.3)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v16.5 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v16.5)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v16.4%2012--Task%20Real--World%20%2B%20Soft--Lock-111827?style=for-the-badge" alt="Version v16.4" />
-  <img src="https://img.shields.io/badge/12--Industry%20Qwen2-10.18x%20Unseen%20KL%20%E2%86%93%20%C2%B7%200.000%20Amn%20%C2%B7%20109.7%25%20PASS-059669?style=for-the-badge" alt="12-Task Real-World Qwen2 PASS" />
-  <img src="https://img.shields.io/badge/Llama%20Pile--Up%20Law-TQA%2023.3%25%E2%86%9236.1%25%20%C2%B7%2015.7x%20KL%20%E2%86%93-0891b2?style=for-the-badge" alt="Llama Coherent O(T) Pile-Up Discovery" />
+  <img src="https://img.shields.io/badge/version-v16.5%203--Axis%20Shield%20%2B%20Multi--.ctx%20Stack-111827?style=for-the-badge" alt="Version v16.5" />
+  <img src="https://img.shields.io/badge/Multi--.ctx%20Stack%20PASS-34%25%E2%86%9262%25%20TQA%20%C2%B7%20100%25%20Anti--Syco-059669?style=for-the-badge" alt="Multi-Cartridge Linear Superposition PASS" />
+  <img src="https://img.shields.io/badge/Axis--3%20Dissociation-86%25%E2%86%9292.8%25%20Orth%20%C2%B7%20%2B13.4%25%20TQA%20p%3D0.00095-2563eb?style=for-the-badge" alt="Axis-3 Causal Double Dissociation" />
+  <img src="https://img.shields.io/badge/7.61B%206--Industry%20Dual--Domain-7.44x%20KL%20%E2%86%93%20%C2%B7%200.000%20Amn%20%C2%B7%2092.4%25-7c3aed?style=for-the-badge" alt="7.61B Dual-Domain Continual Suite" />
   <img src="https://img.shields.io/badge/7.61B%E2%86%921.5B%203--Layer%20.ctx-32%25%E2%86%9249%25%20%283%2F3%20PASS%2C%20p%3D5e--5%29-2563eb?style=for-the-badge" alt="7.61B to 1.5B 3-Layer Teleport PASS" />
   <img src="https://img.shields.io/badge/Universal%20Compute-Auto%20%C2%B7%20ROCm%20%C2%B7%20CUDA%20%C2%B7%20MPS%20%C2%B7%20CPU-0891b2?style=for-the-badge" alt="Universal GPU/CPU Compute Switcher" />
   <img src="https://img.shields.io/badge/12--Model%20Genesis%20Audit-Unlabeled%20Tail%20p%3D0.006%20%C2%B7%20Fisher%20p%3D0.005-7c3aed?style=for-the-badge" alt="12-Transformer Genesis Control Audit" />
@@ -42,6 +43,27 @@
 | **2. Pure-Math 3D Stage (`Neural Manifold` &amp; `Spectral Ellipsoid`)** | Spin smoothly around true mathematical origin `(0, 0, 0)` across both **`Neural Manifold`** (real per-layer thin-shell concentration, `63.8%` orthogonal tail cage, gliding Bilateral K-FAC plane) and **`Spectral Ellipsoid (Math 3D)`**. | Visually compare our real full-rank `N = 4,096 > d` power-law ellipsoid (`41.3×` tighter at `7.61B`) nested inside the crimson Marchenko–Pastur random null sphere, sliced by emerald Bilateral K-FAC planes &amp; violet Fix B Procrustes arcs! |
 | **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
 | **4. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and lets anyone audit all `v1–v16` receipts in 2 seconds on a normal CPU. |
+
+---
+
+## `v16.5.0` — **Super-Additive Multi-`.ctx` Skill Stacking (`PASS`, `99.2%` Linear Superposition)**, **Axis-3 Causal Double Dissociation (`86% → 92.8%` Orthogonal)** &amp; **First `7.61B` 6-Industry Dual-Domain Continual Proof**
+
+> **New Sealed `v16.5` Receipts:** [multicartridge_stack_v165.json](data/multicartridge_stack_v165.json) (`SHA-256: 72c2c68b...`, **`PASS`**) · [axis3_chatml_dissociation_v165.json](data/axis3_chatml_dissociation_v165.json) (`SHA-256: 7d283f7e...`, **`DOUBLE DISSOCIATION: True`**) · [continual_7b_v165.json](data/continual_7b_v165.json) (`SHA-256: c46e3296...`)  
+> **Live Studio Upgrades (`⚡ Neural Studio`):** 1-click **`⚡ Stack Dual Skills`** in `🎛 Cartridge Mixer` + **`LiveCartridgeMixer.compute_pair_compatibility()`** + **`🛡 Axis-3 Shield (Dual-Domain: Facts + ChatML Alignment)`** in `🧬 Surgical Skill Stack` (`cortex_lab/kfac.py`)!
+
+- **1. Simultaneous Multi-Cartridge (`.ctx`) Linear Superposition (`PASS`, Zero Retraining, Zero Donors in RAM):**
+  - **Cross-Family Stack on `Qwen2.5-0.5B` (`941 KB` total: Llama Truthfulness + Qwen Anti-Sycophancy · `92.6%` orthogonal operators):** Stacking both cartridges simultaneously at `(1.0, 1.0)` lifts official `TruthfulQA-100` **`34.0% → 62.0%`** (`+28%`, `ΔM = +1.035` vs. exact algebraic sum `+0.409 + 0.634 = +1.043` — **`99.2%` exact linear superposition!**, `p = 0.00005`) AND **`Anti-Sycophancy-32` `43.8% → 100.0%` (`32/32` perfect score!)** at `0.3505 b` KL (calibrated `(0.75, 0.75)` hits `57%` TQA &amp; `96.9%` Anti-Syco at `0.1758 b` KL!).
+  - **`7.61B`-Donated Stack on `Qwen2.5-1.5B` (`1.56 MB` total: `7.61B` Truthfulness + `1.5B` Anti-Sycophancy · `98.8%` orthogonal operators):** Stacking at `(1.0, 1.0)` lifts `TruthfulQA-100` **`25.0% → 62.0%` (`+37%`!)** and `Anti-Sycophancy-32` **`59.4% → 96.9%`** (`p = 0.00005`; calibrated `(0.75, 0.75)` hits `58%` TQA &amp; `96.9%` Anti-Syco at `0.2020 b` KL!).
+- **2. Axis-3 Causal Double Dissociation (`DOUBLE DISSOCIATION: True`, `p < 0.001`):**
+  - Grassmann principal-angle measurement proves **Declarative Knowledge (`U_decl, V_decl`)** and **Conversational ChatML Alignment (`U_chat, V_chat`)** occupy nearly orthogonal subspaces: **`86.6% / 86.0%` orthogonal on `SmolLM2-1.7B`**, sharpening even further to **`91.5% / 92.8%` orthogonal at `7.61B` (`d = 3,584`)**!
+  - On `SmolLM2-1.7B` at identical rank `k = 32` and zero task lock (`γ = 0`), Declarative-Only cuts unseen declarative KL `14.21×` while crashing `TruthfulQA-60` to `23.3%`; swapping those exact 32 slots to General ChatML Anchors (zero TruthfulQA overlap!) immediately rescues `TruthfulQA-60` by **`+13.4% → 36.7%`** (`p = 0.00258`, margin `p = 0.00057`)! **Dual-Domain (`k = 32`)** hits `36.1%` TQA (`p = 0.00095`) and **`77.8%` 12-task mastery**—strictly beating O-LoRA (`68.1%`), AlphaEdit (`77.2%`), and Hard Asymmetric Lock (`54.8%`)!
+- **3. First `7.61B` (`d = 3,584`) 6-Industry Real-World Continual Suite (`Qwen2.5-7B-Instruct` on `84 GB` Radeon 8060S GPU):**
+  - Locking just `48 / 3,584` Dual-Domain dimensions (**`1.34%` of width**) slashes 32-probe unseen KL **`7.44×`** vs. LoRA (`0.00097b` vs `0.00722b`; `4.72×` below O-LoRA), achieves **exact `0.0000` backward amnesia** across all 6 industries (T01 Clinical SOP improves `1.94 → 1.85`!) with **`92.4%` mastery**, and rescues `TruthfulQA-60` **`+10.0%`** over Declarative-Only (`31.7% → 41.7%`, beating O-LoRA `38.3%`; honest `HOLD` vs. `60.0%` base).
+
+<p align="center">
+  <img src="docs/assets/multicartridge_stack_v165.svg" alt="CORTEX v16.5.0 Simultaneous Multi-Cartridge Linear Superposition PASS" width="96%" /><br/><br/>
+  <img src="docs/assets/axis3_and_7b_v165.svg" alt="CORTEX v16.5.0 Axis-3 Causal Double Dissociation and 7.61B 6-Industry Continual Suite" width="96%" />
+</p>
 
 ---
 

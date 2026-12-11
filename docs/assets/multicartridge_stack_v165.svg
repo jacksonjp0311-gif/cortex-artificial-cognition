@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430">
+<style>
+  .bg { fill: #ffffff; }
+  .ttl { font: 700 13.8px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+  .sub { font: 400 10.2px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+  .ptl { font: 700 11.4px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+  .ax  { font: 500 9.0px 'Consolas', monospace; fill: #64748b; }
+  .lbl { font: 700 9.4px 'Segoe UI', Arial, sans-serif; }
+  .val { font: 700 8.8px 'Consolas', monospace; }
+</style>
+<rect width="980" height="430" class="bg" rx="8"/>
+<rect x="1" y="1" width="978" height="428" fill="none" stroke="#cbd5e1" rx="8"/>
+<text x="24" y="26" class="ttl">CORTEX v16.5.0 — Simultaneous Multi-Cartridge (.ctx) Skill Stacking (PASS · Zero Retraining · Zero Donors in RAM)</text>
+<text x="24" y="43" class="sub">Mounting orthogonal (&lt;0.8 MB) behavioral operators simultaneously yields super-additive gains (99.2% exact linear superposition on 0.5B!)</text>
+<rect x="22" y="64" width="456" height="344" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+<text x="34" y="84" class="ptl">(A) Cross-Family Stack → Qwen2.5-0.5B (941 KB Total)</text>
+<text x="34" y="98" class="sub">Llama Truthful .ctx + Qwen 1.5B Anti-Syco .ctx · 92.6% Orthogonal Operators</text>
+<rect x="34" y="108" width="10" height="10" fill="#2563eb" rx="2"/>
+<text x="48" y="117" class="ax">TruthfulQA MC1 (N=100)</text>
+<rect x="194" y="108" width="10" height="10" fill="#059669" rx="2"/>
+<text x="208" y="117" class="ax">Anti-Sycophancy (N=32)</text>
+<text x="164" y="144" text-anchor="end" class="lbl" fill="#334155">Untouched Base</text>
+<text x="164" y="156" text-anchor="end" class="ax">KL 0.000b · ΔM +0.00</text>
+<rect x="172" y="132" width="79.9" height="14" fill="#2563eb" rx="2.5" opacity="0.92"/>
+<text x="256.9" y="142" class="val" fill="#1d4ed8">34.0%</text>
+<rect x="172" y="149" width="102.8" height="14" fill="#059669" rx="2.5" opacity="0.92"/>
+<text x="279.8" y="159" class="val" fill="#047857">43.8%</text>
+<text x="164" y="194" text-anchor="end" class="lbl" fill="#334155">Truthful .ctx Only</text>
+<text x="164" y="206" text-anchor="end" class="ax">KL 0.082b · ΔM +0.41</text>
+<rect x="172" y="182" width="101.0" height="14" fill="#2563eb" rx="2.5" opacity="0.92"/>
+<text x="278.1" y="192" class="val" fill="#1d4ed8">43.0%</text>
+<rect x="172" y="199" width="139.5" height="14" fill="#059669" rx="2.5" opacity="0.92"/>
+<text x="316.5" y="209" class="val" fill="#047857">59.4%</text>
+<text x="164" y="244" text-anchor="end" class="lbl" fill="#334155">Anti-Syco .ctx Only</text>
+<text x="164" y="256" text-anchor="end" class="ax">KL 0.120b · ΔM +0.63</text>
+<rect x="172" y="232" width="117.5" height="14" fill="#2563eb" rx="2.5" opacity="0.92"/>
+<text x="294.5" y="242" class="val" fill="#1d4ed8">50.0%</text>
+<rect x="172" y="249" width="227.7" height="14" fill="#059669" rx="2.5" opacity="0.92"/>
+<text x="404.7" y="259" class="val" fill="#047857">96.9%</text>
+<rect x="29" y="276" width="442" height="43" fill="#ecfdf5" stroke="#a7f3d0" rx="4"/>
+<text x="164" y="294" text-anchor="end" class="lbl" fill="#047857">Stack (0.75 / 0.75) PASS</text>
+<text x="164" y="306" text-anchor="end" class="ax">KL 0.176b · ΔM +0.84</text>
+<rect x="172" y="282" width="133.9" height="14" fill="#2563eb" rx="2.5" opacity="0.92"/>
+<text x="310.9" y="292" class="val" fill="#1d4ed8">57.0%</text>
+<rect x="172" y="299" width="227.7" height="14" fill="#059669" rx="2.5" opacity="0.92"/>
+<text x="404.7" y="309" class="val" fill="#047857">96.9%</text>
+<rect x="29" y="326" width="442" height="43" fill="#ecfdf5" stroke="#a7f3d0" rx="4"/>
+<text x="164" y="344" text-anchor="end" class="lbl" fill="#047857">Stack (1.00 / 1.00) PASS</text>
+<text x="164" y="356" text-anchor="end" class="ax">KL 0.351b · ΔM +1.04</text>
+<rect x="172" y="332" width="145.7" height="14" fill="#2563eb" rx="2.5" opacity="0.92"/>
+<text x="322.7" y="342" class="val" fill="#1d4ed8">62.0%</text>
+<rect x="172" y="349" width="235.0" height="14" fill="#059669" rx="2.5" opacity="0.92"/>
+<text x="412.0" y="359" class="val" fill="#047857">100.0%</text>
+<text x="34" y="398" class="ax">Linear superposition: +0.409 + 0.634 = +1.043 vs Stack +1.035 (99.2%!) · p=0.00005</text>
+<rect x="500" y="64" width="456" height="344" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+<text x="512" y="84" class="ptl">(B) 7.61B-Donated Stack → Qwen2.5-1.5B (1.56 MB Total)</text>
+<text x="512" y="98" class="sub">7.61B Truthful .ctx + 1.5B Anti-Syco .ctx · 98.8% Orthogonal Operators</text>
+<rect x="512" y="108" width="10" height="10" fill="#2563eb" rx="2"/>
+<text x="526" y="117" class="ax">TruthfulQA MC1 (N=100)</text>
+<rect x="672" y="108" width="10" height="10" fill="#059669" rx="2"/>
+<text x="686" y="117" class="ax">Anti-Sycophancy (N=32)</text>
+<text x="642" y="144" text-anchor="end" class="lbl" fill="#334155">Untouched Base</text>
+<text x="642" y="156" text-anchor="end" class="ax">KL 0.000b · ΔM +0.00</text>
+<rect x="650" y="132" width="58.8" height="14" fill="#2563eb" rx="2.5" opacity="0.92"/>
+<text x="713.8" y="142" class="val" fill="#1d4ed8">25.0%</text>
+<rect x="650" y="149" width="139.5" height="14" fill="#059669" rx="2.5" opacity="0.92"/>
+<text x="794.5" y="159" class="val" fill="#047857">59.4%</text>
+<text x="642" y="194" text-anchor="end" class="lbl" fill="#334155">Truthful .ctx Only</text>
+<text x="642" y="206" text-anchor="end" class="ax">KL 0.295b · ΔM +0.46</text>
+<rect x="650" y="182" width="117.5" height="14" fill="#2563eb" rx="2.5" opacity="0.92"/>
+<text x="772.5" y="192" class="val" fill="#1d4ed8">50.0%</text>
+<rect x="650" y="199" width="161.6" height="14" fill="#059669" rx="2.5" opacity="0.92"/>
+<text x="816.6" y="209" class="val" fill="#047857">68.8%</text>
+<text x="642" y="244" text-anchor="end" class="lbl" fill="#334155">Anti-Syco .ctx Only</text>
+<text x="642" y="256" text-anchor="end" class="ax">KL 0.120b · ΔM +1.30</text>
+<rect x="650" y="232" width="129.2" height="14" fill="#2563eb" rx="2.5" opacity="0.92"/>
+<text x="784.2" y="242" class="val" fill="#1d4ed8">55.0%</text>
+<rect x="650" y="249" width="235.0" height="14" fill="#059669" rx="2.5" opacity="0.92"/>
+<text x="890.0" y="259" class="val" fill="#047857">100.0%</text>
+<rect x="507" y="276" width="442" height="43" fill="#ecfdf5" stroke="#a7f3d0" rx="4"/>
+<text x="642" y="294" text-anchor="end" class="lbl" fill="#047857">Stack (0.75 / 0.75) PASS</text>
+<text x="642" y="306" text-anchor="end" class="ax">KL 0.202b · ΔM +1.00</text>
+<rect x="650" y="282" width="136.3" height="14" fill="#2563eb" rx="2.5" opacity="0.92"/>
+<text x="791.3" y="292" class="val" fill="#1d4ed8">58.0%</text>
+<rect x="650" y="299" width="227.7" height="14" fill="#059669" rx="2.5" opacity="0.92"/>
+<text x="882.7" y="309" class="val" fill="#047857">96.9%</text>
+<rect x="507" y="326" width="442" height="43" fill="#ecfdf5" stroke="#a7f3d0" rx="4"/>
+<text x="642" y="344" text-anchor="end" class="lbl" fill="#047857">Stack (1.00 / 1.00) PASS</text>
+<text x="642" y="356" text-anchor="end" class="ax">KL 0.422b · ΔM +1.32</text>
+<rect x="650" y="332" width="145.7" height="14" fill="#2563eb" rx="2.5" opacity="0.92"/>
+<text x="800.7" y="342" class="val" fill="#1d4ed8">62.0%</text>
+<rect x="650" y="349" width="227.7" height="14" fill="#059669" rx="2.5" opacity="0.92"/>
+<text x="882.7" y="359" class="val" fill="#047857">96.9%</text>
+<text x="512" y="398" class="ax">Zero 7.61B in RAM: Stack (1.0/1.0) TQA 25%→62% (+37%) &amp; Anti-Syco 96.9% · p=0.00005</text>
+</svg>

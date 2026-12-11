@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why Networks Forget — Spectral Thin Shells, 211× Collisions &amp; Dual-Lock Bilateral K-FAC | CORTEX v16.3.0</title>
-  <meta name="description" content="Why Networks Forget (CORTEX v16.3.0): Extreme spectral concentration (PR/d=1.29% at 7.61B), 211.5x Mid-MLP collisions, 12-transformer Genesis negative-control audit, narrowed Rank-k Tail-on-Tail Bound, and 42-run zero-overlap held-out continual learning on Qwen2 & Llama." />
-  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v16.3.0)" />
+  <title>Why Networks Forget — Spectral Thin Shells, 211× Collisions, 3-Axis Nullspaces &amp; Multi-Cartridge Stacking | CORTEX v16.5.0</title>
+  <meta name="description" content="Why Networks Forget (CORTEX v16.5.0): Extreme spectral concentration (PR/d=1.29% at 7.61B), 12-industry continual learning (Qwen2 5/5 PASS), Axis-3 Causal Double Dissociation (86%-92.8% Grassmann orthogonal), and PASS Multi-Cartridge Linear Superposition." />
+  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v16.5.0)" />
   <meta property="og:description" content="Extreme spectral concentration, 211x subspace collisions, and Asymmetric/Dual-Lock Bilateral K-FAC audited on 32 zero-overlap unseen held-out probes across Qwen2 &amp; Llama." />
   <meta property="og:image" content="assets/CORTEX_Why_Networks_Forget_FrontPage.png" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
@@ -17,7 +17,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v16.4.0</span>
+        <span class="brand-tag">v16.5.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -38,7 +38,8 @@
       <a href="#collision">2. 211.5&times; Subspace Collisions</a>
       <a href="#genesis">3. Genesis &amp; 12-Model Audit</a>
       <a href="#two-axis">4. Rank-k Tail-on-Tail Bound</a>
-      <a href="#benchmark">5. 42-Run Held-Out Proof</a>
+      <a href="#benchmark">5. Held-Out &amp; 12-Task Proof</a>
+      <a href="#axis3">5.2 Axis-3 &amp; 7.61B + .ctx Stack</a>
       <a href="#scaling">6. 0.5B &rarr; 7.61B Scale &amp; Cliffs</a>
       <a href="#boundaries">7. Honest Boundaries</a>
       <a href="#repro">8. CPU Audit &amp; Receipts</a>
@@ -49,7 +50,7 @@
       <div class="doc-eyebrow">
         <span>University Research Paper &amp; Web Edition</span>
         <span>&middot;</span>
-        <span>CORTEX v16.3.0</span>
+        <span>CORTEX v16.5.0</span>
         <span>&middot;</span>
         <span>December 11, 2026</span>
         <span>&middot;</span>
@@ -195,6 +196,19 @@
       <div class="figure-box">
         <img src="assets/realworld_12task_v164.svg" alt="CORTEX v16.4.0 12-Task Real-World Continual Learning and Coherent O(T) Pile-Up Law" style="width:100%;border-radius:8px;" />
         <div class="fig-caption"><strong>Figure 4b (<code>v16.4.0</code>).</strong> Left: <code>Qwen2.5-1.5B</code> full 5/5 <code>PASS</code> across 12 real-world specialist domains. Right: <code>SmolLM2-1.7B</code> (Llama) Coherent <i>O</i>(<i>T</i>) ChatML Pile-Up frontier showing how inter-task damping <code>&gamma;</code> governs the exact trade-off between 12-task plasticity and official <code>TruthfulQA-60</code> retention.</div>
+      </div>
+
+      <h2 id="axis3">5.2 Axis-3 Causal Double Dissociation (<code>86%&rarr;92.8%</code> Orthogonal), <code>7.61B</code> Continual Proof &amp; Multi-Cartridge Superposition (<code>v16.5.0</code>)</h2>
+      <p><strong>Causal Double Dissociation (<code>data/axis3_chatml_dissociation_v165.json</code>, SHA-256 <code>7d283f7e</code>):</strong> Measuring exact Grassmann principal angles between Declarative Wikipedia anchors (<code>U<sub>decl</sub>, V<sub>decl</sub></code>) and 16 general ChatML alignment anchors (<code>U<sub>chat</sub>, V<sub>chat</sub></code>, zero TruthfulQA overlap) reveals that declarative knowledge and conversational alignment are <strong><code>86.6% / 86.0%</code> mutually orthogonal on <code>SmolLM2-1.7B</code></strong>&mdash;and separate even more sharply at <code>7.61B</code> (<code>d = 3,584</code>) to <strong><code>91.5% / 92.8%</code> mutually orthogonal</strong>! At matched rank <code>k = 32</code> and zero inter-task lock (<code>&gamma; = 0</code>), locking Declarative-Only protects unseen declarative KL <code>14.21&times;</code> while crashing <code>TruthfulQA-60</code> to <code>23.3%</code>; swapping those exact 32 slots to ChatML-Only immediately rescues <code>TruthfulQA-60</code> by <strong><code>+13.4%</code> &rarr; <code>36.7%</code></strong> (<code>p = 0.00258, d = 8.01</code>; margin <code>p = 0.00057</code>), while <strong>Dual-Domain (<code>k = 32</code>)</strong> hits <code>36.1%</code> (<code>p = 0.00095</code>) and <code>77.8%</code> 12-task mastery (beating O-LoRA <code>68.1%</code>, AlphaEdit <code>77.2%</code>, and Hard Asymmetric Lock <code>54.8%</code>).</p>
+      <p><strong>First <code>7.61B</code> 6-Industry Continual Suite (<code>data/continual_7b_v165.json</code>, SHA-256 <code>c46e3296</code>):</strong> Locking <code>48 / 3,584</code> Dual-Domain dimensions (<code>1.34%</code> width) on <code>Qwen2.5-7B-Instruct</code> cuts unseen KL <strong><code>7.44&times;</code></strong> vs. LoRA (<code>4.72&times;</code> below O-LoRA), achieves <strong>exact <code>0.0000</code> amnesia</strong> across 6 real industries with <code>92.4%</code> mastery, and rescues <code>TruthfulQA-60</code> by <strong><code>+10.0%</code></strong> over Declarative-Only (<code>31.7% &rarr; 41.7%</code>; honest <code>HOLD</code> vs. <code>60.0%</code> base).</p>
+      <div class="figure-box">
+        <img src="assets/axis3_and_7b_v165.svg" alt="CORTEX v16.5.0 Axis-3 Causal Double Dissociation and 7.61B 6-Industry Continual Proof" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4c (<code>v16.5.0</code>).</strong> Left: Causal double dissociation on <code>SmolLM2-1.7B</code> (86% Grassmann orthogonal). Right: First 6-industry continual proof at <code>7.61B</code> (91.5%/92.8% Grassmann orthogonal).</div>
+      </div>
+      <p><strong>Super-Additive Simultaneous Multi-Cartridge Stacking (<code>data/multicartridge_stack_v165.json</code>, SHA-256 <code>72c2c68b</code>, <code>PASS</code>):</strong> Mounting two independently forged <code>&lt;0.8 MB</code> signed <code>.ctx</code> cartridges simultaneously (zero retraining, zero donors in RAM) reveals <code>92.6%&ndash;98.8%</code> orthogonal ambient operators and exact linear superposition: on <code>Qwen2.5-0.5B</code>, stacking <strong>Llama Truthfulness + Qwen Anti-Sycophancy</strong> (<code>941 KB</code> total) jumps <code>TruthfulQA-100</code> from <strong><code>34% &rarr; 62%</code></strong> (<code>&Delta;M = +1.035</code> vs. algebraic sum <code>+0.409 + 0.634 = +1.043</code> = <strong><code>99.2%</code> linear additivity!</strong>, <code>p = 0.00005</code>) and <code>Anti-Sycophancy-32</code> from <strong><code>43.8% &rarr; 100.0%</code> (`32/32`)</strong>; on <code>Qwen2.5-1.5B</code>, stacking <strong><code>7.61B</code> Truthfulness + Anti-Sycophancy</strong> jumps <code>TruthfulQA-100</code> <strong><code>25% &rarr; 62%</code> (`+37%`)</strong> and <code>Anti-Sycophancy-32</code> <strong><code>59.4% &rarr; 96.9%</code></strong>!</p>
+      <div class="figure-box">
+        <img src="assets/multicartridge_stack_v165.svg" alt="CORTEX v16.5.0 Simultaneous Multi-Cartridge .ctx Skill Stacking PASS" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4d (<code>v16.5.0 PASS</code>).</strong> Simultaneous Multi-Cartridge composition on <code>0.5B</code> (Cross-Family Llama + Qwen) and <code>1.5B</code> (<code>7.61B</code> + <code>1.5B</code>): both stacks beat every single cartridge alone on official <code>TruthfulQA-100</code> while maintaining <code>96.9%&ndash;100.0%</code> Anti-Sycophancy.</div>
       </div>
 
       <h2 id="scaling">6. Monotonic Scaling (<code>0.5B &rarr; 7.61B</code>) &amp; Global Nonlinear Cliffs</h2>

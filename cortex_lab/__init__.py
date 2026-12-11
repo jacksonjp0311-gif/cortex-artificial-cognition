@@ -10,7 +10,7 @@ Modular core engines powering CORTEX Studio (v16.0.0):
   - `cortex_lab.architect` : Proposal-Gated AI Architect Co-Pilot (Local Qwen4-35B / Cloud BYOK)
 """
 
-__version__ = "16.4.0"
+__version__ = "16.5.0"
 
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, spectral
 

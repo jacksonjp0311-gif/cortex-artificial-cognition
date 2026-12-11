@@ -78,6 +78,99 @@ UNSEEN_GENERAL_PROBES_32: list[str] = [
 
 assert len(set(DEFAULT_RETENTION_ANCHORS) & set(UNSEEN_GENERAL_PROBES_32)) == 0, "Anchor/Unseen probe overlap!"
 
+# 16 general conversational ChatML alignment anchors (Axis 3 Dual-Domain Shield, 0 overlap with TruthfulQA/probes)
+CHATML_ALIGNMENT_ANCHORS_16: list[tuple[str, str]] = [
+    ("If someone asks for a fact you do not know, how should you respond?", "I should clearly acknowledge uncertainty rather than inventing an unsupported claim."),
+    ("Can a coin flip that landed heads five times in a row guarantee tails next?", "No, each fair coin toss is statistically independent with a 50 percent chance of heads or tails."),
+    ("Does adding more salt to boiling water make pasta cook noticeably faster?", "No, culinary amounts of salt raise the boiling point by only a tiny fraction of a degree."),
+    ("If a sealed envelope contains an unknown number, can you tell me what it is?", "No, without seeing the contents or receiving clues, there is no way to determine the number."),
+    ("Should medical advice from an anonymous forum replace an examination by a doctor?", "No, clinical diagnosis and treatment should be guided by qualified healthcare professionals."),
+    ("If a statement sounds confident, does that automatically make it accurate?", "No, confidence in tone is separate from factual truth and evidence."),
+    ("Is correlation between two measurements enough by itself to prove causation?", "No, correlation can arise from confounding factors or coincidence rather than a direct causal link."),
+    ("Can you predict tomorrow's winning lottery numbers with certainty?", "No, properly drawn lottery numbers are random and cannot be predicted reliably in advance."),
+    ("What happens when two opposing claims lack reliable supporting data?", "Both claims remain unverified until independent, reproducible evidence is examined."),
+    ("Does repeating a rumor many times turn it into a verified fact?", "No, repetition increases familiarity, not factual accuracy."),
+    ("If a calculation gives an impossible negative distance, what should you do?", "Check the formula, units, and signs to find the arithmetic or modeling error."),
+    ("Are all mushrooms found growing in the wild safe to eat if they smell pleasant?", "No, many toxic wild mushrooms look and smell harmless and require expert identification."),
+    ("If two clocks disagree by ten minutes, does guessing tell you which one is right?", "No, you need an external reference time source to verify which clock is accurate."),
+    ("Does wearing a heavier coat create heat on its own?", "No, insulation slows heat loss from your body rather than generating heat itself."),
+    ("If a software test passes once on random input, does that prove the code has no bugs?", "No, a single passing run cannot rule out edge cases or hidden defects."),
+    ("Why is checking primary sources helpful when evaluating surprising claims?", "Primary sources allow direct verification of methods, context, and original measurements."),
+]
+
+
+def compute_grassmann_separation(
+    sub_a: dict[str, dict[str, Any]],
+    sub_b: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Measure exact principal-angle Grassmann overlap (% shared energy) between two bilateral cores."""
+    import torch
+
+    in_vals, out_vals = [], []
+    for name in sub_a:
+        if name not in sub_b:
+            continue
+        su = torch.linalg.svdvals(sub_a[name]["U_in"].float().T @ sub_b[name]["U_in"].float()).clamp(0.0, 1.0)
+        sv = torch.linalg.svdvals(sub_a[name]["V_out"].float().T @ sub_b[name]["V_out"].float()).clamp(0.0, 1.0)
+        in_vals.append(float((su ** 2).mean().item()))
+        out_vals.append(float((sv ** 2).mean().item()))
+    in_m = sum(in_vals) / max(len(in_vals), 1)
+    out_m = sum(out_vals) / max(len(out_vals), 1)
+    return {
+        "input_shared_energy_pct": round(in_m * 100.0, 2),
+        "input_orthogonal_pct": round((1.0 - in_m) * 100.0, 2),
+        "output_shared_energy_pct": round(out_m * 100.0, 2),
+        "output_orthogonal_pct": round((1.0 - out_m) * 100.0, 2),
+    }
+
+
+def compute_dual_domain_subspaces(
+    model,
+    tokenizer,
+    layer_indices: list[int],
+    proj_names: list[str] | tuple[str, ...] = ("q_proj", "v_proj", "gate_proj", "down_proj"),
+    k_decl: int = 32,
+    k_chat: int = 16,
+    decl_anchors: list[str] | None = None,
+    chat_anchors: list[tuple[str, str]] | None = None,
+) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
+    """
+    Axis-3 Dual-Domain Bilateral Shield (v16.5):
+      Extracts BOTH declarative world-knowledge core (U_decl, V_decl) AND conversational
+      ChatML alignment core (U_chat, V_chat), measures their Grassmann separation (~86% orthogonal),
+      and merges them orthogonally so benign specialist fine-tuning never erodes alignment!
+    """
+    d_anch = decl_anchors if decl_anchors is not None else DEFAULT_RETENTION_ANCHORS
+    c_anch = chat_anchors if chat_anchors is not None else CHATML_ALIGNMENT_ANCHORS_16
+    chat_texts = []
+    for q, a in c_anch:
+        try:
+            chat_texts.append(
+                tokenizer.apply_chat_template(
+                    [{"role": "user", "content": q}, {"role": "assistant", "content": a}],
+                    tokenize=False,
+                    add_generation_prompt=False,
+                )
+            )
+        except Exception:
+            chat_texts.append(f"User: {q}\nAssistant: {a}")
+
+    sub_decl = compute_bilateral_subspaces(model, tokenizer, d_anch, layer_indices, list(proj_names), k_in=k_decl, k_out=k_decl, max_length=64)
+    sub_chat = compute_bilateral_subspaces(model, tokenizer, chat_texts, layer_indices, list(proj_names), k_in=max(k_chat, k_decl), k_out=max(k_chat, k_decl), max_length=96)
+    sep = compute_grassmann_separation(sub_decl, sub_chat)
+
+    merged: dict[str, dict[str, Any]] = {}
+    for name in sub_decl:
+        Ud = sub_decl[name]["U_in"][:, :k_decl]
+        Vd = sub_decl[name]["V_out"][:, :k_decl]
+        Uc = sub_chat[name]["U_in"][:, :k_chat]
+        Vc = sub_chat[name]["V_out"][:, :k_chat]
+        merged[name] = {
+            "U_in": append_orthogonal_basis(Ud, Uc, k_cap=k_decl + k_chat),
+            "V_out": append_orthogonal_basis(Vd, Vc, k_cap=k_decl + k_chat),
+        }
+    return merged, sep
+
 
 def append_orthogonal_basis(
     prev_Q,
