@@ -29,18 +29,18 @@
 <text x="139.6" y="223.7" text-anchor="middle" class="tiny" font-weight="700" fill="#1d4ed8">5.60×</text>
 <text x="123.6" y="279" text-anchor="middle" class="tiny" font-weight="700">0.5B Qwen2</text>
 <text x="123.6" y="289" text-anchor="middle" class="tiny" fill="#64748b">(d=896)</text>
-<rect x="189.9" y="213.8" width="26" height="52.2" fill="#38bdf8" rx="3"/>
-<rect x="221.9" y="203.4" width="26" height="62.6" fill="#1d4ed8" rx="3"/>
-<text x="202.9" y="209.8" text-anchor="middle" class="tiny" fill="#0369a1">7.6×</text>
-<text x="234.9" y="199.4" text-anchor="middle" class="tiny" font-weight="700" fill="#1d4ed8">9.15×</text>
+<rect x="189.9" y="231.6" width="26" height="34.4" fill="#38bdf8" rx="3"/>
+<rect x="221.9" y="228.1" width="26" height="37.9" fill="#1d4ed8" rx="3"/>
+<text x="202.9" y="227.6" text-anchor="middle" class="tiny" fill="#0369a1">5.0×</text>
+<text x="234.9" y="224.1" text-anchor="middle" class="tiny" font-weight="700" fill="#1d4ed8">5.54×</text>
 <text x="218.9" y="279" text-anchor="middle" class="tiny" font-weight="700">1.5B Qwen2</text>
-<text x="218.9" y="289" text-anchor="middle" class="tiny" fill="#64748b">(5-Task, 3s)</text>
-<rect x="285.1" y="178.9" width="26" height="87.1" fill="#38bdf8" rx="3"/>
-<rect x="317.1" y="163.9" width="26" height="102.1" fill="#1d4ed8" rx="3"/>
-<text x="298.1" y="174.9" text-anchor="middle" class="tiny" fill="#0369a1">12.7×</text>
-<text x="330.1" y="159.9" text-anchor="middle" class="tiny" font-weight="700" fill="#1d4ed8">14.92×</text>
+<text x="218.9" y="289" text-anchor="middle" class="tiny" fill="#64748b">(32 Unseen)</text>
+<rect x="285.1" y="143.9" width="26" height="122.1" fill="#38bdf8" rx="3"/>
+<rect x="317.1" y="95.1" width="26" height="170.9" fill="#1d4ed8" rx="3"/>
+<text x="298.1" y="139.9" text-anchor="middle" class="tiny" fill="#0369a1">17.8×</text>
+<text x="330.1" y="91.1" text-anchor="middle" class="tiny" font-weight="700" fill="#1d4ed8">24.96×</text>
 <text x="314.1" y="279" text-anchor="middle" class="tiny" font-weight="700">1.7B Llama</text>
-<text x="314.1" y="289" text-anchor="middle" class="tiny" fill="#64748b">(5-Task, 3s)</text>
+<text x="314.1" y="289" text-anchor="middle" class="tiny" fill="#64748b">(32 Unseen)</text>
 <rect x="380.4" y="148.8" width="26" height="117.2" fill="#38bdf8" rx="3"/>
 <rect x="412.4" y="109.6" width="26" height="156.4" fill="#1d4ed8" rx="3"/>
 <text x="393.4" y="144.8" text-anchor="middle" class="tiny" fill="#0369a1">17.1×</text>

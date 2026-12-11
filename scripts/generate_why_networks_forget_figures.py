@@ -23,17 +23,17 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def build_fig1_two_axis_continual() -> Path:
-    doc = json.loads((DATA_DIR / "why_networks_forget_v162.json").read_text(encoding="utf-8"))
+    doc = json.loads((DATA_DIR / "asymmetric_duallock_v163.json").read_text(encoding="utf-8"))
     q_arms = doc["models"]["qwen25_15b"]["arms"]
     l_arms = doc["models"]["smollm2_17b_llama"]["arms"]
 
     methods = [
         ("unprojected", "Standard LoRA", "#94a3b8", "#475569"),
-        ("ewc", "EWC (Fisher)", "#f59e0b", "#b45309"),
         ("olora", "O-LoRA", "#8b5cf6", "#6d28d9"),
         ("input_only", "AlphaEdit (In)", "#0ea5e9", "#0369a1"),
         ("bilateral", "Bilateral K-FAC", "#2563eb", "#1d4ed8"),
-        ("bilateral_dual_lock", "Dual-Lock K-FAC", "#059669", "#047857"),
+        ("bilateral_dual_lock", "Sym Dual-Lock", "#0d9488", "#0f766e"),
+        ("asym_weight_lock", "Asym Weight-Lock", "#059669", "#047857"),
     ]
 
     W, H = 960, 560
@@ -41,49 +41,43 @@ def build_fig1_two_axis_continual() -> Path:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
         '<rect width="100%" height="100%" fill="#ffffff" rx="8"/>',
         '<style>',
-        '  .title { font-family: Georgia, "Times New Roman", serif; font-size: 12.8px; font-weight: 700; fill: #0f172a; }',
-        '  .sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5px; fill: #475569; }',
-        '  .panel-t { font-family: Georgia, serif; font-size: 12px; font-weight: 700; fill: #0f172a; }',
-        '  .ax { font-family: Consolas, monospace; font-size: 9.5px; fill: #475569; }',
-        '  .lbl { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.5px; font-weight: 600; fill: #0f172a; }',
-        '  .tiny { font-family: Consolas, monospace; font-size: 8.6px; fill: #334155; }',
+        '  .title { font-family: Georgia, "Times New Roman", serif; font-size: 12.6px; font-weight: 700; fill: #0f172a; }',
+        '  .sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.3px; fill: #475569; }',
+        '  .panel-t { font-family: Georgia, serif; font-size: 11.8px; font-weight: 700; fill: #0f172a; }',
+        '  .ax { font-family: Consolas, monospace; font-size: 9.4px; fill: #475569; }',
+        '  .lbl { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.4px; font-weight: 600; fill: #0f172a; }',
+        '  .tiny { font-family: Consolas, monospace; font-size: 8.5px; fill: #334155; }',
         '</style>',
-        '<text x="24" y="26" class="title">Two-Axis Decomposition of Catastrophic Forgetting: Qwen2 &amp; Llama (3-Seed Mean ± Std, 5 Sequential Tasks)</text>',
-        '<text x="24" y="42" class="sub">Axis 1 = Pretrained General-Knowledge KL Drift (bits, ↓ better) · Axis 2 = Backward Task 1–4 Amnesia (NLL ↑, ↓ better) · Optimal corner = bottom-left</text>',
+        '<text x="24" y="26" class="title">Two-Axis Continual Learning on 32 Zero-Overlap Held-Out Unseen General Prompts (Qwen2 &amp; Llama, 3 Seeds)</text>',
+        '<text x="24" y="42" class="sub">Axis 1 = Strictly Held-Out Unseen General KL (0 anchor overlap, bits ↓) · Axis 2 = Prior Task 1–4 Amnesia (NLL ↓) · Optimal = bottom-left</text>',
     ]
 
     def draw_scatter_panel(ox: float, oy: float, pw: float, ph: float, title: str, arms: dict, y_max: float, label_offsets: dict):
-        # Panel frame
         parts.append(f'<rect x="{ox}" y="{oy}" width="{pw}" height="{ph}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6"/>')
         parts.append(f'<text x="{ox + 10}" y="{oy - 7}" class="panel-t">{title}</text>')
 
-        # X axis: log10(General KL) from 0.0007 to 0.024
-        x_lo, x_hi = math.log10(0.0007), math.log10(0.025)
+        x_lo, x_hi = math.log10(0.0008), math.log10(0.042)
         def mx(val: float) -> float:
-            v = math.log10(max(val, 0.0007))
+            v = math.log10(max(val, 0.0008))
             return ox + 18 + (v - x_lo) / (x_hi - x_lo) * (pw - 36)
 
         def my(val: float) -> float:
-            # Linear on [0, y_max] with tiny bottom margin
             t = min(max(val, 0.0), y_max) / y_max
             return oy + ph - 22 - t * (ph - 40)
 
-        # Ideal bottom-left zone shading
         iz_x2 = mx(0.0024)
         iz_y1 = my(y_max * 0.14)
         parts.append(
             f'<rect x="{ox + 2}" y="{iz_y1:.1f}" width="{iz_x2 - (ox + 2):.1f}" height="{(oy + ph - 2) - iz_y1:.1f}" '
-            f'fill="#ecfdf5" opacity="0.85" rx="4"/>'
+            f'fill="#ecfdf5" opacity="0.88" rx="4"/>'
         )
-        parts.append(f'<text x="{ox + 8}" y="{oy + ph - 6}" font-family="Segoe UI, Arial" font-size="8.5" font-weight="700" fill="#047857">TWO-AXIS SAFE ZONE</text>')
+        parts.append(f'<text x="{ox + 8}" y="{oy + ph - 6}" font-family="Segoe UI, Arial" font-size="8.3" font-weight="700" fill="#047857">TWO-AXIS SAFE ZONE</text>')
 
-        # Grid X
-        for xv, xlbl in [(0.001, "0.001b"), (0.002, "0.002b"), (0.005, "0.005b"), (0.010, "0.010b"), (0.020, "0.020b")]:
+        for xv, xlbl in [(0.001, "0.001b"), (0.002, "0.002b"), (0.005, "0.005b"), (0.010, "0.010b"), (0.030, "0.030b")]:
             px = mx(xv)
             parts.append(f'<line x1="{px:.1f}" y1="{oy}" x2="{px:.1f}" y2="{oy + ph}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>')
             parts.append(f'<text x="{px:.1f}" y="{oy + ph + 13}" text-anchor="middle" class="ax">{xlbl}</text>')
 
-        # Grid Y
         n_yticks = 4
         for i in range(n_yticks + 1):
             yv = y_max * i / n_yticks
@@ -91,27 +85,25 @@ def build_fig1_two_axis_continual() -> Path:
             parts.append(f'<line x1="{ox}" y1="{py:.1f}" x2="{ox + pw}" y2="{py:.1f}" stroke="#e2e8f0" stroke-width="1"/>')
             parts.append(f'<text x="{ox - 6}" y="{py + 3:.1f}" text-anchor="end" class="ax">{yv:.2f}</text>')
 
-        # Axis titles
-        parts.append(f'<text x="{ox + pw / 2:.1f}" y="{oy + ph + 28}" text-anchor="middle" class="sub" font-weight="600">Axis 1: General-Knowledge KL Drift (bits, log scale ↓)</text>')
+        parts.append(f'<text x="{ox + pw / 2:.1f}" y="{oy + ph + 28}" text-anchor="middle" class="sub" font-weight="600">Axis 1: Unseen Held-Out General KL (32 prompts, log ↓)</text>')
 
-        # Plot points + error bars
         for key, label, col, stroke in methods:
             a = arms[key]
-            kl_m, kl_s = a["general_kl_bits"]["mean"], a["general_kl_bits"]["std"]
+            kl_m, kl_s = a["heldout_general_kl_bits"]["mean"], a["heldout_general_kl_bits"]["std"]
             bwt_m, bwt_s = a["prior_forgetting_nll"]["mean"], a["prior_forgetting_nll"]["std"]
             plast = a["relative_plasticity_pct"]
             cx, cy = mx(kl_m), my(bwt_m)
 
-            # Error bars
-            x1, x2 = mx(max(kl_m - kl_s, 0.00072)), mx(min(kl_m + kl_s, 0.0245))
+            x1, x2 = mx(max(kl_m - kl_s, 0.00082)), mx(min(kl_m + kl_s, 0.041))
             y1, y2 = my(min(bwt_m + bwt_s, y_max)), my(max(bwt_m - bwt_s, 0.0))
             parts.append(f'<line x1="{x1:.1f}" y1="{cy:.1f}" x2="{x2:.1f}" y2="{cy:.1f}" stroke="{stroke}" stroke-width="1.6" opacity="0.85"/>')
             parts.append(f'<line x1="{cx:.1f}" y1="{y1:.1f}" x2="{cx:.1f}" y2="{y2:.1f}" stroke="{stroke}" stroke-width="1.6" opacity="0.85"/>')
 
-            r = 7.5 if key == "bilateral_dual_lock" else 5.8
-            sw = 2.2 if key == "bilateral_dual_lock" else 1.4
+            is_star = key == "asym_weight_lock"
+            r = 7.4 if is_star else 5.6
+            sw = 2.2 if is_star else 1.4
             parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="{col}" stroke="#ffffff" stroke-width="{sw}"/>')
-            if key == "bilateral_dual_lock":
+            if is_star:
                 parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r + 3.2}" fill="none" stroke="{stroke}" stroke-width="1.2" stroke-dasharray="2 2"/>')
 
             dx, dy, anchor = label_offsets[key]
@@ -125,35 +117,31 @@ def build_fig1_two_axis_continual() -> Path:
                 f'{kl_m:.4f}b · Δ={bwt_m:.2f} · {plast:.0f}%</text>'
             )
 
-    # Panel A: Qwen2.5-1.5B (strictly non-overlapping label layout with leader lines)
     q_offsets = {
-        "unprojected": (-10, 18, "end"),
-        "ewc": (-12, -8, "end"),
-        "olora": (10, -40, "middle"),
-        "input_only": (12, -14, "start"),
-        "bilateral": (12, 22, "start"),
-        "bilateral_dual_lock": (14, -52, "start"),
+        "unprojected": (-10, 14, "end"),
+        "olora": (12, -36, "start"),
+        "input_only": (14, 22, "start"),
+        "bilateral": (14, -8, "start"),
+        "bilateral_dual_lock": (14, -90, "start"),
+        "asym_weight_lock": (14, -44, "start"),
     }
-    draw_scatter_panel(64, 72, 405, 250, "(A) Qwen2.5-1.5B (Qwen2 Arch · L12–L16 · 3 Seeds)", q_arms, 3.6, q_offsets)
+    draw_scatter_panel(64, 72, 405, 250, "(A) Qwen2.5-1.5B (Qwen2 · 32 Unseen Probes · 3 Seeds)", q_arms, 4.0, q_offsets)
     parts.append('<text x="18" y="198" transform="rotate(-90 18 198)" text-anchor="middle" class="sub" font-weight="600">Axis 2: Prior Task Amnesia (NLL ↑, ↓ better)</text>')
 
-    # Panel B: SmolLM2-1.7B Llama (strictly non-overlapping label layout with leader lines)
     l_offsets = {
-        "unprojected": (-12, 22, "end"),
-        "ewc": (-12, -16, "end"),
+        "unprojected": (-12, 16, "end"),
         "olora": (0, -34, "middle"),
-        "input_only": (26, -78, "start"),
-        "bilateral": (34, -36, "start"),
-        "bilateral_dual_lock": (22, -154, "start"),
+        "input_only": (34, -64, "start"),
+        "bilateral": (42, -22, "start"),
+        "bilateral_dual_lock": (16, -174, "start"),
+        "asym_weight_lock": (26, -134, "start"),
     }
-    draw_scatter_panel(530, 72, 405, 250, "(B) SmolLM2-1.7B (Llama Arch · L10–L14 · 3 Seeds)", l_arms, 0.60, l_offsets)
+    draw_scatter_panel(530, 72, 405, 250, "(B) SmolLM2-1.7B (Llama · 32 Unseen Probes · 3 Seeds)", l_arms, 0.60, l_offsets)
 
-    # Panel C (Bottom): Mechanistic Subspace Collision Bars (U_in and V_out with Pretrained Spectral Thin Shell)
     oy = 382
-    parts.append(f'<text x="64" y="{oy - 8}" class="panel-t">(C) Mechanistic Proof — Overlap of Learned ΔW with Pretrained Spectral Thin Shell (U_in^gen &amp; V_out^gen)</text>')
+    parts.append(f'<text x="64" y="{oy - 8}" class="panel-t">(C) Mechanistic Proof — Overlap of Learned ΔW with Pretrained Core Subspaces (U_in^gen &amp; V_out^gen)</text>')
     parts.append(f'<rect x="64" y="{oy}" width="871" height="148" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6"/>')
 
-    # Legend for Panel C
     parts.append(f'<rect x="640" y="{oy + 9}" width="10" height="10" fill="#2563eb" rx="2"/><text x="655" y="{oy + 18}" class="tiny">Input U_in Collision (Qwen2)</text>')
     parts.append(f'<rect x="795" y="{oy + 9}" width="10" height="10" fill="#dc2626" rx="2"/><text x="810" y="{oy + 18}" class="tiny">Output V_out Collision</text>')
 
@@ -163,10 +151,10 @@ def build_fig1_two_axis_continual() -> Path:
     slot_w = 840 / len(methods)
     for idx, (key, label, _c, stroke) in enumerate(methods):
         cx = 79 + idx * slot_w + slot_w / 2
-        q_u = q_arms[key]["general_u_in_collision"]["mean"]
-        q_v = q_arms[key]["general_v_out_collision"]["mean"]
-        l_u = l_arms[key]["general_u_in_collision"]["mean"]
-        l_v = l_arms[key]["general_v_out_collision"]["mean"]
+        q_u = q_arms[key]["u_col"]["mean"]
+        q_v = q_arms[key]["v_col"]["mean"]
+        l_u = l_arms[key]["u_col"]["mean"]
+        l_v = l_arms[key]["v_col"]["mean"]
 
         hu = max((q_u / max_col) * max_bar_h, 2.0 if q_u > 0 else 1.5)
         hv = max((q_v / max_col) * max_bar_h, 2.0 if q_v > 0 else 1.5)
@@ -318,7 +306,7 @@ def build_fig3_scale_and_cliffs() -> Path:
     v13 = json.loads((DATA_DIR / "missing_variables_v13.json").read_text(encoding="utf-8"))
     v14 = json.loads((DATA_DIR / "v14_confirmation.json").read_text(encoding="utf-8"))
     v15 = json.loads((DATA_DIR / "scaling_7b_v15.json").read_text(encoding="utf-8"))
-    v162 = json.loads((DATA_DIR / "why_networks_forget_v162.json").read_text(encoding="utf-8"))
+    v163 = json.loads((DATA_DIR / "asymmetric_duallock_v163.json").read_text(encoding="utf-8"))
 
     # Panel A data: KL reduction factor across scales (Input-Only AlphaEdit vs Bilateral K-FAC)
     scales = [
@@ -328,14 +316,14 @@ def build_fig3_scale_and_cliffs() -> Path:
             v13["V2_bilateral_kfac_gout"]["arms"]["bilateral_kfac_both"]["kl_reduction_vs_unproj"],
         ),
         (
-            "1.5B Qwen2\n(5-Task, 3s)",
-            v162["models"]["qwen25_15b"]["arms"]["input_only"]["kl_reduction_vs_lora"],
-            v162["models"]["qwen25_15b"]["arms"]["bilateral"]["kl_reduction_vs_lora"],
+            "1.5B Qwen2\n(32 Unseen)",
+            v163["models"]["qwen25_15b"]["arms"]["input_only"]["heldout_kl_reduction_vs_lora"],
+            v163["models"]["qwen25_15b"]["arms"]["bilateral"]["heldout_kl_reduction_vs_lora"],
         ),
         (
-            "1.7B Llama\n(5-Task, 3s)",
-            v162["models"]["smollm2_17b_llama"]["arms"]["input_only"]["kl_reduction_vs_lora"],
-            v162["models"]["smollm2_17b_llama"]["arms"]["bilateral_dual_lock"]["kl_reduction_vs_lora"],
+            "1.7B Llama\n(32 Unseen)",
+            v163["models"]["smollm2_17b_llama"]["arms"]["input_only"]["heldout_kl_reduction_vs_lora"],
+            v163["models"]["smollm2_17b_llama"]["arms"]["bilateral_dual_lock"]["heldout_kl_reduction_vs_lora"],
         ),
         (
             "7.61B Qwen2\n(d=3584, k=32)",

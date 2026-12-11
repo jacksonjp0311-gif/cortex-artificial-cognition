@@ -28,7 +28,7 @@ if (-not (Test-Path $LogDir)) {
 
 function Get-EndpointJson([string]$EndpointUrl) {
   try {
-    return Invoke-RestMethod -Uri $EndpointUrl -TimeoutSec 2
+    return Invoke-RestMethod -Uri $EndpointUrl -TimeoutSec 4
   } catch {
     return $null
   }
@@ -86,16 +86,23 @@ if (-not $mainUp) {
   }
 }
 
-# 2. Start live Multi-Model PyTorch Hook & .ctx Cartridge Engine (:8766) silently in background if available
+# 2. Start live Multi-Model PyTorch Hook & .ctx Cartridge Engine (:8766) silently in background
+# Prefer GPU-accelerated ROCm/CUDA venv if installed (e.g. ~/cx-gpu or .forge-gpu), falling back cleanly to .forge-env (CPU)!
 $hookUp = Test-EndpointOk "http://127.0.0.1:$HookPort/health"
-$ForgePyw = Join-Path $Root '.forge-env\Scripts\pythonw.exe'
-$ForgePy = Join-Path $Root '.forge-env\Scripts\python.exe'
-$HookBin = if (Test-Path $ForgePyw) { $ForgePyw } elseif (Test-Path $ForgePy) { $ForgePy } else { $null }
+$GpuHomePyw = Join-Path $env:USERPROFILE 'cx-gpu\Scripts\pythonw.exe'
+$GpuHomePy  = Join-Path $env:USERPROFILE 'cx-gpu\Scripts\python.exe'
+$GpuLocPyw  = Join-Path $Root '.forge-gpu\Scripts\pythonw.exe'
+$GpuLocPy   = Join-Path $Root '.forge-gpu\Scripts\python.exe'
+$ForgePyw   = Join-Path $Root '.forge-env\Scripts\pythonw.exe'
+$ForgePy    = Join-Path $Root '.forge-env\Scripts\python.exe'
+$HookBin = @(
+  $GpuHomePyw, $GpuHomePy, $GpuLocPyw, $GpuLocPy, $ForgePyw, $ForgePy
+) | Where-Object { Test-Path $_ } | Select-Object -First 1
 
 if ((-not $hookUp) -and $HookBin -and (Test-Path $HookScript)) {
   $env:PYTHONIOENCODING = 'utf-8'
   Start-Process -FilePath $HookBin `
-    -ArgumentList @("`"$HookScript`"", '--host', '127.0.0.1', '--port', "$HookPort") `
+    -ArgumentList @("`"$HookScript`"", '--host', '127.0.0.1', '--port', "$HookPort", '--device', 'auto') `
     -WorkingDirectory $Root `
     -WindowStyle Hidden `
     -RedirectStandardOutput (Join-Path $LogDir 'hook-8766.out.log') `
@@ -104,7 +111,7 @@ if ((-not $hookUp) -and $HookBin -and (Test-Path $HookScript)) {
 
 # 3. Open CORTEX Studio cleanly in default browser (zero terminal window!)
 if (-not $Silent) {
-  Write-Host "CORTEX Studio v16.0.0 running silently in background at $Url" -ForegroundColor Cyan
+  Write-Host "CORTEX Studio v$LatestVer running silently in background at $Url" -ForegroundColor Cyan
 }
 if (-not $NoBrowser) {
   Start-Process $Url

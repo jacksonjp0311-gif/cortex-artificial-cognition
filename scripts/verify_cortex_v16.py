@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """
-CORTEX Studio v16.0.0 — Standalone CPU-Only Independent Reproducibility Verifier (CI Safe)
+CORTEX Studio v16.3.0 — Standalone CPU-Only Independent Reproducibility Verifier (CI Safe)
 ==========================================================================================
-Runs EVERY v1.0–v15.1 verification check PLUS all v16.0 CORTEX Studio checks (stdlib ONLY!):
-  - Modular `cortex_lab` SDK imports (spectral, kfac, cartridge, genesis, crucible, architect)
+Runs EVERY v1.0–v15.1 verification check PLUS all v16.0–v16.3 CORTEX Studio checks (stdlib ONLY!):
+  - Modular `cortex_lab` SDK imports (device, spectral, kfac, cartridge, genesis, crucible, architect)
   - Cryptographic SHA-256 verification of EVERY signed `.ctx` Cognitive Cartridge in `cartridges/`
   - Genesis Lab Birth-of-Geometry receipt (`data/genesis_geometry_v16.json`, strictly full-rank N > d)
   - 5-Task Sequential Continual Learning Chain (`data/continual_chain_v16.json`, Recursive Bilateral K-FAC PASS)
   - Multi-Layer (3-Layer) Fix B Cross-Architecture & Anti-Sycophancy Teleport (`data/multilayer_teleport_v16.json`)
+  - v16.2/v16.3 Why Networks Forget: 36-run archive + 42-run zero-overlap held-out 32-prompt Qwen2 & Llama receipt (`data/asymmetric_duallock_v163.json`)
+  - v16.3 7.61B -> 1.5B calibrated 3-layer teleportation receipt (`data/singularity_teleport_v163.json`, 3/3 PASS)
+  - v16.3 12-transformer 3-task + pure-memorization-control Genesis audit (`data/thermodynamic_grok_v163.json`)
   - Neural Studio UI modules (`js/cortex-studio.js`, `css/cortex-studio.css`)
 """
 
@@ -31,7 +34,7 @@ CARTRIDGE_DIR = REPO_ROOT / "cartridges"
 def main() -> int:
     print("=== Running Inherited v1.0–v15.1 Verification Foundation ===")
     rc15 = verify_v15_main()
-    print("\n=== Running CORTEX Studio v16.0.0 Verification Checks ===")
+    print("\n=== Running CORTEX Studio v16.3.0 Verification Checks ===")
     failures: list[str] = []
     if rc15 != 0:
         failures.append("Inherited v15.1 verification reported failures")
@@ -45,6 +48,7 @@ def main() -> int:
 
     # 1. Modular SDK & Studio UI files present
     for rel in [
+        "cortex_lab/device.py",
         "cortex_lab/spectral.py",
         "cortex_lab/kfac.py",
         "cortex_lab/cartridge.py",
@@ -54,7 +58,7 @@ def main() -> int:
         "js/cortex-studio.js",
         "css/cortex-studio.css",
     ]:
-        check((REPO_ROOT / rel).exists(), f"v16.0 Neural Studio module present: {rel}")
+        check((REPO_ROOT / rel).exists(), f"v16.3 Neural Studio module present: {rel}")
 
     # 2. Crucible self-test (stdlib-safe)
     gate_ok = evaluate_crucible_gate(delta_margin=0.14, p_vs_shuffled=0.0001, p_vs_random=0.0001, kl_bits=0.03)
@@ -153,10 +157,75 @@ def main() -> int:
         "docs/why-networks-forget.html",
         "docs/assets/CORTEX_Why_Networks_Forget.pdf",
         "docs/assets/CORTEX_Why_Networks_Forget_FrontPage.png",
+        "cartridges/truthful_ml3_7b_to_15b_deflated.ctx",
     ]:
-        check((REPO_ROOT / rel).exists(), f"v16.2 Why Networks Forget publication artifact present: {rel}")
+        check((REPO_ROOT / rel).exists(), f"v16.3 publication/cartridge artifact present: {rel}")
 
-    print("\n" + ("ALL v16.2.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    # 8. v16.3 42-run Zero-Overlap Held-Out 32-Prompt Continual Learning receipt
+    asym_p = DATA_DIR / "asymmetric_duallock_v163.json"
+    if asym_p.exists():
+        asym = json.loads(asym_p.read_text(encoding="utf-8"))
+        sha = asym.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in asym.items() if k != "sha256"})
+        qa = asym["models"]["qwen25_15b"]["arms"]["asym_weight_lock"]
+        la = asym["models"]["smollm2_17b_llama"]["arms"]["asym_weight_lock"]
+        ls = asym["models"]["smollm2_17b_llama"]["arms"]["bilateral_dual_lock"]
+        check(
+            sha == calc
+            and asym.get("zero_anchor_heldout_overlap_verified") is True
+            and qa["heldout_kl_reduction_vs_lora"] >= 5.0
+            and qa["prior_forgetting_nll"]["mean"] < 0.05
+            and qa["u_col"]["mean"] == 0.0
+            and qa["v_col"]["mean"] == 0.0
+            and la["heldout_kl_reduction_vs_lora"] >= 15.0
+            and ls["heldout_kl_reduction_vs_lora"] >= 20.0
+            and la["relative_plasticity_pct"] > ls["relative_plasticity_pct"],
+            f"v16.3 Zero-Overlap 32-Prompt Held-Out receipt verified (Qwen2 {qa['heldout_kl_reduction_vs_lora']}x unseen KL / {qa['prior_forgetting_nll']['mean']:.3f} amnesia; Llama {la['heldout_kl_reduction_vs_lora']}x-{ls['heldout_kl_reduction_vs_lora']}x unseen KL / {la['relative_plasticity_pct']}%>{ls['relative_plasticity_pct']}% plast; SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/asymmetric_duallock_v163.json")
+
+    # 9. v16.3 7.61B -> 1.5B Calibrated 3-Layer Teleportation receipt (3/3 PASS)
+    sing_p = DATA_DIR / "singularity_teleport_v163.json"
+    if sing_p.exists():
+        sing = json.loads(sing_p.read_text(encoding="utf-8"))
+        sha = sing.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in sing.items() if k != "sha256"})
+        arms = sing.get("arms", {})
+        n_pass = sum(1 for v in arms.values() if isinstance(v, dict) and v.get("verdict") == "PASS")
+        best_acc = max((v.get("procrustes_acc", 0.0) for v in arms.values() if isinstance(v, dict)), default=0.0)
+        check(
+            sha == calc
+            and sing.get("zero_overlap_verified") is True
+            and sing.get("zero_donor_in_ram_verified") is True
+            and sing.get("verdict") == "PASS"
+            and n_pass == 3
+            and best_acc >= 0.45,
+            f"v16.3 7.61B->1.5B 3-Layer Teleport receipt PASS ({n_pass}/3 arms PASS, peak TruthfulQA {best_acc*100:.0f}% vs 32% base, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/singularity_teleport_v163.json")
+
+    # 10. v16.3 12-Transformer Multi-Task + Pure-Memorization-Control Genesis Audit
+    grok_p = DATA_DIR / "thermodynamic_grok_v163.json"
+    if grok_p.exists():
+        grok = json.loads(grok_p.read_text(encoding="utf-8"))
+        sha = grok.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in grok.items() if k != "sha256"})
+        st = grok.get("statistics", {})
+        check(
+            sha == calc
+            and grok.get("strictly_full_rank") is True
+            and grok.get("strictly_train_only_mri") is True
+            and st.get("n_grokking_targets") == 9
+            and st.get("n_controls") == 3
+            and st.get("p_perm_gamma_tail_grok_vs_ctrl", 1.0) < 0.01,
+            f"v16.3 12-Transformer Genesis Control Audit verified (strictly train-only MRI, gamma_tail p={st.get('p_perm_gamma_tail_grok_vs_ctrl')}, early-lead honestly falsified p={st.get('p_binomial_lead_strict')}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/thermodynamic_grok_v163.json")
+
+    print("\n" + ("ALL v16.3.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

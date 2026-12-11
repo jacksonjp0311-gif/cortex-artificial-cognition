@@ -4,18 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX Studio v16.0.0 — Glass-Box AI Creator, Weight Editor &amp; Spectral Diagnostics</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=16.0.1" />
-  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=16.0.1" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=16.1.2" />
-  <link rel="stylesheet" href="css/cortex-studio.css?v=16.1.2" />
+  <title>CORTEX Studio v16.3.0 — Glass-Box AI Creator, Weight Editor &amp; Spectral Diagnostics</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=16.3.0" />
+  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=16.3.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=16.3.0" />
+  <link rel="stylesheet" href="css/cortex-studio.css?v=16.3.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v16.0 STUDIO</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v16.3 STUDIO</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -865,6 +865,11 @@
           </div>
         </div>
         <div class="studio-model-bar">
+          <select class="studio-select" id="studio-device-select" aria-label="Compute Accelerator" title="Swap live between GPU (AMD ROCm / NVIDIA CUDA / Apple MPS) and CPU">
+            <option value="auto">⚡ Compute: Auto</option>
+            <option value="gpu">🚀 GPU (ROCm / CUDA)</option>
+            <option value="cpu">🖥 CPU (Universal)</option>
+          </select>
           <select class="studio-select" id="studio-model-select" aria-label="Active PyTorch Model">
             <option value="Qwen/Qwen2.5-0.5B-Instruct">Qwen2.5-0.5B (Fast Local · 0.49B)</option>
             <option value="Qwen/Qwen2.5-1.5B-Instruct">Qwen2.5-1.5B (Balanced · 1.54B)</option>
@@ -1582,8 +1587,8 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-math3d.js?v=16.1.2"></script>
-  <script src="js/cortex-ac.js?v=16.1.2"></script>
-  <script src="js/cortex-studio.js?v=16.1.2"></script>
+  <script src="js/cortex-math3d.js?v=16.3.0"></script>
+  <script src="js/cortex-ac.js?v=16.3.0"></script>
+  <script src="js/cortex-studio.js?v=16.3.0"></script>
 </body>
 </html>
