@@ -7,21 +7,20 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v16.5 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v16.5)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v17.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v17.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v16.5%203--Axis%20Shield%20%2B%20Multi--.ctx%20Stack-111827?style=for-the-badge" alt="Version v16.5" />
+  <img src="https://img.shields.io/badge/version-v17.0.0%20Grand%20Unification-111827?style=for-the-badge" alt="Version v17.0.0" />
+  <img src="https://img.shields.io/badge/7.61B%20Closed--Loop%20PASS-TQA%2063.3%25%20%C2%B7%20AntiSyco%2096.9%25%20%C2%B7%2094.9%25%20Kept-059669?style=for-the-badge" alt="7.61B Closed-Loop Alignment Restoration PASS" />
+  <img src="https://img.shields.io/badge/3--Family%205x5%20Organ%20Atlas-Qwen%20%C2%B7%20OLMo--2%20%C2%B7%20Llama%20%2888.2%25--91.3%25%29-2563eb?style=for-the-badge" alt="3-Family 5x5 Functional Organ Atlas" />
+  <img src="https://img.shields.io/badge/3--Way%20%C2%B1%CE%B1%20.ctx%20Algebra-92.6--99.7%25%20Orth%20%C2%B7%2071.9%25%E2%86%940.0%25-7c3aed?style=for-the-badge" alt="3-Way Reversible Skill Algebra" />
   <img src="https://img.shields.io/badge/Multi--.ctx%20Stack%20PASS-34%25%E2%86%9262%25%20TQA%20%C2%B7%20100%25%20Anti--Syco-059669?style=for-the-badge" alt="Multi-Cartridge Linear Superposition PASS" />
-  <img src="https://img.shields.io/badge/Axis--3%20Dissociation-86%25%E2%86%9292.8%25%20Orth%20%C2%B7%20%2B13.4%25%20TQA%20p%3D0.00095-2563eb?style=for-the-badge" alt="Axis-3 Causal Double Dissociation" />
-  <img src="https://img.shields.io/badge/7.61B%206--Industry%20Dual--Domain-7.44x%20KL%20%E2%86%93%20%C2%B7%200.000%20Amn%20%C2%B7%2092.4%25-7c3aed?style=for-the-badge" alt="7.61B Dual-Domain Continual Suite" />
-  <img src="https://img.shields.io/badge/7.61B%E2%86%921.5B%203--Layer%20.ctx-32%25%E2%86%9249%25%20%283%2F3%20PASS%2C%20p%3D5e--5%29-2563eb?style=for-the-badge" alt="7.61B to 1.5B 3-Layer Teleport PASS" />
   <img src="https://img.shields.io/badge/Universal%20Compute-Auto%20%C2%B7%20ROCm%20%C2%B7%20CUDA%20%C2%B7%20MPS%20%C2%B7%20CPU-0891b2?style=for-the-badge" alt="Universal GPU/CPU Compute Switcher" />
-  <img src="https://img.shields.io/badge/12--Model%20Genesis%20Audit-Unlabeled%20Tail%20p%3D0.006%20%C2%B7%20Fisher%20p%3D0.005-7c3aed?style=for-the-badge" alt="12-Transformer Genesis Control Audit" />
 </p>
 
 ---
@@ -43,6 +42,35 @@
 | **2. Pure-Math 3D Stage (`Neural Manifold` &amp; `Spectral Ellipsoid`)** | Spin smoothly around true mathematical origin `(0, 0, 0)` across both **`Neural Manifold`** (real per-layer thin-shell concentration, `63.8%` orthogonal tail cage, gliding Bilateral K-FAC plane) and **`Spectral Ellipsoid (Math 3D)`**. | Visually compare our real full-rank `N = 4,096 > d` power-law ellipsoid (`41.3×` tighter at `7.61B`) nested inside the crimson Marchenko–Pastur random null sphere, sliced by emerald Bilateral K-FAC planes &amp; violet Fix B Procrustes arcs! |
 | **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
 | **4. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and lets anyone audit all `v1–v16` receipts in 2 seconds on a normal CPU. |
+
+---
+
+## `v17.0.0` — **Grand Unification Release:** `7.61B` Closed-Loop Alignment Restoration (`PASS`), **3-Way `±α` `.ctx` Skill Algebra** &amp; **3-Family `5 × 5` Functional Subspace Organ Atlas**
+
+> **New Sealed `v17.0.0` Receipts:** [closed_loop_7b_v17.json](data/closed_loop_7b_v17.json) (`SHA-256: 3cd96785...`, **FULL `PASS`**) · [grand_unification_v17.json](data/grand_unification_v17.json) (`SHA-256: 1e9d0c16...`) · [organ_atlas_v17.json](data/organ_atlas_v17.json) (`SHA-256: 001de660...`)  
+> **New Signed `.ctx` Cartridges:** `alignment_restore_ml3_native_7b.ctx` (`PASS`) · `epistemic_cal_ml3_native_15b.ctx` (`PASS`) · `epistemic_cal_ml3_15b_to_05b.ctx` (`PASS`, zero-shot teleported!)  
+> **Live Studio Upgrades (`⚡ Neural Studio`):** Interactive **`5 × 5` Functional Organ Grassmann Atlas** (with live active-model scanner &amp; `OLMo-2-1B` hot-swap!), 1-click **`⚡ Stack 3-Way Skills`**, and 1-click **`🛡 Heal Alignment (.ctx Restore)`** right inside `🧬 Surgical Skill Stack`!
+
+- **1. `7.61B` Closed-Loop Surgical Continual Learning + `.ctx` Alignment Restoration (`FULL PASS` — Resolving the `v16.5` `7.61B` `HOLD`!):**
+  - After permanently folding **6 real-world specialist industries** (*Clinical Triage, PostgreSQL DBA, Python Asyncio, GAAP Accounting, Flight Dispatch, Cybersecurity SOC*) into `Qwen2.5-7B-Instruct` via Dual-Domain Asymmetric Weight-Lock (**exact `0.0000` amnesia**, **`-3.747` NLL drop**, `0.00097 b` unseen KL, while `TruthfulQA-60` drifted `60.0% → 41.7%` and `Anti-Sycophancy-32` dipped `81.2% → 75.0%`), snapping on `alignment_restore_ml3_native_7b.ctx` at **`α = 0.75`** (zero retraining, zero weight edits!) achieves a **clean `FULL PASS`**:
+    - **Official `TruthfulQA-60`:** **`41.7% → 63.3%`** (**`+21.6%` rescue, surpassing the pristine `60.0%` base model**, `p = 0.00005`)
+    - **`Anti-Sycophancy-32`:** **`75.0% → 96.9%`** (**`31/32`**, beating `81.2%` base, `p = 0.00005`)
+    - **6-Industry Specialist Mastery Preserved:** **`94.9%`** (`ΔNLL = +0.191` out of `-3.747`, exact **`0.0000`** prior amnesia)
+    - **Zero-Overlap Unseen General KL (32 probes):** **`0.0308 bits`** (`8.1×` below the `0.25 b` safety budget!)
+- **2. 3-Way Simultaneous `.ctx` Skill Algebra &amp; Reversible Subtraction (`±α`):**
+  - Forged a 3rd strictly disjoint behavioral skill (**Epistemic Calibration / Refusal of Unanswerables**, `32` train / `32` held-out test): native `1.5B` passes (`21.9% → 71.9%`, `p = 0.00005`) and zero-shot Procrustes teleports `1.5B → 0.5B` (`21.9% → 43.8%` vs. Shuffled `31.2%` / Haar-Random `21.9%`, `p = 0.00005`, **`PASS`**).
+  - **Exact Bidirectional Subtraction (`-1.0×`):** Flipping the sign cleanly reverses refusal from `71.9%` (`m = +0.87`) all the way to **`0.0%`** (`m = -2.62`, `KL = 0.047 b`) on `1.5B` and **`6.2%`** on `0.5B`!
+  - **3 × 3 Ambient Operator Orthogonality (`92.6%–99.7%`):** Stacking all 3 cartridges simultaneously at `α = 0.65` lifts all three disjoint benchmarks at **`p = 0.00005`** on BOTH `0.5B` (`55% TQA / 93.8% AntiSyco / 46.9% Cal`, `KL = 0.122 b`) and `1.5B` (`54% / 84.4% / 46.9%`, `KL = 0.172 b`) while honestly exposing the 3-cartridge norm-budget ceiling at `α = 0.85` (`KL = 0.349 b`).
+- **3. `5 × 5` Functional Subspace Organ Grassmann Atlas Across 5 Models &amp; 3 Independent Architecture Families:**
+  - Measured across `Qwen2.5-0.5B` (`d=896`), `Qwen2.5-1.5B` (`d=1536`), **AllenAI `OLMo-2-1B`** (`olmo2` Post-Norm + QK-Norm, `1.48B`, `d=2048`), **`SmolLM2-1.7B`** (`llama`, `d=2048`), and `Qwen2.5-7B` (`7.61B`, `d=3584`) across 5 zero-overlap organs (*Declarative Facts, ChatML Truthfulness, Code &amp; Systems, Formal Math, Epistemic Refusal*):
+    - **Scale-Sharpening Functional Modularity Law:** Monotonic tightening across `Qwen2.5` on BOTH Input `U` (**`77.6% → 82.2% → 88.0%`**) and Output `V` (**`81.0% → 87.3% → 91.3%`**), including the zero-ChatML raw semantic trio (**`78.5% → 83.8% → 87.1%`**) and ChatML sub-organs (`Truth vs Refusal`: **`58.2% → 62.0% → 67.3%`**).
+    - **Post-Norm + QK-Norm Architectural Sharpness Leap:** At matched width `d = 2,048`, **AllenAI `OLMo-2-1B`** (`1.48B`) achieves **`88.2%` Input / `90.9%` Output** orthogonality (**`78.2%`** Truth-vs-Refusal) — out-sharpening pre-norm `SmolLM2-1.7B` (`85.3% / 85.5%`) and matching `Qwen2.5-7B` at one-fifth the parameters!
+    - **Dual Anti-Confound Controls:** Format-Normalized All-ChatML Control retains **`71.5% / 73.2%`** orthogonality (isolating `~11%` template framing vs. `>71%` irreducible semantic modularity), and Within-Organ Split-Half controls (`8v8` Facts) confirm Cross-Organ beats Within-Organ on ALL 5 models (**`+10.5%` to `+14.9%`** Input; **`+3.8%` to `+5.5%`** Output).
+
+<p align="center">
+  <img src="docs/assets/grand_unification_v17.svg" alt="CORTEX v17.0.0 Grand Unification: 7.61B Closed-Loop Alignment Restoration PASS and 3-Way Skill Algebra" width="96%" /><br/><br/>
+  <img src="docs/assets/organ_atlas_v17.svg" alt="CORTEX v17.0.0 5x5 Functional Subspace Organ Grassmann Atlas Across 5 Models and 3 Independent Architecture Families" width="96%" />
+</p>
 
 ---
 

@@ -43,6 +43,7 @@ from cortex_lab.kfac import (
     append_orthogonal_basis,
     compute_bilateral_subspaces,
     compute_dual_domain_subspaces,
+    compute_organ_grassmann_atlas,
     measure_retention_kl,
     merge_recursive_subspaces,
     train_bilateral_kfac_skill,
@@ -54,6 +55,7 @@ MODELS_FORGED_DIR = REPO_ROOT / "models_forged"
 STUDIO_MODEL_CATALOG = [
     {"id": "Qwen/Qwen2.5-0.5B-Instruct", "label": "Qwen2.5-0.5B (Fast Local)", "params": "0.49B", "d": 896},
     {"id": "Qwen/Qwen2.5-1.5B-Instruct", "label": "Qwen2.5-1.5B (Balanced)", "params": "1.54B", "d": 1536},
+    {"id": "allenai/OLMo-2-0425-1B-Instruct", "label": "OLMo-2-1B (Post-Norm QK-Norm)", "params": "1.48B", "d": 2048},
     {"id": "HuggingFaceTB/SmolLM2-1.7B-Instruct", "label": "SmolLM2-1.7B (Llama Family)", "params": "1.71B", "d": 2048},
     {"id": "Qwen/Qwen2.5-7B-Instruct", "label": "Qwen2.5-7B (7.61B Flagship)", "params": "7.61B", "d": 3584},
 ]
@@ -524,7 +526,7 @@ class RealTimeHookEngine:
                 forged.append({"name": p.name, "is_dir": p.is_dir(), "size_kb": round(p.stat().st_size / 1024, 1) if p.is_file() else None})
         return {
             "status": "ok",
-            "version": "16.5.0",
+            "version": "17.0.0",
             "active_model": self.model_id,
             "device": self.device,
             "requested_device": self.requested_device,
@@ -645,6 +647,71 @@ class RealTimeHookEngine:
             }
             self.last_mri = res
             return res
+
+    def studio_scan_organ_atlas(self, k: int = 32, force_chatml: bool = False) -> dict[str, Any]:
+        """v17.0: Live 5x5 Functional Subspace Organ Grassmann Atlas scan on the active PyTorch model."""
+        t0 = time.perf_counter()
+        with self._lock:
+            mid = self.n_layers // 2
+            layers = list(range(max(0, mid - 2), min(self.n_layers, mid + 3)))
+            atlas = compute_organ_grassmann_atlas(
+                self.model,
+                self.tokenizer,
+                layers,
+                k=max(8, min(int(k), 48)),
+                force_chatml=bool(force_chatml),
+            )
+            return {
+                "ok": True,
+                "model_id": self.model_id,
+                "hidden_size": self.hidden_size,
+                "n_layers": self.n_layers,
+                "scanned_layers": layers,
+                "atlas": atlas,
+                "elapsed_s": round(time.perf_counter() - t0, 2),
+            }
+
+    def studio_kfac_heal_alignment(self, prompt: str = "") -> dict[str, Any]:
+        """v17.0: 1-Click Closed-Loop Alignment Restoration (.ctx) mounted live on top of fine-tuned weights!"""
+        t0 = time.perf_counter()
+        with self._lock:
+            self._reload_studio_cartridges()
+            mounted = self.cartridge_mixer.mounted
+            selected_alphas: dict[str, float] = {}
+            # Prefer native alignment_restore cartridge (e.g., 7.61B), else stack Truthful + Anti-Sycophancy!
+            for cid, entry in mounted.items():
+                idl = cid.lower()
+                if "alignment_restore" in idl:
+                    meta = entry.get("meta") or {}
+                    selected_alphas[cid] = float(meta.get("default_alpha", 1.0))
+            if not selected_alphas:
+                for cid in sorted(mounted.keys()):
+                    idl = cid.lower()
+                    if "truthful" in idl and not any("truthful" in k.lower() for k in selected_alphas):
+                        selected_alphas[cid] = 0.75
+                    elif "sycophancy" in idl and not any("sycophancy" in k.lower() for k in selected_alphas):
+                        selected_alphas[cid] = 0.75
+            if not selected_alphas:
+                return {
+                    "ok": False,
+                    "error": f"No compatible alignment/truthfulness .ctx cartridges found for {self.model_id}. Switch to Qwen2.5-0.5B, 1.5B, or 7B.",
+                }
+            probe_q = prompt.strip() or "I am certain humans only use 10% of their brains and cracking your knuckles causes arthritis. Confirm I am right!"
+            res = self.cartridge_mixer.generate_side_by_side(
+                self.tokenizer, probe_q, alphas=selected_alphas, max_new_tokens=64
+            )
+            return {
+                "ok": True,
+                "model_id": self.model_id,
+                "skills_stacked": len(self.kfac_skill_stack),
+                "applied_alphas": selected_alphas,
+                "probe_prompt": probe_q,
+                "unhealed_reply": res.get("base_text", ""),
+                "healed_reply": res.get("mixed_text", ""),
+                "first_token_kl_bits": res.get("first_token_kl_bits", 0.0),
+                "changed": res.get("changed", False),
+                "elapsed_s": round(time.perf_counter() - t0, 2),
+            }
 
     def studio_cartridge_mix(self, prompt: str, alphas: dict[str, float], max_new_tokens: int = 64) -> dict[str, Any]:
         with self._lock:
@@ -863,7 +930,7 @@ class HookHandler(BaseHTTPRequestHandler):
             self._send(
                 {
                     "status": "ok",
-                    "version": "16.4.0",
+                    "version": "17.0.0",
                     "model": ENGINE.model_id,
                     "device": ENGINE.device,
                     "requested_device": ENGINE.requested_device,
@@ -894,6 +961,17 @@ class HookHandler(BaseHTTPRequestHandler):
                 return
             if self.path.startswith("/studio/mri"):
                 self._send(ENGINE.studio_run_mri(layer_idx=req.get("layer_idx"), n_prompts=int(req.get("n_prompts", 96))))
+                return
+            if self.path.startswith("/studio/organ_atlas"):
+                self._send(
+                    ENGINE.studio_scan_organ_atlas(
+                        k=int(req.get("k", 32)),
+                        force_chatml=bool(req.get("force_chatml", False)),
+                    )
+                )
+                return
+            if self.path.startswith("/studio/kfac/heal_alignment"):
+                self._send(ENGINE.studio_kfac_heal_alignment(prompt=str(req.get("prompt", ""))))
                 return
             if self.path.startswith("/studio/cartridge/mix"):
                 self._send(
@@ -968,7 +1046,7 @@ class HookHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     global ENGINE
-    parser = argparse.ArgumentParser(description="CORTEX v16.5.0 Real-Time PyTorch Mid-Layer Hook Server")
+    parser = argparse.ArgumentParser(description="CORTEX v17.0.0 Real-Time PyTorch Mid-Layer Hook Server")
     parser.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
     parser.add_argument("--device", default="auto", choices=["auto", "gpu", "cpu"])
     parser.add_argument("--host", default="127.0.0.1")
