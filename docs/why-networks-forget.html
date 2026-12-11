@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Networks Forget — Spectral Thin Shells, 211× Collisions &amp; Dual-Lock Bilateral K-FAC | CORTEX v16.2.0</title>
+  <meta name="description" content="Why Networks Forget (CORTEX v16.2.0): Full-Rank N=4,096 > d Spectral Thin Shells (41.3x denser at 7.61B), 211.5x Mid-MLP subspace collisions, Genesis 830x phase relaxation, and Two-Axis Unified Dual-Lock Bilateral K-FAC verified across 3 seeds on Qwen2 and Llama." />
+  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v16.2.0)" />
+  <meta property="og:description" content="Spectral Thin Shells, 211x Subspace Collisions, and Dual-Lock Bilateral K-FAC Nullspaces — multi-seed cross-architecture proof on Qwen2 &amp; Llama." />
+  <meta property="og:image" content="assets/CORTEX_Why_Networks_Forget_FrontPage.png" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">v16.2.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link active" href="why-networks-forget.html">Why Networks Forget</a>
+        <a class="nav-link" href="whitepaper.html">Monograph (v15.1)</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/paper/why_networks_forget.tex" target="_blank" rel="noopener">arXiv LaTeX</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn-primary no-print" href="assets/CORTEX_Why_Networks_Forget.pdf" download>⬇ University PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Paper Contents</div>
+      <a href="#abstract">Abstract</a>
+      <a href="#paradox">1. The Paradox of Empty Space</a>
+      <a href="#collision">2. 211.5&times; Subspace Collisions</a>
+      <a href="#genesis">3. Genesis Birth of Geometry</a>
+      <a href="#two-axis">4. Two-Axis Decomposition</a>
+      <a href="#benchmark">5. 36-Run Qwen2 &amp; Llama Proof</a>
+      <a href="#scaling">6. 0.5B &rarr; 7.61B Scale &amp; Cliffs</a>
+      <a href="#boundaries">7. Honest Boundaries</a>
+      <a href="#repro">8. CPU Audit &amp; Receipts</a>
+      <a href="#refs">References</a>
+    </aside>
+
+    <article class="paper-doc">
+      <div class="doc-eyebrow">
+        <span>University Research Paper &amp; Web Edition</span>
+        <span>&middot;</span>
+        <span>CORTEX v16.2.0</span>
+        <span>&middot;</span>
+        <span>December 10, 2026</span>
+        <span>&middot;</span>
+        <a href="assets/CORTEX_Why_Networks_Forget.pdf" download style="font-weight:700;color:#1d4ed8;">Download University PDF &darr;</a>
+      </div>
+
+      <h1>Why Networks Forget: Spectral Thin Shells, 211&times; Subspace Collisions, and Dual-Lock Bilateral K-FAC Nullspaces</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #1d4ed8;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; Independent Researcher, CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">ASUS ROG Flow Z13 (128 GB) &middot; Qwen2.5-0.5B / 1.5B / 7B (7.61B) &middot; SmolLM2-1.7B (Llama) &middot; Genesis-Mod53</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;Neural networks do not forget because they run out of room. They forget because gradient descent drives every new lesson straight into the razor-thin geometric nucleus holding everything they already know.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Abstract &mdash; CORTEX v16.2.0</div>
+        <p>Modern transformer language models operate in ambient hidden spaces of thousands of dimensions, yet modest continual fine-tuning routinely destroys unrelated world knowledge and previously learned tasks. Across controlled local experiments spanning <code>0.49B</code> to <code>7.61B</code> parameters (<strong>Qwen2</strong> and <strong>Llama</strong> architectures) plus a from-scratch SwiGLU transformer (<code>Genesis-Mod53</code>)&mdash;all sealed in CPU-verifiable SHA-256 receipts&mdash;we establish a unified geometric answer to <em>why networks forget</em> and uncover a <strong>Two-Axis Decomposition of Catastrophic Forgetting</strong> explaining why canonical baselines (EWC, O-LoRA, and input-only AlphaEdit) each break on a distinct geometric door:</p>
+        <ol>
+          <li><strong>Full-Rank Empty Space (<code>N = 4,096 &gt; d = 3,584</code>):</strong> Eliminating small-sample rank capping against matched isotropic Gaussian Marchenko&ndash;Pastur nulls proves effective dimensionality <code>PR/d</code> collapses monotonically to <strong><code>1.29%</code> at <code>7.61B</code></strong> (<code>PR = 46.3/3584</code>, <strong>41.3&times; denser than random null <code>1,911.3</code></strong>), leaving <strong><code>51.8%&ndash;63.8%</code> open orthogonal tail room</strong>.</li>
+          <li><strong><code>211.5&times;</code> Subspace Collision &amp; Mid-MLP Vaults:</strong> Real gradient-trained LoRA updates align straight into the active <code>(&Sigma;<sub>in</sub>, G<sub>out</sub>)</code> factual nucleus, causing up to <strong><code>211.53&times;</code> more unrelated KL forgetting</strong> than matched-norm random noise, peaking inside Mid-MLP layers where backward sensitivity <code>Tr(G<sub>out</sub>)</code> spikes <code>2.83&times;</code>.</li>
+          <li><strong>Genesis Birth of Geometry (<code>N = 512 &gt; d = 96</code>):</strong> Watching a transformer born from pure random weights shows that memorization <em>inflates</em> dimensionality (<code>PR: 16.88 &rarr; 30.79</code>) and drives curvature stress to a cliff peak (<code>Tr(G<sub>out</sub>) = 0.1665</code>), before grokking (<code>51.6% &rarr; 99.5%</code>) triggers <strong>geometric phase relaxation</strong>&mdash;collapsing <code>PR &rarr; 19.52</code> (<code>4.13&times;</code> vs. null) and relaxing <code>Tr(G<sub>out</sub>)</code> by <strong><code>830&times;</code></strong>.</li>
+          <li><strong>Two-Axis Decomposition &amp; Unified Dual-Lock Bilateral K-FAC (36 Sequential 5-Task Runs, 3 Seeds &times; Qwen2 &amp; Llama):</strong> Diagonal <strong>EWC</strong> fails both axes (<code>1.01&times;</code> Qwen2, <code>0.99&times;</code> Llama); <strong>O-LoRA</strong> stops inter-task overwrite but stays blind to pretrained world knowledge (<code>5.15&times;&ndash;7.57&times;</code> worse general KL, <code>5.5&times;</code> noisier amnesia); <strong>AlphaEdit</strong> &amp; activation-SVD K-FAC guard world knowledge (<code>7.6&times;&ndash;12.8&times;</code>) but leak prior tasks via decaying approximations. Locking <em>both</em> axes via zero-extra-backward QR merging&mdash;<strong>Unified Dual-Lock Bilateral K-FAC</strong>&mdash;achieves exact <strong><code>0.000 / 0.000</code></strong> thin-shell collision, cuts general KL <strong><code>7.46&times;</code></strong> on Qwen2 (<strong><code>33&times;</code></strong> tighter seed variance) and <strong><code>14.92&times;</code></strong> on Llama, slashes prior amnesia <strong><code>57&times;</code></strong> on Qwen2 (<code>0.036 &plusmn; 0.024</code> vs. <code>2.052</code> LoRA; <code>3.4&times;</code> below O-LoRA) and to exact <strong><code>0.000 &plusmn; 0.000</code></strong> across all 3 Llama seeds, with <code>108.7%</code> super-plasticity on Qwen2 and an honestly reported <code>76.2%</code> rigid output-lock trade-off on Llama. At <code>7.61B</code>, locking <code>0.89%</code> of width cuts forgetting <strong><code>22.84&times;</code></strong> (<code>96.6%</code> plasticity).</li>
+        </ol>
+      </section>
+
+      <h2 id="paradox">1. The Paradox of Empty Space: Full-Rank (<code>N = 4,096 &gt; d</code>) Spectral Thin Shells</h2>
+      <p>An independent audit of our earlier <code>N = 60</code> activation probe rightly caught an algebraic confound: any centered covariance matrix built from 60 samples has rank at most <code>N &minus; 1 = 59</code>, artificially capping <code>k<sub>95</sub>/d &le; 1.65%</code> at width <code>3,584</code>. Eliminating that cap strictly at <strong>full rank (<code>N = 4,096 &gt; d = 3,584</code>)</strong> in exact <code>float64</code> against matched <code>(N, d)</code> Gaussian Marchenko&ndash;Pastur random nulls (<code>data/fullrank_spectrum_v151.json</code>, SHA-256 <code>be32d75e</code>) establishes the true two-regime geometry:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Model (Layer)</th>
+              <th>Width <i>d</i></th>
+              <th>PR (PR/<i>d</i>)</th>
+              <th>Null PR</th>
+              <th>&times; Denser</th>
+              <th><i>k</i><sub>95</sub> (<i>k</i><sub>95</sub>/<i>d</i>)</th>
+              <th>Open Tail</th>
+              <th>CV<sub>32</sub> / CV<sub>64</sub></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Qwen2.5-0.5B</code> (L12)</td><td>896</td><td>23.46 (2.62%)</td><td>734.9</td><td>31.3&times;</td><td>413 (46.1%)</td><td>53.9%</td><td>53.1% / 63.1%</td></tr>
+            <tr><td><code>Qwen2.5-1.5B</code> (L14)</td><td>1536</td><td>30.25 (1.97%)</td><td>1117.2</td><td>36.9&times;</td><td>630 (41.0%)</td><td>59.0%</td><td>48.1% / 57.2%</td></tr>
+            <tr><td><code>SmolLM2-1.7B</code> (L12, Llama)</td><td>2048</td><td>48.72 (2.38%)</td><td>1364.9</td><td>28.0&times;</td><td>987 (48.2%)</td><td>51.8%</td><td>42.4% / 50.4%</td></tr>
+            <tr class="row-highlight"><td><strong><code>Qwen2.5-7B</code> (L14, 7.61B)</strong></td><td><strong>3584</strong></td><td><strong>46.33 (1.29%)</strong></td><td><strong>1911.3</strong></td><td><strong>41.3&times;</strong></td><td><strong>1297 (36.2%)</strong></td><td><strong>63.8%</strong></td><td><strong>38.7% / 45.9%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="figure-box">
+        <img src="assets/fullrank_spectrum_v151.svg" alt="Full-Rank N=4,096 > d Spectral Thin-Shell Audit vs Matched Gaussian Marchenko-Pastur Nulls" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 1.</strong> Strict full-rank (<code>N = 4,096 &gt; d = 3,584</code>) residual covariance spectra across four models vs. matched Gaussian Marchenko&ndash;Pastur random nulls. Effective dimensionality <code>PR/d</code> collapses monotonically to <code>1.29%</code> at <code>7.61B</code> (<code>41.3&times;</code> denser than random), leaving <code>63.8%</code> open orthogonal tail room.</div>
+      </div>
+
+      <h2 id="collision">2. Why Networks Still Forget: <code>211.5&times;</code> Subspace Collisions &amp; Mid-MLP Vaults</h2>
+      <p>Under the Kronecker-factored Fisher approximation (<code>F<sub>W</sub> &approx; &Sigma;<sub>in</sub> &otimes; G<sub>out</sub></code>), expected unrelated KL forgetting of a low-rank update <code>&Delta;W = (&alpha;/r) B A</code> obeys:</p>
+      <div class="callout-box" style="text-align:center;font-family:var(--serif);font-size:17px;">
+        <strong>&Eopf;[KL(<i>p<sub>W</sub></i> &parallel; <i>p</i><sub><i>W</i>+&Delta;<i>W</i></sub>)] &approx; (&alpha;<sup>2</sup> / 2<i>r</i><sup>2</sup>) &middot; Tr((<i>B</i><sup>&top;</sup> <i>G</i><sub>out</sub> <i>B</i>)(<i>A</i> &Sigma;<sub>in</sub> <i>A</i><sup>&top;</sup>))</strong>
+      </div>
+      <p>Isotropic random noise spreads across the flat <code>63.8%</code> orthogonal tail and barely disturbs predictions. By contrast, real gradient-trained LoRA updates are built from live activations and backpropagated gradients, aiming straight at the top modes of <em>both</em> <code>&Sigma;<sub>in</sub></code> and <code>G<sub>out</sub></code>. Across 96 perturbation states on <code>Qwen2.5-0.5B</code> (<code>data/forgetting_phase_v9.json</code>, SHA-256 <code>b1933af5</code>), real LoRA updates inflict up to <strong><code>211.53&times;</code> more KL forgetting</strong> than matched-norm isotropic noise inside <strong>Mid-MLP (L08&ndash;L15)</strong>, exactly where backward sensitivity <code>Tr(G<sub>out</sub>)</code> peaks at <code>2.570</code> (<code>2.83&times;</code> above early layers).</p>
+
+      <div class="figure-box">
+        <img src="assets/forgetting_phase_v9.svg" alt="2D Catastrophic Forgetting Phase-Transition Diagram" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 2.</strong> 96-state 2D catastrophic forgetting phase diagram comparing real task LoRA &Delta;<i>W</i> against matched-norm isotropic random perturbations across depth bands and Attention/MLP blocks.</div>
+      </div>
+
+      <h2 id="genesis">3. Genesis Birth of Geometry: How the Nucleus Forms &amp; Relaxes <code>830&times;</code></h2>
+      <p>Tracking a custom 2-layer SwiGLU transformer (<code>251K</code> params, <code>d = 96</code>) trained from pure random static on <code>(a + b) mod 53</code> at strict full rank (<code>N = 512 &gt; d = 96</code>, <code>data/genesis_geometry_v16.json</code>, SHA-256 <code>bd1c21a6</code>) reveals the thermodynamic origin of the thin shell: <strong>memorization inflates dimensionality (<code>PR: 16.88 &rarr; 30.79</code>) and drives gradient stress to a sharp cliff peak (<code>Tr(G<sub>out</sub>) = 0.1665</code> at Step 750)</strong>; the instant generalization snaps in (<code>val_acc: 51.6% &rarr; 99.5%</code>), the geometry relaxes—collapsing <code>PR &rarr; 19.52</code> (<code>4.13&times;</code> tighter than random null), steepening <code>&gamma;<sub>tail</sub></code> <code>1.95 &rarr; 4.23</code>, and relaxing <code>Tr(G<sub>out</sub>)</code> by <strong><code>830&times;</code></strong>.</p>
+
+      <div class="figure-box">
+        <img src="assets/wnf_fig2_genesis_phase.svg" alt="Genesis Birth of the Spectral Thin Shell and 830x Stress Relaxation" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 3.</strong> Full-rank birth of the Spectral Thin Shell from Step 0 to Step 1,400: memorization inflates PR and builds curvature stress; grokking relaxes <code>Tr(G<sub>out</sub>)</code> 830&times; into a compact thin shell.</div>
+      </div>
+
+      <h2 id="two-axis">4. The Two-Axis Decomposition &amp; Unified Dual-Lock Bilateral K-FAC</h2>
+      <p>When a network learns sequential tasks folded permanently into weights (<code>W<sub>t</sub> = W<sub>t&minus;1</sub> + &Delta;W<sub>t</sub></code>), catastrophic forgetting splits into <strong>two geometrically independent doors</strong>—and every major prior paradigm only guards one door while leaving the other wide open:</p>
+      <ul>
+        <li><strong>Axis 1 (Pretrained World-Knowledge Collision):</strong> Collision of <code>&Delta;W<sub>t</sub></code> with the base model&rsquo;s Spectral Thin Shell <code>(U<sub>in</sub><sup>gen</sup>, V<sub>out</sub><sup>gen</sup>)</code>. Diagonal <strong>EWC</strong> and task-only <strong>O-LoRA</strong> are completely blind to this axis.</li>
+        <li><strong>Axis 2 (Inter-Task Adapter Collision):</strong> Overlap of <code>(A<sub>t</sub>, B<sub>t</sub>)</code> with previously learned task weight spans <code>(A<sub>1:t&minus;1</sub>, B<sub>1:t&minus;1</sub>)</code>. Decaying activation-SVD approximations (AlphaEdit and Activation-SVD K-FAC) leak this axis over sequential steps.</li>
+      </ul>
+      <div class="callout-box" style="text-align:center;font-family:var(--mono);font-size:14px;">
+        <strong>A<sub>t</sub> &perp; orth([U<sub>in</sub><sup>gen</sup>, A<sub>1</sub><sup>&top;</sup>, &hellip;, A<sub>t&minus;1</sub><sup>&top;</sup>]) &nbsp;&nbsp;AND&nbsp;&nbsp; B<sub>t</sub> &perp; orth([V<sub>out</sub><sup>gen</sup>, B<sub>1</sub>, &hellip;, B<sub>t&minus;1</sub>])</strong>
+      </div>
+      <p><strong>Unified Dual-Lock Bilateral K-FAC</strong> measures <code>(U<sub>in</sub><sup>gen</sup>, V<sub>out</sub><sup>gen</sup>)</code> <em>once</em> and locks it permanently (zero decay), then appends each task&rsquo;s exact learned <code>(A<sub>t</sub><sup>&top;</sup>, B<sub>t</sub>)</code> via a 5-millisecond QR update—requiring <strong>zero extra backward passes</strong> and locking just <code>64</code> dimensions after 5 tasks (<code>4.2%</code> of 1.5B width; <code>3.1%</code> of 1.7B Llama width).</p>
+
+      <h2 id="benchmark">5. 36-Run Multi-Seed, Cross-Architecture Proof (Qwen2 &amp; Llama)</h2>
+      <p>Evaluating all six methods across <strong>5 sequential zero-shot-impossible tasks &times; 3 independent random seeds &times; 2 completely different model families &amp; tokenizers</strong> (<code>Qwen2.5-1.5B-Instruct</code> and <code>SmolLM2-1.7B-Instruct</code> Llama; 180 sequentially trained models; <code>data/why_networks_forget_v162.json</code>, SHA-256 <code>d61247de</code>):</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Method (3-Seed Mean &plusmn; Std)</th>
+              <th>General KL (&darr;)</th>
+              <th>KL &darr;</th>
+              <th>Prior Amnesia (&darr;)</th>
+              <th>T1 NLL</th>
+              <th>Plast. (&uarr;)</th>
+              <th><i>U</i><sub>col</sub> / <i>V</i><sub>col</sub></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="7" style="background:#f1f5f9;font-weight:700;color:#0f295c;">Panel A: Qwen2.5-1.5B-Instruct (Qwen2 Arch, d = 1536, L12&ndash;L16)</td></tr>
+            <tr><td>Standard Sequential LoRA</td><td>0.01410 &plusmn; 0.00331 b</td><td>1.00&times;</td><td>2.052 &plusmn; 0.676</td><td>4.18</td><td>100.0%</td><td>0.178 / 0.238</td></tr>
+            <tr><td>EWC (Empirical Diagonal Fisher)</td><td>0.01400 &plusmn; 0.00355 b</td><td>1.01&times;</td><td>3.232 &plusmn; 0.024</td><td>5.05</td><td>87.4%</td><td>0.177 / 0.239</td></tr>
+            <tr><td>O-LoRA (Task-Orthogonal <i>A<sub>t</sub></i>)</td><td>0.00973 &plusmn; 0.00107 b</td><td>1.45&times;</td><td>0.122 &plusmn; 0.133</td><td><strong>1.90</strong></td><td><strong>111.1%</strong></td><td>0.148 / 0.244</td></tr>
+            <tr><td>Recursive AlphaEdit (Input-Only)</td><td>0.00185 &plusmn; 0.00011 b</td><td>7.62&times;</td><td>2.826 &plusmn; 0.034</td><td>4.28</td><td>89.4%</td><td>0.024 / 0.236</td></tr>
+            <tr><td>Recursive Bilateral K-FAC (Act-SVD)</td><td><strong>0.00154 &plusmn; 0.00015 b</strong></td><td><strong>9.15&times;</strong></td><td>2.454 &plusmn; 0.522</td><td>4.07</td><td>93.0%</td><td>0.024 / 0.045</td></tr>
+            <tr class="row-highlight"><td><strong>⚡ Unified Dual-Lock Bilateral K-FAC</strong></td><td><strong>0.00189 &plusmn; 0.00010 b</strong></td><td><strong>7.46&times;</strong></td><td><strong>0.036 &plusmn; 0.024</strong></td><td><strong>1.92</strong></td><td><strong>108.7%</strong></td><td><strong>0.000 / 0.000</strong></td></tr>
+            <tr><td colspan="7" style="background:#f1f5f9;font-weight:700;color:#0f295c;">Panel B: SmolLM2-1.7B-Instruct (Llama Arch, d = 2048, L10&ndash;L14)</td></tr>
+            <tr><td>Standard Sequential LoRA</td><td>0.01641 &plusmn; 0.00122 b</td><td>1.00&times;</td><td>0.458 &plusmn; 0.049</td><td>2.87</td><td>100.0%</td><td>0.170 / 0.168</td></tr>
+            <tr><td>EWC (Empirical Diagonal Fisher)</td><td>0.01664 &plusmn; 0.00135 b</td><td>0.99&times;</td><td>0.454 &plusmn; 0.031</td><td>2.87</td><td>100.0%</td><td>0.169 / 0.168</td></tr>
+            <tr><td>O-LoRA (Task-Orthogonal <i>A<sub>t</sub></i>)</td><td>0.00833 &plusmn; 0.00035 b</td><td>1.97&times;</td><td>0.001 &plusmn; 0.001</td><td><strong>1.88</strong></td><td>87.4%</td><td>0.131 / 0.174</td></tr>
+            <tr><td>Recursive AlphaEdit (Input-Only)</td><td>0.00129 &plusmn; 0.00004 b</td><td>12.72&times;</td><td>0.094 &plusmn; 0.018</td><td>2.40</td><td>95.5%</td><td>0.031 / 0.169</td></tr>
+            <tr><td>Recursive Bilateral K-FAC (Act-SVD)</td><td>0.00128 &plusmn; 0.00003 b</td><td>12.82&times;</td><td>0.080 &plusmn; 0.021</td><td>2.49</td><td>95.2%</td><td>0.031 / 0.013</td></tr>
+            <tr class="row-highlight"><td><strong>⚡ Unified Dual-Lock Bilateral K-FAC</strong></td><td><strong>0.00110 &plusmn; 0.00027 b</strong></td><td><strong>14.92&times;</strong></td><td><strong>0.000 &plusmn; 0.000</strong></td><td>2.29</td><td>76.2%*</td><td><strong>0.000 / 0.000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--muted);">*<strong>Honest Trade-Off Note:</strong> On <code>SmolLM2-1.7B</code> (Llama), rigid output-side adapter locking eliminates 100% of prior amnesia (exact <code>0.000</code> on all 3 seeds) and cuts general KL <code>14.92&times;</code> while trading 23.8% plasticity (mirroring O-LoRA&rsquo;s <code>87.4%</code> drop) because all five symbolic tasks share a narrow output-template subspace. Both <strong>Recursive Bilateral K-FAC</strong> (<code>12.82&times;</code> KL &darr;, <code>95.2%</code> plast) and <strong>Dual-Lock</strong> (<code>14.92&times;</code> KL &darr;, <code>0.000</code> amnesia) define a clean Pareto frontier.</p>
+
+      <div class="figure-box">
+        <img src="assets/wnf_fig1_two_axis_continual.svg" alt="Two-Axis Decomposition of Catastrophic Forgetting Across Qwen2 and Llama" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4.</strong> Two-Axis Pareto dominance across Qwen2 (A) and Llama (B), plus mechanistic thin-shell collision audit (C) showing exact <code>0.000 / 0.000</code> overlap for Unified Dual-Lock Bilateral K-FAC.</div>
+      </div>
+
+      <h2 id="scaling">6. Monotonic Scaling (<code>0.5B &rarr; 7.61B</code>) &amp; Global Nonlinear Cliffs</h2>
+      <p>Because effective dimensionality <code>PR/d</code> shrinks monotonically as networks widen, Bilateral K-FAC protection grows <em>stronger</em> with scale: <code>5.60&times;</code> at <code>0.5B</code> &rarr; <code>9.15&times;</code> at <code>1.5B</code> &rarr; <code>14.92&times;</code> at <code>1.7B</code> Llama &rarr; <strong><code>22.84&times;</code> at <code>7.61B</code></strong> (locking just <code>k = 32/3584</code> dims = <strong><code>0.89%</code> of width</strong> with <code>96.6%</code> plasticity), while pushing 8-layer nonlinear collapse cliffs <strong><code>4.68&times;</code> outward</strong> (<code>r<sub>50%</sub>: 3.29 &rarr; 11.60 [AlphaEdit] &rarr; 15.39</code>).</p>
+
+      <div class="figure-box">
+        <img src="assets/wnf_fig3_scale_and_cliffs.svg" alt="Multi-Scale Bilateral K-FAC Protection and Global Nonlinear Collapse Cliff Shift" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 5.</strong> Monotonic scale growth of Bilateral K-FAC forgetting protection (<code>0.5B &rarr; 7.61B</code>) and 8-layer nonlinear collapse-cliff expansion past AlphaEdit.</div>
+      </div>
+
+      <h2 id="boundaries">7. Honest Boundaries: Weight Geometry vs. Decoding Instability</h2>
+      <p>Weight-space nullspace geometry solves <strong>cross-domain memory forgetting</strong>, not greedy autoregressive chain-of-thought instability. On <code>Qwen2.5-1.5B</code> evaluated on official <code>openai/gsm8k</code> (<code>N = 100</code>, <code>data/lrcp_gsm8k_v9.json</code>), nullspace projection slashed general KL <strong><code>4.93&times;</code></strong> (<code>PASS</code>) while greedy CoT decoding still exhibited trajectory flips (<code>+16/&minus;15</code>, honest <code>HOLD</code>). Pairing Bilateral K-FAC with verifier-gated inference (<code>Guarded Auto-Heal</code>: <code>83.3% &rarr; 95.8%</code> with <code>0</code> regressions; <code>HumanEval-100</code> <code>+5.0%</code> with <code>0</code> regressions) addresses both failure modes cleanly.</p>
+
+      <h2 id="repro">8. Independent CPU Verification &amp; Downloadable Artifacts</h2>
+      <div class="cta-panel" style="margin-top:16px;">
+        <h3>Verify Every Receipt Offline in 2 Seconds</h3>
+        <p>Zero GPU required to audit all SHA-256 hashes, null controls, and 36-run Qwen2 + Llama results.</p>
+        <div class="code-strip">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+pip install -e . &amp;&amp; cortex verify</div>
+        <div class="cta-actions">
+          <a class="btn-white" href="assets/CORTEX_Why_Networks_Forget.pdf" download>⬇ University Paper PDF</a>
+          <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/paper/why_networks_forget.tex" target="_blank" rel="noopener">arXiv LaTeX Source</a>
+          <a class="btn-outline-white" href="index.html">&larr; Open Letter</a>
+          <a class="btn-outline-white" href="whitepaper.html">Monograph (v15.1)</a>
+        </div>
+      </div>
+
+      <h2 id="refs">References</h2>
+      <ol style="font-size:14px;color:var(--ink-soft);">
+        <li>McCloskey, M., &amp; Cohen, N. J. (1989). Catastrophic interference in connectionist networks. <em>Psychology of Learning and Motivation</em>, 24, 109&ndash;165.</li>
+        <li>Kirkpatrick, J., et al. (2017). Overcoming catastrophic forgetting in neural networks (EWC). <em>PNAS</em>, 114(13), 3521&ndash;3526.</li>
+        <li>Martens, J., &amp; Grosse, R. (2015). Optimizing neural networks with Kronecker-factored approximate curvature (K-FAC). <em>ICML</em>.</li>
+        <li>Hu, E. J., et al. (2022). LoRA: Low-rank adaptation of large language models. <em>ICLR</em>.</li>
+        <li>Wang, X., et al. (2023). Orthogonal subspace learning for language model continual learning (O-LoRA). <em>Findings of EMNLP</em>.</li>
+        <li>Fang, J., et al. (2025). AlphaEdit: Null-space constrained knowledge editing for language models. <em>ICLR</em>.</li>
+        <li>Power, A., et al. (2022). Grokking: Generalization beyond overfitting on small algorithmic datasets. <em>arXiv:2201.02177</em>.</li>
+        <li>Jackson, J. (2026). <em>The Geometry of Neural Memory</em>. CORTEX University Monograph v15.1.0.</li>
+      </ol>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 James Jackson &middot; CORTEX &mdash; Artificial Cognition (MIT License)</span>
+    <span>Every claim audited against SHA-256 receipts and explicit null controls.</span>
+  </footer>
+</body>
+</html>

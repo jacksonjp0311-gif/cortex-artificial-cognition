@@ -1,0 +1,4068 @@
+{
+  "schema_version": "cortex_why_networks_forget_v162",
+  "timestamp_utc": "2026-12-11T03:34:35.280469+00:00",
+  "total_runtime_sec": 3522.3,
+  "protocol": {
+    "n_tasks": 5,
+    "n_seeds": 3,
+    "seeds": [
+      202616,
+      202642,
+      202699
+    ],
+    "proj_names": [
+      "q_proj",
+      "v_proj",
+      "gate_proj",
+      "down_proj"
+    ],
+    "rank": 8,
+    "alpha": 16.0,
+    "steps_per_task": 10,
+    "lr": 0.0006,
+    "ewc_lambda": 5000.0,
+    "recursive_decay_prev": 0.88,
+    "k_in_init": 32,
+    "k_out_init": 32,
+    "k_in_max": 64,
+    "k_out_max": 64,
+    "methods": [
+      "unprojected",
+      "ewc",
+      "olora",
+      "input_only",
+      "bilateral",
+      "bilateral_dual_lock"
+    ]
+  },
+  "models": {
+    "qwen25_15b": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "family": "Qwen2 (1.54B, 28L, d=1536, Qwen2 BPE)",
+      "layers": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "seeds": [
+        202616,
+        202642,
+        202699
+      ],
+      "runtime_sec": 1610.7,
+      "base_task_nlls": {
+        "T1_orbital_codex": 8.3173,
+        "T2_bioma_guild": 9.7222,
+        "T3_chronos_protocol": 10.6343,
+        "T4_aether_ledger": 10.7263,
+        "T5_forge_cipher": 11.1861
+      },
+      "arms": {
+        "unprojected": {
+          "n_seeds": 3,
+          "general_kl_bits": {
+            "mean": 0.0141,
+            "std": 0.00331,
+            "min": 0.01031,
+            "max": 0.01643
+          },
+          "kl_reduction_vs_lora": 1.0,
+          "prior_forgetting_nll": {
+            "mean": 2.0518,
+            "std": 0.6756,
+            "min": 1.2789,
+            "max": 2.5299
+          },
+          "final_t1_nll": {
+            "mean": 4.1836,
+            "std": 0.9749,
+            "min": 3.1049,
+            "max": 5.0017
+          },
+          "mean_5task_nll_drop": {
+            "mean": 7.6344,
+            "std": 0.4735,
+            "min": 7.1997,
+            "max": 8.139
+          },
+          "relative_plasticity_pct": 100.0,
+          "general_u_in_collision": {
+            "mean": 0.17796,
+            "std": 0.00252,
+            "min": 0.17539,
+            "max": 0.18042
+          },
+          "general_v_out_collision": {
+            "mean": 0.23791,
+            "std": 0.00204,
+            "min": 0.23579,
+            "max": 0.23985
+          },
+          "mean_ewc_penalty": 0.0,
+          "seed_runs": [
+            {
+              "seed": 202616,
+              "mode": "unprojected",
+              "elapsed_sec": 76.1,
+              "final_general_kl_bits": 0.01555,
+              "final_mean_prior_forgetting_nll": 2.5299,
+              "final_t1_nll": 5.0017,
+              "final_mean_5task_nll": 2.9175,
+              "mean_5task_nll_drop": 7.1997,
+              "mean_general_u_in_collision": 0.17808,
+              "mean_general_v_out_collision": 0.23579,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9606,
+                  "general_kl_bits": 0.00645,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9606
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18461,
+                  "general_v_out_collision": 0.24739
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 0.7757,
+                  "general_kl_bits": 0.00939,
+                  "mean_prior_forgetting_nll": 0.43,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3906,
+                    "T2_bioma_guild": 0.7757
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.19041,
+                  "general_v_out_collision": 0.24021
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.1638,
+                  "general_kl_bits": 0.01294,
+                  "mean_prior_forgetting_nll": 1.6566,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.8766,
+                    "T2_bioma_guild": 3.173,
+                    "T3_chronos_protocol": 0.1638
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17143,
+                  "general_v_out_collision": 0.23325
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.3786,
+                  "general_kl_bits": 0.01506,
+                  "mean_prior_forgetting_nll": 2.2558,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.9484,
+                    "T2_bioma_guild": 3.7957,
+                    "T3_chronos_protocol": 1.9233,
+                    "T4_aether_ledger": 1.3786
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17616,
+                  "general_v_out_collision": 0.23397
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.1889,
+                  "general_kl_bits": 0.01555,
+                  "mean_prior_forgetting_nll": 2.5299,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 5.0017,
+                    "T2_bioma_guild": 3.1135,
+                    "T3_chronos_protocol": 3.6567,
+                    "T4_aether_ledger": 2.6265,
+                    "T5_forge_cipher": 0.1889
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.1678,
+                  "general_v_out_collision": 0.22413
+                }
+              ]
+            },
+            {
+              "seed": 202642,
+              "mode": "unprojected",
+              "elapsed_sec": 77.1,
+              "final_general_kl_bits": 0.01643,
+              "final_mean_prior_forgetting_nll": 2.3467,
+              "final_t1_nll": 4.4442,
+              "final_mean_5task_nll": 2.5526,
+              "mean_5task_nll_drop": 7.5646,
+              "mean_general_u_in_collision": 0.18042,
+              "mean_general_v_out_collision": 0.23985,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.8822,
+                  "general_kl_bits": 0.00847,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8822
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18629,
+                  "general_v_out_collision": 0.24468
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 0.3052,
+                  "general_kl_bits": 0.01033,
+                  "mean_prior_forgetting_nll": 0.965,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.8472,
+                    "T2_bioma_guild": 0.3052
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.19043,
+                  "general_v_out_collision": 0.24137
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.2203,
+                  "general_kl_bits": 0.01303,
+                  "mean_prior_forgetting_nll": 2.5639,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.7154,
+                    "T2_bioma_guild": 3.5999,
+                    "T3_chronos_protocol": 0.2203
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17451,
+                  "general_v_out_collision": 0.23671
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 0.7833,
+                  "general_kl_bits": 0.01461,
+                  "mean_prior_forgetting_nll": 1.925,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.3021,
+                    "T2_bioma_guild": 2.9786,
+                    "T3_chronos_protocol": 1.902,
+                    "T4_aether_ledger": 0.7833
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17558,
+                  "general_v_out_collision": 0.23759
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.185,
+                  "general_kl_bits": 0.01643,
+                  "mean_prior_forgetting_nll": 2.3467,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 4.4442,
+                    "T2_bioma_guild": 3.4525,
+                    "T3_chronos_protocol": 2.4549,
+                    "T4_aether_ledger": 2.2262,
+                    "T5_forge_cipher": 0.185
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17529,
+                  "general_v_out_collision": 0.23891
+                }
+              ]
+            },
+            {
+              "seed": 202699,
+              "mode": "unprojected",
+              "elapsed_sec": 76.3,
+              "final_general_kl_bits": 0.01031,
+              "final_mean_prior_forgetting_nll": 1.2789,
+              "final_t1_nll": 3.1049,
+              "final_mean_5task_nll": 1.9782,
+              "mean_5task_nll_drop": 8.139,
+              "mean_general_u_in_collision": 0.17539,
+              "mean_general_v_out_collision": 0.23809,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9358,
+                  "general_kl_bits": 0.00718,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9358
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18402,
+                  "general_v_out_collision": 0.24683
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 0.4204,
+                  "general_kl_bits": 0.0099,
+                  "mean_prior_forgetting_nll": 1.1885,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.1243,
+                    "T2_bioma_guild": 0.4204
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18818,
+                  "general_v_out_collision": 0.23957
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.5288,
+                  "general_kl_bits": 0.00977,
+                  "mean_prior_forgetting_nll": 2.7171,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.9839,
+                    "T2_bioma_guild": 3.8065,
+                    "T3_chronos_protocol": 0.5288
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17155,
+                  "general_v_out_collision": 0.23522
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.3676,
+                  "general_kl_bits": 0.0104,
+                  "mean_prior_forgetting_nll": 3.6046,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 4.7785,
+                    "T2_bioma_guild": 5.0438,
+                    "T3_chronos_protocol": 3.8764,
+                    "T4_aether_ledger": 1.3676
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17044,
+                  "general_v_out_collision": 0.24114
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.5227,
+                  "general_kl_bits": 0.01031,
+                  "mean_prior_forgetting_nll": 1.2789,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.1049,
+                    "T2_bioma_guild": 2.2648,
+                    "T3_chronos_protocol": 2.3409,
+                    "T4_aether_ledger": 1.6575,
+                    "T5_forge_cipher": 0.5227
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16278,
+                  "general_v_out_collision": 0.22769
+                }
+              ]
+            }
+          ]
+        },
+        "ewc": {
+          "n_seeds": 3,
+          "general_kl_bits": {
+            "mean": 0.014,
+            "std": 0.00355,
+            "min": 0.00998,
+            "max": 0.01669
+          },
+          "kl_reduction_vs_lora": 1.01,
+          "prior_forgetting_nll": {
+            "mean": 3.2321,
+            "std": 0.0243,
+            "min": 3.2041,
+            "max": 3.2465
+          },
+          "final_t1_nll": {
+            "mean": 5.0536,
+            "std": 0.6444,
+            "min": 4.4761,
+            "max": 5.7487
+          },
+          "mean_5task_nll_drop": {
+            "mean": 6.6736,
+            "std": 0.0445,
+            "min": 6.6363,
+            "max": 6.7228
+          },
+          "relative_plasticity_pct": 87.4,
+          "general_u_in_collision": {
+            "mean": 0.17666,
+            "std": 0.00082,
+            "min": 0.17578,
+            "max": 0.17741
+          },
+          "general_v_out_collision": {
+            "mean": 0.2386,
+            "std": 0.00073,
+            "min": 0.23817,
+            "max": 0.23944
+          },
+          "mean_ewc_penalty": 0.01722,
+          "seed_runs": [
+            {
+              "seed": 202616,
+              "mode": "ewc",
+              "elapsed_sec": 111.8,
+              "final_general_kl_bits": 0.01532,
+              "final_mean_prior_forgetting_nll": 3.2465,
+              "final_t1_nll": 5.7487,
+              "final_mean_5task_nll": 3.3944,
+              "mean_5task_nll_drop": 6.7228,
+              "mean_general_u_in_collision": 0.17679,
+              "mean_general_v_out_collision": 0.23819,
+              "mean_ewc_penalty": 0.00952,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9658,
+                  "general_kl_bits": 0.00709,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9658
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18434,
+                  "general_v_out_collision": 0.24723
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 0.7698,
+                  "general_kl_bits": 0.00963,
+                  "mean_prior_forgetting_nll": 0.3914,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3572,
+                    "T2_bioma_guild": 0.7698
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18948,
+                  "general_v_out_collision": 0.23989
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.1253,
+                  "general_kl_bits": 0.01267,
+                  "mean_prior_forgetting_nll": 1.5612,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.0294,
+                    "T2_bioma_guild": 2.8285,
+                    "T3_chronos_protocol": 0.1253
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16929,
+                  "general_v_out_collision": 0.23396
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.0222,
+                  "general_kl_bits": 0.01368,
+                  "mean_prior_forgetting_nll": 1.9057,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.3068,
+                    "T2_bioma_guild": 3.0606,
+                    "T3_chronos_protocol": 2.2105,
+                    "T4_aether_ledger": 1.0222
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17268,
+                  "general_v_out_collision": 0.2327
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.1026,
+                  "general_kl_bits": 0.01532,
+                  "mean_prior_forgetting_nll": 3.2465,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 5.7487,
+                    "T2_bioma_guild": 5.283,
+                    "T3_chronos_protocol": 3.5645,
+                    "T4_aether_ledger": 2.273,
+                    "T5_forge_cipher": 0.1026
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16817,
+                  "general_v_out_collision": 0.23717
+                }
+              ]
+            },
+            {
+              "seed": 202642,
+              "mode": "ewc",
+              "elapsed_sec": 113.9,
+              "final_general_kl_bits": 0.01669,
+              "final_mean_prior_forgetting_nll": 3.2457,
+              "final_t1_nll": 4.4761,
+              "final_mean_5task_nll": 3.4809,
+              "mean_5task_nll_drop": 6.6363,
+              "mean_general_u_in_collision": 0.17741,
+              "mean_general_v_out_collision": 0.23944,
+              "mean_ewc_penalty": 0.0236,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.8728,
+                  "general_kl_bits": 0.00826,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8728
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18597,
+                  "general_v_out_collision": 0.24453
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 0.3081,
+                  "general_kl_bits": 0.01039,
+                  "mean_prior_forgetting_nll": 0.9706,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.8434,
+                    "T2_bioma_guild": 0.3081
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18978,
+                  "general_v_out_collision": 0.24162
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.6659,
+                  "general_kl_bits": 0.01225,
+                  "mean_prior_forgetting_nll": 2.5204,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.6709,
+                    "T2_bioma_guild": 3.5509,
+                    "T3_chronos_protocol": 0.6659
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17303,
+                  "general_v_out_collision": 0.23724
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 0.9817,
+                  "general_kl_bits": 0.01368,
+                  "mean_prior_forgetting_nll": 1.9543,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.4689,
+                    "T2_bioma_guild": 2.8165,
+                    "T3_chronos_protocol": 2.4243,
+                    "T4_aether_ledger": 0.9817
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16812,
+                  "general_v_out_collision": 0.2365
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.5931,
+                  "general_kl_bits": 0.01669,
+                  "mean_prior_forgetting_nll": 3.2457,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 4.4761,
+                    "T2_bioma_guild": 3.7537,
+                    "T3_chronos_protocol": 4.9524,
+                    "T4_aether_ledger": 3.6292,
+                    "T5_forge_cipher": 0.5931
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17014,
+                  "general_v_out_collision": 0.23731
+                }
+              ]
+            },
+            {
+              "seed": 202699,
+              "mode": "ewc",
+              "elapsed_sec": 112.1,
+              "final_general_kl_bits": 0.00998,
+              "final_mean_prior_forgetting_nll": 3.2041,
+              "final_t1_nll": 4.9361,
+              "final_mean_5task_nll": 3.4556,
+              "mean_5task_nll_drop": 6.6616,
+              "mean_general_u_in_collision": 0.17578,
+              "mean_general_v_out_collision": 0.23817,
+              "mean_ewc_penalty": 0.01854,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.943,
+                  "general_kl_bits": 0.00638,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.943
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18366,
+                  "general_v_out_collision": 0.24658
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 0.3743,
+                  "general_kl_bits": 0.00814,
+                  "mean_prior_forgetting_nll": 1.2169,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.1599,
+                    "T2_bioma_guild": 0.3743
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18808,
+                  "general_v_out_collision": 0.23987
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.3802,
+                  "general_kl_bits": 0.00936,
+                  "mean_prior_forgetting_nll": 2.4667,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.5832,
+                    "T2_bioma_guild": 3.6674,
+                    "T3_chronos_protocol": 0.3802
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16887,
+                  "general_v_out_collision": 0.23566
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.5971,
+                  "general_kl_bits": 0.00986,
+                  "mean_prior_forgetting_nll": 1.7459,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.0086,
+                    "T2_bioma_guild": 2.4784,
+                    "T3_chronos_protocol": 2.4483,
+                    "T4_aether_ledger": 1.5971
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16521,
+                  "general_v_out_collision": 0.23997
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.1669,
+                  "general_kl_bits": 0.00998,
+                  "mean_prior_forgetting_nll": 3.2041,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 4.9361,
+                    "T2_bioma_guild": 4.6671,
+                    "T3_chronos_protocol": 4.8587,
+                    "T4_aether_ledger": 2.6493,
+                    "T5_forge_cipher": 0.1669
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17306,
+                  "general_v_out_collision": 0.22879
+                }
+              ]
+            }
+          ]
+        },
+        "olora": {
+          "n_seeds": 3,
+          "general_kl_bits": {
+            "mean": 0.00973,
+            "std": 0.00107,
+            "min": 0.00857,
+            "max": 0.01067
+          },
+          "kl_reduction_vs_lora": 1.45,
+          "prior_forgetting_nll": {
+            "mean": 0.1218,
+            "std": 0.1334,
+            "min": 0.0128,
+            "max": 0.2705
+          },
+          "final_t1_nll": {
+            "mean": 1.901,
+            "std": 0.0694,
+            "min": 1.8267,
+            "max": 1.9643
+          },
+          "mean_5task_nll_drop": {
+            "mean": 8.479,
+            "std": 0.0513,
+            "min": 8.4288,
+            "max": 8.5314
+          },
+          "relative_plasticity_pct": 111.1,
+          "general_u_in_collision": {
+            "mean": 0.14827,
+            "std": 0.00088,
+            "min": 0.14727,
+            "max": 0.14891
+          },
+          "general_v_out_collision": {
+            "mean": 0.24353,
+            "std": 0.00097,
+            "min": 0.24255,
+            "max": 0.24449
+          },
+          "mean_ewc_penalty": 0.0,
+          "seed_runs": [
+            {
+              "seed": 202616,
+              "mode": "olora",
+              "elapsed_sec": 76.7,
+              "final_general_kl_bits": 0.00996,
+              "final_mean_prior_forgetting_nll": 0.0128,
+              "final_t1_nll": 1.9119,
+              "final_mean_5task_nll": 1.6884,
+              "mean_5task_nll_drop": 8.4288,
+              "mean_general_u_in_collision": 0.14864,
+              "mean_general_v_out_collision": 0.24355,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9606,
+                  "general_kl_bits": 0.00645,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9606
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18461,
+                  "general_v_out_collision": 0.24739
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 1.3313,
+                  "general_kl_bits": 0.00786,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.6848,
+                    "T2_bioma_guild": 1.3313
+                  },
+                  "max_in_leak": 5.87e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.15105,
+                  "general_v_out_collision": 0.24226
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 1.9171,
+                  "general_kl_bits": 0.0094,
+                  "mean_prior_forgetting_nll": 0.0361,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.7754,
+                    "T2_bioma_guild": 1.4035,
+                    "T3_chronos_protocol": 1.9171
+                  },
+                  "max_in_leak": 4.96e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.13843,
+                  "general_v_out_collision": 0.24647
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 2.3311,
+                  "general_kl_bits": 0.00916,
+                  "mean_prior_forgetting_nll": 0.0279,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.7276,
+                    "T2_bioma_guild": 1.386,
+                    "T3_chronos_protocol": 1.946,
+                    "T4_aether_ledger": 2.3311
+                  },
+                  "max_in_leak": 5.38e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.13976,
+                  "general_v_out_collision": 0.24005
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.9164,
+                  "general_kl_bits": 0.00996,
+                  "mean_prior_forgetting_nll": 0.0128,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9119,
+                    "T2_bioma_guild": 1.33,
+                    "T3_chronos_protocol": 1.9684,
+                    "T4_aether_ledger": 2.3151,
+                    "T5_forge_cipher": 0.9164
+                  },
+                  "max_in_leak": 6.61e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.12933,
+                  "general_v_out_collision": 0.2416
+                }
+              ]
+            },
+            {
+              "seed": 202642,
+              "mode": "olora",
+              "elapsed_sec": 77.2,
+              "final_general_kl_bits": 0.01067,
+              "final_mean_prior_forgetting_nll": 0.2705,
+              "final_t1_nll": 1.9643,
+              "final_mean_5task_nll": 1.6405,
+              "mean_5task_nll_drop": 8.4767,
+              "mean_general_u_in_collision": 0.14891,
+              "mean_general_v_out_collision": 0.24255,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.8822,
+                  "general_kl_bits": 0.00847,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8822
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18629,
+                  "general_v_out_collision": 0.24468
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 0.76,
+                  "general_kl_bits": 0.00992,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.5424,
+                    "T2_bioma_guild": 0.76
+                  },
+                  "max_in_leak": 6.41e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.1509,
+                  "general_v_out_collision": 0.24354
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 1.4122,
+                  "general_kl_bits": 0.01075,
+                  "mean_prior_forgetting_nll": 0.2022,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9619,
+                    "T2_bioma_guild": 1.0847,
+                    "T3_chronos_protocol": 1.4122
+                  },
+                  "max_in_leak": 4.77e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.13939,
+                  "general_v_out_collision": 0.24092
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 2.1885,
+                  "general_kl_bits": 0.01092,
+                  "mean_prior_forgetting_nll": 0.2149,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.7778,
+                    "T2_bioma_guild": 1.1274,
+                    "T3_chronos_protocol": 1.6894,
+                    "T4_aether_ledger": 2.1885
+                  },
+                  "max_in_leak": 5.45e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.14022,
+                  "general_v_out_collision": 0.24524
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.8827,
+                  "general_kl_bits": 0.01067,
+                  "mean_prior_forgetting_nll": 0.2705,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9643,
+                    "T2_bioma_guild": 1.1955,
+                    "T3_chronos_protocol": 1.9768,
+                    "T4_aether_ledger": 2.1833,
+                    "T5_forge_cipher": 0.8827
+                  },
+                  "max_in_leak": 6.14e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.12777,
+                  "general_v_out_collision": 0.23837
+                }
+              ]
+            },
+            {
+              "seed": 202699,
+              "mode": "olora",
+              "elapsed_sec": 76.5,
+              "final_general_kl_bits": 0.00857,
+              "final_mean_prior_forgetting_nll": 0.082,
+              "final_t1_nll": 1.8267,
+              "final_mean_5task_nll": 1.5858,
+              "mean_5task_nll_drop": 8.5314,
+              "mean_general_u_in_collision": 0.14727,
+              "mean_general_v_out_collision": 0.24449,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9358,
+                  "general_kl_bits": 0.00718,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9358
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.18402,
+                  "general_v_out_collision": 0.24683
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 0.9142,
+                  "general_kl_bits": 0.00792,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.6128,
+                    "T2_bioma_guild": 0.9142
+                  },
+                  "max_in_leak": 6.37e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.15184,
+                  "general_v_out_collision": 0.24171
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 1.7225,
+                  "general_kl_bits": 0.00851,
+                  "mean_prior_forgetting_nll": 0.0988,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.7537,
+                    "T2_bioma_guild": 1.1118,
+                    "T3_chronos_protocol": 1.7225
+                  },
+                  "max_in_leak": 5.76e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.13856,
+                  "general_v_out_collision": 0.24355
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 2.2089,
+                  "general_kl_bits": 0.00913,
+                  "mean_prior_forgetting_nll": 0.0835,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.7293,
+                    "T2_bioma_guild": 1.112,
+                    "T3_chronos_protocol": 1.7751,
+                    "T4_aether_ledger": 2.2089
+                  },
+                  "max_in_leak": 5.34e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.1374,
+                  "general_v_out_collision": 0.24113
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.9289,
+                  "general_kl_bits": 0.00857,
+                  "mean_prior_forgetting_nll": 0.082,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8267,
+                    "T2_bioma_guild": 1.0852,
+                    "T3_chronos_protocol": 1.8202,
+                    "T4_aether_ledger": 2.2681,
+                    "T5_forge_cipher": 0.9289
+                  },
+                  "max_in_leak": 6.71e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.12455,
+                  "general_v_out_collision": 0.24921
+                }
+              ]
+            }
+          ]
+        },
+        "input_only": {
+          "n_seeds": 3,
+          "general_kl_bits": {
+            "mean": 0.00185,
+            "std": 0.00011,
+            "min": 0.00174,
+            "max": 0.00196
+          },
+          "kl_reduction_vs_lora": 7.62,
+          "prior_forgetting_nll": {
+            "mean": 2.8261,
+            "std": 0.0344,
+            "min": 2.8013,
+            "max": 2.8653
+          },
+          "final_t1_nll": {
+            "mean": 4.2785,
+            "std": 0.1303,
+            "min": 4.1905,
+            "max": 4.4282
+          },
+          "mean_5task_nll_drop": {
+            "mean": 6.8253,
+            "std": 0.0945,
+            "min": 6.7162,
+            "max": 6.8839
+          },
+          "relative_plasticity_pct": 89.4,
+          "general_u_in_collision": {
+            "mean": 0.02421,
+            "std": 0.00046,
+            "min": 0.02387,
+            "max": 0.02473
+          },
+          "general_v_out_collision": {
+            "mean": 0.23565,
+            "std": 0.00096,
+            "min": 0.23502,
+            "max": 0.23675
+          },
+          "mean_ewc_penalty": 0.0,
+          "seed_runs": [
+            {
+              "seed": 202616,
+              "mode": "input_only",
+              "elapsed_sec": 92.2,
+              "final_general_kl_bits": 0.00174,
+              "final_mean_prior_forgetting_nll": 2.8013,
+              "final_t1_nll": 4.2168,
+              "final_mean_5task_nll": 3.401,
+              "mean_5task_nll_drop": 6.7162,
+              "mean_general_u_in_collision": 0.02404,
+              "mean_general_v_out_collision": 0.23675,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.0498,
+                  "general_kl_bits": 0.00196,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.0498
+                  },
+                  "max_in_leak": 5.18e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.24387
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 1.0636,
+                  "general_kl_bits": 0.00198,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9365,
+                    "T2_bioma_guild": 1.0636
+                  },
+                  "max_in_leak": 6.77e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.2422
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.6271,
+                  "general_kl_bits": 0.00175,
+                  "mean_prior_forgetting_nll": 1.332,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.0524,
+                    "T2_bioma_guild": 2.7251,
+                    "T3_chronos_protocol": 0.6271
+                  },
+                  "max_in_leak": 7.62e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.23433
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.2884,
+                  "general_kl_bits": 0.00196,
+                  "mean_prior_forgetting_nll": 1.7082,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.4248,
+                    "T2_bioma_guild": 3.1418,
+                    "T3_chronos_protocol": 2.2985,
+                    "T4_aether_ledger": 1.2884
+                  },
+                  "max_in_leak": 8.12e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.04198,
+                  "general_v_out_collision": 0.23063
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.771,
+                  "general_kl_bits": 0.00174,
+                  "mean_prior_forgetting_nll": 2.8013,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 4.2168,
+                    "T2_bioma_guild": 4.4626,
+                    "T3_chronos_protocol": 3.5888,
+                    "T4_aether_ledger": 3.9659,
+                    "T5_forge_cipher": 0.771
+                  },
+                  "max_in_leak": 8.39e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.07824,
+                  "general_v_out_collision": 0.23272
+                }
+              ]
+            },
+            {
+              "seed": 202642,
+              "mode": "input_only",
+              "elapsed_sec": 92.4,
+              "final_general_kl_bits": 0.00185,
+              "final_mean_prior_forgetting_nll": 2.8653,
+              "final_t1_nll": 4.4282,
+              "final_mean_5task_nll": 3.2333,
+              "mean_5task_nll_drop": 6.8839,
+              "mean_general_u_in_collision": 0.02473,
+              "mean_general_v_out_collision": 0.23518,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9974,
+                  "general_kl_bits": 0.00178,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9974
+                  },
+                  "max_in_leak": 5.25e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.24123
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 0.6974,
+                  "general_kl_bits": 0.0017,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8248,
+                    "T2_bioma_guild": 0.6974
+                  },
+                  "max_in_leak": 7.14e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.24022
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.2867,
+                  "general_kl_bits": 0.00176,
+                  "mean_prior_forgetting_nll": 1.439,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.0266,
+                    "T2_bioma_guild": 2.5462,
+                    "T3_chronos_protocol": 0.2867
+                  },
+                  "max_in_leak": 7.66e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.23503
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.3714,
+                  "general_kl_bits": 0.0019,
+                  "mean_prior_forgetting_nll": 1.6067,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.575,
+                    "T2_bioma_guild": 2.7254,
+                    "T3_chronos_protocol": 2.5013,
+                    "T4_aether_ledger": 1.3714
+                  },
+                  "max_in_leak": 8.97e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.04401,
+                  "general_v_out_collision": 0.23212
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.3523,
+                  "general_kl_bits": 0.00185,
+                  "mean_prior_forgetting_nll": 2.8653,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 4.4282,
+                    "T2_bioma_guild": 3.7282,
+                    "T3_chronos_protocol": 4.5261,
+                    "T4_aether_ledger": 3.1317,
+                    "T5_forge_cipher": 0.3523
+                  },
+                  "max_in_leak": 9.15e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.07962,
+                  "general_v_out_collision": 0.2273
+                }
+              ]
+            },
+            {
+              "seed": 202699,
+              "mode": "input_only",
+              "elapsed_sec": 92.4,
+              "final_general_kl_bits": 0.00196,
+              "final_mean_prior_forgetting_nll": 2.8116,
+              "final_t1_nll": 4.1905,
+              "final_mean_5task_nll": 3.2415,
+              "mean_5task_nll_drop": 6.8757,
+              "mean_general_u_in_collision": 0.02387,
+              "mean_general_v_out_collision": 0.23502,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.977,
+                  "general_kl_bits": 0.00142,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.977
+                  },
+                  "max_in_leak": 5.35e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.24646
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 0.7624,
+                  "general_kl_bits": 0.00204,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9102,
+                    "T2_bioma_guild": 0.7624
+                  },
+                  "max_in_leak": 6.94e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.24341
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.5184,
+                  "general_kl_bits": 0.00169,
+                  "mean_prior_forgetting_nll": 1.626,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.9853,
+                    "T2_bioma_guild": 3.0061,
+                    "T3_chronos_protocol": 0.5184
+                  },
+                  "max_in_leak": 8.01e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.23256
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.3805,
+                  "general_kl_bits": 0.00205,
+                  "mean_prior_forgetting_nll": 2.0012,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.4474,
+                    "T2_bioma_guild": 2.9087,
+                    "T3_chronos_protocol": 2.9053,
+                    "T4_aether_ledger": 1.3805
+                  },
+                  "max_in_leak": 8.03e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0418,
+                  "general_v_out_collision": 0.2326
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.3228,
+                  "general_kl_bits": 0.00196,
+                  "mean_prior_forgetting_nll": 2.8116,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 4.1905,
+                    "T2_bioma_guild": 4.3544,
+                    "T3_chronos_protocol": 3.2136,
+                    "T4_aether_ledger": 4.1261,
+                    "T5_forge_cipher": 0.3228
+                  },
+                  "max_in_leak": 8.53e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.07756,
+                  "general_v_out_collision": 0.22006
+                }
+              ]
+            }
+          ]
+        },
+        "bilateral": {
+          "n_seeds": 3,
+          "general_kl_bits": {
+            "mean": 0.00154,
+            "std": 0.00015,
+            "min": 0.00137,
+            "max": 0.00163
+          },
+          "kl_reduction_vs_lora": 9.15,
+          "prior_forgetting_nll": {
+            "mean": 2.4537,
+            "std": 0.5225,
+            "min": 1.9092,
+            "max": 2.9509
+          },
+          "final_t1_nll": {
+            "mean": 4.0658,
+            "std": 1.0773,
+            "min": 2.824,
+            "max": 4.7503
+          },
+          "mean_5task_nll_drop": {
+            "mean": 7.1033,
+            "std": 0.3922,
+            "min": 6.7023,
+            "max": 7.4861
+          },
+          "relative_plasticity_pct": 93.0,
+          "general_u_in_collision": {
+            "mean": 0.02368,
+            "std": 0.00069,
+            "min": 0.02291,
+            "max": 0.02426
+          },
+          "general_v_out_collision": {
+            "mean": 0.04546,
+            "std": 0.00226,
+            "min": 0.04328,
+            "max": 0.0478
+          },
+          "mean_ewc_penalty": 0.0,
+          "seed_runs": [
+            {
+              "seed": 202616,
+              "mode": "bilateral",
+              "elapsed_sec": 92.0,
+              "final_general_kl_bits": 0.00163,
+              "final_mean_prior_forgetting_nll": 2.9509,
+              "final_t1_nll": 4.6231,
+              "final_mean_5task_nll": 3.4149,
+              "mean_5task_nll_drop": 6.7023,
+              "mean_general_u_in_collision": 0.02291,
+              "mean_general_v_out_collision": 0.04328,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.0614,
+                  "general_kl_bits": 0.00153,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.0614
+                  },
+                  "max_in_leak": 5.17e-08,
+                  "max_out_leak": 7.15e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 1.0902,
+                  "general_kl_bits": 0.00168,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9183,
+                    "T2_bioma_guild": 1.0902
+                  },
+                  "max_in_leak": 7.03e-08,
+                  "max_out_leak": 8.2e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.188,
+                  "general_kl_bits": 0.00169,
+                  "mean_prior_forgetting_nll": 1.9724,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.6154,
+                    "T2_bioma_guild": 3.4809,
+                    "T3_chronos_protocol": 0.188
+                  },
+                  "max_in_leak": 7.89e-08,
+                  "max_out_leak": 8.72e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.3024,
+                  "general_kl_bits": 0.00163,
+                  "mean_prior_forgetting_nll": 2.9901,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 4.7108,
+                    "T2_bioma_guild": 4.8019,
+                    "T3_chronos_protocol": 2.7972,
+                    "T4_aether_ledger": 1.3024
+                  },
+                  "max_in_leak": 8.31e-08,
+                  "max_out_leak": 8.65e-08,
+                  "general_u_in_collision": 0.04167,
+                  "general_v_out_collision": 0.09555
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.6292,
+                  "general_kl_bits": 0.00163,
+                  "mean_prior_forgetting_nll": 2.9509,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 4.6231,
+                    "T2_bioma_guild": 4.6495,
+                    "T3_chronos_protocol": 3.1682,
+                    "T4_aether_ledger": 4.0047,
+                    "T5_forge_cipher": 0.6292
+                  },
+                  "max_in_leak": 7.65e-08,
+                  "max_out_leak": 9.58e-08,
+                  "general_u_in_collision": 0.07287,
+                  "general_v_out_collision": 0.12086
+                }
+              ]
+            },
+            {
+              "seed": 202642,
+              "mode": "bilateral",
+              "elapsed_sec": 93.3,
+              "final_general_kl_bits": 0.00137,
+              "final_mean_prior_forgetting_nll": 2.501,
+              "final_t1_nll": 4.7503,
+              "final_mean_5task_nll": 2.9956,
+              "mean_5task_nll_drop": 7.1216,
+              "mean_general_u_in_collision": 0.02426,
+              "mean_general_v_out_collision": 0.0453,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.0252,
+                  "general_kl_bits": 0.00158,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.0252
+                  },
+                  "max_in_leak": 5.21e-08,
+                  "max_out_leak": 7.22e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 0.7749,
+                  "general_kl_bits": 0.00166,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8723,
+                    "T2_bioma_guild": 0.7749
+                  },
+                  "max_in_leak": 7.3e-08,
+                  "max_out_leak": 7.75e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.3255,
+                  "general_kl_bits": 0.00151,
+                  "mean_prior_forgetting_nll": 1.8587,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.2399,
+                    "T2_bioma_guild": 3.2776,
+                    "T3_chronos_protocol": 0.3255
+                  },
+                  "max_in_leak": 8.04e-08,
+                  "max_out_leak": 8.45e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.36,
+                  "general_kl_bits": 0.00182,
+                  "mean_prior_forgetting_nll": 2.2222,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 3.1637,
+                    "T2_bioma_guild": 2.3082,
+                    "T3_chronos_protocol": 4.3204,
+                    "T4_aether_ledger": 1.36
+                  },
+                  "max_in_leak": 8.16e-08,
+                  "max_out_leak": 8.92e-08,
+                  "general_u_in_collision": 0.04369,
+                  "general_v_out_collision": 0.09386
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.4887,
+                  "general_kl_bits": 0.00137,
+                  "mean_prior_forgetting_nll": 2.501,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 4.7503,
+                    "T2_bioma_guild": 3.5234,
+                    "T3_chronos_protocol": 3.1179,
+                    "T4_aether_ledger": 3.0978,
+                    "T5_forge_cipher": 0.4887
+                  },
+                  "max_in_leak": 8.24e-08,
+                  "max_out_leak": 9.09e-08,
+                  "general_u_in_collision": 0.07761,
+                  "general_v_out_collision": 0.13266
+                }
+              ]
+            },
+            {
+              "seed": 202699,
+              "mode": "bilateral",
+              "elapsed_sec": 93.3,
+              "final_general_kl_bits": 0.00162,
+              "final_mean_prior_forgetting_nll": 1.9092,
+              "final_t1_nll": 2.824,
+              "final_mean_5task_nll": 2.6311,
+              "mean_5task_nll_drop": 7.4861,
+              "mean_general_u_in_collision": 0.02387,
+              "mean_general_v_out_collision": 0.0478,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9856,
+                  "general_kl_bits": 0.00161,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9856
+                  },
+                  "max_in_leak": 5.53e-08,
+                  "max_out_leak": 6.75e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 0.7213,
+                  "general_kl_bits": 0.00211,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8682,
+                    "T2_bioma_guild": 0.7213
+                  },
+                  "max_in_leak": 6.92e-08,
+                  "max_out_leak": 8.05e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.9608,
+                  "general_kl_bits": 0.00171,
+                  "mean_prior_forgetting_nll": 1.5207,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.6506,
+                    "T2_bioma_guild": 3.0977,
+                    "T3_chronos_protocol": 0.9608
+                  },
+                  "max_in_leak": 7.77e-08,
+                  "max_out_leak": 8.57e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.3885,
+                  "general_kl_bits": 0.00195,
+                  "mean_prior_forgetting_nll": 1.447,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2128,
+                    "T2_bioma_guild": 2.7385,
+                    "T3_chronos_protocol": 3.0573,
+                    "T4_aether_ledger": 1.3885
+                  },
+                  "max_in_leak": 7.74e-08,
+                  "max_out_leak": 8.44e-08,
+                  "general_u_in_collision": 0.04004,
+                  "general_v_out_collision": 0.11043
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.4627,
+                  "general_kl_bits": 0.00162,
+                  "mean_prior_forgetting_nll": 1.9092,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.824,
+                    "T2_bioma_guild": 3.3921,
+                    "T3_chronos_protocol": 3.9245,
+                    "T4_aether_ledger": 2.5523,
+                    "T5_forge_cipher": 0.4627
+                  },
+                  "max_in_leak": 7.34e-08,
+                  "max_out_leak": 8.3e-08,
+                  "general_u_in_collision": 0.0793,
+                  "general_v_out_collision": 0.12858
+                }
+              ]
+            }
+          ]
+        },
+        "bilateral_dual_lock": {
+          "n_seeds": 3,
+          "general_kl_bits": {
+            "mean": 0.00189,
+            "std": 0.0001,
+            "min": 0.00182,
+            "max": 0.002
+          },
+          "kl_reduction_vs_lora": 7.46,
+          "prior_forgetting_nll": {
+            "mean": 0.0357,
+            "std": 0.0244,
+            "min": 0.0213,
+            "max": 0.0639
+          },
+          "final_t1_nll": {
+            "mean": 1.9152,
+            "std": 0.054,
+            "min": 1.8562,
+            "max": 1.9623
+          },
+          "mean_5task_nll_drop": {
+            "mean": 8.3001,
+            "std": 0.0223,
+            "min": 8.2752,
+            "max": 8.3182
+          },
+          "relative_plasticity_pct": 108.7,
+          "general_u_in_collision": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "general_v_out_collision": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_ewc_penalty": 0.0,
+          "seed_runs": [
+            {
+              "seed": 202616,
+              "mode": "bilateral_dual_lock",
+              "elapsed_sec": 76.7,
+              "final_general_kl_bits": 0.00182,
+              "final_mean_prior_forgetting_nll": 0.0213,
+              "final_t1_nll": 1.9271,
+              "final_mean_5task_nll": 1.842,
+              "mean_5task_nll_drop": 8.2752,
+              "mean_general_u_in_collision": 0.0,
+              "mean_general_v_out_collision": 0.0,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.0614,
+                  "general_kl_bits": 0.00153,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.0614
+                  },
+                  "max_in_leak": 5.17e-08,
+                  "max_out_leak": 7.15e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 1.4334,
+                  "general_kl_bits": 0.00155,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8476,
+                    "T2_bioma_guild": 1.4334
+                  },
+                  "max_in_leak": 6.45e-08,
+                  "max_out_leak": 8.1e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 2.0293,
+                  "general_kl_bits": 0.00172,
+                  "mean_prior_forgetting_nll": 0.0302,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8928,
+                    "T2_bioma_guild": 1.4937,
+                    "T3_chronos_protocol": 2.0293
+                  },
+                  "max_in_leak": 6.72e-08,
+                  "max_out_leak": 1.04e-07,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 2.4098,
+                  "general_kl_bits": 0.00152,
+                  "mean_prior_forgetting_nll": 0.0153,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8554,
+                    "T2_bioma_guild": 1.4792,
+                    "T3_chronos_protocol": 1.9755,
+                    "T4_aether_ledger": 2.4098
+                  },
+                  "max_in_leak": 7.11e-08,
+                  "max_out_leak": 9.88e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 1.3533,
+                  "general_kl_bits": 0.00182,
+                  "mean_prior_forgetting_nll": 0.0213,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9271,
+                    "T2_bioma_guild": 1.4719,
+                    "T3_chronos_protocol": 2.0011,
+                    "T4_aether_ledger": 2.4565,
+                    "T5_forge_cipher": 1.3533
+                  },
+                  "max_in_leak": 8.03e-08,
+                  "max_out_leak": 1.16e-07,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                }
+              ]
+            },
+            {
+              "seed": 202642,
+              "mode": "bilateral_dual_lock",
+              "elapsed_sec": 77.3,
+              "final_general_kl_bits": 0.002,
+              "final_mean_prior_forgetting_nll": 0.022,
+              "final_t1_nll": 1.9623,
+              "final_mean_5task_nll": 1.8104,
+              "mean_5task_nll_drop": 8.3068,
+              "mean_general_u_in_collision": 0.0,
+              "mean_general_v_out_collision": 0.0,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.0252,
+                  "general_kl_bits": 0.00158,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.0252
+                  },
+                  "max_in_leak": 5.21e-08,
+                  "max_out_leak": 7.22e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 1.3721,
+                  "general_kl_bits": 0.00195,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8279,
+                    "T2_bioma_guild": 1.3721
+                  },
+                  "max_in_leak": 6.42e-08,
+                  "max_out_leak": 7.71e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 1.9796,
+                  "general_kl_bits": 0.00161,
+                  "mean_prior_forgetting_nll": 0.0881,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9744,
+                    "T2_bioma_guild": 1.5483,
+                    "T3_chronos_protocol": 1.9796
+                  },
+                  "max_in_leak": 6.94e-08,
+                  "max_out_leak": 1.04e-07,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 2.3933,
+                  "general_kl_bits": 0.00156,
+                  "mean_prior_forgetting_nll": 0.0262,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8561,
+                    "T2_bioma_guild": 1.4508,
+                    "T3_chronos_protocol": 1.9431,
+                    "T4_aether_ledger": 2.3933
+                  },
+                  "max_in_leak": 7.34e-08,
+                  "max_out_leak": 1e-07,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 1.2564,
+                  "general_kl_bits": 0.002,
+                  "mean_prior_forgetting_nll": 0.022,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9623,
+                    "T2_bioma_guild": 1.4278,
+                    "T3_chronos_protocol": 1.9828,
+                    "T4_aether_ledger": 2.4226,
+                    "T5_forge_cipher": 1.2564
+                  },
+                  "max_in_leak": 7.56e-08,
+                  "max_out_leak": 9.94e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                }
+              ]
+            },
+            {
+              "seed": 202699,
+              "mode": "bilateral_dual_lock",
+              "elapsed_sec": 77.9,
+              "final_general_kl_bits": 0.00184,
+              "final_mean_prior_forgetting_nll": 0.0639,
+              "final_t1_nll": 1.8562,
+              "final_mean_5task_nll": 1.799,
+              "mean_5task_nll_drop": 8.3182,
+              "mean_general_u_in_collision": 0.0,
+              "mean_general_v_out_collision": 0.0,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9856,
+                  "general_kl_bits": 0.00161,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9856
+                  },
+                  "max_in_leak": 5.53e-08,
+                  "max_out_leak": 6.75e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 1.3312,
+                  "general_kl_bits": 0.00172,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.7662,
+                    "T2_bioma_guild": 1.3312
+                  },
+                  "max_in_leak": 7.04e-08,
+                  "max_out_leak": 7.81e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 1.8516,
+                  "general_kl_bits": 0.00178,
+                  "mean_prior_forgetting_nll": 0.0582,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.7825,
+                    "T2_bioma_guild": 1.4475,
+                    "T3_chronos_protocol": 1.8516
+                  },
+                  "max_in_leak": 6.5e-08,
+                  "max_out_leak": 1.08e-07,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 2.232,
+                  "general_kl_bits": 0.00194,
+                  "mean_prior_forgetting_nll": 0.0443,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.817,
+                    "T2_bioma_guild": 1.4386,
+                    "T3_chronos_protocol": 1.8772,
+                    "T4_aether_ledger": 2.232
+                  },
+                  "max_in_leak": 7.15e-08,
+                  "max_out_leak": 9.86e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 1.4685,
+                  "general_kl_bits": 0.00184,
+                  "mean_prior_forgetting_nll": 0.0639,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8562,
+                    "T2_bioma_guild": 1.449,
+                    "T3_chronos_protocol": 1.8872,
+                    "T4_aether_ledger": 2.3341,
+                    "T5_forge_cipher": 1.4685
+                  },
+                  "max_in_leak": 7.66e-08,
+                  "max_out_leak": 1.18e-07,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "comparisons": {
+        "dual_lock_vs_lora_kl_ratio": 7.46,
+        "dual_lock_vs_ewc_kl_ratio": 7.41,
+        "dual_lock_vs_olora_kl_ratio": 5.15,
+        "dual_lock_vs_alphaedit_kl_ratio": 0.98,
+        "dual_lock_vs_lora_bwt_ratio": 57.47,
+        "dual_lock_vs_ewc_bwt_ratio": 90.54,
+        "dual_lock_vs_alphaedit_bwt_ratio": 79.16,
+        "dual_lock_beats_all_prior_on_general_kl": false,
+        "dual_lock_beats_lora_ewc_alphaedit_on_bwt": true,
+        "dual_lock_plasticity_pct": 108.7
+      },
+      "verdict": "HOLD"
+    },
+    "smollm2_17b_llama": {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "family": "Llama (SmolLM2-1.7B, 24L, d=2048, GPT-2 BPE)",
+      "layers": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "seeds": [
+        202616,
+        202642,
+        202699
+      ],
+      "runtime_sec": 1911.5,
+      "base_task_nlls": {
+        "T1_orbital_codex": 6.784,
+        "T2_bioma_guild": 9.7976,
+        "T3_chronos_protocol": 9.4591,
+        "T4_aether_ledger": 10.2616,
+        "T5_forge_cipher": 10.1783
+      },
+      "arms": {
+        "unprojected": {
+          "n_seeds": 3,
+          "general_kl_bits": {
+            "mean": 0.01641,
+            "std": 0.00122,
+            "min": 0.01505,
+            "max": 0.0174
+          },
+          "kl_reduction_vs_lora": 1.0,
+          "prior_forgetting_nll": {
+            "mean": 0.4578,
+            "std": 0.0485,
+            "min": 0.407,
+            "max": 0.5036
+          },
+          "final_t1_nll": {
+            "mean": 2.8714,
+            "std": 0.063,
+            "min": 2.8055,
+            "max": 2.931
+          },
+          "mean_5task_nll_drop": {
+            "mean": 7.7333,
+            "std": 0.0152,
+            "min": 7.7214,
+            "max": 7.7505
+          },
+          "relative_plasticity_pct": 100.0,
+          "general_u_in_collision": {
+            "mean": 0.16956,
+            "std": 0.0006,
+            "min": 0.16889,
+            "max": 0.17005
+          },
+          "general_v_out_collision": {
+            "mean": 0.16823,
+            "std": 0.00068,
+            "min": 0.16776,
+            "max": 0.16901
+          },
+          "mean_ewc_penalty": 0.0,
+          "seed_runs": [
+            {
+              "seed": 202616,
+              "mode": "unprojected",
+              "elapsed_sec": 93.3,
+              "final_general_kl_bits": 0.01505,
+              "final_mean_prior_forgetting_nll": 0.4628,
+              "final_t1_nll": 2.8055,
+              "final_mean_5task_nll": 1.568,
+              "mean_5task_nll_drop": 7.7281,
+              "mean_general_u_in_collision": 0.16889,
+              "mean_general_v_out_collision": 0.16901,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9441,
+                  "general_kl_bits": 0.00511,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9441
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.1727,
+                  "general_v_out_collision": 0.17389
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 1.7092,
+                  "general_kl_bits": 0.00721,
+                  "mean_prior_forgetting_nll": 0.2704,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2145,
+                    "T2_bioma_guild": 1.7092
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17285,
+                  "general_v_out_collision": 0.17341
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.6948,
+                  "general_kl_bits": 0.01254,
+                  "mean_prior_forgetting_nll": 0.31,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.564,
+                    "T2_bioma_guild": 1.6674,
+                    "T3_chronos_protocol": 0.6948
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17421,
+                  "general_v_out_collision": 0.16933
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.4501,
+                  "general_kl_bits": 0.01297,
+                  "mean_prior_forgetting_nll": 0.3169,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.616,
+                    "T2_bioma_guild": 1.7878,
+                    "T3_chronos_protocol": 0.8949,
+                    "T4_aether_ledger": 1.4501
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16693,
+                  "general_v_out_collision": 0.16309
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.1906,
+                  "general_kl_bits": 0.01505,
+                  "mean_prior_forgetting_nll": 0.4628,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.8055,
+                    "T2_bioma_guild": 2.018,
+                    "T3_chronos_protocol": 0.8911,
+                    "T4_aether_ledger": 1.9348,
+                    "T5_forge_cipher": 0.1906
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.15777,
+                  "general_v_out_collision": 0.16533
+                }
+              ]
+            },
+            {
+              "seed": 202642,
+              "mode": "unprojected",
+              "elapsed_sec": 91.9,
+              "final_general_kl_bits": 0.0174,
+              "final_mean_prior_forgetting_nll": 0.407,
+              "final_t1_nll": 2.8777,
+              "final_mean_5task_nll": 1.5456,
+              "mean_5task_nll_drop": 7.7505,
+              "mean_general_u_in_collision": 0.16975,
+              "mean_general_v_out_collision": 0.16776,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9346,
+                  "general_kl_bits": 0.00617,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9346
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17181,
+                  "general_v_out_collision": 0.17485
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 1.7348,
+                  "general_kl_bits": 0.00841,
+                  "mean_prior_forgetting_nll": 0.3137,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2483,
+                    "T2_bioma_guild": 1.7348
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17218,
+                  "general_v_out_collision": 0.17061
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.6229,
+                  "general_kl_bits": 0.01402,
+                  "mean_prior_forgetting_nll": 0.3441,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.6228,
+                    "T2_bioma_guild": 1.7239,
+                    "T3_chronos_protocol": 0.6229
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17448,
+                  "general_v_out_collision": 0.16886
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.4885,
+                  "general_kl_bits": 0.01388,
+                  "mean_prior_forgetting_nll": 0.3289,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.5807,
+                    "T2_bioma_guild": 1.855,
+                    "T3_chronos_protocol": 0.8433,
+                    "T4_aether_ledger": 1.4885
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16827,
+                  "general_v_out_collision": 0.16195
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.3193,
+                  "general_kl_bits": 0.0174,
+                  "mean_prior_forgetting_nll": 0.407,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.8777,
+                    "T2_bioma_guild": 1.8271,
+                    "T3_chronos_protocol": 0.856,
+                    "T4_aether_ledger": 1.8479,
+                    "T5_forge_cipher": 0.3193
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16201,
+                  "general_v_out_collision": 0.16255
+                }
+              ]
+            },
+            {
+              "seed": 202699,
+              "mode": "unprojected",
+              "elapsed_sec": 91.6,
+              "final_general_kl_bits": 0.01678,
+              "final_mean_prior_forgetting_nll": 0.5036,
+              "final_t1_nll": 2.931,
+              "final_mean_5task_nll": 1.5747,
+              "mean_5task_nll_drop": 7.7214,
+              "mean_general_u_in_collision": 0.17005,
+              "mean_general_v_out_collision": 0.16792,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9061,
+                  "general_kl_bits": 0.00675,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9061
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17535,
+                  "general_v_out_collision": 0.17426
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 1.7402,
+                  "general_kl_bits": 0.00888,
+                  "mean_prior_forgetting_nll": 0.2729,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.179,
+                    "T2_bioma_guild": 1.7402
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17152,
+                  "general_v_out_collision": 0.17126
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.6809,
+                  "general_kl_bits": 0.0142,
+                  "mean_prior_forgetting_nll": 0.3209,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.5478,
+                    "T2_bioma_guild": 1.7124,
+                    "T3_chronos_protocol": 0.6809
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17579,
+                  "general_v_out_collision": 0.16769
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.2103,
+                  "general_kl_bits": 0.01435,
+                  "mean_prior_forgetting_nll": 0.4278,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.7333,
+                    "T2_bioma_guild": 1.9076,
+                    "T3_chronos_protocol": 0.9696,
+                    "T4_aether_ledger": 1.2103
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16687,
+                  "general_v_out_collision": 0.16155
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.3213,
+                  "general_kl_bits": 0.01678,
+                  "mean_prior_forgetting_nll": 0.5036,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.931,
+                    "T2_bioma_guild": 2.0774,
+                    "T3_chronos_protocol": 0.8877,
+                    "T4_aether_ledger": 1.6559,
+                    "T5_forge_cipher": 0.3213
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16074,
+                  "general_v_out_collision": 0.16482
+                }
+              ]
+            }
+          ]
+        },
+        "ewc": {
+          "n_seeds": 3,
+          "general_kl_bits": {
+            "mean": 0.01664,
+            "std": 0.00135,
+            "min": 0.01517,
+            "max": 0.01782
+          },
+          "kl_reduction_vs_lora": 0.99,
+          "prior_forgetting_nll": {
+            "mean": 0.4538,
+            "std": 0.0307,
+            "min": 0.4211,
+            "max": 0.4819
+          },
+          "final_t1_nll": {
+            "mean": 2.8725,
+            "std": 0.073,
+            "min": 2.7914,
+            "max": 2.933
+          },
+          "mean_5task_nll_drop": {
+            "mean": 7.7354,
+            "std": 0.0088,
+            "min": 7.7302,
+            "max": 7.7456
+          },
+          "relative_plasticity_pct": 100.0,
+          "general_u_in_collision": {
+            "mean": 0.16918,
+            "std": 0.00055,
+            "min": 0.16856,
+            "max": 0.1696
+          },
+          "general_v_out_collision": {
+            "mean": 0.168,
+            "std": 0.00067,
+            "min": 0.16748,
+            "max": 0.16876
+          },
+          "mean_ewc_penalty": 0.00273,
+          "seed_runs": [
+            {
+              "seed": 202616,
+              "mode": "ewc",
+              "elapsed_sec": 142.2,
+              "final_general_kl_bits": 0.01517,
+              "final_mean_prior_forgetting_nll": 0.4583,
+              "final_t1_nll": 2.7914,
+              "final_mean_5task_nll": 1.5659,
+              "mean_5task_nll_drop": 7.7302,
+              "mean_general_u_in_collision": 0.16856,
+              "mean_general_v_out_collision": 0.16876,
+              "mean_ewc_penalty": 0.00282,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9509,
+                  "general_kl_bits": 0.00523,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9509
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17272,
+                  "general_v_out_collision": 0.17391
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 1.7179,
+                  "general_kl_bits": 0.00863,
+                  "mean_prior_forgetting_nll": 0.2712,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2221,
+                    "T2_bioma_guild": 1.7179
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17266,
+                  "general_v_out_collision": 0.17311
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.6946,
+                  "general_kl_bits": 0.01223,
+                  "mean_prior_forgetting_nll": 0.3154,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.5818,
+                    "T2_bioma_guild": 1.6743,
+                    "T3_chronos_protocol": 0.6946
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17371,
+                  "general_v_out_collision": 0.16874
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.4232,
+                  "general_kl_bits": 0.01102,
+                  "mean_prior_forgetting_nll": 0.3181,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.6191,
+                    "T2_bioma_guild": 1.8053,
+                    "T3_chronos_protocol": 0.8932,
+                    "T4_aether_ledger": 1.4232
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.1667,
+                  "general_v_out_collision": 0.16312
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.2096,
+                  "general_kl_bits": 0.01517,
+                  "mean_prior_forgetting_nll": 0.4583,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.7914,
+                    "T2_bioma_guild": 2.0414,
+                    "T3_chronos_protocol": 0.8661,
+                    "T4_aether_ledger": 1.921,
+                    "T5_forge_cipher": 0.2096
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.15699,
+                  "general_v_out_collision": 0.16491
+                }
+              ]
+            },
+            {
+              "seed": 202642,
+              "mode": "ewc",
+              "elapsed_sec": 143.2,
+              "final_general_kl_bits": 0.01782,
+              "final_mean_prior_forgetting_nll": 0.4211,
+              "final_t1_nll": 2.893,
+              "final_mean_5task_nll": 1.5505,
+              "mean_5task_nll_drop": 7.7456,
+              "mean_general_u_in_collision": 0.16938,
+              "mean_general_v_out_collision": 0.16748,
+              "mean_ewc_penalty": 0.0027,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9335,
+                  "general_kl_bits": 0.0059,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9335
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17182,
+                  "general_v_out_collision": 0.17479
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 1.738,
+                  "general_kl_bits": 0.01001,
+                  "mean_prior_forgetting_nll": 0.3234,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2569,
+                    "T2_bioma_guild": 1.738
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.172,
+                  "general_v_out_collision": 0.17032
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.6247,
+                  "general_kl_bits": 0.01427,
+                  "mean_prior_forgetting_nll": 0.3579,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.6493,
+                    "T2_bioma_guild": 1.706,
+                    "T3_chronos_protocol": 0.6247
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17416,
+                  "general_v_out_collision": 0.16849
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.4529,
+                  "general_kl_bits": 0.01403,
+                  "mean_prior_forgetting_nll": 0.3246,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.5772,
+                    "T2_bioma_guild": 1.8443,
+                    "T3_chronos_protocol": 0.8484,
+                    "T4_aether_ledger": 1.4529
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16796,
+                  "general_v_out_collision": 0.1619
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.3188,
+                  "general_kl_bits": 0.01782,
+                  "mean_prior_forgetting_nll": 0.4211,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.893,
+                    "T2_bioma_guild": 1.8468,
+                    "T3_chronos_protocol": 0.8605,
+                    "T4_aether_ledger": 1.8334,
+                    "T5_forge_cipher": 0.3188
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16097,
+                  "general_v_out_collision": 0.16192
+                }
+              ]
+            },
+            {
+              "seed": 202699,
+              "mode": "ewc",
+              "elapsed_sec": 140.6,
+              "final_general_kl_bits": 0.01693,
+              "final_mean_prior_forgetting_nll": 0.4819,
+              "final_t1_nll": 2.933,
+              "final_mean_5task_nll": 1.5656,
+              "mean_5task_nll_drop": 7.7305,
+              "mean_general_u_in_collision": 0.1696,
+              "mean_general_v_out_collision": 0.16777,
+              "mean_ewc_penalty": 0.00267,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9118,
+                  "general_kl_bits": 0.0061,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9118
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17535,
+                  "general_v_out_collision": 0.17431
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 1.7541,
+                  "general_kl_bits": 0.00974,
+                  "mean_prior_forgetting_nll": 0.2631,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.1749,
+                    "T2_bioma_guild": 1.7541
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17134,
+                  "general_v_out_collision": 0.1712
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 0.6831,
+                  "general_kl_bits": 0.01517,
+                  "mean_prior_forgetting_nll": 0.3078,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.5274,
+                    "T2_bioma_guild": 1.7149,
+                    "T3_chronos_protocol": 0.6831
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17547,
+                  "general_v_out_collision": 0.16757
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.2511,
+                  "general_kl_bits": 0.01546,
+                  "mean_prior_forgetting_nll": 0.4007,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.7137,
+                    "T2_bioma_guild": 1.8877,
+                    "T3_chronos_protocol": 0.9498,
+                    "T4_aether_ledger": 1.2511
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.16621,
+                  "general_v_out_collision": 0.16143
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 0.3005,
+                  "general_kl_bits": 0.01693,
+                  "mean_prior_forgetting_nll": 0.4819,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.933,
+                    "T2_bioma_guild": 2.0587,
+                    "T3_chronos_protocol": 0.8692,
+                    "T4_aether_ledger": 1.6667,
+                    "T5_forge_cipher": 0.3005
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.15965,
+                  "general_v_out_collision": 0.16436
+                }
+              ]
+            }
+          ]
+        },
+        "olora": {
+          "n_seeds": 3,
+          "general_kl_bits": {
+            "mean": 0.00833,
+            "std": 0.00035,
+            "min": 0.00794,
+            "max": 0.00859
+          },
+          "kl_reduction_vs_lora": 1.97,
+          "prior_forgetting_nll": {
+            "mean": 0.0014,
+            "std": 0.0013,
+            "min": 0.0,
+            "max": 0.0023
+          },
+          "final_t1_nll": {
+            "mean": 1.8847,
+            "std": 0.0141,
+            "min": 1.8726,
+            "max": 1.9002
+          },
+          "mean_5task_nll_drop": {
+            "mean": 6.7567,
+            "std": 0.0051,
+            "min": 6.7511,
+            "max": 6.7611
+          },
+          "relative_plasticity_pct": 87.4,
+          "general_u_in_collision": {
+            "mean": 0.13148,
+            "std": 0.00041,
+            "min": 0.13117,
+            "max": 0.13194
+          },
+          "general_v_out_collision": {
+            "mean": 0.17405,
+            "std": 0.00049,
+            "min": 0.17351,
+            "max": 0.17448
+          },
+          "mean_ewc_penalty": 0.0,
+          "seed_runs": [
+            {
+              "seed": 202616,
+              "mode": "olora",
+              "elapsed_sec": 91.5,
+              "final_general_kl_bits": 0.00794,
+              "final_mean_prior_forgetting_nll": 0.002,
+              "final_t1_nll": 1.8814,
+              "final_mean_5task_nll": 2.535,
+              "mean_5task_nll_drop": 6.7611,
+              "mean_general_u_in_collision": 0.13194,
+              "mean_general_v_out_collision": 0.17416,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9441,
+                  "general_kl_bits": 0.00511,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9441
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.1727,
+                  "general_v_out_collision": 0.17389
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 2.861,
+                  "general_kl_bits": 0.00655,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8966,
+                    "T2_bioma_guild": 2.861
+                  },
+                  "max_in_leak": 8.16e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.12964,
+                  "general_v_out_collision": 0.17107
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 2.1588,
+                  "general_kl_bits": 0.00608,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9124,
+                    "T2_bioma_guild": 2.8493,
+                    "T3_chronos_protocol": 2.1588
+                  },
+                  "max_in_leak": 4.27e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.12347,
+                  "general_v_out_collision": 0.17325
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 2.9198,
+                  "general_kl_bits": 0.00694,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8814,
+                    "T2_bioma_guild": 2.8313,
+                    "T3_chronos_protocol": 2.1358,
+                    "T4_aether_ledger": 2.9198
+                  },
+                  "max_in_leak": 6.49e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.11685,
+                  "general_v_out_collision": 0.17726
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 2.9298,
+                  "general_kl_bits": 0.00794,
+                  "mean_prior_forgetting_nll": 0.002,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8814,
+                    "T2_bioma_guild": 2.8385,
+                    "T3_chronos_protocol": 2.0972,
+                    "T4_aether_ledger": 2.928,
+                    "T5_forge_cipher": 2.9298
+                  },
+                  "max_in_leak": 5.68e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.11704,
+                  "general_v_out_collision": 0.17532
+                }
+              ]
+            },
+            {
+              "seed": 202642,
+              "mode": "olora",
+              "elapsed_sec": 91.3,
+              "final_general_kl_bits": 0.00847,
+              "final_mean_prior_forgetting_nll": 0.0,
+              "final_t1_nll": 1.9002,
+              "final_mean_5task_nll": 2.545,
+              "mean_5task_nll_drop": 6.7511,
+              "mean_general_u_in_collision": 0.13133,
+              "mean_general_v_out_collision": 0.17448,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9346,
+                  "general_kl_bits": 0.00617,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9346
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17181,
+                  "general_v_out_collision": 0.17485
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 2.8317,
+                  "general_kl_bits": 0.00622,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9235,
+                    "T2_bioma_guild": 2.8317
+                  },
+                  "max_in_leak": 7.38e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.13118,
+                  "general_v_out_collision": 0.16953
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 2.1509,
+                  "general_kl_bits": 0.0064,
+                  "mean_prior_forgetting_nll": 0.0043,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.929,
+                    "T2_bioma_guild": 2.8404,
+                    "T3_chronos_protocol": 2.1509
+                  },
+                  "max_in_leak": 4.64e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.12237,
+                  "general_v_out_collision": 0.17451
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 2.9587,
+                  "general_kl_bits": 0.00803,
+                  "mean_prior_forgetting_nll": 0.0003,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9089,
+                    "T2_bioma_guild": 2.8326,
+                    "T3_chronos_protocol": 2.1214,
+                    "T4_aether_ledger": 2.9587
+                  },
+                  "max_in_leak": 5.51e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.11456,
+                  "general_v_out_collision": 0.1763
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 2.9662,
+                  "general_kl_bits": 0.00847,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9002,
+                    "T2_bioma_guild": 2.8194,
+                    "T3_chronos_protocol": 2.0869,
+                    "T4_aether_ledger": 2.9524,
+                    "T5_forge_cipher": 2.9662
+                  },
+                  "max_in_leak": 5.85e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.11674,
+                  "general_v_out_collision": 0.17722
+                }
+              ]
+            },
+            {
+              "seed": 202699,
+              "mode": "olora",
+              "elapsed_sec": 92.6,
+              "final_general_kl_bits": 0.00859,
+              "final_mean_prior_forgetting_nll": 0.0023,
+              "final_t1_nll": 1.8726,
+              "final_mean_5task_nll": 2.5382,
+              "mean_5task_nll_drop": 6.7579,
+              "mean_general_u_in_collision": 0.13117,
+              "mean_general_v_out_collision": 0.17351,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 1.9061,
+                  "general_kl_bits": 0.00675,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.9061
+                  },
+                  "max_in_leak": 0.0,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.17535,
+                  "general_v_out_collision": 0.17426
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 2.8547,
+                  "general_kl_bits": 0.00775,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8913,
+                    "T2_bioma_guild": 2.8547
+                  },
+                  "max_in_leak": 7.21e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.12843,
+                  "general_v_out_collision": 0.16843
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 2.1668,
+                  "general_kl_bits": 0.00718,
+                  "mean_prior_forgetting_nll": 0.0016,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8867,
+                    "T2_bioma_guild": 2.8578,
+                    "T3_chronos_protocol": 2.1668
+                  },
+                  "max_in_leak": 4.34e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.12139,
+                  "general_v_out_collision": 0.17379
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 2.9301,
+                  "general_kl_bits": 0.00812,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8618,
+                    "T2_bioma_guild": 2.832,
+                    "T3_chronos_protocol": 2.1224,
+                    "T4_aether_ledger": 2.9301
+                  },
+                  "max_in_leak": 5.3e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.11357,
+                  "general_v_out_collision": 0.17624
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 2.9474,
+                  "general_kl_bits": 0.00859,
+                  "mean_prior_forgetting_nll": 0.0023,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 1.8726,
+                    "T2_bioma_guild": 2.8374,
+                    "T3_chronos_protocol": 2.0946,
+                    "T4_aether_ledger": 2.9392,
+                    "T5_forge_cipher": 2.9474
+                  },
+                  "max_in_leak": 5.97e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.11712,
+                  "general_v_out_collision": 0.17482
+                }
+              ]
+            }
+          ]
+        },
+        "input_only": {
+          "n_seeds": 3,
+          "general_kl_bits": {
+            "mean": 0.00129,
+            "std": 4e-05,
+            "min": 0.00126,
+            "max": 0.00134
+          },
+          "kl_reduction_vs_lora": 12.72,
+          "prior_forgetting_nll": {
+            "mean": 0.0941,
+            "std": 0.0184,
+            "min": 0.0834,
+            "max": 0.1154
+          },
+          "final_t1_nll": {
+            "mean": 2.4015,
+            "std": 0.0287,
+            "min": 2.3769,
+            "max": 2.4331
+          },
+          "mean_5task_nll_drop": {
+            "mean": 7.3879,
+            "std": 0.0068,
+            "min": 7.3826,
+            "max": 7.3955
+          },
+          "relative_plasticity_pct": 95.5,
+          "general_u_in_collision": {
+            "mean": 0.03128,
+            "std": 0.00026,
+            "min": 0.03098,
+            "max": 0.03144
+          },
+          "general_v_out_collision": {
+            "mean": 0.16902,
+            "std": 0.00027,
+            "min": 0.16882,
+            "max": 0.16933
+          },
+          "mean_ewc_penalty": 0.0,
+          "seed_runs": [
+            {
+              "seed": 202616,
+              "mode": "input_only",
+              "elapsed_sec": 105.7,
+              "final_general_kl_bits": 0.00127,
+              "final_mean_prior_forgetting_nll": 0.0836,
+              "final_t1_nll": 2.3769,
+              "final_mean_5task_nll": 1.9105,
+              "mean_5task_nll_drop": 7.3856,
+              "mean_general_u_in_collision": 0.03144,
+              "mean_general_v_out_collision": 0.16882,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.2335,
+                  "general_kl_bits": 0.00157,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2335
+                  },
+                  "max_in_leak": 5e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.17473
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 2.7814,
+                  "general_kl_bits": 0.00112,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.1273,
+                    "T2_bioma_guild": 2.7814
+                  },
+                  "max_in_leak": 6.14e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.16819
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 1.5131,
+                  "general_kl_bits": 0.00116,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.1526,
+                    "T2_bioma_guild": 2.6041,
+                    "T3_chronos_protocol": 1.5131
+                  },
+                  "max_in_leak": 8.24e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.17266
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.6085,
+                  "general_kl_bits": 0.00131,
+                  "mean_prior_forgetting_nll": 0.0546,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2801,
+                    "T2_bioma_guild": 2.6982,
+                    "T3_chronos_protocol": 1.6303,
+                    "T4_aether_ledger": 1.6085
+                  },
+                  "max_in_leak": 7.23e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.06569,
+                  "general_v_out_collision": 0.16583
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 1.4007,
+                  "general_kl_bits": 0.00127,
+                  "mean_prior_forgetting_nll": 0.0836,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3769,
+                    "T2_bioma_guild": 2.5435,
+                    "T3_chronos_protocol": 1.432,
+                    "T4_aether_ledger": 1.7993,
+                    "T5_forge_cipher": 1.4007
+                  },
+                  "max_in_leak": 7.31e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.09152,
+                  "general_v_out_collision": 0.1627
+                }
+              ]
+            },
+            {
+              "seed": 202642,
+              "mode": "input_only",
+              "elapsed_sec": 105.4,
+              "final_general_kl_bits": 0.00134,
+              "final_mean_prior_forgetting_nll": 0.1154,
+              "final_t1_nll": 2.3946,
+              "final_mean_5task_nll": 1.9006,
+              "mean_5task_nll_drop": 7.3955,
+              "mean_general_u_in_collision": 0.03098,
+              "mean_general_v_out_collision": 0.16933,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.2213,
+                  "general_kl_bits": 0.00106,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2213
+                  },
+                  "max_in_leak": 4.89e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.17349
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 2.7756,
+                  "general_kl_bits": 0.00102,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.1261,
+                    "T2_bioma_guild": 2.7756
+                  },
+                  "max_in_leak": 6.43e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.1679
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 1.4678,
+                  "general_kl_bits": 0.00132,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.1774,
+                    "T2_bioma_guild": 2.5743,
+                    "T3_chronos_protocol": 1.4678
+                  },
+                  "max_in_leak": 7.39e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.17283
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.5634,
+                  "general_kl_bits": 0.00106,
+                  "mean_prior_forgetting_nll": 0.0604,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2639,
+                    "T2_bioma_guild": 2.7001,
+                    "T3_chronos_protocol": 1.6063,
+                    "T4_aether_ledger": 1.5634
+                  },
+                  "max_in_leak": 7.06e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0645,
+                  "general_v_out_collision": 0.16651
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 1.2776,
+                  "general_kl_bits": 0.00134,
+                  "mean_prior_forgetting_nll": 0.1154,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3946,
+                    "T2_bioma_guild": 2.5618,
+                    "T3_chronos_protocol": 1.4172,
+                    "T4_aether_ledger": 1.8517,
+                    "T5_forge_cipher": 1.2776
+                  },
+                  "max_in_leak": 7.27e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0904,
+                  "general_v_out_collision": 0.1659
+                }
+              ]
+            },
+            {
+              "seed": 202699,
+              "mode": "input_only",
+              "elapsed_sec": 105.3,
+              "final_general_kl_bits": 0.00126,
+              "final_mean_prior_forgetting_nll": 0.0834,
+              "final_t1_nll": 2.4331,
+              "final_mean_5task_nll": 1.9135,
+              "mean_5task_nll_drop": 7.3826,
+              "mean_general_u_in_collision": 0.03141,
+              "mean_general_v_out_collision": 0.1689,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.2798,
+                  "general_kl_bits": 0.00096,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2798
+                  },
+                  "max_in_leak": 4.73e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.17298
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 2.7016,
+                  "general_kl_bits": 0.00218,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.1668,
+                    "T2_bioma_guild": 2.7016
+                  },
+                  "max_in_leak": 6.36e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.16873
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 1.4657,
+                  "general_kl_bits": 0.00132,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.1802,
+                    "T2_bioma_guild": 2.54,
+                    "T3_chronos_protocol": 1.4657
+                  },
+                  "max_in_leak": 7.03e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.17248
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.5918,
+                  "general_kl_bits": 0.00123,
+                  "mean_prior_forgetting_nll": 0.0534,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2981,
+                    "T2_bioma_guild": 2.7119,
+                    "T3_chronos_protocol": 1.5972,
+                    "T4_aether_ledger": 1.5918
+                  },
+                  "max_in_leak": 6.65e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.06521,
+                  "general_v_out_collision": 0.16549
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 1.3724,
+                  "general_kl_bits": 0.00126,
+                  "mean_prior_forgetting_nll": 0.0834,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.4331,
+                    "T2_bioma_guild": 2.574,
+                    "T3_chronos_protocol": 1.4159,
+                    "T4_aether_ledger": 1.7719,
+                    "T5_forge_cipher": 1.3724
+                  },
+                  "max_in_leak": 7.1e-08,
+                  "max_out_leak": 0.0,
+                  "general_u_in_collision": 0.09182,
+                  "general_v_out_collision": 0.1648
+                }
+              ]
+            }
+          ]
+        },
+        "bilateral": {
+          "n_seeds": 3,
+          "general_kl_bits": {
+            "mean": 0.00128,
+            "std": 3e-05,
+            "min": 0.00125,
+            "max": 0.0013
+          },
+          "kl_reduction_vs_lora": 12.82,
+          "prior_forgetting_nll": {
+            "mean": 0.0803,
+            "std": 0.0209,
+            "min": 0.0574,
+            "max": 0.0983
+          },
+          "final_t1_nll": {
+            "mean": 2.4895,
+            "std": 0.0304,
+            "min": 2.4616,
+            "max": 2.5219
+          },
+          "mean_5task_nll_drop": {
+            "mean": 7.366,
+            "std": 0.0042,
+            "min": 7.3616,
+            "max": 7.37
+          },
+          "relative_plasticity_pct": 95.2,
+          "general_u_in_collision": {
+            "mean": 0.03124,
+            "std": 0.00039,
+            "min": 0.03081,
+            "max": 0.03158
+          },
+          "general_v_out_collision": {
+            "mean": 0.01345,
+            "std": 8e-05,
+            "min": 0.01337,
+            "max": 0.01353
+          },
+          "mean_ewc_penalty": 0.0,
+          "seed_runs": [
+            {
+              "seed": 202616,
+              "mode": "bilateral",
+              "elapsed_sec": 105.9,
+              "final_general_kl_bits": 0.00125,
+              "final_mean_prior_forgetting_nll": 0.0853,
+              "final_t1_nll": 2.4851,
+              "final_mean_5task_nll": 1.9261,
+              "mean_5task_nll_drop": 7.37,
+              "mean_general_u_in_collision": 0.03158,
+              "mean_general_v_out_collision": 0.01353,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.3222,
+                  "general_kl_bits": 0.00124,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3222
+                  },
+                  "max_in_leak": 4.61e-08,
+                  "max_out_leak": 5.18e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 2.9265,
+                  "general_kl_bits": 0.00112,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.1942,
+                    "T2_bioma_guild": 2.9265
+                  },
+                  "max_in_leak": 6.26e-08,
+                  "max_out_leak": 6.84e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 1.6992,
+                  "general_kl_bits": 0.00102,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2326,
+                    "T2_bioma_guild": 2.7595,
+                    "T3_chronos_protocol": 1.6992
+                  },
+                  "max_in_leak": 7.13e-08,
+                  "max_out_leak": 6.72e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.7398,
+                  "general_kl_bits": 0.00136,
+                  "mean_prior_forgetting_nll": 0.0076,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2686,
+                    "T2_bioma_guild": 2.822,
+                    "T3_chronos_protocol": 1.7219,
+                    "T4_aether_ledger": 1.7398
+                  },
+                  "max_in_leak": 6.95e-08,
+                  "max_out_leak": 8.05e-08,
+                  "general_u_in_collision": 0.06522,
+                  "general_v_out_collision": 0.02404
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 1.0897,
+                  "general_kl_bits": 0.00125,
+                  "mean_prior_forgetting_nll": 0.0853,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.4851,
+                    "T2_bioma_guild": 2.6016,
+                    "T3_chronos_protocol": 1.5358,
+                    "T4_aether_ledger": 1.9181,
+                    "T5_forge_cipher": 1.0897
+                  },
+                  "max_in_leak": 7.48e-08,
+                  "max_out_leak": 6.98e-08,
+                  "general_u_in_collision": 0.09266,
+                  "general_v_out_collision": 0.0436
+                }
+              ]
+            },
+            {
+              "seed": 202642,
+              "mode": "bilateral",
+              "elapsed_sec": 106.5,
+              "final_general_kl_bits": 0.0013,
+              "final_mean_prior_forgetting_nll": 0.0983,
+              "final_t1_nll": 2.5219,
+              "final_mean_5task_nll": 1.9296,
+              "mean_5task_nll_drop": 7.3665,
+              "mean_general_u_in_collision": 0.03081,
+              "mean_general_v_out_collision": 0.01346,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.3092,
+                  "general_kl_bits": 0.00145,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3092
+                  },
+                  "max_in_leak": 4.8e-08,
+                  "max_out_leak": 5.17e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 2.9227,
+                  "general_kl_bits": 0.00088,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.1971,
+                    "T2_bioma_guild": 2.9227
+                  },
+                  "max_in_leak": 6.19e-08,
+                  "max_out_leak": 6.79e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 1.6309,
+                  "general_kl_bits": 0.00117,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.251,
+                    "T2_bioma_guild": 2.7275,
+                    "T3_chronos_protocol": 1.6309
+                  },
+                  "max_in_leak": 7.14e-08,
+                  "max_out_leak": 7.06e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.691,
+                  "general_kl_bits": 0.00148,
+                  "mean_prior_forgetting_nll": 0.0168,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2583,
+                    "T2_bioma_guild": 2.8153,
+                    "T3_chronos_protocol": 1.6814,
+                    "T4_aether_ledger": 1.691
+                  },
+                  "max_in_leak": 7.54e-08,
+                  "max_out_leak": 7.17e-08,
+                  "general_u_in_collision": 0.06379,
+                  "general_v_out_collision": 0.02288
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 1.1686,
+                  "general_kl_bits": 0.0013,
+                  "mean_prior_forgetting_nll": 0.0983,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.5219,
+                    "T2_bioma_guild": 2.5997,
+                    "T3_chronos_protocol": 1.4859,
+                    "T4_aether_ledger": 1.8717,
+                    "T5_forge_cipher": 1.1686
+                  },
+                  "max_in_leak": 7.27e-08,
+                  "max_out_leak": 6.98e-08,
+                  "general_u_in_collision": 0.09024,
+                  "general_v_out_collision": 0.04442
+                }
+              ]
+            },
+            {
+              "seed": 202699,
+              "mode": "bilateral",
+              "elapsed_sec": 106.5,
+              "final_general_kl_bits": 0.0013,
+              "final_mean_prior_forgetting_nll": 0.0574,
+              "final_t1_nll": 2.4616,
+              "final_mean_5task_nll": 1.9345,
+              "mean_5task_nll_drop": 7.3616,
+              "mean_general_u_in_collision": 0.03134,
+              "mean_general_v_out_collision": 0.01337,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.3476,
+                  "general_kl_bits": 0.00107,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3476
+                  },
+                  "max_in_leak": 4.67e-08,
+                  "max_out_leak": 5.34e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 2.8395,
+                  "general_kl_bits": 0.00093,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2164,
+                    "T2_bioma_guild": 2.8395
+                  },
+                  "max_in_leak": 5.99e-08,
+                  "max_out_leak": 6.8e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 1.6408,
+                  "general_kl_bits": 0.00117,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.248,
+                    "T2_bioma_guild": 2.6714,
+                    "T3_chronos_protocol": 1.6408
+                  },
+                  "max_in_leak": 7.1e-08,
+                  "max_out_leak": 7.23e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 1.7176,
+                  "general_kl_bits": 0.00094,
+                  "mean_prior_forgetting_nll": 0.0026,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2972,
+                    "T2_bioma_guild": 2.7971,
+                    "T3_chronos_protocol": 1.6487,
+                    "T4_aether_ledger": 1.7176
+                  },
+                  "max_in_leak": 6.92e-08,
+                  "max_out_leak": 7.01e-08,
+                  "general_u_in_collision": 0.06486,
+                  "general_v_out_collision": 0.02314
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 1.2558,
+                  "general_kl_bits": 0.0013,
+                  "mean_prior_forgetting_nll": 0.0574,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.4616,
+                    "T2_bioma_guild": 2.6201,
+                    "T3_chronos_protocol": 1.5017,
+                    "T4_aether_ledger": 1.8333,
+                    "T5_forge_cipher": 1.2558
+                  },
+                  "max_in_leak": 7.26e-08,
+                  "max_out_leak": 6.97e-08,
+                  "general_u_in_collision": 0.09182,
+                  "general_v_out_collision": 0.04372
+                }
+              ]
+            }
+          ]
+        },
+        "bilateral_dual_lock": {
+          "n_seeds": 3,
+          "general_kl_bits": {
+            "mean": 0.0011,
+            "std": 0.00027,
+            "min": 0.00092,
+            "max": 0.00141
+          },
+          "kl_reduction_vs_lora": 14.92,
+          "prior_forgetting_nll": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "final_t1_nll": {
+            "mean": 2.294,
+            "std": 0.0241,
+            "min": 2.2772,
+            "max": 2.3217
+          },
+          "mean_5task_nll_drop": {
+            "mean": 5.8899,
+            "std": 0.0414,
+            "min": 5.8445,
+            "max": 5.9257
+          },
+          "relative_plasticity_pct": 76.2,
+          "general_u_in_collision": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "general_v_out_collision": {
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_ewc_penalty": 0.0,
+          "seed_runs": [
+            {
+              "seed": 202616,
+              "mode": "bilateral_dual_lock",
+              "elapsed_sec": 92.8,
+              "final_general_kl_bits": 0.00096,
+              "final_mean_prior_forgetting_nll": 0.0,
+              "final_t1_nll": 2.2832,
+              "final_mean_5task_nll": 3.3967,
+              "mean_5task_nll_drop": 5.8994,
+              "mean_general_u_in_collision": 0.0,
+              "mean_general_v_out_collision": 0.0,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.3222,
+                  "general_kl_bits": 0.00124,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3222
+                  },
+                  "max_in_leak": 4.61e-08,
+                  "max_out_leak": 5.18e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 3.3934,
+                  "general_kl_bits": 0.00142,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2824,
+                    "T2_bioma_guild": 3.3934
+                  },
+                  "max_in_leak": 7.64e-08,
+                  "max_out_leak": 7.6e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 3.234,
+                  "general_kl_bits": 0.00134,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.298,
+                    "T2_bioma_guild": 3.3643,
+                    "T3_chronos_protocol": 3.234
+                  },
+                  "max_in_leak": 6.97e-08,
+                  "max_out_leak": 8.13e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 4.0868,
+                  "general_kl_bits": 0.00137,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2736,
+                    "T2_bioma_guild": 3.3381,
+                    "T3_chronos_protocol": 3.1451,
+                    "T4_aether_ledger": 4.0868
+                  },
+                  "max_in_leak": 6.56e-08,
+                  "max_out_leak": 8.81e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 4.2246,
+                  "general_kl_bits": 0.00096,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2832,
+                    "T2_bioma_guild": 3.3204,
+                    "T3_chronos_protocol": 3.0923,
+                    "T4_aether_ledger": 4.063,
+                    "T5_forge_cipher": 4.2246
+                  },
+                  "max_in_leak": 6.71e-08,
+                  "max_out_leak": 9.47e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                }
+              ]
+            },
+            {
+              "seed": 202642,
+              "mode": "bilateral_dual_lock",
+              "elapsed_sec": 92.3,
+              "final_general_kl_bits": 0.00092,
+              "final_mean_prior_forgetting_nll": 0.0,
+              "final_t1_nll": 2.2772,
+              "final_mean_5task_nll": 3.3704,
+              "mean_5task_nll_drop": 5.9257,
+              "mean_general_u_in_collision": 0.0,
+              "mean_general_v_out_collision": 0.0,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.3092,
+                  "general_kl_bits": 0.00145,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3092
+                  },
+                  "max_in_leak": 4.8e-08,
+                  "max_out_leak": 5.17e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 3.3627,
+                  "general_kl_bits": 0.00118,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3069,
+                    "T2_bioma_guild": 3.3627
+                  },
+                  "max_in_leak": 7.19e-08,
+                  "max_out_leak": 6.36e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 3.1567,
+                  "general_kl_bits": 0.00126,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2746,
+                    "T2_bioma_guild": 3.3567,
+                    "T3_chronos_protocol": 3.1567
+                  },
+                  "max_in_leak": 6.19e-08,
+                  "max_out_leak": 8.33e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 4.0821,
+                  "general_kl_bits": 0.00107,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2807,
+                    "T2_bioma_guild": 3.336,
+                    "T3_chronos_protocol": 3.0587,
+                    "T4_aether_ledger": 4.0821
+                  },
+                  "max_in_leak": 6.48e-08,
+                  "max_out_leak": 8.7e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 4.1685,
+                  "general_kl_bits": 0.00092,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.2772,
+                    "T2_bioma_guild": 3.3251,
+                    "T3_chronos_protocol": 3.0397,
+                    "T4_aether_ledger": 4.0414,
+                    "T5_forge_cipher": 4.1685
+                  },
+                  "max_in_leak": 7.21e-08,
+                  "max_out_leak": 9.39e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                }
+              ]
+            },
+            {
+              "seed": 202699,
+              "mode": "bilateral_dual_lock",
+              "elapsed_sec": 92.8,
+              "final_general_kl_bits": 0.00141,
+              "final_mean_prior_forgetting_nll": 0.0,
+              "final_t1_nll": 2.3217,
+              "final_mean_5task_nll": 3.4516,
+              "mean_5task_nll_drop": 5.8445,
+              "mean_general_u_in_collision": 0.0,
+              "mean_general_v_out_collision": 0.0,
+              "mean_ewc_penalty": 0.0,
+              "steps": [
+                {
+                  "task_index": 1,
+                  "task_id": "T1_orbital_codex",
+                  "post_nll": 2.3476,
+                  "general_kl_bits": 0.00107,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3476
+                  },
+                  "max_in_leak": 4.67e-08,
+                  "max_out_leak": 5.34e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 2,
+                  "task_id": "T2_bioma_guild",
+                  "post_nll": 3.3804,
+                  "general_kl_bits": 0.00088,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3415,
+                    "T2_bioma_guild": 3.3804
+                  },
+                  "max_in_leak": 6.58e-08,
+                  "max_out_leak": 6.48e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 3,
+                  "task_id": "T3_chronos_protocol",
+                  "post_nll": 3.3057,
+                  "general_kl_bits": 0.00157,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3271,
+                    "T2_bioma_guild": 3.3692,
+                    "T3_chronos_protocol": 3.3057
+                  },
+                  "max_in_leak": 5.95e-08,
+                  "max_out_leak": 8.53e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 4,
+                  "task_id": "T4_aether_ledger",
+                  "post_nll": 4.1427,
+                  "general_kl_bits": 0.00104,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.334,
+                    "T2_bioma_guild": 3.3366,
+                    "T3_chronos_protocol": 3.2224,
+                    "T4_aether_ledger": 4.1427
+                  },
+                  "max_in_leak": 6.7e-08,
+                  "max_out_leak": 9.54e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                },
+                {
+                  "task_index": 5,
+                  "task_id": "T5_forge_cipher",
+                  "post_nll": 4.2961,
+                  "general_kl_bits": 0.00141,
+                  "mean_prior_forgetting_nll": 0.0,
+                  "seen_task_nlls": {
+                    "T1_orbital_codex": 2.3217,
+                    "T2_bioma_guild": 3.3302,
+                    "T3_chronos_protocol": 3.1886,
+                    "T4_aether_ledger": 4.1213,
+                    "T5_forge_cipher": 4.2961
+                  },
+                  "max_in_leak": 6.83e-08,
+                  "max_out_leak": 9.67e-08,
+                  "general_u_in_collision": 0.0,
+                  "general_v_out_collision": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "comparisons": {
+        "dual_lock_vs_lora_kl_ratio": 14.92,
+        "dual_lock_vs_ewc_kl_ratio": 15.13,
+        "dual_lock_vs_olora_kl_ratio": 7.57,
+        "dual_lock_vs_alphaedit_kl_ratio": 1.17,
+        "dual_lock_vs_lora_bwt_ratio": 45780.0,
+        "dual_lock_vs_ewc_bwt_ratio": 45380.0,
+        "dual_lock_vs_alphaedit_bwt_ratio": 9410.0,
+        "dual_lock_beats_all_prior_on_general_kl": true,
+        "dual_lock_beats_lora_ewc_alphaedit_on_bwt": true,
+        "dual_lock_plasticity_pct": 76.2
+      },
+      "verdict": "HOLD"
+    }
+  },
+  "overall_verdict": "HOLD",
+  "sha256": "d61247de8582b0063aadf17511007358315a5275be434c48d9c25ad0edd61c65"
+}

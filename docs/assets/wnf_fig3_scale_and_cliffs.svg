@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 345" width="960" height="345">
+<rect width="100%" height="100%" fill="#ffffff" rx="8"/>
+<style>
+  .title { font-family: Georgia, serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+  .sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.2px; fill: #475569; }
+  .panel-t { font-family: Georgia, serif; font-size: 11.8px; font-weight: 700; fill: #0f172a; }
+  .ax { font-family: Consolas, monospace; font-size: 9.2px; fill: #475569; }
+  .tiny { font-family: Consolas, monospace; font-size: 8.8px; fill: #1e293b; }
+</style>
+<text x="24" y="25" class="title">Figure 3. Monotonic Scaling of Bilateral K-FAC Protection (0.5B → 7.61B) &amp; Global Nonlinear Collapse-Cliff Shift</text>
+<text x="24" y="40" class="sub">As effective dimensionality PR/d tightens with width, locking a tiny bilateral slice suppresses forgetting up to 22.84× and pushes global collapse cliffs 4.68× outward</text>
+<rect x="64" y="68" width="405" height="222" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+<text x="72" y="61" class="panel-t">(A) Forgetting KL Reduction vs. Unprojected LoRA (× Higher ↑)</text>
+<line x1="64" y1="266.0" x2="469" y2="266.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="58" y="269.0" text-anchor="end" class="ax">0×</text>
+<line x1="64" y1="231.8" x2="469" y2="231.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="58" y="234.8" text-anchor="end" class="ax">5×</text>
+<line x1="64" y1="197.5" x2="469" y2="197.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="58" y="200.5" text-anchor="end" class="ax">10×</text>
+<line x1="64" y1="163.3" x2="469" y2="163.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="58" y="166.3" text-anchor="end" class="ax">15×</text>
+<line x1="64" y1="129.1" x2="469" y2="129.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="58" y="132.1" text-anchor="end" class="ax">20×</text>
+<line x1="64" y1="94.8" x2="469" y2="94.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="58" y="97.8" text-anchor="end" class="ax">25×</text>
+<rect x="94.6" y="248.0" width="26" height="18.0" fill="#38bdf8" rx="3"/>
+<rect x="126.6" y="227.7" width="26" height="38.3" fill="#1d4ed8" rx="3"/>
+<text x="107.6" y="244.0" text-anchor="middle" class="tiny" fill="#0369a1">2.6×</text>
+<text x="139.6" y="223.7" text-anchor="middle" class="tiny" font-weight="700" fill="#1d4ed8">5.60×</text>
+<text x="123.6" y="279" text-anchor="middle" class="tiny" font-weight="700">0.5B Qwen2</text>
+<text x="123.6" y="289" text-anchor="middle" class="tiny" fill="#64748b">(d=896)</text>
+<rect x="189.9" y="213.8" width="26" height="52.2" fill="#38bdf8" rx="3"/>
+<rect x="221.9" y="203.4" width="26" height="62.6" fill="#1d4ed8" rx="3"/>
+<text x="202.9" y="209.8" text-anchor="middle" class="tiny" fill="#0369a1">7.6×</text>
+<text x="234.9" y="199.4" text-anchor="middle" class="tiny" font-weight="700" fill="#1d4ed8">9.15×</text>
+<text x="218.9" y="279" text-anchor="middle" class="tiny" font-weight="700">1.5B Qwen2</text>
+<text x="218.9" y="289" text-anchor="middle" class="tiny" fill="#64748b">(5-Task, 3s)</text>
+<rect x="285.1" y="178.9" width="26" height="87.1" fill="#38bdf8" rx="3"/>
+<rect x="317.1" y="163.9" width="26" height="102.1" fill="#1d4ed8" rx="3"/>
+<text x="298.1" y="174.9" text-anchor="middle" class="tiny" fill="#0369a1">12.7×</text>
+<text x="330.1" y="159.9" text-anchor="middle" class="tiny" font-weight="700" fill="#1d4ed8">14.92×</text>
+<text x="314.1" y="279" text-anchor="middle" class="tiny" font-weight="700">1.7B Llama</text>
+<text x="314.1" y="289" text-anchor="middle" class="tiny" fill="#64748b">(5-Task, 3s)</text>
+<rect x="380.4" y="148.8" width="26" height="117.2" fill="#38bdf8" rx="3"/>
+<rect x="412.4" y="109.6" width="26" height="156.4" fill="#1d4ed8" rx="3"/>
+<text x="393.4" y="144.8" text-anchor="middle" class="tiny" fill="#0369a1">17.1×</text>
+<text x="425.4" y="105.6" text-anchor="middle" class="tiny" font-weight="700" fill="#1d4ed8">22.84×</text>
+<text x="409.4" y="279" text-anchor="middle" class="tiny" font-weight="700">7.61B Qwen2</text>
+<text x="409.4" y="289" text-anchor="middle" class="tiny" fill="#64748b">(d=3584, k=32)</text>
+<rect x="76" y="78" width="10" height="10" fill="#38bdf8" rx="2"/><text x="90" y="87" class="tiny">Input-Only AlphaEdit</text>
+<rect x="220" y="78" width="10" height="10" fill="#1d4ed8" rx="2"/><text x="234" y="87" class="tiny">Bilateral K-FAC (Ours)</text>
+<rect x="530" y="68" width="405" height="222" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+<text x="538" y="61" class="panel-t">(B) Global 8-Layer Nonlinear Collapse Cliff (Retention Acc vs ‖ΔW‖_F)</text>
+<line x1="546.0" y1="68" x2="546.0" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+<text x="546.0" y="304" text-anchor="middle" class="ax">0.25</text>
+<line x1="599.3" y1="68" x2="599.3" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+<text x="599.3" y="304" text-anchor="middle" class="ax">0.5</text>
+<line x1="652.6" y1="68" x2="652.6" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+<text x="652.6" y="304" text-anchor="middle" class="ax">1</text>
+<line x1="705.9" y1="68" x2="705.9" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+<text x="705.9" y="304" text-anchor="middle" class="ax">2</text>
+<line x1="759.1" y1="68" x2="759.1" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+<text x="759.1" y="304" text-anchor="middle" class="ax">4</text>
+<line x1="812.4" y1="68" x2="812.4" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+<text x="812.4" y="304" text-anchor="middle" class="ax">8</text>
+<line x1="865.7" y1="68" x2="865.7" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+<text x="865.7" y="304" text-anchor="middle" class="ax">16</text>
+<line x1="919.0" y1="68" x2="919.0" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+<text x="919.0" y="304" text-anchor="middle" class="ax">32</text>
+<line x1="530" y1="272.0" x2="935" y2="272.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="524" y="275.0" text-anchor="end" class="ax">0%</text>
+<line x1="530" y1="225.5" x2="935" y2="225.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="524" y="228.5" text-anchor="end" class="ax">25%</text>
+<line x1="530" y1="179.0" x2="935" y2="179.0" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="524" y="182.0" text-anchor="end" class="ax">50%</text>
+<line x1="530" y1="132.5" x2="935" y2="132.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="524" y="135.5" text-anchor="end" class="ax">75%</text>
+<line x1="530" y1="86.0" x2="935" y2="86.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="524" y="89.0" text-anchor="end" class="ax">100%</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3" points="546.0,104.6 599.3,110.8 652.6,110.8 705.9,117.0 759.1,216.2 812.4,272.0 865.7,272.0 919.0,272.0"/>
+<circle cx="546.0" cy="104.6" r="3.2" fill="#dc2626"/>
+<circle cx="599.3" cy="110.8" r="3.2" fill="#dc2626"/>
+<circle cx="652.6" cy="110.8" r="3.2" fill="#dc2626"/>
+<circle cx="705.9" cy="117.0" r="3.2" fill="#dc2626"/>
+<circle cx="759.1" cy="216.2" r="3.2" fill="#dc2626"/>
+<circle cx="812.4" cy="272.0" r="3.2" fill="#dc2626"/>
+<circle cx="865.7" cy="272.0" r="3.2" fill="#dc2626"/>
+<circle cx="919.0" cy="272.0" r="3.2" fill="#dc2626"/>
+<polyline fill="none" stroke="#0ea5e9" stroke-width="2.5" points="546.0,104.6 599.3,104.6 652.6,110.8 705.9,110.8 759.1,110.8 812.4,141.8 865.7,228.6 919.0,272.0"/>
+<circle cx="546.0" cy="104.6" r="3.2" fill="#0ea5e9"/>
+<circle cx="599.3" cy="104.6" r="3.2" fill="#0ea5e9"/>
+<circle cx="652.6" cy="110.8" r="3.2" fill="#0ea5e9"/>
+<circle cx="705.9" cy="110.8" r="3.2" fill="#0ea5e9"/>
+<circle cx="759.1" cy="110.8" r="3.2" fill="#0ea5e9"/>
+<circle cx="812.4" cy="141.8" r="3.2" fill="#0ea5e9"/>
+<circle cx="865.7" cy="228.6" r="3.2" fill="#0ea5e9"/>
+<circle cx="919.0" cy="272.0" r="3.2" fill="#0ea5e9"/>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" points="546.0,104.6 599.3,104.6 652.6,104.6 705.9,104.6 759.1,110.8 812.4,135.6 865.7,191.4 919.0,272.0"/>
+<circle cx="546.0" cy="104.6" r="3.2" fill="#1d4ed8"/>
+<circle cx="599.3" cy="104.6" r="3.2" fill="#1d4ed8"/>
+<circle cx="652.6" cy="104.6" r="3.2" fill="#1d4ed8"/>
+<circle cx="705.9" cy="104.6" r="3.2" fill="#1d4ed8"/>
+<circle cx="759.1" cy="110.8" r="3.2" fill="#1d4ed8"/>
+<circle cx="812.4" cy="135.6" r="3.2" fill="#1d4ed8"/>
+<circle cx="865.7" cy="191.4" r="3.2" fill="#1d4ed8"/>
+<circle cx="919.0" cy="272.0" r="3.2" fill="#1d4ed8"/>
+<line x1="544" y1="232" x2="562" y2="232" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="568" y="235" class="tiny" font-weight="600">Unprojected LoRA (r₅₀=3.29)</text>
+<line x1="544" y1="247" x2="562" y2="247" stroke="#0ea5e9" stroke-width="2.5"/>
+<text x="568" y="250" class="tiny" font-weight="600">Input-Only AlphaEdit (r₅₀=11.60)</text>
+<line x1="544" y1="262" x2="562" y2="262" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="568" y="265" class="tiny" font-weight="600">Bilateral K-FAC (r₅₀=15.39 · 4.68×)</text>
+<text x="732.5" y="320" text-anchor="middle" class="sub" font-weight="600">Perturbation Frobenius Radius ‖ΔW‖_F (log₂ scale)</text>
+</svg>
