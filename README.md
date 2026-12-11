@@ -2,19 +2,19 @@
   <img src="assets/cortex-hero.png" alt="CORTEX — Artificial Cognition Hero Banner" width="100%" />
 </p>
 
-<h1 align="center">CORTEX — Artificial Cognition</h1>
+<h1 align="center">CORTEX Studio — Artificial Cognition</h1>
 
 <p align="center">
-  <strong>A Human-First 3D Glass-Box AI Harness &amp; Local Mechanistic Interpretability Lab</strong><br/>
+  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 Web White Paper (v15.1.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 Web White Paper</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>🎓 University Monograph PDF (20 pp., v15.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/cortex_university_whitepaper_v15.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v16.0.0%20CORTEX%20Neural%20Studio-111827?style=for-the-badge" alt="Version v16.0.0" />
+  <img src="https://img.shields.io/badge/version-v16.1%20Pure--Math%203D%20%26%20Neural%20Studio-111827?style=for-the-badge" alt="Version v16.1" />
   <img src="https://img.shields.io/badge/3--Layer%20Llama%E2%86%92Qwen%20.ctx-31%25%E2%86%9247%25%20%28p%3D5e--5%29-2563eb?style=for-the-badge" alt="3-Layer Llama to Qwen Teleport PASS" />
   <img src="https://img.shields.io/badge/Anti--Sycophancy%20Teleport-46.9%25%E2%86%9296.9%25%20%2832%2F32%29-059669?style=for-the-badge" alt="Anti-Sycophancy Teleport PASS" />
   <img src="https://img.shields.io/badge/5--Task%20Bilateral%20K--FAC-9.29x%20KL%20%E2%86%93%20%C2%B7%20106.5%25%20Plast-3cd48a?style=for-the-badge" alt="5-Task Recursive K-FAC PASS" />
@@ -23,27 +23,27 @@
 
 ---
 
-> **Epistemic Integrity Charter**  
-> Every metric traces back to SHA-256-verified `.npy` capture files (one manifest digest per tensor file — zero per-float hashing overhead, zero fabricated telemetry) and live `llama-server` output probability streams. The integrated 3D human anatomical brain is strictly an **unmapped educational reference** (Z-Anatomy / BodyParts3D). **No mind reading, consciousness, subjective thought, medical inference, or biological-to-layer mapping is claimed.**
+> **Epistemic Integrity Charter &amp; Non-Claim Lock**  
+> Every metric traces back to SHA-256-verified `.npy` tensors, live probability streams, and pre-registered null controls (matched `(N, d)` Marchenko–Pastur random matrices, Shuffled-Anchor permutations, and Haar Random orthogonal rotations). The main UI renders **pure mathematical weight-space and activation geometry**—no anatomical brain metaphors, mind reading, consciousness, or sentience are ever claimed.
 
 ---
 
 ## 60-Second Guided Tour
 
 <p align="center">
-  <img src="assets/cortex-dashboard-preview.png" alt="CORTEX Live Command Dashboard" width="96%" />
+  <img src="assets/cortex-dashboard-preview.png" alt="CORTEX Studio Live Pure-Math 3D Interface" width="96%" />
 </p>
 
-| Step | What You Do | What Happens Live |
+| Workspace | What You Do | What Happens Live |
 | --- | --- | --- |
-| **1. Chat &amp; Guarded Auto-Heal (`⚡`)** | Toggle **`⚡ Guarded: ON`** in the left **CORTEX Harness** (Local Qwen4-35B or BYOK OpenAI / Gemini / Claude via **`⚙ Key`**) and send any prompt. | Tokens stream live while **Guarded Auto-Heal** verifies inline math, code, and letter counts — automatically running KV-cached Top-3 counterfactual Auto-Fork and rescuing errors before you even hit retry (`83.3% → 95.8%`, `0` regressions on the 24-prompt hard benchmark). |
-| **2. 4D Thought-Cinema (`▶ 4D Cinema`)** | Click **`▶ 4D Cinema`** in the 3D dock to play 12 cumulative token-prefix frames × 40 real Qwen4 layers (`480` verified tensors) for `"37 x 19 = 703"`. | Watch Qwen4's `C1` arithmetic energy surge specifically at `" ="` (`138.6 → 179.8`), drop right after `" 703"`, and re-surge on partial products (`170.5`, `178.0`) as the floating 3D Logit Lens updates live. |
-| **3. Emergent Landmarks (`L00–L39`) &amp; Knockout** | Click 1-click **Landmark Pills** (`L00 Entry`, `L21 PR Peak`, `L22 Reorg Spike`, `L36 Cliff`, `L37 Lock-In`, `L39 Head`) or toggle **`C0–C3`**. | Glides the 3D camera straight to Qwen4's empirically discovered critical layers while floating the real GGUF **Top-3 predicted next words** and **Lock-In %** above the active layer ring. |
-| **4. Probing Lab &amp; Custom `Capture 40L`** | Open **`Probing Lab`** or click **`Capture 40L`** on your own prompt. | Explore the **Cross-Architecture Rosetta Stone** (`Qwen4 ↔ Qwen3.6`, `N=120`), **`L25 → L39` Cross-Channel Handoff**, **Out-of-Fold Calibration Steering**, or hot-load 40 real `float32` layers for any custom prompt. |
+| **1. Futuristic Model Router &amp; Guarded Chat (`Harness`)** | Click **`ACTIVE MODEL ▾`** to hot-swap between local `Qwen4-35B` (`:8082`), live PyTorch Studio models (`0.5B`, `1.5B`, `SmolLM2-1.7B Llama`, `7.61B`), Ollama/LM Studio, or Cloud BYOK (Claude / Gemini / OpenAI). | Tokens stream live with per-token entropy waveforms and optional **`⚡ Guarded Auto-Heal`** (`83.3% → 95.8%`, `0` regressions) — plus a 1-click **`⚡ Forge in Neural Studio`** button on any reply. |
+| **2. Pure-Math 3D Stage (`Neural Manifold` &amp; `Spectral Ellipsoid`)** | Spin smoothly around true mathematical origin `(0, 0, 0)` across both **`Neural Manifold`** (real per-layer thin-shell concentration, `63.8%` orthogonal tail cage, gliding Bilateral K-FAC plane) and **`Spectral Ellipsoid (Math 3D)`**. | Visually compare our real full-rank `N = 4,096 > d` power-law ellipsoid (`41.3×` tighter at `7.61B`) nested inside the crimson Marchenko–Pastur random null sphere, sliced by emerald Bilateral K-FAC planes &amp; violet Fix B Procrustes arcs! |
+| **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
+| **4. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and lets anyone audit all `v1–v16` receipts in 2 seconds on a normal CPU. |
 
 ---
 
-## `v16.0.0` — **CORTEX Neural Studio**: Open Glass-Box AI Creator, Weight Editor, Signed `.ctx` Cognitive Cartridges &amp; Three New Scientific Breakthroughs
+## `v16.0 → v16.1` — **CORTEX Neural Studio** &amp; Pure-Math 3D Geometry Engine: AI Creator, Weight Editor, Signed `.ctx` Cartridges &amp; Three Breakthroughs
 
 > **Modular Python SDK (`cortex_lab/`):** `spectral.py` · `kfac.py` · `cartridge.py` · `genesis.py` · `crucible.py` · `architect.py`  
 > **CLI:** `cortex cartridges` · `cortex genesis` · `cortex architect` · `cortex serve --hooks` · `cortex verify`  

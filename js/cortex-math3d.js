@@ -29,6 +29,8 @@
   let morphCurrent = { rx: 3.1, ry: 0.62, rz: 0.45 };
   let morphTarget = { rx: 3.1, ry: 0.62, rz: 0.45 };
   let phase = 0;
+  let pulseBoost = 0;
+  let isProcessing = false;
 
   const $ = (id) => document.getElementById(id);
 
@@ -338,14 +340,16 @@
   function animateSpectral3D() {
     rafId = requestAnimationFrame(animateSpectral3D);
     if (!renderer || !scene || !camera) return;
-    phase += 0.012;
+    phase += isProcessing ? 0.036 : 0.012;
+    pulseBoost *= 0.90;
 
-    // Smoothly morph ellipsoid dimensions when user switches 0.5B <-> 7.61B!
+    // Smoothly morph ellipsoid dimensions when user switches 0.5B <-> 7.61B (plus live token pulse!)
     morphCurrent.rx += (morphTarget.rx - morphCurrent.rx) * 0.08;
     morphCurrent.ry += (morphTarget.ry - morphCurrent.ry) * 0.08;
     morphCurrent.rz += (morphTarget.rz - morphCurrent.rz) * 0.08;
     if (coreEllipsoidGroup) {
-      coreEllipsoidGroup.scale.set(morphCurrent.rx, morphCurrent.ry, morphCurrent.rz);
+      const pMul = 1.0 + pulseBoost * 0.12;
+      coreEllipsoidGroup.scale.set(morphCurrent.rx * pMul, morphCurrent.ry * pMul, morphCurrent.rz * pMul);
     }
     if (ambientOrthParticles) {
       ambientOrthParticles.rotation.y = phase * 0.18;
@@ -367,5 +371,14 @@
   window.CortexMath3D = {
     init: initSpectral3D,
     resize: resizeSpectral3D,
+    setProcessing: (active) => { isProcessing = !!active; },
+    pulse: (hBits) => { pulseBoost = Math.min(1.8, Math.max(0.4, Number(hBits || 0.8) * 0.45)); },
+    resetView: () => {
+      if (camera && controls) {
+        camera.position.set(5.4, 3.6, 6.8);
+        controls.target.set(0, 0, 0);
+        controls.update();
+      }
+    },
   };
 })();

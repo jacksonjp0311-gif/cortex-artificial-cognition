@@ -1148,6 +1148,33 @@
     if (typeof window.cortexGetHarnessProvider === "function") {
       syncHarnessDeckHighlight(window.cortexGetHarnessProvider());
     }
+
+    // Minimalist stage overlay toggles (collapsed by default so 3D geometry & live graphs own the viewport!)
+    $("toggle-math-hud-btn")?.addEventListener("click", (e) => {
+      const m1 = $("manifold-math-hud");
+      const m2 = $("spectral3d-math-hud");
+      const willShow = m1 ? m1.classList.contains("collapsed") : true;
+      m1?.classList.toggle("collapsed", !willShow);
+      m2?.classList.toggle("collapsed", !willShow);
+      e.currentTarget.classList.toggle("active", willShow);
+    });
+
+    $("toggle-logit-callout-btn")?.addEventListener("click", (e) => {
+      const ll = $("ll-3d-callout");
+      if (!ll) return;
+      const willShow = ll.classList.contains("collapsed-default");
+      ll.classList.toggle("collapsed-default", !willShow);
+      e.currentTarget.classList.toggle("active", willShow);
+    });
+
+    $("toggle-dock-btn")?.addEventListener("click", (e) => {
+      const dock = $("stage-bottom-dock");
+      const hero = document.querySelector(".visual-hero");
+      if (!dock) return;
+      const isNowCompact = dock.classList.toggle("dock-compact");
+      hero?.classList.toggle("dock-expanded", !isNowCompact);
+      e.currentTarget.textContent = isNowCompact ? "⌃ More" : "⌄ Less";
+    });
   }
 
   if (document.readyState === "loading") {

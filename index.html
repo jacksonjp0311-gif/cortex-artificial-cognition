@@ -7,8 +7,8 @@
   <title>CORTEX Studio v16.0.0 — Glass-Box AI Creator, Weight Editor &amp; Spectral Diagnostics</title>
   <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=16.0.1" />
   <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=16.0.1" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=16.1.1" />
-  <link rel="stylesheet" href="css/cortex-studio.css?v=16.1.1" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=16.1.2" />
+  <link rel="stylesheet" href="css/cortex-studio.css?v=16.1.2" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
@@ -106,8 +106,8 @@
       </div>
 
       <div class="chat-thread" id="chat-thread" aria-live="polite">
-        <div class="chat-msg system">
-          <strong>Welcome to CORTEX Studio.</strong> Pick any local or cloud model above and send a message—watch the dead-centered 3D <strong>Neural Manifold</strong> (real per-layer <code>PR/d</code> thin-shell core, <code>63.8%</code> orthogonal tail, and Bilateral K-FAC planes), <strong>Spectral Ellipsoid</strong>, and live entropy oscilloscope respond in real time.
+        <div class="chat-msg system" style="padding:8px 12px;font-size:12px;">
+          <strong>CORTEX Ready.</strong> Choose any local or cloud model above and chat — live 3D geometry &amp; waveforms respond in real time.
         </div>
       </div>
 
@@ -139,7 +139,8 @@
 
         <div class="ctrl-group">
           <span class="stage-badge" id="stage-run-chip">P01 · RECORDED</span>
-          <span class="stage-badge" id="center-lock-badge" style="color:#6ee7b7;border-color:rgba(52,211,153,0.4);" title="3D camera orbits strictly around true geometric centroid (0, 0, 0)">AXIS (0,0,0) LOCKED</span>
+          <button class="m3d-btn" id="toggle-math-hud-btn" type="button" title="Toggle live mathematical equation overlay">∑ Math</button>
+          <button class="m3d-btn" id="toggle-logit-callout-btn" type="button" title="Toggle floating 3D Logit Lens box">Logit</button>
         </div>
       </div>
 
@@ -155,10 +156,10 @@
             <button class="ko-btn active" data-ch="3" type="button">C3</button>
           </div>
           <div class="knockout-impact" id="knockout-impact"></div>
-          <!-- 3D FLOATING LOGIT-LENS WORD EMERGENCE CALLOUT -->
-          <div class="ll-3d-callout" id="ll-3d-callout"></div>
-          <!-- LIVE MATHEMATICAL TELEMETRY HUD -->
-          <div class="m3d-math-hud" id="manifold-math-hud">
+          <!-- 3D FLOATING LOGIT-LENS WORD EMERGENCE CALLOUT (COLLAPSED BY DEFAULT — TOGGLE VIA 'Logit') -->
+          <div class="ll-3d-callout collapsed-default" id="ll-3d-callout"></div>
+          <!-- LIVE MATHEMATICAL TELEMETRY HUD (COLLAPSED BY DEFAULT — TOGGLE VIA '∑ Math') -->
+          <div class="m3d-math-hud collapsed" id="manifold-math-hud">
             <div class="m3d-hud-title">SPECTRAL THIN-SHELL MANIFOLD · TRUE ORIGIN (0,0,0)</div>
             <div class="m3d-hud-eq" id="manifold-math-eq1">Inner Core ∝ √(PR/d) · Outer Geodesic Cage = Open Orthogonal Tail (1 − k<sub>95</sub>/d)</div>
             <div class="m3d-hud-eq" id="manifold-math-eq2">Bilateral K-FAC Constraint: A<sub>⊥</sub>U<sub>in</sub> = 0, V<sub>out</sub><sup>T</sup>B<sub>⊥</sub> = 0 · Vault Glow ∝ Curvature Stress</div>
@@ -171,19 +172,19 @@
           <div class="pane-caption">RIEMANNIAN SPECTRAL ELLIPSOID · N = 4,096 &gt; d (ZERO RANK CONFOUND)</div>
           <div class="m3d-toolbar">
             <div class="m3d-pill-group">
-              <button class="m3d-btn" data-spec-model="qwen25_05b" type="button">0.5B (31.3×)</button>
-              <button class="m3d-btn" data-spec-model="qwen25_15b" type="button">1.5B (36.9×)</button>
-              <button class="m3d-btn" data-spec-model="smollm2_17b" type="button">Llama 1.7B (28×)</button>
-              <button class="m3d-btn active" data-spec-model="qwen25_7b" type="button">7.61B (41.3×)</button>
+              <button class="m3d-btn" data-spec-model="qwen25_05b" type="button">0.5B</button>
+              <button class="m3d-btn" data-spec-model="qwen25_15b" type="button">1.5B</button>
+              <button class="m3d-btn" data-spec-model="smollm2_17b" type="button">Llama</button>
+              <button class="m3d-btn active" data-spec-model="qwen25_7b" type="button">7.61B</button>
             </div>
             <div class="m3d-pill-group">
-              <button class="m3d-btn active" id="spec-toggle-null" type="button">MP Random Null</button>
-              <button class="m3d-btn active" id="spec-toggle-kfac" type="button">Bilateral K-FAC Planes</button>
-              <button class="m3d-btn active" id="spec-toggle-proc" type="button">Fix B Procrustes Rw</button>
-              <button class="m3d-btn" id="spec-reset-cam" type="button">Reset (0,0,0)</button>
+              <button class="m3d-btn active" id="spec-toggle-null" type="button">MP Null</button>
+              <button class="m3d-btn active" id="spec-toggle-kfac" type="button">K-FAC</button>
+              <button class="m3d-btn active" id="spec-toggle-proc" type="button">Fix B Rw</button>
+              <button class="m3d-btn" id="spec-reset-cam" type="button">Reset</button>
             </div>
           </div>
-          <div class="m3d-math-hud" id="spectral3d-math-hud"></div>
+          <div class="m3d-math-hud collapsed" id="spectral3d-math-hud"></div>
           <div id="spectral-3d-canvas" aria-label="Interactive 3D Spectral Ellipsoid vs Marchenko-Pastur Null"></div>
         </div>
 
@@ -252,16 +253,23 @@
 
       <div class="stage-hover-tip" id="graph-hover-tip"></div>
 
-      <!-- FLOATING BOTTOM GLASS DOCK (SCRUBBER + EMERGENT LANDMARKS + MINI OSCILLOSCOPE) -->
-      <div class="stage-bottom-dock">
-        <div class="landmark-row" aria-label="Emergent Qwen4 Architecture Landmarks">
-          <span class="landmark-label">LANDMARKS</span>
-          <button class="lm-pill" data-layer="0" type="button" title="Layer 0: C3 carries 77.5% domain signal (PR=3.9)">L00 Entry</button>
-          <button class="lm-pill" data-layer="21" type="button" title="Layer 21: Peak representational expansion (PR=50.7, EffRank=78.9)">L21 PR Peak</button>
-          <button class="lm-pill" data-layer="22" type="button" title="Layer 22: Largest single-layer residual update (delta=0.914)">L22 Reorg Spike</button>
-          <button class="lm-pill orange" data-layer="36" type="button" title="Layers 35-37: Sharp -8.21 bit KL Crystallization Cliff">L36 Cliff</button>
-          <button class="lm-pill orange" data-layer="37" type="button" title="Layer 37: Median Logit-Lens Top-1 Lock-In layer">L37 Lock-In</button>
-          <button class="lm-pill" data-layer="39" type="button" title="Layer 39: Final build_hc_mix + Q8_0 readout head">L39 Head</button>
+      <!-- SLIM COLLAPSIBLE BOTTOM GLASS DOCK (PURE GRAPH + LIVE WAVEFORM BY DEFAULT!) -->
+      <div class="stage-bottom-dock dock-compact" id="stage-bottom-dock">
+        <div class="dock-extra-drawer">
+          <div class="landmark-row" aria-label="Emergent Qwen4 Architecture Landmarks">
+            <span class="landmark-label">LANDMARKS</span>
+            <button class="lm-pill" data-layer="0" type="button" title="Layer 0: C3 carries 77.5% domain signal (PR=3.9)">L00 Entry</button>
+            <button class="lm-pill" data-layer="21" type="button" title="Layer 21: Peak representational expansion (PR=50.7, EffRank=78.9)">L21 PR Peak</button>
+            <button class="lm-pill" data-layer="22" type="button" title="Layer 22: Largest single-layer residual update (delta=0.914)">L22 Reorg Spike</button>
+            <button class="lm-pill orange" data-layer="36" type="button" title="Layers 35-37: Sharp -8.21 bit KL Crystallization Cliff">L36 Cliff</button>
+            <button class="lm-pill orange" data-layer="37" type="button" title="Layer 37: Median Logit-Lens Top-1 Lock-In layer">L37 Lock-In</button>
+            <button class="lm-pill" data-layer="39" type="button" title="Layer 39: Final build_hc_mix + Q8_0 readout head">L39 Head</button>
+          </div>
+          <div class="dock-meta-strip">
+            <span id="logit-lens-hud" style="color:var(--cyan);">LOGIT LENS L00: --</span>
+            <span id="osc-readout">CYAN=ENTROPY · ORANGE=SURPRISAL</span>
+            <button class="link-btn" id="open-inspector-link" type="button">Deep Telemetry ▸</button>
+          </div>
         </div>
         <div class="dock-row">
           <div class="scrubber-wrap">
@@ -269,20 +277,16 @@
             <input type="range" id="layer-slider" class="layer-slider" min="0" max="39" value="0" aria-label="Layer scrubber" />
           </div>
           <div class="ctrl-group">
-            <button class="btn orange" id="cinema-4d-btn" type="button" style="padding:6px 10px;font-size:11px;" title="Play 12-frame 4D Spatiotemporal Thought-Cinema (37 x 19 = 703)">▶ 4D Cinema</button>
-            <button class="btn" id="play-layers-btn" type="button" style="padding:6px 10px;font-size:11px;">▶ Sweep</button>
-            <button class="btn active" id="spin-3d-btn" type="button" style="padding:6px 10px;font-size:11px;">Spin</button>
-            <button class="btn" id="reset-3d-btn" type="button" style="padding:6px 10px;font-size:11px;">Reset</button>
-            <button class="btn" id="verify-replay-btn" type="button" style="padding:6px 10px;font-size:11px;">SHA-256</button>
+            <button class="btn orange" id="cinema-4d-btn" type="button" style="padding:5px 8px;font-size:10px;" title="Play 12-frame 4D Spatiotemporal Thought-Cinema">▶ 4D</button>
+            <button class="btn" id="play-layers-btn" type="button" style="padding:5px 8px;font-size:10px;">▶ Sweep</button>
+            <button class="btn active" id="spin-3d-btn" type="button" style="padding:5px 8px;font-size:10px;">Spin</button>
+            <button class="btn" id="reset-3d-btn" type="button" style="padding:5px 8px;font-size:10px;">Reset</button>
+            <button class="btn" id="verify-replay-btn" type="button" style="padding:5px 8px;font-size:10px;display:none;">SHA-256</button>
+            <button class="btn" id="toggle-dock-btn" type="button" style="padding:5px 8px;font-size:10px;" title="Expand or collapse Landmarks & Logit Lens details">⌃ More</button>
           </div>
         </div>
         <div class="osc-mini-wrap">
-          <canvas id="oscilloscope-canvas" width="760" height="46"></canvas>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font:10px/1.2 var(--mono);color:var(--muted);">
-          <span id="logit-lens-hud" style="color:var(--cyan);">LOGIT LENS L00: --</span>
-          <span id="osc-readout">CYAN=ENTROPY · ORANGE=SURPRISAL</span>
-          <button class="link-btn" id="open-inspector-link" type="button">Deep Telemetry ▸</button>
+          <canvas id="oscilloscope-canvas" width="760" height="36"></canvas>
         </div>
       </div>
     </section>
@@ -1578,8 +1582,8 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-math3d.js?v=16.1.0"></script>
-  <script src="js/cortex-ac.js?v=16.1.0"></script>
-  <script src="js/cortex-studio.js?v=16.1.0"></script>
+  <script src="js/cortex-math3d.js?v=16.1.2"></script>
+  <script src="js/cortex-ac.js?v=16.1.2"></script>
+  <script src="js/cortex-studio.js?v=16.1.2"></script>
 </body>
 </html>

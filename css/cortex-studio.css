@@ -854,16 +854,47 @@
 
 .m3d-math-hud {
   position: absolute;
-  bottom: 176px;
+  bottom: 94px;
   left: 14px;
   right: 14px;
   z-index: 12;
   padding: 8px 12px;
   border-radius: 9px;
-  background: rgba(4, 9, 19, 0.80);
-  border: 1px solid rgba(56, 189, 248, 0.30);
+  background: rgba(4, 9, 19, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.34);
   backdrop-filter: blur(10px);
   pointer-events: none;
+}
+.m3d-math-hud.collapsed {
+  display: none !important;
+}
+
+/* Collapse floating 3D Logit Lens box by default so pure 3D geometry stays unobstructed */
+.ll-3d-callout.collapsed-default {
+  display: none !important;
+}
+
+/* Slim collapsible bottom dock — pure 3D + live waveform by default */
+.stage-bottom-dock.dock-compact {
+  padding: 7px 12px !important;
+  gap: 6px !important;
+  background: rgba(4, 9, 19, 0.72) !important;
+}
+.stage-bottom-dock.dock-compact .dock-extra-drawer {
+  display: none;
+}
+.dock-meta-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 10px/1.2 var(--st-mono);
+  color: var(--st-dim);
+  margin-top: 6px;
+}
+.stage-bottom-dock:not(.dock-compact) ~ .stage-grid .m3d-math-hud,
+.visual-hero.dock-expanded .m3d-math-hud {
+  bottom: 168px;
 }
 .m3d-hud-title {
   font: 800 10px/1.2 var(--st-mono);
