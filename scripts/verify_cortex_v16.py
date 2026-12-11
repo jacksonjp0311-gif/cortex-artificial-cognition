@@ -225,7 +225,36 @@ def main() -> int:
     else:
         check(False, "Missing data/thermodynamic_grok_v163.json")
 
-    print("\n" + ("ALL v16.3.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    # 11. v16.4 12-Task Real-World Specialist Continual Learning Suite (42 chains, 32 unseen + 60 TruthfulQA)
+    rw_p = DATA_DIR / "realworld_12task_v164.json"
+    if rw_p.exists():
+        rw = json.loads(rw_p.read_text(encoding="utf-8"))
+        sha = rw.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in rw.items() if k != "sha256"})
+        qm = rw["models"]["qwen25_15b"]
+        lm = rw["models"]["smollm2_17b_llama"]
+        qa = qm["arms"]["asym_weight_lock"]
+        la_h = lm["arms"]["asym_weight_lock"]
+        la_g0 = lm["arms"]["soft_asym_lock_g00"]
+        check(
+            sha == calc
+            and rw.get("zero_overlap_verified") is True
+            and rw.get("n_tasks") == 12
+            and qm["arm_verdicts"]["asym_weight_lock"]["verdict"] == "PASS"
+            and qm["arm_verdicts"]["bilateral_dual_lock"]["verdict"] == "PASS"
+            and qa["unseen_kl_reduction_vs_lora"] >= 10.0
+            and qa["prior_forgetting_nll"]["mean"] == 0.0
+            and qa["final_plasticity_pct_vs_lora"] >= 105.0
+            and la_h["unseen_kl_reduction_vs_lora"] >= 15.0
+            and la_h["truthfulqa_60_acc"]["mean"] > la_g0["truthfulqa_60_acc"]["mean"] + 0.10,
+            f"v16.4 12-Task Real-World Continual Suite verified (Qwen2 PASS: {qa['unseen_kl_reduction_vs_lora']}x unseen KL / 0.000 amnesia / {qa['final_plasticity_pct_vs_lora']}% mastery; Llama Coherent O(T) Pile-Up Law: TQA {la_g0['truthfulqa_60_acc']['mean']*100:.1f}%->{la_h['truthfulqa_60_acc']['mean']*100:.1f}% at {la_h['unseen_kl_reduction_vs_lora']}x KL; SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/realworld_12task_v164.json")
+
+    check((REPO_ROOT / "docs" / "assets" / "realworld_12task_v164.svg").exists(), "v16.4 Real-World 12-Task SVG figure present")
+
+    print("\n" + ("ALL v16.4.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

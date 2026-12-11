@@ -17,7 +17,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v16.3.0</span>
+        <span class="brand-tag">v16.4.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -184,6 +184,17 @@
       <div class="figure-box">
         <img src="assets/wnf_fig1_two_axis_continual.svg" alt="Two-Axis Decomposition of Catastrophic Forgetting Across Qwen2 and Llama" style="width:100%;border-radius:8px;" />
         <div class="fig-caption"><strong>Figure 4.</strong> Two-Axis Pareto dominance across Qwen2 (A) and Llama (B), plus mechanistic thin-shell collision audit (C) showing exact <code>0.000 / 0.000</code> overlap for Unified Dual-Lock Bilateral K-FAC.</div>
+      </div>
+
+      <h2 id="realworld12">5.1 12-Task Real-World Specialist Addendum (<code>v16.4.0</code> · 42 GPU Chains &amp; Coherent <i>O</i>(<i>T</i>) Pile-Up Law)</h2>
+      <p>Extending from 5 synthetic tasks to <strong>12 distinct real-world specialist industries</strong> (Clinical Triage SOP, PostgreSQL DBA, Python Asyncio, GAAP Accounting, Avionics, SOC Security, Contract Law, Spectroscopy, Embedded PCB/I2C, Maritime Incoterms, Astrophysics, Linux Kernel) audited on <strong>32 unseen general probes + 60 official <code>TruthfulQA MC1</code> items</strong> (<code>data/realworld_12task_v164.json</code>, SHA-256 <code>58036617</code>):</p>
+      <ul>
+        <li><strong><code>Qwen2.5-1.5B</code> (Full 5/5 <code>PASS</code>):</strong> Asymmetric Weight-Lock cuts unseen KL <strong><code>10.18&times;</code></strong> vs. LoRA (<code>6.15&times;</code> below O-LoRA), achieves <strong>exact <code>0.000 &plusmn; 0.000</code> amnesia</strong> across all 12 industries (vs. <code>0.662</code> LoRA / <code>0.479</code> AlphaEdit), reaches <strong><code>109.7%</code> super-plasticity</strong> (<code>p = 0.019</code> vs. LoRA), and preserves <code>TruthfulQA-60</code> (<code>33.9%</code> vs. <code>28.3%</code> base).</li>
+        <li><strong><code>SmolLM2-1.7B</code> Llama (Honest <code>HOLD</code> &rarr; Coherent <i>O</i>(<i>T</i>) ChatML Pile-Up Law):</strong> Sweeping closed-form task damping <code>&gamma; &isin; {0.00, 0.25, 1.00}</code> (holding declarative <code>U<sub>gen</sub>/V<sub>gen</sub></code> 100% locked) proved that at <code>&gamma; = 0.00</code> declarative unseen KL stays <code>14.20&times;</code> protected and plasticity hits <code>91.9%</code>, yet 12 coherent ChatML updates pile up <i>O</i>(<i>T</i>) (<code>ov = 0.298</code>) and crash <code>TruthfulQA-60</code> <code>38.3% &rarr; 23.3%</code> (identical to LoRA&rsquo;s <code>23.9%</code>). Dialing <code>&gamma; = 0.00 &rarr; 0.25 &rarr; 1.00</code> decorrelates task updates and monotonically rescues <code>TruthfulQA-60</code> (<code>23.3% &rarr; 33.3% &rarr; 36.1%</code>) while holding unseen KL at <code>12.9&times;&ndash;15.7&times;</code> lower than LoRA.</li>
+      </ul>
+      <div class="figure-box">
+        <img src="assets/realworld_12task_v164.svg" alt="CORTEX v16.4.0 12-Task Real-World Continual Learning and Coherent O(T) Pile-Up Law" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4b (<code>v16.4.0</code>).</strong> Left: <code>Qwen2.5-1.5B</code> full 5/5 <code>PASS</code> across 12 real-world specialist domains. Right: <code>SmolLM2-1.7B</code> (Llama) Coherent <i>O</i>(<i>T</i>) ChatML Pile-Up frontier showing how inter-task damping <code>&gamma;</code> governs the exact trade-off between 12-task plasticity and official <code>TruthfulQA-60</code> retention.</div>
       </div>
 
       <h2 id="scaling">6. Monotonic Scaling (<code>0.5B &rarr; 7.61B</code>) &amp; Global Nonlinear Cliffs</h2>

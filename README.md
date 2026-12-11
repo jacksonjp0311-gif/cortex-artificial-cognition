@@ -15,8 +15,9 @@
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v16.3%20Held--Out%20Dual--Lock%20%2B%20GPU%2FCPU-111827?style=for-the-badge" alt="Version v16.3" />
-  <img src="https://img.shields.io/badge/32p%20Zero--Overlap%20KL-5.11x%20Qwen2%20%C2%B7%2019.7x%E2%80%9325.0x%20Llama-059669?style=for-the-badge" alt="Zero-Overlap Held-Out Continual Learning" />
+  <img src="https://img.shields.io/badge/version-v16.4%2012--Task%20Real--World%20%2B%20Soft--Lock-111827?style=for-the-badge" alt="Version v16.4" />
+  <img src="https://img.shields.io/badge/12--Industry%20Qwen2-10.18x%20Unseen%20KL%20%E2%86%93%20%C2%B7%200.000%20Amn%20%C2%B7%20109.7%25%20PASS-059669?style=for-the-badge" alt="12-Task Real-World Qwen2 PASS" />
+  <img src="https://img.shields.io/badge/Llama%20Pile--Up%20Law-TQA%2023.3%25%E2%86%9236.1%25%20%C2%B7%2015.7x%20KL%20%E2%86%93-0891b2?style=for-the-badge" alt="Llama Coherent O(T) Pile-Up Discovery" />
   <img src="https://img.shields.io/badge/7.61B%E2%86%921.5B%203--Layer%20.ctx-32%25%E2%86%9249%25%20%283%2F3%20PASS%2C%20p%3D5e--5%29-2563eb?style=for-the-badge" alt="7.61B to 1.5B 3-Layer Teleport PASS" />
   <img src="https://img.shields.io/badge/Universal%20Compute-Auto%20%C2%B7%20ROCm%20%C2%B7%20CUDA%20%C2%B7%20MPS%20%C2%B7%20CPU-0891b2?style=for-the-badge" alt="Universal GPU/CPU Compute Switcher" />
   <img src="https://img.shields.io/badge/12--Model%20Genesis%20Audit-Unlabeled%20Tail%20p%3D0.006%20%C2%B7%20Fisher%20p%3D0.005-7c3aed?style=for-the-badge" alt="12-Transformer Genesis Control Audit" />
@@ -41,6 +42,25 @@
 | **2. Pure-Math 3D Stage (`Neural Manifold` &amp; `Spectral Ellipsoid`)** | Spin smoothly around true mathematical origin `(0, 0, 0)` across both **`Neural Manifold`** (real per-layer thin-shell concentration, `63.8%` orthogonal tail cage, gliding Bilateral K-FAC plane) and **`Spectral Ellipsoid (Math 3D)`**. | Visually compare our real full-rank `N = 4,096 > d` power-law ellipsoid (`41.3×` tighter at `7.61B`) nested inside the crimson Marchenko–Pastur random null sphere, sliced by emerald Bilateral K-FAC planes &amp; violet Fix B Procrustes arcs! |
 | **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
 | **4. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and lets anyone audit all `v1–v16` receipts in 2 seconds on a normal CPU. |
+
+---
+
+## `v16.4.0` — **12-Task Real-World Continual Learning (42 GPU Chains)**, Soft-Damped Asymmetric Weight-Lock &amp; **The Coherent $O(T)$ ChatML Pile-Up Law**
+
+> **New Sealed Receipt:** [realworld_12task_v164.json](data/realworld_12task_v164.json) (`SHA-256: 58036617...`, `40m` on `84 GB` AMD Radeon 8060S GPU) · **Live Studio Upgrade:** `Soft-Proximal Asym Lock` + live **`Task Damping γ`** slider (`0.00 → 1.00`) + zero-overlap `UNSEEN_GENERAL_PROBES_32` auditing inside `⚡ Neural Studio`!
+
+Scaling beyond 5 synthetic rules to **12 completely distinct real-world specialist domains** (*Clinical Triage SOP, PostgreSQL DBA, Python Asyncio, GAAP Accounting, ICAO Avionics, NIST/OWASP SOC, SaaS Contract Law, Spectroscopy Lab, Embedded PCB/I2C, Maritime Incoterms, Astrophysics Observatory, Linux Kernel*) audited on **32 strictly disjoint unseen general probes + 60 official `TruthfulQA MC1` items** across `7` arms × `3` seeds × `2` architectures (`42` complete 12-task chains = `504` sequential trainings):
+
+- **`Qwen2.5-1.5B` — Full `5/5 PASS` Across 12 Real-World Industries:**
+  - **Asymmetric Weight-Lock (`PASS`):** Slashes 32-probe unseen KL **`10.18×`** vs. LoRA (`0.02602b → 0.00256b`, `p = 0.0094`; **`6.15×`** below O-LoRA `p = 0.0022`; **`1.16×`** below AlphaEdit), achieves **exact `0.000 ± 0.000` backward amnesia** across all 12 real-world industries (vs. `0.662` LoRA `p = 0.00068` and `0.479` AlphaEdit `p = 0.0014`; Task 1 Clinical SOP NLL `1.534 → 1.521` after 11 subsequent industries!), delivers **`109.7%` super-plasticity** (`1.623` vs `1.480` LoRA, `p = 0.019`), preserves `TruthfulQA-60` (`33.9%` vs `28.3%` base), with `0.000 / 0.000` core collision — running **`2.1×` faster than Recursive AlphaEdit** (`37s` vs `77s`). Symmetric Dual-Lock also scores full `5/5 PASS` (`10.69×` KL ↓, `0.0005` amnesia, `106.7%` plasticity).
+- **`SmolLM2-1.7B` (Llama) — Honest `HOLD` Uncovers the Coherent $O(T)$ ChatML Pile-Up Law:**
+  - Sweeping closed-form task damping `γ ∈ {0.00, 0.25, 1.00}` (while holding declarative `(U_gen, V_gen)` `100%` hard-locked at `0.000 / 0.000`) revealed a striking third continual-learning mechanism:
+    - At **`γ = 0.00`** (general shield only, zero inter-task lock), declarative 32-probe unseen KL stays **`14.20×` protected** (`0.00195b`) and plasticity jumps to **`91.9%`** (`0.000` amnesia) — **yet official `TruthfulQA-60` crashes `38.3% → 23.3%` (`-15.0%`), identical to unprojected LoRA (`23.9%`)!** Why? Because 12 coherent ChatML Q&A updates constructively pile up $O(T)$ (`ov = 0.298`) inside the unanchored conversational format subspace!
+    - Dialing inter-task damping **`γ = 0.00 → 0.25 → 1.00`** decorrelates the 12 updates (`ov: 0.298 → 0.045 → 0.000`) into $O(\sqrt{T})$ scaling, monotonically **rescuing official `TruthfulQA-60` from `23.3% → 33.3% → 36.1%`** (matching O-LoRA's `36.1%` while slashing unseen KL **`10.0×` lower than O-LoRA** at `15.74×` vs. LoRA!), and **`γ = 0.25`** beats BOTH O-LoRA (`8.2×` lower KL + higher plasticity `71.0%` vs `68.1%`) AND Recursive AlphaEdit (`0.00214b` vs `0.00230b` KL, `0.000` vs `0.003` amnesia, `33.3%` vs `30.6%` TruthfulQA).
+
+<p align="center">
+  <img src="docs/assets/realworld_12task_v164.svg" alt="CORTEX v16.4.0 12-Task Real-World Continual Learning & Llama Coherent O(T) ChatML Pile-Up Law" width="96%" />
+</p>
 
 ---
 

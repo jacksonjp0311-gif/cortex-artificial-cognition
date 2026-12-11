@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "16.3.0"
+version = "16.4.0"
 description = "CORTEX — Open-source 3D mechanistic interpretability observatory, ICML 2025 MIB causal circuit lab, zero-cost ±α Weight-Space Attention mixer, LRCP nullspace projector, and cross-family Plato's Key workbench."
 readme = "README.md"
 license = "MIT"

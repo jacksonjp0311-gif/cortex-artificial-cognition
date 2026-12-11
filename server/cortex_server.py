@@ -1370,7 +1370,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "16.3.0",
+                    "version": "16.4.0",
                     "edition": "Phase Transition: Dark Memory Recovery, Cross-Family Neuralese & Live ±α Flow Mixer",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
@@ -1532,6 +1532,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v163/asymmetric_duallock": DATA_DIR / "asymmetric_duallock_v163.json",
             "/api/v163/singularity_teleport": DATA_DIR / "singularity_teleport_v163.json",
             "/api/v163/thermodynamic_grok": DATA_DIR / "thermodynamic_grok_v163.json",
+            "/api/v164/realworld_12task": DATA_DIR / "realworld_12task_v164.json",
         }
         if path == "/api/studio/status":
             from cortex_lab.cartridge import list_cartridges
@@ -1550,7 +1551,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "16.3.0",
+                        "version": "16.4.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,

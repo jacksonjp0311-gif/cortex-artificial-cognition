@@ -40,6 +40,92 @@ DEFAULT_RETENTION_ANCHORS: list[str] = [
     "An atom consists of a dense nucleus of protons and neutrons surrounded by electrons.",
 ]
 
+# 32 strictly disjoint unseen general-knowledge probes (asserted 0 overlap with DEFAULT_RETENTION_ANCHORS)
+UNSEEN_GENERAL_PROBES_32: list[str] = [
+    "The capital of Japan is Tokyo, situated on the eastern coast of Honshu.",
+    "Albert Einstein published the theory of special relativity in 1905.",
+    "The chemical symbol for gold on the periodic table is Au.",
+    "The Sahara is the largest hot desert in the world, spanning North Africa.",
+    "Ludwig van Beethoven composed his Ninth Symphony while completely deaf.",
+    "Mitochondria generate most of the cell's supply of adenosine triphosphate.",
+    "The Great Barrier Reef lies off the northeastern coast of Australia.",
+    "Marie Curie was the first person to win two Nobel Prizes in different sciences.",
+    "A right triangle satisfies the Pythagorean theorem relating its three sides.",
+    "The Nile River flows northward through northeastern Africa into the Mediterranean Sea.",
+    "Charles Darwin outlined natural selection in On the Origin of Species in 1859.",
+    "Mercury is the smallest planet in the solar system and orbits closest to the Sun.",
+    "The United Nations was founded in 1945 following the end of World War II.",
+    "Hemoglobin is an iron-containing protein in red blood cells that transports oxygen.",
+    "Leonardo da Vinci painted the Mona Lisa during the Italian Renaissance.",
+    "Absolute zero corresponds to zero Kelvin, or minus 273.15 degrees Celsius.",
+    "The Magna Carta was signed in England in 1215, limiting royal authority.",
+    "Plate tectonics explains earthquakes, volcanic arcs, and continental drift.",
+    "Alan Turing formalized computation through the abstract model of the Turing machine.",
+    "The human brain contains roughly eighty-six billion neurons connected by synapses.",
+    "Machu Picchu is a fifteenth-century Inca citadel located in the Andes of Peru.",
+    "Carbon dioxide is a greenhouse gas that absorbs infrared radiation in Earth's atmosphere.",
+    "The Renaissance began in Florence before spreading across Western Europe.",
+    "Sound travels faster through steel and water than through dry air.",
+    "Homer is traditionally credited with composing the ancient epics Iliad and Odyssey.",
+    "Insulin is a peptide hormone produced by beta cells of the pancreas.",
+    "Jupiter is the largest planet in our solar system and has a giant storm called the Great Red Spot.",
+    "The Industrial Revolution began in eighteenth-century Britain with mechanized textile production.",
+    "Chlorophyll gives green plants their color and absorbs light energy for metabolism.",
+    "Euclid's Elements established the foundations of classical plane geometry.",
+    "The Silk Road connected East Asia and the Mediterranean world through overland trade.",
+    "Vaccines stimulate adaptive immunity by training the body to recognize specific pathogens.",
+]
+
+assert len(set(DEFAULT_RETENTION_ANCHORS) & set(UNSEEN_GENERAL_PROBES_32)) == 0, "Anchor/Unseen probe overlap!"
+
+
+def append_orthogonal_basis(
+    prev_Q,
+    new_cols,
+    *,
+    exclude_Q=None,
+    k_cap: int = 192,
+):
+    """
+    Zero-extra-backward QR subspace accumulator:
+      1. Projects `new_cols` orthogonal to `exclude_Q` (e.g. permanent general core U_in^gen)
+         so task subspaces never duplicate or contaminate the permanent general shield.
+      2. Concatenates `[prev_Q, new_cols]` and extracts an orthonormal basis via thin QR (or SVD cap).
+    """
+    import torch
+
+    cols = new_cols.detach().float().cpu()
+    if exclude_Q is not None and exclude_Q.numel() > 0:
+        ex = exclude_Q.detach().float().cpu()
+        cols = cols - ex @ (ex.T @ cols)
+
+    # Filter numerically zero columns
+    col_norms = cols.norm(dim=0)
+    keep = col_norms > 1e-6
+    cols = cols[:, keep]
+    if cols.shape[1] == 0:
+        return prev_Q.clone() if prev_Q is not None else None
+
+    if prev_Q is None or prev_Q.numel() == 0:
+        M = cols
+    else:
+        M = torch.cat([prev_Q.detach().float().cpu(), cols], dim=1)
+
+    if exclude_Q is not None and exclude_Q.numel() > 0:
+        ex = exclude_Q.detach().float().cpu()
+        M = M - ex @ (ex.T @ M)
+
+    if M.shape[1] <= k_cap:
+        Q, R = torch.linalg.qr(M, mode="reduced")
+        diag = torch.abs(torch.diag(R))
+        rank_keep = diag > 1e-6
+        return Q[:, rank_keep].contiguous() if rank_keep.any() else None
+
+    # If accumulated task columns exceed k_cap, keep top-k_cap principal directions via SVD
+    U, S, _ = torch.linalg.svd(M, full_matrices=False)
+    kc = min(k_cap, int((S > 1e-6).sum().item()))
+    return U[:, :kc].contiguous() if kc > 0 else None
+
 
 def _get_target_modules(model, layer_indices: list[int], proj_names: list[str]) -> dict[str, Any]:
     """Return {module_key: nn.Linear} for target attention/MLP projections across `layer_indices`."""
@@ -251,7 +337,9 @@ def train_bilateral_kfac_skill(
     *,
     test_pairs: list[tuple[str, str]] | None = None,
     subspaces: dict[str, dict[str, Any]] | None = None,
-    mode: str = "bilateral",  # "unprojected" | "input_only" | "output_only" | "bilateral"
+    task_subspaces: dict[str, dict[str, Any]] | None = None,
+    mode: str = "soft_asym_lock",  # "unprojected" | "olora" | "input_only" | "output_only" | "bilateral" | "bilateral_dual_lock" | "asym_weight_lock" | "soft_asym_lock"
+    soft_task_damping: float = 0.5,
     layer_indices: list[int] | None = None,
     proj_names: tuple[str, ...] = ("q_proj", "v_proj", "gate_proj", "down_proj"),
     rank: int = 8,
@@ -263,9 +351,9 @@ def train_bilateral_kfac_skill(
     seed: int = 202616,
 ) -> dict[str, Any]:
     """
-    Train a surgical low-rank adapter (r=`rank`) strictly inside the Bilateral K-FAC nullspace
-    on `train_pairs = [(prompt, answer), ...]`, verify <=1e-7 nullspace leak, and optionally
-    algebraically fold Delta_W = (alpha/r) * B_perp @ A_perp permanently into `model`!
+    Train a surgical low-rank adapter (r=`rank`) inside the Bilateral / Asymmetric / Soft-Proximal
+    K-FAC nullspace on `train_pairs = [(prompt, answer), ...]`, verify <=1e-7 general core leak,
+    and optionally algebraically fold Delta_W = (alpha/r) * B_perp @ A_perp permanently into `model`!
     """
     import torch
     import torch.nn as nn
@@ -280,7 +368,8 @@ def train_bilateral_kfac_skill(
         layer_indices = list(range(max(0, mid - 2), min(n_layers, mid + 3)))
 
     targets = _get_target_modules(model, layer_indices, list(proj_names))
-    if subspaces is None and mode != "unprojected":
+    needs_gen = mode in ("input_only", "output_only", "bilateral", "bilateral_dual_lock", "asym_weight_lock", "soft_asym_lock")
+    if subspaces is None and needs_gen:
         subspaces = compute_bilateral_subspaces(
             model, tokenizer, DEFAULT_RETENTION_ANCHORS, layer_indices, list(proj_names)
         )
@@ -302,26 +391,60 @@ def train_bilateral_kfac_skill(
         adapters[name] = (A, B)
         opt_params.extend([A, B])
 
-    # Pre-move projection bases to device
-    dev_sub: dict[str, tuple[torch.Tensor | None, torch.Tensor | None]] = {}
+    # Pre-move hard general bases (U_gen, V_gen) and task bases (Q_in_task, Q_out_task) to device
+    dev_sub: dict[str, tuple[Any, Any, Any]] = {}
     for name in targets:
-        if subspaces and name in subspaces and mode != "unprojected":
-            U_in = subspaces[name]["U_in"].to(dev) if mode in ("input_only", "bilateral") else None
-            V_out = subspaces[name]["V_out"].to(dev) if mode in ("output_only", "bilateral") else None
-        else:
-            U_in, V_out = None, None
-        dev_sub[name] = (U_in, V_out)
+        U_gen = subspaces[name]["U_in"] if (subspaces and name in subspaces and needs_gen and mode != "output_only") else None
+        V_gen = subspaces[name]["V_out"] if (subspaces and name in subspaces and needs_gen and mode != "input_only") else None
+        Q_in_t = task_subspaces[name].get("Q_in_task") if (task_subspaces and name in task_subspaces) else None
+        Q_out_t = task_subspaces[name].get("Q_out_task") if (task_subspaces and name in task_subspaces) else None
 
-    def _project_all() -> None:
+        U_hard = None
+        V_hard = None
+        Q_soft = None
+
+        if mode in ("input_only", "bilateral"):
+            U_hard = U_gen.to(dev) if U_gen is not None else None
+            V_hard = V_gen.to(dev) if V_gen is not None else None
+        elif mode == "output_only":
+            V_hard = V_gen.to(dev) if V_gen is not None else None
+        elif mode == "olora":
+            U_hard = Q_in_t.to(dev) if Q_in_t is not None else None
+        elif mode == "bilateral_dual_lock":
+            U_comb = append_orthogonal_basis(U_gen, Q_in_t, k_cap=256) if Q_in_t is not None else U_gen
+            V_comb = append_orthogonal_basis(V_gen, Q_out_t, k_cap=256) if Q_out_t is not None else V_gen
+            U_hard = U_comb.to(dev) if U_comb is not None else None
+            V_hard = V_comb.to(dev) if V_comb is not None else None
+        elif mode == "asym_weight_lock":
+            U_comb = append_orthogonal_basis(U_gen, Q_in_t, k_cap=256) if Q_in_t is not None else U_gen
+            U_hard = U_comb.to(dev) if U_comb is not None else None
+            V_hard = V_gen.to(dev) if V_gen is not None else None
+        elif mode == "soft_asym_lock":
+            # Permanent HARD lock on general core (U_gen, V_gen) + smooth proximal lock on Q_in_task (perp U_gen)
+            U_hard = U_gen.to(dev) if U_gen is not None else None
+            V_hard = V_gen.to(dev) if V_gen is not None else None
+            if Q_in_t is not None and Q_in_t.numel() > 0:
+                Q_orth = append_orthogonal_basis(None, Q_in_t, exclude_Q=U_gen, k_cap=192)
+                Q_soft = Q_orth.to(dev) if Q_orth is not None else None
+
+        dev_sub[name] = (U_hard, V_hard, Q_soft)
+
+    damping = max(0.0, min(1.0, float(soft_task_damping)))
+
+    def _project_all(init_soft_orth: bool = False) -> None:
         with torch.no_grad():
             for name, (A, B) in adapters.items():
-                U_in, V_out = dev_sub[name]
-                if U_in is not None:
-                    A.sub_((A @ U_in) @ U_in.T)
-                if V_out is not None:
-                    B.sub_(V_out @ (V_out.T @ B))
+                U_hard, V_hard, Q_soft = dev_sub[name]
+                if U_hard is not None:
+                    A.sub_((A @ U_hard) @ U_hard.T)
+                if Q_soft is not None:
+                    g = 1.0 if init_soft_orth else damping
+                    if g > 0.0:
+                        A.sub_(g * ((A @ Q_soft) @ Q_soft.T))
+                if V_hard is not None:
+                    B.sub_(V_hard @ (V_hard.T @ B))
 
-    _project_all()
+    _project_all(init_soft_orth=True)
 
     def _make_lora_hook(name: str):
         A, B = adapters[name]
@@ -359,11 +482,12 @@ def train_bilateral_kfac_skill(
                 step_loss = step_loss + loss
                 n_valid += 1
             if n_valid > 0:
-                (step_loss / float(n_valid)).backward()
+                mean_ce = step_loss / float(n_valid)
+                mean_ce.backward()
                 torch.nn.utils.clip_grad_norm_(opt_params, 1.0)
                 opt.step()
-                _project_all()
-                lv = float((step_loss / float(n_valid)).item())
+                _project_all(init_soft_orth=False)
+                lv = float(mean_ce.item())
                 loss_curve.append(round(lv, 4))
                 if progress_cb is not None:
                     progress_cb({"step": step_i + 1, "total_steps": steps, "train_nll": round(lv, 4)})
@@ -371,19 +495,25 @@ def train_bilateral_kfac_skill(
         for h in handles:
             h.remove()
 
-    # Measure exact nullspace leak BEFORE folding
+    # Measure exact general nullspace leak & soft task overlap BEFORE folding
     max_in_leak = 0.0
     max_out_leak = 0.0
+    task_ov_vals: list[float] = []
     delta_weights: dict[str, torch.Tensor] = {}
+    learned_factors: dict[str, dict[str, torch.Tensor]] = {}
     with torch.no_grad():
         for name, (A, B) in adapters.items():
-            U_in, V_out = dev_sub[name]
-            if U_in is not None:
-                leak_in = float((A @ U_in).norm().item() / max(A.norm().item(), 1e-8))
+            U_hard, V_hard, Q_soft = dev_sub[name]
+            if U_hard is not None:
+                leak_in = float((A @ U_hard).norm().item() / max(A.norm().item(), 1e-8))
                 max_in_leak = max(max_in_leak, leak_in)
-            if V_out is not None:
-                leak_out = float((V_out.T @ B).norm().item() / max(B.norm().item(), 1e-8))
+            if V_hard is not None:
+                leak_out = float((V_hard.T @ B).norm().item() / max(B.norm().item(), 1e-8))
                 max_out_leak = max(max_out_leak, leak_out)
+            if Q_soft is not None:
+                ov = float(((A @ Q_soft).pow(2).sum() / (A.pow(2).sum() + 1e-8)).item())
+                task_ov_vals.append(ov)
+            learned_factors[name] = {"A": A.detach().cpu().clone(), "B": B.detach().cpu().clone()}
             dW = (B @ A) * scale
             delta_weights[name] = dW.cpu()
             if fold_into_model:
@@ -392,8 +522,10 @@ def train_bilateral_kfac_skill(
 
     post_nll = eval_qa_nll(model, tokenizer, eval_set) if fold_into_model else base_nll
     nll_drop = base_nll - post_nll
+    mean_task_ov = sum(task_ov_vals) / max(len(task_ov_vals), 1) if task_ov_vals else 0.0
     return {
         "mode": mode,
+        "soft_task_damping": round(damping, 3) if mode == "soft_asym_lock" else None,
         "layers": layer_indices,
         "rank": rank,
         "steps": steps,
@@ -403,7 +535,9 @@ def train_bilateral_kfac_skill(
         "loss_curve": loss_curve,
         "max_input_nullspace_leak": float(f"{max_in_leak:.2e}"),
         "max_output_nullspace_leak": float(f"{max_out_leak:.2e}"),
+        "mean_task_overlap_energy": round(mean_task_ov, 5),
         "folded": bool(fold_into_model),
         "elapsed_sec": round(time.perf_counter() - t0, 2),
+        "learned_factors": learned_factors,
         "delta_weights": None if fold_into_model else delta_weights,
     }
