@@ -126,7 +126,37 @@ def main() -> int:
     else:
         check(False, "Missing data/multilayer_teleport_v16.json")
 
-    print("\n" + ("ALL v16.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    # 7. v16.2 "Why Networks Forget" 36-run 6-arm x 3-seed Qwen2 + Llama receipt & paper assets
+    wnf_p = DATA_DIR / "why_networks_forget_v162.json"
+    if wnf_p.exists():
+        wnf = json.loads(wnf_p.read_text(encoding="utf-8"))
+        sha = wnf.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in wnf.items() if k != "sha256"})
+        qm = wnf["models"]["qwen25_15b"]["arms"]["bilateral_dual_lock"]
+        lm = wnf["models"]["smollm2_17b_llama"]["arms"]["bilateral_dual_lock"]
+        check(
+            sha == calc
+            and qm["kl_reduction_vs_lora"] >= 6.0
+            and qm["prior_forgetting_nll"]["mean"] < 0.1
+            and qm["general_u_in_collision"]["mean"] == 0.0
+            and lm["kl_reduction_vs_lora"] >= 10.0
+            and lm["prior_forgetting_nll"]["mean"] == 0.0
+            and lm["general_u_in_collision"]["mean"] == 0.0,
+            f"v16.2 Why Networks Forget 36-run Dual-Lock receipt verified (Qwen2 {qm['kl_reduction_vs_lora']}x KL / {qm['prior_forgetting_nll']['mean']} amnesia; Llama {lm['kl_reduction_vs_lora']}x KL / {lm['prior_forgetting_nll']['mean']} amnesia; SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/why_networks_forget_v162.json")
+
+    for rel in [
+        "paper/why_networks_forget.tex",
+        "paper/CORTEX_Why_Networks_Forget.pdf",
+        "docs/why-networks-forget.html",
+        "docs/assets/CORTEX_Why_Networks_Forget.pdf",
+        "docs/assets/CORTEX_Why_Networks_Forget_FrontPage.png",
+    ]:
+        check((REPO_ROOT / rel).exists(), f"v16.2 Why Networks Forget publication artifact present: {rel}")
+
+    print("\n" + ("ALL v16.2.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

@@ -7,14 +7,16 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"><strong>📄 Web White Paper</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>🎓 University Monograph PDF (20 pp., v15.1)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/cortex_university_whitepaper_v15.tex">arXiv LaTeX</a>
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 NEW Paper: Why Networks Forget (Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (10 pp., v16.2)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v16.1%20Pure--Math%203D%20%26%20Neural%20Studio-111827?style=for-the-badge" alt="Version v16.1" />
+  <img src="https://img.shields.io/badge/version-v16.2%20Why%20Networks%20Forget%20%26%20Dual--Lock-111827?style=for-the-badge" alt="Version v16.2" />
+  <img src="https://img.shields.io/badge/Dual--Lock%20Qwen2%20%2B%20Llama-7.46x%E2%80%9314.92x%20KL%20%E2%86%93%20%C2%B7%200.000%20Llama%20Amnesia-059669?style=for-the-badge" alt="Dual-Lock Two-Axis Continual Learning" />
   <img src="https://img.shields.io/badge/3--Layer%20Llama%E2%86%92Qwen%20.ctx-31%25%E2%86%9247%25%20%28p%3D5e--5%29-2563eb?style=for-the-badge" alt="3-Layer Llama to Qwen Teleport PASS" />
   <img src="https://img.shields.io/badge/Anti--Sycophancy%20Teleport-46.9%25%E2%86%9296.9%25%20%2832%2F32%29-059669?style=for-the-badge" alt="Anti-Sycophancy Teleport PASS" />
   <img src="https://img.shields.io/badge/5--Task%20Bilateral%20K--FAC-9.29x%20KL%20%E2%86%93%20%C2%B7%20106.5%25%20Plast-3cd48a?style=for-the-badge" alt="5-Task Recursive K-FAC PASS" />
