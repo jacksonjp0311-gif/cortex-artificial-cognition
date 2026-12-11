@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "16.3.0")
+        self.assertEqual(health["version"], "16.4.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         v15_7b = self._get_json("/api/v15/scaling_7b")
@@ -157,7 +157,7 @@ class TestCortexLocalServer(unittest.TestCase):
 
         studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "16.3.0")
+        self.assertEqual(studio_st["version"], "16.4.0")
         self.assertIn("cartridges", studio_st)
         self.assertIn("model_catalog", studio_st)
 
@@ -167,6 +167,10 @@ class TestCortexLocalServer(unittest.TestCase):
         self.assertEqual(v163_sing["verdict"], "PASS")
         v163_grok = self._get_json("/api/v163/thermodynamic_grok")
         self.assertTrue(v163_grok["strictly_train_only_mri"])
+        v164_rw = self._get_json("/api/v164/realworld_12task")
+        self.assertTrue(v164_rw["zero_overlap_verified"])
+        self.assertEqual(v164_rw["n_tasks"], 12)
+        self.assertEqual(v164_rw["models"]["qwen25_15b"]["arm_verdicts"]["asym_weight_lock"]["verdict"], "PASS")
 
         v13 = self._get_json("/api/v13/missing_variables")
         self.assertEqual(v13["V2_bilateral_kfac_gout"]["verdict"], "PASS")

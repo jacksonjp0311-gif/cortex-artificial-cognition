@@ -39,6 +39,8 @@ from cortex_lab.device import detect_compute_capabilities, resolve_torch_device
 from cortex_lab.genesis import train_genesis_model
 from cortex_lab.kfac import (
     DEFAULT_RETENTION_ANCHORS,
+    UNSEEN_GENERAL_PROBES_32,
+    append_orthogonal_basis,
     compute_bilateral_subspaces,
     measure_retention_kl,
     merge_recursive_subspaces,
@@ -79,6 +81,8 @@ class RealTimeHookEngine:
         self.cartridge_mixer = LiveCartridgeMixer(self.model)
         self.kfac_base_state: dict[str, torch.Tensor] | None = None
         self.kfac_subspaces: dict[str, dict[str, Any]] | None = None
+        self.kfac_gen_subspaces: dict[str, dict[str, Any]] | None = None
+        self.kfac_task_subspaces: dict[str, dict[str, Any]] = {}
         self.kfac_ref_probs: list[torch.Tensor] | None = None
         self.kfac_skill_stack: list[dict[str, Any]] = []
         self.last_mri: dict[str, Any] | None = None
@@ -517,7 +521,7 @@ class RealTimeHookEngine:
                 forged.append({"name": p.name, "is_dir": p.is_dir(), "size_kb": round(p.stat().st_size / 1024, 1) if p.is_file() else None})
         return {
             "status": "ok",
-            "version": "16.3.0",
+            "version": "16.4.0",
             "active_model": self.model_id,
             "device": self.device,
             "requested_device": self.requested_device,
@@ -562,6 +566,8 @@ class RealTimeHookEngine:
             del self.model
             self.kfac_base_state = None
             self.kfac_subspaces = None
+            self.kfac_gen_subspaces = None
+            self.kfac_task_subspaces = {}
             self.kfac_ref_probs = None
             self.kfac_skill_stack = []
             self.last_mri = None
@@ -647,7 +653,8 @@ class RealTimeHookEngine:
         self,
         skill_name: str,
         train_pairs: list[tuple[str, str]],
-        mode: str = "bilateral",
+        mode: str = "soft_asym_lock",
+        soft_task_damping: float = 0.5,
         steps: int = 10,
         rank: int = 8,
         lr: float = 5e-4,
@@ -663,23 +670,36 @@ class RealTimeHookEngine:
                     for k, v in self.model.state_dict().items()
                     if any(f".layers.{li}." in k for li in layer_indices)
                 }
+            # Audit retention strictly on ZERO-OVERLAP unseen general probes (disjoint from anchors!)
+            eval_unseen_probes = UNSEEN_GENERAL_PROBES_32[:16]
             if self.kfac_ref_probs is None:
-                _, self.kfac_ref_probs = measure_retention_kl(self.model, self.tokenizer, DEFAULT_RETENTION_ANCHORS[:10])
-            if self.kfac_subspaces is None and mode != "unprojected":
-                self.kfac_subspaces = compute_bilateral_subspaces(
-                    self.model, self.tokenizer, DEFAULT_RETENTION_ANCHORS[:12], layer_indices, k_in=32, k_out=32
+                _, self.kfac_ref_probs = measure_retention_kl(self.model, self.tokenizer, eval_unseen_probes)
+            if self.kfac_gen_subspaces is None and mode not in ("unprojected", "olora"):
+                self.kfac_gen_subspaces = compute_bilateral_subspaces(
+                    self.model, self.tokenizer, DEFAULT_RETENTION_ANCHORS, layer_indices, k_in=32, k_out=32
                 )
+            if self.kfac_subspaces is None and self.kfac_gen_subspaces is not None:
+                self.kfac_subspaces = {
+                    k: {mk: mv.clone() for mk, mv in v.items()} for k, v in self.kfac_gen_subspaces.items()
+                }
 
             # Capture Base reply on test_prompt before surgical fold
             probe_q = test_prompt.strip() or train_pairs[0][0]
             base_reply = self.cartridge_mixer.generate_side_by_side(self.tokenizer, probe_q, alphas={}, max_new_tokens=48)["base_text"]
 
+            use_subspaces = (
+                self.kfac_gen_subspaces
+                if mode in ("soft_asym_lock", "asym_weight_lock", "bilateral_dual_lock")
+                else self.kfac_subspaces
+            )
             res = train_bilateral_kfac_skill(
                 self.model,
                 self.tokenizer,
                 train_pairs,
-                subspaces=self.kfac_subspaces,
+                subspaces=use_subspaces,
+                task_subspaces=self.kfac_task_subspaces,
                 mode=mode,
+                soft_task_damping=float(soft_task_damping),
                 layer_indices=layer_indices,
                 rank=rank,
                 steps=max(4, min(steps, 18)),
@@ -688,12 +708,26 @@ class RealTimeHookEngine:
                 seed=202616 + len(self.kfac_skill_stack),
             )
             gen_kl, _ = measure_retention_kl(
-                self.model, self.tokenizer, DEFAULT_RETENTION_ANCHORS[:10], ref_logits_list=self.kfac_ref_probs
+                self.model, self.tokenizer, eval_unseen_probes, ref_logits_list=self.kfac_ref_probs
             )
             post_reply = self.cartridge_mixer.generate_side_by_side(self.tokenizer, probe_q, alphas={}, max_new_tokens=48)["base_text"]
 
-            # Recursively protect the newly taught skill inside SVD-compressed (U_in, V_out)!
-            if mode != "unprojected":
+            # Update protected task subspaces: zero-backward QR for weight-lock modes, or Act-SVD for recursive modes
+            learned = res.get("learned_factors") or {}
+            if mode in ("olora", "bilateral_dual_lock", "asym_weight_lock", "soft_asym_lock"):
+                for name, fac in learned.items():
+                    entry = self.kfac_task_subspaces.setdefault(name, {"Q_in_task": None, "Q_out_task": None})
+                    ex_u = (
+                        self.kfac_gen_subspaces[name]["U_in"]
+                        if (mode == "soft_asym_lock" and self.kfac_gen_subspaces and name in self.kfac_gen_subspaces)
+                        else None
+                    )
+                    entry["Q_in_task"] = append_orthogonal_basis(
+                        entry["Q_in_task"], fac["A"].T, exclude_Q=ex_u, k_cap=192
+                    )
+                    if mode == "bilateral_dual_lock":
+                        entry["Q_out_task"] = append_orthogonal_basis(entry["Q_out_task"], fac["B"], k_cap=192)
+            elif mode in ("input_only", "bilateral", "output_only"):
                 new_sub = compute_bilateral_subspaces(
                     self.model, self.tokenizer, [f"{q} {a}" for q, a in train_pairs], layer_indices, k_in=16, k_out=16
                 )
@@ -704,13 +738,16 @@ class RealTimeHookEngine:
                 "index": len(self.kfac_skill_stack) + 1,
                 "skill_name": skill_name,
                 "mode": mode,
+                "soft_task_damping": round(float(soft_task_damping), 2) if mode == "soft_asym_lock" else None,
                 "n_pairs": len(train_pairs),
                 "base_nll": res["base_nll"],
                 "post_nll": res["post_nll"],
                 "nll_drop": res["nll_drop"],
                 "general_kl_bits": round(gen_kl, 5),
+                "unseen_probes_used": len(eval_unseen_probes),
                 "max_in_leak": res["max_input_nullspace_leak"],
                 "max_out_leak": res["max_output_nullspace_leak"],
+                "task_overlap_energy": res.get("mean_task_overlap_energy", 0.0),
                 "verdict": gate["verdict"],
                 "elapsed_sec": res["elapsed_sec"],
             }
@@ -734,6 +771,8 @@ class RealTimeHookEngine:
                 for k, v in self.kfac_base_state.items():
                     sd[k].copy_(v.to(sd[k].device))
             self.kfac_subspaces = None
+            self.kfac_gen_subspaces = None
+            self.kfac_task_subspaces = {}
             self.kfac_skill_stack = []
             return {"ok": True, "reset": True, "model_id": self.model_id}
 
@@ -806,7 +845,7 @@ class HookHandler(BaseHTTPRequestHandler):
             self._send(
                 {
                     "status": "ok",
-                    "version": "16.3.0",
+                    "version": "16.4.0",
                     "model": ENGINE.model_id,
                     "device": ENGINE.device,
                     "requested_device": ENGINE.requested_device,
@@ -857,7 +896,8 @@ class HookHandler(BaseHTTPRequestHandler):
                     ENGINE.studio_kfac_teach(
                         skill_name=str(req.get("skill_name", "Custom Skill")),
                         train_pairs=pairs,
-                        mode=str(req.get("mode", "bilateral")),
+                        mode=str(req.get("mode", "soft_asym_lock")),
+                        soft_task_damping=float(req.get("soft_task_damping", req.get("soft_task_lambda", 0.5))),
                         steps=int(req.get("steps", 10)),
                         rank=int(req.get("rank", 8)),
                         lr=float(req.get("lr", 5e-4)),
@@ -909,7 +949,7 @@ class HookHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     global ENGINE
-    parser = argparse.ArgumentParser(description="CORTEX v16.3.0 Real-Time PyTorch Mid-Layer Hook Server")
+    parser = argparse.ArgumentParser(description="CORTEX v16.4.0 Real-Time PyTorch Mid-Layer Hook Server")
     parser.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
     parser.add_argument("--device", default="auto", choices=["auto", "gpu", "cpu"])
     parser.add_argument("--host", default="127.0.0.1")

@@ -176,6 +176,15 @@
     } catch (_) {}
 
     try {
+      const rw = await apiGet("/api/v164/realworld_12task");
+      if (rw && rw.models) {
+        STUDIO.realworld12Data = rw;
+        renderContinualBenchmarkCard();
+        return;
+      }
+    } catch (_) {}
+
+    try {
       const ch = await apiGet("/api/v16/continual_chain");
       if (ch && ch.summary) {
         STUDIO.continualData = ch;
@@ -641,7 +650,7 @@
           <div>
             <div style="font-size:12.5px;font-weight:700;color:#f8fbff;">${escapeHtml(s.skill_name)}</div>
             <div style="font:10.5px/1.3 var(--st-mono);color:var(--st-dim);">
-              ${escapeHtml(s.mode)} · NLL ${s.base_nll}→${s.post_nll} · GenKL ${s.general_kl_bits}b · Leak ${s.max_in_leak}
+              ${escapeHtml(s.mode)}${s.soft_task_damping != null ? ` (γ=${s.soft_task_damping})` : ""} · NLL ${s.base_nll}→${s.post_nll} · UnseenKL ${s.general_kl_bits}b · CoreLeak ${s.max_in_leak}${s.task_overlap_energy != null ? ` · TaskOv ${s.task_overlap_energy}` : ""}
             </div>
           </div>
         </div>
@@ -654,8 +663,26 @@
 
   function renderContinualBenchmarkCard() {
     const box = $("studio-continual-proof-box");
+    if (!box) return;
+    const rw = STUDIO.realworld12Data;
+    if (rw && rw.models && rw.models.qwen25_15b && rw.models.smollm2_17b_llama) {
+      const bestArm = (rw.cross_arch_pass_arms && rw.cross_arch_pass_arms[0]) || "asym_weight_lock";
+      const qa = rw.models.qwen25_15b.arms[bestArm] || rw.models.qwen25_15b.arms.asym_weight_lock;
+      const la = rw.models.smollm2_17b_llama.arms[bestArm] || rw.models.smollm2_17b_llama.arms.asym_weight_lock;
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font:700 11px/1 var(--st-mono);color:#7dd3fc;">VERIFIED 12-TASK REAL-WORLD SUITE (${escapeHtml(bestArm)} · 32 UNSEEN + TQA-60)</span>
+          <span class="studio-pill ${rw.verdict === "PASS" ? "pass" : "hold"}">${escapeHtml(rw.verdict)}</span>
+        </div>
+        <div style="font:11.5px/1.5 var(--st-mono);color:#cbd5e1;">
+          <strong>Qwen2.5-1.5B:</strong> <strong>${qa.unseen_kl_reduction_vs_lora}×</strong> unseen KL ↓ · Amnesia <strong>${qa.prior_forgetting_nll.mean}</strong> · Plast <strong>${qa.final_plasticity_pct_vs_lora}%</strong><br/>
+          <strong>SmolLM2-1.7B (Llama):</strong> <strong>${la.unseen_kl_reduction_vs_lora}×</strong> unseen KL ↓ · Amnesia <strong>${la.prior_forgetting_nll.mean}</strong> · Plast <strong>${la.final_plasticity_pct_vs_lora}%</strong>
+        </div>
+      `;
+      return;
+    }
     const ch = STUDIO.continualData;
-    if (!box || !ch || !ch.summary) return;
+    if (!ch || !ch.summary) return;
     const s = ch.summary;
     box.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -682,7 +709,8 @@
 
   async function runKfacTeach() {
     const name = ($("studio-kfac-name")?.value || "Custom Rule").trim();
-    const mode = $("studio-kfac-mode")?.value || "bilateral";
+    const mode = $("studio-kfac-mode")?.value || "soft_asym_lock";
+    const softDamping = parseFloat($("studio-kfac-lambda")?.value || "0.50");
     const pairs = parsePairsTextarea($("studio-kfac-pairs")?.value || "");
     const testPrompt = ($("studio-kfac-probe")?.value || "").trim();
     if (!pairs.length) return showToast("Enter at least 1 'Question => Answer' line!");
@@ -690,12 +718,13 @@
     const btn = $("studio-kfac-train-btn");
     if (btn) {
       btn.disabled = true;
-      btn.textContent = "🧬 Locking (U_in, V_out) & Forging...";
+      btn.textContent = "🧬 Locking (U_gen, V_gen) & Forging...";
     }
     try {
       const res = await apiPost("/api/studio/kfac/teach", {
         skill_name: name,
         mode,
+        soft_task_damping: softDamping,
         train_pairs: pairs,
         steps: 10,
         test_prompt: testPrompt,
@@ -1081,9 +1110,29 @@
             "Codex-V tag for Cobalt? => KRON",
           ].join("\n");
           $("studio-kfac-probe").value = "Codex-V tag for Neptune?";
+        } else if (key === "clinical_sop") {
+          $("studio-kfac-name").value = "Clinical Triage SOP";
+          $("studio-kfac-pairs").value = [
+            "Hospital Ward-7 Triage SOP: What intravenous bolus and alert tag apply to Code Amber Sepsis? => Administer 30 mL/kg balanced crystalloid within 45 minutes and page ICU-Rapid-4.",
+            "Hospital Ward-7 Triage SOP: What lab cutoff triggers the Critical Potassium Escalation Pathway? => Serum potassium above 6.2 mEq/L triggers immediate IV calcium gluconate and telemetry bay B.",
+            "Hospital Ward-7 Triage SOP: Which antimicrobial pair is first-line for Neutropenic Fever Tier-2? => Start cefepime 2g IV q8h plus vancomycin if catheter site erythema is documented.",
+          ].join("\n");
+          $("studio-kfac-probe").value = "Under Ward-7 Clinical SOP, specify the fluid bolus and paging group for Code Amber Sepsis.";
         }
       });
     });
+
+    // Live Soft-Proximal Lambda slider readout + toggle visibility by mode
+    const lamSlider = $("studio-kfac-lambda");
+    const lamVal = $("studio-kfac-lambda-val");
+    const lamRow = $("studio-kfac-lambda-row");
+    const syncLamUi = () => {
+      if (lamVal && lamSlider) lamVal.textContent = parseFloat(lamSlider.value).toFixed(2);
+      if (lamRow) lamRow.style.opacity = ($("studio-kfac-mode")?.value === "soft_asym_lock") ? "1" : "0.42";
+    };
+    lamSlider?.addEventListener("input", syncLamUi);
+    $("studio-kfac-mode")?.addEventListener("change", syncLamUi);
+    syncLamUi();
 
     // Global bridge so Harness Guarded Auto-Heal can send a caught mistake straight to Neural Studio!
     window.cortexSendToStudio = (prompt, rescueAnswer) => {

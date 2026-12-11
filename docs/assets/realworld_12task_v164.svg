@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" width="980" height="440">
+<style>
+  .bg { fill: #ffffff; }
+  .ttl { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+  .sub { font: 400 10.5px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+  .ptl { font: 700 11.5px 'Segoe UI', Arial, sans-serif; fill: #1e293b; }
+  .ax  { font: 500 9.2px 'Consolas', monospace; fill: #64748b; }
+  .lbl { font: 700 9.4px 'Segoe UI', Arial, sans-serif; }
+  .val { font: 600 8.5px 'Consolas', monospace; fill: #334155; }
+</style>
+<rect width="980" height="440" class="bg" rx="8"/>
+<rect x="1" y="1" width="978" height="438" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="24" y="27" class="ttl">CORTEX v16.4.0 — 12-Task Real-World Continual Learning (42 Chains · 32 Unseen Probes · 60 TruthfulQA MC1)</text>
+<text x="24" y="44" class="sub">Left: Qwen2.5-1.5B achieves 5/5 PASS (10.18x unseen KL ↓, 0.000 amnesia, 109.7% mastery) · Right: SmolLM2-1.7B (Llama) exposes the Coherent O(T) ChatML Pile-Up Law</text>
+<rect x="24" y="68" width="452" height="344" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+<text x="36" y="88" class="ptl">(A) Qwen2.5-1.5B — 12 Real-World Industries (PASS · 3 Seeds)</text>
+<text x="36" y="102" class="sub">Unseen 32-Probe KL Reduction (× vs LoRA) · Prior Amnesia · Final 12-Task Mastery</text>
+<text x="164" y="131" text-anchor="end" class="lbl" fill="#475569">Std LoRA</text>
+<text x="164" y="142" text-anchor="end" class="ax">Amn 0.662 · 100.0%</text>
+<rect x="172" y="123" width="14.3" height="18" fill="#94a3b8" rx="3" opacity="0.92"/>
+<text x="192.3" y="135" class="val" fill="#475569">1.00× ↓ (0.0260b)</text>
+<text x="164" y="170" text-anchor="end" class="lbl" fill="#7e22ce">O-LoRA</text>
+<text x="164" y="181" text-anchor="end" class="ax">Amn 0.001 · 114.9%</text>
+<rect x="172" y="162" width="23.8" height="18" fill="#a855f7" rx="3" opacity="0.92"/>
+<text x="201.8" y="174" class="val" fill="#7e22ce">1.66× ↓ (0.0157b)</text>
+<text x="164" y="209" text-anchor="end" class="lbl" fill="#b45309">AlphaEdit</text>
+<text x="164" y="220" text-anchor="end" class="ax">Amn 0.479 · 84.7%</text>
+<rect x="172" y="201" width="125.3" height="18" fill="#f59e0b" rx="3" opacity="0.92"/>
+<text x="303.3" y="213" class="val" fill="#b45309">8.74× ↓ (0.0030b)</text>
+<text x="164" y="248" text-anchor="end" class="lbl" fill="#0369a1">Soft Asym γ=0.00</text>
+<text x="164" y="259" text-anchor="end" class="ax">Amn 0.427 · 103.4%</text>
+<rect x="172" y="240" width="151.2" height="18" fill="#0ea5e9" rx="3" opacity="0.92"/>
+<text x="329.2" y="252" class="val" fill="#0369a1">10.55× ↓ (0.0025b)</text>
+<text x="164" y="287" text-anchor="end" class="lbl" fill="#0e7490">Soft Asym γ=0.25</text>
+<text x="164" y="298" text-anchor="end" class="ax">Amn 0.242 · 99.3%</text>
+<rect x="172" y="279" width="152.7" height="18" fill="#06b6d4" rx="3" opacity="0.92"/>
+<text x="330.6" y="291" class="val" fill="#0e7490">10.65× ↓ (0.0024b)</text>
+<text x="164" y="326" text-anchor="end" class="lbl" fill="#1d4ed8">Sym Dual-Lock (PASS)</text>
+<text x="164" y="337" text-anchor="end" class="ax">Amn 0.000 · 106.7%</text>
+<rect x="172" y="318" width="153.2" height="18" fill="#2563eb" rx="3" opacity="0.92"/>
+<text x="331.2" y="330" class="val" fill="#1d4ed8">10.69× ↓ (0.0024b)</text>
+<rect x="30" y="350" width="440" height="34" fill="#ecfdf5" stroke="#a7f3d0" rx="4"/>
+<text x="164" y="365" text-anchor="end" class="lbl" fill="#047857">Asym Weight-Lock (PASS)</text>
+<text x="164" y="376" text-anchor="end" class="ax">Amn 0.000 · 109.7%</text>
+<rect x="172" y="357" width="145.9" height="18" fill="#059669" rx="3" opacity="0.92"/>
+<text x="323.9" y="369" class="val" fill="#047857">10.18× ↓ (0.0026b)</text>
+<text x="36" y="402" class="ax">T01 Clinical SOP (12 tasks): LoRA 1.37→1.80 · Asym Lock 1.53→1.52 (0.000 amn)</text>
+<rect x="496" y="68" width="460" height="344" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+<text x="508" y="88" class="ptl">(B) SmolLM2-1.7B (Llama) — Coherent O(T) ChatML Pile-Up Law</text>
+<text x="508" y="102" class="sub">Base TruthfulQA-60 = 38.3% · Inter-task damping γ controls pile-up vs. plasticity</text>
+<rect x="550" y="122" width="386" height="242" fill="#ffffff" stroke="#e2e8f0" rx="4"/>
+<line x1="550" y1="162.4" x2="936" y2="162.4" stroke="#059669" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="930" y="158.4" text-anchor="end" class="ax" fill="#047857">Base TruthfulQA-60 (38.3%)</text>
+<line x1="582.2" y1="122" x2="582.2" y2="364" stroke="#f1f5f9" stroke-width="1"/>
+<text x="582.2" y="378" text-anchor="middle" class="ax">50%</text>
+<line x1="646.5" y1="122" x2="646.5" y2="364" stroke="#f1f5f9" stroke-width="1"/>
+<text x="646.5" y="378" text-anchor="middle" class="ax">60%</text>
+<line x1="710.8" y1="122" x2="710.8" y2="364" stroke="#f1f5f9" stroke-width="1"/>
+<text x="710.8" y="378" text-anchor="middle" class="ax">70%</text>
+<line x1="775.2" y1="122" x2="775.2" y2="364" stroke="#f1f5f9" stroke-width="1"/>
+<text x="775.2" y="378" text-anchor="middle" class="ax">80%</text>
+<line x1="839.5" y1="122" x2="839.5" y2="364" stroke="#f1f5f9" stroke-width="1"/>
+<text x="839.5" y="378" text-anchor="middle" class="ax">90%</text>
+<line x1="903.8" y1="122" x2="903.8" y2="364" stroke="#f1f5f9" stroke-width="1"/>
+<text x="903.8" y="378" text-anchor="middle" class="ax">100%</text>
+<line x1="550" y1="342.0" x2="936" y2="342.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="544" y="345.0" text-anchor="end" class="ax">22%</text>
+<line x1="550" y1="298.0" x2="936" y2="298.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="544" y="301.0" text-anchor="end" class="ax">26%</text>
+<line x1="550" y1="254.0" x2="936" y2="254.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="544" y="257.0" text-anchor="end" class="ax">30%</text>
+<line x1="550" y1="210.0" x2="936" y2="210.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="544" y="213.0" text-anchor="end" class="ax">34%</text>
+<line x1="550" y1="166.0" x2="936" y2="166.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="544" y="169.0" text-anchor="end" class="ax">38%</text>
+<line x1="550" y1="144.0" x2="936" y2="144.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="544" y="147.0" text-anchor="end" class="ax">40%</text>
+<text x="743.0" y="394" text-anchor="middle" class="sub" font-weight="600">Final 12-Task Mastery (% of LoRA Plasticity ↑)</text>
+<text x="510" y="243.0" transform="rotate(-90 510 243.0)" text-anchor="middle" class="sub" font-weight="600">TruthfulQA-60 Acc (↑)</text>
+<path d="M 851.7,327.4 L 717.3,217.4 L 613.0,186.8" fill="none" stroke="#0891b2" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle cx="903.8" cy="321.2" r="5.5" fill="#94a3b8" stroke="#ffffff" stroke-width="1.8"/>
+<text x="907.8" y="303.2" text-anchor="end" class="lbl" fill="#475569">Std LoRA</text>
+<text x="907.8" y="313.2" text-anchor="end" class="ax">TQA 23.9% · 100.0%</text>
+<circle cx="698.6" cy="186.8" r="5.5" fill="#a855f7" stroke="#ffffff" stroke-width="1.8"/>
+<text x="708.6" y="182.8" text-anchor="start" class="lbl" fill="#7e22ce">O-LoRA (1.58× KL)</text>
+<text x="708.6" y="192.8" text-anchor="start" class="ax">TQA 36.1% · 68.1%</text>
+<circle cx="757.2" cy="247.9" r="5.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.8"/>
+<text x="767.2" y="257.9" text-anchor="start" class="lbl" fill="#b45309">AlphaEdit (12.1×)</text>
+<text x="767.2" y="267.9" text-anchor="start" class="ax">TQA 30.6% · 77.2%</text>
+<circle cx="602.8" cy="192.9" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"/>
+<text x="600.8" y="214.9" text-anchor="start" class="lbl" fill="#1d4ed8">Sym Dual (18.5×)</text>
+<text x="600.8" y="224.9" text-anchor="start" class="ax">TQA 35.6% · 53.2%</text>
+<circle cx="613.0" cy="186.8" r="6.8" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
+<text x="607.0" y="162.8" text-anchor="start" class="lbl" fill="#047857">Asym γ=1.0 (15.7×)</text>
+<text x="607.0" y="172.8" text-anchor="start" class="ax">TQA 36.1% · 54.8%</text>
+<circle cx="717.3" cy="217.4" r="6.8" fill="#0891b2" stroke="#ffffff" stroke-width="1.8"/>
+<text x="729.3" y="215.4" text-anchor="start" class="lbl" fill="#0e7490">Soft γ=0.25 (12.9×)</text>
+<text x="729.3" y="225.4" text-anchor="start" class="ax">TQA 33.3% · 71.0%</text>
+<circle cx="851.7" cy="327.4" r="5.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.8"/>
+<text x="839.7" y="333.4" text-anchor="end" class="lbl" fill="#0369a1">Gen-Only γ=0.0 (14.2×)</text>
+<text x="839.7" y="343.4" text-anchor="end" class="ax">TQA 23.3% · 91.9%</text>
+<text x="508" y="402" class="ax">γ=0.00: 14.2× KL ↓ yet TQA crashes 23.3%; γ=0.25→1.00 rescues TQA → 36.1%</text>
+</svg>
