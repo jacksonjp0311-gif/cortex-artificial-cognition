@@ -9,22 +9,34 @@ Set-Location $Root
 
 $Port = 8765
 $HookPort = 8766
-$Url = "http://127.0.0.1:$Port/index.html?v=16.0.1"
 $ServerScript = Join-Path $Root 'server\cortex_server.py'
 $HookScript = Join-Path $Root 'server\realtime_hook_server.py'
+
+# Always read the latest version from pyproject.toml so the icon NEVER opens a stale version!
+$LatestVer = '16.0.0'
+$Pyproj = Join-Path $Root 'pyproject.toml'
+if (Test-Path $Pyproj) {
+  $m = Select-String -Path $Pyproj -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1
+  if ($m) { $LatestVer = $m.Matches[0].Groups[1].Value }
+}
+$Url = "http://127.0.0.1:$Port/index.html?v=$LatestVer"
 
 $LogDir = Join-Path $env:LOCALAPPDATA 'CORTEX-Studio'
 if (-not (Test-Path $LogDir)) {
   New-Item -ItemType Directory -Path $LogDir -Force | Out-Null
 }
 
-function Test-EndpointOk([string]$EndpointUrl) {
+function Get-EndpointJson([string]$EndpointUrl) {
   try {
-    $resp = Invoke-RestMethod -Uri $EndpointUrl -TimeoutSec 2
-    return ($resp.status -eq 'ok')
+    return Invoke-RestMethod -Uri $EndpointUrl -TimeoutSec 2
   } catch {
-    return $false
+    return $null
   }
+}
+
+function Test-EndpointOk([string]$EndpointUrl) {
+  $resp = Get-EndpointJson $EndpointUrl
+  return ($null -ne $resp -and $resp.status -eq 'ok')
 }
 
 function Resolve-PythonW {
@@ -39,8 +51,17 @@ function Resolve-PythonW {
   return $null
 }
 
-# 1. Start main Observatory + Studio API server (:8765) silently if not already listening
-$mainUp = Test-EndpointOk "http://127.0.0.1:$Port/api/health"
+# 1. Check :8765 health & version; if an OLD version is running, restart it cleanly!
+$health = Get-EndpointJson "http://127.0.0.1:$Port/api/health"
+$mainUp = ($null -ne $health -and $health.status -eq 'ok' -and $health.version -eq $LatestVer)
+if ($null -ne $health -and $health.status -eq 'ok' -and $health.version -ne $LatestVer) {
+  $stale = Get-CimInstance Win32_Process | Where-Object {
+    ($_.Name -match '^pythonw?\.exe$') -and ($_.CommandLine -match 'cortex_server\.py|realtime_hook_server\.py')
+  }
+  foreach ($sp in $stale) { Stop-Process -Id $sp.ProcessId -Force }
+  Start-Sleep -Milliseconds 400
+  $mainUp = $false
+}
 if (-not $mainUp) {
   $Pyw = Resolve-PythonW
   if (-not $Pyw) {
