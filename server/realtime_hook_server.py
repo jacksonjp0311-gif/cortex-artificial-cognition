@@ -35,6 +35,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from cortex_lab.cartridge import LiveCartridgeMixer, list_cartridges, load_cartridge
 from cortex_lab.crucible import evaluate_crucible_gate, issue_model_passport
+from cortex_lab.device import detect_compute_capabilities, resolve_torch_device
 from cortex_lab.genesis import train_genesis_model
 from cortex_lab.kfac import (
     DEFAULT_RETENTION_ANCHORS,
@@ -56,15 +57,17 @@ STUDIO_MODEL_CATALOG = [
 
 
 class RealTimeHookEngine:
-    def __init__(self, model_id: str = "Qwen/Qwen2.5-0.5B-Instruct") -> None:
+    def __init__(self, model_id: str = "Qwen/Qwen2.5-0.5B-Instruct", requested_device: str = "auto") -> None:
         t0 = time.perf_counter()
         self.model_id = model_id
-        self.device = "cuda" if torch.cuda.is_available() else ("mps" if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available() else "cpu")
-        print(f"[HookServer] Loading {model_id} onto {self.device}...")
+        self.requested_device = requested_device
+        self.device, self.compute_caps = resolve_torch_device(requested_device)
+        print(f"[HookServer] Loading {model_id} onto {self.device} ({self.compute_caps.get('device_name', 'CPU')})...")
         self.tokenizer = AutoTokenizer.from_pretrained(model_id)
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float32).to(self.device)
+        dtype = torch.bfloat16 if (self.device != "cpu" or "7B" in model_id or "1.7B" in model_id or "1.5B" in model_id) else torch.float32
+        self.model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype).to(self.device)
         self.model.eval()
         self.layers = self.model.model.layers
         self.n_layers = len(self.layers)
@@ -514,9 +517,11 @@ class RealTimeHookEngine:
                 forged.append({"name": p.name, "is_dir": p.is_dir(), "size_kb": round(p.stat().st_size / 1024, 1) if p.is_file() else None})
         return {
             "status": "ok",
-            "version": "16.0.0",
+            "version": "16.3.0",
             "active_model": self.model_id,
             "device": self.device,
+            "requested_device": self.requested_device,
+            "compute": self.compute_caps,
             "n_layers": self.n_layers,
             "hidden_size": self.hidden_size,
             "model_catalog": STUDIO_MODEL_CATALOG,
@@ -526,6 +531,28 @@ class RealTimeHookEngine:
             "forged_models": forged,
             "last_mri": self.last_mri,
         }
+
+    def studio_switch_device(self, requested_device: str = "auto") -> dict[str, Any]:
+        """Live 1-click compute device swap between Auto, GPU (CUDA/ROCm/MPS), and CPU."""
+        t0 = time.perf_counter()
+        with self._lock:
+            target_dev, caps = resolve_torch_device(requested_device)
+            self.requested_device = requested_device
+            self.compute_caps = caps
+            if target_dev == self.device:
+                return {"ok": True, "switched": False, "device": self.device, "compute": caps, "status": self.studio_status(), "elapsed_s": 0.0}
+            self.device = target_dev
+            target_dtype = torch.bfloat16 if (target_dev != "cpu" or "7B" in self.model_id or "1.7B" in self.model_id or "1.5B" in self.model_id) else torch.float32
+            self.model = self.model.to(device=self.device, dtype=target_dtype)
+            for vmap in self.steer_vectors.values():
+                for li in list(vmap.keys()):
+                    vmap[li] = vmap[li].to(self.device)
+            self._reload_studio_cartridges()
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            st = self.studio_status()
+        return {"ok": True, "switched": True, "device": self.device, "compute": caps, "status": st, "elapsed_s": round(time.perf_counter() - t0, 2)}
 
     def studio_switch_model(self, model_id: str) -> dict[str, Any]:
         t0 = time.perf_counter()
@@ -540,7 +567,7 @@ class RealTimeHookEngine:
             self.last_mri = None
             gc.collect()
             self.model_id = model_id
-            dtype = torch.bfloat16 if ("7B" in model_id or "1.7B" in model_id or "1.5B" in model_id) else torch.float32
+            dtype = torch.bfloat16 if (self.device != "cpu" or "7B" in model_id or "1.7B" in model_id or "1.5B" in model_id) else torch.float32
             self.tokenizer = AutoTokenizer.from_pretrained(model_id)
             if self.tokenizer.pad_token is None:
                 self.tokenizer.pad_token = self.tokenizer.eos_token
@@ -779,9 +806,11 @@ class HookHandler(BaseHTTPRequestHandler):
             self._send(
                 {
                     "status": "ok",
-                    "version": "16.0.0",
+                    "version": "16.3.0",
                     "model": ENGINE.model_id,
                     "device": ENGINE.device,
+                    "requested_device": ENGINE.requested_device,
+                    "compute": ENGINE.compute_caps,
                     "n_layers": ENGINE.n_layers,
                     "hidden_size": ENGINE.hidden_size,
                     "steering_vectors": list(ENGINE.steer_vectors.keys()),
@@ -802,6 +831,9 @@ class HookHandler(BaseHTTPRequestHandler):
         try:
             if self.path.startswith("/studio/switch_model"):
                 self._send(ENGINE.studio_switch_model(str(req.get("model_id", "Qwen/Qwen2.5-0.5B-Instruct"))))
+                return
+            if self.path.startswith("/studio/switch_device"):
+                self._send(ENGINE.studio_switch_device(str(req.get("device", "auto"))))
                 return
             if self.path.startswith("/studio/mri"):
                 self._send(ENGINE.studio_run_mri(layer_idx=req.get("layer_idx"), n_prompts=int(req.get("n_prompts", 96))))
@@ -877,12 +909,13 @@ class HookHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     global ENGINE
-    parser = argparse.ArgumentParser(description="CORTEX v4.0.0 Real-Time PyTorch Mid-Layer Hook Server")
+    parser = argparse.ArgumentParser(description="CORTEX v16.3.0 Real-Time PyTorch Mid-Layer Hook Server")
     parser.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
+    parser.add_argument("--device", default="auto", choices=["auto", "gpu", "cpu"])
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8766)
     args = parser.parse_args()
-    ENGINE = RealTimeHookEngine(model_id=args.model)
+    ENGINE = RealTimeHookEngine(model_id=args.model, requested_device=args.device)
     srv = ThreadingHTTPServer((args.host, args.port), HookHandler)
     print(f"[HookServer] Listening on http://{args.host}:{args.port}/")
     srv.serve_forever()

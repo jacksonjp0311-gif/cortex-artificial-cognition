@@ -86,9 +86,27 @@
       const sub = $("studio-engine-sub");
       if (dot) dot.classList.toggle("offline", !st.hook_online);
       if (sub) {
+        const comp = st.compute || {};
+        const devTag =
+          st.device && st.device !== "cpu"
+            ? `🚀 ${String(st.device).toUpperCase()} · ${comp.device_name || "GPU"}${comp.vram_gb ? ` (${comp.vram_gb} GB)` : ""}`
+            : `🖥 CPU`;
         sub.textContent = st.hook_online
-          ? `LIVE ENGINE (:8766) · ${st.active_model.split("/").pop()} · ${st.n_layers}L · d=${st.hidden_size} · ${(st.mounted_cartridges || []).length} Mounted .ctx`
+          ? `LIVE ENGINE (:8766) · ${devTag} · ${st.active_model.split("/").pop()} · ${st.n_layers}L · d=${st.hidden_size} · ${(st.mounted_cartridges || []).length} Mounted .ctx`
           : `READ-ONLY ARCHIVE MODE (Start :8766 Hook Server for Live Editing) · ${(st.cartridges || []).length} Signed .ctx Cartridges Found`;
+      }
+
+      const devSel = $("studio-device-select");
+      if (devSel && st.hook_online) {
+        const comp = st.compute || {};
+        const gpuOpt = devSel.querySelector('option[value="gpu"]');
+        if (gpuOpt) {
+          const hasGpu = !!(comp.cuda_or_rocm_available || comp.mps_available);
+          gpuOpt.textContent = hasGpu
+            ? `🚀 GPU (${comp.device_name ? comp.device_name.replace(/\(TM\)/gi, "").slice(0, 22) : "Ready"}${comp.vram_gb ? ` · ${comp.vram_gb}GB` : ""})`
+            : "🚀 GPU (Not detected -> CPU)";
+        }
+        devSel.value = st.requested_device || (st.device && st.device !== "cpu" ? "gpu" : "cpu");
       }
 
       const sel = $("studio-model-select");
@@ -969,6 +987,23 @@
 
     document.querySelectorAll(".studio-desk-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchDesk(btn.dataset.desk));
+    });
+
+    $("studio-device-select")?.addEventListener("change", async () => {
+      const sel = $("studio-device-select");
+      const reqDev = sel?.value || "auto";
+      if (sel) sel.disabled = true;
+      showToast(`Switching Neural Studio compute to ${reqDev.toUpperCase()}...`);
+      try {
+        const res = await apiPost("/api/studio/switch_device", { device: reqDev });
+        const devName = res.device === "cpu" ? "CPU" : `${res.device.toUpperCase()} (${res.compute?.device_name || "GPU"})`;
+        showToast(`Compute active: ${devName} (${res.elapsed_s}s)`);
+        await refreshStudioStatus();
+      } catch (err) {
+        showToast(`Compute switch failed: ${err.message}`);
+      } finally {
+        if (sel) sel.disabled = false;
+      }
     });
 
     $("studio-switch-model-btn")?.addEventListener("click", async () => {

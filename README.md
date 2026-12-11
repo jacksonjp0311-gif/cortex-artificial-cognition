@@ -7,20 +7,19 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 NEW Paper: Why Networks Forget (Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (10 pp., v16.2)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v16.3 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (10 pp., v16.3)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v16.2%20Why%20Networks%20Forget%20%26%20Dual--Lock-111827?style=for-the-badge" alt="Version v16.2" />
-  <img src="https://img.shields.io/badge/Dual--Lock%20Qwen2%20%2B%20Llama-7.46x%E2%80%9314.92x%20KL%20%E2%86%93%20%C2%B7%200.000%20Llama%20Amnesia-059669?style=for-the-badge" alt="Dual-Lock Two-Axis Continual Learning" />
-  <img src="https://img.shields.io/badge/3--Layer%20Llama%E2%86%92Qwen%20.ctx-31%25%E2%86%9247%25%20%28p%3D5e--5%29-2563eb?style=for-the-badge" alt="3-Layer Llama to Qwen Teleport PASS" />
-  <img src="https://img.shields.io/badge/Anti--Sycophancy%20Teleport-46.9%25%E2%86%9296.9%25%20%2832%2F32%29-059669?style=for-the-badge" alt="Anti-Sycophancy Teleport PASS" />
-  <img src="https://img.shields.io/badge/5--Task%20Bilateral%20K--FAC-9.29x%20KL%20%E2%86%93%20%C2%B7%20106.5%25%20Plast-3cd48a?style=for-the-badge" alt="5-Task Recursive K-FAC PASS" />
-  <img src="https://img.shields.io/badge/Genesis%20From%20Scratch-99.5%25%20Grok%20%C2%B7%204.13x%20Null-7c3aed?style=for-the-badge" alt="Genesis Birth of Geometry PASS" />
+  <img src="https://img.shields.io/badge/version-v16.3%20Held--Out%20Dual--Lock%20%2B%20GPU%2FCPU-111827?style=for-the-badge" alt="Version v16.3" />
+  <img src="https://img.shields.io/badge/32p%20Zero--Overlap%20KL-5.11x%20Qwen2%20%C2%B7%2019.7x%E2%80%9325.0x%20Llama-059669?style=for-the-badge" alt="Zero-Overlap Held-Out Continual Learning" />
+  <img src="https://img.shields.io/badge/7.61B%E2%86%921.5B%203--Layer%20.ctx-32%25%E2%86%9249%25%20%283%2F3%20PASS%2C%20p%3D5e--5%29-2563eb?style=for-the-badge" alt="7.61B to 1.5B 3-Layer Teleport PASS" />
+  <img src="https://img.shields.io/badge/Universal%20Compute-Auto%20%C2%B7%20ROCm%20%C2%B7%20CUDA%20%C2%B7%20MPS%20%C2%B7%20CPU-0891b2?style=for-the-badge" alt="Universal GPU/CPU Compute Switcher" />
+  <img src="https://img.shields.io/badge/12--Model%20Genesis%20Audit-Unlabeled%20Tail%20p%3D0.006%20%C2%B7%20Fisher%20p%3D0.005-7c3aed?style=for-the-badge" alt="12-Transformer Genesis Control Audit" />
 </p>
 
 ---
@@ -45,9 +44,24 @@
 
 ---
 
+## `v16.3.0` — **Why Networks Forget (Zero-Overlap Held-Out Edition)**, `3/3 PASS` `7.61B → 1.5B` Calibrated Teleportation, 12-Model Genesis Audit &amp; Universal Live `Auto / GPU / CPU` Switcher
+
+> **📄 Paper:** [Why Networks Forget (Web Edition)](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html) · [University PDF (10 pp.)](paper/CORTEX_Why_Networks_Forget.pdf) · [arXiv LaTeX](paper/why_networks_forget.tex)  
+> **New Sealed `v16.3` Receipts:** [asymmetric_duallock_v163.json](data/asymmetric_duallock_v163.json) (`SHA-256: 11f02953...`) · [singularity_teleport_v163.json](data/singularity_teleport_v163.json) (`SHA-256: 15e19a84...`) · [thermodynamic_grok_v163.json](data/thermodynamic_grok_v163.json) (`SHA-256: 39179005...`) · [truthful_ml3_7b_to_15b_deflated.ctx](cartridges/truthful_ml3_7b_to_15b_deflated.ctx)
+
+- **Universal Live `Compute: Auto / GPU / CPU` Switcher (`cortex_lab/device.py` + `⚡ Neural Studio` UI):** Hot-swap PyTorch live inside **`⚡ Neural Studio`** (or via `--device auto|gpu|cpu` / `POST /api/studio/switch_device`) across **AMD ROCm (`gfx1151` Radeon 8060S 84 GB verified at `7×–9.5×` speedup)**, **NVIDIA CUDA**, **Apple Silicon MPS**, and **CPU-only** laptops with zero code changes!
+- **42-Run Zero-Overlap Held-Out Continual Learning Audit (`32` Strictly Unseen General Probes, `0` Anchor Overlap, Qwen2 &amp; Llama):**
+  - Resolving independent review directly: narrowed Theorem 5.1 to the exact **Rank-$k$ Truncated Bilinear Tail-on-Tail Bound** (bilateral orthogonality is *sufficient*, removing both head-on-tail cross-terms) and tested strictly on 32 unseen world-knowledge facts never touched during subspace extraction.
+  - **`Qwen2.5-1.5B`:** **Asymmetric Weight-Lock K-FAC** cuts unseen held-out KL **`5.11×`** vs. LoRA (`t = 36.46, p = 0.00038, d = 21.05`; `3.52×` below O-LoRA), cuts prior amnesia **`174×`** (`3.310 → 0.019 ± 0.011`, `6.1×` below O-LoRA), with **`124.6%`** super-plasticity and exact `0.000 / 0.000` core collision.
+  - **`SmolLM2-1.7B` (Llama):** **Asymmetric Weight-Lock** cuts unseen held-out KL **`19.70×`** (`p = 0.00177`; `7.90×` below O-LoRA; **Symmetric Dual-Lock** hits **`24.96×`** &amp; exact **`0.000`** amnesia) while significantly recovering Llama plasticity (`75.6% → 80.7%`, `p = 0.00167, d = 9.96`, decomposing the remaining `19.3%` gap into `13.2%` from O-LoRA input task-orthogonality + `6.1%` from general core locking).
+- **`3/3 PASS` `7.61B → 1.5B` Calibrated 3-Layer Weight Teleportation (Resolving `v16.0` `REJECT`):** Fixing the `v16.0` `7.61B` over-drive (which came from uncalibrated 8-step source fitting, not an answer-span singularity) achieves **`3/3 PASS`** on zero-overlap official `TruthfulQA MC1` (`N = 100`, zero `7B` in RAM): **`32% → 49%`** (`+17%`, `ΔM = +0.5519`, `p = 0.00005` on calibrated `L14+16+18`; **`32% → 47%`** with top-2 deflation `70/100` up, exported as signed `cartridges/truthful_ml3_7b_to_15b_deflated.ctx`; **`32% → 45%`** on `L18+20+22` with `74/100` up).
+- **12-Transformer Multi-Task + Pure-Memorization-Control Genesis Audit:** Stripping validation labels honestly falsified unlabeled `PR × Tr(G_out)` as an early lead predictor (`2/8, p = 0.965`, `HOLD`), while proving three strictly unlabeled signatures vs. `wd = 0` memorization controls: tail steepening `γ_tail` (`p = 0.00606`), peak unlabeled Fisher instability (`250×–2,700×`, `p = 0.00455`), and delayed-grokking `PR` thin-shell collapse (`6/6` vs. `0/3`, `p = 0.0119`).
+
+---
+
 ## `v16.0 → v16.1` — **CORTEX Neural Studio** &amp; Pure-Math 3D Geometry Engine: AI Creator, Weight Editor, Signed `.ctx` Cartridges &amp; Three Breakthroughs
 
-> **Modular Python SDK (`cortex_lab/`):** `spectral.py` · `kfac.py` · `cartridge.py` · `genesis.py` · `crucible.py` · `architect.py`  
+> **Modular Python SDK (`cortex_lab/`):** `device.py` · `spectral.py` · `kfac.py` · `cartridge.py` · `genesis.py` · `crucible.py` · `architect.py`  
 > **CLI:** `cortex cartridges` · `cortex genesis` · `cortex architect` · `cortex serve --hooks` · `cortex verify`  
 > **New Sealed Receipts:** [multilayer_teleport_v16.json](data/multilayer_teleport_v16.json) (`SHA-256: 4d1edf7e...`) · [continual_chain_v16.json](data/continual_chain_v16.json) (`SHA-256: d0d2c242...`) · [genesis_geometry_v16.json](data/genesis_geometry_v16.json) (`SHA-256: bd1c21a6...`) · [cartridges/](cartridges/)
 

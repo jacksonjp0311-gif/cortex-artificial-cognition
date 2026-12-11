@@ -549,8 +549,8 @@ def http_json(url: str, payload: dict[str, Any] | None = None, timeout: float = 
 
 def probe_llama_server() -> dict[str, Any]:
     try:
-        health = http_json(f"{LLAMA_SERVER_URL}/health", timeout=2.5)
-        props = http_json(f"{LLAMA_SERVER_URL}/props", timeout=2.5)
+        health = http_json(f"{LLAMA_SERVER_URL}/health", timeout=0.35)
+        props = http_json(f"{LLAMA_SERVER_URL}/props", timeout=0.6)
         return {
             "reachable": True,
             "url": LLAMA_SERVER_URL,
@@ -1370,7 +1370,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "16.0.0",
+                    "version": "16.3.0",
                     "edition": "Phase Transition: Dark Memory Recovery, Cross-Family Neuralese & Live ±α Flow Mixer",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
@@ -1529,6 +1529,9 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v16/genesis_geometry": DATA_DIR / "genesis_geometry_v16.json",
             "/api/v16/continual_chain": DATA_DIR / "continual_chain_v16.json",
             "/api/v16/multilayer_teleport": DATA_DIR / "multilayer_teleport_v16.json",
+            "/api/v163/asymmetric_duallock": DATA_DIR / "asymmetric_duallock_v163.json",
+            "/api/v163/singularity_teleport": DATA_DIR / "singularity_teleport_v163.json",
+            "/api/v163/thermodynamic_grok": DATA_DIR / "thermodynamic_grok_v163.json",
         }
         if path == "/api/studio/status":
             from cortex_lab.cartridge import list_cartridges
@@ -1547,7 +1550,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "16.0.0",
+                        "version": "16.3.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1731,6 +1734,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v7/weight_mix/generate",
             "/api/v7/weight_mix/fold",
             "/api/studio/switch_model",
+            "/api/studio/switch_device",
             "/api/studio/mri",
             "/api/studio/cartridge/mix",
             "/api/studio/kfac/teach",

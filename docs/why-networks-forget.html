@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why Networks Forget — Spectral Thin Shells, 211× Collisions &amp; Dual-Lock Bilateral K-FAC | CORTEX v16.2.0</title>
-  <meta name="description" content="Why Networks Forget (CORTEX v16.2.0): Full-Rank N=4,096 > d Spectral Thin Shells (41.3x denser at 7.61B), 211.5x Mid-MLP subspace collisions, Genesis 830x phase relaxation, and Two-Axis Unified Dual-Lock Bilateral K-FAC verified across 3 seeds on Qwen2 and Llama." />
-  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v16.2.0)" />
-  <meta property="og:description" content="Spectral Thin Shells, 211x Subspace Collisions, and Dual-Lock Bilateral K-FAC Nullspaces — multi-seed cross-architecture proof on Qwen2 &amp; Llama." />
+  <title>Why Networks Forget — Spectral Thin Shells, 211× Collisions &amp; Dual-Lock Bilateral K-FAC | CORTEX v16.3.0</title>
+  <meta name="description" content="Why Networks Forget (CORTEX v16.3.0): Extreme spectral concentration (PR/d=1.29% at 7.61B), 211.5x Mid-MLP collisions, 12-transformer Genesis negative-control audit, narrowed Rank-k Tail-on-Tail Bound, and 42-run zero-overlap held-out continual learning on Qwen2 & Llama." />
+  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v16.3.0)" />
+  <meta property="og:description" content="Extreme spectral concentration, 211x subspace collisions, and Asymmetric/Dual-Lock Bilateral K-FAC audited on 32 zero-overlap unseen held-out probes across Qwen2 &amp; Llama." />
   <meta property="og:image" content="assets/CORTEX_Why_Networks_Forget_FrontPage.png" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
   <link rel="stylesheet" href="styles.css" />
@@ -17,7 +17,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v16.2.0</span>
+        <span class="brand-tag">v16.3.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -34,11 +34,11 @@
     <aside class="paper-toc">
       <div class="paper-toc-title">Paper Contents</div>
       <a href="#abstract">Abstract</a>
-      <a href="#paradox">1. The Paradox of Empty Space</a>
+      <a href="#paradox">1. Extreme Spectral Concentration</a>
       <a href="#collision">2. 211.5&times; Subspace Collisions</a>
-      <a href="#genesis">3. Genesis Birth of Geometry</a>
-      <a href="#two-axis">4. Two-Axis Decomposition</a>
-      <a href="#benchmark">5. 36-Run Qwen2 &amp; Llama Proof</a>
+      <a href="#genesis">3. Genesis &amp; 12-Model Audit</a>
+      <a href="#two-axis">4. Rank-k Tail-on-Tail Bound</a>
+      <a href="#benchmark">5. 42-Run Held-Out Proof</a>
       <a href="#scaling">6. 0.5B &rarr; 7.61B Scale &amp; Cliffs</a>
       <a href="#boundaries">7. Honest Boundaries</a>
       <a href="#repro">8. CPU Audit &amp; Receipts</a>
@@ -49,9 +49,9 @@
       <div class="doc-eyebrow">
         <span>University Research Paper &amp; Web Edition</span>
         <span>&middot;</span>
-        <span>CORTEX v16.2.0</span>
+        <span>CORTEX v16.3.0</span>
         <span>&middot;</span>
-        <span>December 10, 2026</span>
+        <span>December 11, 2026</span>
         <span>&middot;</span>
         <a href="assets/CORTEX_Why_Networks_Forget.pdf" download style="font-weight:700;color:#1d4ed8;">Download University PDF &darr;</a>
       </div>
@@ -67,21 +67,21 @@
       </div>
 
       <blockquote class="pull-quote" style="margin:20px 0;">
-        &ldquo;Neural networks do not forget because they run out of room. They forget because gradient descent drives every new lesson straight into the razor-thin geometric nucleus holding everything they already know.&rdquo;
+        &ldquo;Neural networks do not forget because their dimensions are uniformly saturated. They forget because representational energy and curvature vulnerability are intensely concentrated&mdash;and unconstrained gradients drive every new lesson straight into that high-curvature core.&rdquo;
       </blockquote>
 
       <section class="abstract-box" id="abstract">
-        <div class="abs-label">Abstract &mdash; CORTEX v16.2.0</div>
-        <p>Modern transformer language models operate in ambient hidden spaces of thousands of dimensions, yet modest continual fine-tuning routinely destroys unrelated world knowledge and previously learned tasks. Across controlled local experiments spanning <code>0.49B</code> to <code>7.61B</code> parameters (<strong>Qwen2</strong> and <strong>Llama</strong> architectures) plus a from-scratch SwiGLU transformer (<code>Genesis-Mod53</code>)&mdash;all sealed in CPU-verifiable SHA-256 receipts&mdash;we establish a unified geometric answer to <em>why networks forget</em> and uncover a <strong>Two-Axis Decomposition of Catastrophic Forgetting</strong> explaining why canonical baselines (EWC, O-LoRA, and input-only AlphaEdit) each break on a distinct geometric door:</p>
+        <div class="abs-label">Abstract &mdash; CORTEX v16.3.0 (Zero-Overlap Held-Out &amp; Narrowed-Theorem Edition)</div>
+        <p>Modern transformer language models operate in ambient hidden spaces of thousands of dimensions, yet modest continual fine-tuning routinely degrades unrelated world knowledge and previously learned tasks. Across controlled local experiments spanning <code>0.49B</code> to <code>7.61B</code> parameters (<strong>Qwen2</strong> and <strong>Llama</strong> architectures) plus 12 from-scratch SwiGLU transformers across three algorithmic tasks and pure-memorization controls&mdash;all sealed in CPU-verifiable SHA-256 receipts&mdash;we diagnose <em>why networks forget</em> and evaluate a <strong>Two-Axis Continual Learning Framework</strong> audited strictly on <strong>32 completely disjoint unseen general-knowledge probes</strong>:</p>
         <ol>
-          <li><strong>Full-Rank Empty Space (<code>N = 4,096 &gt; d = 3,584</code>):</strong> Eliminating small-sample rank capping against matched isotropic Gaussian Marchenko&ndash;Pastur nulls proves effective dimensionality <code>PR/d</code> collapses monotonically to <strong><code>1.29%</code> at <code>7.61B</code></strong> (<code>PR = 46.3/3584</code>, <strong>41.3&times; denser than random null <code>1,911.3</code></strong>), leaving <strong><code>51.8%&ndash;63.8%</code> open orthogonal tail room</strong>.</li>
-          <li><strong><code>211.5&times;</code> Subspace Collision &amp; Mid-MLP Vaults:</strong> Real gradient-trained LoRA updates align straight into the active <code>(&Sigma;<sub>in</sub>, G<sub>out</sub>)</code> factual nucleus, causing up to <strong><code>211.53&times;</code> more unrelated KL forgetting</strong> than matched-norm random noise, peaking inside Mid-MLP layers where backward sensitivity <code>Tr(G<sub>out</sub>)</code> spikes <code>2.83&times;</code>.</li>
-          <li><strong>Genesis Birth of Geometry (<code>N = 512 &gt; d = 96</code>):</strong> Watching a transformer born from pure random weights shows that memorization <em>inflates</em> dimensionality (<code>PR: 16.88 &rarr; 30.79</code>) and drives curvature stress to a cliff peak (<code>Tr(G<sub>out</sub>) = 0.1665</code>), before grokking (<code>51.6% &rarr; 99.5%</code>) triggers <strong>geometric phase relaxation</strong>&mdash;collapsing <code>PR &rarr; 19.52</code> (<code>4.13&times;</code> vs. null) and relaxing <code>Tr(G<sub>out</sub>)</code> by <strong><code>830&times;</code></strong>.</li>
-          <li><strong>Two-Axis Decomposition &amp; Unified Dual-Lock Bilateral K-FAC (36 Sequential 5-Task Runs, 3 Seeds &times; Qwen2 &amp; Llama):</strong> Diagonal <strong>EWC</strong> fails both axes (<code>1.01&times;</code> Qwen2, <code>0.99&times;</code> Llama); <strong>O-LoRA</strong> stops inter-task overwrite but stays blind to pretrained world knowledge (<code>5.15&times;&ndash;7.57&times;</code> worse general KL, <code>5.5&times;</code> noisier amnesia); <strong>AlphaEdit</strong> &amp; activation-SVD K-FAC guard world knowledge (<code>7.6&times;&ndash;12.8&times;</code>) but leak prior tasks via decaying approximations. Locking <em>both</em> axes via zero-extra-backward QR merging&mdash;<strong>Unified Dual-Lock Bilateral K-FAC</strong>&mdash;achieves exact <strong><code>0.000 / 0.000</code></strong> thin-shell collision, cuts general KL <strong><code>7.46&times;</code></strong> on Qwen2 (<strong><code>33&times;</code></strong> tighter seed variance) and <strong><code>14.92&times;</code></strong> on Llama, slashes prior amnesia <strong><code>57&times;</code></strong> on Qwen2 (<code>0.036 &plusmn; 0.024</code> vs. <code>2.052</code> LoRA; <code>3.4&times;</code> below O-LoRA) and to exact <strong><code>0.000 &plusmn; 0.000</code></strong> across all 3 Llama seeds, with <code>108.7%</code> super-plasticity on Qwen2 and an honestly reported <code>76.2%</code> rigid output-lock trade-off on Llama. At <code>7.61B</code>, locking <code>0.89%</code> of width cuts forgetting <strong><code>22.84&times;</code></strong> (<code>96.6%</code> plasticity).</li>
+          <li><strong>Extreme Spectral Concentration (<code>N = 4,096 &gt; d = 3,584</code>):</strong> Eliminating small-sample rank capping against matched isotropic Gaussian Marchenko&ndash;Pastur nulls proves effective dimensionality <code>PR/d</code> collapses monotonically to <strong><code>1.29%</code> at <code>7.61B</code></strong> (<code>PR = 46.33/3584</code>, <strong>41.3&times; denser than random null <code>1,911.3</code></strong>), while true population <code>k<sub>95</sub></code> spans <code>1,297</code> modes (<code>36.2%</code> of width, leaving <code>63.8%</code> low-energy orthogonal tail)&mdash;demonstrating acute concentration rather than literal emptiness.</li>
+          <li><strong><code>211.5&times;</code> Subspace Collision &amp; Mid-MLP Vaults:</strong> Real gradient-trained LoRA updates align straight into the active <code>(&Sigma;<sub>in</sub>, G<sub>out</sub>)</code> factual core, causing up to <strong><code>211.53&times;</code> more unrelated KL forgetting</strong> than matched-norm random noise, peaking inside Mid-MLP layers where backward sensitivity <code>Tr(G<sub>out</sub>)</code> spikes <code>2.83&times;</code>.</li>
+          <li><strong>Unlabeled Spectral Condensation Audit (12 Transformers, 3 Tasks + Controls):</strong> Stripping validation labels honestly falsifies unlabeled <code>PR &times; Tr(G<sub>out</sub>)</code> as an early <em>lead</em> indicator (<code>p = 0.965</code>), while proving three strictly unlabeled signatures separating grokking from pure-memorization controls (<code>wd = 0</code>): tail steepening (<code>&gamma;<sub>tail</sub></code>, <strong><code>p = 0.00606</code></strong>), peak unlabeled Fisher instability (<code>250&times;&ndash;2,700&times;</code>, <strong><code>p = 0.00455</code></strong>), and delayed-grokking thin-shell <code>PR</code> collapse (<code>6/6</code> vs. <code>0/3</code>, <strong><code>p = 0.0119</code></strong>).</li>
+          <li><strong>Narrowed Rank-<i>k</i> Tail-on-Tail Bound &amp; Zero-Overlap Held-Out Continual Learning (42 Runs, 3 Seeds &times; Qwen2 &amp; Llama):</strong> Exact full-rank zeroing requires only <em>either</em> <code>A &isin; ker(&Sigma;<sub>in</sub>)</code> <em>or</em> <code>B &isin; ker(G<sub>out</sub>)</code> (bilateral orthogonality is <em>sufficient</em>, not necessary); under practical rank-<i>k</i> truncation (<code>k = 32 &ll; d</code>), bilateral locking eliminates <em>both</em> head-on-tail cross-terms, leaving only the tail-on-tail residual <code>&lambda;<sub>&gt;k</sub><sup>in</sup>&mu;<sub>&gt;k</sub><sup>out</sup></code>. Evaluated on <strong>32 completely disjoint unseen general-knowledge facts</strong> (<code>0</code> overlap with the 16 protection anchors, <code>asymmetric_duallock_v163.json</code>), <strong>Asymmetric Weight-Lock K-FAC</strong> cuts unseen held-out KL <strong><code>5.11&times;</code></strong> on Qwen2 (<code>p = 0.00038, d = 21.05</code>; <code>3.52&times;</code> below O-LoRA) with <strong><code>0.019 &plusmn; 0.011</code></strong> amnesia (<code>174&times;</code> below LoRA) and <strong><code>124.6%</code></strong> super-plasticity, and <strong><code>19.70&times;</code></strong> on Llama (<code>p = 0.00177</code>; <code>7.90&times;</code> below O-LoRA; Symmetric Dual-Lock hits <strong><code>24.96&times;</code></strong> and exact <code>0.000</code> amnesia) while significantly recovering Llama plasticity over rigid locking (<code>75.6% &rarr; 80.7%</code>, <code>p = 0.00167, d = 9.96</code>). At <code>7.61B</code>, locking <code>0.89%</code> of width cuts forgetting <strong><code>22.84&times;</code></strong> (<code>96.6%</code> plasticity).</li>
         </ol>
       </section>
 
-      <h2 id="paradox">1. The Paradox of Empty Space: Full-Rank (<code>N = 4,096 &gt; d</code>) Spectral Thin Shells</h2>
+      <h2 id="paradox">1. Extreme Spectral Concentration: Full-Rank (<code>N = 4,096 &gt; d</code>) Spectral Thin Shells</h2>
       <p>An independent audit of our earlier <code>N = 60</code> activation probe rightly caught an algebraic confound: any centered covariance matrix built from 60 samples has rank at most <code>N &minus; 1 = 59</code>, artificially capping <code>k<sub>95</sub>/d &le; 1.65%</code> at width <code>3,584</code>. Eliminating that cap strictly at <strong>full rank (<code>N = 4,096 &gt; d = 3,584</code>)</strong> in exact <code>float64</code> against matched <code>(N, d)</code> Gaussian Marchenko&ndash;Pastur random nulls (<code>data/fullrank_spectrum_v151.json</code>, SHA-256 <code>be32d75e</code>) establishes the true two-regime geometry:</p>
 
       <div class="table-scroll">
@@ -132,52 +132,54 @@
         <div class="fig-caption"><strong>Figure 3.</strong> Full-rank birth of the Spectral Thin Shell from Step 0 to Step 1,400: memorization inflates PR and builds curvature stress; grokking relaxes <code>Tr(G<sub>out</sub>)</code> 830&times; into a compact thin shell.</div>
       </div>
 
-      <h2 id="two-axis">4. The Two-Axis Decomposition &amp; Unified Dual-Lock Bilateral K-FAC</h2>
-      <p>When a network learns sequential tasks folded permanently into weights (<code>W<sub>t</sub> = W<sub>t&minus;1</sub> + &Delta;W<sub>t</sub></code>), catastrophic forgetting splits into <strong>two geometrically independent doors</strong>—and every major prior paradigm only guards one door while leaving the other wide open:</p>
-      <ul>
-        <li><strong>Axis 1 (Pretrained World-Knowledge Collision):</strong> Collision of <code>&Delta;W<sub>t</sub></code> with the base model&rsquo;s Spectral Thin Shell <code>(U<sub>in</sub><sup>gen</sup>, V<sub>out</sub><sup>gen</sup>)</code>. Diagonal <strong>EWC</strong> and task-only <strong>O-LoRA</strong> are completely blind to this axis.</li>
-        <li><strong>Axis 2 (Inter-Task Adapter Collision):</strong> Overlap of <code>(A<sub>t</sub>, B<sub>t</sub>)</code> with previously learned task weight spans <code>(A<sub>1:t&minus;1</sub>, B<sub>1:t&minus;1</sub>)</code>. Decaying activation-SVD approximations (AlphaEdit and Activation-SVD K-FAC) leak this axis over sequential steps.</li>
-      </ul>
-      <div class="callout-box" style="text-align:center;font-family:var(--mono);font-size:14px;">
-        <strong>A<sub>t</sub> &perp; orth([U<sub>in</sub><sup>gen</sup>, A<sub>1</sub><sup>&top;</sup>, &hellip;, A<sub>t&minus;1</sub><sup>&top;</sup>]) &nbsp;&nbsp;AND&nbsp;&nbsp; B<sub>t</sub> &perp; orth([V<sub>out</sub><sup>gen</sup>, B<sub>1</sub>, &hellip;, B<sub>t&minus;1</sub>])</strong>
-      </div>
-      <p><strong>Unified Dual-Lock Bilateral K-FAC</strong> measures <code>(U<sub>in</sub><sup>gen</sup>, V<sub>out</sub><sup>gen</sup>)</code> <em>once</em> and locks it permanently (zero decay), then appends each task&rsquo;s exact learned <code>(A<sub>t</sub><sup>&top;</sup>, B<sub>t</sub>)</code> via a 5-millisecond QR update—requiring <strong>zero extra backward passes</strong> and locking just <code>64</code> dimensions after 5 tasks (<code>4.2%</code> of 1.5B width; <code>3.1%</code> of 1.7B Llama width).</p>
+      <p><strong>12-Transformer Multi-Task Negative-Control Audit (<code>data/thermodynamic_grok_v163.json</code>, SHA-256 <code>39179005</code>):</strong> Replicating across three tasks (<code>mod_add</code>, <code>mod_mul</code>, <code>mod_quad</code> &times; 3 seeds) against 3 pure-memorization controls (<code>wd = 0</code>) strictly <em>without</em> validation labels honestly falsified unlabeled <code>PR &times; Tr(G<sub>out</sub>)</code> as an early lead indicator (<code>2/8, p = 0.965</code>), while proving three strictly unlabeled signatures vs. controls: spectral tail steepening (<code>&gamma;<sub>tail</sub></code>, <strong><code>p = 0.00606</code></strong>), peak unlabeled Fisher instability (<code>250&times;&ndash;2,700&times;</code> above controls, <strong><code>p = 0.00455</code></strong>), and delayed-grokking thin-shell <code>PR</code> collapse (<code>6/6</code> vs. <code>0/3</code> controls, <strong><code>p = 0.0119</code></strong>).</p>
 
-      <h2 id="benchmark">5. 36-Run Multi-Seed, Cross-Architecture Proof (Qwen2 &amp; Llama)</h2>
-      <p>Evaluating all six methods across <strong>5 sequential zero-shot-impossible tasks &times; 3 independent random seeds &times; 2 completely different model families &amp; tokenizers</strong> (<code>Qwen2.5-1.5B-Instruct</code> and <code>SmolLM2-1.7B-Instruct</code> Llama; 180 sequentially trained models; <code>data/why_networks_forget_v162.json</code>, SHA-256 <code>d61247de</code>):</p>
+      <h2 id="two-axis">4. Narrowed Rank-<i>k</i> Tail-on-Tail Bound &amp; Asymmetric Weight-Lock K-FAC</h2>
+      <p><strong>Exact Sufficiency vs. Practical Rank-<i>k</i> Truncation:</strong> In the un-truncated kernel, exact zeroing of K-FAC forgetting requires only <em>either</em> <code>A &isin; ker(&Sigma;<sub>in</sub>)</code> <em>or</em> <code>B &isin; ker(G<sub>out</sub>)</code> (bilateral orthogonality is <em>sufficient</em>, not necessary). Under practical rank-<i>k</i> truncation (<code>k = 32 &ll; d</code>), one-sided input projection leaves the head-on-tail cross-term <code>&lambda;<sub>&gt;k</sub><sup>in</sup>&mu;<sub>&le;k</sub><sup>out</sup></code>, whereas bilateral locking eliminates <em>both</em> head-on-tail cross-terms, leaving only the quadratically smaller tail-on-tail residual <code>&mu;<sub>k+1</sub><sup>out</sup>&lambda;<sub>k+1</sub><sup>in</sup>&parallel;B<sub>&perp;</sub>&parallel;<sub>F</sub><sup>2</sup>&parallel;A<sub>&perp;</sub>&parallel;<sub>F</sub><sup>2</sup></code>.</p>
+      <ul>
+        <li><strong>Axis 1 (Pretrained World-Knowledge Core):</strong> Permanent bilateral locking of <code>(U<sub>in,k</sub><sup>gen</sup>, V<sub>out,k</sub><sup>gen</sup>)</code> (never decayed). Diagonal <strong>EWC</strong> and task-only <strong>O-LoRA</strong> leave this axis open.</li>
+        <li><strong>Axis 2 (Inter-Task Adapter Addressing):</strong> Appending exact task input factors <code>A<sub>1:t&minus;1</sub><sup>&top;</sup></code> prevents inter-task overwrite, while freeing <code>B<sub>t</sub></code> from <code>B<sub>1:t&minus;1</sub></code> (<strong>Asymmetric Weight-Lock</strong>) preserves positive output transfer on narrow-template architectures like Llama.</li>
+      </ul>
+      <div class="callout-box" style="text-align:center;font-family:var(--mono);font-size:13.5px;">
+        <strong>A<sub>t</sub> &perp; orth([U<sub>in,k</sub><sup>gen</sup>, A<sub>1</sub><sup>&top;</sup>, &hellip;, A<sub>t&minus;1</sub><sup>&top;</sup>]) &nbsp;&nbsp;AND&nbsp;&nbsp; B<sub>t</sub> &perp; V<sub>out,k</sub><sup>gen</sup></strong> <span style="color:var(--muted);">(or orth([V<sub>out,k</sub><sup>gen</sup>, B<sub>1:t&minus;1</sub>]) for rigid Symmetric Dual-Lock)</span>
+      </div>
+      <p><strong>Zero-Overhead Exact Speed:</strong> Replacing per-task activation SVD backward passes with a 5-millisecond QR update requires <strong>zero extra backward passes</strong> and locks just <code>64</code> dimensions after 5 tasks (<code>4.2%</code> of 1.5B width; <code>3.1%</code> of 1.7B Llama width)—running a full 5-task continual chain in <strong><code>8.9&ndash;11.3 s</code></strong> on an AMD Radeon 8060S GPU.</p>
+
+      <h2 id="benchmark">5. 42-Run Zero-Overlap Held-Out Proof (Qwen2 &amp; Llama, 32 Unseen Probes)</h2>
+      <p>To eliminate in-sample anchor reuse completely, subspaces <code>(U<sub>in</sub><sup>gen</sup>, V<sub>out</sub><sup>gen</sup>)</code> are extracted strictly on the 16 protection anchors while primary general-knowledge KL is measured on <strong>32 completely disjoint unseen held-out facts</strong> (<code>0</code> overlap) across <strong>7 methods &times; 3 seeds &times; 2 model families</strong> (<code>data/asymmetric_duallock_v163.json</code>, SHA-256 <code>11f02953</code>):</p>
 
       <div class="table-scroll">
         <table class="data-table">
           <thead>
             <tr>
               <th>Method (3-Seed Mean &plusmn; Std)</th>
-              <th>General KL (&darr;)</th>
-              <th>KL &darr;</th>
+              <th><strong>Unseen KL (32p &darr;)</strong></th>
+              <th>Unseen &darr;</th>
+              <th>Anc. KL</th>
               <th>Prior Amnesia (&darr;)</th>
-              <th>T1 NLL</th>
               <th>Plast. (&uarr;)</th>
               <th><i>U</i><sub>col</sub> / <i>V</i><sub>col</sub></th>
             </tr>
           </thead>
           <tbody>
             <tr><td colspan="7" style="background:#f1f5f9;font-weight:700;color:#0f295c;">Panel A: Qwen2.5-1.5B-Instruct (Qwen2 Arch, d = 1536, L12&ndash;L16)</td></tr>
-            <tr><td>Standard Sequential LoRA</td><td>0.01410 &plusmn; 0.00331 b</td><td>1.00&times;</td><td>2.052 &plusmn; 0.676</td><td>4.18</td><td>100.0%</td><td>0.178 / 0.238</td></tr>
-            <tr><td>EWC (Empirical Diagonal Fisher)</td><td>0.01400 &plusmn; 0.00355 b</td><td>1.01&times;</td><td>3.232 &plusmn; 0.024</td><td>5.05</td><td>87.4%</td><td>0.177 / 0.239</td></tr>
-            <tr><td>O-LoRA (Task-Orthogonal <i>A<sub>t</sub></i>)</td><td>0.00973 &plusmn; 0.00107 b</td><td>1.45&times;</td><td>0.122 &plusmn; 0.133</td><td><strong>1.90</strong></td><td><strong>111.1%</strong></td><td>0.148 / 0.244</td></tr>
-            <tr><td>Recursive AlphaEdit (Input-Only)</td><td>0.00185 &plusmn; 0.00011 b</td><td>7.62&times;</td><td>2.826 &plusmn; 0.034</td><td>4.28</td><td>89.4%</td><td>0.024 / 0.236</td></tr>
-            <tr><td>Recursive Bilateral K-FAC (Act-SVD)</td><td><strong>0.00154 &plusmn; 0.00015 b</strong></td><td><strong>9.15&times;</strong></td><td>2.454 &plusmn; 0.522</td><td>4.07</td><td>93.0%</td><td>0.024 / 0.045</td></tr>
-            <tr class="row-highlight"><td><strong>⚡ Unified Dual-Lock Bilateral K-FAC</strong></td><td><strong>0.00189 &plusmn; 0.00010 b</strong></td><td><strong>7.46&times;</strong></td><td><strong>0.036 &plusmn; 0.024</strong></td><td><strong>1.92</strong></td><td><strong>108.7%</strong></td><td><strong>0.000 / 0.000</strong></td></tr>
+            <tr><td>Standard Sequential LoRA</td><td>0.00980 &plusmn; 0.00037 b</td><td>1.00&times;</td><td>0.01327 b</td><td>3.310 &plusmn; 0.450</td><td>100.0%</td><td>0.177 / 0.238</td></tr>
+            <tr><td>O-LoRA (Task-Orthogonal <i>A<sub>t</sub></i>)</td><td>0.00675 &plusmn; 0.00074 b</td><td>1.45&times;</td><td>0.00932 b</td><td>0.116 &plusmn; 0.034</td><td><strong>126.1%</strong></td><td>0.148 / 0.245</td></tr>
+            <tr><td>Recursive AlphaEdit (Input-Only)</td><td>0.00195 &plusmn; 0.00016 b</td><td>5.03&times;</td><td>0.00195 b</td><td>2.843 &plusmn; 0.154</td><td>101.7%</td><td>0.024 / 0.237</td></tr>
+            <tr><td>Recursive Bilateral K-FAC (Act-SVD)</td><td><strong>0.00177 &plusmn; 0.00004 b</strong></td><td><strong>5.54&times;</strong></td><td>0.00173 b</td><td>3.392 &plusmn; 0.226</td><td>95.4%</td><td>0.024 / 0.045</td></tr>
+            <tr><td>Symmetric Dual-Lock K-FAC</td><td>0.00190 &plusmn; 0.00014 b</td><td>5.16&times;</td><td><strong>0.00171 b</strong></td><td>0.029 &plusmn; 0.005</td><td>124.0%</td><td><strong>0.000 / 0.000</strong></td></tr>
+            <tr class="row-highlight"><td><strong>⚡ Asymmetric Weight-Lock K-FAC</strong></td><td><strong>0.00192 &plusmn; 0.00018 b</strong></td><td><strong>5.11&times;</strong></td><td>0.00200 b</td><td><strong>0.019 &plusmn; 0.011</strong></td><td><strong>124.6%</strong></td><td><strong>0.000 / 0.000</strong></td></tr>
             <tr><td colspan="7" style="background:#f1f5f9;font-weight:700;color:#0f295c;">Panel B: SmolLM2-1.7B-Instruct (Llama Arch, d = 2048, L10&ndash;L14)</td></tr>
-            <tr><td>Standard Sequential LoRA</td><td>0.01641 &plusmn; 0.00122 b</td><td>1.00&times;</td><td>0.458 &plusmn; 0.049</td><td>2.87</td><td>100.0%</td><td>0.170 / 0.168</td></tr>
-            <tr><td>EWC (Empirical Diagonal Fisher)</td><td>0.01664 &plusmn; 0.00135 b</td><td>0.99&times;</td><td>0.454 &plusmn; 0.031</td><td>2.87</td><td>100.0%</td><td>0.169 / 0.168</td></tr>
-            <tr><td>O-LoRA (Task-Orthogonal <i>A<sub>t</sub></i>)</td><td>0.00833 &plusmn; 0.00035 b</td><td>1.97&times;</td><td>0.001 &plusmn; 0.001</td><td><strong>1.88</strong></td><td>87.4%</td><td>0.131 / 0.174</td></tr>
-            <tr><td>Recursive AlphaEdit (Input-Only)</td><td>0.00129 &plusmn; 0.00004 b</td><td>12.72&times;</td><td>0.094 &plusmn; 0.018</td><td>2.40</td><td>95.5%</td><td>0.031 / 0.169</td></tr>
-            <tr><td>Recursive Bilateral K-FAC (Act-SVD)</td><td>0.00128 &plusmn; 0.00003 b</td><td>12.82&times;</td><td>0.080 &plusmn; 0.021</td><td>2.49</td><td>95.2%</td><td>0.031 / 0.013</td></tr>
-            <tr class="row-highlight"><td><strong>⚡ Unified Dual-Lock Bilateral K-FAC</strong></td><td><strong>0.00110 &plusmn; 0.00027 b</strong></td><td><strong>14.92&times;</strong></td><td><strong>0.000 &plusmn; 0.000</strong></td><td>2.29</td><td>76.2%*</td><td><strong>0.000 / 0.000</strong></td></tr>
+            <tr><td>Standard Sequential LoRA</td><td>0.02995 &plusmn; 0.00294 b</td><td>1.00&times;</td><td>0.01762 b</td><td>0.462 &plusmn; 0.066</td><td>100.0%</td><td>0.170 / 0.168</td></tr>
+            <tr><td>O-LoRA (Task-Orthogonal <i>A<sub>t</sub></i>)</td><td>0.01201 &plusmn; 0.00102 b</td><td>2.49&times;</td><td>0.00888 b</td><td>0.003 &plusmn; 0.003</td><td>86.8%</td><td>0.131 / 0.174</td></tr>
+            <tr><td>Recursive AlphaEdit (Input-Only)</td><td>0.00168 &plusmn; 0.00017 b</td><td>17.83&times;</td><td>0.00140 b</td><td>0.075 &plusmn; 0.021</td><td>96.0%</td><td>0.031 / 0.169</td></tr>
+            <tr><td>Recursive Bilateral K-FAC (Act-SVD)</td><td>0.00164 &plusmn; 0.00010 b</td><td>18.26&times;</td><td>0.00126 b</td><td>0.076 &plusmn; 0.014</td><td>95.8%</td><td>0.031 / 0.013</td></tr>
+            <tr><td><strong>Symmetric Dual-Lock K-FAC</strong></td><td><strong>0.00120 &plusmn; 0.00008 b</strong></td><td><strong>24.96&times;</strong></td><td>0.00110 b</td><td><strong>0.000 &plusmn; 0.000</strong></td><td>75.6%*</td><td><strong>0.000 / 0.000</strong></td></tr>
+            <tr class="row-highlight"><td><strong>⚡ Asymmetric Weight-Lock K-FAC</strong></td><td><strong>0.00152 &plusmn; 0.00005 b</strong></td><td><strong>19.70&times;</strong></td><td><strong>0.00106 b</strong></td><td><strong>0.001 &plusmn; 0.001</strong></td><td><strong>80.7%*</strong></td><td><strong>0.000 / 0.000</strong></td></tr>
           </tbody>
         </table>
       </div>
-      <p style="font-size:13px;color:var(--muted);">*<strong>Honest Trade-Off Note:</strong> On <code>SmolLM2-1.7B</code> (Llama), rigid output-side adapter locking eliminates 100% of prior amnesia (exact <code>0.000</code> on all 3 seeds) and cuts general KL <code>14.92&times;</code> while trading 23.8% plasticity (mirroring O-LoRA&rsquo;s <code>87.4%</code> drop) because all five symbolic tasks share a narrow output-template subspace. Both <strong>Recursive Bilateral K-FAC</strong> (<code>12.82&times;</code> KL &darr;, <code>95.2%</code> plast) and <strong>Dual-Lock</strong> (<code>14.92&times;</code> KL &darr;, <code>0.000</code> amnesia) define a clean Pareto frontier.</p>
+      <p style="font-size:13px;color:var(--muted);">*<strong>Exact Paired Statistics &amp; Honest Llama Trade-Off:</strong> On 32 completely unseen general prompts, Asymmetric Weight-Lock beats LoRA at <code>p = 0.00038 (d = 21.05)</code> on Qwen2 and <code>p = 0.00177 (d = 9.69)</code> on Llama, beats O-LoRA at <code>p = 0.00228 / 0.00171</code>, and significantly recovers Llama plasticity over rigid Symmetric Dual-Lock (<code>75.6% &rarr; 80.7%, p = 0.00167, d = 9.96</code>), while keeping exact <code>0.001 &plusmn; 0.001</code> amnesia.</p>
 
       <div class="figure-box">
         <img src="assets/wnf_fig1_two_axis_continual.svg" alt="Two-Axis Decomposition of Catastrophic Forgetting Across Qwen2 and Llama" style="width:100%;border-radius:8px;" />
@@ -198,7 +200,7 @@
       <h2 id="repro">8. Independent CPU Verification &amp; Downloadable Artifacts</h2>
       <div class="cta-panel" style="margin-top:16px;">
         <h3>Verify Every Receipt Offline in 2 Seconds</h3>
-        <p>Zero GPU required to audit all SHA-256 hashes, null controls, and 36-run Qwen2 + Llama results.</p>
+        <p>Zero GPU required to audit all SHA-256 hashes, null controls, 42-run zero-overlap held-out Qwen2 + Llama results, 12-transformer Genesis negative controls, and <code>7.61B &rarr; 1.5B</code> calibrated teleportation receipts.</p>
         <div class="code-strip">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
 cd cortex-artificial-cognition
 pip install -e . &amp;&amp; cortex verify</div>

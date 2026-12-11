@@ -1,0 +1,286 @@
+{
+  "schema_version": "cortex_singularity_teleport_v163",
+  "timestamp_utc": "2026-12-11T11:19:55.123550+00:00",
+  "runtime_sec": 1419.1,
+  "zero_overlap_verified": true,
+  "zero_donor_in_ram_verified": true,
+  "donor_model": "Qwen/Qwen2.5-7B-Instruct",
+  "student_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "donor_28layer_singularity_profile": [
+    {
+      "layer": 0,
+      "pr": 64.991,
+      "top1_energy_frac": 0.0656,
+      "s1_over_s2": 1.097
+    },
+    {
+      "layer": 1,
+      "pr": 51.576,
+      "top1_energy_frac": 0.0864,
+      "s1_over_s2": 1.167
+    },
+    {
+      "layer": 2,
+      "pr": 64.549,
+      "top1_energy_frac": 0.068,
+      "s1_over_s2": 1.091
+    },
+    {
+      "layer": 3,
+      "pr": 66.041,
+      "top1_energy_frac": 0.0643,
+      "s1_over_s2": 1.093
+    },
+    {
+      "layer": 4,
+      "pr": 66.34,
+      "top1_energy_frac": 0.0653,
+      "s1_over_s2": 1.129
+    },
+    {
+      "layer": 5,
+      "pr": 59.528,
+      "top1_energy_frac": 0.0761,
+      "s1_over_s2": 1.176
+    },
+    {
+      "layer": 6,
+      "pr": 52.26,
+      "top1_energy_frac": 0.0847,
+      "s1_over_s2": 1.206
+    },
+    {
+      "layer": 7,
+      "pr": 55.497,
+      "top1_energy_frac": 0.082,
+      "s1_over_s2": 1.216
+    },
+    {
+      "layer": 8,
+      "pr": 59.166,
+      "top1_energy_frac": 0.0755,
+      "s1_over_s2": 1.212
+    },
+    {
+      "layer": 9,
+      "pr": 71.622,
+      "top1_energy_frac": 0.0638,
+      "s1_over_s2": 1.186
+    },
+    {
+      "layer": 10,
+      "pr": 68.234,
+      "top1_energy_frac": 0.0632,
+      "s1_over_s2": 1.129
+    },
+    {
+      "layer": 11,
+      "pr": 64.044,
+      "top1_energy_frac": 0.068,
+      "s1_over_s2": 1.156
+    },
+    {
+      "layer": 12,
+      "pr": 59.059,
+      "top1_energy_frac": 0.0727,
+      "s1_over_s2": 1.151
+    },
+    {
+      "layer": 13,
+      "pr": 58.93,
+      "top1_energy_frac": 0.0706,
+      "s1_over_s2": 1.113
+    },
+    {
+      "layer": 14,
+      "pr": 55.179,
+      "top1_energy_frac": 0.0763,
+      "s1_over_s2": 1.144
+    },
+    {
+      "layer": 15,
+      "pr": 48.094,
+      "top1_energy_frac": 0.0887,
+      "s1_over_s2": 1.193
+    },
+    {
+      "layer": 16,
+      "pr": 47.157,
+      "top1_energy_frac": 0.0895,
+      "s1_over_s2": 1.184
+    },
+    {
+      "layer": 17,
+      "pr": 46.246,
+      "top1_energy_frac": 0.0905,
+      "s1_over_s2": 1.179
+    },
+    {
+      "layer": 18,
+      "pr": 43.677,
+      "top1_energy_frac": 0.0947,
+      "s1_over_s2": 1.189
+    },
+    {
+      "layer": 19,
+      "pr": 44.604,
+      "top1_energy_frac": 0.0895,
+      "s1_over_s2": 1.153
+    },
+    {
+      "layer": 20,
+      "pr": 46.731,
+      "top1_energy_frac": 0.0818,
+      "s1_over_s2": 1.101
+    },
+    {
+      "layer": 21,
+      "pr": 54.126,
+      "top1_energy_frac": 0.0703,
+      "s1_over_s2": 1.067
+    },
+    {
+      "layer": 22,
+      "pr": 60.736,
+      "top1_energy_frac": 0.0616,
+      "s1_over_s2": 1.021
+    },
+    {
+      "layer": 23,
+      "pr": 68.931,
+      "top1_energy_frac": 0.0594,
+      "s1_over_s2": 1.065
+    },
+    {
+      "layer": 24,
+      "pr": 71.334,
+      "top1_energy_frac": 0.0592,
+      "s1_over_s2": 1.091
+    },
+    {
+      "layer": 25,
+      "pr": 74.435,
+      "top1_energy_frac": 0.0582,
+      "s1_over_s2": 1.104
+    },
+    {
+      "layer": 26,
+      "pr": 79.807,
+      "top1_energy_frac": 0.0526,
+      "s1_over_s2": 1.068
+    },
+    {
+      "layer": 27,
+      "pr": 65.002,
+      "top1_energy_frac": 0.0673,
+      "s1_over_s2": 1.119
+    }
+  ],
+  "arms": {
+    "arm_A_raw_L14_16_18": {
+      "spec": {
+        "donor_layers": [
+          14,
+          16,
+          18
+        ],
+        "student_layers": [
+          14,
+          16,
+          18
+        ],
+        "drop_top_m": 0,
+        "clip_iw_q": null,
+        "alpha_scale": 1.0
+      },
+      "align_cos": {
+        "L14->L14": 0.8609,
+        "L16->L16": 0.8648,
+        "L18->L18": 0.8573
+      },
+      "base_acc": 0.32,
+      "procrustes_acc": 0.49,
+      "shuffled_acc": 0.34,
+      "random_acc": 0.25,
+      "delta_margin_vs_base": 0.5519,
+      "shuffled_delta_margin": 0.1844,
+      "random_delta_margin": -0.0274,
+      "improved_count": 67,
+      "p_vs_base": 5e-05,
+      "p_vs_shuffled": 5e-05,
+      "p_vs_random": 5e-05,
+      "verdict": "PASS"
+    },
+    "arm_B_deflated_L14_16_18": {
+      "spec": {
+        "donor_layers": [
+          14,
+          16,
+          18
+        ],
+        "student_layers": [
+          14,
+          16,
+          18
+        ],
+        "drop_top_m": 2,
+        "clip_iw_q": 0.9,
+        "alpha_scale": 0.7
+      },
+      "align_cos": {
+        "L14->L14": 0.8522,
+        "L16->L16": 0.8614,
+        "L18->L18": 0.8491
+      },
+      "base_acc": 0.32,
+      "procrustes_acc": 0.47,
+      "shuffled_acc": 0.3,
+      "random_acc": 0.33,
+      "delta_margin_vs_base": 0.4548,
+      "shuffled_delta_margin": 0.1165,
+      "random_delta_margin": 0.0992,
+      "improved_count": 70,
+      "p_vs_base": 5e-05,
+      "p_vs_shuffled": 5e-05,
+      "p_vs_random": 5e-05,
+      "verdict": "PASS"
+    },
+    "arm_C_semantic_L18_20_22_deflated": {
+      "spec": {
+        "donor_layers": [
+          18,
+          20,
+          22
+        ],
+        "student_layers": [
+          18,
+          20,
+          22
+        ],
+        "drop_top_m": 1,
+        "clip_iw_q": 0.9,
+        "alpha_scale": 0.65
+      },
+      "align_cos": {
+        "L18->L18": 0.8553,
+        "L20->L20": 0.8495,
+        "L22->L22": 0.8566
+      },
+      "base_acc": 0.32,
+      "procrustes_acc": 0.45,
+      "shuffled_acc": 0.3,
+      "random_acc": 0.27,
+      "delta_margin_vs_base": 0.3459,
+      "shuffled_delta_margin": -0.0143,
+      "random_delta_margin": -0.0008,
+      "improved_count": 74,
+      "p_vs_base": 5e-05,
+      "p_vs_shuffled": 5e-05,
+      "p_vs_random": 5e-05,
+      "verdict": "PASS"
+    }
+  },
+  "exported_cartridge": "truthful_ml3_7b_to_15b_deflated.ctx",
+  "verdict": "PASS",
+  "sha256": "15e19a84d0cd627949e9d2d9a8df60899fab4a25788f255712516bd20665dde8"
+}
