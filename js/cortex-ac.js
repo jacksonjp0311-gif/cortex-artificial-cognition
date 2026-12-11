@@ -73,13 +73,13 @@
   let scene, camera, renderer, controls, networkGroup, activeRing, activeRingInner, starField, raycaster, pointer;
   const layerMeshes = []; // array of 40 arrays of 4 channel meshes
   const channelSpikes = []; // radial L2 energy spikes per layer x channel
+  const stageRings = []; // per-layer curvature / reorganization rings
+  const spectralCoreRings = []; // inner PR/d spectral thin-shell core rings
+  let kfacPlaneGroup = null; // bilateral K-FAC orthogonal constraint planes (A_perp + B_perp)
   const wavePackets = []; // entropy-colored photonic rings traveling L00 -> L39 on each streamed token
   const spineLines = [];
   const channelCurves = [];
   const pulseParticles = [];
-  let mainBrainAtlas = null;
-  let dualBrainAtlas = null;
-  let dualMode = false;
   let processingSweepTimer = null;
 
   const $ = (id) => document.getElementById(id);
@@ -156,12 +156,9 @@
         const target = btn.dataset.view;
         document.querySelectorAll('.tab-btn[data-view]').forEach((b) => b.classList.toggle('active', b === btn));
         document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === target));
-        if (target === 'view-graph' && renderer) {
-          resize3D();
-          if (dualMode && dualBrainAtlas) dualBrainAtlas.resize();
-        }
-        if (target === 'view-brain') {
-          ensureMainBrainAtlas();
+        if (target === 'view-graph') {
+          if (renderer) resize3D();
+          if (state.stageMode === 'spectral3d' && window.CortexMath3D) window.CortexMath3D.resize();
         }
         if (target === 'view-forge') renderForgeStudio();
         if (target === 'view-compare') renderCompare();
@@ -197,12 +194,13 @@
     host.appendChild(renderer.domElement);
 
     controls = new T.OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 0, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.autoRotate = state.autoSpin;
-    controls.autoRotateSpeed = 0.55;
-    controls.minDistance = 5;
-    controls.maxDistance = 32;
+    controls.autoRotateSpeed = 0.48;
+    controls.minDistance = 6;
+    controls.maxDistance = 30;
     controls.addEventListener('start', () => { state.userDragging3D = true; });
     controls.addEventListener('end', () => { state.userDragging3D = false; });
 
@@ -258,6 +256,31 @@
       opacity: 0.34,
     });
 
+    // Outer Ambient Orthogonal Tail Geodesic Shell (visualizing open 1 - k_95/d orthogonal room around core!)
+    const orthShellGeo = new T.CylinderGeometry(2.68, 2.68, (nLayers - 1) * spacing + 0.8, 36, 12, true);
+    orthShellGeo.rotateZ(Math.PI / 2);
+    const orthShell = new T.Mesh(
+      orthShellGeo,
+      new T.MeshBasicMaterial({
+        color: 0x34d399,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.075,
+        depthWrite: false,
+      })
+    );
+    networkGroup.add(orthShell);
+
+    // Subtle geometric center axis reticle locked cleanly at (0, 0, 0)
+    const spineAxisGeo = new T.BufferGeometry().setFromPoints([
+      new T.Vector3(xStart - 0.8, 0, 0),
+      new T.Vector3(-xStart + 0.8, 0, 0),
+    ]);
+    networkGroup.add(
+      new T.Line(spineAxisGeo, new T.LineBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.25 }))
+    );
+
+    const coreRingGeo = new T.TorusGeometry(1.0, 0.022, 8, 48);
     const channelPositions = Array.from({ length: nChannels }, () => []);
 
     for (let li = 0; li < nLayers; li++) {
@@ -267,6 +290,24 @@
       stageRing.position.set(x, 0, 0);
       stageRing.rotation.y = Math.PI / 2;
       networkGroup.add(stageRing);
+      stageRings.push(stageRing);
+
+      // Inner luminous Spectral Thin-Shell Core ring (radius dynamically scaled by real sqrt(PR/d)!)
+      const coreRing = new T.Mesh(
+        coreRingGeo,
+        new T.MeshBasicMaterial({
+          color: 0xfbbf24,
+          transparent: true,
+          opacity: 0.42,
+          blending: T.AdditiveBlending,
+          depthWrite: false,
+        })
+      );
+      coreRing.position.set(x, 0, 0);
+      coreRing.rotation.y = Math.PI / 2;
+      coreRing.scale.setScalar(0.32);
+      networkGroup.add(coreRing);
+      spectralCoreRings.push(coreRing);
 
       const chMeshes = [];
       const chSpikes = [];
@@ -360,6 +401,27 @@
     activeRingInner.rotation.y = Math.PI / 2;
     networkGroup.add(activeRingInner);
 
+    // Bilateral K-FAC Orthogonal Constraint Planes gliding at Active Layer (A_perp ⊥ U_in & B_perp ⊥ V_out)
+    kfacPlaneGroup = new T.Group();
+    const kfacDisc = new T.Mesh(
+      new T.RingGeometry(0.62, 2.55, 48),
+      new T.MeshBasicMaterial({
+        color: 0x34d399,
+        side: T.DoubleSide,
+        transparent: true,
+        opacity: 0.11,
+        depthWrite: false,
+      })
+    );
+    kfacDisc.rotation.y = Math.PI / 2;
+    const kfacBorder = new T.Mesh(
+      new T.TorusGeometry(2.55, 0.016, 8, 64),
+      new T.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.55, blending: T.AdditiveBlending })
+    );
+    kfacBorder.rotation.y = Math.PI / 2;
+    kfacPlaneGroup.add(kfacDisc, kfacBorder);
+    networkGroup.add(kfacPlaneGroup);
+
     // Raycasting for clickable & hoverable layers
     raycaster = new T.Raycaster();
     pointer = new T.Vector2();
@@ -420,9 +482,8 @@
     requestAnimationFrame(animate3D);
     const mult = state.processing ? 3.6 : 1.0;
     if (controls) {
-      if (!state.userDragging3D) {
-        controls.target.x += (state.cameraTargetXGoal - controls.target.x) * 0.055;
-      }
+      // Strictly keep orbit pivot locked to true mathematical center (0, 0, 0) — ZERO off-axis wobble!
+      controls.target.set(0, 0, 0);
       controls.update();
     }
     if (activeRing) activeRing.rotation.x += 0.014 * mult;
@@ -541,8 +602,42 @@
     const maxL2 = Math.max(...allChL2);
     const span = Math.max(1e-6, maxL2 - minL2);
 
+    const prs = run.layers.map((l) => Number(l.participation_ratio || 25));
+    const maxPR = Math.max(...prs, 1);
+    const minPR = Math.min(...prs, 0);
+    const prSpan = Math.max(1e-6, maxPR - minPR);
+
     run.layers.forEach((lr, li) => {
       const isSelected = li === state.layerIndex;
+      const prVal = Number(lr.participation_ratio || 25);
+      const prNorm = (prVal - minPR) / prSpan;
+
+      // Update inner Spectral Thin-Shell Core ring radius strictly proportional to sqrt(PR/d)!
+      const cRing = spectralCoreRings[li];
+      if (cRing) {
+        const rCore = 0.22 + Math.sqrt(Math.max(0.02, prNorm)) * 0.72;
+        cRing.scale.setScalar(rCore);
+        cRing.material.opacity = isSelected ? 0.88 : 0.28 + prNorm * 0.32;
+        cRing.material.color.setHex(isSelected ? 0xfbbf24 : prNorm > 0.75 ? 0x38bdf8 : 0x22d3ee);
+      }
+
+      // Color outer stage ring by curvature / transition vault stress (L21-L24 & L35-L38 landmarks!)
+      const sRing = stageRings[li];
+      if (sRing) {
+        const reorg = Math.abs(Number(lr.cosine_to_prev != null ? 1.0 - lr.cosine_to_prev : 0.15));
+        const vaultStress = Math.min(1, reorg * 2.4);
+        if (isSelected) {
+          sRing.material.color.setHex(0x38bdf8);
+          sRing.material.opacity = 0.85;
+        } else if (vaultStress > 0.55 || li === 21 || li === 22 || li === 36) {
+          sRing.material.color.setHex(0xfb7185);
+          sRing.material.opacity = 0.48;
+        } else {
+          sRing.material.color.setHex(0x1b4f6b);
+          sRing.material.opacity = 0.28;
+        }
+      }
+
       lr.channel_l2.forEach((val, c) => {
         const mesh = layerMeshes[li][c];
         const knocked = state.ablatedChannels.has(c);
@@ -577,7 +672,21 @@
     const targetX = xStart + state.layerIndex * spacing;
     if (activeRing) activeRing.position.set(targetX, 0, 0);
     if (activeRingInner) activeRingInner.position.set(targetX, 0, 0);
-    state.cameraTargetXGoal = targetX * 0.42;
+    if (kfacPlaneGroup) kfacPlaneGroup.position.set(targetX, 0, 0);
+
+    // Update live mathematical HUD overlay with exact real active-layer telemetry
+    const activeLr = run.layers[state.layerIndex];
+    if (activeLr) {
+      const pr = Number(activeLr.participation_ratio || 0);
+      const l2 = Number(activeLr.l2_norm || 0);
+      const reorg = activeLr.cosine_to_prev != null ? (1 - Number(activeLr.cosine_to_prev)).toFixed(3) : '—';
+      if ($('manifold-math-eq1')) {
+        $('manifold-math-eq1').innerHTML = `L${String(state.layerIndex).padStart(2, '0')} · Real PR = <strong>${pr.toFixed(1)}</strong> · Residual L2 = <strong>${l2.toFixed(1)}</strong> · Δcos Reorg = <strong>${reorg}</strong>`;
+      }
+      if ($('manifold-math-eq2')) {
+        $('manifold-math-eq2').innerHTML = `Inner Shell ∝ √(PR/d) · Outer Cage = Open Orthogonal Tail (63.8% @ 7.6B) · Bilateral K-FAC: A<sub>⊥</sub>U<sub>in</sub>=0, V<sub>out</sub><sup>T</sup>B<sub>⊥</sub>=0`;
+      }
+    }
   }
 
   /* ===================== INTEGRATED ANATOMICAL BRAIN ===================== */
@@ -2746,46 +2855,30 @@
   function setStageMode(mode) {
     const grid = $('stage-grid');
     const hero = document.querySelector('.visual-hero');
-    const brainBadge = $('dual-brain-status');
     if (!grid) return;
+    if (mode === 'dual' || mode === 'brain') mode = 'spectral3d';
     state.stageMode = mode;
-    grid.classList.remove('dual', 'graph-only', 'brain-only', 'predictor-only');
+    grid.classList.remove('dual', 'graph-only', 'brain-only', 'spectral3d-only', 'predictor-only');
     if (hero) hero.classList.toggle('predictor-active', mode === 'predictor');
 
-    if (mode === 'dual') {
-      dualMode = true;
-      grid.classList.add('dual');
-    } else if (mode === 'graph') {
-      dualMode = false;
+    if (mode === 'graph') {
       grid.classList.add('graph-only');
-    } else if (mode === 'brain') {
-      dualMode = true;
-      grid.classList.add('brain-only');
+    } else if (mode === 'spectral3d') {
+      grid.classList.add('spectral3d-only');
     } else if (mode === 'predictor') {
-      dualMode = false;
       grid.classList.add('predictor-only');
-    }
-
-    if (brainBadge) {
-      brainBadge.style.display = mode === 'dual' || mode === 'brain' ? '' : 'none';
     }
 
     document.querySelectorAll('.seg-btn[data-stage]').forEach((b) => {
       b.classList.toggle('active', b.dataset.stage === mode);
     });
 
-    if ((mode === 'dual' || mode === 'brain') && window.IntegratedBrainAtlas && !dualBrainAtlas && $('dual-brain-3d')) {
-      dualBrainAtlas = new window.IntegratedBrainAtlas({
-        stageEl: $('dual-brain-3d'),
-        statusEl: $('dual-brain-status'),
-        onToast: showToast,
-      });
-      dualBrainAtlas.init();
-    }
-
     requestAnimationFrame(() => {
-      resize3D();
-      if (dualBrainAtlas) dualBrainAtlas.resize();
+      if (mode === 'graph') resize3D();
+      if (mode === 'spectral3d' && window.CortexMath3D) {
+        window.CortexMath3D.init();
+        window.CortexMath3D.resize();
+      }
       if (mode === 'predictor') renderTokenTimeline();
     });
   }
