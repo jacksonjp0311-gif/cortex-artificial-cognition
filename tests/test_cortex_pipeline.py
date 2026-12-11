@@ -114,7 +114,9 @@ class TestCortexTelemetryAndAlignment(unittest.TestCase):
         index_html = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("EDUCATIONAL ANATOMICAL REF", atlas_html)
         self.assertIn("NO QWEN MAPPING", atlas_html)
-        self.assertIn("atlas.html", index_html)
+        self.assertNotIn("view-brain", index_html)
+        self.assertIn("spectral3d-pane", index_html)
+        self.assertIn("cortex-math3d.js", index_html)
         self.assertIn("Not a biological decoder", self.alignment["scientific_framing"])
 
 
