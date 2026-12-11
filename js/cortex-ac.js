@@ -179,8 +179,8 @@
 
     const w = host.clientWidth || 320;
     const h = host.clientHeight || 320;
-    camera = new T.PerspectiveCamera(42, w / h, 0.1, 120);
-    camera.position.set(11.5, 5.2, 13.5);
+    camera = new T.PerspectiveCamera(40, w / h, 0.1, 120);
+    camera.position.set(0, 3.4, 15.6);
 
     renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
     renderer.setClearColor(0x020307, 1);
@@ -602,34 +602,41 @@
     const maxL2 = Math.max(...allChL2);
     const span = Math.max(1e-6, maxL2 - minL2);
 
-    const prs = run.layers.map((l) => Number(l.participation_ratio || 25));
-    const maxPR = Math.max(...prs, 1);
-    const minPR = Math.min(...prs, 0);
-    const prSpan = Math.max(1e-6, maxPR - minPR);
+    // Real per-layer dispersion & thin-shell metrics from actual /api/replay tensor stats
+    const layerDisp = run.layers.map((l) => {
+      const ch = l.channel_l2 || [1, 1, 1, 1];
+      const s1 = ch.reduce((a, b) => a + b * b, 0);
+      const s2 = ch.reduce((a, b) => a + Math.pow(b, 4), 0);
+      const prCh = s2 > 1e-12 ? (s1 * s1) / s2 : 1.0; // real 1..4 channel effective dimensionality
+      const kurt = Number(l.excess_kurtosis || 0);
+      const dRatio = Number(l.residual_delta_ratio || 0);
+      const cosPrev = l.cos_to_prev_layer != null ? Number(l.cos_to_prev_layer) : 1.0;
+      return { prCh, kurt, dRatio, deltaCos: Math.max(0, 1.0 - cosPrev) };
+    });
+    const maxDelta = Math.max(...layerDisp.map((x) => x.dRatio), 0.1);
+    const maxKurt = Math.max(...layerDisp.map((x) => x.kurt), 1.0);
 
     run.layers.forEach((lr, li) => {
       const isSelected = li === state.layerIndex;
-      const prVal = Number(lr.participation_ratio || 25);
-      const prNorm = (prVal - minPR) / prSpan;
-
-      // Update inner Spectral Thin-Shell Core ring radius strictly proportional to sqrt(PR/d)!
+      const m = layerDisp[li];
+      // Inner Spectral Thin-Shell Core ring: narrower when excess kurtosis is high (heavy-tailed concentration!)
+      const concNorm = Math.min(1, Math.max(0, m.kurt / maxKurt));
       const cRing = spectralCoreRings[li];
       if (cRing) {
-        const rCore = 0.22 + Math.sqrt(Math.max(0.02, prNorm)) * 0.72;
+        const rCore = 0.24 + (1.0 - concNorm * 0.55) * 0.55 + (m.prCh / 4.0) * 0.18;
         cRing.scale.setScalar(rCore);
-        cRing.material.opacity = isSelected ? 0.88 : 0.28 + prNorm * 0.32;
-        cRing.material.color.setHex(isSelected ? 0xfbbf24 : prNorm > 0.75 ? 0x38bdf8 : 0x22d3ee);
+        cRing.material.opacity = isSelected ? 0.92 : 0.30 + concNorm * 0.34;
+        cRing.material.color.setHex(isSelected ? 0xfbbf24 : concNorm > 0.65 ? 0x38bdf8 : 0x22d3ee);
       }
 
-      // Color outer stage ring by curvature / transition vault stress (L21-L24 & L35-L38 landmarks!)
+      // Color outer stage ring by real residual reorganization / curvature stress (L21-L24 & L35-L38!)
       const sRing = stageRings[li];
       if (sRing) {
-        const reorg = Math.abs(Number(lr.cosine_to_prev != null ? 1.0 - lr.cosine_to_prev : 0.15));
-        const vaultStress = Math.min(1, reorg * 2.4);
+        const vaultStress = Math.min(1, m.dRatio / maxDelta);
         if (isSelected) {
           sRing.material.color.setHex(0x38bdf8);
           sRing.material.opacity = 0.85;
-        } else if (vaultStress > 0.55 || li === 21 || li === 22 || li === 36) {
+        } else if (vaultStress > 0.62 || li === 21 || li === 22 || li === 36) {
           sRing.material.color.setHex(0xfb7185);
           sRing.material.opacity = 0.48;
         } else {
@@ -676,88 +683,19 @@
 
     // Update live mathematical HUD overlay with exact real active-layer telemetry
     const activeLr = run.layers[state.layerIndex];
-    if (activeLr) {
-      const pr = Number(activeLr.participation_ratio || 0);
+    const activeM = layerDisp[state.layerIndex];
+    if (activeLr && activeM) {
       const l2 = Number(activeLr.l2_norm || 0);
-      const reorg = activeLr.cosine_to_prev != null ? (1 - Number(activeLr.cosine_to_prev)).toFixed(3) : '—';
+      const kurt = activeM.kurt.toFixed(2);
+      const dCos = activeM.deltaCos.toFixed(3);
+      const dRat = activeM.dRatio.toFixed(3);
+      const prCh = activeM.prCh.toFixed(2);
       if ($('manifold-math-eq1')) {
-        $('manifold-math-eq1').innerHTML = `L${String(state.layerIndex).padStart(2, '0')} · Real PR = <strong>${pr.toFixed(1)}</strong> · Residual L2 = <strong>${l2.toFixed(1)}</strong> · Δcos Reorg = <strong>${reorg}</strong>`;
+        $('manifold-math-eq1').innerHTML = `L${String(state.layerIndex).padStart(2, '0')} · L2=<strong>${l2.toFixed(1)}</strong> · Ch-PR=<strong>${prCh}/4</strong> · Kurtosis=<strong>${kurt}</strong> · Δcos=<strong>${dCos}</strong> · ΔRes=<strong>${dRat}</strong>`;
       }
       if ($('manifold-math-eq2')) {
-        $('manifold-math-eq2').innerHTML = `Inner Shell ∝ √(PR/d) · Outer Cage = Open Orthogonal Tail (63.8% @ 7.6B) · Bilateral K-FAC: A<sub>⊥</sub>U<sub>in</sub>=0, V<sub>out</sub><sup>T</sup>B<sub>⊥</sub>=0`;
+        $('manifold-math-eq2').innerHTML = `Inner Core ∝ Thin-Shell Concentration · Outer Cage = Open Orthogonal Tail (63.8% @ 7.6B) · A<sub>⊥</sub>U<sub>in</sub>=0, V<sub>out</sub><sup>T</sup>B<sub>⊥</sub>=0`;
       }
-    }
-  }
-
-  /* ===================== INTEGRATED ANATOMICAL BRAIN ===================== */
-  function ensureMainBrainAtlas() {
-    if (!window.IntegratedBrainAtlas) return;
-    if (!mainBrainAtlas) {
-      mainBrainAtlas = new window.IntegratedBrainAtlas({
-        stageEl: $('main-brain-3d'),
-        regionListEl: $('brain-region-list'),
-        infoEl: $('brain-region-info'),
-        statusEl: $('main-brain-status'),
-        onToast: showToast,
-      });
-      mainBrainAtlas.init();
-
-      const setModeBtns = (mode) => {
-        mainBrainAtlas.setVisualMode(mode);
-        $('brain-mode-holo')?.classList.toggle('active', mode === 'hologram');
-        $('brain-mode-xray')?.classList.toggle('active', mode === 'xray');
-        $('brain-mode-thermal')?.classList.toggle('active', mode === 'thermal');
-        $('brain-mode-wire')?.classList.toggle('active', mode === 'wire');
-      };
-      $('brain-mode-holo')?.addEventListener('click', () => setModeBtns('hologram'));
-      $('brain-mode-xray')?.addEventListener('click', () => setModeBtns('xray'));
-      $('brain-mode-thermal')?.addEventListener('click', () => setModeBtns('thermal'));
-      $('brain-mode-wire')?.addEventListener('click', () => setModeBtns('wire'));
-      $('brain-spin-btn')?.addEventListener('click', (e) => {
-        e.currentTarget.classList.toggle('active', mainBrainAtlas.toggleSpin());
-      });
-      $('brain-isolate-btn')?.addEventListener('click', (e) => {
-        e.currentTarget.classList.toggle('active', mainBrainAtlas.toggleIsolate());
-      });
-      $('brain-scan-btn')?.addEventListener('click', (e) => {
-        e.currentTarget.classList.toggle('active', mainBrainAtlas.toggleScanFx());
-      });
-      const setHemiBtns = (mode) => {
-        mainBrainAtlas.setHemi(mode);
-        $('brain-hemi-both')?.classList.toggle('active', mode === 'both');
-        $('brain-hemi-left')?.classList.toggle('active', mode === 'left');
-        $('brain-hemi-right')?.classList.toggle('active', mode === 'right');
-      };
-      $('brain-hemi-both')?.addEventListener('click', () => setHemiBtns('both'));
-      $('brain-hemi-left')?.addEventListener('click', () => setHemiBtns('left'));
-      $('brain-hemi-right')?.addEventListener('click', () => setHemiBtns('right'));
-      $('brain-reset-btn')?.addEventListener('click', () => mainBrainAtlas.resetView());
-    } else {
-      mainBrainAtlas.resize();
-    }
-  }
-
-  function toggleDualBrain() {
-    dualMode = !dualMode;
-    $('stage-grid')?.classList.toggle('dual', dualMode);
-    $('dual-brain-btn')?.classList.toggle('active', dualMode);
-    if (dualMode && window.IntegratedBrainAtlas) {
-      if (!dualBrainAtlas) {
-        dualBrainAtlas = new window.IntegratedBrainAtlas({
-          stageEl: $('dual-brain-3d'),
-          statusEl: $('dual-brain-status'),
-          onToast: showToast,
-        });
-        dualBrainAtlas.init();
-      }
-      requestAnimationFrame(() => {
-        resize3D();
-        dualBrainAtlas.resize();
-      });
-      showToast('DUAL STAGE ONLINE · GRAPH + UNMAPPED BRAIN REF');
-    } else {
-      requestAnimationFrame(() => resize3D());
-      showToast('SINGLE STAGE · COMPUTATIONAL GRAPH');
     }
   }
 
@@ -1159,8 +1097,7 @@
     const txt = $('process-pill-text');
     if (pill) pill.classList.toggle('active', active);
     if (txt) txt.textContent = label;
-    if (dualBrainAtlas) dualBrainAtlas.setProcessing(active);
-    if (mainBrainAtlas) mainBrainAtlas.setProcessing(active);
+    if (window.CortexMath3D?.setProcessing) window.CortexMath3D.setProcessing(active);
 
     clearInterval(processingSweepTimer);
     if (active) {
@@ -1851,8 +1788,7 @@
               ? payload.entropy_top_k_bits
               : (isFiniteNum(payload.entropy_top10_bits) ? payload.entropy_top10_bits : 0.35);
             spawnWavePacket(pulseH);
-            if (dualBrainAtlas) dualBrainAtlas.triggerTokenPulse(pulseH);
-            if (mainBrainAtlas) mainBrainAtlas.triggerTokenPulse(pulseH);
+            if (window.CortexMath3D?.pulse) window.CortexMath3D.pulse(pulseH);
           } else if (ev === 'done') {
             donePayload = payload;
           } else if (ev === 'error') {
@@ -2976,11 +2912,11 @@
 
     $('reset-3d-btn')?.addEventListener('click', () => {
       if (camera && controls) {
-        camera.position.set(11.5, 5.2, 13.5);
+        camera.position.set(0, 3.4, 15.6);
         controls.target.set(0, 0, 0);
         controls.update();
       }
-      if (dualBrainAtlas) dualBrainAtlas.resetView();
+      if (window.CortexMath3D?.resetView) window.CortexMath3D.resetView();
     });
 
     $('verify-replay-btn')?.addEventListener('click', async () => {
