@@ -4,11 +4,14 @@
 
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$TargetCmd = Join-Path $Root 'Launch-Cortex-AC.cmd'
-$IconPath = Join-Path $Root 'assets\cortex-icon.ico'
+$SilentVbs = Join-Path $Root 'Launch-Cortex-Silent.vbs'
+$IconV16 = Join-Path $Root 'assets\cortex-studio-v16.ico'
+$IconFallback = Join-Path $Root 'assets\cortex-icon.ico'
+$IconPath = if (Test-Path $IconV16) { $IconV16 } else { $IconFallback }
+$WScript = Join-Path $env:WINDIR 'System32\wscript.exe'
 
-if (-not (Test-Path $TargetCmd)) {
-  throw "Missing launcher: $TargetCmd"
+if (-not (Test-Path $SilentVbs)) {
+  throw "Missing silent launcher: $SilentVbs"
 }
 if (-not (Test-Path $IconPath)) {
   throw "Missing application icon: $IconPath"
@@ -21,15 +24,16 @@ $DesktopLink = Join-Path $Desktop 'CORTEX — Artificial Cognition.lnk'
 $WshShell = New-Object -ComObject WScript.Shell
 foreach ($LinkPath in @($DesktopLink, $StartMenu)) {
   $Shortcut = $WshShell.CreateShortcut($LinkPath)
-  $Shortcut.TargetPath = $TargetCmd
+  $Shortcut.TargetPath = $WScript
+  $Shortcut.Arguments = "//nologo `"$SilentVbs`""
   $Shortcut.WorkingDirectory = $Root
   $Shortcut.IconLocation = "$IconPath,0"
-  $Shortcut.WindowStyle = 7  # Minimized launcher console so browser takes focus cleanly
-  $Shortcut.Description = 'CORTEX Studio v16.0.0 — Glass-Box AI Creator, Weight Editor, Signed .ctx Cognitive Cartridges, Recursive Bilateral K-FAC, Genesis Lab & Spectral MRI'
+  $Shortcut.WindowStyle = 7
+  $Shortcut.Description = 'CORTEX Studio v16.0.0 — Silent Glass-Box AI Creator, Weight Editor, Signed .ctx Cognitive Cartridges, Recursive Bilateral K-FAC, Genesis Lab & Spectral MRI'
   $Shortcut.Save()
 }
 
-# Notify Windows Explorer to refresh shortcut icons immediately
+# Notify Windows Explorer to refresh desktop & Start Menu icon cache immediately
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
@@ -42,13 +46,14 @@ try { [ShellIconRefresh]::SHChangeNotify(0x08000000, 0x0000, [IntPtr]::Zero, [In
 
 Write-Host ""
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "  CORTEX Studio v16.0.0 Installed!" -ForegroundColor Cyan
+Write-Host "  CORTEX Studio v16.0.0 Installed (Silent Mode)!" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "  Desktop Icon:    $DesktopLink"
 Write-Host "  Start Menu Icon: $StartMenu"
 Write-Host "  Custom Icon:     $IconPath"
+Write-Host "  Launch Mode:     Zero-console background (:8765 + :8766)"
 Write-Host ""
 
 if (-not $NoLaunch) {
-  & (Join-Path $Root 'Launch-Cortex-AC.ps1')
+  Start-Process -FilePath $WScript -ArgumentList @('//nologo', "`"$SilentVbs`"")
 }

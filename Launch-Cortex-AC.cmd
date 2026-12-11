@@ -1,4 +1,2 @@
 @echo off
-setlocal
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Launch-Cortex-AC.ps1"
-endlocal
+start "" wscript.exe //nologo "%~dp0Launch-Cortex-Silent.vbs"
