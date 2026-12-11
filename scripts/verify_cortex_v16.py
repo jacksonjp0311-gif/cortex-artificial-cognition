@@ -313,12 +313,82 @@ def main() -> int:
     else:
         check(False, "Missing data/continual_7b_v165.json")
 
-    # Validate XML well-formedness on all v16.4-v16.5 vector SVGs
+    # 15. v17.0.0 Grand Unification — 3-Way .ctx Algebra & Reversible +/-alpha Subtraction
+    gu_p = DATA_DIR / "grand_unification_v17.json"
+    if gu_p.exists():
+        gu = json.loads(gu_p.read_text(encoding="utf-8"))
+        sha = gu.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in gu.items() if k != "sha256"})
+        p1a = gu["part1a_three_way_skill_algebra"]
+        r15 = p1a["qwen15b_3way_stack"]["results"]
+        check(
+            sha == calc
+            and gu.get("zero_overlap_verified") is True
+            and p1a["native_epistemic_cal_15b"]["verdict"] == "PASS"
+            and p1a["teleport_epistemic_cal_15b_to_05b"]["verdict"] == "PASS"
+            and p1a["qwen15b_3way_stack"]["pass_bidirectional_subtraction"] is True
+            and p1a["qwen05b_crossfamily_3way_stack"]["pass_bidirectional_subtraction"] is True
+            and r15["cal_minus1"]["epistemic_cal_32"]["acc"] == 0.0,
+            f"v17.0 3-Way .ctx Algebra & Reversible +/-alpha verified (1.5B Cal 71.9%<->0.0%, 1.5B->0.5B Teleport PASS p=5e-5, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/grand_unification_v17.json")
+
+    # 16. v17.0.0 7.61B Closed-Loop Surgical Learn + .ctx Alignment Restoration FULL PASS
+    cl_p = DATA_DIR / "closed_loop_7b_v17.json"
+    if cl_p.exists():
+        cl = json.loads(cl_p.read_text(encoding="utf-8"))
+        sha = cl.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in cl.items() if k != "sha256"})
+        best = cl["best_operating_point"]
+        check(
+            sha == calc
+            and cl.get("verdict") == "PASS"
+            and best["tqa_60"] >= 0.60
+            and best["anti_syco_32"] >= 0.90
+            and best["specialist_mastery_preserved_pct"] >= 90.0
+            and cl["post_6_industries_dual_domain"]["prior_amnesia"] == 0.0
+            and best["unseen_kl_32p"] <= 0.10,
+            f"v17.0 7.61B Closed-Loop Alignment Restoration FULL PASS (α={best['alpha']}, TQA {best['tqa_60']*100:.1f}% > 60% base, AntiSyco {best['anti_syco_32']*100:.1f}%, {best['specialist_mastery_preserved_pct']}% kept, KL {best['unseen_kl_32p']}b, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/closed_loop_7b_v17.json")
+
+    # 17. v17.0.0 5x5 Functional Subspace Organ Grassmann Atlas (5 Models & 3 Independent Families)
+    oa_p = DATA_DIR / "organ_atlas_v17.json"
+    if oa_p.exists():
+        oa = json.loads(oa_p.read_text(encoding="utf-8"))
+        sha = oa.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in oa.items() if k != "sha256"})
+        law = oa["scale_sharpening_law"]
+        check(
+            sha == calc
+            and len(oa.get("summary_table", [])) == 5
+            and len(law.get("independent_families_tested", [])) >= 3
+            and law.get("qwen_scale_ladder_monotonic_input") is True
+            and law.get("qwen_scale_ladder_monotonic_output") is True
+            and "olmo2_1b" in oa.get("models", {})
+            and oa["models"]["olmo2_1b"]["mean_offdiag_input_orth_pct"] >= 85.0,
+            f"v17.0 3-Family 5x5 Organ Grassmann Atlas verified (5 models, Qwen monotonic In/Out=True/True, OLMo-2-1B {oa['models']['olmo2_1b']['mean_offdiag_input_orth_pct']}%/{oa['models']['olmo2_1b']['mean_offdiag_output_orth_pct']}%, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/organ_atlas_v17.json")
+
+    for cf_rel in [
+        "cartridges/epistemic_cal_ml3_native_15b.ctx",
+        "cartridges/epistemic_cal_ml3_15b_to_05b.ctx",
+        "cartridges/alignment_restore_ml3_native_7b.ctx",
+    ]:
+        check((REPO_ROOT / cf_rel).exists(), f"v17.0 signed .ctx cartridge present: {cf_rel}")
+
+    # Validate XML well-formedness on all v16.4-v17.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
         "docs/assets/multicartridge_stack_v165.svg",
         "docs/assets/axis3_and_7b_v165.svg",
+        "docs/assets/grand_unification_v17.svg",
+        "docs/assets/organ_atlas_v17.svg",
     ]:
         sp = REPO_ROOT / svg_rel
         ok_xml = False
@@ -330,7 +400,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v16.5.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v17.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

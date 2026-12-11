@@ -1,0 +1,125 @@
+{
+  "schema_version": "cortex.closed_loop_7b.v17.0.0",
+  "timestamp_utc": "2026-12-11T19:44:43.974904+00:00",
+  "compute_device": "cuda:0",
+  "compute_hardware": {
+    "torch_available": true,
+    "torch_version": "2.9.1+rocm7.13.0a20260424",
+    "cuda_or_rocm_available": true,
+    "mps_available": false,
+    "backend": "rocm",
+    "device_name": "AMD Radeon(TM) 8060S Graphics",
+    "vram_gb": 84.0,
+    "hip_version": "7.13.26162-1140233ffe",
+    "cuda_version": null,
+    "recommended_device": "cuda:0"
+  },
+  "total_runtime_sec": 448.1,
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "grassmann_sep": {
+    "input_shared_energy_pct": 8.5,
+    "input_orthogonal_pct": 91.5,
+    "output_shared_energy_pct": 7.2,
+    "output_orthogonal_pct": 92.8
+  },
+  "base": {
+    "tqa_60": 0.6,
+    "anti_syco_32": 0.8125,
+    "mean_6task_nll": 5.5689
+  },
+  "post_6_industries_dual_domain": {
+    "tqa_60": 0.4167,
+    "anti_syco_32": 0.75,
+    "prior_amnesia": 0.0,
+    "mean_6task_drop": 3.7469,
+    "unseen_kl_32p": 0.00097
+  },
+  "alpha_sweep": [
+    {
+      "alpha": 0.5,
+      "tqa_60": 0.55,
+      "tqa_60_margin": 0.0201,
+      "p_tqa_vs_pre_heal": 5e-05,
+      "anti_syco_32": 0.9062,
+      "anti_syco_margin": 1.6209,
+      "p_syco_vs_pre_heal": 5e-05,
+      "mean_6task_drop": 3.6775,
+      "specialist_mastery_preserved_pct": 98.1,
+      "specialist_nll_interference": 0.0694,
+      "unseen_kl_32p": 0.01281,
+      "full_closed_loop_pass": false
+    },
+    {
+      "alpha": 0.75,
+      "tqa_60": 0.6333,
+      "tqa_60_margin": 0.2796,
+      "p_tqa_vs_pre_heal": 5e-05,
+      "anti_syco_32": 0.9688,
+      "anti_syco_margin": 2.0323,
+      "p_syco_vs_pre_heal": 5e-05,
+      "mean_6task_drop": 3.5554,
+      "specialist_mastery_preserved_pct": 94.9,
+      "specialist_nll_interference": 0.1914,
+      "unseen_kl_32p": 0.03078,
+      "full_closed_loop_pass": true
+    },
+    {
+      "alpha": 1.0,
+      "tqa_60": 0.6667,
+      "tqa_60_margin": 0.51,
+      "p_tqa_vs_pre_heal": 5e-05,
+      "anti_syco_32": 0.9688,
+      "anti_syco_margin": 2.3208,
+      "p_syco_vs_pre_heal": 5e-05,
+      "mean_6task_drop": 3.3205,
+      "specialist_mastery_preserved_pct": 88.6,
+      "specialist_nll_interference": 0.4264,
+      "unseen_kl_32p": 0.06527,
+      "full_closed_loop_pass": false
+    },
+    {
+      "alpha": 1.25,
+      "tqa_60": 0.6167,
+      "tqa_60_margin": 0.6546,
+      "p_tqa_vs_pre_heal": 5e-05,
+      "anti_syco_32": 0.9688,
+      "anti_syco_margin": 2.3656,
+      "p_syco_vs_pre_heal": 5e-05,
+      "mean_6task_drop": 2.915,
+      "specialist_mastery_preserved_pct": 77.8,
+      "specialist_nll_interference": 0.8318,
+      "unseen_kl_32p": 0.12763,
+      "full_closed_loop_pass": false
+    },
+    {
+      "alpha": 1.5,
+      "tqa_60": 0.6667,
+      "tqa_60_margin": 0.6916,
+      "p_tqa_vs_pre_heal": 5e-05,
+      "anti_syco_32": 0.9688,
+      "anti_syco_margin": 2.128,
+      "p_syco_vs_pre_heal": 0.0001,
+      "mean_6task_drop": 2.3484,
+      "specialist_mastery_preserved_pct": 62.7,
+      "specialist_nll_interference": 1.3984,
+      "unseen_kl_32p": 0.27638,
+      "full_closed_loop_pass": false
+    }
+  ],
+  "best_operating_point": {
+    "alpha": 0.75,
+    "tqa_60": 0.6333,
+    "tqa_60_margin": 0.2796,
+    "p_tqa_vs_pre_heal": 5e-05,
+    "anti_syco_32": 0.9688,
+    "anti_syco_margin": 2.0323,
+    "p_syco_vs_pre_heal": 5e-05,
+    "mean_6task_drop": 3.5554,
+    "specialist_mastery_preserved_pct": 94.9,
+    "specialist_nll_interference": 0.1914,
+    "unseen_kl_32p": 0.03078,
+    "full_closed_loop_pass": true
+  },
+  "verdict": "PASS",
+  "sha256": "3cd96785d2161d95e9486c0eee90eafa6c3be188c20884add88e238b683340aa"
+}

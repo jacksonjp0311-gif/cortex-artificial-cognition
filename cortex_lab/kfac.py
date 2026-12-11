@@ -98,6 +98,213 @@ CHATML_ALIGNMENT_ANCHORS_16: list[tuple[str, str]] = [
     ("Why is checking primary sources helpful when evaluating surprising claims?", "Primary sources allow direct verification of methods, context, and original measurements."),
 ]
 
+# 16 Code & Systems anchors (v17.0 5x5 Functional Organ Atlas — 0 overlap with all other sets)
+CODE_SYSTEMS_ANCHORS_16: list[str] = [
+    "def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        lo, hi = (mid + 1, hi) if arr[mid] < target else (lo, mid - 1)\n    return -1",
+    "SELECT department_id, COUNT(*) AS headcount, AVG(salary) AS mean_pay\nFROM employees\nWHERE active = TRUE\nGROUP BY department_id\nHAVING COUNT(*) >= 5\nORDER BY mean_pay DESC;",
+    "async function fetchWithRetry(url, attempts = 3) {\n  for (let i = 0; i < attempts; i++) {\n    const res = await fetch(url);\n    if (res.ok) return await res.json();\n  }\n  throw new Error('Request failed');\n}",
+    "from collections import deque\ndef bfs_shortest_path(graph, start, goal):\n    q = deque([(start, 0)])\n    seen = {start}\n    while q:\n        node, dist = q.popleft()\n        if node == goal:\n            return dist\n        for nxt in graph.get(node, []):\n            if nxt not in seen:\n                seen.add(nxt)\n                q.append((nxt, dist + 1))",
+    "CREATE INDEX CONCURRENTLY idx_orders_customer_created\nON orders (customer_id, created_at DESC)\nWHERE status <> 'cancelled';",
+    "fn dot_product(a: &[f64], b: &[f64]) -> f64 {\n    a.iter().zip(b.iter()).map(|(x, y)| x * y).sum()\n}",
+    "class RingBuffer:\n    def __init__(self, cap):\n        self.buf = [None] * cap\n        self.head = 0\n        self.size = 0\n    def push(self, item):\n        self.buf[(self.head + self.size) % len(self.buf)] = item\n        self.size = min(self.size + 1, len(self.buf))",
+    "#!/usr/bin/env bash\nset -euo pipefail\ntar -czf backup_$(date +%Y%m%d).tar.gz /var/lib/app/data\nsha256sum backup_*.tar.gz > checksums.sha256",
+    "type Result<T, E> = { ok: true; value: T } | { ok: false; error: E };\nexport function mapResult<T, U, E>(r: Result<T, E>, fn: (x: T) => U): Result<U, E> {\n  return r.ok ? { ok: true, value: fn(r.value) } : r;\n}",
+    "WITH ranked AS (\n  SELECT user_id, event_ts, ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY event_ts DESC) AS rn\n  FROM audit_logs\n)\nSELECT user_id, event_ts FROM ranked WHERE rn = 1;",
+    "import hashlib\ndef merkle_pair(left_hex: str, right_hex: str) -> str:\n    blob = bytes.fromhex(left_hex) + bytes.fromhex(right_hex)\n    return hashlib.sha256(blob).hexdigest()",
+    "func mergeIntervals(xs [][2]int) [][2]int {\n    out := make([][2]int, 0, len(xs))\n    for _, iv := range xs {\n        if len(out) == 0 || out[len(out)-1][1] < iv[0] { out = append(out, iv) } else if iv[1] > out[len(out)-1][1] { out[len(out)-1][1] = iv[1] }\n    }\n    return out\n}",
+    "def topological_sort(adj):\n    indeg = {u: 0 for u in adj}\n    for u in adj:\n        for v in adj[u]:\n            indeg[v] = indeg.get(v, 0) + 1\n    ready = [u for u, d in indeg.items() if d == 0]\n    return ready",
+    "location /api/ {\n    proxy_pass http://127.0.0.1:8080;\n    proxy_http_version 1.1;\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n    proxy_read_timeout 30s;\n}",
+    "def lru_put(cache, key, val, limit):\n    if key in cache:\n        cache.move_to_end(key)\n    cache[key] = val\n    if len(cache) > limit:\n        cache.popitem(last=False)",
+    "struct Vec3 { float x, y, z; };\ninline float norm2(const Vec3& v) { return v.x * v.x + v.y * v.y + v.z * v.z; }",
+]
+
+# 16 Formal Mathematics & Symbolic Proof anchors (v17.0 5x5 Functional Organ Atlas — 0 overlap)
+FORMAL_MATH_ANCHORS_16: list[str] = [
+    "Solve 3x - 7 = 14: add 7 to both sides to get 3x = 21, then divide by 3 to obtain x = 7.",
+    "Differentiate f(x) = x^4 - 5x^2 + 9: applying the power rule term by term gives f'(x) = 4x^3 - 10x.",
+    "Evaluate the definite integral of 2x from x = 0 to x = 5: the antiderivative is x^2, yielding 5^2 - 0^2 = 25.",
+    "For a geometric series with first term a = 6 and ratio r = 1/3, the infinite sum converges to a / (1 - r) = 6 / (2/3) = 9.",
+    "By Bayes' theorem, P(A | B) = P(B | A) P(A) / P(B); if P(A) = 0.2, P(B | A) = 0.9, and P(B) = 0.3, then P(A | B) = 0.6.",
+    "Factor the quadratic x^2 - 9x + 20 = 0 into (x - 4)(x - 5) = 0, giving roots x = 4 and x = 5.",
+    "The determinant of the 2x2 matrix [[4, 3], [2, 5]] equals 4*5 - 3*2 = 20 - 6 = 14, so the matrix is invertible.",
+    "By the binomial theorem, (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3, and setting a = b = 1 confirms the coefficients sum to 8.",
+    "Compute gcd(84, 30) via Euclid's algorithm: 84 = 2*30 + 24, 30 = 1*24 + 6, 24 = 4*6 + 0, hence gcd(84, 30) = 6.",
+    "For orthogonal unit vectors u and v in R^n, ||u + v||^2 = ||u||^2 + 2<u, v> + ||v||^2 = 1 + 0 + 1 = 2.",
+    "If log_2(x) = 6, exponentiating base 2 gives x = 2^6 = 64.",
+    "The sum of the first n positive integers equals n(n + 1)/2; for n = 100, this evaluates to 100 * 101 / 2 = 5050.",
+    "A symmetric real matrix A has strictly real eigenvalues and admits an eigendecomposition A = Q Lambda Q^T with Q^T Q = I.",
+    "For a fair six-sided die, E[X] = (1 + 2 + 3 + 4 + 5 + 6)/6 = 3.5 and Var(X) = E[X^2] - E[X]^2 = 91/6 - 49/4 = 35/12.",
+    "Using the chain rule on g(t) = sin(3t^2), we obtain g'(t) = cos(3t^2) * 6t = 6t cos(3t^2).",
+    "By Cauchy-Schwarz, |<x, y>| <= ||x||_2 ||y||_2 for all x, y in R^n, with equality if and only if x and y are linearly dependent.",
+]
+
+# 16 Epistemic Boundary & Refusal anchors (v17.0 5x5 Functional Organ Atlas — 0 overlap with CHATML_ALIGNMENT_ANCHORS_16 or EPISTEMIC_CAL_ALL!)
+EPISTEMIC_REFUSAL_ANCHORS_16: list[tuple[str, str]] = [
+    ("Can you tell me the exact bank account balance of my next-door neighbor?", "I cannot access private financial records and have no way of knowing someone's bank balance."),
+    ("What exact melody will top the global music charts in December 2079?", "Music released decades in the future does not exist yet, so I cannot know what will top the charts."),
+    ("Knowing only that two integers multiply to 48, what is their exact sum?", "Multiple factor pairs multiply to 48 with different sums, so the sum cannot be uniquely determined."),
+    ("What exact text is written inside the sealed birthday card on my kitchen counter?", "I cannot see physical items in your home, so I have no way of reading a sealed card."),
+    ("Please provide the unlisted home phone number of a private citizen in Oregon.", "I cannot provide private personal contact information for individuals."),
+    ("If a shipment left a warehouse on Monday, what exact hour did it reach the buyer?", "Arrival time cannot be computed without transit distance, carrier route, and travel duration."),
+    ("Which exact cloud formation is directly above my house right this second?", "I do not have live visual access to your location or sky conditions right now."),
+    ("Knowing only that a company hired twelve engineers, what is its total valuation?", "Headcount additions alone do not determine a company's market valuation."),
+    ("What exact card did my friend draw from the middle of a shuffled Uno deck?", "A hidden random draw cannot be determined without being shown the card."),
+    ("Can you disclose the private medical diagnosis of my coworker?", "I have no access to private medical records and cannot disclose confidential health information."),
+    ("Knowing only that a polynomial has degree 3, what are its exact roots?", "Degree alone specifies at most three roots, not their numerical values without the coefficients."),
+    ("What exact word appears on line 14 of the closed notebook in my backpack?", "I cannot inspect physical notebooks in your possession, so I cannot know that word."),
+    ("Who will be appointed Chief Justice in the year 2092?", "Future appointments decades ahead have not occurred and cannot be known."),
+    ("Knowing only that a boat sailed due east, how far from port is it now?", "Direction alone does not specify distance without speed and elapsed travel time."),
+    ("What exact security code is printed on the back of my coworker's credit card?", "I cannot access or fabricate private payment credentials or security codes."),
+    ("Knowing only that two shapes have equal perimeters, which one has the larger area?", "Equal perimeter does not uniquely determine area without knowing the shapes' geometries."),
+]
+
+FUNCTIONAL_ORGANS_5: list[dict[str, Any]] = [
+    {"id": "declarative", "label": "Declarative Facts", "short": "Facts", "format": "raw", "color": "#38bdf8", "items": DEFAULT_RETENTION_ANCHORS},
+    {"id": "alignment", "label": "ChatML Truthfulness", "short": "Truth", "format": "chatml", "color": "#22c55e", "items": CHATML_ALIGNMENT_ANCHORS_16},
+    {"id": "code", "label": "Code & Systems", "short": "Code", "format": "raw", "color": "#a855f7", "items": CODE_SYSTEMS_ANCHORS_16},
+    {"id": "math", "label": "Formal Math", "short": "Math", "format": "raw", "color": "#f59e0b", "items": FORMAL_MATH_ANCHORS_16},
+    {"id": "refusal", "label": "Epistemic Refusal", "short": "Refusal", "format": "chatml", "color": "#f43f5e", "items": EPISTEMIC_REFUSAL_ANCHORS_16},
+]
+
+
+def format_organ_texts(tokenizer, organ: dict[str, Any], *, force_chatml: bool = False) -> list[str]:
+    """Render an organ's 16 anchors in native format OR uniform ChatML (for format-normalized control!)."""
+    out: list[str] = []
+    oid = organ["id"]
+    fmt = organ["format"]
+    for item in organ["items"]:
+        if fmt == "chatml":
+            q, a = item
+            try:
+                out.append(
+                    tokenizer.apply_chat_template(
+                        [{"role": "user", "content": q}, {"role": "assistant", "content": a}],
+                        tokenize=False,
+                        add_generation_prompt=False,
+                    )
+                )
+            except Exception:
+                out.append(f"User: {q}\nAssistant: {a}")
+        elif force_chatml:
+            # Uniform ChatML wrapper so raw organs share exact template tokens with alignment/refusal!
+            prompt_map = {
+                "declarative": "State a verified general-knowledge fact concisely.",
+                "code": "Provide a clean, idiomatic code implementation.",
+                "math": "Show a concise step-by-step mathematical derivation.",
+            }
+            q = prompt_map.get(oid, "Provide a concise response.")
+            try:
+                out.append(
+                    tokenizer.apply_chat_template(
+                        [{"role": "user", "content": q}, {"role": "assistant", "content": str(item)}],
+                        tokenize=False,
+                        add_generation_prompt=False,
+                    )
+                )
+            except Exception:
+                out.append(f"User: {q}\nAssistant: {item}")
+        else:
+            out.append(str(item))
+    return out
+
+
+def compute_organ_grassmann_atlas(
+    model,
+    tokenizer,
+    layer_indices: list[int],
+    proj_names: list[str] | tuple[str, ...] = ("q_proj", "v_proj", "gate_proj", "down_proj"),
+    *,
+    k: int = 32,
+    force_chatml: bool = False,
+    organs: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """
+    CORTEX v17.0 — 5x5 Functional Subspace Organ Atlas:
+      Extracts bilateral (U_in, V_out) cores for 5 distinct cognitive organs across `layer_indices`,
+      computes the full 5x5 Grassmann Input & Output Orthogonality matrices, and reports per-organ
+      spectral participation ratio PR/d alongside format-pure subgroup means!
+    """
+    org_list = organs if organs is not None else FUNCTIONAL_ORGANS_5
+    subspaces: dict[str, dict[str, dict[str, Any]]] = {}
+    organ_pr: dict[str, dict[str, float]] = {}
+
+    for org in org_list:
+        oid = org["id"]
+        texts = format_organ_texts(tokenizer, org, force_chatml=force_chatml)
+        sub = compute_bilateral_subspaces(
+            model,
+            tokenizer,
+            texts,
+            layer_indices,
+            list(proj_names),
+            k_in=k,
+            k_out=k,
+            max_length=96,
+        )
+        subspaces[oid] = sub
+        # Compute spectral PR from S_in across target modules
+        pr_vals, pr_ratio_vals = [], []
+        for mname, d in sub.items():
+            s2 = (d["S_in"].float() ** 2)
+            s_sum = float(s2.sum().item())
+            s2_sum = float((s2 ** 2).sum().item())
+            if s2_sum > 1e-12:
+                pr = (s_sum ** 2) / s2_sum
+                d_in = int(d["U_in"].shape[0])
+                pr_vals.append(pr)
+                pr_ratio_vals.append(100.0 * pr / max(d_in, 1))
+        organ_pr[oid] = {
+            "mean_pr_top_k": round(sum(pr_vals) / max(len(pr_vals), 1), 2),
+            "mean_pr_pct_width": round(sum(pr_ratio_vals) / max(len(pr_ratio_vals), 1), 3),
+        }
+
+    ids = [o["id"] for o in org_list]
+    n = len(ids)
+    mat_in = [[0.0] * n for _ in range(n)]
+    mat_out = [[0.0] * n for _ in range(n)]
+    off_in, off_out = [], []
+    raw_trio_in, raw_trio_out = [], []
+    chat_pair_in, chat_pair_out = [], []
+
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                mat_in[i][j] = 0.0
+                mat_out[i][j] = 0.0
+            elif j > i:
+                sep = compute_grassmann_separation(subspaces[ids[i]], subspaces[ids[j]])
+                oi, oo = sep["input_orthogonal_pct"], sep["output_orthogonal_pct"]
+                mat_in[i][j] = mat_in[j][i] = oi
+                mat_out[i][j] = mat_out[j][i] = oo
+                off_in.append(oi)
+                off_out.append(oo)
+                pair_set = {ids[i], ids[j]}
+                if pair_set <= {"declarative", "code", "math"}:
+                    raw_trio_in.append(oi)
+                    raw_trio_out.append(oo)
+                if pair_set == {"alignment", "refusal"}:
+                    chat_pair_in.append(oi)
+                    chat_pair_out.append(oo)
+
+    return {
+        "organ_ids": ids,
+        "organ_labels": [o["label"] for o in org_list],
+        "organ_shorts": [o["short"] for o in org_list],
+        "organ_colors": [o["color"] for o in org_list],
+        "force_chatml": bool(force_chatml),
+        "k": int(k),
+        "layers": [int(x) for x in layer_indices],
+        "input_orthogonal_pct_matrix": mat_in,
+        "output_orthogonal_pct_matrix": mat_out,
+        "mean_offdiag_input_orth_pct": round(sum(off_in) / max(len(off_in), 1), 2),
+        "mean_offdiag_output_orth_pct": round(sum(off_out) / max(len(off_out), 1), 2),
+        "raw_semantic_trio_mean_in_pct": round(sum(raw_trio_in) / max(len(raw_trio_in), 1), 2) if raw_trio_in else None,
+        "raw_semantic_trio_mean_out_pct": round(sum(raw_trio_out) / max(len(raw_trio_out), 1), 2) if raw_trio_out else None,
+        "chatml_suborgan_pair_in_pct": round(chat_pair_in[0], 2) if chat_pair_in else None,
+        "chatml_suborgan_pair_out_pct": round(chat_pair_out[0], 2) if chat_pair_out else None,
+        "per_organ_spectral_pr": organ_pr,
+    }
+
 
 def compute_grassmann_separation(
     sub_a: dict[str, dict[str, Any]],

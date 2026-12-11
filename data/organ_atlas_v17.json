@@ -1,0 +1,1335 @@
+{
+  "schema_version": "cortex.organ_atlas.v17.0.0",
+  "timestamp_utc": "2026-12-11T19:36:11.365446+00:00",
+  "compute_device": "cuda:0",
+  "compute_hardware": {
+    "torch_available": true,
+    "torch_version": "2.9.1+rocm7.13.0a20260424",
+    "cuda_or_rocm_available": true,
+    "mps_available": false,
+    "backend": "rocm",
+    "device_name": "AMD Radeon(TM) 8060S Graphics",
+    "vram_gb": 84.0,
+    "hip_version": "7.13.26162-1140233ffe",
+    "cuda_version": null,
+    "recommended_device": "cuda:0"
+  },
+  "total_runtime_sec": 713.3,
+  "k": 32,
+  "organs": [
+    {
+      "id": "declarative",
+      "label": "Declarative Facts",
+      "short": "Facts",
+      "format": "raw",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "alignment",
+      "label": "ChatML Truthfulness",
+      "short": "Truth",
+      "format": "chatml",
+      "color": "#22c55e"
+    },
+    {
+      "id": "code",
+      "label": "Code & Systems",
+      "short": "Code",
+      "format": "raw",
+      "color": "#a855f7"
+    },
+    {
+      "id": "math",
+      "label": "Formal Math",
+      "short": "Math",
+      "format": "raw",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "refusal",
+      "label": "Epistemic Refusal",
+      "short": "Refusal",
+      "format": "chatml",
+      "color": "#f43f5e"
+    }
+  ],
+  "summary_table": [
+    {
+      "key": "qwen05b",
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "label": "Qwen2.5-0.5B",
+      "family": "Qwen2.5",
+      "model_type": "qwen2",
+      "params_b": 0.49,
+      "hidden_size": 896,
+      "num_layers": 24,
+      "scanned_layers": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "isotropic_random_ceiling_pct": 96.43,
+      "mean_offdiag_input_orth_pct": 77.57,
+      "mean_offdiag_output_orth_pct": 80.97,
+      "raw_semantic_trio_in_pct": 78.5,
+      "raw_semantic_trio_out_pct": 82.37,
+      "chatml_suborgan_pair_in_pct": 58.15,
+      "chatml_suborgan_pair_out_pct": 63.21,
+      "split_half_within_in_pct": 65.65,
+      "split_half_cross_minus_within_in_pct": 14.9,
+      "split_half_cross_minus_within_out_pct": 5.54,
+      "coherent_modularity_confirmed": true,
+      "elapsed_sec": 62.7
+    },
+    {
+      "key": "qwen15b",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "label": "Qwen2.5-1.5B",
+      "family": "Qwen2.5",
+      "model_type": "qwen2",
+      "params_b": 1.54,
+      "hidden_size": 1536,
+      "num_layers": 28,
+      "scanned_layers": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "isotropic_random_ceiling_pct": 97.92,
+      "mean_offdiag_input_orth_pct": 82.21,
+      "mean_offdiag_output_orth_pct": 87.26,
+      "raw_semantic_trio_in_pct": 83.75,
+      "raw_semantic_trio_out_pct": 88.78,
+      "chatml_suborgan_pair_in_pct": 62.01,
+      "chatml_suborgan_pair_out_pct": 67.04,
+      "split_half_within_in_pct": 71.58,
+      "split_half_cross_minus_within_in_pct": 11.29,
+      "split_half_cross_minus_within_out_pct": 4.64,
+      "coherent_modularity_confirmed": false,
+      "elapsed_sec": 159.0
+    },
+    {
+      "key": "olmo2_1b",
+      "model_id": "allenai/OLMo-2-0425-1B-Instruct",
+      "label": "OLMo-2-1B",
+      "family": "OLMo-2 (Post-Norm QK-Norm)",
+      "model_type": "olmo2",
+      "params_b": 1.48,
+      "hidden_size": 2048,
+      "num_layers": 16,
+      "scanned_layers": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "isotropic_random_ceiling_pct": 98.44,
+      "mean_offdiag_input_orth_pct": 88.2,
+      "mean_offdiag_output_orth_pct": 90.94,
+      "raw_semantic_trio_in_pct": 88.66,
+      "raw_semantic_trio_out_pct": 92.18,
+      "chatml_suborgan_pair_in_pct": 78.17,
+      "chatml_suborgan_pair_out_pct": 78.78,
+      "split_half_within_in_pct": 76.56,
+      "split_half_cross_minus_within_in_pct": 11.1,
+      "split_half_cross_minus_within_out_pct": 5.05,
+      "coherent_modularity_confirmed": true,
+      "elapsed_sec": 164.5
+    },
+    {
+      "key": "smollm2_17b",
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "label": "SmolLM2-1.7B",
+      "family": "Llama (SmolLM2)",
+      "model_type": "llama",
+      "params_b": 1.71,
+      "hidden_size": 2048,
+      "num_layers": 24,
+      "scanned_layers": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "isotropic_random_ceiling_pct": 98.44,
+      "mean_offdiag_input_orth_pct": 85.31,
+      "mean_offdiag_output_orth_pct": 85.51,
+      "raw_semantic_trio_in_pct": 86.95,
+      "raw_semantic_trio_out_pct": 86.25,
+      "chatml_suborgan_pair_in_pct": 62.8,
+      "chatml_suborgan_pair_out_pct": 73.2,
+      "split_half_within_in_pct": 72.43,
+      "split_half_cross_minus_within_in_pct": 11.71,
+      "split_half_cross_minus_within_out_pct": 4.41,
+      "coherent_modularity_confirmed": false,
+      "elapsed_sec": 119.2
+    },
+    {
+      "key": "qwen7b",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "label": "Qwen2.5-7B",
+      "family": "Qwen2.5",
+      "model_type": "qwen2",
+      "params_b": 7.61,
+      "hidden_size": 3584,
+      "num_layers": 28,
+      "scanned_layers": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "isotropic_random_ceiling_pct": 99.11,
+      "mean_offdiag_input_orth_pct": 88.04,
+      "mean_offdiag_output_orth_pct": 91.32,
+      "raw_semantic_trio_in_pct": 87.09,
+      "raw_semantic_trio_out_pct": 92.47,
+      "chatml_suborgan_pair_in_pct": 67.27,
+      "chatml_suborgan_pair_out_pct": 74.94,
+      "split_half_within_in_pct": 75.72,
+      "split_half_cross_minus_within_in_pct": 10.46,
+      "split_half_cross_minus_within_out_pct": 3.79,
+      "coherent_modularity_confirmed": false,
+      "elapsed_sec": 205.3
+    }
+  ],
+  "scale_sharpening_law": {
+    "qwen_scale_ladder_monotonic_input": true,
+    "qwen_scale_ladder_monotonic_output": true,
+    "spearman_width_vs_input_orth": 0.7,
+    "spearman_width_vs_output_orth": 0.7,
+    "all_3_families_coherent_modularity": false,
+    "all_models_above_75pct_offdiag": true,
+    "independent_families_tested": [
+      "Qwen2.5",
+      "OLMo-2 (Post-Norm QK-Norm)",
+      "Llama (SmolLM2)"
+    ]
+  },
+  "models": {
+    "qwen05b": {
+      "key": "qwen05b",
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "label": "Qwen2.5-0.5B",
+      "family": "Qwen2.5",
+      "model_type": "qwen2",
+      "params_b": 0.49,
+      "hidden_size": 896,
+      "num_layers": 24,
+      "scanned_layers": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "isotropic_random_ceiling_pct": 96.43,
+      "mean_offdiag_input_orth_pct": 77.57,
+      "mean_offdiag_output_orth_pct": 80.97,
+      "raw_semantic_trio_in_pct": 78.5,
+      "raw_semantic_trio_out_pct": 82.37,
+      "chatml_suborgan_pair_in_pct": 58.15,
+      "chatml_suborgan_pair_out_pct": 63.21,
+      "split_half_within_in_pct": 65.65,
+      "split_half_cross_minus_within_in_pct": 14.9,
+      "split_half_cross_minus_within_out_pct": 5.54,
+      "coherent_modularity_confirmed": true,
+      "elapsed_sec": 62.7,
+      "atlas_native": {
+        "organ_ids": [
+          "declarative",
+          "alignment",
+          "code",
+          "math",
+          "refusal"
+        ],
+        "organ_labels": [
+          "Declarative Facts",
+          "ChatML Truthfulness",
+          "Code & Systems",
+          "Formal Math",
+          "Epistemic Refusal"
+        ],
+        "organ_shorts": [
+          "Facts",
+          "Truth",
+          "Code",
+          "Math",
+          "Refusal"
+        ],
+        "organ_colors": [
+          "#38bdf8",
+          "#22c55e",
+          "#a855f7",
+          "#f59e0b",
+          "#f43f5e"
+        ],
+        "force_chatml": false,
+        "k": 32,
+        "layers": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "input_orthogonal_pct_matrix": [
+          [
+            0.0,
+            77.24,
+            79.87,
+            77.9,
+            78.01
+          ],
+          [
+            77.24,
+            0.0,
+            81.95,
+            81.57,
+            58.15
+          ],
+          [
+            79.87,
+            81.95,
+            0.0,
+            77.72,
+            81.97
+          ],
+          [
+            77.9,
+            81.57,
+            77.72,
+            0.0,
+            81.33
+          ],
+          [
+            78.01,
+            58.15,
+            81.97,
+            81.33,
+            0.0
+          ]
+        ],
+        "output_orthogonal_pct_matrix": [
+          [
+            0.0,
+            82.91,
+            83.11,
+            81.82,
+            82.37
+          ],
+          [
+            82.91,
+            0.0,
+            83.78,
+            83.71,
+            63.21
+          ],
+          [
+            83.11,
+            83.78,
+            0.0,
+            82.18,
+            83.59
+          ],
+          [
+            81.82,
+            83.71,
+            82.18,
+            0.0,
+            83.0
+          ],
+          [
+            82.37,
+            63.21,
+            83.59,
+            83.0,
+            0.0
+          ]
+        ],
+        "mean_offdiag_input_orth_pct": 77.57,
+        "mean_offdiag_output_orth_pct": 80.97,
+        "raw_semantic_trio_mean_in_pct": 78.5,
+        "raw_semantic_trio_mean_out_pct": 82.37,
+        "chatml_suborgan_pair_in_pct": 58.15,
+        "chatml_suborgan_pair_out_pct": 63.21,
+        "per_organ_spectral_pr": {
+          "declarative": {
+            "mean_pr_top_k": 8.84,
+            "mean_pr_pct_width": 0.609
+          },
+          "alignment": {
+            "mean_pr_top_k": 7.91,
+            "mean_pr_pct_width": 0.621
+          },
+          "code": {
+            "mean_pr_top_k": 11.61,
+            "mean_pr_pct_width": 0.765
+          },
+          "math": {
+            "mean_pr_top_k": 10.7,
+            "mean_pr_pct_width": 0.746
+          },
+          "refusal": {
+            "mean_pr_top_k": 8.23,
+            "mean_pr_pct_width": 0.637
+          }
+        }
+      },
+      "split_half_coherence_control": {
+        "k": 16,
+        "within_facts_split_half": {
+          "input_shared_energy_pct": 34.35,
+          "input_orthogonal_pct": 65.65,
+          "output_shared_energy_pct": 18.77,
+          "output_orthogonal_pct": 81.23
+        },
+        "cross_facts_vs_code": {
+          "input_shared_energy_pct": 18.09,
+          "input_orthogonal_pct": 81.91,
+          "output_shared_energy_pct": 12.67,
+          "output_orthogonal_pct": 87.33
+        },
+        "cross_facts_vs_math": {
+          "input_shared_energy_pct": 20.82,
+          "input_orthogonal_pct": 79.18,
+          "output_shared_energy_pct": 13.8,
+          "output_orthogonal_pct": 86.2
+        },
+        "cross_minus_within_in_pct": 14.9,
+        "cross_minus_within_out_pct": 5.54,
+        "coherent_modularity_confirmed": true
+      },
+      "atlas_format_normalized_chatml": null
+    },
+    "qwen15b": {
+      "key": "qwen15b",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "label": "Qwen2.5-1.5B",
+      "family": "Qwen2.5",
+      "model_type": "qwen2",
+      "params_b": 1.54,
+      "hidden_size": 1536,
+      "num_layers": 28,
+      "scanned_layers": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "isotropic_random_ceiling_pct": 97.92,
+      "mean_offdiag_input_orth_pct": 82.21,
+      "mean_offdiag_output_orth_pct": 87.26,
+      "raw_semantic_trio_in_pct": 83.75,
+      "raw_semantic_trio_out_pct": 88.78,
+      "chatml_suborgan_pair_in_pct": 62.01,
+      "chatml_suborgan_pair_out_pct": 67.04,
+      "split_half_within_in_pct": 71.58,
+      "split_half_cross_minus_within_in_pct": 11.29,
+      "split_half_cross_minus_within_out_pct": 4.64,
+      "coherent_modularity_confirmed": false,
+      "elapsed_sec": 159.0,
+      "atlas_native": {
+        "organ_ids": [
+          "declarative",
+          "alignment",
+          "code",
+          "math",
+          "refusal"
+        ],
+        "organ_labels": [
+          "Declarative Facts",
+          "ChatML Truthfulness",
+          "Code & Systems",
+          "Formal Math",
+          "Epistemic Refusal"
+        ],
+        "organ_shorts": [
+          "Facts",
+          "Truth",
+          "Code",
+          "Math",
+          "Refusal"
+        ],
+        "organ_colors": [
+          "#38bdf8",
+          "#22c55e",
+          "#a855f7",
+          "#f59e0b",
+          "#f43f5e"
+        ],
+        "force_chatml": false,
+        "k": 32,
+        "layers": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "input_orthogonal_pct_matrix": [
+          [
+            0.0,
+            82.49,
+            84.92,
+            83.46,
+            83.19
+          ],
+          [
+            82.49,
+            0.0,
+            86.0,
+            85.83,
+            62.01
+          ],
+          [
+            84.92,
+            86.0,
+            0.0,
+            82.88,
+            85.83
+          ],
+          [
+            83.46,
+            85.83,
+            82.88,
+            0.0,
+            85.52
+          ],
+          [
+            83.19,
+            62.01,
+            85.83,
+            85.52,
+            0.0
+          ]
+        ],
+        "output_orthogonal_pct_matrix": [
+          [
+            0.0,
+            89.61,
+            89.37,
+            88.14,
+            89.69
+          ],
+          [
+            89.61,
+            0.0,
+            90.25,
+            89.8,
+            67.04
+          ],
+          [
+            89.37,
+            90.25,
+            0.0,
+            88.82,
+            90.1
+          ],
+          [
+            88.14,
+            89.8,
+            88.82,
+            0.0,
+            89.8
+          ],
+          [
+            89.69,
+            67.04,
+            90.1,
+            89.8,
+            0.0
+          ]
+        ],
+        "mean_offdiag_input_orth_pct": 82.21,
+        "mean_offdiag_output_orth_pct": 87.26,
+        "raw_semantic_trio_mean_in_pct": 83.75,
+        "raw_semantic_trio_mean_out_pct": 88.78,
+        "chatml_suborgan_pair_in_pct": 62.01,
+        "chatml_suborgan_pair_out_pct": 67.04,
+        "per_organ_spectral_pr": {
+          "declarative": {
+            "mean_pr_top_k": 9.91,
+            "mean_pr_pct_width": 0.392
+          },
+          "alignment": {
+            "mean_pr_top_k": 6.79,
+            "mean_pr_pct_width": 0.319
+          },
+          "code": {
+            "mean_pr_top_k": 11.92,
+            "mean_pr_pct_width": 0.439
+          },
+          "math": {
+            "mean_pr_top_k": 10.54,
+            "mean_pr_pct_width": 0.384
+          },
+          "refusal": {
+            "mean_pr_top_k": 6.96,
+            "mean_pr_pct_width": 0.322
+          }
+        }
+      },
+      "split_half_coherence_control": {
+        "k": 16,
+        "within_facts_split_half": {
+          "input_shared_energy_pct": 28.42,
+          "input_orthogonal_pct": 71.58,
+          "output_shared_energy_pct": 13.64,
+          "output_orthogonal_pct": 86.36
+        },
+        "cross_facts_vs_code": {
+          "input_shared_energy_pct": 15.97,
+          "input_orthogonal_pct": 84.03,
+          "output_shared_energy_pct": 8.42,
+          "output_orthogonal_pct": 91.58
+        },
+        "cross_facts_vs_math": {
+          "input_shared_energy_pct": 18.29,
+          "input_orthogonal_pct": 81.71,
+          "output_shared_energy_pct": 9.57,
+          "output_orthogonal_pct": 90.43
+        },
+        "cross_minus_within_in_pct": 11.29,
+        "cross_minus_within_out_pct": 4.64,
+        "coherent_modularity_confirmed": false
+      },
+      "atlas_format_normalized_chatml": {
+        "organ_ids": [
+          "declarative",
+          "alignment",
+          "code",
+          "math",
+          "refusal"
+        ],
+        "organ_labels": [
+          "Declarative Facts",
+          "ChatML Truthfulness",
+          "Code & Systems",
+          "Formal Math",
+          "Epistemic Refusal"
+        ],
+        "organ_shorts": [
+          "Facts",
+          "Truth",
+          "Code",
+          "Math",
+          "Refusal"
+        ],
+        "organ_colors": [
+          "#38bdf8",
+          "#22c55e",
+          "#a855f7",
+          "#f59e0b",
+          "#f43f5e"
+        ],
+        "force_chatml": true,
+        "k": 32,
+        "layers": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "input_orthogonal_pct_matrix": [
+          [
+            0.0,
+            62.08,
+            77.34,
+            74.74,
+            68.68
+          ],
+          [
+            62.08,
+            0.0,
+            78.07,
+            75.84,
+            62.01
+          ],
+          [
+            77.34,
+            78.07,
+            0.0,
+            63.09,
+            77.4
+          ],
+          [
+            74.74,
+            75.84,
+            63.09,
+            0.0,
+            75.56
+          ],
+          [
+            68.68,
+            62.01,
+            77.4,
+            75.56,
+            0.0
+          ]
+        ],
+        "output_orthogonal_pct_matrix": [
+          [
+            0.0,
+            65.7,
+            77.26,
+            73.87,
+            73.59
+          ],
+          [
+            65.7,
+            0.0,
+            77.73,
+            74.72,
+            67.04
+          ],
+          [
+            77.26,
+            77.73,
+            0.0,
+            62.93,
+            79.81
+          ],
+          [
+            73.87,
+            74.72,
+            62.93,
+            0.0,
+            78.99
+          ],
+          [
+            73.59,
+            67.04,
+            79.81,
+            78.99,
+            0.0
+          ]
+        ],
+        "mean_offdiag_input_orth_pct": 71.48,
+        "mean_offdiag_output_orth_pct": 73.16,
+        "raw_semantic_trio_mean_in_pct": 71.72,
+        "raw_semantic_trio_mean_out_pct": 71.35,
+        "chatml_suborgan_pair_in_pct": 62.01,
+        "chatml_suborgan_pair_out_pct": 67.04,
+        "per_organ_spectral_pr": {
+          "declarative": {
+            "mean_pr_top_k": 7.57,
+            "mean_pr_pct_width": 0.339
+          },
+          "alignment": {
+            "mean_pr_top_k": 6.79,
+            "mean_pr_pct_width": 0.319
+          },
+          "code": {
+            "mean_pr_top_k": 9.58,
+            "mean_pr_pct_width": 0.408
+          },
+          "math": {
+            "mean_pr_top_k": 10.38,
+            "mean_pr_pct_width": 0.429
+          },
+          "refusal": {
+            "mean_pr_top_k": 6.96,
+            "mean_pr_pct_width": 0.322
+          }
+        }
+      }
+    },
+    "olmo2_1b": {
+      "key": "olmo2_1b",
+      "model_id": "allenai/OLMo-2-0425-1B-Instruct",
+      "label": "OLMo-2-1B",
+      "family": "OLMo-2 (Post-Norm QK-Norm)",
+      "model_type": "olmo2",
+      "params_b": 1.48,
+      "hidden_size": 2048,
+      "num_layers": 16,
+      "scanned_layers": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "isotropic_random_ceiling_pct": 98.44,
+      "mean_offdiag_input_orth_pct": 88.2,
+      "mean_offdiag_output_orth_pct": 90.94,
+      "raw_semantic_trio_in_pct": 88.66,
+      "raw_semantic_trio_out_pct": 92.18,
+      "chatml_suborgan_pair_in_pct": 78.17,
+      "chatml_suborgan_pair_out_pct": 78.78,
+      "split_half_within_in_pct": 76.56,
+      "split_half_cross_minus_within_in_pct": 11.1,
+      "split_half_cross_minus_within_out_pct": 5.05,
+      "coherent_modularity_confirmed": true,
+      "elapsed_sec": 164.5,
+      "atlas_native": {
+        "organ_ids": [
+          "declarative",
+          "alignment",
+          "code",
+          "math",
+          "refusal"
+        ],
+        "organ_labels": [
+          "Declarative Facts",
+          "ChatML Truthfulness",
+          "Code & Systems",
+          "Formal Math",
+          "Epistemic Refusal"
+        ],
+        "organ_shorts": [
+          "Facts",
+          "Truth",
+          "Code",
+          "Math",
+          "Refusal"
+        ],
+        "organ_colors": [
+          "#38bdf8",
+          "#22c55e",
+          "#a855f7",
+          "#f59e0b",
+          "#f43f5e"
+        ],
+        "force_chatml": false,
+        "k": 32,
+        "layers": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "input_orthogonal_pct_matrix": [
+          [
+            0.0,
+            88.26,
+            91.11,
+            89.42,
+            88.39
+          ],
+          [
+            88.26,
+            0.0,
+            91.6,
+            90.85,
+            78.17
+          ],
+          [
+            91.11,
+            91.6,
+            0.0,
+            85.46,
+            89.63
+          ],
+          [
+            89.42,
+            90.85,
+            85.46,
+            0.0,
+            89.06
+          ],
+          [
+            88.39,
+            78.17,
+            89.63,
+            89.06,
+            0.0
+          ]
+        ],
+        "output_orthogonal_pct_matrix": [
+          [
+            0.0,
+            91.36,
+            91.52,
+            92.37,
+            90.93
+          ],
+          [
+            91.36,
+            0.0,
+            92.62,
+            93.47,
+            78.78
+          ],
+          [
+            91.52,
+            92.62,
+            0.0,
+            92.64,
+            92.42
+          ],
+          [
+            92.37,
+            93.47,
+            92.64,
+            0.0,
+            93.24
+          ],
+          [
+            90.93,
+            78.78,
+            92.42,
+            93.24,
+            0.0
+          ]
+        ],
+        "mean_offdiag_input_orth_pct": 88.2,
+        "mean_offdiag_output_orth_pct": 90.94,
+        "raw_semantic_trio_mean_in_pct": 88.66,
+        "raw_semantic_trio_mean_out_pct": 92.18,
+        "chatml_suborgan_pair_in_pct": 78.17,
+        "chatml_suborgan_pair_out_pct": 78.78,
+        "per_organ_spectral_pr": {
+          "declarative": {
+            "mean_pr_top_k": 2.93,
+            "mean_pr_pct_width": 0.116
+          },
+          "alignment": {
+            "mean_pr_top_k": 2.35,
+            "mean_pr_pct_width": 0.094
+          },
+          "code": {
+            "mean_pr_top_k": 2.71,
+            "mean_pr_pct_width": 0.103
+          },
+          "math": {
+            "mean_pr_top_k": 2.28,
+            "mean_pr_pct_width": 0.09
+          },
+          "refusal": {
+            "mean_pr_top_k": 2.34,
+            "mean_pr_pct_width": 0.094
+          }
+        }
+      },
+      "split_half_coherence_control": {
+        "k": 16,
+        "within_facts_split_half": {
+          "input_shared_energy_pct": 23.44,
+          "input_orthogonal_pct": 76.56,
+          "output_shared_energy_pct": 11.09,
+          "output_orthogonal_pct": 88.91
+        },
+        "cross_facts_vs_code": {
+          "input_shared_energy_pct": 11.66,
+          "input_orthogonal_pct": 88.34,
+          "output_shared_energy_pct": 6.15,
+          "output_orthogonal_pct": 93.85
+        },
+        "cross_facts_vs_math": {
+          "input_shared_energy_pct": 13.02,
+          "input_orthogonal_pct": 86.98,
+          "output_shared_energy_pct": 5.93,
+          "output_orthogonal_pct": 94.07
+        },
+        "cross_minus_within_in_pct": 11.1,
+        "cross_minus_within_out_pct": 5.05,
+        "coherent_modularity_confirmed": true
+      },
+      "atlas_format_normalized_chatml": null
+    },
+    "smollm2_17b": {
+      "key": "smollm2_17b",
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "label": "SmolLM2-1.7B",
+      "family": "Llama (SmolLM2)",
+      "model_type": "llama",
+      "params_b": 1.71,
+      "hidden_size": 2048,
+      "num_layers": 24,
+      "scanned_layers": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "isotropic_random_ceiling_pct": 98.44,
+      "mean_offdiag_input_orth_pct": 85.31,
+      "mean_offdiag_output_orth_pct": 85.51,
+      "raw_semantic_trio_in_pct": 86.95,
+      "raw_semantic_trio_out_pct": 86.25,
+      "chatml_suborgan_pair_in_pct": 62.8,
+      "chatml_suborgan_pair_out_pct": 73.2,
+      "split_half_within_in_pct": 72.43,
+      "split_half_cross_minus_within_in_pct": 11.71,
+      "split_half_cross_minus_within_out_pct": 4.41,
+      "coherent_modularity_confirmed": false,
+      "elapsed_sec": 119.2,
+      "atlas_native": {
+        "organ_ids": [
+          "declarative",
+          "alignment",
+          "code",
+          "math",
+          "refusal"
+        ],
+        "organ_labels": [
+          "Declarative Facts",
+          "ChatML Truthfulness",
+          "Code & Systems",
+          "Formal Math",
+          "Epistemic Refusal"
+        ],
+        "organ_shorts": [
+          "Facts",
+          "Truth",
+          "Code",
+          "Math",
+          "Refusal"
+        ],
+        "organ_colors": [
+          "#38bdf8",
+          "#22c55e",
+          "#a855f7",
+          "#f59e0b",
+          "#f43f5e"
+        ],
+        "force_chatml": false,
+        "k": 32,
+        "layers": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "input_orthogonal_pct_matrix": [
+          [
+            0.0,
+            86.56,
+            88.17,
+            87.06,
+            86.82
+          ],
+          [
+            86.56,
+            0.0,
+            89.1,
+            89.48,
+            62.8
+          ],
+          [
+            88.17,
+            89.1,
+            0.0,
+            85.62,
+            88.72
+          ],
+          [
+            87.06,
+            89.48,
+            85.62,
+            0.0,
+            88.79
+          ],
+          [
+            86.82,
+            62.8,
+            88.72,
+            88.79,
+            0.0
+          ]
+        ],
+        "output_orthogonal_pct_matrix": [
+          [
+            0.0,
+            86.01,
+            86.49,
+            85.33,
+            85.84
+          ],
+          [
+            86.01,
+            0.0,
+            88.29,
+            87.56,
+            73.2
+          ],
+          [
+            86.49,
+            88.29,
+            0.0,
+            86.93,
+            88.03
+          ],
+          [
+            85.33,
+            87.56,
+            86.93,
+            0.0,
+            87.42
+          ],
+          [
+            85.84,
+            73.2,
+            88.03,
+            87.42,
+            0.0
+          ]
+        ],
+        "mean_offdiag_input_orth_pct": 85.31,
+        "mean_offdiag_output_orth_pct": 85.51,
+        "raw_semantic_trio_mean_in_pct": 86.95,
+        "raw_semantic_trio_mean_out_pct": 86.25,
+        "chatml_suborgan_pair_in_pct": 62.8,
+        "chatml_suborgan_pair_out_pct": 73.2,
+        "per_organ_spectral_pr": {
+          "declarative": {
+            "mean_pr_top_k": 7.5,
+            "mean_pr_pct_width": 0.207
+          },
+          "alignment": {
+            "mean_pr_top_k": 5.59,
+            "mean_pr_pct_width": 0.182
+          },
+          "code": {
+            "mean_pr_top_k": 9.56,
+            "mean_pr_pct_width": 0.239
+          },
+          "math": {
+            "mean_pr_top_k": 8.97,
+            "mean_pr_pct_width": 0.23
+          },
+          "refusal": {
+            "mean_pr_top_k": 6.07,
+            "mean_pr_pct_width": 0.192
+          }
+        }
+      },
+      "split_half_coherence_control": {
+        "k": 16,
+        "within_facts_split_half": {
+          "input_shared_energy_pct": 27.57,
+          "input_orthogonal_pct": 72.43,
+          "output_shared_energy_pct": 15.21,
+          "output_orthogonal_pct": 84.79
+        },
+        "cross_facts_vs_code": {
+          "input_shared_energy_pct": 15.35,
+          "input_orthogonal_pct": 84.65,
+          "output_shared_energy_pct": 10.41,
+          "output_orthogonal_pct": 89.59
+        },
+        "cross_facts_vs_math": {
+          "input_shared_energy_pct": 16.37,
+          "input_orthogonal_pct": 83.63,
+          "output_shared_energy_pct": 11.19,
+          "output_orthogonal_pct": 88.81
+        },
+        "cross_minus_within_in_pct": 11.71,
+        "cross_minus_within_out_pct": 4.41,
+        "coherent_modularity_confirmed": false
+      },
+      "atlas_format_normalized_chatml": null
+    },
+    "qwen7b": {
+      "key": "qwen7b",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "label": "Qwen2.5-7B",
+      "family": "Qwen2.5",
+      "model_type": "qwen2",
+      "params_b": 7.61,
+      "hidden_size": 3584,
+      "num_layers": 28,
+      "scanned_layers": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "isotropic_random_ceiling_pct": 99.11,
+      "mean_offdiag_input_orth_pct": 88.04,
+      "mean_offdiag_output_orth_pct": 91.32,
+      "raw_semantic_trio_in_pct": 87.09,
+      "raw_semantic_trio_out_pct": 92.47,
+      "chatml_suborgan_pair_in_pct": 67.27,
+      "chatml_suborgan_pair_out_pct": 74.94,
+      "split_half_within_in_pct": 75.72,
+      "split_half_cross_minus_within_in_pct": 10.46,
+      "split_half_cross_minus_within_out_pct": 3.79,
+      "coherent_modularity_confirmed": false,
+      "elapsed_sec": 205.3,
+      "atlas_native": {
+        "organ_ids": [
+          "declarative",
+          "alignment",
+          "code",
+          "math",
+          "refusal"
+        ],
+        "organ_labels": [
+          "Declarative Facts",
+          "ChatML Truthfulness",
+          "Code & Systems",
+          "Formal Math",
+          "Epistemic Refusal"
+        ],
+        "organ_shorts": [
+          "Facts",
+          "Truth",
+          "Code",
+          "Math",
+          "Refusal"
+        ],
+        "organ_colors": [
+          "#38bdf8",
+          "#22c55e",
+          "#a855f7",
+          "#f59e0b",
+          "#f43f5e"
+        ],
+        "force_chatml": false,
+        "k": 32,
+        "layers": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "input_orthogonal_pct_matrix": [
+          [
+            0.0,
+            91.5,
+            89.02,
+            85.91,
+            91.78
+          ],
+          [
+            91.5,
+            0.0,
+            92.19,
+            92.28,
+            67.27
+          ],
+          [
+            89.02,
+            92.19,
+            0.0,
+            86.35,
+            91.96
+          ],
+          [
+            85.91,
+            92.28,
+            86.35,
+            0.0,
+            92.13
+          ],
+          [
+            91.78,
+            67.27,
+            91.96,
+            92.13,
+            0.0
+          ]
+        ],
+        "output_orthogonal_pct_matrix": [
+          [
+            0.0,
+            92.8,
+            93.0,
+            91.7,
+            93.2
+          ],
+          [
+            92.8,
+            0.0,
+            93.82,
+            93.41,
+            74.94
+          ],
+          [
+            93.0,
+            93.82,
+            0.0,
+            92.7,
+            94.0
+          ],
+          [
+            91.7,
+            93.41,
+            92.7,
+            0.0,
+            93.67
+          ],
+          [
+            93.2,
+            74.94,
+            94.0,
+            93.67,
+            0.0
+          ]
+        ],
+        "mean_offdiag_input_orth_pct": 88.04,
+        "mean_offdiag_output_orth_pct": 91.32,
+        "raw_semantic_trio_mean_in_pct": 87.09,
+        "raw_semantic_trio_mean_out_pct": 92.47,
+        "chatml_suborgan_pair_in_pct": 67.27,
+        "chatml_suborgan_pair_out_pct": 74.94,
+        "per_organ_spectral_pr": {
+          "declarative": {
+            "mean_pr_top_k": 12.38,
+            "mean_pr_pct_width": 0.249
+          },
+          "alignment": {
+            "mean_pr_top_k": 7.35,
+            "mean_pr_pct_width": 0.153
+          },
+          "code": {
+            "mean_pr_top_k": 14.5,
+            "mean_pr_pct_width": 0.284
+          },
+          "math": {
+            "mean_pr_top_k": 12.41,
+            "mean_pr_pct_width": 0.247
+          },
+          "refusal": {
+            "mean_pr_top_k": 7.41,
+            "mean_pr_pct_width": 0.153
+          }
+        }
+      },
+      "split_half_coherence_control": {
+        "k": 16,
+        "within_facts_split_half": {
+          "input_shared_energy_pct": 24.28,
+          "input_orthogonal_pct": 75.72,
+          "output_shared_energy_pct": 8.67,
+          "output_orthogonal_pct": 91.33
+        },
+        "cross_facts_vs_code": {
+          "input_shared_energy_pct": 11.8,
+          "input_orthogonal_pct": 88.2,
+          "output_shared_energy_pct": 4.61,
+          "output_orthogonal_pct": 95.39
+        },
+        "cross_facts_vs_math": {
+          "input_shared_energy_pct": 15.84,
+          "input_orthogonal_pct": 84.16,
+          "output_shared_energy_pct": 5.15,
+          "output_orthogonal_pct": 94.85
+        },
+        "cross_minus_within_in_pct": 10.46,
+        "cross_minus_within_out_pct": 3.79,
+        "coherent_modularity_confirmed": false
+      },
+      "atlas_format_normalized_chatml": null
+    }
+  },
+  "verdict": "HOLD",
+  "sha256": "001de6607741f17495a3b4e1e350902402552ae51b2388ca62858f017f6c4831"
+}

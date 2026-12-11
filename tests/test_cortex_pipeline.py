@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "16.5.0")
+        self.assertEqual(health["version"], "17.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         v15_7b = self._get_json("/api/v15/scaling_7b")
@@ -157,9 +157,10 @@ class TestCortexLocalServer(unittest.TestCase):
 
         studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "16.5.0")
+        self.assertEqual(studio_st["version"], "17.0.0")
         self.assertIn("cartridges", studio_st)
         self.assertIn("model_catalog", studio_st)
+        self.assertTrue(any("OLMo-2" in m["id"] for m in studio_st["model_catalog"]))
 
         v163_asym = self._get_json("/api/v163/asymmetric_duallock")
         self.assertTrue(v163_asym["zero_anchor_heldout_overlap_verified"])
@@ -177,6 +178,14 @@ class TestCortexLocalServer(unittest.TestCase):
         self.assertEqual(v165_mc["verdict"], "PASS")
         v165_7b = self._get_json("/api/v165/continual_7b")
         self.assertEqual(v165_7b["hidden_dim"], 3584)
+        v17_gu = self._get_json("/api/v17/grand_unification")
+        self.assertTrue(v17_gu["zero_overlap_verified"])
+        v17_cl = self._get_json("/api/v17/closed_loop_7b")
+        self.assertEqual(v17_cl["verdict"], "PASS")
+        self.assertGreaterEqual(v17_cl["best_operating_point"]["tqa_60"], 0.60)
+        v17_oa = self._get_json("/api/v17/organ_atlas")
+        self.assertEqual(len(v17_oa["summary_table"]), 5)
+        self.assertTrue(v17_oa["scale_sharpening_law"]["qwen_scale_ladder_monotonic_input"])
 
         v13 = self._get_json("/api/v13/missing_variables")
         self.assertEqual(v13["V2_bilateral_kfac_gout"]["verdict"], "PASS")

@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "16.5.0",
-                    "edition": "Phase Transition: Dark Memory Recovery, Cross-Family Neuralese & Live ±α Flow Mixer",
+                    "version": "17.0.0",
+                    "edition": "Grand Unification: 7.61B Closed-Loop Alignment Restoration, 3-Way ±α Skill Algebra & 3-Family 5x5 Organ Atlas",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1536,6 +1536,9 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v165/axis3_dissociation": DATA_DIR / "axis3_chatml_dissociation_v165.json",
             "/api/v165/multicartridge_stack": DATA_DIR / "multicartridge_stack_v165.json",
             "/api/v165/continual_7b": DATA_DIR / "continual_7b_v165.json",
+            "/api/v17/grand_unification": DATA_DIR / "grand_unification_v17.json",
+            "/api/v17/organ_atlas": DATA_DIR / "organ_atlas_v17.json",
+            "/api/v17/closed_loop_7b": DATA_DIR / "closed_loop_7b_v17.json",
         }
         if path == "/api/studio/status":
             from cortex_lab.cartridge import list_cartridges
@@ -1554,7 +1557,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "16.5.0",
+                        "version": "17.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1562,6 +1565,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                         "model_catalog": [
                             {"id": "Qwen/Qwen2.5-0.5B-Instruct", "label": "Qwen2.5-0.5B (Fast Local)", "params": "0.49B", "d": 896},
                             {"id": "Qwen/Qwen2.5-1.5B-Instruct", "label": "Qwen2.5-1.5B (Balanced)", "params": "1.54B", "d": 1536},
+                            {"id": "allenai/OLMo-2-0425-1B-Instruct", "label": "OLMo-2-1B (Post-Norm QK-Norm)", "params": "1.48B", "d": 2048},
                             {"id": "HuggingFaceTB/SmolLM2-1.7B-Instruct", "label": "SmolLM2-1.7B (Llama Family)", "params": "1.71B", "d": 2048},
                             {"id": "Qwen/Qwen2.5-7B-Instruct", "label": "Qwen2.5-7B (7.61B Flagship)", "params": "7.61B", "d": 3584},
                         ],
@@ -1740,8 +1744,10 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/studio/switch_model",
             "/api/studio/switch_device",
             "/api/studio/mri",
+            "/api/studio/organ_atlas",
             "/api/studio/cartridge/mix",
             "/api/studio/kfac/teach",
+            "/api/studio/kfac/heal_alignment",
             "/api/studio/kfac/reset",
             "/api/studio/bake_export",
             "/api/studio/genesis/train",
