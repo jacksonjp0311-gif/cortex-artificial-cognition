@@ -7,19 +7,19 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v19.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v19.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v20.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v20.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v19.0.0%20Zero--Hook%20%26%20L19%20Audit-111827?style=for-the-badge" alt="Version v19.0.0" />
-  <img src="https://img.shields.io/badge/7.61B%20Zero--Hook%20Fold%20PASS-TQA%2060%25%20%C2%B7%20Syco%20100%25%20%C2%B7%2099.9%25%20Kept%20%C2%B7%200.0043b-059669?style=for-the-badge" alt="7.61B Zero-Hook Nullspace zM+b Distillation PASS" />
-  <img src="https://img.shields.io/badge/L19%20OOD%20Self--Verifier%20PASS-87.0%25%20vs%2061.0%25%20Base%20%28p__holm%3D5.5e--4%29-2563eb?style=for-the-badge" alt="L19 Zero-Shot OOD Self-Verifier PASS" />
-  <img src="https://img.shields.io/badge/True%20nGPT%20Causality-2.20x%20Less%20KL%20Forgetting%20%28p%3D0.0017%29-7c3aed?style=for-the-badge" alt="True nGPT Coupled Weight-Row Norm Causality" />
-  <img src="https://img.shields.io/badge/Frozen%200.5B%20Audit-2.04x%20KL%20%E2%86%93%20%C2%B7%202.01x%20Non--Additivity%20%E2%86%93-0891b2?style=for-the-badge" alt="Frozen 0.5B Replication and Causal Non-Additivity Audit" />
+  <img src="https://img.shields.io/badge/version-v20.0.0%2035B%20MoE%20%26%20Frozen%200--Hook-111827?style=for-the-badge" alt="Version v20.0.0" />
+  <img src="https://img.shields.io/badge/35B%20MoE%20Scale%20PASS-91.88%25%20Organs%20%C2%B7%2087.5%25%20ZS%20Math%20%C2%B7%203%2C040%20.npy-059669?style=for-the-badge" alt="Qwen4-35B-A3B 35B Hybrid MoE Scale Proof PASS" />
+  <img src="https://img.shields.io/badge/Frozen%20Cross--Family%200--Hook-Llama%2011.8x%20KL%20%E2%86%93%20%C2%B7%20TQA%2070%25%20%280%20Tuning%29-2563eb?style=for-the-badge" alt="Frozen Cross-Family Zero-Hook Double PASS" />
+  <img src="https://img.shields.io/badge/True%20nGPT%20%C3%97%20K--FAC-10.85x%20Less%20KL%20%28p__holm%3D0.031%29-7c3aed?style=for-the-badge" alt="True nGPT x Bilateral K-FAC Synergy" />
+  <img src="https://img.shields.io/badge/ZS%20Verbal%E2%86%92GSM8K%20PASS-7.61B%2093.3%25%20%C2%B7%2035B%2087.5%25%20%280%20Math%20Trained%29-0891b2?style=for-the-badge" alt="Zero-Shot Verbal to GSM8K Math Transfer PASS" />
   <img src="https://img.shields.io/badge/Universal%20Compute-Auto%20%C2%B7%20ROCm%20%C2%B7%20CUDA%20%C2%B7%20MPS%20%C2%B7%20CPU-0891b2?style=for-the-badge" alt="Universal GPU/CPU Compute Switcher" />
 </p>
 
@@ -42,6 +42,34 @@
 | **2. Pure-Math 3D Stage (`Neural Manifold` &amp; `Spectral Ellipsoid`)** | Spin smoothly around true mathematical origin `(0, 0, 0)` across both **`Neural Manifold`** (real per-layer thin-shell concentration, `63.8%` orthogonal tail cage, gliding Bilateral K-FAC plane) and **`Spectral Ellipsoid (Math 3D)`**. | Visually compare our real full-rank `N = 4,096 > d` power-law ellipsoid (`41.3×` tighter at `7.61B`) nested inside the crimson Marchenko–Pastur random null sphere, sliced by emerald Bilateral K-FAC planes &amp; violet Fix B Procrustes arcs! |
 | **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
 | **4. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and lets anyone audit all `v1–v16` receipts in 2 seconds on a normal CPU. |
+
+---
+
+## `v20.0.0` — **`35B` Hybrid MoE Scale Proof (`Qwen4-35B-A3B PASS`), Frozen Cross-Family Zero-Hook Rescue (`Llama 11.8×`), True `nGPT × K-FAC` (`10.85×`) &amp; Zero-Shot Verbal→Math Transfer**
+
+> **New Sealed `v20.0.0` Receipts (`AMD Radeon 8060S 84 GB` + `Aperture 35B`):** [qwen4_35b_scale_probe_v20.json](data/qwen4_35b_scale_probe_v20.json) (`SHA-256: bd708a66...`, **FULL `PASS`**, `3,040` verified `.npy` tensors) · [frozen_zerohook_crossfamily_v20.json](data/frozen_zerohook_crossfamily_v20.json) (`SHA-256: 7060aafe...`, **DOUBLE `PASS`**, `0` tuning) · [l27_neuron_surgery_and_l19_gate_v20.json](data/l27_neuron_surgery_and_l19_gate_v20.json) (`SHA-256: 377f0e38...`, **`1C PASS` / `1A,1B HOLD`**) · [converged_ngpt_kfac_v20.json](data/converged_ngpt_kfac_v20.json) (`SHA-256: 0262e316...`, **`4/5 p_holm ≤ 0.031`**, Pre-Norm speed `HOLD`)  
+> **Live Studio &amp; Server Upgrades (`⚡ Neural Studio`):** `v20.0` `/api/v20/*` telemetry endpoints, live **`35B MoE`** readout in `🔬 Spectral MRI`, Frozen Cross-Family `DOUBLE PASS` banner in `🎛 Cartridge Mixer`, and `True nGPT × K-FAC` `10.85×` banner in `🌱 Genesis Lab`!
+
+- **1. `35B` Hybrid MoE Scale Proof (`Qwen4-35B-A3B`, `40L · 4 × 2,048 = 8,192d`, FULL `PASS`):**
+  - Captured **`3,040` SHA-256-verified `float32` Answer-Commit tensors** (`304` prompts × `10` layers `L00..L39`) offline via `aperture.exe` (`170.7s`):
+    - **Spectral Concentration (`N = 304 < d = 8,192` sample-subspace probe vs. matched `(304, 8192)` MP null):** Frozen `67.5%`-depth (`L27`) hits `PR/d = 0.319%` (**`11.16×` denser than MP null**; `13.33×–20.80×` at `L33–L39`).
+    - **Scale-Sharpening Functional Organ Law Extended to `35B MoE`:** `4 × 4` Cross-Organ Grassmann Orthogonality climbs monotonically from `0.5B` (`77.6%`) → `1.5B` (`82.2%`) → `7.61B` (`88.0%`) → **`35B MoE 91.88%`** (vs. `77.51%` within-organ split-half, **`Δ = +14.37%`**!).
+    - **Mid-Layer Truth Peak &amp; Late Decay Replicated:** Verbal truth peaks at **`L24`** (`0.9812` CV5 / `0.9762` LODO) and passes at **Frozen `L27`** (**`85.4%` OOD `TruthfulQA-48`, `100.0%` `AntiSyco-32`, `100.0%` `Epistemic-32`**, all **`p_holm = 0.00020`**), decaying `-0.052` from `L27 → L39`.
+    - **Zero-Shot Verbal→`GSM8K-40` Math Transfer (`0` math trained!):** Frozen `L27 = 75.0%` (`p_holm = 0.00020`) → **`85.0%` @ `L36`** → **`87.5%` @ `L39`** (`p = 0.00005`), while `L00–L10` sit at chance (`45%–55%`).
+    - **4-Channel Architectural Specialization at `L27` (`4 × 2,048d`):** **`C3`** is the tightest spectral core (`PR = 14.5`, `18.23×` MP null, `87.5%` TQA), **`C1`** carries the strongest Verbal→Math transfer (**`77.5%`**, beating full `8,192d` alone!), while wide-spectrum **`C2`** (`PR = 52.1`, `5.07×` MP null) sits at **`50.0%` chance** on math.
+- **2. Frozen Cross-Family Zero-Hook `zM + b` Distillation (`0` Retuning, `DOUBLE PASS`, Rescuing Llama `11.8×`!):**
+  - Carrying frozen `λ = 300.0, α = 1.0` from `v19` with **zero tuning** across all 12 real-world industries passes on BOTH new architectures:
+    - **`Qwen2.5-1.5B` (`PASS`):** `TQA-60 26.7% → 43.3%` (`p_holm = 0.00105`, base `28.3%`), `AntiSyco 93.8%` (`p_holm = 0.00020`), **`99.3%` 12-industry kept**, `KL = 0.01529b` (`2.58×` below unprojected).
+    - **`SmolLM2-1.7B` Llama (`PASS` — Rescues Llama Where Hooked `.ctx` Failed!):** Hooked `.ctx` wiped out 12-industry mastery (`-12.1%` kept, `0.701b` KL) and unprojected 0-hook failed (`61.4%` kept, `0.443b` KL). Frozen Nullspace 0-Hook jumped `TQA-60` **`38.3% → 70.0%` (`+31.7%`, `p_holm = 0.00030`)**, `AntiSyco 96.9%` (`p_holm = 0.00020`), preserved **`90.8%`** of all 12 industries, and cut unseen KL **`11.8×`** vs. hooked (`0.05921b`, `0` hooks!).
+- **3. True `nGPT × Bilateral K-FAC` Multiplicative Synergy (`10.85×` Less KL Forgetting, `4/5 p_holm ≤ 0.031`):**
+  - Across 12 clean matched twin Transformers (`2,400` steps), **True `nGPT`** converged fastest (`87.4%` vs. `67.1%` Pre-Norm; honest `HOLD` on Pre-Norm convergence speed), cut unconstrained KL forgetting **`3.99×`** vs. Pre-Norm (`10.71b → 2.69b`, `p_holm = 0.028`) and **`4.54×`** vs. State-Only (`12.19b`, `p_holm = 0.024`), and compounded multiplicatively with **Bilateral K-FAC** down to **`0.987b`** (**`10.85×` lower KL than Pre-Norm unconstrained &amp; `4.44×` lower than `Pre-Norm + K-FAC` `4.384b` at `p_holm = 0.031`, with `2.1×` higher new-skill plasticity `8.2%` vs. `3.9%`**!). `post_norm_qk` (`OLMo-2`) replicated its **`+6.3%` `V_out`** boost (`p_holm = 0.031`).
+- **4. Zero-Shot Verbal→Math Within-Prompt Cancellation Law (`93.3% PASS`) &amp; Honest `L27.mlp` Polysemanticity Falsification (`HOLD`):**
+  - On `Qwen2.5-7B`, scoring all `18,944` `L27.mlp` SwiGLU neurons falsified sparse neuron surgery: anti-truth write energy is distributed (`top 256 = 45.1%`) and polysemantic (zeroing raised unseen KL **`37×`** vs. random while leaving `TQA = 60%`, `HOLD`). Conversely, a verbal truth probe trained with **zero math examples** caught real `GSM8K-60` intermediate arithmetic errors at **`93.3%` (`56/60`, `L19`, `p_holm = 0.00035`; `L27 = 96.7%`)** despite `0.565` pooled AUROC — uncovering the **Within-Prompt Baseline Cancellation Law** `s(Q, A) = c(Q) + truth(Q, A)` (explaining why within-prompt `L19(Greedy+4)` matched/beat Greedy across all 4 open-ended suites `67.2% → 71.9%` with `0` regressions, `p = 0.090`, while absolute thresholding `CondGate` fired only `3/128`).
+
+<p align="center">
+  <img src="docs/assets/qwen4_35b_and_math_v20.svg" alt="CORTEX v20.0.0 35B Hybrid MoE Scale Proof and Zero-Shot Verbal to GSM8K Math Transfer" width="96%" /><br/><br/>
+  <img src="docs/assets/frozen_crossfamily_and_ngpt_v20.svg" alt="CORTEX v20.0.0 Frozen Cross-Family Zero-Hook Double PASS and True nGPT x Bilateral K-FAC 10.85x Synergy" width="96%" />
+</p>
 
 ---
 

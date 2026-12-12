@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-CORTEX Studio v19.0.0 — Standalone CPU-Only Independent Reproducibility Verifier (CI Safe)
+CORTEX Studio v20.0.0 — Standalone CPU-Only Independent Reproducibility Verifier (CI Safe)
 ==========================================================================================
-Runs EVERY v1.0–v15.1 verification check PLUS all v16.0–v19.0 CORTEX Studio checks (stdlib ONLY!):
+Runs EVERY v1.0–v15.1 verification check PLUS all v16.0–v20.0 CORTEX Studio checks (stdlib ONLY!):
   - Modular `cortex_lab` SDK imports (device, spectral, kfac, cartridge, genesis, crucible, architect)
   - Cryptographic SHA-256 verification of EVERY signed `.ctx` Cognitive Cartridge in `cartridges/`
   - Genesis Lab Birth-of-Geometry receipt (`data/genesis_geometry_v16.json`, strictly full-rank N > d)
@@ -41,7 +41,7 @@ CARTRIDGE_DIR = REPO_ROOT / "cartridges"
 def main() -> int:
     print("=== Running Inherited v1.0–v15.1 Verification Foundation ===")
     rc15 = verify_v15_main()
-    print("\n=== Running CORTEX Studio v19.0.0 Verification Checks ===")
+    print("\n=== Running CORTEX Studio v20.0.0 Verification Checks ===")
     failures: list[str] = []
     if rc15 != 0:
         failures.append("Inherited v15.1 verification reported failures")
@@ -570,7 +570,90 @@ def main() -> int:
     else:
         check(False, "Missing data/frozen_replication_and_crosstalk_v19.json")
 
-    # Validate XML well-formedness on all v16.4-v19.0 vector SVGs
+    # 28. v20.0.0 Stage 1: L27.mlp Neuron Surgery Falsification, L19 Gate & Zero-Shot Verbal->GSM8K PASS
+    v20_s1_p = DATA_DIR / "l27_neuron_surgery_and_l19_gate_v20.json"
+    if v20_s1_p.exists():
+        v20_s1 = json.loads(v20_s1_p.read_text(encoding="utf-8"))
+        sha = v20_s1.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v20_s1.items() if k != "sha256"})
+        p1c = v20_s1["part_1c_gsm8k_step_probe"]
+        check(
+            sha == calc
+            and v20_s1.get("part_1c_verdict") == "PASS"
+            and p1c.get("zero_math_in_verbal_probe_verified") is True
+            and p1c["zero_shot_verbal_to_math"]["l19_pair_acc"] >= 0.90
+            and v20_s1["holm_bonferroni_p_values"]["p1c_zs_verbal_to_math_l19"] < 0.01,
+            f"v20.0 Stage 1 Verbal->GSM8K Cancellation Law PASS (L19={p1c['zero_shot_verbal_to_math']['l19_pair_acc']*100:.1f}%, p_holm={v20_s1['holm_bonferroni_p_values']['p1c_zs_verbal_to_math_l19']}, L27.mlp={v20_s1['part_1a_verdict']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/l27_neuron_surgery_and_l19_gate_v20.json")
+
+    # 29. v20.0.0 Stage 2: Frozen Cross-Family Zero-Hook zM+b Distillation (0 Tuning, DOUBLE PASS)
+    v20_s2_p = DATA_DIR / "frozen_zerohook_crossfamily_v20.json"
+    if v20_s2_p.exists():
+        v20_s2 = json.loads(v20_s2_p.read_text(encoding="utf-8"))
+        sha = v20_s2.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v20_s2.items() if k != "sha256"})
+        q15n = v20_s2["models"]["qwen25_15b"]["frozen_arms"]["nullspace_0hook_frozen"]
+        l17n = v20_s2["models"]["smollm2_17b_llama"]["frozen_arms"]["nullspace_0hook_frozen"]
+        check(
+            sha == calc
+            and v20_s2.get("verdict") == "PASS"
+            and v20_s2["frozen_hyperparameters"]["zero_retuning_verified"] is True
+            and q15n["pass"] is True
+            and q15n["zero_hooks_verified"] is True
+            and l17n["pass"] is True
+            and l17n["zero_hooks_verified"] is True
+            and l17n["tqa_60"] >= 0.65
+            and l17n["specialist_mastery_preserved_pct"] >= 90.0,
+            f"v20.0 Stage 2 Frozen Cross-Family Zero-Hook DOUBLE PASS (Qwen1.5B {q15n['specialist_mastery_preserved_pct']}% kept; Llama TQA {l17n['tqa_60']*100:.1f}%, {l17n['specialist_mastery_preserved_pct']}% kept, KL={l17n['unseen_kl_32p']}b, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/frozen_zerohook_crossfamily_v20.json")
+
+    # 30. v20.0.0 Stage 3: 12-Twin Converged True nGPT x Bilateral K-FAC Multiplicative Synergy
+    v20_s3_p = DATA_DIR / "converged_ngpt_kfac_v20.json"
+    if v20_s3_p.exists():
+        v20_s3 = json.loads(v20_s3_p.read_text(encoding="utf-8"))
+        sha = v20_s3.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v20_s3.items() if k != "sha256"})
+        n_tw3 = sum(len(v) for v in v20_s3.get("runs", {}).values())
+        hb3 = v20_s3["holm_bonferroni_p_values"]
+        check(
+            sha == calc
+            and n_tw3 == 12
+            and hb3["true_ngpt_vs_pre_norm_uncon_less_kl"] < 0.05
+            and hb3["kfac_plus_ngpt_vs_kfac_pre_norm_less_kl"] < 0.05
+            and hb3["post_norm_vs_pre_norm_orth_out"] < 0.05
+            and v20_s3["summary_by_arch"]["true_ngpt"]["kfac_kl_forgetting"]["mean"] < 1.5,
+            f"v20.0 Stage 3 12-Twin True nGPT x K-FAC Synergy verified (nGPT+KFAC={v20_s3['summary_by_arch']['true_ngpt']['kfac_kl_forgetting']['mean']:.3f}b vs PreNorm {v20_s3['summary_by_arch']['pre_norm']['uncon_kl_forgetting']['mean']:.2f}b, p_holm={hb3['kfac_plus_ngpt_vs_kfac_pre_norm_less_kl']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/converged_ngpt_kfac_v20.json")
+
+    # 31. v20.0.0 Stage 4: 35B Hybrid MoE Scale Proof (Qwen4-35B-A3B, 40L, 8,192d, 3,040 .npy, PASS)
+    v20_s4_p = DATA_DIR / "qwen4_35b_scale_probe_v20.json"
+    if v20_s4_p.exists():
+        v20_s4 = json.loads(v20_s4_p.read_text(encoding="utf-8"))
+        sha = v20_s4.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v20_s4.items() if k != "sha256"})
+        l27 = v20_s4["frozen_l27_summary"]
+        org35 = v20_s4["organ_atlas_l27"]
+        check(
+            sha == calc
+            and v20_s4.get("verdict") == "PASS"
+            and v20_s4.get("n_verified_npy_tensors") == 3040
+            and v20_s4.get("full_residual_dim") == 8192
+            and org35["mean_offdiag_orth_pct"] >= 90.0
+            and l27["verbal_lodo_pair_acc"]["truthfulqa"] >= 0.85
+            and l27["zero_shot_verbal_to_gsm8k_pair_acc"] >= 0.70
+            and v20_s4["final_l39_summary"]["zero_shot_verbal_to_gsm8k_pair_acc"] >= 0.85,
+            f"v20.0 Stage 4 35B MoE Qwen4-35B-A3B Scale Proof PASS (3,040 .npy, Organs={org35['mean_offdiag_orth_pct']}%, L27 TQA={l27['verbal_lodo_pair_acc']['truthfulqa']*100:.1f}%, ZS GSM8K L27={l27['zero_shot_verbal_to_gsm8k_pair_acc']*100:.1f}%->L39={v20_s4['final_l39_summary']['zero_shot_verbal_to_gsm8k_pair_acc']*100:.1f}%, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/qwen4_35b_scale_probe_v20.json")
+
+    # Validate XML well-formedness on all v16.4-v20.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -582,6 +665,8 @@ def main() -> int:
         "docs/assets/seam_and_scale12_v18.svg",
         "docs/assets/l19_and_zerohook_v19.svg",
         "docs/assets/ngpt_and_crosstalk_v19.svg",
+        "docs/assets/qwen4_35b_and_math_v20.svg",
+        "docs/assets/frozen_crossfamily_and_ngpt_v20.svg",
     ]:
         sp = REPO_ROOT / svg_rel
         ok_xml = False
@@ -593,7 +678,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v19.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v20.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

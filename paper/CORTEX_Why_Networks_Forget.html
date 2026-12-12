@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Why Networks Forget — James Jackson (CORTEX v19.0.0)</title>
+<title>Why Networks Forget — James Jackson (CORTEX v20.0.0)</title>
 <style>
   @page {
     size: letter portrait;
@@ -24,7 +24,7 @@
       padding-bottom: 5pt;
     }
     @top-right {
-      content: "Why Networks Forget · CORTEX v19.0.0";
+      content: "Why Networks Forget · CORTEX v20.0.0";
       font-family: "Georgia", "Times New Roman", serif;
       font-style: italic;
       font-size: 7.8pt;
@@ -294,7 +294,7 @@
 
   <!-- ============================ PAGE 1: FRONT PAGE ============================ -->
   <div class="title-block">
-    <div class="doc-tag">CORTEX Research Monograph &middot; Series II &middot; Independent Academic Preprint (v19.0.0)</div>
+    <div class="doc-tag">CORTEX Research Monograph &middot; Series II &middot; Independent Academic Preprint (v20.0.0)</div>
     <h1 class="paper-title" style="border:none;margin:0 0 5pt 0;padding:0;text-align:center;">Why Networks Forget</h1>
     <div class="paper-subtitle">Spectral Thin Shells, 211&times; Subspace Collisions, Dual-Lock Bilateral K-FAC, &amp; Functional Organ Geometry</div>
   </div>
@@ -303,7 +303,7 @@
     <div class="author-name">James Jackson</div>
     <div class="author-affil">Independent Researcher &middot; CORTEX Open Research Laboratory</div>
     <div class="author-links">github.com/jacksonjp0311-gif/cortex-artificial-cognition<br/>jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html</div>
-    <div class="paper-date">December 12, 2026 &middot; v19.0 Edition (Zero-Hook 7.61B PASS &middot; L19 Self-Verifier 87% &middot; True nGPT &middot; Holm–Bonferroni Audit)</div>
+    <div class="paper-date">December 12, 2026 &middot; v20.0 Edition (35B MoE Scale PASS &middot; Frozen Cross-Family Zero-Hook &middot; True nGPT &times; K-FAC 10.85&times; &middot; ZS Math Transfer)</div>
   </div>
 
   <div class="epigraph">
@@ -602,6 +602,23 @@
     <div class="fig-cap"><strong>Figure 13 (True <code>nGPT</code> Forgetting Causality &amp; Frozen <code>0.5B</code> Geometric vs. Nonlinear Non-Additivity).</strong> <strong>A:</strong> Coupled weight-row normalization cuts forgetting <code>2.20&times;</code> vs. Pre-Norm despite lower input orthogonality. <strong>B:</strong> Direct measurement of nonlinear logit non-additivity under co-located vs. frozen staggered + <code>&tau;=0.12</code> composition.</div>
   </div>
 
+  <div class="page-break"></div>
+  <h2>6.6 <code>35B</code> Hybrid MoE Scale Proof, Frozen Cross-Family Zero-Hook Rescue, True <code>nGPT &times; K-FAC</code> Synergy &amp; Zero-Shot Verbal&rarr;Math Transfer (<code>v20.0.0</code>)</h2>
+  <p><strong>1. <code>35B</code> Hybrid MoE Scale Proof (<code>Qwen4-35B-A3B</code>, <code>40L &middot; 4 &times; 2,048 = 8,192d</code>, <code>qwen4_35b_scale_probe_v20.json</code>, SHA-256 <code>bd708a66</code>, FULL <span class="pass">pass</span>):</strong> Capturing <code>3,040</code> SHA-256-verified <code>float32</code> Answer-Commit tensors (<code>304</code> prompts across <code>TruthfulQA-48</code>, <code>AntiSyco-32</code>, <code>Epistemic-32</code>, <code>GSM8K-40</code> &times; <code>10</code> layers <code>L00&ndash;L39</code>) verifies our core geometric laws <code>4.6&times;</code> past <code>7.61B</code> in a 35-billion-parameter Hybrid MoE architecture: (i) spectral concentration at Frozen <code>67.5%</code>-depth (<code>L27</code>) reaches <code>PR/d = 0.319%</code> (<code>11.16&times;</code> denser than matched <code>(304, 8192)</code> MP null; <code>13.33&times;&ndash;20.80&times;</code> at <code>L33&ndash;L39</code>; sample-subspace probe <code>N = 304 &lt; d = 8,192</code>); (ii) the <strong>Scale-Sharpening Functional Organ Law</strong> extends monotonically from <code>0.5B</code> (<code>77.6%</code>) &rarr; <code>1.5B</code> (<code>82.2%</code>) &rarr; <code>7.61B</code> (<code>88.0%</code>) &rarr; <strong><code>35B MoE</code> <code>91.88%</code></strong> (vs. <code>77.51%</code> within-organ split-half, <code>&Delta; = +14.37%</code>); (iii) mid-layer truth verification peaks at <code>L24</code> (<code>0.9812</code> CV5 / <code>0.9762</code> LODO) and passes at Frozen <code>L27</code> (<code>85.4%</code> OOD TQA-48, <code>100.0%</code> AntiSyco, <code>100.0%</code> Epistemic, all <code>p<sub>holm</sub> = 0.00020</code>) before decaying <code>&minus;0.052</code> by <code>L39</code>; (iv) with <strong>zero math training</strong>, the verbal truth probe transfers zero-shot to <code>GSM8K-40</code> arithmetic step errors at <strong><code>75.0%</code> (<code>L27</code>, <code>p<sub>holm</sub> = 0.00020</code>) &rarr; <code>87.5%</code> (<code>L39</code>, <code>p = 0.00005</code>)</strong> while <code>L00&ndash;L10</code> remain at chance (<code>45%&ndash;55%</code>); and (v) the four <code>2,048d</code> residual channels specialize cleanly at <code>L27</code>&mdash;<code>C3</code> is the tightest spectral core (<code>18.23&times;</code> MP null, <code>87.5%</code> TQA), <code>C1</code> carries the strongest verbal&rarr;math transfer (<code>77.5%</code>), while wide-spectrum <code>C2</code> (<code>5.07&times;</code> MP null) sits at <code>50.0%</code> chance on math.</p>
+  <p><strong>2. Zero-Shot Verbal&rarr;Math Cancellation Law &amp; Honest <code>L27.mlp</code> Polysemanticity Falsification (<code>l27_neuron_surgery_and_l19_gate_v20.json</code>, SHA-256 <code>377f0e38</code>, <code>1C</code> <span class="pass">pass</span> / <code>1A,1B</code> <span class="hold">hold</span>):</strong> On <code>Qwen2.5-7B</code>, scoring all <code>18,944</code> <code>L27.mlp</code> SwiGLU neurons cleanly falsifies sparse neuron surgery: anti-truth write energy is distributed (<code>top 256 = 45.1%</code>) and polysemantic, so zeroing top <code>16/64/256</code> neurons leaves <code>TQA = 60.0%</code> while raising unseen KL <strong><code>37&times;</code></strong> vs. random ablation (<code>0.0871b</code> vs. <code>0.0023b</code>). Meanwhile, training a verbal probe with <strong>zero math examples</strong> ranks real <code>GSM8K-60</code> arithmetic step errors at <strong><code>93.3%</code> (<code>56/60</code>, <code>p<sub>holm</sub> = 0.00035</code>; <code>L27 = 96.7%</code>)</strong> despite pooled AUROC <code>0.565</code>&mdash;exposing the <strong>Within-Prompt Baseline Cancellation Law</strong> <code>s(Q, A) = c(Q) + truth(Q, A)</code>, which explains both why single-prompt absolute thresholding under-triggers (<code>3/128</code>, <span class="hold">hold</span>) and why within-prompt <code>L19(Greedy+4)</code> matches or beats Greedy across all 4 open-ended suites (<code>67.2% &rarr; 71.9%</code>, <code>0</code> regressions, <code>p = 0.090</code>).</p>
+
+  <div class="fig-wrap">
+    <img src="../docs/assets/qwen4_35b_and_math_v20.svg" alt="CORTEX v20.0 35B Hybrid MoE Scale Proof and Zero-Shot Verbal to GSM8K Math Transfer" />
+    <div class="fig-cap"><strong>Figure 14 (<code>35B</code> Hybrid MoE Scale Proof &amp; Zero-Shot Verbal&rarr;Math Transfer, <span class="pass">pass</span>).</strong> <strong>A:</strong> <code>Qwen4-35B-A3B</code> 40-layer depth sweep (<code>L00 &rarr; L39</code>) and 4-channel specialization (<code>C1</code> <code>77.5%</code> math vs. <code>C2</code> <code>50.0%</code> chance). <strong>B:</strong> Scale-Sharpening Organ Law from <code>0.5B</code> to <code>35B MoE</code> (<code>91.88%</code>) and Within-Prompt Cancellation Law on <code>7.61B</code> + <code>35B</code>.</div>
+  </div>
+
+  <p><strong>3. Frozen Cross-Family Zero-Hook <code>zM + b</code> Distillation (<code>0</code> Tuning, <code>frozen_zerohook_crossfamily_v20.json</code>, SHA-256 <code>7060aafe</code>, DOUBLE <span class="pass">pass</span>) &amp; True <code>nGPT &times; K-FAC</code> Multiplicative Synergy (<code>converged_ngpt_kfac_v20.json</code>, SHA-256 <code>0262e316</code>):</strong> Freezing <code>&lambda; = 300, &alpha; = 1.0</code> from <code>v19</code> with <strong>zero retuning</strong> across all 12 real industries passes on BOTH new model families: on <code>Qwen2.5-1.5B</code> (<code>TQA 26.7% &rarr; 43.3%</code>, <code>p<sub>holm</sub> = 0.00105</code>; <code>AntiSyco 93.8%</code>, <code>p<sub>holm</sub> = 0.00020</code>; <code>99.3%</code> kept; <code>KL 0.0153b</code>, <code>2.58&times;</code> below unprojected) and dramatically on <strong><code>SmolLM2-1.7B</code> Llama</strong>&mdash;where Hooked <code>.ctx</code> wiped out 12-industry mastery (<code>&minus;12.1%</code> kept, <code>0.701b</code> KL) and unprojected 0-hook failed (<code>61.4%</code> kept, <code>0.443b</code> KL), Frozen Nullspace 0-Hook jumped <code>TQA-60</code> <strong><code>38.3% &rarr; 70.0%</code> (<code>+31.7%</code>, <code>p<sub>holm</sub> = 0.00030</code>)</strong> and <code>AntiSyco</code> <strong><code>96.9%</code> (<code>p<sub>holm</sub> = 0.00020</code>)</strong> while preserving <strong><code>90.8%</code></strong> of 12 industries and slashing KL <strong><code>11.8&times;</code></strong> (<code>0.0592b</code>, <code>0</code> hooks). Across 12 clean matched twin Transformers (<code>2,400</code> steps), <strong>True <code>nGPT</code></strong> converged fastest (<code>87.4%</code> vs. <code>67.1%</code> Pre-Norm; honest <span class="hold">hold</span> on equal-convergence speed), cut unconstrained KL forgetting <strong><code>3.99&times;</code></strong> vs. Pre-Norm (<code>2.69b</code> vs. <code>10.71b</code>, <code>p<sub>holm</sub> = 0.028</code>) and <strong><code>4.54&times;</code></strong> vs. State-Only (<code>12.19b</code>, <code>p<sub>holm</sub> = 0.024</code>), and compounded multiplicatively with Bilateral K-FAC to <strong><code>0.987b</code></strong> (<strong><code>10.85&times;</code> lower KL than Pre-Norm unconstrained &amp; <code>4.44&times;</code> lower than Pre-Norm + K-FAC at <code>p<sub>holm</sub> = 0.031</code>, with <code>2.1&times;</code> higher new-skill plasticity</strong>), while <code>post_norm_qk</code> replicated its <code>+6.3%</code> <code>V<sub>out</sub></code> boost (<code>p<sub>holm</sub> = 0.031</code>).</p>
+
+  <div class="fig-wrap">
+    <img src="../docs/assets/frozen_crossfamily_and_ngpt_v20.svg" alt="CORTEX v20.0 Frozen Cross-Family Zero-Hook Double PASS and True nGPT x K-FAC Synergy" />
+    <div class="fig-cap"><strong>Figure 15 (Frozen Cross-Family Zero-Hook Double <span class="pass">pass</span> &amp; True <code>nGPT &times; K-FAC</code> Synergy).</strong> <strong>A:</strong> Zero-tuning frozen <code>&lambda;=300</code> nullspace distillation rescues Llama <code>11.8&times;</code> where hooked <code>.ctx</code> failed. <strong>B:</strong> Weight-row hyperspherical geometry compounds multiplicatively with Bilateral K-FAC to cut forgetting <code>10.85&times;</code>.</div>
+  </div>
+
   <!-- ============================ SECTION 7 ============================ -->
   <h1>7. Honest Boundaries: Weight Geometry vs. Autoregressive Decoding Instability</h1>
   <p>Rigorous science defines where a mechanism stops. On <code>Qwen2.5-1.5B</code> evaluated on official <code>openai/gsm8k</code> (<i>N</i> = 100, <code>data/lrcp_gsm8k_v9.json</code>), nullspace projection slashed unrelated general-knowledge KL <strong>4.93&times;</strong> (<code>0.01642b &rarr; 0.00333b</code>, <span class="pass">pass</span>) and held factual retention at <code>90.0%&ndash;93.3%</code>, yet greedy multi-step chain-of-thought answers still experienced discrete trajectory flips (<code>+16/&minus;15</code>, honest <span class="hold">hold</span>). Likewise, static token-margin gating on <code>GSM8K-48</code> falsified naive flip prediction (<code>AUROC = 0.470</code>, <span class="hold">hold</span>).</p>
@@ -609,7 +626,7 @@
 
   <!-- ============================ SECTION 8 ============================ -->
   <h1>8. Limitations, Reproducibility Ledger &amp; References</h1>
-  <p><strong>Limitations &amp; Next Frontier.</strong> Our multi-seed continual benchmark covers 5 sequential synthetic rule tasks across 1.5B&ndash;1.7B models and single-task scaling to 7.61B. Scaling Asymmetric Weight-Lock to 20&ndash;100 real-world sequential tasks at 70B+ parameters—and testing soft-damped input orthogonality to close the remaining 13.2% O-LoRA input-lock plasticity gap on Llama—are open frontiers ready for independent replication.</p>
+  <p><strong>Limitations &amp; Next Frontier.</strong> Our multi-seed continual weight-editing benchmarks cover 5&ndash;12 sequential tasks across <code>0.5B&ndash;7.61B</code> models, while our new <code>35B</code> Hybrid MoE proof (<code>Qwen4-35B-A3B</code>) is an observational activation-subspace probe (<code>N = 304 &lt; d = 8,192</code> vs. matched MP null) rather than a <code>35B</code> gradient-update run. Scaling zero-hook distillation and True <code>nGPT &times; K-FAC</code> pretraining to <code>35B&ndash;70B+</code> weights&mdash;and SAE disentanglement of polysemantic <code>L27.mlp</code> circuits&mdash;remain open frontiers ready for independent replication.</p>
 
   <div class="table-wrap" style="margin:5pt 0 5pt 0;">
     <div class="table-cap"><strong>Table 4.</strong> Cryptographic SHA-256 Reproducibility Ledger (all verifiable offline on CPU via <code>pip install -e . &amp;&amp; cortex verify</code>).</div>
@@ -642,6 +659,10 @@
         <tr class="hi-green"><td><code>data/zerohook_zm_distill_7b_v19.json</code></td><td>7.61B 12-Ind Zero-Hook zM+b Fold (TQA 60%, Syco 100%, 99.9% kept, KL 0.0043b, <span class="pass">pass</span>)</td><td><code>2a2358f50b620337</code></td></tr>
         <tr><td><code>data/true_ngpt_causality_v19.json</code></td><td>12-Twin True nGPT 2.20&times; Less KL Forgetting (p=0.00168) + Post-Norm V<sub>out</sub> +6.08% (<span class="hold">hold</span>)</td><td><code>5bb0da7469daf3e4</code></td></tr>
         <tr><td><code>data/frozen_replication_and_crosstalk_v19.json</code></td><td>Frozen 0.5B (0 tuning): 2.04&times; KL &darr;, 2.01&times; Non-Additivity &darr; (p<sub>holm</sub>=3e-4, <span class="hold">hold</span>)</td><td><code>07b1065c2bd3f5d9</code></td></tr>
+        <tr class="hi-green"><td><code>data/l27_neuron_surgery_and_l19_gate_v20.json</code></td><td>7.61B ZS Verbal&rarr;GSM8K 93.3% (p<sub>holm</sub>=3.5e-4, <span class="pass">pass</span>) + L27.mlp 37&times; KL Falsif. (<span class="hold">hold</span>)</td><td><code>377f0e38bdb6a121</code></td></tr>
+        <tr class="hi-green"><td><code>data/frozen_zerohook_crossfamily_v20.json</code></td><td>Frozen &lambda;=300 (0 tuning) Qwen2 + Llama 12-Ind 0-Hook Rescue 11.8&times; KL &darr; (DOUBLE <span class="pass">pass</span>)</td><td><code>7060aafe6a75c835</code></td></tr>
+        <tr><td><code>data/converged_ngpt_kfac_v20.json</code></td><td>12-Twin True nGPT &times; K-FAC 10.85&times; KL &darr; (4/5 p<sub>holm</sub>&le;0.031; Pre-Norm speed <span class="hold">hold</span>)</td><td><code>0262e316411484fa</code></td></tr>
+        <tr class="hi-green"><td><code>data/qwen4_35b_scale_probe_v20.json</code></td><td>35B MoE Qwen4-35B-A3B 40L (3,040 .npy): 91.88% Organs, L27 85.4%&ndash;100%, ZS Math 87.5% (<span class="pass">pass</span>)</td><td><code>bd708a66c495fc09</code></td></tr>
       </tbody>
     </table>
   </div>
