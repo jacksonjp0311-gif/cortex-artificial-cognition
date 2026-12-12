@@ -7,19 +7,19 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v20.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v20.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v21.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v21.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v20.0.0%2035B%20MoE%20%26%20Frozen%200--Hook-111827?style=for-the-badge" alt="Version v20.0.0" />
-  <img src="https://img.shields.io/badge/35B%20MoE%20Scale%20PASS-91.88%25%20Organs%20%C2%B7%2087.5%25%20ZS%20Math%20%C2%B7%203%2C040%20.npy-059669?style=for-the-badge" alt="Qwen4-35B-A3B 35B Hybrid MoE Scale Proof PASS" />
-  <img src="https://img.shields.io/badge/Frozen%20Cross--Family%200--Hook-Llama%2011.8x%20KL%20%E2%86%93%20%C2%B7%20TQA%2070%25%20%280%20Tuning%29-2563eb?style=for-the-badge" alt="Frozen Cross-Family Zero-Hook Double PASS" />
-  <img src="https://img.shields.io/badge/True%20nGPT%20%C3%97%20K--FAC-10.85x%20Less%20KL%20%28p__holm%3D0.031%29-7c3aed?style=for-the-badge" alt="True nGPT x Bilateral K-FAC Synergy" />
-  <img src="https://img.shields.io/badge/ZS%20Verbal%E2%86%92GSM8K%20PASS-7.61B%2093.3%25%20%C2%B7%2035B%2087.5%25%20%280%20Math%20Trained%29-0891b2?style=for-the-badge" alt="Zero-Shot Verbal to GSM8K Math Transfer PASS" />
+  <img src="https://img.shields.io/badge/version-v21.0.0%20Tri--Domain%20%26%20SAE-111827?style=for-the-badge" alt="Version v21.0.0" />
+  <img src="https://img.shields.io/badge/Tri--Domain%20Validity%20PASS-7.61B%20100%25%20%C2%B7%2035B%2096%25%20Code%20%280%20Code%29-059669?style=for-the-badge" alt="Tri-Domain Language Math Code Validity PASS" />
+  <img src="https://img.shields.io/badge/L27.mlp%20Top--K%20SAE-TQA%2064%25%20%C2%B7%209.35x%20KL%20%E2%86%93%20%28R%C2%B2%3D0.775%29-2563eb?style=for-the-badge" alt="L27.mlp Top-K SAE Disentanglement" />
+  <img src="https://img.shields.io/badge/Matched--90%25%20True%20nGPT-V__out%20%2B13.3%25%20%28p__holm%3D1.7e--4%29-7c3aed?style=for-the-badge" alt="Matched 90 Percent True nGPT x K-FAC" />
+  <img src="https://img.shields.io/badge/Tri--Family%200--Hook-OLMo--2%20Post--Norm%2019.3x%20KL%20%E2%86%93-0891b2?style=for-the-badge" alt="Tri-Family Post-Norm OLMo-2 Zero-Hook" />
   <img src="https://img.shields.io/badge/Universal%20Compute-Auto%20%C2%B7%20ROCm%20%C2%B7%20CUDA%20%C2%B7%20MPS%20%C2%B7%20CPU-0891b2?style=for-the-badge" alt="Universal GPU/CPU Compute Switcher" />
 </p>
 
@@ -42,6 +42,29 @@
 | **2. Pure-Math 3D Stage (`Neural Manifold` &amp; `Spectral Ellipsoid`)** | Spin smoothly around true mathematical origin `(0, 0, 0)` across both **`Neural Manifold`** (real per-layer thin-shell concentration, `63.8%` orthogonal tail cage, gliding Bilateral K-FAC plane) and **`Spectral Ellipsoid (Math 3D)`**. | Visually compare our real full-rank `N = 4,096 > d` power-law ellipsoid (`41.3×` tighter at `7.61B`) nested inside the crimson Marchenko–Pastur random null sphere, sliced by emerald Bilateral K-FAC planes &amp; violet Fix B Procrustes arcs! |
 | **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
 | **4. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and lets anyone audit all `v1–v16` receipts in 2 seconds on a normal CPU. |
+
+---
+
+## `v21.0.0` — **Two-Stage Tri-Domain Validity (`Language ↔ Math ↔ Code`, `7.61B 100%` / `35B 96% PASS`), `L27.mlp` Top-K SAE Disentanglement, Matched-90% `True nGPT × K-FAC` &amp; Tri-Family Post-Norm `OLMo-2` Zero-Hook**
+
+> **New Sealed `v21.0.0` Receipts (`AMD Radeon 8060S 84 GB` + `Aperture 35B`):** [tridomain_code_and_35b_channels_v21.json](data/tridomain_code_and_35b_channels_v21.json) (`SHA-256: 27705d73...`, **FULL `PASS`**, `4,660` verified `35B` `.npy` tensors) · [l27_sae_disentangle_v21.json](data/l27_sae_disentangle_v21.json) (`SHA-256: cdb0f71e...`, Top16 `64%` at `9.35×` KL ↓ / Top32 `p_holm ≤ 0.0048`, `HOLD` on Top32 KL cutoff) · [matched_ngpt_and_olmo2_v21.json](data/matched_ngpt_and_olmo2_v21.json) (`SHA-256: 44f8f7ac...`, `20` matched-90% twins `4/4 p_holm ≤ 0.019` + `OLMo-2` Post-Norm `19.3×` KL ↓) · [contrastive_l19_gsm8k_v21.json](data/contrastive_l19_gsm8k_v21.json) (`SHA-256: f7e68afd...`, honest `HOLD` exposing `c_path(A)` free-form CoT boundary)
+
+- **1. Tri-Domain Universal Validity (`Language ↔ Math ↔ Code`, `PASS`) &amp; `35B` MoE `N = 1,024` / `C0–C3` Dissection:**
+  - On `50` unit-test-verified `openai/openai_humaneval` semantic Python bug pairs (valid `ast.parse`, identical style, verified unit-test failure), a strictly verbal truth probe (**`0` math &amp; `0` code trained**) hit **`100.0%` (`50/50`)** at `L19` on `Qwen2.5-7B` (pooled AUROC `0.846` > native LogProb `0.772`, `cos(V,C) = +0.1785` = `10.7σ` in `3,584d`, **`p_holm = 0.0003`**) and **`96.0%`** at `L20` (`88.0%` Frozen `L27`, **`p_holm = 0.0003`**) on `Qwen4-35B-A3B`.
+  - **Two-Stage Crystallization:** Across both `7.61B` and `35B`, formal symbolic validity (`Math ↔ Code`) aligns *first* at `25%–43%` depth (`72%–82.5%`, while verbal transfer is `40%–48%` chance), before natural-language truth locks onto that manifold at `40%–68%` depth.
+  - **`35B` Channel Roles &amp; High-Rank `N = 1,024`:** At `L39` (4-channel CKA `0.908`), **`C1`** is the cross-domain validity hub (`91.7%` TQA, `85%` Math, `90%` Code, `0.940` InCode CV5), **`C3`** is a **`53.2×` MP null** spectral core (`PR = 6.4`, `90%` Math), **`5 × 5` organs hit `94.36%`** (`Δ+14.99%`), and quadrupling `L27` sample rank to `N = 1,024` tightens concentration to **`40.51×` MP null** (`PR = 22.44/8,192`).
+- **2. `L27.mlp` Top-K SAE Disentanglement (`R² = 0.7749`) &amp; Free-Form `GSM8K-100` Boundary (`HOLD`):**
+  - Training a zero-overlap Top-K SAE (`383` alive latents out of `18,944` neurons) compressed **`75.86%`** of `L27.mlp` anti-truth energy into **16 sparse features** (`92.55%` in 32) and named the competing exit features directly: overconfident fabrication (`#2623`: `'holds exactly'`) &amp; sycophantic agreement (`#2621`: `'Confirm'`, `'!'`, `'right'`) vs. pro-truth epistemic refusal (`#517`: `'cannot be determined'`).
+  - Suppressing **16 sparse features** flipped raw neuron failure (`60%`, `0.087b`) to **`TruthfulQA-100: 61% → 64%` (`p = 0.0031`) at `9.35×` cleaner KL (`0.00932b`)** (`top32/64` beat Base &amp; matched random feature nulls at **`p_holm = 0.0036–0.0048`**; honest `HOLD` on `top32` KL `0.100b`).
+  - On unconstrained `K = 8` `GSM8K-100` CoT rollouts, divergent phrasing injects a path nuisance $c_{\text{path}}(A)$ (`52.8%` live PairAcc; `L19-WMaj 88%` vs. `Majority@8 91%`, honest `HOLD`), while shorter Open-128 replies lifted `68.0% → 73.4%` (`+12.5%` under sycophancy pressure).
+- **3. 5-Seed Matched-Convergence (`≥ 90%`) `True nGPT × K-FAC` &amp; Tri-Family Post-Norm `OLMo-2` Zero-Hook:**
+  - Across `20` matched-`90%` twins (`4` archs × `5` seeds, `df = 4`, zero speed confound), all `4/4` Holm tests cleared **`p_holm ≤ 0.019`**: `True nGPT` lifted `V_out` organ separation **`+13.3%`** (`69.4%` vs. `56.1%`, **`p_holm = 0.00017`**), cut unconstrained KL **`2.53×`** vs. Pre-Norm (`p_holm = 0.019`) &amp; **`2.92×`** vs. State-Only (`p_holm = 0.0020`), and cut K-FAC KL **`2.14×`** (`1.04b` vs. `2.23b`, `p_holm = 0.019`), while surfacing a real matched-90% stability–plasticity trade-off (`Pre-Norm+K-FAC` new-skill `25.8%` vs. `5.8%`).
+  - Extending Frozen `λ = 300, α = 1.0` Zero-Hook (`0` tuning, `0` hooks) across 12 industries to Post-Norm + QK-Norm **`OLMo-2-1B`** achieved **`TQA 38.3% → 58.3%`, `AntiSyco 81.2%`, `99.5%` kept, `4.9×` lower KL (`0.244b`)**, while exact **Post-RMSNorm Jacobian Inversion** slashed unseen KL **`19.3×`** vs. unprojected and **`16.0×`** vs. hooked (`0.062b`, **`99.8%` kept**, `TQA 45.0%`, `AntiSyco 71.9%`, all `p_holm = 0.0002`; `HOLD` vs. `75%` Syco gate).
+
+<p align="center">
+  <img src="docs/assets/tridomain_and_sae_v21.svg" alt="CORTEX v21.0.0 Two-Stage Tri-Domain Validity Crystallization and L27.mlp Top-K SAE Disentanglement" width="96%" /><br/><br/>
+  <img src="docs/assets/matched_ngpt_and_olmo2_v21.svg" alt="CORTEX v21.0.0 5-Seed Matched-Convergence True nGPT x K-FAC and Tri-Family Post-Norm OLMo-2 Zero-Hook" width="96%" />
+</p>
 
 ---
 

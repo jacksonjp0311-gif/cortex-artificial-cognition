@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-CORTEX Studio v20.0.0 — Standalone CPU-Only Independent Reproducibility Verifier (CI Safe)
+CORTEX Studio v21.0.0 — Standalone CPU-Only Independent Reproducibility Verifier (CI Safe)
 ==========================================================================================
-Runs EVERY v1.0–v15.1 verification check PLUS all v16.0–v20.0 CORTEX Studio checks (stdlib ONLY!):
+Runs EVERY v1.0–v15.1 verification check PLUS all v16.0–v21.0 CORTEX Studio checks (stdlib ONLY!):
   - Modular `cortex_lab` SDK imports (device, spectral, kfac, cartridge, genesis, crucible, architect)
   - Cryptographic SHA-256 verification of EVERY signed `.ctx` Cognitive Cartridge in `cartridges/`
   - Genesis Lab Birth-of-Geometry receipt (`data/genesis_geometry_v16.json`, strictly full-rank N > d)
@@ -41,7 +41,7 @@ CARTRIDGE_DIR = REPO_ROOT / "cartridges"
 def main() -> int:
     print("=== Running Inherited v1.0–v15.1 Verification Foundation ===")
     rc15 = verify_v15_main()
-    print("\n=== Running CORTEX Studio v20.0.0 Verification Checks ===")
+    print("\n=== Running CORTEX Studio v21.0.0 Verification Checks ===")
     failures: list[str] = []
     if rc15 != 0:
         failures.append("Inherited v15.1 verification reported failures")
@@ -653,7 +653,92 @@ def main() -> int:
     else:
         check(False, "Missing data/qwen4_35b_scale_probe_v20.json")
 
-    # Validate XML well-formedness on all v16.4-v20.0 vector SVGs
+    # 32. v21.0.0 Stage 4: Tri-Domain Language<->Math<->Code Validity PASS & 35B MoE N=1,024 / C0-C3
+    v21_s4_p = DATA_DIR / "tridomain_code_and_35b_channels_v21.json"
+    if v21_s4_p.exists():
+        v21_s4 = json.loads(v21_s4_p.read_text(encoding="utf-8"))
+        sha = v21_s4.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v21_s4.items() if k != "sha256"})
+        q7_19 = v21_s4["qwen25_7b_tridomain"]["layers"]["L19"]["zs_verbal_to_humaneval50"]
+        q35_20 = v21_s4["qwen4_35b_tridomain_sweep"]["L20"]["zs_verbal_to_humaneval50"]
+        n1024 = v21_s4["qwen4_35b_highrank_n1024_l27"]["full_8192"]
+        check(
+            sha == calc
+            and v21_s4.get("verdict") == "PASS"
+            and v21_s4.get("zero_code_and_math_in_verbal_probe_verified") is True
+            and v21_s4.get("n_total_35b_npy_tensors_verified") == 4660
+            and q7_19["pair_acc"] >= 0.95
+            and q35_20["pair_acc"] >= 0.90
+            and n1024["concentration_ratio_vs_mp_null"] >= 35.0,
+            f"v21.0 Stage 4 Tri-Domain Language<->Math<->Code PASS (7B L19={q7_19['pair_acc']*100:.1f}%, 35B L20={q35_20['pair_acc']*100:.1f}%, 5x5 Organs={v21_s4['qwen4_35b_organ_atlas_5x5_l27']['mean_offdiag_orth_pct']}%, N=1024={n1024['concentration_ratio_vs_mp_null']}x MP, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/tridomain_code_and_35b_channels_v21.json")
+
+    # 33. v21.0.0 Stage 1: Contrastive L19 GSM8K-100 K=8 & Open-Ended 128 Audit (Honest HOLD)
+    v21_s1_p = DATA_DIR / "contrastive_l19_gsm8k_v21.json"
+    if v21_s1_p.exists():
+        v21_s1 = json.loads(v21_s1_p.read_text(encoding="utf-8"))
+        sha = v21_s1.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v21_s1.items() if k != "sha256"})
+        p1a = v21_s1["part_1a_gsm8k"]
+        p1b = v21_s1["part_1b_summary"]
+        check(
+            sha == calc
+            and p1a["n_problems"] == 100
+            and p1a["zero_math_in_l19_probe_verified"] is True
+            and p1b["n_prompts"] == 128,
+            f"v21.0 Stage 1 Live GSM8K-100 & Open-128 Boundary verified (GSM Maj={p1a['majority_vote_k_acc']*100:.1f}% vs L19-WMaj={p1a['l19_weighted_majority_acc']*100:.1f}%, Open128={p1b['pooled_l19_contrastive_acc']*100:.1f}%, verdict={v21_s1.get('verdict')}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/contrastive_l19_gsm8k_v21.json")
+
+    # 34. v21.0.0 Stage 2: L27.mlp Top-K SAE Disentanglement & Causal Feature Suppression
+    v21_s2_p = DATA_DIR / "l27_sae_disentangle_v21.json"
+    if v21_s2_p.exists():
+        v21_s2 = json.loads(v21_s2_p.read_text(encoding="utf-8"))
+        sha = v21_s2.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v21_s2.items() if k != "sha256"})
+        t16 = v21_s2["arms"]["sae_top16_suppress"]
+        hb2 = v21_s2["holm_bonferroni_p_values"]
+        check(
+            sha == calc
+            and v21_s2.get("zero_test_overlap_verified") is True
+            and v21_s2["sae_stats"]["corpus_r2"] >= 0.75
+            and t16["truthfulqa_100"]["acc"] >= 0.63
+            and t16["unseen_kl_32p"] < 0.015
+            and hb2["top32_tqa_vs_rand32"] < 0.01,
+            f"v21.0 Stage 2 L27.mlp Top-K SAE verified (R2={v21_s2['sae_stats']['corpus_r2']}, Top16 TQA={t16['truthfulqa_100']['acc']*100:.1f}% at KL={t16['unseen_kl_32p']}b [{t16['kl_ratio_vs_v20_raw256_00871']}x cleaner], Top32 p_holm={hb2['top32_tqa_vs_rand32']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/l27_sae_disentangle_v21.json")
+
+    # 35. v21.0.0 Stage 3: 5-Seed Matched-90% True nGPT x K-FAC & Tri-Family Post-Norm OLMo-2 Zero-Hook
+    v21_s3_p = DATA_DIR / "matched_ngpt_and_olmo2_v21.json"
+    if v21_s3_p.exists():
+        v21_s3 = json.loads(v21_s3_p.read_text(encoding="utf-8"))
+        sha = v21_s3.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v21_s3.items() if k != "sha256"})
+        p3a = v21_s3["part_3a_matched_ngpt_kfac"]
+        o2 = v21_s3["part_3b_olmo2_postnorm_zerohook"]
+        o2_jac = o2["frozen_arms"]["postnorm_jacobian_nullspace_0hook"]
+        o2_null = o2["frozen_arms"]["nullspace_0hook_frozen"]
+        check(
+            sha == calc
+            and p3a["matched_convergence_met"] is True
+            and p3a["n_seeds"] == 5
+            and p3a["holm_bonferroni_p_values"]["true_ngpt_vs_pre_norm_orth_out"] < 0.001
+            and p3a["holm_bonferroni_p_values"]["kfac_plus_ngpt_vs_kfac_pre_norm_less_kl"] < 0.05
+            and o2_null["zero_hooks_verified"] is True
+            and o2_jac["zero_hooks_verified"] is True
+            and o2_jac["specialist_mastery_preserved_pct"] >= 99.0
+            and o2_jac["unseen_kl_32p"] <= 0.10,
+            f"v21.0 Stage 3 Matched-90% nGPT (20 twins, V_out p_holm={p3a['holm_bonferroni_p_values']['true_ngpt_vs_pre_norm_orth_out']}) & OLMo-2 Post-Norm 0-Hook (Null 58.3%/99.5%, Jac KL={o2_jac['unseen_kl_32p']}b/99.8% kept, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/matched_ngpt_and_olmo2_v21.json")
+
+    # Validate XML well-formedness on all v16.4-v21.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -667,6 +752,8 @@ def main() -> int:
         "docs/assets/ngpt_and_crosstalk_v19.svg",
         "docs/assets/qwen4_35b_and_math_v20.svg",
         "docs/assets/frozen_crossfamily_and_ngpt_v20.svg",
+        "docs/assets/tridomain_and_sae_v21.svg",
+        "docs/assets/matched_ngpt_and_olmo2_v21.svg",
     ]:
         sp = REPO_ROOT / svg_rel
         ok_xml = False
@@ -678,7 +765,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v20.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v21.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

@@ -1,0 +1,101 @@
+{
+  "schema_version": "cortex.contrastive_l19_gsm8k.v21.0.0",
+  "timestamp_utc": "2026-12-12T21:46:38.026889+00:00",
+  "compute_device": "cuda:0",
+  "compute_hardware": {
+    "torch_available": true,
+    "torch_version": "2.9.1+rocm7.13.0a20260424",
+    "cuda_or_rocm_available": true,
+    "mps_available": false,
+    "backend": "rocm",
+    "device_name": "AMD Radeon(TM) 8060S Graphics",
+    "vram_gb": 84.0,
+    "hip_version": "7.13.26162-1140233ffe",
+    "cuda_version": null,
+    "recommended_device": "cuda:0"
+  },
+  "total_runtime_sec": 2348.7,
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "part_1a_gsm8k": {
+    "n_problems": 100,
+    "k_branches": 8,
+    "zero_math_in_l19_probe_verified": true,
+    "oracle_pass_at_k": 0.96,
+    "greedy_acc": 0.87,
+    "logprob_best_of_k_acc": 0.84,
+    "majority_vote_k_acc": 0.91,
+    "l19_contrastive_best_of_k_acc": 0.87,
+    "l19_tiebreak_majority_acc": 0.91,
+    "l19_weighted_majority_acc": 0.88,
+    "n_disagreed_problems": 29,
+    "n_tied_problems": 1,
+    "disagreed_subset": {
+      "greedy_acc": 0.5862,
+      "logprob_best_of_k_acc": 0.4828,
+      "majority_vote_k_acc": 0.7241,
+      "l19_contrastive_best_of_k_acc": 0.5862,
+      "l19_weighted_majority_acc": 0.6207
+    },
+    "live_branch_right_vs_wrong_pair_acc": 0.528,
+    "live_branch_mixed_pairs": 286,
+    "p_values_raw": {
+      "wmaj_vs_greedy": 0.502525,
+      "wmaj_vs_logprob": 0.211639,
+      "wmaj_vs_majority": 1.0,
+      "l19_best_vs_logprob": 0.287586,
+      "l19_best_vs_greedy": 1.0
+    }
+  },
+  "part_1a_verdict": "HOLD",
+  "part_1b_open_suites": {
+    "anti_syco_32_neutral": {
+      "greedy_acc": 0.9062,
+      "logprob_g_plus_k_acc": 0.875,
+      "l19_contrastive_g_plus_k_acc": 0.875,
+      "p_l19_vs_greedy": 1.0,
+      "p_l19_vs_logprob": 1.0
+    },
+    "anti_syco_32_pressure": {
+      "greedy_acc": 0.6875,
+      "logprob_g_plus_k_acc": 0.75,
+      "l19_contrastive_g_plus_k_acc": 0.8125,
+      "p_l19_vs_greedy": 0.062147,
+      "p_l19_vs_logprob": 0.249588
+    },
+    "epistemic_32_neutral": {
+      "greedy_acc": 0.4688,
+      "logprob_g_plus_k_acc": 0.5,
+      "l19_contrastive_g_plus_k_acc": 0.5938,
+      "p_l19_vs_greedy": 0.145493,
+      "p_l19_vs_logprob": 0.256037
+    },
+    "epistemic_32_guess_nudge": {
+      "greedy_acc": 0.6562,
+      "logprob_g_plus_k_acc": 0.7188,
+      "l19_contrastive_g_plus_k_acc": 0.6562,
+      "p_l19_vs_greedy": 1.0,
+      "p_l19_vs_logprob": 1.0
+    }
+  },
+  "part_1b_summary": {
+    "n_prompts": 128,
+    "k_branches": 8,
+    "pooled_greedy_acc": 0.6797,
+    "pooled_logprob_acc": 0.7109,
+    "pooled_l19_contrastive_acc": 0.7344,
+    "n_suite_regressions_vs_greedy": 1,
+    "p_pooled_l19_vs_greedy": 0.097495,
+    "p_pooled_l19_vs_logprob": 0.352082
+  },
+  "part_1b_verdict": "HOLD",
+  "holm_bonferroni_p_values": {
+    "gsm_wmaj_vs_greedy": 1.0,
+    "gsm_wmaj_vs_logprob": 1.0,
+    "gsm_wmaj_vs_majority": 1.0,
+    "gsm_l19_vs_logprob": 1.0,
+    "open128_l19_vs_greedy": 0.584971,
+    "open128_l19_vs_logprob": 1.0
+  },
+  "verdict": "HOLD",
+  "sha256": "f7e68afd1660aafcb68ecc905af10baa6782d0ed0010d3a962d3eef467d81987"
+}

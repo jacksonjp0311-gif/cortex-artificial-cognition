@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "20.0.0",
-                    "edition": "v20.0: Qwen4-35B-A3B (35B MoE) Scale Proof PASS, Frozen Cross-Family Zero-Hook zM+b Distillation (Qwen2 + Llama PASS), True nGPT x K-FAC 10.85x Synergy & Zero-Shot Verbal->GSM8K Verification",
+                    "version": "21.0.0",
+                    "edition": "v21.0: Tri-Domain Language<->Math<->Code Validity PASS (7.61B 100%, 35B MoE 96% + C0-C3 & N=1,024), L27.mlp Top-K SAE Disentanglement, Matched-90% True nGPT x K-FAC & Tri-Family OLMo-2 Post-Norm Zero-Hook",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1552,6 +1552,10 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v20/frozen_zerohook_crossfamily": DATA_DIR / "frozen_zerohook_crossfamily_v20.json",
             "/api/v20/converged_ngpt_kfac": DATA_DIR / "converged_ngpt_kfac_v20.json",
             "/api/v20/qwen4_35b_scale": DATA_DIR / "qwen4_35b_scale_probe_v20.json",
+            "/api/v21/tridomain_code_35b": DATA_DIR / "tridomain_code_and_35b_channels_v21.json",
+            "/api/v21/contrastive_l19_gsm8k": DATA_DIR / "contrastive_l19_gsm8k_v21.json",
+            "/api/v21/l27_sae_disentangle": DATA_DIR / "l27_sae_disentangle_v21.json",
+            "/api/v21/matched_ngpt_olmo2": DATA_DIR / "matched_ngpt_and_olmo2_v21.json",
         }
         if path == "/api/studio/status":
             from cortex_lab.cartridge import list_cartridges
@@ -1570,7 +1574,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "20.0.0",
+                        "version": "21.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,

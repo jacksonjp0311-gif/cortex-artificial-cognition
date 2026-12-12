@@ -256,8 +256,9 @@ def distill_ctx_into_down_proj_layerwise(
         a_norm = float(Y_mat[is_ans].norm(dim=-1).mean().item())
         leak = float((Up.T @ C_l).norm().item() / max(C_l.norm().item(), 1e-12)) if Up is not None else -1.0
 
-        # Delta_W_down = P_l @ C_l^T [3584, 18944] -> permanently fold into native weight matrix!
-        dW = (P.to(dev) @ C_l.T)  # [3584, 18944]
+        # Delta_W_down = (P_l @ C_l^T) / residual_multiplier -> exact for Qwen/Llama (1.0) & μP Granite (0.22)!
+        res_mult = float(getattr(model.model.layers[li], "residual_multiplier", getattr(model.config, "residual_multiplier", 1.0)) or 1.0)
+        dW = (P.to(dev) @ C_l.T) / res_mult  # [d_model, d_mlp]
         dp = model.model.layers[li].mlp.down_proj
         backups.append((li, dp.weight.detach().clone()))
         with torch.no_grad():

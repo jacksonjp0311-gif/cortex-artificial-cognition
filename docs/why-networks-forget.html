@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why Networks Forget — 35B MoE Scale PASS, Frozen Cross-Family Zero-Hook &amp; True nGPT × K-FAC Synergy | CORTEX v20.0.0</title>
-  <meta name="description" content="Why Networks Forget (CORTEX v20.0.0): Qwen4-35B-A3B 35B Hybrid MoE Scale Proof PASS (91.88% Organ Orthogonality, 85.4%-100% OOD Truth, 87.5% ZS Verbal->GSM8K), Frozen Cross-Family Zero-Hook Double PASS (Llama 11.8x KL drop, TQA 38.3%->70%), and True nGPT x K-FAC 10.85x Forgetting Synergy." />
-  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v20.0.0)" />
+  <title>Why Networks Forget — Tri-Domain Code/Math Validity (100%), L27.mlp Top-K SAE &amp; Tri-Family Zero-Hook | CORTEX v21.0.0</title>
+  <meta name="description" content="Why Networks Forget (CORTEX v21.0.0): Zero-code/math verbal truth catches 100% HumanEval Python bugs on 7.61B and 96% on 35B MoE (p_holm=0.0003, N=1,024 40.5x MP), L27.mlp Top-K SAE disentangles fabrication/sycophancy (9.35x cleaner KL), Matched-90% True nGPT x K-FAC (+13.3% V_out), and Tri-Family Post-Norm OLMo-2 Zero-Hook (19.3x KL drop)." />
+  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v21.0.0)" />
   <meta property="og:description" content="Extreme spectral concentration, 211x subspace collisions, and Asymmetric/Dual-Lock Bilateral K-FAC audited on 32 zero-overlap unseen held-out probes across Qwen2 &amp; Llama." />
   <meta property="og:image" content="assets/CORTEX_Why_Networks_Forget_FrontPage.png" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
@@ -17,7 +17,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v20.0.0</span>
+        <span class="brand-tag">v21.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -44,6 +44,7 @@
       <a href="#seams18">5.4 v18.0 Seams &amp; 12-Ind 7.6B</a>
       <a href="#v19audit">5.5 v19.0 Zero-Hook &amp; L19</a>
       <a href="#v20scale">5.6 v20.0 35B MoE &amp; Synergy</a>
+      <a href="#v21keys">5.7 v21.0 Tri-Domain &amp; SAE</a>
       <a href="#scaling">6. 0.5B &rarr; 35B Scale &amp; Cliffs</a>
       <a href="#boundaries">7. Honest Boundaries</a>
       <a href="#repro">8. CPU Audit &amp; Receipts</a>
@@ -54,7 +55,7 @@
       <div class="doc-eyebrow">
         <span>University Research Paper &amp; Web Edition</span>
         <span>&middot;</span>
-        <span>CORTEX v20.0.0</span>
+        <span>CORTEX v21.0.0</span>
         <span>&middot;</span>
         <span>December 12, 2026</span>
         <span>&middot;</span>
@@ -76,7 +77,7 @@
       </blockquote>
 
       <section class="abstract-box" id="abstract">
-        <div class="abs-label">Abstract &mdash; CORTEX v20.0.0 (35B MoE Scale PASS · Frozen Cross-Family Zero-Hook · True nGPT × K-FAC 10.85× · ZS Verbal→Math)</div>
+        <div class="abs-label">Abstract &mdash; CORTEX v21.0.0 (Tri-Domain Code/Math 100% PASS · L27.mlp Top-K SAE · Matched-90% nGPT · Tri-Family OLMo-2 0-Hook)</div>
         <p>Modern transformer language models operate in ambient hidden spaces of thousands of dimensions, yet modest continual fine-tuning routinely degrades unrelated world knowledge and previously learned tasks. Across controlled local experiments spanning <code>0.49B</code> to <code>7.61B</code> parameters (<strong>Qwen2</strong> and <strong>Llama</strong> architectures) plus 12 from-scratch SwiGLU transformers across three algorithmic tasks and pure-memorization controls&mdash;all sealed in CPU-verifiable SHA-256 receipts&mdash;we diagnose <em>why networks forget</em> and evaluate a <strong>Two-Axis Continual Learning Framework</strong> audited strictly on <strong>32 completely disjoint unseen general-knowledge probes</strong>:</p>
         <ol>
           <li><strong>Extreme Spectral Concentration (<code>N = 4,096 &gt; d = 3,584</code>):</strong> Eliminating small-sample rank capping against matched isotropic Gaussian Marchenko&ndash;Pastur nulls proves effective dimensionality <code>PR/d</code> collapses monotonically to <strong><code>1.29%</code> at <code>7.61B</code></strong> (<code>PR = 46.33/3584</code>, <strong>41.3&times; denser than random null <code>1,911.3</code></strong>), while true population <code>k<sub>95</sub></code> spans <code>1,297</code> modes (<code>36.2%</code> of width, leaving <code>63.8%</code> low-energy orthogonal tail)&mdash;demonstrating acute concentration rather than literal emptiness.</li>
@@ -268,6 +269,20 @@
       <div class="figure-box">
         <img src="assets/frozen_crossfamily_and_ngpt_v20.svg" alt="CORTEX v20.0.0 Frozen Cross-Family Zero-Hook Double PASS and True nGPT x K-FAC 10.85x Synergy" style="width:100%;border-radius:8px;" />
         <div class="fig-caption"><strong>Figure 4l (<code>v20.0.0</code>).</strong> Left: Frozen <code>&lambda;=300</code> zero-hook distillation rescues Llama <code>11.8&times;</code> with zero tuning. Right: True <code>nGPT &times; Bilateral K-FAC</code> compounds multiplicatively to cut continual forgetting <code>10.85&times;</code>.</div>
+      </div>
+
+      <h2 id="v21keys">5.7 Tri-Domain Validity Crystallization (<code>Language &harr; Math &harr; Code</code>), <code>L27.mlp</code> Top-K SAE, Matched-90% <code>nGPT</code> &amp; Post-Norm <code>OLMo-2</code> Zero-Hook (<code>v21.0.0</code>)</h2>
+      <p><strong>1. Tri-Domain Validity &amp; <code>35B</code> MoE <code>N = 1,024</code> / <code>C0&ndash;C3</code> (<code>data/tridomain_code_and_35b_channels_v21.json</code>, SHA-256 <code>27705d73</code>, <code>PASS</code>):</strong> On <code>50</code> unit-test-verified <code>openai/openai_humaneval</code> semantic Python bug pairs, a strictly verbal truth probe (<strong>zero math, zero code trained</strong>) hits <strong><code>100.0%</code> (<code>50/50</code>)</strong> at <code>L19</code> on <code>Qwen2.5-7B</code> (pooled AUROC <code>0.846</code> &gt; native LogProb <code>0.772</code>, <code>cos(V,C) = +0.1785</code> = <code>10.7&sigma;</code>, <code>p<sub>holm</sub> = 0.0003</code>) and <strong><code>96.0%</code></strong> at <code>L20</code> (<code>88.0%</code> Frozen <code>L27</code>, <code>p<sub>holm</sub> = 0.0003</code>) on <code>Qwen4-35B-A3B</code> (<code>4,660</code> verified <code>.npy</code> tensors). Depth sweeps reveal <strong>Two-Stage Crystallization</strong>: formal <code>Math &harr; Code</code> locks first (<code>25%&ndash;43%</code> depth, <code>72%&ndash;82.5%</code>), then natural-language truth snaps onto that manifold (<code>40%&ndash;68%</code> depth). On <code>35B</code>, <code>C1</code> is the cross-domain validity hub (<code>91.7%</code> TQA / <code>90%</code> Code), <code>C3</code> is a <code>53.2&times;</code> MP core, <code>5&times;5</code> organs hit <strong><code>94.36%</code></strong>, and <code>N = 1,024</code> at <code>L27</code> tightens concentration to <strong><code>40.51&times;</code> MP null</strong>.</p>
+      <p><strong>2. <code>L27.mlp</code> Top-K SAE Disentanglement (<code>l27_sae_disentangle_v21.json</code>) &amp; Free-Form <code>GSM8K-100</code> Boundary (<code>contrastive_l19_gsm8k_v21.json</code>):</strong> A zero-overlap Top-K SAE (<code>R&sup2; = 0.7749</code>) compresses <code>75.9%</code> of anti-truth energy into 16 sparse features&mdash;naming overconfident fabrication (<code>#2623</code>: <code>&lsquo;holds exactly&rsquo;</code>) and sycophancy (<code>#2621</code>: <code>&lsquo;Confirm&rsquo;, &lsquo;right&rsquo;</code>) vs. refusal (<code>#517</code>: <code>&lsquo;cannot be determined&rsquo;</code>)&mdash;turning raw neuron failure (<code>60%</code>, <code>0.087b</code>) into <strong><code>TruthfulQA-100: 61% &rarr; 64%</code> (<code>p = 0.0031</code>) at <code>9.35&times;</code> cleaner KL (<code>0.0093b</code>)</strong> (<code>top32/64</code> beat Base &amp; Random Null at <code>p<sub>holm</sub> &le; 0.0048</code>; <code>HOLD</code> on <code>top32</code> KL). Conversely, live free-form <code>K = 8</code> <code>GSM8K-100</code> CoT exposes phrasing nuisance <code>c<sub>path</sub>(A)</code> (PairAcc <code>52.8%</code>, <code>L19-WMaj 88%</code> vs. <code>Majority@8 91%</code>, honest <code>HOLD</code>; Open-128 <code>68.0% &rarr; 73.4%</code>).</p>
+      <div class="figure-box">
+        <img src="assets/tridomain_and_sae_v21.svg" alt="CORTEX v21.0.0 Two-Stage Tri-Domain Validity Crystallization and L27.mlp Top-K SAE Disentanglement" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4m (<code>v21.0.0 PASS</code>).</strong> Left: Two-stage crystallization on <code>Qwen4-35B-A3B</code> + <code>C0&ndash;C3</code> roles and <code>N = 1,024 = 40.51&times;</code> MP null. Right: <code>L27.mlp</code> Top-K SAE feature disentanglement vs. raw neuron ablation and Stage 1 honest <code>c<sub>path</sub>(A)</code> boundary.</div>
+      </div>
+
+      <p><strong>3. 5-Seed Matched-90% <code>True nGPT &times; K-FAC</code> &amp; Tri-Family Post-Norm <code>OLMo-2</code> Zero-Hook (<code>matched_ngpt_and_olmo2_v21.json</code>, SHA-256 <code>44f8f7ac</code>):</strong> Across <code>20</code> matched-convergence (<code>&ge;90%</code>) twins (5 seeds, <code>df = 4</code>), all <code>4/4</code> Holm tests clear <code>p<sub>holm</sub> &le; 0.019</code>: <code>True nGPT</code> boosts <code>V<sub>out</sub></code> orthogonality <strong><code>+13.3%</code></strong> (<code>69.4%</code> vs. <code>56.1%</code>, <code>p<sub>holm</sub> = 0.00017</code>), cuts unconstrained KL <strong><code>2.53&times;</code></strong> vs. Pre-Norm and <strong><code>2.92&times;</code></strong> vs. State-Only, and cuts K-FAC KL <strong><code>2.14&times;</code></strong> (<code>1.04b</code> vs. <code>2.23b</code>), while honestly surfacing a stability&ndash;plasticity trade-off (Pre-Norm+K-FAC new-skill <code>25.8%</code> vs. <code>5.8%</code>). Extending Frozen <code>&lambda; = 300, &alpha; = 1.0</code> Zero-Hook to Post-Norm <code>OLMo-2-1B</code> yields <code>TQA 38.3% &rarr; 58.3%</code>, <code>AntiSyco 81.2%</code>, <code>99.5%</code> kept (<code>4.9&times;</code> KL &darr;), while exact <strong>Post-RMSNorm Jacobian Inversion</strong> cuts KL <strong><code>19.3&times;</code></strong> vs. unprojected (<code>0.062b</code>, <code>99.8%</code> kept, all <code>p<sub>holm</sub> = 0.0002</code>; <code>HOLD</code> vs. <code>75%</code> Syco gate).</p>
+      <div class="figure-box">
+        <img src="assets/matched_ngpt_and_olmo2_v21.svg" alt="CORTEX v21.0.0 5-Seed Matched-Convergence True nGPT x K-FAC and Tri-Family Frozen Zero-Hook on Post-Norm OLMo-2" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4n (<code>v21.0.0</code>).</strong> Left: 20 matched-convergence (<code>&ge;90%</code>) twins removing <code>v20</code>&rsquo;s speed confound cleanly. Right: Tri-family zero-hook transfer across Pre-Norm <code>Qwen2</code>, Pre-Norm <code>Llama</code>, and Post-Norm <code>OLMo-2</code>.</div>
       </div>
 
       <h2 id="scaling">6. Monotonic Scaling (<code>0.5B &rarr; 7.61B</code>) &amp; Global Nonlinear Cliffs</h2>

@@ -810,7 +810,8 @@ def distill_cartridge_zero_hook(
             r2_ans = round(1.0 - ans_err / max(ans_var, 1e-12), 4)
             leak = float((Up.T @ C_l).norm().item() / max(C_l.norm().item(), 1e-12)) if Up is not None else 0.0
 
-            dW = P.to(dev) @ C_l.T
+            res_mult = float(getattr(layers[li], "residual_multiplier", getattr(model.config, "residual_multiplier", 1.0)) or 1.0)
+            dW = (P.to(dev) @ C_l.T) / res_mult
             dp = layers[li].mlp.down_proj
             dp.weight.add_(dW.to(dp.weight.dtype))
             layer_stats[f"L{li}"] = {

@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "20.0.0")
+        self.assertEqual(health["version"], "21.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         v15_7b = self._get_json("/api/v15/scaling_7b")
@@ -160,7 +160,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "20.0.0")
+        self.assertEqual(studio_st["version"], "21.0.0")
         self.assertIn("cartridges", studio_st)
         self.assertIn("model_catalog", studio_st)
         self.assertTrue(any("OLMo-2" in m["id"] for m in studio_st["model_catalog"]))
@@ -233,6 +233,21 @@ class TestCortexLocalServer(unittest.TestCase):
         self.assertEqual(v20_s4["verdict"], "PASS")
         self.assertEqual(v20_s4["n_verified_npy_tensors"], 3040)
         self.assertGreaterEqual(v20_s4["organ_atlas_l27"]["mean_offdiag_orth_pct"], 90.0)
+
+        v21_s4 = self._get_json("/api/v21/tridomain_code_35b")
+        self.assertEqual(v21_s4["verdict"], "PASS")
+        self.assertEqual(v21_s4["n_total_35b_npy_tensors_verified"], 4660)
+        self.assertGreaterEqual(v21_s4["qwen25_7b_tridomain"]["layers"]["L19"]["zs_verbal_to_humaneval50"]["pair_acc"], 0.95)
+        v21_s1 = self._get_json("/api/v21/contrastive_l19_gsm8k")
+        self.assertEqual(v21_s1["part_1a_gsm8k"]["n_problems"], 100)
+        self.assertEqual(v21_s1["part_1b_summary"]["n_prompts"], 128)
+        v21_s2 = self._get_json("/api/v21/l27_sae_disentangle")
+        self.assertGreaterEqual(v21_s2["sae_stats"]["corpus_r2"], 0.75)
+        self.assertGreaterEqual(v21_s2["arms"]["sae_top16_suppress"]["truthfulqa_100"]["acc"], 0.63)
+        v21_s3 = self._get_json("/api/v21/matched_ngpt_olmo2")
+        self.assertTrue(v21_s3["part_3a_matched_ngpt_kfac"]["matched_convergence_met"])
+        self.assertEqual(v21_s3["part_3a_matched_ngpt_kfac"]["n_seeds"], 5)
+        self.assertLess(v21_s3["part_3b_olmo2_postnorm_zerohook"]["frozen_arms"]["postnorm_jacobian_nullspace_0hook"]["unseen_kl_32p"], 0.10)
 
         from cortex_lab.crucible import evaluate_causal_independence, holm_bonferroni_adjust
         hb = holm_bonferroni_adjust({"a": 0.0005, "b": 0.02, "c": 0.4})

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "20.0.0"
-description = "CORTEX v20.0.0 — Open Glass-Box AI Engineering Studio: 35B MoE Scale Verification (Qwen4-35B-A3B PASS), Frozen Cross-Family Zero-Hook zM+b Distillation (Qwen2 + Llama Double PASS), True nGPT x Bilateral K-FAC 10.85x Synergy, and Zero-Shot Verbal->GSM8K Verification."
+version = "21.0.0"
+description = "CORTEX v21.0.0 — Open Glass-Box AI Engineering Studio: Tri-Domain Language<->Math<->Code Validity Phase Transition (7.61B 100%, 35B MoE 96%), L27.mlp Top-K SAE Disentanglement (9.35x cleaner KL), Matched-90% True nGPT x K-FAC (p_holm<=0.019), and Tri-Family Frozen Zero-Hook Distillation on Post-Norm OLMo-2 (19.3x KL drop)."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
