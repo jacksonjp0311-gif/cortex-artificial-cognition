@@ -848,7 +848,7 @@
         </div>
         <div style="font:11.5px/1.5 var(--st-mono);color:#cbd5e1;">
           <strong>Qwen2.5-1.5B (12 Industries):</strong> <strong>${qa.unseen_kl_reduction_vs_lora}×</strong> unseen KL ↓ · Amnesia <strong>${qa.prior_forgetting_nll.mean}</strong> · Plast <strong>${qa.final_plasticity_pct_vs_lora}%</strong><br/>
-          <strong>Qwen2.5-7B (7.61B · ALL 12 Industries + .ctx Heal, PASS):</strong> Amnesia <strong>0.0000</strong> · TQA-60 <strong>43.3%→63.3%</strong> (beats 60% base!) · Anti-Syco <strong>96.9%</strong> · <strong>96.1%</strong> mastery kept · KL <strong>0.0318b</strong>
+          <strong>Qwen2.5-7B (7.61B · ALL 12 Industries + Zero-Hook zM+b Fold, PASS):</strong> <strong>0 Hooks</strong> · TQA-60 <strong>43.3%→60.0%</strong> (p_holm=0.00025) · Anti-Syco <strong>100.0%</strong> · <strong>99.9%</strong> kept · KL <strong>0.00425b</strong> (7.5× cleaner than hooked .ctx!)
         </div>
       `;
       return;
@@ -1269,6 +1269,24 @@
     $("studio-toggle-forge-btn")?.addEventListener("click", () => {
       const dr = $("studio-ctx-forge-drawer");
       if (dr) dr.style.display = dr.style.display === "none" ? "block" : "none";
+    });
+    $("studio-bake-ctx-zerohook-btn")?.addEventListener("click", async () => {
+      const activeEntry = Object.entries(STUDIO.alphas || {}).find(([, a]) => Math.abs(Number(a)) > 0.05);
+      if (!activeEntry) return showToast("Slide at least one .ctx cartridge above 0.05 before Zero-Hook Baking.");
+      const [cid, alphaVal] = activeEntry;
+      const btn = $("studio-bake-ctx-zerohook-btn");
+      if (btn) { btn.disabled = true; btn.textContent = "🔥 Baking Zero-Hook..."; }
+      try {
+        const res = await apiPost("/api/studio/cartridge/bake_zero_hook", { cartridge_id: cid, alpha: Number(alphaVal), ridge_lambda: 300.0 });
+        if (!res.ok) throw new Error(res.error || "Zero-hook bake failed");
+        STUDIO.alphas[cid] = 0.0;
+        if (STUDIO.status?.cartridges) renderCartridgeRack(STUDIO.status.cartridges);
+        showToast(`Zero-Hook Baked ${cid} into ${res.layers_baked?.join(", ")} (0 runtime hooks, ${res.elapsed_s}s)!`);
+      } catch (err) {
+        showToast(`Zero-Hook Bake error: ${err.message}`);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "🔥 Zero-Hook Bake"; }
+      }
     });
     $("studio-forge-ctx-run-btn")?.addEventListener("click", async () => {
       const name = ($("studio-forge-ctx-name")?.value || "Custom Skill").trim();

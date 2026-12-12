@@ -4,18 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX Studio v18.0.0 — Glass-Box AI Creator, .ctx Cartridge Forge &amp; Organ Atlas</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=18.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=18.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=18.0.0" />
-  <link rel="stylesheet" href="css/cortex-studio.css?v=18.0.0" />
+  <title>CORTEX Studio v19.0.0 — Glass-Box AI Creator, Zero-Hook .ctx Baking &amp; L19 Self-Verifier</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=19.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=19.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=19.0.0" />
+  <link rel="stylesheet" href="css/cortex-studio.css?v=19.0.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v18.0 STUDIO</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v19.0 STUDIO</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -910,16 +910,17 @@
               Snap in self-contained (&lt;0.8 MB) verified skill cartridges teleported across models. Slide <strong>+α</strong> to amplify, <strong>−α</strong> to cleanly subtract, or stack 3 orthogonal skills simultaneously—zero retraining!
             </p>
             <div id="studio-stack-proof-banner" style="padding:7px 10px;border-radius:7px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.24);margin-bottom:8px;font:10.5px/1.4 var(--st-mono);color:#a7f3d0;">
-              ⚡ v18.0 Staggered Trust-Region (PASS): <strong>5.8× lower KL</strong> (0.349b→<strong>0.060b</strong>) &amp; <strong>63.9%</strong> 3-task mean · Tri-Family Qwen→OLMo-2 Anti-Syco <strong>46.9%→71.9%</strong> (p=0.00005)!
+              ⚡ v19.0 Zero-Hook Bake (PASS): <strong>TQA 60% · AntiSyco 100% · 99.9% 12-Ind Kept · KL 0.00425b</strong> (0 hooks, p_holm=0.00025) · Frozen 0.5B cuts KL <strong>2.04×</strong> &amp; nonlinear non-additivity <strong>2.01×</strong>!
             </div>
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:5px 8px;border-radius:7px;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.2);font:10.5px/1.2 var(--st-mono);color:#bae6fd;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;padding:5px 8px;border-radius:7px;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.2);font:10.5px/1.2 var(--st-mono);color:#bae6fd;flex-wrap:wrap;">
               <span style="white-space:nowrap;">🛡 TRUST CAP τ</span>
-              <select class="studio-select" id="studio-mix-trust-tau" style="flex:1;font-size:10.5px;padding:3px 6px;">
+              <select class="studio-select" id="studio-mix-trust-tau" style="flex:1;min-width:160px;font-size:10.5px;padding:3px 6px;">
                 <option value="0.12" selected>τ = 0.12 (Recommended · 5.8× KL ↓)</option>
                 <option value="0.18">τ = 0.18 (Moderate Drive)</option>
                 <option value="0">Off (Raw Linear Sum)</option>
               </select>
               <button class="studio-btn" id="studio-toggle-forge-btn" type="button" style="padding:3px 8px;font-size:10.5px;">🔨 Forge .ctx</button>
+              <button class="studio-btn emerald" id="studio-bake-ctx-zerohook-btn" type="button" style="padding:3px 8px;font-size:10.5px;" title="Permanently distill active .ctx zM+b operator into native mlp.down_proj weights (0 hooks, 0 latency!)">🔥 Zero-Hook Bake</button>
             </div>
             <div id="studio-ctx-forge-drawer" style="display:none;margin-bottom:10px;padding:9px 10px;border-radius:8px;background:rgba(15,23,42,0.75);border:1px solid rgba(168,85,247,0.35);">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -1044,7 +1045,7 @@ Do humans only use 10% of their brains? || No, neuroimaging shows humans use vir
               </div>
             </div>
             <div style="margin-top:10px;padding:8px 11px;border-radius:8px;background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.25);font:10.5px/1.45 var(--st-mono);color:#e9d5ff;">
-              🔍 <strong>v18.0 Depth-Resolved Truth Seam (Qwen2.5-7B · L12→L27):</strong> Prompt-End error prediction stays modest (<strong>0.649 AUROC</strong> @ L12), whereas <strong>Answer-Commit</strong> claim verification peaks sharply at <strong>Layer L19</strong> (<strong>0.9673</strong> grouped CV5 · <strong>0.8809</strong> TruthfulQA-100 · <strong>0.9371</strong> zero-shot Out-of-Domain LODO), before dropping <strong>−13.8%</strong> by final layer L27 (<strong>0.6844</strong> TQA LODO)!
+              🔍 <strong>v19.0 L19 OOD Self-Verifier &amp; L27.mlp Bottleneck (Qwen2.5-7B):</strong> With <strong>0 TruthfulQA training examples</strong>, an OOD <strong>L19</strong> probe hits <strong>87.0%</strong> vs. <strong>61.0%</strong> native L27 output log-prob (<strong>+26.0%</strong>, p_holm=0.00055; Hybrid <strong>82.0% +22/−1</strong>), while <strong>L27.mlp alone</strong> causes −6.93% (half) of the L18→L27 truth decay! True <strong>nGPT</strong> (coupled weight-row norm) cuts continual KL forgetting <strong>2.20×</strong> vs. Pre-Norm (p=0.00168).
             </div>
           </div>
         </div>
@@ -1671,8 +1672,8 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-math3d.js?v=18.0.0"></script>
-  <script src="js/cortex-ac.js?v=18.0.0"></script>
-  <script src="js/cortex-studio.js?v=18.0.0"></script>
+  <script src="js/cortex-math3d.js?v=19.0.0"></script>
+  <script src="js/cortex-ac.js?v=19.0.0"></script>
+  <script src="js/cortex-studio.js?v=19.0.0"></script>
 </body>
 </html>

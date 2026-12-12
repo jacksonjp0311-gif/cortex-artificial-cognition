@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Why Networks Forget — James Jackson (CORTEX v18.0.0)</title>
+<title>Why Networks Forget — James Jackson (CORTEX v19.0.0)</title>
 <style>
   @page {
     size: letter portrait;
@@ -24,7 +24,7 @@
       padding-bottom: 5pt;
     }
     @top-right {
-      content: "Why Networks Forget · CORTEX v18.0.0";
+      content: "Why Networks Forget · CORTEX v19.0.0";
       font-family: "Georgia", "Times New Roman", serif;
       font-style: italic;
       font-size: 7.8pt;
@@ -294,7 +294,7 @@
 
   <!-- ============================ PAGE 1: FRONT PAGE ============================ -->
   <div class="title-block">
-    <div class="doc-tag">CORTEX Research Monograph &middot; Series II &middot; Independent Academic Preprint (v18.0.0)</div>
+    <div class="doc-tag">CORTEX Research Monograph &middot; Series II &middot; Independent Academic Preprint (v19.0.0)</div>
     <h1 class="paper-title" style="border:none;margin:0 0 5pt 0;padding:0;text-align:center;">Why Networks Forget</h1>
     <div class="paper-subtitle">Spectral Thin Shells, 211&times; Subspace Collisions, Dual-Lock Bilateral K-FAC, &amp; Functional Organ Geometry</div>
   </div>
@@ -303,7 +303,7 @@
     <div class="author-name">James Jackson</div>
     <div class="author-affil">Independent Researcher &middot; CORTEX Open Research Laboratory</div>
     <div class="author-links">github.com/jacksonjp0311-gif/cortex-artificial-cognition<br/>jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html</div>
-    <div class="paper-date">December 12, 2026 &middot; v18.0 Edition (12-Industry 7.61B PASS &middot; Tri-Family OLMo-2 Teleport &middot; L19 Truth Seam)</div>
+    <div class="paper-date">December 12, 2026 &middot; v19.0 Edition (Zero-Hook 7.61B PASS &middot; L19 Self-Verifier 87% &middot; True nGPT &middot; Holm–Bonferroni Audit)</div>
   </div>
 
   <div class="epigraph">
@@ -585,6 +585,23 @@
     <div class="fig-cap"><strong>Figure 11 (<code>Qwen2.5-7B</code> <code>L19</code> Truth Seam &amp; 12-Industry Zero-Hook Folding Decomposition).</strong> <strong>A:</strong> Prompt-End prediction stays &le;<code>0.649</code> while Answer-Commit linear truth verification peaks at <code>L19</code> (<code>0.967</code> CV5, <code>0.937</code> LODO) and loses <code>13.8%</code> by <code>L27</code>. <strong>B:</strong> All-12-industry <code>7.61B</code> <span class="pass">pass</span> and exact isolation of <code>z M</code> vs. static bias <code>b</code>.</div>
   </div>
 
+  <div class="page-break"></div>
+  <h2>6.5 Zero-Hook Operator Distillation, <code>L19</code> Self-Verification, True <code>nGPT</code> &amp; Multiplicity / Causal Non-Additivity Audit (<code>v19.0.0</code>)</h2>
+  <p><strong>1. Zero-Hook Nullspace Distillation of <code>z M + b</code> on 12-Industry <code>7.61B</code> (<code>zerohook_zm_distill_7b_v19.json</code>, SHA-256 <code>2a2358f5</code>, <span class="pass">pass</span>):</strong> To eliminate the ~75%&ndash;80% loss of pure bias folding without runtime hooks, we project <code>mlp.down_proj</code> hidden features (<code>18,944</code> dims) orthogonal to the top <code>96</code> general + 12-industry directions and solve closed-form ridge regression onto the 24-dim <code>.ctx</code> target coordinates (prompt tokens &rarr; <code>0</code>; answer tokens &rarr; <code>&alpha;(zM+b)</code>; zero TruthfulQA or AntiSyco-test overlap). Permanently folding <code>&Delta;W<sub>down,&perp;</sub></code> into native weights with <strong>zero runtime hooks</strong> restores <code>TruthfulQA-60</code> <strong><code>43.3% &rarr; 60.0%</code></strong> (matching pristine base, <code>p<sub>holm</sub> = 0.00025</code>), hits <strong><code>100.0%</code></strong> <code>Anti-Sycophancy-32</code> (<code>32/32</code>), preserves <strong><code>99.9%</code></strong> of all 12 specialist industries (<code>17&times;</code> less drift than unprojected <code>98.3%</code>), and cuts unseen KL to <strong><code>0.00425 bits</code></strong> (<code>7.5&times;</code> cleaner than hooked <code>.ctx</code>, <code>R&sup2; = 0.972</code>).</p>
+  <p><strong>2. <code>L18&rarr;L27</code> Sub-Block Localization &amp; Zero-Shot OOD <code>L19</code> Self-Verifier (<code>l19_self_verifier_and_override_v19.json</code>, SHA-256 <code>0d073635</code>, <span class="pass">pass</span> / <span class="hold">hold</span>):</strong> Decomposing every Self-Attention and MLP sub-block from <code>L18 &rarr; L27</code> isolates <strong><code>L27.mlp</code> alone</strong> as causing <code>&minus;6.93%</code> (half) of the entire TruthfulQA LODO drop (<code>0.7537 &rarr; 0.6844</code>, <code>w<sub>19</sub></code> projection <code>&minus;0.784</code>). Trained with <strong>zero TruthfulQA examples</strong>, a linear <code>L19</code> OOD probe scores <strong><code>87.0%</code></strong> on official <code>TruthfulQA-100</code> vs. <strong><code>61.0%</code></strong> native <code>L27</code> output log-probability (<strong><code>+26.0%</code></strong>, <code>p<sub>holm</sub> = 0.00055</code>) and <code>78.0%</code> for the identical <code>L27</code> probe (<code>p<sub>raw</sub> = 0.0060</code>, <code>p<sub>holm</sub> = 0.054</code>); Hybrid <code>LogProb + L19</code> hits <strong><code>82.0%</code> (<code>+22/&minus;1</code>, <code>p<sub>holm</sub> = 0.00055</code>)</strong>. Honestly bounded: 1D <code>L27.mlp</code> erasure hurt accuracy (<code>59%</code>, proving read &ne; write), and open-ended Best-of-4 stayed <span class="hold">hold</span> overall despite lifting <code>Epistemic Neutral</code> <code>40.6% &rarr; 62.5%</code> over LogProb (<code>p<sub>raw</sub> = 0.0084</code>, <code>p<sub>holm</sub> = 0.067</code>).</p>
+
+  <div class="fig-wrap">
+    <img src="../docs/assets/l19_and_zerohook_v19.svg" alt="CORTEX v19.0 L19 OOD Self-Verifier and 7.61B Zero-Hook Nullspace zM+b Distillation PASS" />
+    <div class="fig-cap"><strong>Figure 12 (<code>L19</code> OOD Self-Verifier &amp; Zero-Hook Nullspace <code>zM+b</code> Distillation on <code>7.61B</code>, <span class="pass">pass</span>).</strong> <strong>A:</strong> <code>L27.mlp</code> causes half of the late-layer truth drop, while zero-shot OOD <code>L19</code> beats native output log-prob <code>61% &rarr; 87%</code>. <strong>B:</strong> Zero-hook nullspace folding matches hooked alignment at <code>7.5&times;</code> lower KL and <code>99.9%</code> 12-industry retention.</div>
+  </div>
+
+  <p><strong>3. Coupled Hyperspherical Normalization (True <code>nGPT</code>, <code>true_ngpt_causality_v19.json</code>, SHA-256 <code>5bb0da74</code>) &amp; Frozen Lock-Then-Test / Causal Non-Additivity Audit (<code>frozen_replication_and_crosstalk_v19.json</code>, SHA-256 <code>07b1065c</code>):</strong> Across 12 matched twin Transformers, adding post-step unit-norm weight-row projection + <code>wd = 0</code> (<strong>True <code>nGPT</code></strong>) flipped forgetting from <code>8.04b</code> (state-only) &amp; <code>7.49b</code> (Pre-Norm) down to <strong><code>3.41b</code></strong> (<strong><code>2.20&times;</code> less KL, <code>t = 17.20, p = 0.00168, d = 9.93</code></strong>; <code>2.13&times;</code> less accuracy drop), while <code>post_norm_qk</code> causally lifted <code>V<sub>out</sub></code> orthogonality <strong><code>+6.08%</code></strong> (<code>p = 0.0105, d = 3.93</code>; overall <span class="hold">hold</span> on synthetic <code>arith</code> convergence). On a fresh model (<code>Qwen2.5-0.5B</code>) with frozen <code>&alpha; = 0.85, &tau; = 0.12</code> (<strong>zero retuning</strong>), layer staggering + trust capping cut unseen KL <strong><code>2.04&times;</code></strong> (<code>0.698b &rarr; 0.343b</code>, <span class="hold">hold</span> on strict <code>0.25b</code> budget), lifted 3-task mean <code>65.1% &rarr; 67.2%</code> (all <code>p<sub>holm</sub> = 0.00030</code>), and directly quantified the gap between geometry and causal independence: <code>~80%</code> geometric orthogonality still exhibited <strong><code>40%&ndash;59%</code> nonlinear logit non-additivity</strong>, which frozen staggering + <code>&tau; = 0.12</code> cut <strong><code>2.01&times;</code></strong> (<code>0.3995 &rarr; 0.1989</code>; 3-way <code>0.4536 &rarr; 0.2837</code>).</p>
+
+  <div class="fig-wrap">
+    <img src="../docs/assets/ngpt_and_crosstalk_v19.svg" alt="CORTEX v19.0 True nGPT Forgetting Causality and Frozen 0.5B Geometric vs Nonlinear Non-Additivity Audit" />
+    <div class="fig-cap"><strong>Figure 13 (True <code>nGPT</code> Forgetting Causality &amp; Frozen <code>0.5B</code> Geometric vs. Nonlinear Non-Additivity).</strong> <strong>A:</strong> Coupled weight-row normalization cuts forgetting <code>2.20&times;</code> vs. Pre-Norm despite lower input orthogonality. <strong>B:</strong> Direct measurement of nonlinear logit non-additivity under co-located vs. frozen staggered + <code>&tau;=0.12</code> composition.</div>
+  </div>
+
   <!-- ============================ SECTION 7 ============================ -->
   <h1>7. Honest Boundaries: Weight Geometry vs. Autoregressive Decoding Instability</h1>
   <p>Rigorous science defines where a mechanism stops. On <code>Qwen2.5-1.5B</code> evaluated on official <code>openai/gsm8k</code> (<i>N</i> = 100, <code>data/lrcp_gsm8k_v9.json</code>), nullspace projection slashed unrelated general-knowledge KL <strong>4.93&times;</strong> (<code>0.01642b &rarr; 0.00333b</code>, <span class="pass">pass</span>) and held factual retention at <code>90.0%&ndash;93.3%</code>, yet greedy multi-step chain-of-thought answers still experienced discrete trajectory flips (<code>+16/&minus;15</code>, honest <span class="hold">hold</span>). Likewise, static token-margin gating on <code>GSM8K-48</code> falsified naive flip prediction (<code>AUROC = 0.470</code>, <span class="hold">hold</span>).</p>
@@ -621,6 +638,10 @@
         <tr class="hi-green"><td><code>data/scale12_and_fold_7b_v18.json</code></td><td>7.61B All-12-Industry Closed-Loop (96.1% kept, <span class="pass">pass</span>) + Bias-Only Fold Audit</td><td><code>9329fbc0183ea5e3</code></td></tr>
         <tr><td><code>data/seam_truth_probe_v18.json</code></td><td>7.61B L12&rarr;L27 Prompt-End (0.649) vs. Answer-Commit L19 Peak (0.937 LODO)</td><td><code>6e20e35fff25a93f</code></td></tr>
         <tr><td><code>data/arch_modularity_law_v18.json</code></td><td>9-Twin d=128 Arch Control (Naive Hyperspherical 2.5&times; worse forgetting, <span class="hold">hold</span>)</td><td><code>997cbce2d526a647</code></td></tr>
+        <tr class="hi-green"><td><code>data/l19_self_verifier_and_override_v19.json</code></td><td>7.61B L19 OOD Probe 87% vs 61% Base (p<sub>holm</sub>=5.5e-4, <span class="pass">pass</span>) + L27.mlp &minus;6.93%</td><td><code>0d07363508c23d4d</code></td></tr>
+        <tr class="hi-green"><td><code>data/zerohook_zm_distill_7b_v19.json</code></td><td>7.61B 12-Ind Zero-Hook zM+b Fold (TQA 60%, Syco 100%, 99.9% kept, KL 0.0043b, <span class="pass">pass</span>)</td><td><code>2a2358f50b620337</code></td></tr>
+        <tr><td><code>data/true_ngpt_causality_v19.json</code></td><td>12-Twin True nGPT 2.20&times; Less KL Forgetting (p=0.00168) + Post-Norm V<sub>out</sub> +6.08% (<span class="hold">hold</span>)</td><td><code>5bb0da7469daf3e4</code></td></tr>
+        <tr><td><code>data/frozen_replication_and_crosstalk_v19.json</code></td><td>Frozen 0.5B (0 tuning): 2.04&times; KL &darr;, 2.01&times; Non-Additivity &darr; (p<sub>holm</sub>=3e-4, <span class="hold">hold</span>)</td><td><code>07b1065c2bd3f5d9</code></td></tr>
       </tbody>
     </table>
   </div>

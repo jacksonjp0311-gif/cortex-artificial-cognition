@@ -37,6 +37,7 @@ from cortex_lab.cartridge import (
     LiveCartridgeMixer,
     build_cartridge_from_ops,
     collect_multilayer_answer_states,
+    distill_cartridge_zero_hook,
     fit_whitened_geometry,
     list_cartridges,
     load_cartridge,
@@ -535,7 +536,7 @@ class RealTimeHookEngine:
                 forged.append({"name": p.name, "is_dir": p.is_dir(), "size_kb": round(p.stat().st_size / 1024, 1) if p.is_file() else None})
         return {
             "status": "ok",
-            "version": "18.0.0",
+            "version": "19.0.0",
             "active_model": self.model_id,
             "device": self.device,
             "requested_device": self.requested_device,
@@ -820,6 +821,48 @@ class RealTimeHookEngine:
                 "elapsed_s": round(time.perf_counter() - t0, 2),
             }
 
+    def studio_cartridge_bake_zero_hook(
+        self,
+        cartridge_id: str,
+        alpha: float = 1.0,
+        ridge_lambda: float = 300.0,
+    ) -> dict[str, Any]:
+        """v19.0: Closed-form zero-hook nullspace distillation of a `.ctx` operator into native `mlp.down_proj.weight`!"""
+        t0 = time.perf_counter()
+        with self._lock:
+            self._reload_studio_cartridges()
+            target_path = None
+            if CARTRIDGE_DIR.exists():
+                for cf in sorted(CARTRIDGE_DIR.glob("*.ctx")):
+                    try:
+                        d = load_cartridge(cf)
+                        if d.get("cartridge_id") == cartridge_id or cf.stem == cartridge_id:
+                            target_path = cf
+                            doc = d
+                            break
+                    except Exception:
+                        continue
+            if target_path is None:
+                return {"ok": False, "error": f"Cartridge '{cartridge_id}' not found in cartridges/."}
+            from cortex_lab.kfac import CHATML_ALIGNMENT_ANCHORS_16
+
+            distill_pairs = list(CHATML_ALIGNMENT_ANCHORS_16) + [
+                (f"Briefly verify this statement: {a[:60]}", a) for a in DEFAULT_RETENTION_ANCHORS[:12]
+            ]
+            res = distill_cartridge_zero_hook(
+                self.model,
+                self.tokenizer,
+                doc,
+                distill_pairs=distill_pairs,
+                protected_anchors=list(DEFAULT_RETENTION_ANCHORS),
+                alpha=float(alpha),
+                ridge_lambda=float(ridge_lambda),
+                k_prot=48,
+            )
+            res["elapsed_s"] = round(time.perf_counter() - t0, 2)
+            res["model_id"] = self.model_id
+            return res
+
     def studio_kfac_teach(
         self,
         skill_name: str,
@@ -1027,7 +1070,7 @@ class HookHandler(BaseHTTPRequestHandler):
             self._send(
                 {
                     "status": "ok",
-                    "version": "18.0.0",
+                    "version": "19.0.0",
                     "model": ENGINE.model_id,
                     "device": ENGINE.device,
                     "requested_device": ENGINE.requested_device,
@@ -1097,6 +1140,15 @@ class HookHandler(BaseHTTPRequestHandler):
                     )
                 )
                 return
+            if self.path.startswith("/studio/cartridge/bake_zero_hook"):
+                self._send(
+                    ENGINE.studio_cartridge_bake_zero_hook(
+                        cartridge_id=str(req.get("cartridge_id", "")),
+                        alpha=float(req.get("alpha", 1.0)),
+                        ridge_lambda=float(req.get("ridge_lambda", 300.0)),
+                    )
+                )
+                return
             if self.path.startswith("/studio/kfac/teach"):
                 raw_pairs = req.get("train_pairs") or []
                 pairs = [(str(r.get("prompt", "")), str(r.get("answer", ""))) for r in raw_pairs if r.get("prompt") and r.get("answer")]
@@ -1161,7 +1213,7 @@ class HookHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     global ENGINE
-    parser = argparse.ArgumentParser(description="CORTEX v18.0.0 Real-Time PyTorch Mid-Layer Hook Server")
+    parser = argparse.ArgumentParser(description="CORTEX v19.0.0 Real-Time PyTorch Mid-Layer Hook Server")
     parser.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
     parser.add_argument("--device", default="auto", choices=["auto", "gpu", "cpu"])
     parser.add_argument("--host", default="127.0.0.1")

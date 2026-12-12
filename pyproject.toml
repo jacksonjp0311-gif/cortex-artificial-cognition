@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "18.0.0"
-description = "CORTEX v18.0.0 — Open Glass-Box AI Engineering Studio: Live .ctx Cartridge Forge, Layer-Staggered Trust-Region Multiplexing, Tri-Family Teleport (Qwen/Llama/OLMo-2), 7.61B 12-Industry Closed-Loop Restoration, and L19 Answer-Commit Truth Probing."
+version = "19.0.0"
+description = "CORTEX v19.0.0 — Open Glass-Box AI Engineering Studio: Zero-Hook Nullspace zM+b Weight Baking (7.61B 12-Industry PASS), L19 OOD Truth Self-Verifier (+26% over Native LogProb), True nGPT Forgetting Causality, and Holm-Bonferroni / Causal Non-Additivity Auditing."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

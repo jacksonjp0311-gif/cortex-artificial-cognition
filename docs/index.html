@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>From Black Box to Glass Box — James Jackson | CORTEX v18.0.0</title>
-  <meta name="description" content="An open letter by James Jackson introducing CORTEX v18.0.0: 7.61B All-12-Industry Closed-Loop PASS (96.1% kept, 0.0000 amnesia), Layer-Staggered Trust-Region Multiplexing (5.8x KL drop), Tri-Family Qwen->OLMo-2 Teleport PASS, L19 Answer-Commit Truth Seam (0.937 LODO), and Live .ctx Cartridge Forge." />
+  <title>From Black Box to Glass Box — James Jackson | CORTEX v19.0.0</title>
+  <meta name="description" content="An open letter by James Jackson introducing CORTEX v19.0.0: Zero-Hook Nullspace zM+b Distillation PASS on 12-Industry 7.61B (99.9% kept, KL 0.00425b), L19 OOD Self-Verifier (87% vs 61% Base), True nGPT 2.20x less forgetting, and Holm-Bonferroni / Causal Non-Additivity Audit." />
   <meta property="og:title" content="From Black Box to Glass Box — James Jackson" />
   <meta property="og:description" content="Moving artificial intelligence from blind trust to open, CPU-verifiable glass-box science." />
   <meta property="og:image" content="assets/cortex-hero.png" />
@@ -17,7 +17,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v18.0.0</span>
+        <span class="brand-tag">v19.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link active" href="index.html">Open Letter</a>
@@ -62,7 +62,7 @@
             <textPath href="#sealTop" startOffset="50%" text-anchor="middle">CORTEX &middot; OPEN SCIENCE</textPath>
           </text>
           <text font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#1d4ed8" letter-spacing="1.1">
-            <textPath href="#sealBottom" startOffset="50%" text-anchor="middle">DEC 12, 2026 &middot; v18.0.0</textPath>
+            <textPath href="#sealBottom" startOffset="50%" text-anchor="middle">DEC 12, 2026 &middot; v19.0.0</textPath>
           </text>
           <circle cx="22" cy="80" r="2.2" fill="#1d4ed8" />
           <circle cx="138" cy="80" r="2.2" fill="#1d4ed8" />
@@ -82,7 +82,7 @@
           <span>&middot;</span>
           <span>December 12, 2026</span>
           <span>&middot;</span>
-          <span>Release v18.0.0</span>
+          <span>Release v19.0.0</span>
         </div>
         <h1 class="letter-title">From Black Box to Glass Box</h1>
         <p class="letter-subtitle">Why the instruments to inspect, verify, and reshape artificial intelligence must belong to everyone.</p>
@@ -140,43 +140,43 @@
       <div class="card-grid">
         <div class="metric-card">
           <div>
-            <div class="metric-label">v18.0 · 7.61B All-12-Industry PASS</div>
-            <div class="metric-val">63.3% / 96.1%</div>
-            <p class="metric-desc">All 12 specialist industries folded into <code>Qwen2.5-7B</code> with <strong>0.0000 amnesia</strong>; <code>.ctx</code> heal restores <strong>TruthfulQA-60 43.3%→63.3%</strong> &amp; <strong>Anti-Syco 96.9%</strong> with <strong>96.1%</strong> mastery kept (KL <code>0.032b</code>).</p>
+            <div class="metric-label">v19.0 · Zero-Hook 7.61B 12-Ind PASS</div>
+            <div class="metric-val">60% / 100% / 99.9%</div>
+            <p class="metric-desc">Closed-form nullspace distillation folds <code>zM+b</code> into native <code>mlp.down_proj</code> with <strong>0 hooks</strong>: <strong>TQA 43.3%&rarr;60.0%</strong>, <strong>Anti-Syco 100%</strong>, <strong>99.9%</strong> of 12 industries kept, KL <code>0.00425b</code> (<code>p<sub>holm</sub>=0.00025</code>).</p>
           </div>
-          <a class="metric-foot" href="why-networks-forget.html#seams18">Inspect 12-Industry &amp; Fold Audit &rarr;</a>
+          <a class="metric-foot" href="why-networks-forget.html#v19audit">Inspect Zero-Hook Fold Audit &rarr;</a>
         </div>
 
         <div class="metric-card">
           <div>
-            <div class="metric-label">v18.0 · Staggered + Tri-Family PASS</div>
-            <div class="metric-val">5.8&times; KL &darr; · 71.9%</div>
-            <p class="metric-desc">Disjoint layer staggering + trust cap <code>&tau;=0.12</code> cuts 3-way KL <strong>5.8&times;</strong> (<code>0.060b</code>, <strong>63.9%</strong> mean), while <code>Qwen1.5B&rarr;OLMo-2</code> teleports Anti-Syco <strong>46.9%&rarr;71.9%</strong> (<code>p=0.00005</code>).</p>
+            <div class="metric-label">v19.0 · L19 OOD Self-Verifier PASS</div>
+            <div class="metric-val">87.0% vs 61.0%</div>
+            <p class="metric-desc">With <strong>0 TruthfulQA examples seen</strong>, an OOD <strong>L19</strong> probe beats native <code>L27</code> output log-prob by <strong>+26.0%</strong> (<code>p<sub>holm</sub>=0.00055</code>; Hybrid <strong>82.0% +22/&minus;1</strong>), while <strong>L27.mlp alone</strong> causes &minus;6.93% decay.</p>
           </div>
-          <a class="metric-foot" href="why-networks-forget.html#seams18">Inspect Tri-Family &amp; Multiplex &rarr;</a>
+          <a class="metric-foot" href="why-networks-forget.html#v19audit">Inspect L19 &amp; L27.mlp Trace &rarr;</a>
         </div>
 
         <div class="metric-card">
           <div>
-            <div class="metric-label">v18.0 · 7.61B L19 Truth Seam</div>
-            <div class="metric-val">0.937 LODO</div>
-            <p class="metric-desc">Prompt-End error prediction stays modest (<code>&le;0.649</code>, <code>HOLD</code>), while Answer-Commit linear truth peaks sharply at <strong>Layer L19</strong> (<strong>0.967</strong> CV5, <strong>0.937</strong> zero-shot LODO) before dropping <code>&minus;13.8%</code> by <code>L27</code>.</p>
+            <div class="metric-label">v19.0 · True nGPT &amp; Causal Audit</div>
+            <div class="metric-val">2.20&times; &middot; 2.01&times; &darr;</div>
+            <p class="metric-desc">Coupled weight-row norm (<strong>True nGPT</strong>) cuts forgetting <strong>2.20&times;</strong> (<code>p=0.00168</code>). Frozen <code>0.5B</code> replication cuts KL <strong>2.04&times;</strong> &amp; nonlinear logit non-additivity <strong>2.01&times;</strong> (<code>0.40&rarr;0.20</code>, <code>p<sub>holm</sub>=0.0003</code>).</p>
           </div>
-          <a class="metric-foot" href="why-networks-forget.html#seams18">Inspect L12&rarr;L27 Truth Seam &rarr;</a>
+          <a class="metric-foot" href="why-networks-forget.html#v19audit">Inspect Multiplicity &amp; Cross-Talk &rarr;</a>
         </div>
       </div>
 
       <!-- Run the Tool & CPU Verifier -->
       <div class="cta-panel">
         <h3>Run CORTEX &amp; Audit Every Claim on Your Own CPU</h3>
-        <p>Works locally across Windows, macOS, and Linux with AMD ROCm / NVIDIA CUDA / Apple MPS GPU or CPU auto-switching, Ollama, LM Studio, vLLM, llama.cpp, PyTorch mid-layer hooks, or Cloud BYOK. Zero GPU required to verify all <code>v1.0&ndash;v18.0</code> receipts (<code>7.61B</code> 12-Industry Restoration <code>PASS</code>, Staggered Trust-Region + Tri-Family <code>OLMo-2</code> Teleport <code>PASS</code>, <code>L19</code> Truth Seam, 3-family <code>5&times;5</code> Organ Atlas, and <code>N=4,096&gt;d</code> full-rank audit).</p>
+        <p>Works locally across Windows, macOS, and Linux with AMD ROCm / NVIDIA CUDA / Apple MPS GPU or CPU auto-switching, Ollama, LM Studio, vLLM, llama.cpp, PyTorch mid-layer hooks, or Cloud BYOK. Zero GPU required to verify all <code>v1.0&ndash;v19.0</code> receipts (Zero-Hook <code>7.61B</code> 12-Industry <code>zM+b</code> Distillation <code>PASS</code>, <code>L19</code> OOD Self-Verifier <code>87% vs 61%</code>, True <code>nGPT</code> <code>2.20&times;</code> forgetting cut, Frozen <code>0.5B</code> Non-Additivity Audit with Holm&ndash;Bonferroni <code>p<sub>holm</sub></code>, and <code>N=4,096&gt;d</code> full-rank audit).</p>
         <div class="code-strip">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
 cd cortex-artificial-cognition
-pip install -e . &amp;&amp; cortex verify       # Full CPU-only stdlib audit across v1.0-v18.0 (GitHub Actions CI)
+pip install -e . &amp;&amp; cortex verify       # Full CPU-only stdlib audit across v1.0-v19.0 (GitHub Actions CI)
 .\Install-Cortex-AC.cmd                 # Windows 1-click desktop install (or ./launch_cortex.sh)</div>
         <div class="cta-actions">
-          <a class="btn-white" href="why-networks-forget.html">📄 New: Why Networks Forget (v18.0 Web)</a>
-          <a class="btn-outline-white" href="assets/CORTEX_Why_Networks_Forget.pdf" download>⬇ Why Networks Forget PDF (v18.0)</a>
+          <a class="btn-white" href="why-networks-forget.html">📄 New: Why Networks Forget (v19.0 Web)</a>
+          <a class="btn-outline-white" href="assets/CORTEX_Why_Networks_Forget.pdf" download>⬇ Why Networks Forget PDF (v19.0)</a>
           <a class="btn-outline-white" href="assets/CORTEX_University_Whitepaper_v15.pdf" download>⬇ Monograph v15.1 PDF (20 pp.)</a>
           <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">Explore Repository on GitHub</a>
         </div>

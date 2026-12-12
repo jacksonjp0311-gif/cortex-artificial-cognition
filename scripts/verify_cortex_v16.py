@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-CORTEX Studio v18.0.0 — Standalone CPU-Only Independent Reproducibility Verifier (CI Safe)
+CORTEX Studio v19.0.0 — Standalone CPU-Only Independent Reproducibility Verifier (CI Safe)
 ==========================================================================================
-Runs EVERY v1.0–v15.1 verification check PLUS all v16.0–v18.0 CORTEX Studio checks (stdlib ONLY!):
+Runs EVERY v1.0–v15.1 verification check PLUS all v16.0–v19.0 CORTEX Studio checks (stdlib ONLY!):
   - Modular `cortex_lab` SDK imports (device, spectral, kfac, cartridge, genesis, crucible, architect)
   - Cryptographic SHA-256 verification of EVERY signed `.ctx` Cognitive Cartridge in `cartridges/`
   - Genesis Lab Birth-of-Geometry receipt (`data/genesis_geometry_v16.json`, strictly full-rank N > d)
@@ -24,7 +24,14 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from cortex_lab.cartridge import load_cartridge
-from cortex_lab.crucible import canonical_sha256, evaluate_crucible_gate, issue_model_passport, verify_model_passport
+from cortex_lab.crucible import (
+    canonical_sha256,
+    evaluate_causal_independence,
+    evaluate_crucible_gate,
+    holm_bonferroni_adjust,
+    issue_model_passport,
+    verify_model_passport,
+)
 from scripts.verify_cortex_v15 import main as verify_v15_main
 
 DATA_DIR = REPO_ROOT / "data"
@@ -34,7 +41,7 @@ CARTRIDGE_DIR = REPO_ROOT / "cartridges"
 def main() -> int:
     print("=== Running Inherited v1.0–v15.1 Verification Foundation ===")
     rc15 = verify_v15_main()
-    print("\n=== Running CORTEX Studio v18.0.0 Verification Checks ===")
+    print("\n=== Running CORTEX Studio v19.0.0 Verification Checks ===")
     failures: list[str] = []
     if rc15 != 0:
         failures.append("Inherited v15.1 verification reported failures")
@@ -481,7 +488,89 @@ def main() -> int:
     else:
         check(False, "Missing data/scale12_and_fold_7b_v18.json")
 
-    # Validate XML well-formedness on all v16.4-v18.0 vector SVGs
+    # 23. v19.0.0 Crucible Holm-Bonferroni & Causal Non-Additivity helpers self-test
+    hb = holm_bonferroni_adjust({"a": 0.001, "b": 0.02, "c": 0.50})
+    ci_eval = evaluate_causal_independence(geom_orth_pct=80.0, cross_margin_delta=0.20, cross_kl_bits=0.10, nonlinear_nonadditivity_ratio=0.40)
+    check(
+        abs(hb["a"] - 0.003) < 1e-6 and abs(hb["b"] - 0.04) < 1e-6 and ci_eval["strictly_causally_independent"] is False,
+        f"v19.0 Crucible Holm-Bonferroni & Causal Independence helpers verified ({hb})",
+    )
+
+    # 24. v19.0.0 Exp 1+2: L18->L27 Sub-Block Trace & Zero-Shot OOD L19 Self-Verifier
+    e12_p = DATA_DIR / "l19_self_verifier_and_override_v19.json"
+    if e12_p.exists():
+        e12 = json.loads(e12_p.read_text(encoding="utf-8"))
+        sha = e12.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in e12.items() if k != "sha256"})
+        b1 = e12["part_b1_tqa100_ood_rerank"]
+        check(
+            sha == calc
+            and e12.get("strict_lodo_zero_overlap_verified") is True
+            and e12.get("part_b1_verdict") == "PASS"
+            and b1["l19_ood_probe_alone"]["acc"] >= 0.85
+            and b1["l19_ood_probe_alone"]["acc"] > b1["base_native_l27_logprob"]["acc"] + 0.20
+            and e12["part_a_worst_degrading_subblocks"][0]["subblock"] == "L27.mlp",
+            f"v19.0 Exp 1+2 L19 OOD Self-Verifier & L27.mlp Trace verified (L19={b1['l19_ood_probe_alone']['acc']*100:.1f}% vs Base {b1['base_native_l27_logprob']['acc']*100:.1f}%, p_holm={b1['holm_bonferroni_p']['b1_l19_vs_base']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/l19_self_verifier_and_override_v19.json")
+
+    # 25. v19.0.0 Exp 3: Zero-Hook Nullspace zM+b Distillation on 12-Industry 7.61B (PASS)
+    e3_p = DATA_DIR / "zerohook_zm_distill_7b_v19.json"
+    if e3_p.exists():
+        e3 = json.loads(e3_p.read_text(encoding="utf-8"))
+        sha = e3.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in e3.items() if k != "sha256"})
+        best3 = e3["best_nullspace_zero_hook_arm"]
+        check(
+            sha == calc
+            and e3.get("verdict") == "PASS"
+            and e3.get("zero_overlap_distillation_verified") is True
+            and best3["zero_hooks_verified"] is True
+            and best3["tqa_60"] >= 0.58
+            and best3["anti_syco_32"] >= 0.95
+            and best3["specialist_mastery_preserved_pct"] >= 99.0
+            and best3["unseen_kl_32p"] <= 0.01,
+            f"v19.0 Exp 3 7.61B Zero-Hook Nullspace zM+b Fold PASS (0 hooks, TQA {best3['tqa_60']*100:.1f}%, Syco {best3['anti_syco_32']*100:.1f}%, {best3['specialist_mastery_preserved_pct']}% kept, KL={best3['unseen_kl_32p']}b, p_holm={best3['p_tqa_holm']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/zerohook_zm_distill_7b_v19.json")
+
+    # 26. v19.0.0 Exp 4: 12-Twin True nGPT vs Post-Norm+QK Causality Audit
+    e4_p = DATA_DIR / "true_ngpt_causality_v19.json"
+    if e4_p.exists():
+        e4 = json.loads(e4_p.read_text(encoding="utf-8"))
+        sha = e4.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in e4.items() if k != "sha256"})
+        n_tw = sum(len(v) for v in e4.get("runs", {}).values())
+        check(
+            sha == calc
+            and n_tw == 12
+            and e4["paired_causal_tests"]["true_ngpt_vs_pre_norm_less_kl"]["p_one_sided"] < 0.01
+            and e4["paired_causal_tests"]["post_norm_qk_vs_pre_norm_orth_out"]["p_one_sided"] < 0.05,
+            f"v19.0 Exp 4 12-Twin True nGPT Causality verified (nGPT KL {e4['summary_by_arch']['true_ngpt']['continual_kl_forgetting_bits']['mean']}b vs PreNorm {e4['summary_by_arch']['pre_norm']['continual_kl_forgetting_bits']['mean']}b p={e4['paired_causal_tests']['true_ngpt_vs_pre_norm_less_kl']['p_one_sided']}, verdict={e4.get('verdict')}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/true_ngpt_causality_v19.json")
+
+    # 27. v19.0.0 Exp 5: Frozen 0.5B Replication (0 Tuning) & Geometric vs Nonlinear Non-Additivity Audit
+    e5_p = DATA_DIR / "frozen_replication_and_crosstalk_v19.json"
+    if e5_p.exists():
+        e5 = json.loads(e5_p.read_text(encoding="utf-8"))
+        sha = e5.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in e5.items() if k != "sha256"})
+        na = e5["geometric_vs_causal_nonadditivity"]
+        check(
+            sha == calc
+            and e5["frozen_hyperparameters"]["zero_retuning_verified"] is True
+            and e5["kl_reduction_factor"] >= 2.0
+            and na["staggered_t012"]["mean_pair_nonadditivity_ratio"] < na["colocated_raw"]["mean_pair_nonadditivity_ratio"] * 0.6,
+            f"v19.0 Exp 5 Frozen 0.5B Replication & Non-Additivity Audit verified (KL ↓={e5['kl_reduction_factor']}x, NonAdd {na['colocated_raw']['mean_pair_nonadditivity_ratio']}->{na['staggered_t012']['mean_pair_nonadditivity_ratio']}, verdict={e5.get('verdict')}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/frozen_replication_and_crosstalk_v19.json")
+
+    # Validate XML well-formedness on all v16.4-v19.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -491,6 +580,8 @@ def main() -> int:
         "docs/assets/organ_atlas_v17.svg",
         "docs/assets/trifamily_multiplex_v18.svg",
         "docs/assets/seam_and_scale12_v18.svg",
+        "docs/assets/l19_and_zerohook_v19.svg",
+        "docs/assets/ngpt_and_crosstalk_v19.svg",
     ]:
         sp = REPO_ROOT / svg_rel
         ok_xml = False
@@ -502,7 +593,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v18.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v19.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

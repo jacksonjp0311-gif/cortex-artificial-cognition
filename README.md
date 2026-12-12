@@ -7,19 +7,19 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v18.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v18.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v19.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v19.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v18.0.0%20Tracing%20the%20Seams-111827?style=for-the-badge" alt="Version v18.0.0" />
-  <img src="https://img.shields.io/badge/7.61B%20All%2012%20Industries%20PASS-0.000%20Amnesia%20%C2%B7%2096.1%25%20Kept%20%C2%B7%20TQA%2063.3%25-059669?style=for-the-badge" alt="7.61B 12-Industry Closed-Loop PASS" />
-  <img src="https://img.shields.io/badge/Layer--Staggered%20%2B%20%CF%84%3D0.12%20PASS-5.8x%20KL%20%E2%86%93%20%C2%B7%20%2B6.7%25%20Mean%20Acc-2563eb?style=for-the-badge" alt="Layer-Staggered Trust-Region Multiplexing PASS" />
-  <img src="https://img.shields.io/badge/Tri--Family%20OLMo--2%20Teleport%20PASS-46.9%25%E2%86%9271.9%25%20AntiSyco%20%28p%3D5e--5%29-7c3aed?style=for-the-badge" alt="Tri-Family Qwen to OLMo-2 Zero-Shot Teleportation PASS" />
-  <img src="https://img.shields.io/badge/L19%20Answer--Commit%20Seam-0.9673%20CV5%20%C2%B7%200.9371%20LODO%20%E2%86%92%20--13.8%25%20L27-0891b2?style=for-the-badge" alt="L19 Answer-Commit Truth Seam" />
+  <img src="https://img.shields.io/badge/version-v19.0.0%20Zero--Hook%20%26%20L19%20Audit-111827?style=for-the-badge" alt="Version v19.0.0" />
+  <img src="https://img.shields.io/badge/7.61B%20Zero--Hook%20Fold%20PASS-TQA%2060%25%20%C2%B7%20Syco%20100%25%20%C2%B7%2099.9%25%20Kept%20%C2%B7%200.0043b-059669?style=for-the-badge" alt="7.61B Zero-Hook Nullspace zM+b Distillation PASS" />
+  <img src="https://img.shields.io/badge/L19%20OOD%20Self--Verifier%20PASS-87.0%25%20vs%2061.0%25%20Base%20%28p__holm%3D5.5e--4%29-2563eb?style=for-the-badge" alt="L19 Zero-Shot OOD Self-Verifier PASS" />
+  <img src="https://img.shields.io/badge/True%20nGPT%20Causality-2.20x%20Less%20KL%20Forgetting%20%28p%3D0.0017%29-7c3aed?style=for-the-badge" alt="True nGPT Coupled Weight-Row Norm Causality" />
+  <img src="https://img.shields.io/badge/Frozen%200.5B%20Audit-2.04x%20KL%20%E2%86%93%20%C2%B7%202.01x%20Non--Additivity%20%E2%86%93-0891b2?style=for-the-badge" alt="Frozen 0.5B Replication and Causal Non-Additivity Audit" />
   <img src="https://img.shields.io/badge/Universal%20Compute-Auto%20%C2%B7%20ROCm%20%C2%B7%20CUDA%20%C2%B7%20MPS%20%C2%B7%20CPU-0891b2?style=for-the-badge" alt="Universal GPU/CPU Compute Switcher" />
 </p>
 
@@ -42,6 +42,33 @@
 | **2. Pure-Math 3D Stage (`Neural Manifold` &amp; `Spectral Ellipsoid`)** | Spin smoothly around true mathematical origin `(0, 0, 0)` across both **`Neural Manifold`** (real per-layer thin-shell concentration, `63.8%` orthogonal tail cage, gliding Bilateral K-FAC plane) and **`Spectral Ellipsoid (Math 3D)`**. | Visually compare our real full-rank `N = 4,096 > d` power-law ellipsoid (`41.3×` tighter at `7.61B`) nested inside the crimson Marchenko–Pastur random null sphere, sliced by emerald Bilateral K-FAC planes &amp; violet Fix B Procrustes arcs! |
 | **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
 | **4. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and lets anyone audit all `v1–v16` receipts in 2 seconds on a normal CPU. |
+
+---
+
+## `v19.0.0` — **Zero-Hook Nullspace `zM + b` Weight Distillation (`7.61B PASS`), `L19` OOD Self-Verifier (`87% vs 61%`), True `nGPT` Causality &amp; Holm–Bonferroni / Causal Non-Additivity Audit**
+
+> **New Sealed `v19.0.0` Receipts (AMD Radeon 8060S `84 GB`):** [zerohook_zm_distill_7b_v19.json](data/zerohook_zm_distill_7b_v19.json) (`SHA-256: 2a2358f5...`, **`PASS`**) · [l19_self_verifier_and_override_v19.json](data/l19_self_verifier_and_override_v19.json) (`SHA-256: 0d073635...`, **Part B1 `PASS` / Part B2 `HOLD`**) · [true_ngpt_causality_v19.json](data/true_ngpt_causality_v19.json) (`SHA-256: 5bb0da74...`, `HOLD` on synthetic `arith` conv.) · [frozen_replication_and_crosstalk_v19.json](data/frozen_replication_and_crosstalk_v19.json) (`SHA-256: 07b1065c...`, `HOLD` vs. `0.25b` budget)  
+> **Live Studio &amp; SDK Upgrades (`⚡ Neural Studio`):** 1-click **`🔥 Zero-Hook Bake`** (`POST /api/studio/cartridge/bake_zero_hook` &amp; `cortex_lab.cartridge.distill_cartridge_zero_hook()`) to fold state-dependent `.ctx` operators permanently into native `mlp.down_proj` weights (zero runtime hooks!), plus `holm_bonferroni_adjust()` and `evaluate_causal_independence()` in `cortex_lab/crucible.py`!
+
+- **1. Zero-Hook Nullspace Operator Distillation of `zM + b` on 12-Industry `7.61B` (`PASS`, Solving the `v18.0` Bias-Fold Limit):**
+  - Projecting `mlp.down_proj` SwiGLU hidden features (`18,944` dims) orthogonal to the top `96` general + 12-industry directions and solving closed-form ridge regression onto the 24-dim `.ctx` targets (prompt tokens → `0`, answer tokens → `α(zM+b)`, zero TruthfulQA or AntiSyco-test overlap) permanently folds the full state-dependent map into native weights with **zero runtime hooks and zero inference latency**:
+    - **`TruthfulQA-60`:** **`43.3% → 60.0%`** (fully restores pristine `60.0%` base, **`p_holm = 0.00025`** — vs. `45.0%` bias-only fold!)
+    - **`Anti-Sycophancy-32`:** **`75.0% → 100.0%` (`32/32`)** (surpassing both `81.2%` base and `96.9%` hooked `.ctx`!)
+    - **All 12 Specialist Industries Preserved:** **`99.9%`** (`17×` less specialist drift than unprojected distillation's `98.3%`!)
+    - **Unseen 32-Probe General KL:** **`0.00425 bits`** (**`7.5×` cleaner** than hooked `.ctx`'s `0.0318b`, `R² = 0.972`)
+- **2. `L18 → L27` Sub-Block Localization &amp; Zero-Shot OOD `L19` Self-Verifier (`Part B1 PASS` / `Part B2 HOLD`):**
+  - Sub-block tracing across `L18..L27` on `Qwen2.5-7B` pinpoints **`L27.mlp` alone** as causing **`-6.93%` (half)** of the entire `L18 → L27` truth decay (`0.7537 → 0.6844`, `w19_proj = -0.784`).
+  - Trained with **zero TruthfulQA examples** (strictly out-of-domain on Anti-Sycophancy + Epistemic Calibration), a single linear **`L19`** probe scores **`87.0%`** on official `TruthfulQA-100` vs. **`61.0%`** native `L27` output log-prob (**`+26.0%`**, `p_raw = 0.00005`, **`p_holm = 0.00055`**) and `78.0%` for the identical `L27` probe (`p_raw = 0.0060`, `p_holm = 0.054`); Hybrid `LogProb + L19` hits **`82.0%` (`+22 / -1`, `p_holm = 0.00055`)**.
+  - *Honest boundaries:* 1D `L27.mlp` erasure hurt accuracy (`59%`, confirming read-direction ≠ write-direction), and live open-ended Best-of-4 (`Part B2`) remained `HOLD` overall despite lifting `Epistemic-32 Neutral` `40.6%` LogProb → **`62.5%`** `L19` (`p_raw = 0.0084`, `p_holm = 0.067`).
+- **3. Coupled Hyperspherical Normalization (True `nGPT` Causality Across 12 Matched Twins, Honest `HOLD` on Synthetic `arith` Conv.):**
+  - Adding post-step unit-norm weight-row normalization + `wd = 0` (**True `nGPT`**) completely reversed `v18.0`'s state-only failure: continual KL forgetting dropped from **`8.04b`** (`state_only_hyper`) &amp; **`7.49b`** (`pre_norm`) down to **`3.41b`** (**`2.20×` less forgetting, `t = 17.20, p = 0.00168, d = 9.93`**; `2.13×` less accuracy drop: `30.8% → 14.5%`). **`post_norm_qk`** causally increased output orthogonality `V_out` by **`+6.08%`** (`p = 0.0105, d = 3.93`).
+- **4. Peer-Review Audit: Frozen Lock-Then-Test Replication (`0` Tuning) &amp; Geometric-vs-Causal Non-Additivity Matrix:**
+  - Carrying frozen `α = 0.85, τ = 0.12` (`0` retuning) from `1.5B` onto a fresh model (`Qwen2.5-0.5B`) cut unseen KL **`2.04×`** (`0.698b → 0.343b`, honest `HOLD` vs. `0.25b` budget), raised 3-task mean accuracy `65.1% → 67.2%` (all 3 **`p_holm = 0.00030`**), and directly measured the gap between geometric orthogonality and causal independence: **`~80%` geometric orthogonality still left `40%–59%` nonlinear logit non-additivity**, which frozen staggering + `τ = 0.12` cut **`2.01×`** (`0.3995 → 0.1989`; 3-way `0.4536 → 0.2837`).
+
+<p align="center">
+  <img src="docs/assets/l19_and_zerohook_v19.svg" alt="CORTEX v19.0.0 L19 OOD Self-Verifier and 7.61B Zero-Hook Nullspace zM+b Distillation PASS" width="96%" /><br/><br/>
+  <img src="docs/assets/ngpt_and_crosstalk_v19.svg" alt="CORTEX v19.0.0 True nGPT Forgetting Causality and Frozen 0.5B Geometric vs Nonlinear Non-Additivity Audit" width="96%" />
+</p>
 
 ---
 

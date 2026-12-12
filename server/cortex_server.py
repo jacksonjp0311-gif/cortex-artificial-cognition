@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "18.0.0",
-                    "edition": "v18.0: Live .ctx Cartridge Forge, Layer-Staggered Trust-Region Composition, Tri-Family Teleport (Qwen/Llama/OLMo-2), 7.61B 12-Industry PASS & L19 Truth Probe",
+                    "version": "19.0.0",
+                    "edition": "v19.0: Zero-Hook Nullspace zM+b Weight Baking (7.61B PASS), L19 OOD Truth Self-Verifier (+26%), True nGPT Causality & Holm-Bonferroni / Causal Non-Additivity Audit",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1544,6 +1544,10 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v18/hallucination_circuit": DATA_DIR / "hallucination_circuit_v18.json",
             "/api/v18/seam_truth_probe": DATA_DIR / "seam_truth_probe_v18.json",
             "/api/v18/scale12_fold_7b": DATA_DIR / "scale12_and_fold_7b_v18.json",
+            "/api/v19/l19_self_verifier": DATA_DIR / "l19_self_verifier_and_override_v19.json",
+            "/api/v19/zerohook_zm_distill": DATA_DIR / "zerohook_zm_distill_7b_v19.json",
+            "/api/v19/true_ngpt_causality": DATA_DIR / "true_ngpt_causality_v19.json",
+            "/api/v19/frozen_replication_crosstalk": DATA_DIR / "frozen_replication_and_crosstalk_v19.json",
         }
         if path == "/api/studio/status":
             from cortex_lab.cartridge import list_cartridges
@@ -1562,7 +1566,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "18.0.0",
+                        "version": "19.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1752,6 +1756,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/studio/organ_atlas",
             "/api/studio/cartridge/mix",
             "/api/studio/cartridge/forge",
+            "/api/studio/cartridge/bake_zero_hook",
             "/api/studio/kfac/teach",
             "/api/studio/kfac/heal_alignment",
             "/api/studio/kfac/reset",

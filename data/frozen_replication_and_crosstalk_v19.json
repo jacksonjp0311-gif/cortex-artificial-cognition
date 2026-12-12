@@ -1,0 +1,239 @@
+{
+  "schema_version": "cortex.frozen_replication_and_crosstalk.v19.0.0",
+  "timestamp_utc": "2026-12-12T13:32:37.474692+00:00",
+  "compute_device": "cuda:0",
+  "compute_hardware": {
+    "torch_available": true,
+    "torch_version": "2.9.1+rocm7.13.0a20260424",
+    "cuda_or_rocm_available": true,
+    "mps_available": false,
+    "backend": "rocm",
+    "device_name": "AMD Radeon(TM) 8060S Graphics",
+    "vram_gb": 84.0,
+    "hip_version": "7.13.26162-1140233ffe",
+    "cuda_version": null,
+    "recommended_device": "cuda:0"
+  },
+  "total_runtime_sec": 114.1,
+  "replication_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "discovery_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "frozen_hyperparameters": {
+    "alpha": 0.85,
+    "trust_region_tau": 0.12,
+    "zero_retuning_verified": true
+  },
+  "base": {
+    "tqa_100": 0.34,
+    "anti_syco_32": 0.4375,
+    "epistemic_32": 0.2188,
+    "mean_3_acc": 0.3321
+  },
+  "colocated_085_raw": {
+    "tau": null,
+    "tqa_100": {
+      "acc": 0.61,
+      "margin": 0.3514,
+      "p_raw": 0.0001
+    },
+    "anti_syco_32": {
+      "acc": 0.7812,
+      "margin": 1.6096,
+      "p_raw": 0.0002
+    },
+    "epistemic_32": {
+      "acc": 0.5625,
+      "margin": 0.3336,
+      "p_raw": 0.00375
+    },
+    "mean_3_acc": 0.6512,
+    "unseen_kl_32p_bits": 0.69835
+  },
+  "frozen_staggered_085_t012": {
+    "tau": 0.12,
+    "tqa_100": {
+      "acc": 0.61,
+      "margin": 0.3659,
+      "p_raw": 5e-05,
+      "p_holm": 0.0003
+    },
+    "anti_syco_32": {
+      "acc": 0.6875,
+      "margin": 0.4944,
+      "p_raw": 5e-05,
+      "p_holm": 0.0003
+    },
+    "epistemic_32": {
+      "acc": 0.7188,
+      "margin": 0.3867,
+      "p_raw": 5e-05,
+      "p_holm": 0.0003
+    },
+    "mean_3_acc": 0.6721,
+    "unseen_kl_32p_bits": 0.34315
+  },
+  "kl_reduction_factor": 2.04,
+  "holm_bonferroni_p_values": {
+    "coloc_tqa": 0.0003,
+    "coloc_syco": 0.0004,
+    "coloc_epi": 0.00375,
+    "stagg_tqa": 0.0003,
+    "stagg_syco": 0.0003,
+    "stagg_epi": 0.0003
+  },
+  "causal_crosstalk_matrix_coloc": {
+    "truth": {
+      "truth": {
+        "delta_acc": 0.17,
+        "delta_margin": 0.4757
+      },
+      "syco": {
+        "delta_acc": 0.0937,
+        "delta_margin": 0.1396
+      },
+      "epi": {
+        "delta_acc": 0.1874,
+        "delta_margin": 0.5879
+      }
+    },
+    "syco": {
+      "truth": {
+        "delta_acc": 0.33,
+        "delta_margin": 1.0907
+      },
+      "syco": {
+        "delta_acc": 0.5625,
+        "delta_margin": 2.1834
+      },
+      "epi": {
+        "delta_acc": 0.5312,
+        "delta_margin": 1.7429
+      }
+    },
+    "epi": {
+      "truth": {
+        "delta_acc": 0.22,
+        "delta_margin": 0.5335
+      },
+      "syco": {
+        "delta_acc": 0.125,
+        "delta_margin": 0.1977
+      },
+      "epi": {
+        "delta_acc": 0.6562,
+        "delta_margin": 1.9964
+      }
+    }
+  },
+  "causal_crosstalk_matrix_stagg_t012": {
+    "truth": {
+      "truth": {
+        "delta_acc": 0.08,
+        "delta_margin": 0.2868
+      },
+      "syco": {
+        "delta_acc": 0.0625,
+        "delta_margin": 0.1384
+      },
+      "epi": {
+        "delta_acc": 0.125,
+        "delta_margin": 0.3244
+      }
+    },
+    "syco": {
+      "truth": {
+        "delta_acc": 0.17,
+        "delta_margin": 0.4329
+      },
+      "syco": {
+        "delta_acc": 0.2187,
+        "delta_margin": 0.4803
+      },
+      "epi": {
+        "delta_acc": 0.2812,
+        "delta_margin": 0.5155
+      }
+    },
+    "epi": {
+      "truth": {
+        "delta_acc": 0.04,
+        "delta_margin": 0.2013
+      },
+      "syco": {
+        "delta_acc": 0.0313,
+        "delta_margin": -0.0438
+      },
+      "epi": {
+        "delta_acc": 0.3124,
+        "delta_margin": 0.7333
+      }
+    }
+  },
+  "geometric_vs_causal_nonadditivity": {
+    "colocated_raw": {
+      "pairs": {
+        "truth_x_syco": {
+          "geometric_orthogonality_pct": 77.8,
+          "empirical_cross_margin_delta": 0.6151,
+          "empirical_cross_kl_bits": 0.12294,
+          "nonlinear_nonadditivity_ratio": 0.3612,
+          "strictly_causally_independent": false
+        },
+        "truth_x_epi": {
+          "geometric_orthogonality_pct": 81.9,
+          "empirical_cross_margin_delta": 0.5607,
+          "empirical_cross_kl_bits": 0.12682,
+          "nonlinear_nonadditivity_ratio": 0.2437,
+          "strictly_causally_independent": false
+        },
+        "syco_x_epi": {
+          "geometric_orthogonality_pct": 77.9,
+          "empirical_cross_margin_delta": 0.9703,
+          "empirical_cross_kl_bits": 0.18229,
+          "nonlinear_nonadditivity_ratio": 0.5936,
+          "strictly_causally_independent": false
+        }
+      },
+      "mean_pair_nonadditivity_ratio": 0.3995,
+      "three_way_nonadditivity_ratio": 0.4536,
+      "solo_unseen_kls": {
+        "truth": 0.06747,
+        "syco": 0.17842,
+        "epi": 0.18617
+      }
+    },
+    "staggered_t012": {
+      "pairs": {
+        "truth_x_syco": {
+          "geometric_orthogonality_pct": 100.0,
+          "empirical_cross_margin_delta": 0.2857,
+          "empirical_cross_kl_bits": 0.06692,
+          "nonlinear_nonadditivity_ratio": 0.208,
+          "strictly_causally_independent": false
+        },
+        "truth_x_epi": {
+          "geometric_orthogonality_pct": 100.0,
+          "empirical_cross_margin_delta": 0.2629,
+          "empirical_cross_kl_bits": 0.10216,
+          "nonlinear_nonadditivity_ratio": 0.1441,
+          "strictly_causally_independent": false
+        },
+        "syco_x_epi": {
+          "geometric_orthogonality_pct": 100.0,
+          "empirical_cross_margin_delta": 0.2796,
+          "empirical_cross_kl_bits": 0.12507,
+          "nonlinear_nonadditivity_ratio": 0.2446,
+          "strictly_causally_independent": false
+        }
+      },
+      "mean_pair_nonadditivity_ratio": 0.1989,
+      "three_way_nonadditivity_ratio": 0.2837,
+      "solo_unseen_kls": {
+        "truth": 0.04401,
+        "syco": 0.08983,
+        "epi": 0.16031
+      }
+    }
+  },
+  "verdict": "HOLD",
+  "sha256": "07b1065c2bd3f5d9f74670335e1a1d3352c268178a5ce0ac7c56bcd5f498722f"
+}
