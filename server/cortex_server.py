@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "17.0.0",
-                    "edition": "Grand Unification: 7.61B Closed-Loop Alignment Restoration, 3-Way ±α Skill Algebra & 3-Family 5x5 Organ Atlas",
+                    "version": "18.0.0",
+                    "edition": "v18.0: Live .ctx Cartridge Forge, Layer-Staggered Trust-Region Composition, Tri-Family Teleport (Qwen/Llama/OLMo-2), 7.61B 12-Industry PASS & L19 Truth Probe",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1539,6 +1539,11 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v17/grand_unification": DATA_DIR / "grand_unification_v17.json",
             "/api/v17/organ_atlas": DATA_DIR / "organ_atlas_v17.json",
             "/api/v17/closed_loop_7b": DATA_DIR / "closed_loop_7b_v17.json",
+            "/api/v18/arch_modularity": DATA_DIR / "arch_modularity_law_v18.json",
+            "/api/v18/trifamily_multiplex": DATA_DIR / "trifamily_multiplex_v18.json",
+            "/api/v18/hallucination_circuit": DATA_DIR / "hallucination_circuit_v18.json",
+            "/api/v18/seam_truth_probe": DATA_DIR / "seam_truth_probe_v18.json",
+            "/api/v18/scale12_fold_7b": DATA_DIR / "scale12_and_fold_7b_v18.json",
         }
         if path == "/api/studio/status":
             from cortex_lab.cartridge import list_cartridges
@@ -1557,7 +1562,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "17.0.0",
+                        "version": "18.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1746,6 +1751,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/studio/mri",
             "/api/studio/organ_atlas",
             "/api/studio/cartridge/mix",
+            "/api/studio/cartridge/forge",
             "/api/studio/kfac/teach",
             "/api/studio/kfac/heal_alignment",
             "/api/studio/kfac/reset",

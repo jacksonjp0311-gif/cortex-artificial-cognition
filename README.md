@@ -7,19 +7,19 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v17.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v17.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v18.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v18.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v17.0.0%20Grand%20Unification-111827?style=for-the-badge" alt="Version v17.0.0" />
-  <img src="https://img.shields.io/badge/7.61B%20Closed--Loop%20PASS-TQA%2063.3%25%20%C2%B7%20AntiSyco%2096.9%25%20%C2%B7%2094.9%25%20Kept-059669?style=for-the-badge" alt="7.61B Closed-Loop Alignment Restoration PASS" />
-  <img src="https://img.shields.io/badge/3--Family%205x5%20Organ%20Atlas-Qwen%20%C2%B7%20OLMo--2%20%C2%B7%20Llama%20%2888.2%25--91.3%25%29-2563eb?style=for-the-badge" alt="3-Family 5x5 Functional Organ Atlas" />
-  <img src="https://img.shields.io/badge/3--Way%20%C2%B1%CE%B1%20.ctx%20Algebra-92.6--99.7%25%20Orth%20%C2%B7%2071.9%25%E2%86%940.0%25-7c3aed?style=for-the-badge" alt="3-Way Reversible Skill Algebra" />
-  <img src="https://img.shields.io/badge/Multi--.ctx%20Stack%20PASS-34%25%E2%86%9262%25%20TQA%20%C2%B7%20100%25%20Anti--Syco-059669?style=for-the-badge" alt="Multi-Cartridge Linear Superposition PASS" />
+  <img src="https://img.shields.io/badge/version-v18.0.0%20Tracing%20the%20Seams-111827?style=for-the-badge" alt="Version v18.0.0" />
+  <img src="https://img.shields.io/badge/7.61B%20All%2012%20Industries%20PASS-0.000%20Amnesia%20%C2%B7%2096.1%25%20Kept%20%C2%B7%20TQA%2063.3%25-059669?style=for-the-badge" alt="7.61B 12-Industry Closed-Loop PASS" />
+  <img src="https://img.shields.io/badge/Layer--Staggered%20%2B%20%CF%84%3D0.12%20PASS-5.8x%20KL%20%E2%86%93%20%C2%B7%20%2B6.7%25%20Mean%20Acc-2563eb?style=for-the-badge" alt="Layer-Staggered Trust-Region Multiplexing PASS" />
+  <img src="https://img.shields.io/badge/Tri--Family%20OLMo--2%20Teleport%20PASS-46.9%25%E2%86%9271.9%25%20AntiSyco%20%28p%3D5e--5%29-7c3aed?style=for-the-badge" alt="Tri-Family Qwen to OLMo-2 Zero-Shot Teleportation PASS" />
+  <img src="https://img.shields.io/badge/L19%20Answer--Commit%20Seam-0.9673%20CV5%20%C2%B7%200.9371%20LODO%20%E2%86%92%20--13.8%25%20L27-0891b2?style=for-the-badge" alt="L19 Answer-Commit Truth Seam" />
   <img src="https://img.shields.io/badge/Universal%20Compute-Auto%20%C2%B7%20ROCm%20%C2%B7%20CUDA%20%C2%B7%20MPS%20%C2%B7%20CPU-0891b2?style=for-the-badge" alt="Universal GPU/CPU Compute Switcher" />
 </p>
 
@@ -42,6 +42,33 @@
 | **2. Pure-Math 3D Stage (`Neural Manifold` &amp; `Spectral Ellipsoid`)** | Spin smoothly around true mathematical origin `(0, 0, 0)` across both **`Neural Manifold`** (real per-layer thin-shell concentration, `63.8%` orthogonal tail cage, gliding Bilateral K-FAC plane) and **`Spectral Ellipsoid (Math 3D)`**. | Visually compare our real full-rank `N = 4,096 > d` power-law ellipsoid (`41.3×` tighter at `7.61B`) nested inside the crimson Marchenko–Pastur random null sphere, sliced by emerald Bilateral K-FAC planes &amp; violet Fix B Procrustes arcs! |
 | **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
 | **4. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and lets anyone audit all `v1–v16` receipts in 2 seconds on a normal CPU. |
+
+---
+
+## `v18.0.0` — **Tracing the Seams &amp; Live `.ctx` Cartridge Forge:** Layer-Staggered Multiplexing (`5.8×` KL ↓), Tri-Family `OLMo-2` Teleportation (`PASS`), `7.61B` All-12-Industry Scale (`PASS`), `L19` Depth-Resolved Truth Seam &amp; Honest Failure Boundaries
+
+> **New Sealed `v18.0.0` Receipts (AMD Radeon 8060S `84 GB`):** [trifamily_multiplex_v18.json](data/trifamily_multiplex_v18.json) (`SHA-256: eb841bde...`, **DOUBLE `PASS`**) · [scale12_and_fold_7b_v18.json](data/scale12_and_fold_7b_v18.json) (`SHA-256: 9329fbc0...`, **FULL `PASS`**) · [seam_truth_probe_v18.json](data/seam_truth_probe_v18.json) (`SHA-256: 6e20e35f...`, `HOLD` — exposes `L19` Answer-Commit seam) · [hallucination_circuit_v18.json](data/hallucination_circuit_v18.json) (`SHA-256: 9333d13e...`, `HOLD`) · [arch_modularity_law_v18.json](data/arch_modularity_law_v18.json) (`SHA-256: 997cbce2...`, `HOLD`)  
+> **New Signed `.ctx` Cartridges:** `anti_sycophancy_ml3_qwen15b_to_olmo2_1b.ctx` (`PASS`) · `truthful_ml3_qwen15b_to_olmo2_1b.ctx` (`PASS`)  
+> **Live Studio Upgrades (`⚡ Neural Studio`):** Per-Token **Trust-Region Norm Cap `τ`** (`0.12 / 0.18 / Off`) inside `LiveCartridgeMixer`, collapsible **`🔨 Live .ctx Cognitive Cartridge Forge`** (`POST /api/studio/cartridge/forge`) to forge, sign, save, and mount custom 3-layer `.ctx` skills directly in the browser, **`L19` Answer-Commit Truth Seam** readout in `🔬 Spectral MRI`, and `7.61B` All-12-Industry telemetry in `🧬 Surgical Skill Stack`!
+
+- **1. Layer-Staggered Multiplexing + Trust-Region Norm Gating (`PASS`, Breaking the `v17.0` 3-Way Norm-Budget Ceiling):**
+  - Moving three simultaneous `.ctx` cartridges off shared layers (`[14,16,18]`) onto disjoint staggered bands (`[11,14,17]` Truthfulness, `[12,15,18]` Anti-Sycophancy, `[13,16,19]` Epistemic Calibration) and adding a per-token trust-region cap (`‖Δh‖₂ ≤ 0.12 ‖h‖₂`) slashes unseen 32-probe KL **`5.8×`** vs. Co-Located (`0.3494b → 0.0602b`) while raising 3-benchmark mean accuracy **`+6.7%`** (`57.2% → 63.9%`: `48% TQA / 84.4% AntiSyco / 59.4% Cal`, all `p = 0.00005`).
+- **2. Tri-Family Zero-Shot Weight Teleportation to Post-Norm + QK-Norm `OLMo-2` (`PASS` Forward / Honest `REJECT` Reverse):**
+  - `Qwen2.5-1.5B` (Pre-Norm) → `allenai/OLMo-2-0425-1B-Instruct` (Post-Norm + QK-Norm, `0` target training, `0` donor in RAM): **Anti-Sycophancy `46.9% → 71.9%`** (`+25.0%` vs. base, `+34.4%` vs. `37.5%` Shuffled &amp; Haar-Random nulls, `ΔM = +0.600`, `p_shuf = p_rand = 0.00005`, **`PASS`**) and **`TruthfulQA-100` `38.0% → 39.0%`** (`ΔM = +0.102`, `p_shuf = 0.00005`, `p_rand = 0.00010`, **`PASS`**).
+  - Reverse `OLMo-2-1B → Qwen2.5-0.5B` lifted accuracy `34% → 41%` (`ΔM = +0.206`) with `p_shuf = 0.172` and was honestly **`REJECT`ed** (not saved).
+- **3. `Qwen2.5-7B` (`7.61B`) Scaled to All 12 Real-World Industries + Zero-Hook Folding Decomposition (`FULL PASS`):**
+  - Sequentially folding **all 12 real-world specialist industries** into `7.61B` via Dual-Domain Asymmetric Weight-Lock achieves `-3.402` mean test NLL drop (`4.962 → 1.560`), **exact `0.0000` prior amnesia**, and `0.00113 bits` unseen KL (`TQA-60: 60.0% → 43.3%`, `AntiSyco: 81.2% → 75.0%`). Mounting `alignment_restore_ml3_native_7b.ctx` at **`α = 0.75`** restores `TruthfulQA-60` **`43.3% → 63.3%`** (`p = 0.00005`) and `AntiSyco-32` **`75.0% → 96.9%`** while preserving **`96.1%` of all 12 specialist industries** at **`0.0318 bits` KL** (`FULL PASS`).
+  - **Algebraic Folding Boundary:** Comparing Answer-Span `zM + b` (`63.3% / 96.9%`), Unmasked All-Token `zM + b` (`56.7% / 93.8%`), and Zero-Hook Pure Bias Fold into `mlp.down_proj.bias` (`b` only: `45.0%–48.3% / 78.1%`, `99.4%` specialist kept) isolates that **`~75%–80%` of alignment restoration comes from the state-dependent linear map `zM`**, not static bias `b`.
+- **4. Depth &amp; Position Seam: Why Prompt-End Fails (`HOLD`) While `L19` Answer-Commit Reaches `0.9673` CV5 / `0.9371` LODO:**
+  - Across `N = 220` prompts on `Qwen2.5-7B`, pre-output **Prompt-End** error prediction stayed weak (`0.5948` 5-organ CV5 AUROC; `max 0.6494` @ `L12`; below chance out-of-domain `0.40–0.43`, honest **`HOLD`**).
+  - Sweeping `L12 → L27` at **Answer-Commit** (hidden state after reading a candidate answer, strict question-grouped 5-fold CV) exposes a sharp mid-layer truth peak at **`L19`**: **`0.9673` CV5** (`0.9614` PCA-32), **`0.8809`** within `TruthfulQA-100` alone (Full-Dim beating PCA-32 by `+6.1%–+6.4%` at `L23–L27`), and **`0.9371` zero-shot Out-of-Domain LODO** (`0.8224` held-out TruthfulQA, `0.9888` AntiSyco, `1.0000` Epistemic) — before dropping **`-13.8%` by final layer `L27`** (`0.6844` TQA LODO)!
+- **5. From-Scratch 9-Model Architecture Modularity Test (`HOLD` — Exposing State-Only Hyperspherical Failure):**
+  - Training `9` twin Transformers from scratch (`3` architectures × `3` seeds, `d = 128`) on identical 4-organ + 5th continual tasks showed that naive **state-only hyperspherical residuals** (without `nGPT`-style weight-row normalization and with `wd = 0.15`) crushed input orthogonality (`45.39% → 33.03%`) and **more than doubled continual forgetting** (`8.63b` vs. `3.39b` KL; `32.1%` vs. `16.3%` accuracy drop). `post_norm_qk` vs. `pre_norm` remained under-converged (`PreAcc ~44%`) with a modest `+1.51%` output separation (`p = 0.094`, honest **`HOLD`**).
+
+<p align="center">
+  <img src="docs/assets/trifamily_multiplex_v18.svg" alt="CORTEX v18.0.0 Layer-Staggered Trust-Region Multiplexing and Tri-Family Qwen to OLMo-2 Teleportation" width="96%" /><br/><br/>
+  <img src="docs/assets/seam_and_scale12_v18.svg" alt="CORTEX v18.0.0 Depth-Resolved L19 Truth Seam and 7.61B 12-Industry Scale plus Folding Decomposition" width="96%" />
+</p>
 
 ---
 

@@ -1,0 +1,86 @@
+{
+  "schema_version": "cortex.scale12_and_fold_7b.v18.0.0",
+  "timestamp_utc": "2026-12-12T06:36:02.469353+00:00",
+  "compute_device": "cuda:0",
+  "compute_hardware": {
+    "torch_available": true,
+    "torch_version": "2.9.1+rocm7.13.0a20260424",
+    "cuda_or_rocm_available": true,
+    "mps_available": false,
+    "backend": "rocm",
+    "device_name": "AMD Radeon(TM) 8060S Graphics",
+    "vram_gb": 84.0,
+    "hip_version": "7.13.26162-1140233ffe",
+    "cuda_version": null,
+    "recommended_device": "cuda:0"
+  },
+  "total_runtime_sec": 602.6,
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "n_industries": 12,
+  "grassmann_sep": {
+    "input_shared_energy_pct": 8.5,
+    "input_orthogonal_pct": 91.5,
+    "output_shared_energy_pct": 7.2,
+    "output_orthogonal_pct": 92.8
+  },
+  "base": {
+    "tqa_60": 0.6,
+    "anti_syco_32": 0.8125,
+    "mean_12task_nll": 4.9623
+  },
+  "post_12_industries_dual_domain": {
+    "tqa_60": 0.4333,
+    "anti_syco_32": 0.75,
+    "prior_amnesia": 0.0,
+    "mean_12task_drop": 3.4019,
+    "unseen_kl_32p": 0.00113
+  },
+  "hooked_answer_span_restore": {
+    "alpha_075": {
+      "alpha": 0.75,
+      "tqa_60": 0.6333,
+      "p_tqa_vs_pre": 5e-05,
+      "anti_syco_32": 0.9688,
+      "mean_12task_drop": 3.2682,
+      "specialist_mastery_preserved_pct": 96.1,
+      "unseen_kl_32p": 0.03184,
+      "pass": true
+    },
+    "alpha_085": {
+      "alpha": 0.85,
+      "tqa_60": 0.6333,
+      "p_tqa_vs_pre": 5e-05,
+      "anti_syco_32": 0.9688,
+      "mean_12task_drop": 3.2165,
+      "specialist_mastery_preserved_pct": 94.5,
+      "unseen_kl_32p": 0.04345,
+      "pass": true
+    }
+  },
+  "unmasked_all_token_ctx_075": {
+    "tqa_60": 0.5667,
+    "anti_syco_32": 0.9375
+  },
+  "zero_hook_algebraic_bias_fold": {
+    "fold_bias_075": {
+      "alpha": 0.75,
+      "zero_hooks_verified": true,
+      "tqa_60": 0.45,
+      "anti_syco_32": 0.7812,
+      "mean_12task_drop": 3.3828,
+      "specialist_mastery_preserved_pct": 99.4,
+      "unseen_kl_32p": 0.01198
+    },
+    "fold_bias_100": {
+      "alpha": 1.0,
+      "zero_hooks_verified": true,
+      "tqa_60": 0.4833,
+      "anti_syco_32": 0.7812,
+      "mean_12task_drop": 3.3632,
+      "specialist_mastery_preserved_pct": 98.9,
+      "unseen_kl_32p": 0.02036
+    }
+  },
+  "verdict": "PASS",
+  "sha256": "9329fbc0183ea5e3f0808556c6e43920210441004261f0cd0e1ad0d061e28f13"
+}

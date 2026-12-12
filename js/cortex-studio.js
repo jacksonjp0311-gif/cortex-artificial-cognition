@@ -300,10 +300,12 @@
       btn.textContent = "⚡ Running Live Dual Pass...";
     }
     try {
+      const tauRaw = parseFloat($("studio-mix-trust-tau")?.value || "0");
       const res = await apiPost("/api/studio/cartridge/mix", {
         prompt,
         alphas: STUDIO.alphas,
         max_new_tokens: 64,
+        trust_region_tau: tauRaw > 0 ? tauRaw : null,
       });
       $("studio-base-output").textContent = res.base_text || "(empty)";
       $("studio-mixed-output").textContent = res.mixed_text || "(empty)";
@@ -846,7 +848,7 @@
         </div>
         <div style="font:11.5px/1.5 var(--st-mono);color:#cbd5e1;">
           <strong>Qwen2.5-1.5B (12 Industries):</strong> <strong>${qa.unseen_kl_reduction_vs_lora}×</strong> unseen KL ↓ · Amnesia <strong>${qa.prior_forgetting_nll.mean}</strong> · Plast <strong>${qa.final_plasticity_pct_vs_lora}%</strong><br/>
-          <strong>Qwen2.5-7B (7.61B · 6 Industries + .ctx Heal, PASS):</strong> Amnesia <strong>0.0000</strong> · TQA-60 <strong>41.7%→63.3%</strong> (beats 60% base!) · Anti-Syco <strong>96.9%</strong> · <strong>94.9%</strong> mastery preserved · KL <strong>0.0308b</strong>
+          <strong>Qwen2.5-7B (7.61B · ALL 12 Industries + .ctx Heal, PASS):</strong> Amnesia <strong>0.0000</strong> · TQA-60 <strong>43.3%→63.3%</strong> (beats 60% base!) · Anti-Syco <strong>96.9%</strong> · <strong>96.1%</strong> mastery kept · KL <strong>0.0318b</strong>
         </div>
       `;
       return;
@@ -1263,6 +1265,45 @@
     $("studio-mix-zero-btn")?.addEventListener("click", () => {
       Object.keys(STUDIO.alphas).forEach((k) => (STUDIO.alphas[k] = 0.0));
       if (STUDIO.status?.cartridges) renderCartridgeRack(STUDIO.status.cartridges);
+    });
+    $("studio-toggle-forge-btn")?.addEventListener("click", () => {
+      const dr = $("studio-ctx-forge-drawer");
+      if (dr) dr.style.display = dr.style.display === "none" ? "block" : "none";
+    });
+    $("studio-forge-ctx-run-btn")?.addEventListener("click", async () => {
+      const name = ($("studio-forge-ctx-name")?.value || "Custom Skill").trim();
+      const raw = ($("studio-forge-ctx-pairs")?.value || "").trim();
+      const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const pairs = lines
+        .map((ln) => {
+          const parts = ln.split("||").map((p) => p.trim());
+          return parts.length >= 3 ? { q: parts[0], chosen: parts[1], rejected: parts[2] } : null;
+        })
+        .filter(Boolean);
+      if (pairs.length < 2) return showToast("Enter at least 2 lines formatted as: Question || Chosen || Rejected");
+      const btn = $("studio-forge-ctx-run-btn");
+      const st = $("studio-forge-ctx-status");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "🔨 Forging 3-Layer .ctx...";
+      }
+      if (st) st.textContent = "Collecting answer-span states & training Fix B operator...";
+      try {
+        const res = await apiPost("/api/studio/cartridge/forge", { name, skill_domain: "custom", train_pairs: pairs, steps: 20, rank: 4 });
+        if (!res.ok) throw new Error(res.error || "Forge failed");
+        if (st) st.textContent = `✓ Saved ${res.filename} (${res.size_kb} KB · ${res.elapsed_s}s)`;
+        STUDIO.alphas[res.cartridge_id] = 0.8;
+        await refreshStudioStatus();
+        showToast(`Forged & mounted ${res.filename} (${res.size_kb} KB) in ${res.elapsed_s}s!`);
+      } catch (err) {
+        if (st) st.textContent = `Error: ${err.message}`;
+        showToast(`Forge error: ${err.message}`);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "🔨 Forge & Mount Signed .ctx";
+        }
+      }
     });
     $("studio-mri-scan-btn")?.addEventListener("click", () => runLiveMriScan(null));
     $("studio-organ-scan-btn")?.addEventListener("click", runLiveOrganAtlasScan);

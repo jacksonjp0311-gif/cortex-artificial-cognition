@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "17.0.0"
-description = "CORTEX v17.0.0 — Open Glass-Box AI Engineering Studio: 5x5 Functional Organ Grassmann Atlas, 3-Way .ctx Skill Algebra, Dual-Domain Bilateral K-FAC Continual Learning, Closed-Loop Alignment Restoration, and Genesis Birth-of-Geometry Lab."
+version = "18.0.0"
+description = "CORTEX v18.0.0 — Open Glass-Box AI Engineering Studio: Live .ctx Cartridge Forge, Layer-Staggered Trust-Region Multiplexing, Tri-Family Teleport (Qwen/Llama/OLMo-2), 7.61B 12-Industry Closed-Loop Restoration, and L19 Answer-Commit Truth Probing."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
