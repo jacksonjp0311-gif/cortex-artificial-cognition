@@ -848,7 +848,7 @@
         </div>
         <div style="font:11.5px/1.5 var(--st-mono);color:#cbd5e1;">
           <strong>Qwen2.5-1.5B (12 Industries):</strong> <strong>${qa.unseen_kl_reduction_vs_lora}×</strong> unseen KL ↓ · Amnesia <strong>${qa.prior_forgetting_nll.mean}</strong> · Plast <strong>${qa.final_plasticity_pct_vs_lora}%</strong><br/>
-          <strong>Qwen2.5-7B (7.61B · ALL 12 Industries + Zero-Hook zM+b Fold, PASS):</strong> <strong>0 Hooks</strong> · TQA-60 <strong>43.3%→60.0%</strong> (p_holm=0.00025) · Anti-Syco <strong>100.0%</strong> · <strong>99.9%</strong> kept · KL <strong>0.00425b</strong> (7.5× cleaner than hooked .ctx!)
+          <strong>Qwen2.5-7B / 1.5B / Llama-1.7B (ALL 12 Industries + Frozen Zero-Hook zM+b Fold, PASS):</strong> <strong>0 Hooks · 0 Tuning</strong> · 7.61B <strong>60% TQA / 100% Syco / 99.9% kept / 0.0043b KL</strong> · Llama-1.7B <strong>70% TQA / 96.9% Syco / 90.8% kept / 11.8× lower KL</strong> vs Hooked .ctx!
         </div>
       `;
       return;

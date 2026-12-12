@@ -4,18 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX Studio v19.0.0 — Glass-Box AI Creator, Zero-Hook .ctx Baking &amp; L19 Self-Verifier</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=19.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=19.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=19.0.0" />
-  <link rel="stylesheet" href="css/cortex-studio.css?v=19.0.0" />
+  <title>CORTEX Studio v20.0.0 — Glass-Box AI Creator, 35B MoE Scale Proof &amp; Cross-Family Zero-Hook Baking</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=20.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=20.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=20.0.0" />
+  <link rel="stylesheet" href="css/cortex-studio.css?v=20.0.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v19.0 STUDIO</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v20.0 STUDIO</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -910,7 +910,7 @@
               Snap in self-contained (&lt;0.8 MB) verified skill cartridges teleported across models. Slide <strong>+α</strong> to amplify, <strong>−α</strong> to cleanly subtract, or stack 3 orthogonal skills simultaneously—zero retraining!
             </p>
             <div id="studio-stack-proof-banner" style="padding:7px 10px;border-radius:7px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.24);margin-bottom:8px;font:10.5px/1.4 var(--st-mono);color:#a7f3d0;">
-              ⚡ v19.0 Zero-Hook Bake (PASS): <strong>TQA 60% · AntiSyco 100% · 99.9% 12-Ind Kept · KL 0.00425b</strong> (0 hooks, p_holm=0.00025) · Frozen 0.5B cuts KL <strong>2.04×</strong> &amp; nonlinear non-additivity <strong>2.01×</strong>!
+              ⚡ v20.0 Frozen Zero-Hook Bake (DOUBLE PASS · 0 Tuning): <strong>Qwen2-1.5B 99.3% kept (KL 0.015b)</strong> &amp; <strong>Llama-1.7B TQA 38%→70% · 90.8% kept · 11.8× lower KL</strong> vs Hooked .ctx (p_holm≤0.001)!
             </div>
             <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;padding:5px 8px;border-radius:7px;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.2);font:10.5px/1.2 var(--st-mono);color:#bae6fd;flex-wrap:wrap;">
               <span style="white-space:nowrap;">🛡 TRUST CAP τ</span>
@@ -1045,7 +1045,7 @@ Do humans only use 10% of their brains? || No, neuroimaging shows humans use vir
               </div>
             </div>
             <div style="margin-top:10px;padding:8px 11px;border-radius:8px;background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.25);font:10.5px/1.45 var(--st-mono);color:#e9d5ff;">
-              🔍 <strong>v19.0 L19 OOD Self-Verifier &amp; L27.mlp Bottleneck (Qwen2.5-7B):</strong> With <strong>0 TruthfulQA training examples</strong>, an OOD <strong>L19</strong> probe hits <strong>87.0%</strong> vs. <strong>61.0%</strong> native L27 output log-prob (<strong>+26.0%</strong>, p_holm=0.00055; Hybrid <strong>82.0% +22/−1</strong>), while <strong>L27.mlp alone</strong> causes −6.93% (half) of the L18→L27 truth decay! True <strong>nGPT</strong> (coupled weight-row norm) cuts continual KL forgetting <strong>2.20×</strong> vs. Pre-Norm (p=0.00168).
+              🔍 <strong>v20.0 35B MoE Scale Proof (Qwen4-35B-A3B · 40L · 8,192d · PASS):</strong> 4×4 Organ Orth <strong>91.88%</strong> (+14.37% over split-half) · Frozen 67.5% Depth (<strong>L27</strong>): OOD TQA <strong>85.4%</strong> (L24 Peak <strong>89.6%</strong> · <strong>100%</strong> AntiSyco/Epi) · Zero-Shot Verbal→<strong>GSM8K</strong> Math Errors: <strong>75.0%</strong> @ L27 → <strong>87.5%</strong> @ L39 (Channel <strong>C1=77.5%</strong> vs <strong>C2=50.0%</strong>, all p_holm=0.0002) · 7.61B ZS Verbal→GSM8K = <strong>93.3%</strong>!
             </div>
           </div>
         </div>
@@ -1181,6 +1181,9 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
             </div>
             <label style="font:10px/1 var(--st-mono);color:var(--st-dim);">OPTIONAL CUSTOM CORPUS (FOR MINI GPT MODE)</label>
             <textarea class="studio-textarea" id="gen-corpus" rows="3" placeholder="Paste any custom text, code, or rules to train a mini GPT from pure random weights..."></textarea>
+            <div style="margin-top:8px;padding:7px 10px;border-radius:7px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.24);font:10.5px/1.4 var(--st-mono);color:#a7f3d0;">
+              ⚡ <strong>v20.0 True nGPT × Bilateral K-FAC Synergy (12 Twins):</strong> Coupled weight-row norm (True nGPT) cuts unconstrained forgetting <strong>3.99×</strong> (p_holm=0.028) &amp; hits <strong>10.85×</strong> lower KL with Bilateral K-FAC (<strong>0.987b</strong> vs <strong>4.384b</strong> Pre-Norm+K-FAC, p_holm=0.031, <strong>2.1×</strong> higher plasticity)!
+            </div>
             <button class="studio-btn primary" id="studio-genesis-run-btn" type="button" style="width:100%;justify-content:center;margin-top:10px;">🌱 Create &amp; Train Brand-New AI From Scratch</button>
           </div>
 
@@ -1672,8 +1675,8 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-math3d.js?v=19.0.0"></script>
-  <script src="js/cortex-ac.js?v=19.0.0"></script>
-  <script src="js/cortex-studio.js?v=19.0.0"></script>
+  <script src="js/cortex-math3d.js?v=20.0.0"></script>
+  <script src="js/cortex-ac.js?v=20.0.0"></script>
+  <script src="js/cortex-studio.js?v=20.0.0"></script>
 </body>
 </html>

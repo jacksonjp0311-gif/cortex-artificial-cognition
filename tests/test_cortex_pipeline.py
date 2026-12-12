@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "19.0.0")
+        self.assertEqual(health["version"], "20.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         v15_7b = self._get_json("/api/v15/scaling_7b")
@@ -160,7 +160,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "19.0.0")
+        self.assertEqual(studio_st["version"], "20.0.0")
         self.assertIn("cartridges", studio_st)
         self.assertIn("model_catalog", studio_st)
         self.assertTrue(any("OLMo-2" in m["id"] for m in studio_st["model_catalog"]))
@@ -218,6 +218,21 @@ class TestCortexLocalServer(unittest.TestCase):
         v19_fr = self._get_json("/api/v19/frozen_replication_crosstalk")
         self.assertTrue(v19_fr["frozen_hyperparameters"]["zero_retuning_verified"])
         self.assertGreaterEqual(v19_fr["kl_reduction_factor"], 2.0)
+
+        v20_s1 = self._get_json("/api/v20/l27_neuron_surgery")
+        self.assertEqual(v20_s1["part_1c_verdict"], "PASS")
+        self.assertGreaterEqual(v20_s1["part_1c_gsm8k_step_probe"]["zero_shot_verbal_to_math"]["l19_pair_acc"], 0.90)
+        v20_s2 = self._get_json("/api/v20/frozen_zerohook_crossfamily")
+        self.assertEqual(v20_s2["verdict"], "PASS")
+        self.assertTrue(v20_s2["frozen_hyperparameters"]["zero_retuning_verified"])
+        self.assertTrue(v20_s2["models"]["smollm2_17b_llama"]["frozen_arms"]["nullspace_0hook_frozen"]["pass"])
+        v20_s3 = self._get_json("/api/v20/converged_ngpt_kfac")
+        self.assertEqual(sum(len(v) for v in v20_s3["runs"].values()), 12)
+        self.assertLess(v20_s3["summary_by_arch"]["true_ngpt"]["kfac_kl_forgetting"]["mean"], 1.5)
+        v20_s4 = self._get_json("/api/v20/qwen4_35b_scale")
+        self.assertEqual(v20_s4["verdict"], "PASS")
+        self.assertEqual(v20_s4["n_verified_npy_tensors"], 3040)
+        self.assertGreaterEqual(v20_s4["organ_atlas_l27"]["mean_offdiag_orth_pct"], 90.0)
 
         from cortex_lab.crucible import evaluate_causal_independence, holm_bonferroni_adjust
         hb = holm_bonferroni_adjust({"a": 0.0005, "b": 0.02, "c": 0.4})

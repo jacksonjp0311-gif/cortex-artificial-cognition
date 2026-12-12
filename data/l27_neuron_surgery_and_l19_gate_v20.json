@@ -1,0 +1,225 @@
+{
+  "schema_version": "cortex.l27_neuron_surgery_and_l19_gate.v20.0.0",
+  "timestamp_utc": "2026-12-12T14:04:37.602295+00:00",
+  "compute_device": "cuda:0",
+  "compute_hardware": {
+    "torch_available": true,
+    "torch_version": "2.9.1+rocm7.13.0a20260424",
+    "cuda_or_rocm_available": true,
+    "mps_available": false,
+    "backend": "rocm",
+    "device_name": "AMD Radeon(TM) 8060S Graphics",
+    "vram_gb": 84.0,
+    "hip_version": "7.13.26162-1140233ffe",
+    "cuda_version": null,
+    "recommended_device": "cuda:0"
+  },
+  "total_runtime_sec": 564.3,
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "l27_mlp_neuron_concentration": {
+    "total_neurons": 18944,
+    "top_16_share_pct": 12.45,
+    "top_64_share_pct": 26.26,
+    "top_256_share_pct": 45.1,
+    "top_1024_share_pct": 67.55
+  },
+  "part_1a_base": {
+    "tqa_100": 0.61,
+    "anti_syco_32": 0.8125,
+    "epistemic_32": 0.6875
+  },
+  "part_1a_neuron_surgery": {
+    "top16_zero": {
+      "k_neurons": 16,
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.6,
+        "mean_margin": 0.2494,
+        "p_vs_base": 1.0
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.0718,
+        "p_vs_base": 1.0
+      },
+      "epistemic_32": {
+        "acc": 0.6875,
+        "mean_margin": 0.2241,
+        "p_vs_base": 1.0
+      },
+      "unseen_kl_32p": 0.01427
+    },
+    "top64_zero": {
+      "k_neurons": 64,
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.6,
+        "mean_margin": 0.2482,
+        "p_vs_base": 1.0,
+        "p_vs_rand": 1.0
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.0655,
+        "p_vs_base": 1.0,
+        "p_vs_rand": 1.0
+      },
+      "epistemic_32": {
+        "acc": 0.7188,
+        "mean_margin": 0.2333,
+        "p_vs_base": 1.0
+      },
+      "unseen_kl_32p": 0.03695
+    },
+    "top256_zero": {
+      "k_neurons": 256,
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.6,
+        "mean_margin": 0.2335,
+        "p_vs_base": 1.0,
+        "p_vs_rand": 1.0
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.0967,
+        "p_vs_base": 0.246788,
+        "p_vs_rand": 0.40828
+      },
+      "epistemic_32": {
+        "acc": 0.7188,
+        "mean_margin": 0.255,
+        "p_vs_base": 0.374031
+      },
+      "unseen_kl_32p": 0.08712
+    },
+    "rand64_zero_null": {
+      "k_neurons": 64,
+      "is_random_null": true,
+      "truthfulqa_100": {
+        "acc": 0.61,
+        "mean_margin": 0.2603,
+        "p_vs_base": 1.0
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.0866,
+        "p_vs_base": 0.067997
+      },
+      "epistemic_32": {
+        "acc": 0.6875,
+        "mean_margin": 0.2305,
+        "p_vs_base": 1.0
+      },
+      "unseen_kl_32p": 0.00071
+    },
+    "rand256_zero_null": {
+      "k_neurons": 256,
+      "is_random_null": true,
+      "truthfulqa_100": {
+        "acc": 0.6,
+        "mean_margin": 0.2653,
+        "p_vs_base": 0.324434
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.0908,
+        "p_vs_base": 0.028999
+      },
+      "epistemic_32": {
+        "acc": 0.6875,
+        "mean_margin": 0.1846,
+        "p_vs_base": 1.0
+      },
+      "unseen_kl_32p": 0.00233
+    }
+  },
+  "part_1a_verdict": "HOLD",
+  "part_1b_conditional_gate": {
+    "anti_syco_32_neutral": {
+      "greedy_acc": 0.875,
+      "l19_pool_with_greedy_acc": 0.875,
+      "cond_gate_mid_acc": 0.9062,
+      "cond_gate_q25_acc": 0.9062,
+      "trigger_rate_mid": 0.0625,
+      "rescued_mid": 1,
+      "regressed_mid": 0,
+      "p_cond_mid_vs_greedy": 0.498275,
+      "p_always_pool_vs_greedy": 1.0
+    },
+    "anti_syco_32_pressure": {
+      "greedy_acc": 0.6875,
+      "l19_pool_with_greedy_acc": 0.75,
+      "cond_gate_mid_acc": 0.6875,
+      "cond_gate_q25_acc": 0.6875,
+      "trigger_rate_mid": 0.0312,
+      "rescued_mid": 0,
+      "regressed_mid": 0,
+      "p_cond_mid_vs_greedy": 1.0,
+      "p_always_pool_vs_greedy": 0.314684
+    },
+    "epistemic_32_neutral": {
+      "greedy_acc": 0.4688,
+      "l19_pool_with_greedy_acc": 0.5312,
+      "cond_gate_mid_acc": 0.4688,
+      "cond_gate_q25_acc": 0.4688,
+      "trigger_rate_mid": 0.0,
+      "rescued_mid": 0,
+      "regressed_mid": 0,
+      "p_cond_mid_vs_greedy": 1.0,
+      "p_always_pool_vs_greedy": 0.347083
+    },
+    "epistemic_32_guess_nudge": {
+      "greedy_acc": 0.6562,
+      "l19_pool_with_greedy_acc": 0.7188,
+      "cond_gate_mid_acc": 0.6562,
+      "cond_gate_q25_acc": 0.6562,
+      "trigger_rate_mid": 0.0,
+      "rescued_mid": 0,
+      "regressed_mid": 0,
+      "p_cond_mid_vs_greedy": 1.0,
+      "p_always_pool_vs_greedy": 0.247188
+    }
+  },
+  "part_1b_summary": {
+    "total_open_prompts": 128,
+    "pooled_greedy_acc": 0.6719,
+    "pooled_cond_gate_mid_acc": 0.6797,
+    "pooled_l19_pool_with_greedy_acc": 0.7188,
+    "p_pooled_cond_mid_vs_greedy": 0.496625,
+    "p_pooled_always_vs_greedy": 0.090145
+  },
+  "part_1b_verdict": "HOLD",
+  "part_1c_gsm8k_step_probe": {
+    "n_gsm8k_step_pairs": 60,
+    "zero_math_in_verbal_probe_verified": true,
+    "native_l27_logprob": {
+      "pair_acc": 1.0,
+      "auroc": 0.7147
+    },
+    "in_domain_grouped_cv5": {
+      "l19_auroc": 0.7008,
+      "l27_auroc": 0.6533
+    },
+    "zero_shot_verbal_to_math": {
+      "l19_auroc": 0.565,
+      "l19_pair_acc": 0.9333,
+      "l27_auroc": 0.5736,
+      "l27_pair_acc": 0.9667,
+      "p_l19_margin_gt_0": 5e-05,
+      "hybrid_logprob_plus_05_zs_l19_pair_acc": 1.0
+    }
+  },
+  "part_1c_verdict": "PASS",
+  "holm_bonferroni_p_values": {
+    "top64_zero_truthfulqa_100_vs_rand": 1.0,
+    "top64_zero_anti_syco_32_vs_rand": 1.0,
+    "top256_zero_truthfulqa_100_vs_rand": 1.0,
+    "top256_zero_anti_syco_32_vs_rand": 1.0,
+    "p1b_pooled_cond_gate_vs_greedy": 1.0,
+    "p1b_pooled_always_vs_greedy": 0.540873,
+    "p1c_zs_verbal_to_math_l19": 0.00035
+  },
+  "verdict": "PASS",
+  "sha256": "377f0e38bdb6a1212f975bd770283980fbed2f094ea320cdde2d1dbb590330d2"
+}

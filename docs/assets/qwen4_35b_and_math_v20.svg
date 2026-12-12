@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 465" width="1080" height="465" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
+<rect x="0" y="0" width="1080" height="465" fill="#ffffff"/>
+<text x="26" y="30" font-size="15.5" font-weight="700" fill="#0f172a">Figure 14. 35B Hybrid MoE Scale Proof (Qwen4-35B-A3B · 40L · 8,192d) &amp; Zero-Shot Verbal→GSM8K Math Transfer</text>
+<text x="26" y="48" font-size="11.5" fill="#475569">Sealed Receipts: qwen4_35b_scale_probe_v20.json (SHA bd708a66, PASS, 3,040 .npy) · l27_neuron_surgery_and_l19_gate_v20.json (SHA 377f0e38)</text>
+<line x1="26" y1="58" x2="1054" y2="58" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="82" font-size="13" font-weight="700" fill="#1e293b">A. Qwen4-35B-A3B (35B MoE): L00→L39 OOD Truth &amp; ZS Math</text>
+<rect x="64" y="102" width="468" height="220" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="64" y1="322.0" x2="532" y2="322.0" stroke="#e2e8f0" stroke-dasharray="2,3"/>
+<text x="57" y="326.0" text-anchor="end" font-size="10" fill="#475569">40%</text>
+<line x1="64" y1="286.5" x2="532" y2="286.5" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<text x="57" y="290.5" text-anchor="end" font-size="10" fill="#475569">50%</text>
+<line x1="64" y1="251.0" x2="532" y2="251.0" stroke="#e2e8f0" stroke-dasharray="2,3"/>
+<text x="57" y="255.0" text-anchor="end" font-size="10" fill="#475569">60%</text>
+<line x1="64" y1="215.5" x2="532" y2="215.5" stroke="#e2e8f0" stroke-dasharray="2,3"/>
+<text x="57" y="219.5" text-anchor="end" font-size="10" fill="#475569">70%</text>
+<line x1="64" y1="180.1" x2="532" y2="180.1" stroke="#e2e8f0" stroke-dasharray="2,3"/>
+<text x="57" y="184.1" text-anchor="end" font-size="10" fill="#475569">80%</text>
+<line x1="64" y1="144.6" x2="532" y2="144.6" stroke="#e2e8f0" stroke-dasharray="2,3"/>
+<text x="57" y="148.6" text-anchor="end" font-size="10" fill="#475569">90%</text>
+<line x1="64" y1="109.1" x2="532" y2="109.1" stroke="#e2e8f0" stroke-dasharray="2,3"/>
+<text x="57" y="113.1" text-anchor="end" font-size="10" fill="#475569">100%</text>
+<rect x="367.1" y="103" width="28" height="218" fill="#ecfdf5" stroke="#10b981" stroke-dasharray="3,2" stroke-width="1"/>
+<text x="381.1" y="115" text-anchor="middle" font-size="8.8" font-weight="700" fill="#047857">Frozen L27</text>
+<polyline points="82.0,250.3 192.8,146.6 259.2,123.6 303.5,121.0 347.8,117.5 381.1,121.1 414.3,123.0 447.5,124.4 480.8,126.2 514.0,127.3" fill="none" stroke="#059669" stroke-width="2.4"/>
+<circle cx="82.0" cy="250.3" r="3.4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="192.8" cy="146.6" r="3.4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="259.2" cy="123.6" r="3.4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="303.5" cy="121.0" r="3.4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="347.8" cy="117.5" r="3.4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="381.1" cy="121.1" r="3.4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="414.3" cy="123.0" r="3.4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="447.5" cy="124.4" r="3.4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="480.8" cy="126.2" r="3.4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="514.0" cy="127.3" r="3.4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<polyline points="82.0,234.8 192.8,175.6 259.2,160.8 303.5,168.2 347.8,146.1 381.1,160.8 414.3,160.8 447.5,153.5 480.8,146.1 514.0,146.1" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="82.0" cy="234.8" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="192.8" cy="175.6" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="259.2" cy="160.8" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="303.5" cy="168.2" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="347.8" cy="146.1" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="381.1" cy="160.8" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="414.3" cy="160.8" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="447.5" cy="153.5" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="480.8" cy="146.1" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="514.0" cy="146.1" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<polyline points="82.0,268.8 192.8,304.3 259.2,180.1 303.5,188.9 347.8,215.5 381.1,197.8 414.3,188.9 447.5,180.1 480.8,162.3 514.0,153.5" fill="none" stroke="#d97706" stroke-width="2.2"/>
+<circle cx="82.0" cy="268.8" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="192.8" cy="304.3" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="259.2" cy="180.1" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="303.5" cy="188.9" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="347.8" cy="215.5" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="381.1" cy="197.8" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="414.3" cy="188.9" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="447.5" cy="180.1" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="480.8" cy="162.3" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="514.0" cy="153.5" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<text x="82.0" y="336" text-anchor="middle" font-size="9.2" fill="#475569">L00</text>
+<text x="192.8" y="336" text-anchor="middle" font-size="9.2" fill="#475569">L10</text>
+<text x="259.2" y="336" text-anchor="middle" font-size="9.2" fill="#475569">L16</text>
+<text x="303.5" y="336" text-anchor="middle" font-size="9.2" fill="#475569">L20</text>
+<text x="347.8" y="336" text-anchor="middle" font-size="9.2" fill="#475569">L24</text>
+<text x="381.1" y="336" text-anchor="middle" font-size="9.2" fill="#475569">L27</text>
+<text x="414.3" y="336" text-anchor="middle" font-size="9.2" fill="#475569">L30</text>
+<text x="447.5" y="336" text-anchor="middle" font-size="9.2" fill="#475569">L33</text>
+<text x="480.8" y="336" text-anchor="middle" font-size="9.2" fill="#475569">L36</text>
+<text x="514.0" y="336" text-anchor="middle" font-size="9.2" fill="#475569">L39</text>
+<text x="339.8" y="110.5" text-anchor="end" font-size="9.5" font-weight="700" fill="#047857">L24 Peak LODO 97.6%</text>
+<text x="508.0" y="138.1" text-anchor="end" font-size="9.5" font-weight="700" fill="#1d4ed8">TQA-48 89.6%</text>
+<line x1="514.0" y1="158.5" x2="510.0" y2="199.6" stroke="#d97706" stroke-width="1" stroke-dasharray="2,2"/>
+<text x="516.0" y="210.2" text-anchor="end" font-size="9.5" font-weight="700" fill="#b45309">ZS GSM8K 87.5%</text>
+<circle cx="66" cy="354" r="4" fill="#059669"/><text x="74" y="357.5" font-size="9.8" fill="#1e293b">Verbal LODO AUROC (0.976 peak)</text>
+<circle cx="242" cy="354" r="4" fill="#2563eb"/><text x="250" y="357.5" font-size="9.8" fill="#1e293b">OOD TQA-48 PairAcc</text>
+<circle cx="372" cy="354" r="4" fill="#d97706"/><text x="380" y="357.5" font-size="9.8" fill="#1e293b">ZS Verbal→GSM8K (0 math)</text>
+<text x="28" y="376" font-size="11.5" font-weight="700" fill="#1e293b">Qwen4-35B 4-Channel Specialization at Frozen L27 (4 × 2,048d):</text>
+<rect x="28" y="382" width="119" height="62" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="36" y="397" font-size="10.5" font-weight="700" fill="#2563eb">C0 (9.21× MP)</text>
+<text x="36" y="414" font-size="9.6" fill="#334155">OOD TQA: <tspan font-weight="700">87.5%</tspan></text>
+<text x="36" y="431" font-size="9.6" fill="#334155">ZS Math: <tspan font-weight="700" fill="#1e293b">60.0%</tspan></text>
+<rect x="155" y="382" width="119" height="62" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+<text x="163" y="397" font-size="10.5" font-weight="700" fill="#059669">C1 (11.13× MP)</text>
+<text x="163" y="414" font-size="9.6" fill="#334155">OOD TQA: <tspan font-weight="700">85.4%</tspan></text>
+<text x="163" y="431" font-size="9.6" fill="#334155">ZS Math: <tspan font-weight="700" fill="#047857">77.5%</tspan></text>
+<rect x="282" y="382" width="119" height="62" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+<text x="290" y="397" font-size="10.5" font-weight="700" fill="#94a3b8">C2 (5.07× MP)</text>
+<text x="290" y="414" font-size="9.6" fill="#334155">OOD TQA: <tspan font-weight="700">79.2%</tspan></text>
+<text x="290" y="431" font-size="9.6" fill="#334155">ZS Math: <tspan font-weight="700" fill="#dc2626">50.0%</tspan></text>
+<rect x="409" y="382" width="119" height="62" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="417" y="397" font-size="10.5" font-weight="700" fill="#7c3aed">C3 (18.23× MP)</text>
+<text x="417" y="414" font-size="9.6" fill="#334155">OOD TQA: <tspan font-weight="700">87.5%</tspan></text>
+<text x="417" y="431" font-size="9.6" fill="#334155">ZS Math: <tspan font-weight="700" fill="#1e293b">65.0%</tspan></text>
+<text x="562" y="82" font-size="13" font-weight="700" fill="#1e293b">B. Scale-Sharpening Functional Organ Law: 0.5B → 35B MoE</text>
+<rect x="562" y="102" width="492" height="182" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="749" y="132" text-anchor="end" font-size="10.2" font-weight="600" fill="#1e293b">Qwen2.5-0.5B (d=896)</text>
+<rect x="757" y="120" width="96.6" height="17" rx="3" fill="#64748b"/>
+<text x="859.6" y="132" font-size="9.8" font-weight="700" fill="#64748b">77.6%</text>
+<text x="749" y="165" text-anchor="end" font-size="10.2" font-weight="600" fill="#1e293b">Qwen2.5-1.5B (d=1536)</text>
+<rect x="757" y="153" width="112.7" height="17" rx="3" fill="#3b82f6"/>
+<text x="875.7" y="165" font-size="9.8" font-weight="700" fill="#3b82f6">82.2%</text>
+<text x="749" y="198" text-anchor="end" font-size="10.2" font-weight="600" fill="#1e293b">Qwen2.5-7B (7.61B · d=3584)</text>
+<rect x="757" y="186" width="133.0" height="17" rx="3" fill="#2563eb"/>
+<text x="896.0" y="198" font-size="9.8" font-weight="700" fill="#2563eb">88.0%</text>
+<text x="749" y="231" text-anchor="end" font-size="10.2" font-weight="600" fill="#1e293b">OLMo-2-1B (Post-Norm QK)</text>
+<rect x="757" y="219" width="133.7" height="17" rx="3" fill="#7c3aed"/>
+<text x="896.7" y="231" font-size="9.8" font-weight="700" fill="#7c3aed">88.2%</text>
+<text x="749" y="264" text-anchor="end" font-size="10.2" font-weight="700" fill="#1e293b">Qwen4-35B-A3B (35B MoE · 8,192d)</text>
+<rect x="757" y="252" width="146.6" height="17" rx="3" fill="#059669"/>
+<text x="909.6" y="264" font-size="9.8" font-weight="700" fill="#059669">91.88% (Δ+14.4%)</text>
+<rect x="562" y="304" width="492" height="140" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="576" y="326" font-size="12" font-weight="700" fill="#1e3a8a">Zero-Shot Verbal-Truth → GSM8K Math Transfer (0 Math Trained!)</text>
+<text x="576" y="347" font-size="10.5" fill="#1e293b">• <tspan font-weight="700">Qwen2.5-7B (7.61B, GSM8K-60):</tspan> L19 PairAcc = <tspan font-weight="700" fill="#047857">93.3%</tspan> (p=0.00005) · L27 = <tspan font-weight="700">96.7%</tspan></text>
+<text x="576" y="367" font-size="10.5" fill="#1e293b">• <tspan font-weight="700">Qwen4-35B-A3B (35B MoE, GSM8K-40):</tspan> Frozen L27 = <tspan font-weight="700" fill="#047857">75.0%</tspan> (p_holm=0.0002) → L39 = <tspan font-weight="700" fill="#047857">87.5%</tspan></text>
+<text x="576" y="388" font-size="10.5" fill="#1e293b">• <tspan font-weight="700">Within-Prompt Cancellation Law:</tspan> s(Q,A) = c(Q) + truth(Q,A) — pooled AUROC is 0.56–0.62</text>
+<text x="584" y="405" font-size="10.2" fill="#334155">due to prompt offset c(Q), while within-prompt comparison jumps to 75–93% (0 regressions in G+4!).</text>
+<text x="576" y="428" font-size="10" font-weight="700" fill="#b91c1c">Honest Bound: L27.mlp 18,944-neuron ablation failed (polysemantic: 37× KL vs random, 60% TQA).</text>
+</svg>

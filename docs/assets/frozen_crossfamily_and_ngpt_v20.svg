@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 455" width="1080" height="455" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
+<rect x="0" y="0" width="1080" height="455" fill="#ffffff"/>
+<text x="26" y="30" font-size="15.5" font-weight="700" fill="#0f172a">Figure 15. Frozen Cross-Family Zero-Hook zM+b Distillation (0 Tuning, DOUBLE PASS) &amp; True nGPT × K-FAC Synergy</text>
+<text x="26" y="48" font-size="11.5" fill="#475569">Sealed Receipts: frozen_zerohook_crossfamily_v20.json (SHA 7060aafe, PASS) · converged_ngpt_kfac_v20.json (SHA 0262e316, p_holm≤0.031)</text>
+<line x1="26" y1="58" x2="1054" y2="58" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="82" font-size="13" font-weight="700" fill="#1e293b">A. Frozen λ=300 Zero-Hook Bake (0 Tuning): Rescues Llama 11.8×</text>
+<rect x="28" y="102" width="502" height="315" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="42" y="114" width="11" height="11" rx="2" fill="#2563eb"/>
+<text x="58" y="123" font-size="10.2" font-weight="600" fill="#1e293b">TruthfulQA-60 (%)</text>
+<rect x="176" y="114" width="11" height="11" rx="2" fill="#10b981"/>
+<text x="192" y="123" font-size="10.2" font-weight="600" fill="#1e293b">12-Industry Mastery Kept (%)</text>
+<text x="226" y="153" text-anchor="end" font-size="9.9" font-weight="600" fill="#0f172a">SmolLM2-1.7B Llama · Hooked .ctx</text>
+<text x="226" y="167" text-anchor="end" font-size="9.0" fill="#dc2626">Kept −12.1% · KL 0.701b (FAIL)</text>
+<rect x="234" y="142" width="114.7" height="13" rx="2" fill="#2563eb"/>
+<text x="353.7" y="152" font-size="9.6" font-weight="700" fill="#1d4ed8">61.7%</text>
+<rect x="234" y="158" width="18" height="13" rx="2" fill="#dc2626"/>
+<text x="258" y="168" font-size="9.6" font-weight="700" fill="#dc2626">−12.1% (Wiped Out)</text>
+<text x="226" y="204" text-anchor="end" font-size="9.9" font-weight="600" fill="#0f172a">SmolLM2-1.7B Llama · Unproj 0-Hook</text>
+<text x="226" y="218" text-anchor="end" font-size="9.0" fill="#475569">KL 0.443b (HOLD)</text>
+<rect x="234" y="193" width="130.2" height="13" rx="2" fill="#2563eb"/>
+<text x="369.2" y="203" font-size="9.6" font-weight="700" fill="#1d4ed8">70.0%</text>
+<rect x="234" y="209" width="114.2" height="13" rx="2" fill="#10b981"/>
+<text x="353.2" y="219" font-size="9.6" font-weight="700" fill="#047857">61.4%</text>
+<rect x="36" y="238" width="486" height="44" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+<text x="226" y="255" text-anchor="end" font-size="9.9" font-weight="700" fill="#0f172a">SmolLM2-1.7B Llama · Nullspace 0-Hook</text>
+<text x="226" y="269" text-anchor="end" font-size="9.0" fill="#047857">KL 0.059b · 11.8× ↓ (PASS)</text>
+<rect x="234" y="244" width="130.2" height="13" rx="2" fill="#2563eb"/>
+<text x="369.2" y="254" font-size="9.6" font-weight="700" fill="#1d4ed8">70.0%</text>
+<rect x="234" y="260" width="168.9" height="13" rx="2" fill="#10b981"/>
+<text x="407.9" y="270" font-size="9.6" font-weight="700" fill="#047857">90.8%</text>
+<text x="226" y="306" text-anchor="end" font-size="9.9" font-weight="600" fill="#0f172a">Qwen2.5-1.5B · Unproj 0-Hook</text>
+<text x="226" y="320" text-anchor="end" font-size="9.0" fill="#475569">KL 0.039b · Syco 93.8%</text>
+<rect x="234" y="295" width="83.7" height="13" rx="2" fill="#2563eb"/>
+<text x="322.7" y="305" font-size="9.6" font-weight="700" fill="#1d4ed8">45.0%</text>
+<rect x="234" y="311" width="186.0" height="13" rx="2" fill="#10b981"/>
+<text x="425.0" y="321" font-size="9.6" font-weight="700" fill="#047857">100.1%</text>
+<rect x="36" y="340" width="486" height="44" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+<text x="226" y="357" text-anchor="end" font-size="9.9" font-weight="700" fill="#0f172a">Qwen2.5-1.5B · Nullspace 0-Hook</text>
+<text x="226" y="371" text-anchor="end" font-size="9.0" fill="#047857">KL 0.015b · 2.58× ↓ (PASS)</text>
+<rect x="234" y="346" width="80.6" height="13" rx="2" fill="#2563eb"/>
+<text x="319.6" y="356" font-size="9.6" font-weight="700" fill="#1d4ed8">43.3%</text>
+<rect x="234" y="362" width="184.7" height="13" rx="2" fill="#10b981"/>
+<text x="423.7" y="372" font-size="9.6" font-weight="700" fill="#047857">99.3%</text>
+<text x="42" y="407" font-size="9.6" font-weight="700" fill="#047857">0 Hooks · 0 Tuning · All 4 p_holm ≤ 0.00105 · Llama Base TQA 38.3%→70.0% (+31.7%)</text>
+<text x="576" y="82" font-size="13" font-weight="700" fill="#1e293b">B. True nGPT × Bilateral K-FAC: 10.85× Forgetting Synergy</text>
+<rect x="576" y="102" width="474" height="248" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="576" y1="350.0" x2="1050" y2="350.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="570" y="354.0" text-anchor="end" font-size="10" fill="#475569">0b</text>
+<line x1="576" y1="294.9" x2="1050" y2="294.9" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="570" y="298.9" text-anchor="end" font-size="10" fill="#475569">3b</text>
+<line x1="576" y1="239.8" x2="1050" y2="239.8" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="570" y="243.8" text-anchor="end" font-size="10" fill="#475569">6b</text>
+<line x1="576" y1="184.7" x2="1050" y2="184.7" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="570" y="188.7" text-anchor="end" font-size="10" fill="#475569">9b</text>
+<line x1="576" y1="129.6" x2="1050" y2="129.6" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="570" y="133.6" text-anchor="end" font-size="10" fill="#475569">12b</text>
+<text x="542" y="226" transform="rotate(-90 542 226)" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">5th-Organ Forget KL (bits ↓)</text>
+<rect x="812" y="112" width="11" height="11" rx="2" fill="#f97316"/>
+<text x="828" y="121" font-size="10" font-weight="600" fill="#1e293b">Unconstrained Continual</text>
+<rect x="812" y="128" width="11" height="11" rx="2" fill="#059669"/>
+<text x="828" y="137" font-size="10" font-weight="600" fill="#1e293b">+ Bilateral K-FAC Lock</text>
+<rect x="620.2" y="126.0" width="30" height="224.0" rx="3" fill="#dc2626"/>
+<text x="635.2" y="121.0" text-anchor="middle" font-size="9.6" font-weight="700" fill="#dc2626">12.19b</text>
+<text x="635.2" y="365" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e293b">State-Only</text>
+<text x="635.2" y="378" text-anchor="middle" font-size="9.3" fill="#475569">Hyper</text>
+<text x="635.2" y="391" text-anchor="middle" font-size="8.8" fill="#64748b">Pre 78.0%</text>
+<rect x="721.8" y="153.3" width="30" height="196.7" rx="3" fill="#f97316"/>
+<text x="736.8" y="148.3" text-anchor="middle" font-size="9.4" font-weight="700" fill="#c2410c">10.71b</text>
+<rect x="755.8" y="269.5" width="30" height="80.5" rx="3" fill="#059669"/>
+<text x="770.8" y="264.5" text-anchor="middle" font-size="9.4" font-weight="700" fill="#047857">4.38b</text>
+<text x="753.8" y="365" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e293b">Pre-Norm</text>
+<text x="753.8" y="378" text-anchor="middle" font-size="9.3" fill="#475569">(GPT/Qwen)</text>
+<text x="753.8" y="391" text-anchor="middle" font-size="8.8" fill="#64748b">Pre 67.1%</text>
+<rect x="840.2" y="175.6" width="30" height="174.4" rx="3" fill="#f97316"/>
+<text x="855.2" y="170.6" text-anchor="middle" font-size="9.4" font-weight="700" fill="#c2410c">9.49b</text>
+<rect x="874.2" y="266.6" width="30" height="83.4" rx="3" fill="#059669"/>
+<text x="889.2" y="261.6" text-anchor="middle" font-size="9.4" font-weight="700" fill="#047857">4.54b</text>
+<text x="872.2" y="365" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e293b">Post-Norm</text>
+<text x="872.2" y="378" text-anchor="middle" font-size="9.3" fill="#475569">+ QK (OLMo-2)</text>
+<text x="872.2" y="391" text-anchor="middle" font-size="8.8" fill="#64748b">V_out 73.0%</text>
+<rect x="958.8" y="300.7" width="30" height="49.3" rx="3" fill="#f97316"/>
+<text x="973.8" y="295.7" text-anchor="middle" font-size="9.4" font-weight="700" fill="#c2410c">2.69b</text>
+<rect x="992.8" y="331.9" width="30" height="18.1" rx="3" fill="#059669"/>
+<text x="1007.8" y="326.9" text-anchor="middle" font-size="9.4" font-weight="700" fill="#047857">0.99b</text>
+<text x="990.8" y="365" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e293b">True nGPT</text>
+<text x="990.8" y="378" text-anchor="middle" font-size="9.3" fill="#475569">(W-Row Norm)</text>
+<text x="990.8" y="391" text-anchor="middle" font-size="8.8" fill="#64748b">Pre 87.4%</text>
+<text x="576" y="414" font-size="9.8" fill="#334155">True nGPT alone: 3.99× less KL (p_holm=0.028); Post-Norm+QK V_out: +6.3% (p_holm=0.031)</text>
+<text x="576" y="429" font-size="9.8" font-weight="700" fill="#047857">True nGPT + K-FAC: 0.99b = 10.85× less KL than Pre-Norm &amp; 4.44× less than Pre-Norm+K-FAC!</text>
+</svg>

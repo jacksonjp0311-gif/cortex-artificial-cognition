@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>From Black Box to Glass Box — James Jackson | CORTEX v19.0.0</title>
-  <meta name="description" content="An open letter by James Jackson introducing CORTEX v19.0.0: Zero-Hook Nullspace zM+b Distillation PASS on 12-Industry 7.61B (99.9% kept, KL 0.00425b), L19 OOD Self-Verifier (87% vs 61% Base), True nGPT 2.20x less forgetting, and Holm-Bonferroni / Causal Non-Additivity Audit." />
+  <title>From Black Box to Glass Box — James Jackson | CORTEX v20.0.0</title>
+  <meta name="description" content="An open letter by James Jackson introducing CORTEX v20.0.0: 35B Hybrid MoE Scale Proof PASS (Qwen4-35B-A3B 91.88% Organ Orthogonality, 87.5% ZS Verbal->Math), Frozen Cross-Family Zero-Hook Double PASS (Llama 11.8x KL drop, TQA 70%), and True nGPT x K-FAC 10.85x Synergy." />
   <meta property="og:title" content="From Black Box to Glass Box — James Jackson" />
   <meta property="og:description" content="Moving artificial intelligence from blind trust to open, CPU-verifiable glass-box science." />
   <meta property="og:image" content="assets/cortex-hero.png" />
@@ -17,7 +17,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v19.0.0</span>
+        <span class="brand-tag">v20.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link active" href="index.html">Open Letter</a>
@@ -62,7 +62,7 @@
             <textPath href="#sealTop" startOffset="50%" text-anchor="middle">CORTEX &middot; OPEN SCIENCE</textPath>
           </text>
           <text font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#1d4ed8" letter-spacing="1.1">
-            <textPath href="#sealBottom" startOffset="50%" text-anchor="middle">DEC 12, 2026 &middot; v19.0.0</textPath>
+            <textPath href="#sealBottom" startOffset="50%" text-anchor="middle">DEC 12, 2026 &middot; v20.0.0</textPath>
           </text>
           <circle cx="22" cy="80" r="2.2" fill="#1d4ed8" />
           <circle cx="138" cy="80" r="2.2" fill="#1d4ed8" />
@@ -82,7 +82,7 @@
           <span>&middot;</span>
           <span>December 12, 2026</span>
           <span>&middot;</span>
-          <span>Release v19.0.0</span>
+          <span>Release v20.0.0</span>
         </div>
         <h1 class="letter-title">From Black Box to Glass Box</h1>
         <p class="letter-subtitle">Why the instruments to inspect, verify, and reshape artificial intelligence must belong to everyone.</p>
@@ -140,43 +140,43 @@
       <div class="card-grid">
         <div class="metric-card">
           <div>
-            <div class="metric-label">v19.0 · Zero-Hook 7.61B 12-Ind PASS</div>
-            <div class="metric-val">60% / 100% / 99.9%</div>
-            <p class="metric-desc">Closed-form nullspace distillation folds <code>zM+b</code> into native <code>mlp.down_proj</code> with <strong>0 hooks</strong>: <strong>TQA 43.3%&rarr;60.0%</strong>, <strong>Anti-Syco 100%</strong>, <strong>99.9%</strong> of 12 industries kept, KL <code>0.00425b</code> (<code>p<sub>holm</sub>=0.00025</code>).</p>
+            <div class="metric-label">v20.0 · 35B Hybrid MoE Scale PASS</div>
+            <div class="metric-val">91.88% &middot; 87.5%</div>
+            <p class="metric-desc"><strong>Qwen4-35B-A3B</strong> (<code>40L &middot; 8,192d &middot; 3,040 .npy</code>): Organ orthogonality scales to <strong>91.88%</strong> (<code>&Delta;+14.4%</code>), Frozen <code>L27</code> hits <strong>85.4%&ndash;100%</strong> OOD truth, and <strong>0-math</strong> verbal probe transfers to <strong>GSM8K 75%&rarr;87.5%</strong> (<code>p<sub>holm</sub>=0.0002</code>).</p>
           </div>
-          <a class="metric-foot" href="why-networks-forget.html#v19audit">Inspect Zero-Hook Fold Audit &rarr;</a>
+          <a class="metric-foot" href="why-networks-forget.html#v20scale">Inspect 35B MoE Scale Proof &rarr;</a>
         </div>
 
         <div class="metric-card">
           <div>
-            <div class="metric-label">v19.0 · L19 OOD Self-Verifier PASS</div>
-            <div class="metric-val">87.0% vs 61.0%</div>
-            <p class="metric-desc">With <strong>0 TruthfulQA examples seen</strong>, an OOD <strong>L19</strong> probe beats native <code>L27</code> output log-prob by <strong>+26.0%</strong> (<code>p<sub>holm</sub>=0.00055</code>; Hybrid <strong>82.0% +22/&minus;1</strong>), while <strong>L27.mlp alone</strong> causes &minus;6.93% decay.</p>
+            <div class="metric-label">v20.0 · Frozen Cross-Family 0-Hook</div>
+            <div class="metric-val">11.8&times; &darr; &middot; 70.0%</div>
+            <p class="metric-desc">Zero-tuning frozen <code>&lambda;=300</code> nullspace distillation passes BOTH <code>Qwen2.5-1.5B</code> (<code>99.3%</code> kept) and <strong>Llama-1.7B</strong>: rescues Llama from <code>&minus;12.1%</code> hooked failure to <strong>TQA 38.3%&rarr;70.0%</strong>, <strong>90.8%</strong> kept, <strong>11.8&times;</strong> lower KL, <strong>0 hooks</strong>.</p>
           </div>
-          <a class="metric-foot" href="why-networks-forget.html#v19audit">Inspect L19 &amp; L27.mlp Trace &rarr;</a>
+          <a class="metric-foot" href="why-networks-forget.html#v20scale">Inspect Cross-Family Double PASS &rarr;</a>
         </div>
 
         <div class="metric-card">
           <div>
-            <div class="metric-label">v19.0 · True nGPT &amp; Causal Audit</div>
-            <div class="metric-val">2.20&times; &middot; 2.01&times; &darr;</div>
-            <p class="metric-desc">Coupled weight-row norm (<strong>True nGPT</strong>) cuts forgetting <strong>2.20&times;</strong> (<code>p=0.00168</code>). Frozen <code>0.5B</code> replication cuts KL <strong>2.04&times;</strong> &amp; nonlinear logit non-additivity <strong>2.01&times;</strong> (<code>0.40&rarr;0.20</code>, <code>p<sub>holm</sub>=0.0003</code>).</p>
+            <div class="metric-label">v20.0 · True nGPT &times; K-FAC &amp; ZS Math</div>
+            <div class="metric-val">10.85&times; &darr; &middot; 93.3%</div>
+            <p class="metric-desc"><strong>True nGPT + Bilateral K-FAC</strong> cuts continual KL <strong>10.85&times;</strong> (<code>0.987b</code>, <code>p<sub>holm</sub>=0.031</code>, <code>2.1&times;</code> plasticity). On <code>7.61B</code>, <strong>0-math</strong> verbal probe catches <code>GSM8K-60</code> step errors at <strong>93.3%</strong> (<code>p<sub>holm</sub>=0.00035</code>).</p>
           </div>
-          <a class="metric-foot" href="why-networks-forget.html#v19audit">Inspect Multiplicity &amp; Cross-Talk &rarr;</a>
+          <a class="metric-foot" href="why-networks-forget.html#v20scale">Inspect Synergy &amp; Cancellation Law &rarr;</a>
         </div>
       </div>
 
       <!-- Run the Tool & CPU Verifier -->
       <div class="cta-panel">
         <h3>Run CORTEX &amp; Audit Every Claim on Your Own CPU</h3>
-        <p>Works locally across Windows, macOS, and Linux with AMD ROCm / NVIDIA CUDA / Apple MPS GPU or CPU auto-switching, Ollama, LM Studio, vLLM, llama.cpp, PyTorch mid-layer hooks, or Cloud BYOK. Zero GPU required to verify all <code>v1.0&ndash;v19.0</code> receipts (Zero-Hook <code>7.61B</code> 12-Industry <code>zM+b</code> Distillation <code>PASS</code>, <code>L19</code> OOD Self-Verifier <code>87% vs 61%</code>, True <code>nGPT</code> <code>2.20&times;</code> forgetting cut, Frozen <code>0.5B</code> Non-Additivity Audit with Holm&ndash;Bonferroni <code>p<sub>holm</sub></code>, and <code>N=4,096&gt;d</code> full-rank audit).</p>
+        <p>Works locally across Windows, macOS, and Linux with AMD ROCm / NVIDIA CUDA / Apple MPS GPU or CPU auto-switching, Ollama, LM Studio, vLLM, llama.cpp, PyTorch mid-layer hooks, or Cloud BYOK. Zero GPU required to verify all <code>v1.0&ndash;v20.0</code> receipts (<code>Qwen4-35B-A3B</code> 35B MoE Scale Proof <code>PASS</code>, Frozen Cross-Family Llama/Qwen2 Zero-Hook <code>DOUBLE PASS</code>, True <code>nGPT &times; K-FAC</code> <code>10.85&times;</code> Synergy, Zero-Shot Verbal&rarr;<code>GSM8K</code> Transfer, and <code>N=4,096&gt;d</code> full-rank audit).</p>
         <div class="code-strip">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
 cd cortex-artificial-cognition
-pip install -e . &amp;&amp; cortex verify       # Full CPU-only stdlib audit across v1.0-v19.0 (GitHub Actions CI)
+pip install -e . &amp;&amp; cortex verify       # Full CPU-only stdlib audit across v1.0-v20.0 (GitHub Actions CI)
 .\Install-Cortex-AC.cmd                 # Windows 1-click desktop install (or ./launch_cortex.sh)</div>
         <div class="cta-actions">
-          <a class="btn-white" href="why-networks-forget.html">📄 New: Why Networks Forget (v19.0 Web)</a>
-          <a class="btn-outline-white" href="assets/CORTEX_Why_Networks_Forget.pdf" download>⬇ Why Networks Forget PDF (v19.0)</a>
+          <a class="btn-white" href="why-networks-forget.html">📄 New: Why Networks Forget (v20.0 Web)</a>
+          <a class="btn-outline-white" href="assets/CORTEX_Why_Networks_Forget.pdf" download>⬇ Why Networks Forget PDF (v20.0)</a>
           <a class="btn-outline-white" href="assets/CORTEX_University_Whitepaper_v15.pdf" download>⬇ Monograph v15.1 PDF (20 pp.)</a>
           <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">Explore Repository on GitHub</a>
         </div>
