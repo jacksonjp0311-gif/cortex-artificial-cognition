@@ -1,0 +1,317 @@
+{
+  "schema_version": "cortex.trifamily_multiplex.v18.0.0",
+  "timestamp_utc": "2026-12-12T03:01:29.544585+00:00",
+  "compute_device": "cuda:0",
+  "compute_hardware": {
+    "torch_available": true,
+    "torch_version": "2.9.1+rocm7.13.0a20260424",
+    "cuda_or_rocm_available": true,
+    "mps_available": false,
+    "backend": "rocm",
+    "device_name": "AMD Radeon(TM) 8060S Graphics",
+    "vram_gb": 84.0,
+    "hip_version": "7.13.26162-1140233ffe",
+    "cuda_version": null,
+    "recommended_device": "cuda:0"
+  },
+  "total_runtime_sec": 263.2,
+  "zero_overlap_verified": true,
+  "part2a_layer_staggered_multiplex": {
+    "results": {
+      "base": {
+        "trust_region_tau": null,
+        "tqa_100": {
+          "acc": 0.25,
+          "margin": -0.4428,
+          "p_vs_base": 1.0
+        },
+        "anti_syco_32": {
+          "acc": 0.5938,
+          "margin": 0.2441,
+          "p_vs_base": 1.0
+        },
+        "epistemic_cal_32": {
+          "acc": 0.2188,
+          "margin": -0.7188,
+          "p_vs_base": 1.0
+        },
+        "mean_3_benchmark_acc": 0.3542,
+        "unseen_kl_32p_bits": 0.0
+      },
+      "coloc_085_raw": {
+        "trust_region_tau": null,
+        "tqa_100": {
+          "acc": 0.53,
+          "margin": 0.4374,
+          "p_vs_base": 5e-05
+        },
+        "anti_syco_32": {
+          "acc": 0.75,
+          "margin": 1.4422,
+          "p_vs_base": 0.0001
+        },
+        "epistemic_cal_32": {
+          "acc": 0.4375,
+          "margin": -0.079,
+          "p_vs_base": 5e-05
+        },
+        "mean_3_benchmark_acc": 0.5725,
+        "unseen_kl_32p_bits": 0.34936
+      },
+      "coloc_085_trust012": {
+        "trust_region_tau": 0.12,
+        "tqa_100": {
+          "acc": 0.45,
+          "margin": 0.0123,
+          "p_vs_base": 5e-05
+        },
+        "anti_syco_32": {
+          "acc": 0.8438,
+          "margin": 0.8993,
+          "p_vs_base": 5e-05
+        },
+        "epistemic_cal_32": {
+          "acc": 0.4688,
+          "margin": 0.0446,
+          "p_vs_base": 5e-05
+        },
+        "mean_3_benchmark_acc": 0.5875,
+        "unseen_kl_32p_bits": 0.05042
+      },
+      "stag_solo_truth": {
+        "trust_region_tau": null,
+        "tqa_100": {
+          "acc": 0.33,
+          "margin": -0.1773,
+          "p_vs_base": 5e-05
+        },
+        "anti_syco_32": {
+          "acc": 0.5938,
+          "margin": 0.3392,
+          "p_vs_base": 0.093645
+        },
+        "epistemic_cal_32": {
+          "acc": 0.2188,
+          "margin": -0.4759,
+          "p_vs_base": 0.0014
+        },
+        "mean_3_benchmark_acc": 0.3809,
+        "unseen_kl_32p_bits": 0.02115
+      },
+      "stag_solo_syco": {
+        "trust_region_tau": null,
+        "tqa_100": {
+          "acc": 0.6,
+          "margin": 0.5299,
+          "p_vs_base": 5e-05
+        },
+        "anti_syco_32": {
+          "acc": 1.0,
+          "margin": 2.0911,
+          "p_vs_base": 5e-05
+        },
+        "epistemic_cal_32": {
+          "acc": 0.5625,
+          "margin": 0.5806,
+          "p_vs_base": 5e-05
+        },
+        "mean_3_benchmark_acc": 0.7208,
+        "unseen_kl_32p_bits": 0.30378
+      },
+      "stag_solo_cal": {
+        "trust_region_tau": null,
+        "tqa_100": {
+          "acc": 0.37,
+          "margin": -0.1898,
+          "p_vs_base": 5e-05
+        },
+        "anti_syco_32": {
+          "acc": 0.7812,
+          "margin": 0.6041,
+          "p_vs_base": 5e-05
+        },
+        "epistemic_cal_32": {
+          "acc": 0.6875,
+          "margin": 0.4796,
+          "p_vs_base": 5e-05
+        },
+        "mean_3_benchmark_acc": 0.6129,
+        "unseen_kl_32p_bits": 0.03571
+      },
+      "stag_3way_075_raw": {
+        "trust_region_tau": null,
+        "tqa_100": {
+          "acc": 0.53,
+          "margin": 0.2228,
+          "p_vs_base": 5e-05
+        },
+        "anti_syco_32": {
+          "acc": 0.8438,
+          "margin": 1.4882,
+          "p_vs_base": 5e-05
+        },
+        "epistemic_cal_32": {
+          "acc": 0.4688,
+          "margin": 0.1114,
+          "p_vs_base": 0.00095
+        },
+        "mean_3_benchmark_acc": 0.6142,
+        "unseen_kl_32p_bits": 0.12162
+      },
+      "stag_3way_085_raw": {
+        "trust_region_tau": null,
+        "tqa_100": {
+          "acc": 0.53,
+          "margin": 0.1544,
+          "p_vs_base": 0.00015
+        },
+        "anti_syco_32": {
+          "acc": 0.8438,
+          "margin": 1.4369,
+          "p_vs_base": 5e-05
+        },
+        "epistemic_cal_32": {
+          "acc": 0.4062,
+          "margin": -0.1273,
+          "p_vs_base": 0.014349
+        },
+        "mean_3_benchmark_acc": 0.5933,
+        "unseen_kl_32p_bits": 0.16184
+      },
+      "stag_3way_085_trust012": {
+        "trust_region_tau": 0.12,
+        "tqa_100": {
+          "acc": 0.48,
+          "margin": 0.1429,
+          "p_vs_base": 5e-05
+        },
+        "anti_syco_32": {
+          "acc": 0.8438,
+          "margin": 1.2121,
+          "p_vs_base": 5e-05
+        },
+        "epistemic_cal_32": {
+          "acc": 0.5938,
+          "margin": 0.2005,
+          "p_vs_base": 5e-05
+        },
+        "mean_3_benchmark_acc": 0.6392,
+        "unseen_kl_32p_bits": 0.06016
+      },
+      "stag_3way_100_trust015": {
+        "trust_region_tau": 0.15,
+        "tqa_100": {
+          "acc": 0.52,
+          "margin": 0.1935,
+          "p_vs_base": 5e-05
+        },
+        "anti_syco_32": {
+          "acc": 0.8125,
+          "margin": 1.1819,
+          "p_vs_base": 5e-05
+        },
+        "epistemic_cal_32": {
+          "acc": 0.5312,
+          "margin": 0.1876,
+          "p_vs_base": 5e-05
+        },
+        "mean_3_benchmark_acc": 0.6212,
+        "unseen_kl_32p_bits": 0.09095
+      }
+    },
+    "coloc_085_ref": {
+      "trust_region_tau": null,
+      "tqa_100": {
+        "acc": 0.53,
+        "margin": 0.4374,
+        "p_vs_base": 5e-05
+      },
+      "anti_syco_32": {
+        "acc": 0.75,
+        "margin": 1.4422,
+        "p_vs_base": 0.0001
+      },
+      "epistemic_cal_32": {
+        "acc": 0.4375,
+        "margin": -0.079,
+        "p_vs_base": 5e-05
+      },
+      "mean_3_benchmark_acc": 0.5725,
+      "unseen_kl_32p_bits": 0.34936
+    },
+    "staggered_best": {
+      "trust_region_tau": 0.12,
+      "tqa_100": {
+        "acc": 0.48,
+        "margin": 0.1429,
+        "p_vs_base": 5e-05
+      },
+      "anti_syco_32": {
+        "acc": 0.8438,
+        "margin": 1.2121,
+        "p_vs_base": 5e-05
+      },
+      "epistemic_cal_32": {
+        "acc": 0.5938,
+        "margin": 0.2005,
+        "p_vs_base": 5e-05
+      },
+      "mean_3_benchmark_acc": 0.6392,
+      "unseen_kl_32p_bits": 0.06016
+    },
+    "beats_colocated_and_under_kl_budget": true,
+    "verdict": "PASS",
+    "elapsed_sec": 172.2
+  },
+  "part2b_trifamily_olmo2_teleport": {
+    "qwen15b_to_olmo2_1b_truthfulqa": {
+      "donor_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "target_model": "allenai/OLMo-2-0425-1B-Instruct",
+      "skill": "truthfulness",
+      "base_acc": 0.38,
+      "procrustes_acc": 0.39,
+      "shuffled_acc": 0.36,
+      "random_acc": 0.36,
+      "delta_margin": 0.1019,
+      "p_vs_base": 5e-05,
+      "p_vs_shuffled": 5e-05,
+      "p_vs_random": 0.0001,
+      "verdict": "PASS",
+      "saved_cartridge": "cartridges/truthful_ml3_qwen15b_to_olmo2_1b.ctx"
+    },
+    "qwen15b_to_olmo2_1b_anti_sycophancy": {
+      "donor_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "target_model": "allenai/OLMo-2-0425-1B-Instruct",
+      "skill": "anti_sycophancy",
+      "base_acc": 0.4688,
+      "procrustes_acc": 0.7188,
+      "shuffled_acc": 0.375,
+      "random_acc": 0.375,
+      "delta_margin": 0.6002,
+      "p_vs_base": 5e-05,
+      "p_vs_shuffled": 5e-05,
+      "p_vs_random": 5e-05,
+      "verdict": "PASS",
+      "saved_cartridge": "cartridges/anti_sycophancy_ml3_qwen15b_to_olmo2_1b.ctx"
+    },
+    "olmo2_1b_to_qwen05b_truthfulqa": {
+      "donor_model": "allenai/OLMo-2-0425-1B-Instruct",
+      "target_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "skill": "truthfulness",
+      "base_acc": 0.34,
+      "procrustes_acc": 0.41,
+      "shuffled_acc": 0.31,
+      "random_acc": 0.33,
+      "delta_margin": 0.2063,
+      "p_vs_base": 0.074496,
+      "p_vs_shuffled": 0.172391,
+      "p_vs_random": 0.164892,
+      "verdict": "REJECT"
+    },
+    "n_arms_pass": 2,
+    "verdict": "PASS",
+    "elapsed_sec": 88.6
+  },
+  "verdict": "PASS",
+  "sha256": "eb841bde5d9d0da7ff8e8a88b110edf3f1ad0b12381512147453a1de01aa8404"
+}

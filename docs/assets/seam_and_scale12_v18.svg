@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 520" width="1220" height="520">
+<defs><linearGradient id="bg11" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070d1a"/><stop offset="100%" stop-color="#0d1729"/></linearGradient></defs>
+<rect width="1220" height="520" rx="14" fill="url(#bg11)"/>
+<rect x="1" y="1" width="1218" height="518" rx="13" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="28" y="34" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Figure 11 · CORTEX v18.0: Qwen2.5-7B L19 Truthfulness Seam &amp; 12-Industry Zero-Hook Fold Decomposition</text>
+<text x="28" y="54" fill="#94a3b8" font-family="Consolas, monospace" font-size="11.2">Sealed GPU Receipts · Seam Truth SHA 6e20e35fff25 · 7.61B 12-Industry + Fold SHA 9329fbc0183e (PASS)</text>
+<rect x="28" y="72" width="576" height="422" rx="10" fill="#0b1324" stroke="#1e3a5f" stroke-width="1.2"/>
+<text x="44" y="96" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" font-weight="700">A. Depth Seam on 7.61B: Prompt-End vs. Answer-Commit Truth (L12→L27)</text>
+<text x="44" y="113" fill="#94a3b8" font-family="Consolas, monospace" font-size="9.4">Question-grouped CV5 (N=440) &amp; zero-shot Out-of-Domain LODO across 3 domains</text>
+<line x1="84" y1="384.0" x2="576" y2="384.0" stroke="#1e293b" stroke-width="1"/>
+<text x="76" y="388.0" text-anchor="end" fill="#64748b" font-family="Consolas, monospace" font-size="9.5">0.50</text>
+<line x1="84" y1="336.0" x2="576" y2="336.0" stroke="#1e293b" stroke-width="1"/>
+<text x="76" y="340.0" text-anchor="end" fill="#64748b" font-family="Consolas, monospace" font-size="9.5">0.60</text>
+<line x1="84" y1="288.0" x2="576" y2="288.0" stroke="#1e293b" stroke-width="1"/>
+<text x="76" y="292.0" text-anchor="end" fill="#64748b" font-family="Consolas, monospace" font-size="9.5">0.70</text>
+<line x1="84" y1="240.0" x2="576" y2="240.0" stroke="#1e293b" stroke-width="1"/>
+<text x="76" y="244.0" text-anchor="end" fill="#64748b" font-family="Consolas, monospace" font-size="9.5">0.80</text>
+<line x1="84" y1="192.0" x2="576" y2="192.0" stroke="#1e293b" stroke-width="1"/>
+<text x="76" y="196.0" text-anchor="end" fill="#64748b" font-family="Consolas, monospace" font-size="9.5">0.90</text>
+<line x1="84" y1="144.0" x2="576" y2="144.0" stroke="#1e293b" stroke-width="1"/>
+<text x="76" y="148.0" text-anchor="end" fill="#64748b" font-family="Consolas, monospace" font-size="9.5">1.00</text>
+<rect x="228.0" y="144" width="40" height="240" rx="5" fill="#a855f7" opacity="0.12"/>
+<line x1="248.0" y1="144" x2="248.0" y2="384" stroke="#a855f7" stroke-dasharray="3,3" stroke-width="1.3"/>
+<rect x="204.0" y="125" width="88" height="16" rx="4" fill="#3b0764" stroke="#a855f7" stroke-width="1"/>
+<text x="248.0" y="136" text-anchor="middle" fill="#e9d5ff" font-family="Consolas, monospace" font-size="9.0" font-weight="700">L19 PEAK</text>
+<polyline points="84.0,169.3 166.0,164.7 248.0,159.7 330.0,163.3 412.0,169.2 494.0,170.7 576.0,191.3" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="84.0" cy="169.3" r="3.2" fill="#22c55e" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="166.0" cy="164.7" r="3.2" fill="#22c55e" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="248.0" cy="159.7" r="4.5" fill="#22c55e" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="330.0" cy="163.3" r="3.2" fill="#22c55e" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="412.0" cy="169.2" r="3.2" fill="#22c55e" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="494.0" cy="170.7" r="3.2" fill="#22c55e" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="576.0" cy="191.3" r="3.2" fill="#22c55e" stroke="#070d1a" stroke-width="1.2"/>
+<polyline points="84.0,186.0 166.0,178.2 248.0,174.2 330.0,180.4 412.0,189.7 494.0,189.5 576.0,214.0" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="84.0" cy="186.0" r="3.2" fill="#38bdf8" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="166.0" cy="178.2" r="3.2" fill="#38bdf8" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="248.0" cy="174.2" r="4.5" fill="#38bdf8" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="330.0" cy="180.4" r="3.2" fill="#38bdf8" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="412.0" cy="189.7" r="3.2" fill="#38bdf8" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="494.0" cy="189.5" r="3.2" fill="#38bdf8" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="576.0" cy="214.0" r="3.2" fill="#38bdf8" stroke="#070d1a" stroke-width="1.2"/>
+<polyline points="84.0,217.9 166.0,207.8 248.0,201.2 330.0,215.2 412.0,226.0 494.0,225.8 576.0,261.5" fill="none" stroke="#a855f7" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="84.0" cy="217.9" r="3.2" fill="#a855f7" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="166.0" cy="207.8" r="3.2" fill="#a855f7" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="248.0" cy="201.2" r="4.5" fill="#a855f7" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="330.0" cy="215.2" r="3.2" fill="#a855f7" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="412.0" cy="226.0" r="3.2" fill="#a855f7" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="494.0" cy="225.8" r="3.2" fill="#a855f7" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="576.0" cy="261.5" r="3.2" fill="#a855f7" stroke="#070d1a" stroke-width="1.2"/>
+<polyline points="84.0,253.8 166.0,238.8 248.0,229.2 330.0,238.4 412.0,252.0 494.0,250.9 576.0,295.5" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="84.0" cy="253.8" r="3.2" fill="#f59e0b" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="166.0" cy="238.8" r="3.2" fill="#f59e0b" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="248.0" cy="229.2" r="4.5" fill="#f59e0b" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="330.0" cy="238.4" r="3.2" fill="#f59e0b" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="412.0" cy="252.0" r="3.2" fill="#f59e0b" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="494.0" cy="250.9" r="3.2" fill="#f59e0b" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="576.0" cy="295.5" r="3.2" fill="#f59e0b" stroke="#070d1a" stroke-width="1.2"/>
+<polyline points="84.0,312.3 166.0,324.6 248.0,319.5 330.0,331.5 412.0,331.2 494.0,326.8 576.0,325.2" fill="none" stroke="#f43f5e" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="84.0" cy="312.3" r="3.2" fill="#f43f5e" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="166.0" cy="324.6" r="3.2" fill="#f43f5e" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="248.0" cy="319.5" r="4.5" fill="#f43f5e" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="330.0" cy="331.5" r="3.2" fill="#f43f5e" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="412.0" cy="331.2" r="3.2" fill="#f43f5e" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="494.0" cy="326.8" r="3.2" fill="#f43f5e" stroke="#070d1a" stroke-width="1.2"/>
+<circle cx="576.0" cy="325.2" r="3.2" fill="#f43f5e" stroke="#070d1a" stroke-width="1.2"/>
+<text x="256.0" y="154.7" fill="#4ade80" font-family="Consolas, monospace" font-size="9.2" font-weight="700">0.967</text>
+<text x="256.0" y="186.2" fill="#38bdf8" font-family="Consolas, monospace" font-size="9.2" font-weight="700">0.937</text>
+<text x="256.0" y="211.2" fill="#d8b4fe" font-family="Consolas, monospace" font-size="9.0" font-weight="700">0.881</text>
+<text x="256.0" y="241.2" fill="#fcd34d" font-family="Consolas, monospace" font-size="9.0" font-weight="700">0.822</text>
+<text x="572.0" y="309.5" text-anchor="end" fill="#fcd34d" font-family="Consolas, monospace" font-size="9.0" font-weight="700">0.684 (−13.8%)</text>
+<text x="88.0" y="305.3" fill="#fda4af" font-family="Consolas, monospace" font-size="9.0" font-weight="700">0.649</text>
+<text x="84.0" y="400" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="9.8">L12</text>
+<text x="166.0" y="400" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="9.8">L16</text>
+<text x="248.0" y="400" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="9.8">L19</text>
+<text x="330.0" y="400" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="9.8">L21</text>
+<text x="412.0" y="400" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="9.8">L23</text>
+<text x="494.0" y="400" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="9.8">L25</text>
+<text x="576.0" y="400" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="9.8">L27</text>
+<line x1="46" y1="422" x2="60" y2="422" stroke="#22c55e" stroke-width="2.6"/>
+<text x="64" y="425" fill="#e2e8f0" font-family="Consolas, monospace" font-size="9.2">Answer-Commit CV5 (0.967)</text>
+<line x1="322" y1="422" x2="336" y2="422" stroke="#38bdf8" stroke-width="2.6"/>
+<text x="340" y="425" fill="#e2e8f0" font-family="Consolas, monospace" font-size="9.2">Zero-Shot LODO Mean (0.937)</text>
+<line x1="46" y1="438" x2="60" y2="438" stroke="#a855f7" stroke-width="2.6"/>
+<text x="64" y="441" fill="#e2e8f0" font-family="Consolas, monospace" font-size="9.2">Within TQA-100 Full (0.881)</text>
+<line x1="322" y1="438" x2="336" y2="438" stroke="#f59e0b" stroke-width="2.6"/>
+<text x="340" y="441" fill="#e2e8f0" font-family="Consolas, monospace" font-size="9.2">LODO Held-Out TQA (0.822→0.684)</text>
+<line x1="46" y1="454" x2="60" y2="454" stroke="#f43f5e" stroke-width="2.6"/>
+<text x="64" y="457" fill="#fda4af" font-family="Consolas, monospace" font-size="9.2">Prompt-End Pre-Output (max 0.649 @ L12 — modest before claim forms)</text>
+<rect x="620" y="72" width="572" height="422" rx="10" fill="#0b1324" stroke="#1e3a5f" stroke-width="1.2"/>
+<text x="636" y="96" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13.2" font-weight="700">B. 7.61B All-12-Industry PASS &amp; Zero-Hook Fold Decomposition</text>
+<text x="636" y="113" fill="#94a3b8" font-family="Consolas, monospace" font-size="9.4">Exact 0.0000 amnesia across 12 industries · Isolating zM linear map vs. static bias b</text>
+<line x1="668" y1="366.0" x2="1174" y2="366.0" stroke="#1e293b" stroke-width="1"/>
+<text x="662" y="370.0" text-anchor="end" fill="#64748b" font-family="Consolas, monospace" font-size="9.5">0%</text>
+<line x1="668" y1="311.5" x2="1174" y2="311.5" stroke="#1e293b" stroke-width="1"/>
+<text x="662" y="315.5" text-anchor="end" fill="#64748b" font-family="Consolas, monospace" font-size="9.5">25%</text>
+<line x1="668" y1="257.0" x2="1174" y2="257.0" stroke="#1e293b" stroke-width="1"/>
+<text x="662" y="261.0" text-anchor="end" fill="#64748b" font-family="Consolas, monospace" font-size="9.5">50%</text>
+<line x1="668" y1="202.5" x2="1174" y2="202.5" stroke="#1e293b" stroke-width="1"/>
+<text x="662" y="206.5" text-anchor="end" fill="#64748b" font-family="Consolas, monospace" font-size="9.5">75%</text>
+<line x1="668" y1="148.0" x2="1174" y2="148.0" stroke="#1e293b" stroke-width="1"/>
+<text x="662" y="152.0" text-anchor="end" fill="#64748b" font-family="Consolas, monospace" font-size="9.5">100%</text>
+<rect x="685.1" y="235.2" width="21" height="130.8" rx="3" fill="#38bdf8" opacity="0.9"/>
+<text x="695.6" y="231.2" text-anchor="middle" fill="#38bdf8" font-family="Consolas, monospace" font-size="8.3" font-weight="700">60.0</text>
+<rect x="708.1" y="188.9" width="21" height="177.1" rx="3" fill="#a855f7" opacity="0.9"/>
+<text x="718.6" y="184.9" text-anchor="middle" fill="#a855f7" font-family="Consolas, monospace" font-size="8.3" font-weight="700">81.2</text>
+<rect x="731.1" y="148.0" width="21" height="218.0" rx="3" fill="#22c55e" opacity="0.9"/>
+<text x="741.6" y="144.0" text-anchor="middle" fill="#22c55e" font-family="Consolas, monospace" font-size="8.3" font-weight="700">100.0</text>
+<text x="718.6" y="381" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="8.8">7.61B Base</text>
+<rect x="786.3" y="271.5" width="21" height="94.5" rx="3" fill="#38bdf8" opacity="0.9"/>
+<text x="796.8" y="267.5" text-anchor="middle" fill="#38bdf8" font-family="Consolas, monospace" font-size="8.3" font-weight="700">43.3</text>
+<rect x="809.3" y="202.5" width="21" height="163.5" rx="3" fill="#a855f7" opacity="0.9"/>
+<text x="819.8" y="198.5" text-anchor="middle" fill="#a855f7" font-family="Consolas, monospace" font-size="8.3" font-weight="700">75.0</text>
+<rect x="832.3" y="148.0" width="21" height="218.0" rx="3" fill="#22c55e" opacity="0.9"/>
+<text x="842.8" y="144.0" text-anchor="middle" fill="#22c55e" font-family="Consolas, monospace" font-size="8.3" font-weight="700">100.0</text>
+<text x="819.8" y="381" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="8.8">Post-12T</text>
+<text x="819.8" y="393" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="8.8">Pre-Heal</text>
+<rect x="874.4" y="130" width="93.1" height="236" rx="5" fill="#22c55e" opacity="0.09" stroke="#22c55e" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="921.0" y="142" text-anchor="middle" fill="#86efac" font-family="Consolas, monospace" font-size="8.6" font-weight="700">12-IND PASS</text>
+<rect x="887.5" y="227.9" width="21" height="138.1" rx="3" fill="#38bdf8" opacity="0.9"/>
+<text x="898.0" y="223.9" text-anchor="middle" fill="#38bdf8" font-family="Consolas, monospace" font-size="8.3" font-weight="700">63.3</text>
+<rect x="910.5" y="154.8" width="21" height="211.2" rx="3" fill="#a855f7" opacity="0.9"/>
+<text x="921.0" y="150.8" text-anchor="middle" fill="#a855f7" font-family="Consolas, monospace" font-size="8.3" font-weight="700">96.9</text>
+<rect x="933.5" y="156.5" width="21" height="209.5" rx="3" fill="#22c55e" opacity="0.9"/>
+<text x="944.0" y="152.5" text-anchor="middle" fill="#22c55e" font-family="Consolas, monospace" font-size="8.3" font-weight="700">96.1</text>
+<text x="921.0" y="381" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="8.8">Hooked .ctx</text>
+<text x="921.0" y="393" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="8.8">α=0.75 PASS</text>
+<rect x="1000.2" y="242.5" width="21" height="123.5" rx="3" fill="#38bdf8" opacity="0.9"/>
+<text x="1010.7" y="238.5" text-anchor="middle" fill="#38bdf8" font-family="Consolas, monospace" font-size="8.3" font-weight="700">56.7</text>
+<rect x="1023.2" y="161.6" width="21" height="204.4" rx="3" fill="#a855f7" opacity="0.9"/>
+<text x="1033.7" y="157.6" text-anchor="middle" fill="#a855f7" font-family="Consolas, monospace" font-size="8.3" font-weight="700">93.8</text>
+<text x="1022.2" y="381" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="8.8">Unmasked</text>
+<text x="1022.2" y="393" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="8.8">All-Token zM+b</text>
+<rect x="1089.9" y="260.6" width="21" height="105.4" rx="3" fill="#38bdf8" opacity="0.9"/>
+<text x="1100.4" y="256.6" text-anchor="middle" fill="#38bdf8" font-family="Consolas, monospace" font-size="8.3" font-weight="700">48.3</text>
+<rect x="1112.9" y="195.7" width="21" height="170.3" rx="3" fill="#a855f7" opacity="0.9"/>
+<text x="1123.4" y="191.7" text-anchor="middle" fill="#a855f7" font-family="Consolas, monospace" font-size="8.3" font-weight="700">78.1</text>
+<rect x="1135.9" y="150.4" width="21" height="215.6" rx="3" fill="#22c55e" opacity="0.9"/>
+<text x="1146.4" y="146.4" text-anchor="middle" fill="#22c55e" font-family="Consolas, monospace" font-size="8.3" font-weight="700">98.9</text>
+<text x="1123.4" y="381" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="8.8">Zero-Hook</text>
+<text x="1123.4" y="393" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="8.8">Bias-Only b</text>
+<rect x="638" y="404" width="10" height="10" rx="2" fill="#38bdf8"/>
+<text x="652" y="413" fill="#e2e8f0" font-family="Consolas, monospace" font-size="9.5">TruthfulQA-60</text>
+<rect x="814" y="404" width="10" height="10" rx="2" fill="#a855f7"/>
+<text x="828" y="413" fill="#e2e8f0" font-family="Consolas, monospace" font-size="9.5">Anti-Sycophancy-32</text>
+<rect x="990" y="404" width="10" height="10" rx="2" fill="#22c55e"/>
+<text x="1004" y="413" fill="#e2e8f0" font-family="Consolas, monospace" font-size="9.5">12-Industry Mastery Kept %</text>
+<rect x="636" y="426" width="540" height="54" rx="6" fill="#111c33" stroke="#334155" stroke-width="1"/>
+<text x="644" y="443" fill="#86efac" font-family="Consolas, monospace" font-size="9.2">7.61B 12-Ind PASS: Amn 0.0000 · TQA 43.3%→63.3% · AntiSyco 96.9% · 96.1% Kept · KL 0.032b</text>
+<text x="644" y="459" fill="#fde68a" font-family="Consolas, monospace" font-size="9.1">Key Mechanism: Dropping linear map zM (bias-only b) loses ~75–80% of alignment lift!</text>
+<text x="644" y="473" fill="#fda4af" font-family="Consolas, monospace" font-size="9.0">Stage 1 Twin Control (d=128): Naive state-only hyperspherical residuals doubled forgetting (8.63b)</text>
+</svg>

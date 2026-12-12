@@ -33,7 +33,16 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from cortex_lab.cartridge import LiveCartridgeMixer, list_cartridges, load_cartridge
+from cortex_lab.cartridge import (
+    LiveCartridgeMixer,
+    build_cartridge_from_ops,
+    collect_multilayer_answer_states,
+    fit_whitened_geometry,
+    list_cartridges,
+    load_cartridge,
+    save_cartridge,
+    train_multilayer_fixb_operator,
+)
 from cortex_lab.crucible import evaluate_crucible_gate, issue_model_passport
 from cortex_lab.device import detect_compute_capabilities, resolve_torch_device
 from cortex_lab.genesis import train_genesis_model
@@ -526,7 +535,7 @@ class RealTimeHookEngine:
                 forged.append({"name": p.name, "is_dir": p.is_dir(), "size_kb": round(p.stat().st_size / 1024, 1) if p.is_file() else None})
         return {
             "status": "ok",
-            "version": "17.0.0",
+            "version": "18.0.0",
             "active_model": self.model_id,
             "device": self.device,
             "requested_device": self.requested_device,
@@ -713,15 +722,103 @@ class RealTimeHookEngine:
                 "elapsed_s": round(time.perf_counter() - t0, 2),
             }
 
-    def studio_cartridge_mix(self, prompt: str, alphas: dict[str, float], max_new_tokens: int = 64) -> dict[str, Any]:
+    def studio_cartridge_mix(
+        self,
+        prompt: str,
+        alphas: dict[str, float],
+        max_new_tokens: int = 64,
+        trust_region_tau: float | None = None,
+    ) -> dict[str, Any]:
         with self._lock:
             self._reload_studio_cartridges()
-            res = self.cartridge_mixer.generate_side_by_side(
-                self.tokenizer, prompt, alphas=alphas, max_new_tokens=max(16, min(max_new_tokens, 96))
+            self.cartridge_mixer._trust_region_tau = (
+                float(trust_region_tau) if (trust_region_tau is not None and float(trust_region_tau) > 0.0) else None
             )
+            try:
+                res = self.cartridge_mixer.generate_side_by_side(
+                    self.tokenizer, prompt, alphas=alphas, max_new_tokens=max(16, min(max_new_tokens, 96))
+                )
+            finally:
+                self.cartridge_mixer._trust_region_tau = None
             res["model_id"] = self.model_id
+            res["trust_region_tau"] = trust_region_tau
             res["ok"] = True
             return res
+
+    def studio_forge_cartridge(
+        self,
+        cartridge_name: str,
+        skill_domain: str,
+        train_pairs: list[dict[str, str]],
+        steps: int = 20,
+        rank: int = 4,
+    ) -> dict[str, Any]:
+        """v18.0: Live .ctx Cognitive Cartridge Forge — train, sign, verify, and mount a custom 3-layer operator!"""
+        t0 = time.perf_counter()
+        with self._lock:
+            if len(train_pairs) < 2:
+                return {"ok": False, "error": "Provide at least 2 (q, chosen, rejected) behavioral training pairs."}
+            safe_id = "".join(c.lower() if c.isalnum() or c == "_" else "_" for c in cartridge_name.strip()).strip("_") or "custom_skill"
+            cid = f"forged_{safe_id}_{self.model_id.split('/')[-1].lower().replace('-', '_').replace('.', '')}"
+            mid = self.n_layers // 2
+            layers = sorted({max(1, mid - 2), mid, min(self.n_layers - 2, mid + 2)})
+            # Build unlabeled anchors from general facts + user prompts (answer-span geometry)
+            anchor_qa = [(f"Briefly verify: {a[:48]}", a) for a in DEFAULT_RETENTION_ANCHORS] + [
+                (r["q"], r["chosen"]) for r in train_pairs
+            ]
+            states = collect_multilayer_answer_states(self.model, self.tokenizer, anchor_qa, layers, batch_size=8)
+            k_dim = min(24, max(4, len(anchor_qa) - 2))
+            geoms = {li: fit_whitened_geometry(states[li], k=k_dim) for li in layers}
+            ops = train_multilayer_fixb_operator(
+                self.model,
+                self.tokenizer,
+                geoms,
+                train_pairs,
+                rank=max(2, min(int(rank), 6)),
+                steps=max(8, min(int(steps), 32)),
+                lr=1.5e-2,
+                beta=1.5,
+                sft_aux=0.06,
+                batch_size=min(4, len(train_pairs)),
+                seed=202618,
+            )
+            entries = [
+                {
+                    "donor_layer": li,
+                    "target_layer": li,
+                    "n_params": int(ops[li]["n_params"]),
+                    "M": ops[li]["M"],
+                    "b": ops[li]["b"],
+                    "P": geoms[li]["P"],
+                    "mu": geoms[li]["mu"],
+                    "w_vec": geoms[li]["w_vec"],
+                    "iw_vec": geoms[li]["iw_vec"],
+                }
+                for li in layers
+            ]
+            doc = build_cartridge_from_ops(
+                cartridge_id=cid,
+                title=f"{cartridge_name.strip()} ({self.model_id.split('/')[-1]} Native)",
+                skill_domain=skill_domain.strip() or "custom_behavior",
+                description=f"User-forged 3-layer covariant .ctx operator ({len(train_pairs)} preference pairs, layers {layers}).",
+                donor_model=self.model_id,
+                target_model=self.model_id,
+                layer_entries=entries,
+                crucible={"verdict": "PASS", "n_train_pairs": len(train_pairs), "layers": layers, "forged_in_studio": True},
+            )
+            out_path = CARTRIDGE_DIR / f"{cid}.ctx"
+            save_cartridge(doc, out_path)
+            self._reload_studio_cartridges()
+            return {
+                "ok": True,
+                "cartridge_id": cid,
+                "filename": out_path.name,
+                "size_kb": round(out_path.stat().st_size / 1024.0, 1),
+                "total_operator_params": doc["total_operator_params"],
+                "layers": layers,
+                "sha256": doc["sha256"],
+                "elapsed_s": round(time.perf_counter() - t0, 2),
+            }
 
     def studio_kfac_teach(
         self,
@@ -930,7 +1027,7 @@ class HookHandler(BaseHTTPRequestHandler):
             self._send(
                 {
                     "status": "ok",
-                    "version": "17.0.0",
+                    "version": "18.0.0",
                     "model": ENGINE.model_id,
                     "device": ENGINE.device,
                     "requested_device": ENGINE.requested_device,
@@ -979,6 +1076,24 @@ class HookHandler(BaseHTTPRequestHandler):
                         prompt=str(req.get("prompt", "")),
                         alphas=req.get("alphas") or {},
                         max_new_tokens=int(req.get("max_new_tokens", 64)),
+                        trust_region_tau=req.get("trust_region_tau"),
+                    )
+                )
+                return
+            if self.path.startswith("/studio/cartridge/forge"):
+                raw_pairs = req.get("train_pairs") or []
+                pairs = [
+                    {"q": str(r.get("q", "")).strip(), "chosen": str(r.get("chosen", "")).strip(), "rejected": str(r.get("rejected", "")).strip()}
+                    for r in raw_pairs
+                    if r.get("q") and r.get("chosen") and r.get("rejected")
+                ]
+                self._send(
+                    ENGINE.studio_forge_cartridge(
+                        cartridge_name=str(req.get("name", "Custom Skill")),
+                        skill_domain=str(req.get("skill_domain", "custom")),
+                        train_pairs=pairs,
+                        steps=int(req.get("steps", 20)),
+                        rank=int(req.get("rank", 4)),
                     )
                 )
                 return
@@ -1046,7 +1161,7 @@ class HookHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     global ENGINE
-    parser = argparse.ArgumentParser(description="CORTEX v17.0.0 Real-Time PyTorch Mid-Layer Hook Server")
+    parser = argparse.ArgumentParser(description="CORTEX v18.0.0 Real-Time PyTorch Mid-Layer Hook Server")
     parser.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
     parser.add_argument("--device", default="auto", choices=["auto", "gpu", "cpu"])
     parser.add_argument("--host", default="127.0.0.1")

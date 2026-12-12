@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "17.0.0")
+        self.assertEqual(health["version"], "18.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         v15_7b = self._get_json("/api/v15/scaling_7b")
@@ -157,7 +157,7 @@ class TestCortexLocalServer(unittest.TestCase):
 
         studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "17.0.0")
+        self.assertEqual(studio_st["version"], "18.0.0")
         self.assertIn("cartridges", studio_st)
         self.assertIn("model_catalog", studio_st)
         self.assertTrue(any("OLMo-2" in m["id"] for m in studio_st["model_catalog"]))
@@ -186,6 +186,23 @@ class TestCortexLocalServer(unittest.TestCase):
         v17_oa = self._get_json("/api/v17/organ_atlas")
         self.assertEqual(len(v17_oa["summary_table"]), 5)
         self.assertTrue(v17_oa["scale_sharpening_law"]["qwen_scale_ladder_monotonic_input"])
+
+        v18_am = self._get_json("/api/v18/arch_modularity")
+        self.assertTrue(v18_am["identical_data_and_seeds_verified"])
+        self.assertEqual(sum(len(v) for v in v18_am["runs"].values()), 9)
+        v18_tm = self._get_json("/api/v18/trifamily_multiplex")
+        self.assertEqual(v18_tm["verdict"], "PASS")
+        self.assertEqual(v18_tm["part2a_layer_staggered_multiplex"]["verdict"], "PASS")
+        self.assertEqual(v18_tm["part2b_trifamily_olmo2_teleport"]["verdict"], "PASS")
+        v18_hc = self._get_json("/api/v18/hallucination_circuit")
+        self.assertEqual(v18_hc["n_prompts"], 220)
+        v18_sp = self._get_json("/api/v18/seam_truth_probe")
+        self.assertTrue(v18_sp["question_grouped_cv_verified"])
+        self.assertEqual(v18_sp["best_answer_commit_layer"]["layer"], 19)
+        v18_s12 = self._get_json("/api/v18/scale12_fold_7b")
+        self.assertEqual(v18_s12["verdict"], "PASS")
+        self.assertEqual(v18_s12["n_industries"], 12)
+        self.assertEqual(v18_s12["post_12_industries_dual_domain"]["prior_amnesia"], 0.0)
 
         v13 = self._get_json("/api/v13/missing_variables")
         self.assertEqual(v13["V2_bilateral_kfac_gout"]["verdict"], "PASS")

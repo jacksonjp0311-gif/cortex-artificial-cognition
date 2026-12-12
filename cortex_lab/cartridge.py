@@ -471,6 +471,7 @@ class LiveCartridgeMixer:
         self._active_alphas: dict[str, float] = {}
         self._prompt_len: int = 1
         self._enabled: bool = False
+        self._trust_region_tau: float | None = None
 
     def mount(self, cartridge_doc: dict[str, Any]) -> str:
         import torch
@@ -571,6 +572,11 @@ class LiveCartridgeMixer:
                     dh_total = dh if dh_total is None else (dh_total + dh)
                 if dh_total is None:
                     return out
+                if self._trust_region_tau is not None and self._trust_region_tau > 0.0:
+                    h_norm = sl.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+                    dh_norm = dh_total.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+                    scale = ((float(self._trust_region_tau) * h_norm) / dh_norm).clamp(max=1.0)
+                    dh_total = dh_total * scale
                 h_new = hf.clone()
                 h_new[:, p_idx:, :] = sl + dh_total
                 h_new = h_new.to(h.dtype)

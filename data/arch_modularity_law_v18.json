@@ -1,0 +1,995 @@
+{
+  "schema_version": "cortex.arch_modularity_law.v18.0.0",
+  "timestamp_utc": "2026-12-12T02:53:53.321118+00:00",
+  "compute_device": "cuda:0",
+  "compute_hardware": {
+    "torch_available": true,
+    "torch_version": "2.9.1+rocm7.13.0a20260424",
+    "cuda_or_rocm_available": true,
+    "mps_available": false,
+    "backend": "rocm",
+    "device_name": "AMD Radeon(TM) 8060S Graphics",
+    "vram_gb": 84.0,
+    "hip_version": "7.13.26162-1140233ffe",
+    "cuda_version": null,
+    "recommended_device": "cuda:0"
+  },
+  "total_runtime_sec": 227.8,
+  "identical_data_and_seeds_verified": true,
+  "seeds": [
+    202618,
+    202642,
+    202699
+  ],
+  "summary_by_arch": {
+    "pre_norm": {
+      "n_params": 607488,
+      "pretrain_mean_acc": {
+        "mean": 0.4338,
+        "std": 0.0246
+      },
+      "organ_orth_in_pct": {
+        "mean": 45.39,
+        "std": 1.5681
+      },
+      "organ_orth_out_pct": {
+        "mean": 69.9133,
+        "std": 0.7278
+      },
+      "split_half_delta_in_pct": {
+        "mean": 19.04,
+        "std": 2.2654
+      },
+      "continual_new_acc": {
+        "mean": 0.0083,
+        "std": 0.0076
+      },
+      "continual_acc_forgetting": {
+        "mean": 0.1629,
+        "std": 0.0549
+      },
+      "continual_kl_forgetting_bits": {
+        "mean": 3.3855,
+        "std": 0.9028
+      }
+    },
+    "post_norm_qk": {
+      "n_params": 607680,
+      "pretrain_mean_acc": {
+        "mean": 0.4433,
+        "std": 0.0187
+      },
+      "organ_orth_in_pct": {
+        "mean": 44.9467,
+        "std": 1.1139
+      },
+      "organ_orth_out_pct": {
+        "mean": 71.42,
+        "std": 1.5156
+      },
+      "split_half_delta_in_pct": {
+        "mean": 17.83,
+        "std": 1.8793
+      },
+      "continual_new_acc": {
+        "mean": 0.0067,
+        "std": 0.0029
+      },
+      "continual_acc_forgetting": {
+        "mean": 0.1616,
+        "std": 0.0271
+      },
+      "continual_kl_forgetting_bits": {
+        "mean": 3.6261,
+        "std": 0.4304
+      }
+    },
+    "hyperspherical": {
+      "n_params": 608449,
+      "pretrain_mean_acc": {
+        "mean": 0.4292,
+        "std": 0.0217
+      },
+      "organ_orth_in_pct": {
+        "mean": 33.0267,
+        "std": 0.2954
+      },
+      "organ_orth_out_pct": {
+        "mean": 67.9933,
+        "std": 0.8896
+      },
+      "split_half_delta_in_pct": {
+        "mean": 12.4967,
+        "std": 2.1302
+      },
+      "continual_new_acc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "continual_acc_forgetting": {
+        "mean": 0.3213,
+        "std": 0.0157
+      },
+      "continual_kl_forgetting_bits": {
+        "mean": 8.6315,
+        "std": 1.4971
+      }
+    }
+  },
+  "paired_causal_tests": {
+    "post_norm_qk_vs_pre_norm_orth_in": {
+      "mean_diff": -0.4433,
+      "t_stat": -0.568,
+      "p_one_sided": 0.68626,
+      "cohens_d": -0.33
+    },
+    "post_norm_qk_vs_pre_norm_orth_out": {
+      "mean_diff": 1.5067,
+      "t_stat": 1.973,
+      "p_one_sided": 0.09364,
+      "cohens_d": 1.14
+    },
+    "post_norm_qk_vs_pre_norm_less_kl_forgetting": {
+      "mean_diff": -0.2406,
+      "t_stat": -0.849,
+      "p_one_sided": 0.75744,
+      "cohens_d": -0.49
+    },
+    "hyperspherical_vs_pre_norm_orth_in": {
+      "mean_diff": -12.3633,
+      "t_stat": -16.339,
+      "p_one_sided": 0.99814,
+      "cohens_d": -9.43
+    },
+    "hyperspherical_vs_pre_norm_orth_out": {
+      "mean_diff": -1.92,
+      "t_stat": -2.08,
+      "p_one_sided": 0.91346,
+      "cohens_d": -1.2
+    },
+    "hyperspherical_vs_pre_norm_less_kl_forgetting": {
+      "mean_diff": -5.246,
+      "t_stat": -6.716,
+      "p_one_sided": 0.98927,
+      "cohens_d": -3.88
+    }
+  },
+  "runs": {
+    "pre_norm": [
+      {
+        "arch": "pre_norm",
+        "seed": 202618,
+        "n_params": 607488,
+        "step_grok_85": null,
+        "pretrain_organ_accs": {
+          "arith": 0.005,
+          "symbolic": 0.745,
+          "logic": 0.535,
+          "refusal": 0.555
+        },
+        "pretrain_mean_acc": 0.46,
+        "atlas_step0": {
+          "mean_in_pct": 36.84,
+          "mean_out_pct": 68.2
+        },
+        "atlas_final": {
+          "organs": [
+            "arith",
+            "symbolic",
+            "logic",
+            "refusal"
+          ],
+          "input_orth_matrix": [
+            [
+              0.0,
+              53.93,
+              39.64,
+              38.44
+            ],
+            [
+              53.93,
+              0.0,
+              51.87,
+              53.83
+            ],
+            [
+              39.64,
+              51.87,
+              0.0,
+              41.08
+            ],
+            [
+              38.44,
+              53.83,
+              41.08,
+              0.0
+            ]
+          ],
+          "output_orth_matrix": [
+            [
+              0.0,
+              73.02,
+              68.17,
+              60.79
+            ],
+            [
+              73.02,
+              0.0,
+              72.62,
+              72.79
+            ],
+            [
+              68.17,
+              72.62,
+              0.0,
+              73.05
+            ],
+            [
+              60.79,
+              72.79,
+              73.05,
+              0.0
+            ]
+          ],
+          "mean_offdiag_in_pct": 46.46,
+          "mean_offdiag_out_pct": 70.07,
+          "within_organ_split_in_pct": 26.65,
+          "within_organ_split_out_pct": 52.68,
+          "cross_minus_within_in_pct": 19.81,
+          "cross_minus_within_out_pct": 17.39
+        },
+        "continual_new_organ_acc": 0.01,
+        "post_continual_old_accs": {
+          "arith": 0.005,
+          "symbolic": 0.705,
+          "logic": 0.325,
+          "refusal": 0.4
+        },
+        "continual_acc_forgetting": 0.1012,
+        "continual_kl_forgetting_bits": 2.369
+      },
+      {
+        "arch": "pre_norm",
+        "seed": 202642,
+        "n_params": 607488,
+        "step_grok_85": null,
+        "pretrain_organ_accs": {
+          "arith": 0.0,
+          "symbolic": 0.735,
+          "logic": 0.44,
+          "refusal": 0.545
+        },
+        "pretrain_mean_acc": 0.43,
+        "atlas_step0": {
+          "mean_in_pct": 35.77,
+          "mean_out_pct": 69.41
+        },
+        "atlas_final": {
+          "organs": [
+            "arith",
+            "symbolic",
+            "logic",
+            "refusal"
+          ],
+          "input_orth_matrix": [
+            [
+              0.0,
+              51.1,
+              37.72,
+              41.97
+            ],
+            [
+              51.1,
+              0.0,
+              49.04,
+              52.81
+            ],
+            [
+              37.72,
+              49.04,
+              0.0,
+              44.1
+            ],
+            [
+              41.97,
+              52.81,
+              44.1,
+              0.0
+            ]
+          ],
+          "output_orth_matrix": [
+            [
+              0.0,
+              71.9,
+              66.47,
+              63.23
+            ],
+            [
+              71.9,
+              0.0,
+              68.71,
+              73.59
+            ],
+            [
+              66.47,
+              68.71,
+              0.0,
+              70.82
+            ],
+            [
+              63.23,
+              73.59,
+              70.82,
+              0.0
+            ]
+          ],
+          "mean_offdiag_in_pct": 46.12,
+          "mean_offdiag_out_pct": 69.12,
+          "within_organ_split_in_pct": 29.63,
+          "within_organ_split_out_pct": 55.17,
+          "cross_minus_within_in_pct": 16.49,
+          "cross_minus_within_out_pct": 13.95
+        },
+        "continual_new_organ_acc": 0.015,
+        "post_continual_old_accs": {
+          "arith": 0.01,
+          "symbolic": 0.655,
+          "logic": 0.03,
+          "refusal": 0.3
+        },
+        "continual_acc_forgetting": 0.1813,
+        "continual_kl_forgetting_bits": 4.0941
+      },
+      {
+        "arch": "pre_norm",
+        "seed": 202699,
+        "n_params": 607488,
+        "step_grok_85": null,
+        "pretrain_organ_accs": {
+          "arith": 0.0,
+          "symbolic": 0.665,
+          "logic": 0.43,
+          "refusal": 0.55
+        },
+        "pretrain_mean_acc": 0.4113,
+        "atlas_step0": {
+          "mean_in_pct": 37.14,
+          "mean_out_pct": 69.15
+        },
+        "atlas_final": {
+          "organs": [
+            "arith",
+            "symbolic",
+            "logic",
+            "refusal"
+          ],
+          "input_orth_matrix": [
+            [
+              0.0,
+              46.35,
+              37.83,
+              39.31
+            ],
+            [
+              46.35,
+              0.0,
+              47.18,
+              49.93
+            ],
+            [
+              37.83,
+              47.18,
+              0.0,
+              40.92
+            ],
+            [
+              39.31,
+              49.93,
+              40.92,
+              0.0
+            ]
+          ],
+          "output_orth_matrix": [
+            [
+              0.0,
+              72.62,
+              68.1,
+              64.57
+            ],
+            [
+              72.62,
+              0.0,
+              71.18,
+              74.74
+            ],
+            [
+              68.1,
+              71.18,
+              0.0,
+              72.06
+            ],
+            [
+              64.57,
+              74.74,
+              72.06,
+              0.0
+            ]
+          ],
+          "mean_offdiag_in_pct": 43.59,
+          "mean_offdiag_out_pct": 70.55,
+          "within_organ_split_in_pct": 22.77,
+          "within_organ_split_out_pct": 51.27,
+          "cross_minus_within_in_pct": 20.82,
+          "cross_minus_within_out_pct": 19.28
+        },
+        "continual_new_organ_acc": 0.0,
+        "post_continual_old_accs": {
+          "arith": 0.005,
+          "symbolic": 0.59,
+          "logic": 0.115,
+          "refusal": 0.11
+        },
+        "continual_acc_forgetting": 0.2063,
+        "continual_kl_forgetting_bits": 3.6935
+      }
+    ],
+    "post_norm_qk": [
+      {
+        "arch": "post_norm_qk",
+        "seed": 202618,
+        "n_params": 607680,
+        "step_grok_85": null,
+        "pretrain_organ_accs": {
+          "arith": 0.0,
+          "symbolic": 0.835,
+          "logic": 0.445,
+          "refusal": 0.555
+        },
+        "pretrain_mean_acc": 0.4587,
+        "atlas_step0": {
+          "mean_in_pct": 42.17,
+          "mean_out_pct": 70.76
+        },
+        "atlas_final": {
+          "organs": [
+            "arith",
+            "symbolic",
+            "logic",
+            "refusal"
+          ],
+          "input_orth_matrix": [
+            [
+              0.0,
+              51.74,
+              41.39,
+              37.52
+            ],
+            [
+              51.74,
+              0.0,
+              51.79,
+              53.18
+            ],
+            [
+              41.39,
+              51.79,
+              0.0,
+              41.78
+            ],
+            [
+              37.52,
+              53.18,
+              41.78,
+              0.0
+            ]
+          ],
+          "output_orth_matrix": [
+            [
+              0.0,
+              77.24,
+              73.81,
+              64.72
+            ],
+            [
+              77.24,
+              0.0,
+              75.74,
+              76.12
+            ],
+            [
+              73.81,
+              75.74,
+              0.0,
+              70.85
+            ],
+            [
+              64.72,
+              76.12,
+              70.85,
+              0.0
+            ]
+          ],
+          "mean_offdiag_in_pct": 46.23,
+          "mean_offdiag_out_pct": 73.08,
+          "within_organ_split_in_pct": 26.23,
+          "within_organ_split_out_pct": 52.87,
+          "cross_minus_within_in_pct": 20.0,
+          "cross_minus_within_out_pct": 20.21
+        },
+        "continual_new_organ_acc": 0.005,
+        "post_continual_old_accs": {
+          "arith": 0.01,
+          "symbolic": 0.74,
+          "logic": 0.215,
+          "refusal": 0.34
+        },
+        "continual_acc_forgetting": 0.1325,
+        "continual_kl_forgetting_bits": 3.1756
+      },
+      {
+        "arch": "post_norm_qk",
+        "seed": 202642,
+        "n_params": 607680,
+        "step_grok_85": null,
+        "pretrain_organ_accs": {
+          "arith": 0.0,
+          "symbolic": 0.87,
+          "logic": 0.395,
+          "refusal": 0.53
+        },
+        "pretrain_mean_acc": 0.4487,
+        "atlas_step0": {
+          "mean_in_pct": 42.2,
+          "mean_out_pct": 72.27
+        },
+        "atlas_final": {
+          "organs": [
+            "arith",
+            "symbolic",
+            "logic",
+            "refusal"
+          ],
+          "input_orth_matrix": [
+            [
+              0.0,
+              50.02,
+              38.7,
+              37.91
+            ],
+            [
+              50.02,
+              0.0,
+              50.14,
+              49.96
+            ],
+            [
+              38.7,
+              50.14,
+              0.0,
+              38.65
+            ],
+            [
+              37.91,
+              49.96,
+              38.65,
+              0.0
+            ]
+          ],
+          "output_orth_matrix": [
+            [
+              0.0,
+              73.82,
+              67.52,
+              62.44
+            ],
+            [
+              73.82,
+              0.0,
+              73.47,
+              73.47
+            ],
+            [
+              67.52,
+              73.47,
+              0.0,
+              69.95
+            ],
+            [
+              62.44,
+              73.47,
+              69.95,
+              0.0
+            ]
+          ],
+          "mean_offdiag_in_pct": 44.23,
+          "mean_offdiag_out_pct": 70.11,
+          "within_organ_split_in_pct": 27.5,
+          "within_organ_split_out_pct": 54.24,
+          "cross_minus_within_in_pct": 16.73,
+          "cross_minus_within_out_pct": 15.87
+        },
+        "continual_new_organ_acc": 0.005,
+        "post_continual_old_accs": {
+          "arith": 0.02,
+          "symbolic": 0.81,
+          "logic": 0.025,
+          "refusal": 0.195
+        },
+        "continual_acc_forgetting": 0.1862,
+        "continual_kl_forgetting_bits": 4.0332
+      },
+      {
+        "arch": "post_norm_qk",
+        "seed": 202699,
+        "n_params": 607680,
+        "step_grok_85": null,
+        "pretrain_organ_accs": {
+          "arith": 0.0,
+          "symbolic": 0.71,
+          "logic": 0.41,
+          "refusal": 0.57
+        },
+        "pretrain_mean_acc": 0.4225,
+        "atlas_step0": {
+          "mean_in_pct": 42.18,
+          "mean_out_pct": 68.78
+        },
+        "atlas_final": {
+          "organs": [
+            "arith",
+            "symbolic",
+            "logic",
+            "refusal"
+          ],
+          "input_orth_matrix": [
+            [
+              0.0,
+              51.34,
+              37.79,
+              38.82
+            ],
+            [
+              51.34,
+              0.0,
+              50.29,
+              49.49
+            ],
+            [
+              37.79,
+              50.29,
+              0.0,
+              38.56
+            ],
+            [
+              38.82,
+              49.49,
+              38.56,
+              0.0
+            ]
+          ],
+          "output_orth_matrix": [
+            [
+              0.0,
+              73.96,
+              68.89,
+              64.26
+            ],
+            [
+              73.96,
+              0.0,
+              72.85,
+              75.03
+            ],
+            [
+              68.89,
+              72.85,
+              0.0,
+              71.43
+            ],
+            [
+              64.26,
+              75.03,
+              71.43,
+              0.0
+            ]
+          ],
+          "mean_offdiag_in_pct": 44.38,
+          "mean_offdiag_out_pct": 71.07,
+          "within_organ_split_in_pct": 27.62,
+          "within_organ_split_out_pct": 58.42,
+          "cross_minus_within_in_pct": 16.76,
+          "cross_minus_within_out_pct": 12.65
+        },
+        "continual_new_organ_acc": 0.01,
+        "post_continual_old_accs": {
+          "arith": 0.01,
+          "symbolic": 0.645,
+          "logic": 0.105,
+          "refusal": 0.265
+        },
+        "continual_acc_forgetting": 0.1662,
+        "continual_kl_forgetting_bits": 3.6695
+      }
+    ],
+    "hyperspherical": [
+      {
+        "arch": "hyperspherical",
+        "seed": 202618,
+        "n_params": 608449,
+        "step_grok_85": null,
+        "pretrain_organ_accs": {
+          "arith": 0.005,
+          "symbolic": 0.79,
+          "logic": 0.345,
+          "refusal": 0.545
+        },
+        "pretrain_mean_acc": 0.4213,
+        "atlas_step0": {
+          "mean_in_pct": 40.51,
+          "mean_out_pct": 64.05
+        },
+        "atlas_final": {
+          "organs": [
+            "arith",
+            "symbolic",
+            "logic",
+            "refusal"
+          ],
+          "input_orth_matrix": [
+            [
+              0.0,
+              43.03,
+              28.25,
+              28.27
+            ],
+            [
+              43.03,
+              0.0,
+              41.1,
+              40.47
+            ],
+            [
+              28.25,
+              41.1,
+              0.0,
+              18.88
+            ],
+            [
+              28.27,
+              40.47,
+              18.88,
+              0.0
+            ]
+          ],
+          "output_orth_matrix": [
+            [
+              0.0,
+              72.7,
+              67.77,
+              51.65
+            ],
+            [
+              72.7,
+              0.0,
+              71.48,
+              72.41
+            ],
+            [
+              67.77,
+              71.48,
+              0.0,
+              69.03
+            ],
+            [
+              51.65,
+              72.41,
+              69.03,
+              0.0
+            ]
+          ],
+          "mean_offdiag_in_pct": 33.33,
+          "mean_offdiag_out_pct": 67.51,
+          "within_organ_split_in_pct": 20.07,
+          "within_organ_split_out_pct": 39.73,
+          "cross_minus_within_in_pct": 13.26,
+          "cross_minus_within_out_pct": 27.78
+        },
+        "continual_new_organ_acc": 0.0,
+        "post_continual_old_accs": {
+          "arith": 0.015,
+          "symbolic": 0.245,
+          "logic": 0.055,
+          "refusal": 0.08
+        },
+        "continual_acc_forgetting": 0.3225,
+        "continual_kl_forgetting_bits": 8.2089
+      },
+      {
+        "arch": "hyperspherical",
+        "seed": 202642,
+        "n_params": 608449,
+        "step_grok_85": null,
+        "pretrain_organ_accs": {
+          "arith": 0.0,
+          "symbolic": 0.75,
+          "logic": 0.35,
+          "refusal": 0.55
+        },
+        "pretrain_mean_acc": 0.4125,
+        "atlas_step0": {
+          "mean_in_pct": 39.86,
+          "mean_out_pct": 64.77
+        },
+        "atlas_final": {
+          "organs": [
+            "arith",
+            "symbolic",
+            "logic",
+            "refusal"
+          ],
+          "input_orth_matrix": [
+            [
+              0.0,
+              41.53,
+              26.09,
+              26.84
+            ],
+            [
+              41.53,
+              0.0,
+              39.69,
+              39.04
+            ],
+            [
+              26.09,
+              39.69,
+              0.0,
+              24.86
+            ],
+            [
+              26.84,
+              39.04,
+              24.86,
+              0.0
+            ]
+          ],
+          "output_orth_matrix": [
+            [
+              0.0,
+              73.61,
+              68.67,
+              50.12
+            ],
+            [
+              73.61,
+              0.0,
+              76.18,
+              74.0
+            ],
+            [
+              68.67,
+              76.18,
+              0.0,
+              71.56
+            ],
+            [
+              50.12,
+              74.0,
+              71.56,
+              0.0
+            ]
+          ],
+          "mean_offdiag_in_pct": 33.01,
+          "mean_offdiag_out_pct": 69.02,
+          "within_organ_split_in_pct": 22.92,
+          "within_organ_split_out_pct": 43.36,
+          "cross_minus_within_in_pct": 10.09,
+          "cross_minus_within_out_pct": 25.66
+        },
+        "continual_new_organ_acc": 0.0,
+        "post_continual_old_accs": {
+          "arith": 0.015,
+          "symbolic": 0.205,
+          "logic": 0.005,
+          "refusal": 0.08
+        },
+        "continual_acc_forgetting": 0.3363,
+        "continual_kl_forgetting_bits": 10.2945
+      },
+      {
+        "arch": "hyperspherical",
+        "seed": 202699,
+        "n_params": 608449,
+        "step_grok_85": null,
+        "pretrain_organ_accs": {
+          "arith": 0.0,
+          "symbolic": 0.74,
+          "logic": 0.505,
+          "refusal": 0.57
+        },
+        "pretrain_mean_acc": 0.4537,
+        "atlas_step0": {
+          "mean_in_pct": 40.93,
+          "mean_out_pct": 63.36
+        },
+        "atlas_final": {
+          "organs": [
+            "arith",
+            "symbolic",
+            "logic",
+            "refusal"
+          ],
+          "input_orth_matrix": [
+            [
+              0.0,
+              41.33,
+              26.1,
+              28.75
+            ],
+            [
+              41.33,
+              0.0,
+              39.72,
+              39.13
+            ],
+            [
+              26.1,
+              39.72,
+              0.0,
+              21.44
+            ],
+            [
+              28.75,
+              39.13,
+              21.44,
+              0.0
+            ]
+          ],
+          "output_orth_matrix": [
+            [
+              0.0,
+              73.33,
+              69.28,
+              48.94
+            ],
+            [
+              73.33,
+              0.0,
+              72.98,
+              71.58
+            ],
+            [
+              69.28,
+              72.98,
+              0.0,
+              68.56
+            ],
+            [
+              48.94,
+              71.58,
+              68.56,
+              0.0
+            ]
+          ],
+          "mean_offdiag_in_pct": 32.74,
+          "mean_offdiag_out_pct": 67.45,
+          "within_organ_split_in_pct": 18.6,
+          "within_organ_split_out_pct": 35.79,
+          "cross_minus_within_in_pct": 14.14,
+          "cross_minus_within_out_pct": 31.66
+        },
+        "continual_new_organ_acc": 0.0,
+        "post_continual_old_accs": {
+          "arith": 0.03,
+          "symbolic": 0.42,
+          "logic": 0.105,
+          "refusal": 0.04
+        },
+        "continual_acc_forgetting": 0.305,
+        "continual_kl_forgetting_bits": 7.3912
+      }
+    ]
+  },
+  "verdict": "HOLD",
+  "sha256": "997cbce2d526a647353f10c87e2a4b7c3ff6c90e4d6cf3784e2ee427dff70016"
+}

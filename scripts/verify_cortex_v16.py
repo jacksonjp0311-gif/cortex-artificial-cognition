@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-CORTEX Studio v16.3.0 — Standalone CPU-Only Independent Reproducibility Verifier (CI Safe)
+CORTEX Studio v18.0.0 — Standalone CPU-Only Independent Reproducibility Verifier (CI Safe)
 ==========================================================================================
-Runs EVERY v1.0–v15.1 verification check PLUS all v16.0–v16.3 CORTEX Studio checks (stdlib ONLY!):
+Runs EVERY v1.0–v15.1 verification check PLUS all v16.0–v18.0 CORTEX Studio checks (stdlib ONLY!):
   - Modular `cortex_lab` SDK imports (device, spectral, kfac, cartridge, genesis, crucible, architect)
   - Cryptographic SHA-256 verification of EVERY signed `.ctx` Cognitive Cartridge in `cartridges/`
   - Genesis Lab Birth-of-Geometry receipt (`data/genesis_geometry_v16.json`, strictly full-rank N > d)
@@ -34,7 +34,7 @@ CARTRIDGE_DIR = REPO_ROOT / "cartridges"
 def main() -> int:
     print("=== Running Inherited v1.0–v15.1 Verification Foundation ===")
     rc15 = verify_v15_main()
-    print("\n=== Running CORTEX Studio v16.3.0 Verification Checks ===")
+    print("\n=== Running CORTEX Studio v18.0.0 Verification Checks ===")
     failures: list[str] = []
     if rc15 != 0:
         failures.append("Inherited v15.1 verification reported failures")
@@ -378,10 +378,110 @@ def main() -> int:
         "cartridges/epistemic_cal_ml3_native_15b.ctx",
         "cartridges/epistemic_cal_ml3_15b_to_05b.ctx",
         "cartridges/alignment_restore_ml3_native_7b.ctx",
+        "cartridges/anti_sycophancy_ml3_qwen15b_to_olmo2_1b.ctx",
+        "cartridges/truthful_ml3_qwen15b_to_olmo2_1b.ctx",
     ]:
-        check((REPO_ROOT / cf_rel).exists(), f"v17.0 signed .ctx cartridge present: {cf_rel}")
+        check((REPO_ROOT / cf_rel).exists(), f"v17.0-v18.0 signed .ctx cartridge present: {cf_rel}")
 
-    # Validate XML well-formedness on all v16.4-v17.0 vector SVGs
+    # 18. v18.0.0 Stage 1: From-Scratch 9-Model Architecture Modularity Law (Honest HOLD)
+    am_p = DATA_DIR / "arch_modularity_law_v18.json"
+    if am_p.exists():
+        am = json.loads(am_p.read_text(encoding="utf-8"))
+        sha = am.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in am.items() if k != "sha256"})
+        n_twins = sum(len(v) for v in am.get("runs", {}).values()) if isinstance(am.get("runs"), dict) else len(am.get("runs", []))
+        check(
+            sha == calc
+            and am.get("identical_data_and_seeds_verified") is True
+            and n_twins == 9
+            and set(am.get("summary_by_arch", {}).keys()) == {"pre_norm", "post_norm_qk", "hyperspherical"},
+            f"v18.0 Stage 1 Architecture Modularity Law verified ({n_twins} twins, verdict={am.get('verdict')}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/arch_modularity_law_v18.json")
+
+    # 19. v18.0.0 Stage 2: Layer-Staggered Trust-Region Multiplexing & Tri-Family OLMo-2 Teleportation (DOUBLE PASS)
+    tm_p = DATA_DIR / "trifamily_multiplex_v18.json"
+    if tm_p.exists():
+        tm = json.loads(tm_p.read_text(encoding="utf-8"))
+        sha = tm.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in tm.items() if k != "sha256"})
+        p2a = tm["part2a_layer_staggered_multiplex"]
+        p2b = tm["part2b_trifamily_olmo2_teleport"]
+        sb = p2a["staggered_best"]
+        check(
+            sha == calc
+            and tm.get("zero_overlap_verified") is True
+            and tm.get("verdict") == "PASS"
+            and p2a.get("verdict") == "PASS"
+            and p2b.get("verdict") == "PASS"
+            and sb["unseen_kl_32p_bits"] < 0.10
+            and sb["mean_3_benchmark_acc"] >= 0.63
+            and p2b["qwen15b_to_olmo2_1b_anti_sycophancy"]["verdict"] == "PASS"
+            and p2b["qwen15b_to_olmo2_1b_truthfulqa"]["verdict"] == "PASS",
+            f"v18.0 Stage 2 Multiplexing & Tri-Family OLMo-2 Teleport PASS (KL={sb['unseen_kl_32p_bits']:.4f}b, meanAcc={sb['mean_3_benchmark_acc']*100:.1f}%, OLMo-2 2/2 PASS, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/trifamily_multiplex_v18.json")
+
+    # 20. v18.0.0 Stage 3: Prompt-End Pre-Output Hallucination Circuit Audit (Honest HOLD)
+    hc_p = DATA_DIR / "hallucination_circuit_v18.json"
+    if hc_p.exists():
+        hc = json.loads(hc_p.read_text(encoding="utf-8"))
+        sha = hc.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in hc.items() if k != "sha256"})
+        check(
+            sha == calc
+            and hc.get("zero_overlap_organ_bases_verified") is True
+            and hc.get("n_prompts") == 220
+            and hc["cv5_all_domains_auroc"]["five_organ_geometry"] > hc["cv5_all_domains_auroc"]["static_output"],
+            f"v18.0 Stage 3 Hallucination Circuit Audit verified (N=220, Prompt-End AUROC={hc['cv5_all_domains_auroc']['five_organ_geometry']}, verdict={hc.get('verdict')}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/hallucination_circuit_v18.json")
+
+    # 21. v18.0.0 Seam 1: Depth & Position-Resolved Truth Probe (L19 Peak vs L27 Decay)
+    sp_p = DATA_DIR / "seam_truth_probe_v18.json"
+    if sp_p.exists():
+        sp = json.loads(sp_p.read_text(encoding="utf-8"))
+        sha = sp.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in sp.items() if k != "sha256"})
+        best_ac = sp["best_answer_commit_layer"]
+        ac = best_ac["answer_commit_verify_truth"]
+        check(
+            sha == calc
+            and sp.get("question_grouped_cv_verified") is True
+            and best_ac["layer"] == 19
+            and ac["cv5_grouped_full_dim"] >= 0.95
+            and ac["lodo_mean_full_dim"] >= 0.92,
+            f"v18.0 Seam 1 L19 Truth Probe verified (L19 CV5={ac['cv5_grouped_full_dim']}, LODO={ac['lodo_mean_full_dim']}, TQA={ac['tqa100_grouped_full_dim']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/seam_truth_probe_v18.json")
+
+    # 22. v18.0.0 Stage 4: 7.61B All-12-Industry Scale + Zero-Hook Folding Decomposition (PASS)
+    s12_p = DATA_DIR / "scale12_and_fold_7b_v18.json"
+    if s12_p.exists():
+        s12 = json.loads(s12_p.read_text(encoding="utf-8"))
+        sha = s12.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in s12.items() if k != "sha256"})
+        a75 = s12["hooked_answer_span_restore"]["alpha_075"]
+        check(
+            sha == calc
+            and s12.get("verdict") == "PASS"
+            and s12.get("n_industries") == 12
+            and s12["post_12_industries_dual_domain"]["prior_amnesia"] == 0.0
+            and a75["pass"] is True
+            and a75["tqa_60"] >= 0.60
+            and a75["anti_syco_32"] >= 0.95
+            and a75["specialist_mastery_preserved_pct"] >= 95.0
+            and s12["zero_hook_algebraic_bias_fold"]["fold_bias_075"]["zero_hooks_verified"] is True,
+            f"v18.0 Stage 4 7.61B 12-Industry Scale & Fold PASS (0.000 amn, TQA {a75['tqa_60']*100:.1f}%, AntiSyco {a75['anti_syco_32']*100:.1f}%, {a75['specialist_mastery_preserved_pct']}% kept, KL={a75['unseen_kl_32p']}b, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/scale12_and_fold_7b_v18.json")
+
+    # Validate XML well-formedness on all v16.4-v18.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -389,6 +489,8 @@ def main() -> int:
         "docs/assets/axis3_and_7b_v165.svg",
         "docs/assets/grand_unification_v17.svg",
         "docs/assets/organ_atlas_v17.svg",
+        "docs/assets/trifamily_multiplex_v18.svg",
+        "docs/assets/seam_and_scale12_v18.svg",
     ]:
         sp = REPO_ROOT / svg_rel
         ok_xml = False
@@ -400,7 +502,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v17.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v18.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 
