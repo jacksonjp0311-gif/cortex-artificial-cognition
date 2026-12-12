@@ -69,6 +69,45 @@ def haar_random_orthogonal(k: int, seed: int = 202616) -> Any:
     return (Q * signs).astype(np.float32)
 
 
+def holm_bonferroni_adjust(p_values: dict[str, float]) -> dict[str, float]:
+    """
+    Exact step-down Holm-Bonferroni multiple-testing correction (stdlib-safe).
+    Guarantees strong family-wise error rate (FWER) control across all swept arms/layers/strengths.
+    """
+    m = len(p_values)
+    if m == 0:
+        return {}
+    ordered = sorted(p_values.items(), key=lambda kv: float(kv[1]))
+    adjusted: dict[str, float] = {}
+    running_max = 0.0
+    for rank, (key, raw_p) in enumerate(ordered):
+        mult = m - rank
+        val = min(1.0, max(running_max, float(raw_p) * mult))
+        running_max = val
+        adjusted[key] = round(val, 6)
+    return {k: adjusted[k] for k in p_values}
+
+
+def evaluate_causal_independence(
+    *,
+    geom_orth_pct: float,
+    cross_margin_delta: float,
+    cross_kl_bits: float,
+    nonlinear_nonadditivity_ratio: float,
+) -> dict[str, Any]:
+    """
+    Explicitly separates geometric orthogonality from empirical causal independence
+    by reporting nonlinear logit non-additivity and cross-domain leakage side by side.
+    """
+    return {
+        "geometric_orthogonality_pct": round(float(geom_orth_pct), 2),
+        "empirical_cross_margin_delta": round(float(cross_margin_delta), 4),
+        "empirical_cross_kl_bits": round(float(cross_kl_bits), 5),
+        "nonlinear_nonadditivity_ratio": round(float(nonlinear_nonadditivity_ratio), 4),
+        "strictly_causally_independent": bool(abs(cross_margin_delta) < 0.05 and nonlinear_nonadditivity_ratio < 0.15),
+    }
+
+
 def evaluate_crucible_gate(
     *,
     delta_margin: float | None = None,

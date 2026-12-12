@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "18.0.0")
+        self.assertEqual(health["version"], "19.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         v15_7b = self._get_json("/api/v15/scaling_7b")
@@ -155,9 +155,12 @@ class TestCortexLocalServer(unittest.TestCase):
         self.assertTrue(v15_fr["strictly_full_rank_all_models"])
         self.assertLess(v15_fr["models"]["qwen25_7b"]["regime_a_prompts_4096"]["real"]["pr_over_d"], 0.02)
 
-        studio_st = self._get_json("/api/studio/status")
+        from unittest.mock import patch
+        import server.cortex_server as cs_mod
+        with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
+            studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "18.0.0")
+        self.assertEqual(studio_st["version"], "19.0.0")
         self.assertIn("cartridges", studio_st)
         self.assertIn("model_catalog", studio_st)
         self.assertTrue(any("OLMo-2" in m["id"] for m in studio_st["model_catalog"]))
@@ -203,6 +206,25 @@ class TestCortexLocalServer(unittest.TestCase):
         self.assertEqual(v18_s12["verdict"], "PASS")
         self.assertEqual(v18_s12["n_industries"], 12)
         self.assertEqual(v18_s12["post_12_industries_dual_domain"]["prior_amnesia"], 0.0)
+
+        v19_l19 = self._get_json("/api/v19/l19_self_verifier")
+        self.assertEqual(v19_l19["part_b1_verdict"], "PASS")
+        self.assertGreaterEqual(v19_l19["part_b1_tqa100_ood_rerank"]["l19_ood_probe_alone"]["acc"], 0.85)
+        v19_zh = self._get_json("/api/v19/zerohook_zm_distill")
+        self.assertEqual(v19_zh["verdict"], "PASS")
+        self.assertTrue(v19_zh["best_nullspace_zero_hook_arm"]["zero_hooks_verified"])
+        v19_ng = self._get_json("/api/v19/true_ngpt_causality")
+        self.assertEqual(sum(len(v) for v in v19_ng["runs"].values()), 12)
+        v19_fr = self._get_json("/api/v19/frozen_replication_crosstalk")
+        self.assertTrue(v19_fr["frozen_hyperparameters"]["zero_retuning_verified"])
+        self.assertGreaterEqual(v19_fr["kl_reduction_factor"], 2.0)
+
+        from cortex_lab.crucible import evaluate_causal_independence, holm_bonferroni_adjust
+        hb = holm_bonferroni_adjust({"a": 0.0005, "b": 0.02, "c": 0.4})
+        self.assertAlmostEqual(hb["a"], 0.0015, places=6)
+        self.assertAlmostEqual(hb["b"], 0.04, places=6)
+        ci_ev = evaluate_causal_independence(geom_orth_pct=80.0, cross_margin_delta=0.2, cross_kl_bits=0.1, nonlinear_nonadditivity_ratio=0.4)
+        self.assertFalse(ci_ev["strictly_causally_independent"])
 
         v13 = self._get_json("/api/v13/missing_variables")
         self.assertEqual(v13["V2_bilateral_kfac_gout"]["verdict"], "PASS")
