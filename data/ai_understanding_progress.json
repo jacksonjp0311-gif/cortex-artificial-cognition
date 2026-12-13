@@ -1,0 +1,138 @@
+{
+  "schema_version": "cortex.progress_tracker.v1",
+  "current_version": "v22.0.0",
+  "updated_utc": "2026-12-13T15:25:00Z",
+  "rubric": [
+    {
+      "band": "0-30%",
+      "label": "Observation",
+      "criteria": "Single-model empirical observation or correlational probe"
+    },
+    {
+      "band": "31-60%",
+      "label": "Null-Controlled Law",
+      "criteria": "Multi-seed replication with matched random/permutation null controls (p_holm < 0.05)"
+    },
+    {
+      "band": "61-80%",
+      "label": "Causal Intervention",
+      "criteria": "Causal manipulation across architectures or scales (0.5B-7B+) with collateral KL audit"
+    },
+    {
+      "band": "81-95%",
+      "label": "Frozen Cross-Family Law",
+      "criteria": "Zero-tuning / zero-hook law verified across >=3 model families and 35B+ scale"
+    },
+    {
+      "band": "96-100%",
+      "label": "Closed Frontier Theory",
+      "criteria": "Closed-form predictive theory verified on 70B+ dense/MoE and non-Transformer SSMs"
+    }
+  ],
+  "history": [
+    {
+      "version": "v16.5",
+      "label": "v16.5",
+      "milestone": "Bilateral K-FAC, 3-Layer Teleport & 12-Industry 7B",
+      "scores": { "geom": 68, "control": 65, "circuits": 40, "dynamics": 35, "reasoning": 28 }
+    },
+    {
+      "version": "v17.0",
+      "label": "v17",
+      "milestone": "Organ Atlas (88%) & Closed-Loop 7B Dual-Lock",
+      "scores": { "geom": 74, "control": 71, "circuits": 48, "dynamics": 41, "reasoning": 33 }
+    },
+    {
+      "version": "v18.0",
+      "label": "v18",
+      "milestone": "Tri-Family Multiplex, Seam Truth Probe & Arch Modularity",
+      "scores": { "geom": 78, "control": 76, "circuits": 55, "dynamics": 47, "reasoning": 38 }
+    },
+    {
+      "version": "v19.0",
+      "label": "v19",
+      "milestone": "Zero-Hook zM+b (7.61B PASS), L19 Verifier (87%) & True nGPT",
+      "scores": { "geom": 80, "control": 82, "circuits": 60, "dynamics": 51, "reasoning": 43 }
+    },
+    {
+      "version": "v20.0",
+      "label": "v20",
+      "milestone": "35B MoE Scale Proof, Frozen Llama 11.8x & Verbal->Math 93.3%",
+      "scores": { "geom": 85, "control": 87, "circuits": 64, "dynamics": 56, "reasoning": 47 }
+    },
+    {
+      "version": "v21.0",
+      "label": "v21",
+      "milestone": "Tri-Domain Code 100%/96%, L27 Top-K SAE, 20-Twin nGPT & OLMo-2",
+      "scores": { "geom": 89, "control": 89, "circuits": 73, "dynamics": 64, "reasoning": 53 }
+    },
+    {
+      "version": "v22.0",
+      "label": "v22",
+      "milestone": "97.6% MLP Pivot, 2D t_G (100% Code), 26x SAE 0-Hook Bake & nGPT/OPLoRA Audit",
+      "scores": { "geom": 90, "control": 91, "circuits": 79, "dynamics": 66, "reasoning": 56 }
+    }
+  ],
+  "layers": [
+    {
+      "id": "geom",
+      "name": "1. Representation Geometry",
+      "prev": 89,
+      "pct": 90,
+      "status": "Outlier-Audited 0.5B -> 35B",
+      "tone": "success",
+      "color": "#2563eb",
+      "receipts": ["data/tridomain_code_and_35b_channels_v21.json", "data/twostage_pivot_and_causal_transfer_v22.json"],
+      "holds": "v22 survived Sun et al. (2024) massive-activation audit on 35B L27: Z-scoring all 8,192 coords keeps PR=38.21 vs ~116 MP null while preserving C3<C1<C0<<C2. Dense 8-layer 35B sweep (1,920 .npy) confirmed C1 as the primary validity hub (M->C 85% at L12 -> 100% at L27; V->C 100% at L20).",
+      "gaps": "Full-rank N>8,192 capture on 35B, dense 27B/70B+ verification, and non-transformer SSMs (Mamba/RWKV)."
+    },
+    {
+      "id": "control",
+      "name": "2. Update & Subspace Control",
+      "prev": 89,
+      "pct": 91,
+      "status": "26x SAE 0-Hook + Exact Secant",
+      "tone": "success",
+      "color": "#059669",
+      "receipts": ["data/signed_sae_surgery_and_bake_v22.json", "data/ngpt_pareto_and_olmo2_gain_v22.json"],
+      "holds": "v22 Stage 1 zero-hook nullspace-baked signed Q++ SAE kept TQA 63-64% & AntiSyco 81.2% (p_holm=0.028) while slashing live KL 26x vs hooked (0.247b->0.00946b), beating AxBench supervised DiffMean (+2-4% acc at matched KL). Stage 3B exact Post-RMSNorm secant lifted OLMo-2 TQA +13.3% (45->58.3%, AntiSyco 78.1%, p_holm=0.0003) at 3.18x lower KL than unprojected. Closed ChatGPT audit eviction-safe SVD lock & post-fold weight leak checks (0.0e+00 error).",
+      "gaps": "Live causal steering at 27B-35B+ scale; long-horizon consolidation beyond 12 sequential tasks."
+    },
+    {
+      "id": "circuits",
+      "name": "3. Circuits & Routing",
+      "prev": 73,
+      "pct": 79,
+      "status": "97.6% MLP Pivot + 2D t_G",
+      "tone": "success",
+      "color": "#7c3aed",
+      "receipts": ["data/twostage_pivot_and_causal_transfer_v22.json", "data/signed_sae_surgery_and_bake_v22.json"],
+      "holds": "v22 Stage 4 localized the L12..L20 Formal->Verbal pivot: 97.6% occurs inside MLP blocks (+0.3652 delta cos, peaking +0.104 at L18.mlp) vs 2.4% in self-attention (-0.009). Buerger 2D (t_G, t_P) decomposition at L19 (cos_aff_neg=+0.141) proved polarity-invariant t_G aligns with Code (+0.446) & Math (+0.437) and hits 100% Aff / 100% Neg / 100% HumanEval-50 / 95% GSM8K-60 zero-shot, while explaining why 1D Q++ flipped to 18.8% on negated facts.",
+      "gaps": "Multi-layer nonlinear circuit replacement faithfulness (Top-K Transcoders across L19+L27) and cross-family circuit replication."
+    },
+    {
+      "id": "dynamics",
+      "name": "4. Training & Architecture Dynamics",
+      "prev": 64,
+      "pct": 66,
+      "status": "Curvature Leak & OPLoRA Wall",
+      "tone": "warning",
+      "color": "#d97706",
+      "receipts": ["data/ngpt_pareto_and_olmo2_gain_v22.json"],
+      "holds": "v22 Stage 3A self-corrected v21's plasticity confound across 5 seeds (df=4): at matched 20%/25%/30% new-skill accuracy, flat Pre-Norm+K-FAC beat True nGPT by 2.0-2.3x lower KL (3.37b vs 7.08b, t=-5.97) — identically even when alpha was frozen, proving hyperspherical row-retraction curvature breaks finite-step linear nullspace invariance. Static weight-SVD OPLoRA had lower KL at <=15% (1.29b vs 2.87b) but hit a plasticity ceiling below 20% on Seed 1 where measured Act x Grad K-FAC climbed to 42.6% mean (76.8% peak).",
+      "gaps": "100-task continual capacity-collapse curve & Spectral Sleep Consolidation; Step-0 pretraining emergence telescope."
+    },
+    {
+      "id": "reasoning",
+      "name": "5. Reasoning & Hallucination Control",
+      "prev": 53,
+      "pct": 56,
+      "status": "Prefix-Fork PRM · c_path Bound",
+      "tone": "warning",
+      "color": "#0891b2",
+      "receipts": ["data/prefix_beam_l19_decoding_v22.json", "data/twostage_pivot_and_causal_transfer_v22.json"],
+      "holds": "v22 Stage 2 confirmed s(Q,A)=c(Q)+c_path(A)+v_true(A) from both sides: on shared-prefix GSM8K-80 forks, PRM worst-token Step-Min L19 jumped disagreed-branch PairAcc to 65.4% vs Full-Chain 38.5% & LogProb 34.6% (acc 85.0%->88.75%, recovering 75% of Oracle gap), whereas free-form HumanEval-50 sampling confirmed divergent c_path drops 1D PairAcc to 40.4% (pass@1 76% vs 74% Greedy / 80% LP). Stage 4A also proved constant-vector L19 steering does not boost comparative Code/Math margins (HOLD), distinguishing linear probes from nonlinear circuits.",
+      "gaps": "Adversarial OOD distribution-shift stress lab (2D t_G + multi-layer consistency + conformal OOD abstention) and live 35B causal steering."
+    }
+  ]
+}

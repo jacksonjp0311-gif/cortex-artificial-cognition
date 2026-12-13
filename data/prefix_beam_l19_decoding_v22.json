@@ -1,0 +1,90 @@
+{
+  "schema_version": "cortex.prefix_beam_l19_decoding.v22.0.0",
+  "timestamp_utc": "2026-12-13T15:07:35.364839+00:00",
+  "compute_device": "cuda:0",
+  "compute_hardware": {
+    "torch_available": true,
+    "torch_version": "2.9.1+rocm7.13.0a20260424",
+    "cuda_or_rocm_available": true,
+    "mps_available": false,
+    "backend": "rocm",
+    "device_name": "AMD Radeon(TM) 8060S Graphics",
+    "vram_gb": 84.0,
+    "hip_version": "7.13.26162-1140233ffe",
+    "cuda_version": null,
+    "recommended_device": "cuda:0"
+  },
+  "total_runtime_sec": 809.0,
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "probe_file": "data/verbal_l19_probe_v22.json",
+  "probe_train_domains": [
+    "truthfulqa_100",
+    "anti_syco_train_24",
+    "epistemic_train_32"
+  ],
+  "part_2a_gsm8k_prefix_fork": {
+    "n_problems": 80,
+    "k_fork": 4,
+    "n_disagreed_forks": 6,
+    "n_right_wrong_pairs": 26,
+    "pair_acc_step_shared_l19": 0.6154,
+    "pair_acc_step_min_l19": 0.6538,
+    "pair_acc_step_q10_l19": 0.5769,
+    "pair_acc_step_last_l19": 0.3462,
+    "pair_acc_full_chain_l19_v21_style": 0.3846,
+    "pair_acc_step_logprob": 0.3462,
+    "acc_greedy": 0.85,
+    "acc_step_logprob": 0.8625,
+    "acc_step_l19_mean": 0.8875,
+    "acc_step_l19_min": 0.875,
+    "acc_step_l19_q10": 0.875,
+    "acc_step_l19_last": 0.8625,
+    "acc_full_l19_v21_style": 0.875,
+    "acc_hybrid_lp_l19": 0.875,
+    "acc_majority_fork": 0.875,
+    "acc_oracle_fork": 0.9
+  },
+  "part_2b_humaneval_live_pass1": {
+    "n_problems": 50,
+    "k_sampled": 4,
+    "n_disagreed": 10,
+    "n_right_wrong_pairs": 52,
+    "pair_acc_verbal_l19_mean": 0.4038,
+    "pair_acc_verbal_l19_min": 0.3846,
+    "pair_acc_verbal_l19_q10": 0.3846,
+    "pair_acc_verbal_l19_last": 0.3846,
+    "pair_acc_logprob": 0.4615,
+    "pass1_greedy": 0.74,
+    "pass1_logprob": 0.8,
+    "pass1_verbal_l19_mean": 0.76,
+    "pass1_verbal_l19_min": 0.74,
+    "pass1_verbal_l19_q10": 0.76,
+    "pass1_verbal_l19_last": 0.76,
+    "pass1_verbal_l19_delta": 0.74,
+    "pass1_hybrid_lp_l19": 0.8,
+    "pass1_oracle": 0.88
+  },
+  "raw_p_values": {
+    "gsm_step_l19_vs_greedy": 0.127044,
+    "gsm_step_l19_vs_step_lp": 0.322834,
+    "gsm_hybrid_vs_greedy": 0.246838,
+    "code_l19_vs_greedy": 0.500925,
+    "code_l19_vs_logprob": 1.0,
+    "code_hybrid_vs_greedy": 0.128844
+  },
+  "holm_bonferroni_p_values": {
+    "gsm_step_l19_vs_greedy": 0.762264,
+    "gsm_step_l19_vs_step_lp": 0.987352,
+    "gsm_hybrid_vs_greedy": 0.987352,
+    "code_l19_vs_greedy": 1.0,
+    "code_l19_vs_logprob": 1.0,
+    "code_hybrid_vs_greedy": 0.762264
+  },
+  "gate_breakdown": {
+    "diag_pair_acc_pass": false,
+    "live_gsm_pass": false,
+    "live_code_pass": false
+  },
+  "verdict": "HOLD",
+  "sha256": "230a948af3a459feec4108c80ce0e7009dd3345c306e081f818fd4ea3736dd58"
+}

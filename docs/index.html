@@ -106,7 +106,7 @@
           &ldquo;Today, on one laptop, the lid is open. The era of blind trust ends when ordinary people refuse to stay locked outside the machine.&rdquo;
         </blockquote>
 
-        <p>You can watch real computation flow layer by layer. You can catch mistakes as they happen and verify them automatically. You can trace the actual internal pathways responsible for an answer&mdash;attention heads and MLP blocks&mdash;measured against independent peer-reviewed science. You can steer a model live mid-generation, mine its real failures, and surgically teach it better habits while cutting collateral damage to everything else it knows by an order of magnitude. And anyone on Earth can download the verifier and audit every single claim on an ordinary CPU.</p>
+        <p>On one laptop, you can inspect real model activations layer by layer, make a targeted intervention or weight edit, and test both what improved and what broke. You can trace internal attention and MLP pathways against null controls, steer or bake compact skills into native weights while measuring collateral KL drift, run task-specific guarded checks during generation, and govern hardware stability live through PulseFlow. Anyone on Earth can run <code>cortex verify</code> on a normal CPU to audit every receipt hash, statistical gate, and SDK invariant&mdash;or rerun the full PyTorch experiments on a local GPU to test every claim from scratch.</p>
 
         <p>This is bigger than a single paper. It is bigger than one repository.</p>
 
@@ -168,7 +168,7 @@
 
       <!-- Run the Tool & CPU Verifier -->
       <div class="cta-panel">
-        <h3>Run CORTEX &amp; Audit Every Claim on Your Own CPU</h3>
+        <h3>Run CORTEX &amp; Verify Receipts on CPU (or Rerun Full Experiments on GPU)</h3>
         <p>Works locally across Windows, macOS, and Linux with AMD ROCm / NVIDIA CUDA / Apple MPS GPU or CPU auto-switching, Ollama, LM Studio, vLLM, llama.cpp, PyTorch mid-layer hooks, or Cloud BYOK. Zero GPU required to verify all <code>v1.0&ndash;v21.0</code> receipts (Tri-Domain <code>Language&harr;Math&harr;Code</code> Validity <code>PASS</code>, <code>L27.mlp</code> Top-K SAE Disentanglement, Matched-90% <code>True nGPT &times; K-FAC</code>, Tri-Family Post-Norm <code>OLMo-2</code> Zero-Hook, and <code>N=4,096&gt;d</code> full-rank audit).</p>
         <div class="code-strip">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
 cd cortex-artificial-cognition

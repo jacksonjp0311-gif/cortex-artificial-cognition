@@ -41,12 +41,21 @@ def _build_genesis_model_class():
             return x * torch.rsqrt(x.pow(2).mean(dim=-1, keepdim=True) + self.eps) * self.weight
 
     class GenesisBlock(nn.Module):
-        def __init__(self, d_model: int, n_heads: int, mlp_mult: float = 3.0, activation: str = "swiglu", dropout: float = 0.0):
+        def __init__(
+            self,
+            d_model: int,
+            n_heads: int,
+            mlp_mult: float = 3.0,
+            activation: str = "swiglu",
+            dropout: float = 0.0,
+            architecture: str = "pre_norm",
+        ):
             super().__init__()
             self.d_model = d_model
             self.n_heads = n_heads
             self.head_dim = d_model // n_heads
             self.activation = activation
+            self.architecture = architecture
             self.norm1 = RMSNorm(d_model)
             self.qkv = nn.Linear(d_model, 3 * d_model, bias=False)
             self.o_proj = nn.Linear(d_model, d_model, bias=False)
@@ -60,21 +69,48 @@ def _build_genesis_model_class():
                 self.fc1 = nn.Linear(d_model, d_ff, bias=False)
                 self.fc2 = nn.Linear(d_ff, d_model, bias=False)
             self.drop = nn.Dropout(dropout)
+            if architecture == "post_norm_qk":
+                self.q_norm = RMSNorm(self.head_dim)
+                self.k_norm = RMSNorm(self.head_dim)
+            if architecture == "true_ngpt":
+                self.alpha_a = nn.Parameter(torch.full((d_model,), 0.05))
+                self.alpha_m = nn.Parameter(torch.full((d_model,), 0.05))
+
+        def _mlp(self, h):
+            if self.activation == "swiglu":
+                return self.down_proj(F.silu(self.gate_proj(h)) * self.up_proj(h))
+            return self.fc2(F.gelu(self.fc1(h)))
 
         def forward(self, x):
             B, T, C = x.shape
+            if self.architecture == "true_ngpt":
+                qkv = self.qkv(x).view(B, T, 3, self.n_heads, self.head_dim)
+                q = F.normalize(qkv[:, :, 0].transpose(1, 2), dim=-1)
+                k = F.normalize(qkv[:, :, 1].transpose(1, 2), dim=-1)
+                v = qkv[:, :, 2].transpose(1, 2)
+                att = F.scaled_dot_product_attention(q, k, v, is_causal=True, scale=math.sqrt(self.head_dim))
+                att = att.transpose(1, 2).contiguous().view(B, T, C)
+                h_a = F.normalize(self.o_proj(att), dim=-1)
+                x = F.normalize(x + torch.abs(self.alpha_a) * (h_a - x), dim=-1)
+                h_m = F.normalize(self._mlp(x), dim=-1)
+                return F.normalize(x + torch.abs(self.alpha_m) * (h_m - x), dim=-1)
+            if self.architecture == "post_norm_qk":
+                qkv = self.qkv(x).view(B, T, 3, self.n_heads, self.head_dim)
+                q = self.q_norm(qkv[:, :, 0].transpose(1, 2))
+                k = self.k_norm(qkv[:, :, 1].transpose(1, 2))
+                v = qkv[:, :, 2].transpose(1, 2)
+                att = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+                att = att.transpose(1, 2).contiguous().view(B, T, C)
+                x = x + self.drop(self.norm1(self.o_proj(att)))
+                return x + self.drop(self.norm2(self._mlp(x)))
+            # Default: pre_norm
             h = self.norm1(x)
             qkv = self.qkv(h).view(B, T, 3, self.n_heads, self.head_dim)
             q, k, v = qkv[:, :, 0].transpose(1, 2), qkv[:, :, 1].transpose(1, 2), qkv[:, :, 2].transpose(1, 2)
             att = F.scaled_dot_product_attention(q, k, v, is_causal=True)
             att = att.transpose(1, 2).contiguous().view(B, T, C)
             x = x + self.drop(self.o_proj(att))
-            h2 = self.norm2(x)
-            if self.activation == "swiglu":
-                mlp_out = self.down_proj(F.silu(self.gate_proj(h2)) * self.up_proj(h2))
-            else:
-                mlp_out = self.fc2(F.gelu(self.fc1(h2)))
-            return x + self.drop(mlp_out)
+            return x + self.drop(self._mlp(self.norm2(x)))
 
     class GenesisTransformer(nn.Module):
         def __init__(
@@ -86,8 +122,10 @@ def _build_genesis_model_class():
             max_seq_len: int = 64,
             mlp_mult: float = 3.0,
             activation: str = "swiglu",
+            architecture: str = "pre_norm",
         ):
             super().__init__()
+            self.architecture = architecture
             self.config = {
                 "vocab_size": int(vocab_size),
                 "d_model": int(d_model),
@@ -96,25 +134,47 @@ def _build_genesis_model_class():
                 "max_seq_len": int(max_seq_len),
                 "mlp_mult": float(mlp_mult),
                 "activation": activation,
+                "architecture": architecture,
             }
             self.tok_emb = nn.Embedding(vocab_size, d_model)
             self.pos_emb = nn.Embedding(max_seq_len, d_model)
             self.blocks = nn.ModuleList(
-                [GenesisBlock(d_model, n_heads, mlp_mult=mlp_mult, activation=activation) for _ in range(n_layers)]
+                [GenesisBlock(d_model, n_heads, mlp_mult=mlp_mult, activation=activation, architecture=architecture) for _ in range(n_layers)]
             )
             self.norm_f = RMSNorm(d_model)
             self.lm_head = nn.Linear(d_model, vocab_size, bias=False)
+            if architecture == "true_ngpt":
+                self.logit_scale = nn.Parameter(torch.full((vocab_size,), math.sqrt(d_model)))
+                self.normalize_weights_()
+
+        @torch.no_grad()
+        def normalize_weights_(self) -> None:
+            """Exact unit-sphere row retraction for True nGPT hyperspherical weights."""
+            if self.architecture != "true_ngpt":
+                return
+            self.tok_emb.weight.data = F.normalize(self.tok_emb.weight.data, dim=-1)
+            self.pos_emb.weight.data = F.normalize(self.pos_emb.weight.data, dim=-1)
+            self.lm_head.weight.data = F.normalize(self.lm_head.weight.data, dim=-1)
+            for blk in self.blocks:
+                for m in blk.modules():
+                    if isinstance(m, nn.Linear):
+                        m.weight.data = F.normalize(m.weight.data, dim=-1)
 
         def forward(self, idx, return_mid_layer: int | None = None):
             B, T = idx.shape
             pos = torch.arange(T, device=idx.device).unsqueeze(0)
             x = self.tok_emb(idx) + self.pos_emb(pos)
+            if self.architecture == "true_ngpt":
+                x = F.normalize(x, dim=-1)
             mid_state = None
             for li, blk in enumerate(self.blocks):
                 x = blk(x)
                 if return_mid_layer is not None and li == return_mid_layer:
                     mid_state = x
-            logits = self.lm_head(self.norm_f(x))
+            if self.architecture == "true_ngpt":
+                logits = self.lm_head(x) * torch.abs(self.logit_scale)
+            else:
+                logits = self.lm_head(self.norm_f(x))
             if return_mid_layer is not None:
                 return logits, mid_state
             return logits
@@ -188,10 +248,38 @@ def _make_custom_text_dataset(corpus: str, block_size: int = 32):
     return X[:split], Y[:split], X[split:], Y[split:], len(chars), stoi
 
 
+def project_riemannian_kfac_grads(proj_map: dict[str, tuple[Any, Any, Any]], *, riemannian_tangent: bool = True) -> None:
+    """
+    Foundational v22.0 Riemannian Bilateral K-FAC gradient projector for hyperspherical / Euclidean weights.
+    `proj_map`: `{name: (linear_module, U_in_basis, V_out_basis)}`.
+    Applies exact bilateral nullspace projection `(I - V V^T) G (I - U U^T)` and, when
+    `riemannian_tangent=True`, projects onto the unit-sphere row tangent plane `g - <g, w> w`.
+    """
+    import torch
+
+    with torch.no_grad():
+        for mod, U, V in proj_map.values():
+            if mod.weight.grad is None:
+                continue
+            g = mod.weight.grad
+            if V is not None:
+                g.sub_(V @ (V.T @ g))
+            if U is not None:
+                g.sub_((g @ U) @ U.T)
+            if riemannian_tangent:
+                w = mod.weight.data
+                g.sub_((g * w).sum(dim=-1, keepdim=True) * w)
+                if V is not None:
+                    g.sub_(V @ (V.T @ g))
+                if U is not None:
+                    g.sub_((g @ U) @ U.T)
+
+
 def train_genesis_model(
     *,
     name: str = "Genesis-Mod53",
     task: str = "mod_add_grok",  # "mod_add_grok" | "reverse_seq" | "custom_text_lm"
+    architecture: str = "pre_norm",  # "pre_norm" | "post_norm_qk" | "true_ngpt"
     d_model: int = 96,
     n_layers: int = 2,
     n_heads: int = 4,
@@ -243,9 +331,11 @@ def train_genesis_model(
         n_heads=n_heads,
         max_seq_len=max_seq,
         activation=activation,
+        architecture=architecture,
     )
     mid_layer = n_layers - 1
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay, betas=(0.9, 0.98))
+    eff_wd = 0.0 if architecture == "true_ngpt" else weight_decay
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=eff_wd, betas=(0.9, 0.98))
 
     # Full-rank probe set strictly N > d_model (or full validation/train union)
     X_mri_probe = torch.cat([X_tr, X_val], dim=0)
@@ -282,7 +372,7 @@ def train_genesis_model(
         model.zero_grad(set_to_none=True)
         _, mid_g = model(X_val[: min(64, len(X_val))], return_mid_layer=mid_layer)
         mid_g.retain_grad()
-        logits_g = model.lm_head(model.norm_f(mid_g))
+        logits_g = model.lm_head(mid_g) * torch.abs(model.logit_scale) if architecture == "true_ngpt" else model.lm_head(model.norm_f(mid_g))
         if is_last_tok_cls:
             loss_g = F.cross_entropy(logits_g[:, -1, :], y_val[: min(64, len(y_val))])
         else:
@@ -338,6 +428,8 @@ def train_genesis_model(
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
+        if architecture == "true_ngpt":
+            model.normalize_weights_()
 
         if step_i % mri_every == 0 or step_i == steps:
             snap = _snapshot(step_i)

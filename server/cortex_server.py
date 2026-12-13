@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "21.0.0",
-                    "edition": "v21.0: Tri-Domain Language<->Math<->Code Validity PASS (7.61B 100%, 35B MoE 96% + C0-C3 & N=1,024), L27.mlp Top-K SAE Disentanglement, Matched-90% True nGPT x K-FAC & Tri-Family OLMo-2 Post-Norm Zero-Hook",
+                    "version": "22.0.0",
+                    "edition": "v22.0: PulseFlow Homeostasis Governor, Signed SAE 0-Hook Baking (26x KL Drop vs Hooked), Eviction-Safe K-FAC, Matched-Plasticity nGPT/OPLoRA Audit, Exact Post-RMSNorm Secant OLMo-2 & Verbal->Code/Math Causal Steering",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1556,6 +1556,11 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v21/contrastive_l19_gsm8k": DATA_DIR / "contrastive_l19_gsm8k_v21.json",
             "/api/v21/l27_sae_disentangle": DATA_DIR / "l27_sae_disentangle_v21.json",
             "/api/v21/matched_ngpt_olmo2": DATA_DIR / "matched_ngpt_and_olmo2_v21.json",
+            "/api/v22/signed_sae_bake": DATA_DIR / "signed_sae_surgery_and_bake_v22.json",
+            "/api/v22/prefix_beam_l19": DATA_DIR / "prefix_beam_l19_decoding_v22.json",
+            "/api/v22/ngpt_pareto_olmo2": DATA_DIR / "ngpt_pareto_and_olmo2_gain_v22.json",
+            "/api/v22/twostage_pivot_steering": DATA_DIR / "twostage_pivot_and_causal_transfer_v22.json",
+            "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
             from cortex_lab.cartridge import list_cartridges
@@ -1574,7 +1579,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "21.0.0",
+                        "version": "22.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1601,6 +1606,63 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             doc = json.loads(fp.read_text(encoding="utf-8"))
             doc["_verified_sha256"] = file_sha256_cached(fp)
             self._send_json(doc)
+            return
+
+        if path == "/api/system/pulseflow/status":
+            from cortex_lab.pulseflow import read_recent_pulseflow_frames, sample_ecosystem_frame
+            live = sample_ecosystem_frame(scan_processes=True)
+            hist = read_recent_pulseflow_frames(limit=25)
+            latest_job = next((f for f in reversed(hist) if f.get("job", {}).get("job_name")), hist[-1] if hist else {})
+            homeo = live["homeostasis"]
+            agent_brief = {
+                "timestamp_utc": live["timestamp_utc"],
+                "safe_to_launch_gpu_job": bool(
+                    homeo["directive"] in ("GREEN_NOMINAL", "PACE_DWELL")
+                    and live["memory"]["ram_free_gb"] >= 16.0
+                    and live["competing_ai_gb"] < 12.0
+                ),
+                "directive": homeo["directive"],
+                "homeostatic_slack_pct": homeo["homeostatic_slack_pct"],
+                "ram_free_gb": live["memory"]["ram_free_gb"],
+                "competing_ai_gb": live["competing_ai_gb"],
+                "recommended_sae_batch_size": 64 if live["gpu"].get("gpu_backend") == "rocm" else 128,
+                "recommended_large_solve_device": "cpu",
+                "recommended_attn_impl": "eager" if live["gpu"].get("gpu_backend") == "rocm" else "sdpa",
+                "active_job": latest_job.get("job", {}),
+                "reason": homeo["reason"],
+            }
+            self._send_json({"status": "ok", "live": live, "latest_job_frame": latest_job, "agent_brief": agent_brief})
+            return
+
+        if path == "/api/system/pulseflow/history":
+            from cortex_lab.pulseflow import read_recent_pulseflow_frames
+            frames = read_recent_pulseflow_frames(limit=120)
+            self._send_json({"status": "ok", "count": len(frames), "frames": frames})
+            return
+
+        if path == "/api/system/pulseflow/agent_brief":
+            from cortex_lab.pulseflow import read_recent_pulseflow_frames, sample_ecosystem_frame
+            live = sample_ecosystem_frame(scan_processes=True)
+            hist = read_recent_pulseflow_frames(limit=10)
+            latest_job = next((f for f in reversed(hist) if f.get("job", {}).get("job_name")), {})
+            homeo = live["homeostasis"]
+            self._send_json(
+                {
+                    "timestamp_utc": live["timestamp_utc"],
+                    "safe_to_launch_gpu_job": bool(
+                        homeo["directive"] in ("GREEN_NOMINAL", "PACE_DWELL")
+                        and live["memory"]["ram_free_gb"] >= 16.0
+                        and live["competing_ai_gb"] < 12.0
+                    ),
+                    "directive": homeo["directive"],
+                    "homeostatic_slack_pct": homeo["homeostatic_slack_pct"],
+                    "ram_free_gb": live["memory"]["ram_free_gb"],
+                    "competing_ai_gb": live["competing_ai_gb"],
+                    "gpu": live["gpu"],
+                    "active_job": latest_job.get("job", {}),
+                    "reason": homeo["reason"],
+                }
+            )
             return
 
         if path == "/api/ledger":
@@ -1885,6 +1947,23 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 )
             except Exception as exc:
                 self._send_json({"error": f"Weight-Mixer error: {exc}"}, status=500)
+            return
+
+        if path == "/api/system/pulseflow/canary":
+            from cortex_lab.pulseflow import PulseFlowGovernor, run_gpu_numeric_canary
+            res = run_gpu_numeric_canary("cuda:0")
+            try:
+                gov = PulseFlowGovernor("manual_gpu_canary", device="cuda:0")
+                gov.pulse(
+                    step=1,
+                    total_steps=1,
+                    stage="gpu_canary",
+                    kernel_ms=float(res.get("canary_ms", 0.0)),
+                    metrics={"ok": res.get("ok"), "max_abs_err": res.get("max_abs_err")},
+                )
+            except Exception:
+                pass
+            self._send_json(res)
             return
 
         if path == "/api/studio/architect/propose":

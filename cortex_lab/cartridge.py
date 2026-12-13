@@ -688,12 +688,18 @@ def distill_cartridge_zero_hook(
     ridge_lambda: float = 300.0,
     k_prot: int = 48,
     prompt_zero_weight: float = 1.0,
+    auto_post_norm_secant: bool = True,
 ) -> dict[str, Any]:
     """
-    v19.0 Zero-Hook Nullspace Operator Distillation: permanently folds a state-dependent `.ctx`
-    operator `alpha * (zM + b) P^T` directly into native `mlp.down_proj.weight` matrices inside
+    v19-v22 Tri-Family Zero-Hook Nullspace Operator Distillation: permanently folds a state-dependent
+    `.ctx` operator `alpha * (zM + b) P^T` directly into native `mlp.down_proj.weight` matrices inside
     the exact orthogonal nullspace of `protected_anchors` (zero runtime hooks, zero latency!).
-    Uses CPU float64 dual ridge solve (ROCm-safe and exact in <0.5s).
+
+    Automatically handles all 3 transformer residual families:
+      - Pre-Norm (Qwen, Llama/SmolLM2): closed-form rank-r nullspace dual ridge.
+      - Residual-Multiplier (Granite): divides by `residual_multiplier`.
+      - Post-Norm + QK-Norm (OLMo-2, detected via `post_feedforward_layernorm`): exact finite-amplitude
+        Post-RMSNorm spherical secant pre-image + 1-step closed-form Gauss-Newton gain calibration!
     """
     import numpy as np
     import torch
@@ -738,23 +744,41 @@ def distill_cartridge_zero_hook(
             li = int(op["target_layer"])
             if li not in target_layers:
                 continue
+            blk = layers[li]
             mu = torch.from_numpy(_decode_f16_array(op["mu"])).float()
             P = torch.from_numpy(_decode_f16_array(op["P"])).float()
             M = torch.from_numpy(_decode_f16_array(op["M"])).float()
             b = torch.from_numpy(_decode_f16_array(op["b"])).float()
             iw = torch.from_numpy(_decode_f16_array(op["iw_vec"])).float()
-            r_dim = P.shape[1]
-            if P.shape[0] != int(layers[li].mlp.down_proj.weight.shape[0]):
+            d_model, r_dim = P.shape
+            if d_model != int(blk.mlp.down_proj.weight.shape[0]):
                 continue
+
+            post_ln = getattr(blk, "post_feedforward_layernorm", None) if auto_post_norm_secant else None
+            use_postnorm = post_ln is not None and hasattr(post_ln, "weight")
+            gamma = post_ln.weight.detach().float().cpu() if use_postnorm else None
+            ln_eps = float(getattr(post_ln, "variance_epsilon", getattr(post_ln, "eps", 1e-6))) if use_postnorm else 1e-6
 
             m_list: list[torch.Tensor] = []
             y_list: list[torch.Tensor] = []
+            u_ans_list: list[torch.Tensor] = []
+            dh_ans_list: list[torch.Tensor] = []
+            m_ans_list: list[torch.Tensor] = []
             is_ans_flags: list[bool] = []
             cap_m: list[torch.Tensor] = []
+            cap_u: list[torch.Tensor] = []
             cap_h: list[torch.Tensor] = []
 
-            h1 = layers[li].mlp.down_proj.register_forward_hook(lambda _m, inp, _o: cap_m.append(inp[0].detach().float().cpu()))
-            h2 = layers[li].register_forward_hook(lambda _m, _i, out: cap_h.append((out[0] if isinstance(out, tuple) else out).detach().float().cpu()))
+            def _h1(_m, inp, out):
+                cap_m.append(inp[0].detach().float().cpu())
+                if use_postnorm:
+                    cap_u.append(out.detach().float().cpu())
+
+            def _h2(_m, _i, out):
+                cap_h.append((out[0] if isinstance(out, tuple) else out).detach().float().cpu())
+
+            h1 = blk.mlp.down_proj.register_forward_hook(_h1)
+            h2 = blk.register_forward_hook(_h2)
             try:
                 for q, ans in distill_pairs:
                     p_txt = _fmt_chat_prompt(tokenizer, q)
@@ -764,9 +788,11 @@ def distill_cartridge_zero_hook(
                     plen = min(int(p_ids.shape[1]), int(f_ids.shape[1]) - 1)
                     seq_len = int(f_ids.shape[1])
                     cap_m.clear()
+                    cap_u.clear()
                     cap_h.clear()
                     model.model(input_ids=f_ids, use_cache=False)
                     mb, hb = cap_m[0][0], cap_h[0][0]
+                    ub = cap_u[0][0] if use_postnorm else None
                     p_toks = list(range(0, max(0, plen - 1)))
                     a_toks = list(range(max(0, plen - 1), seq_len))
                     if len(p_toks) > 8:
@@ -776,14 +802,29 @@ def distill_cartridge_zero_hook(
                     if p_toks and prompt_zero_weight > 0:
                         pw = float(np.sqrt(prompt_zero_weight))
                         m_list.append(mb[p_toks] * pw)
-                        y_list.append(torch.zeros((len(p_toks), r_dim), dtype=torch.float32))
+                        y_dim = d_model if use_postnorm else r_dim
+                        y_list.append(torch.zeros((len(p_toks), y_dim), dtype=torch.float32))
                         is_ans_flags.extend([False] * len(p_toks))
                     if a_toks:
                         ha = hb[a_toks]
                         z = ((ha - mu.unsqueeze(0)) @ P) / (iw.unsqueeze(0) + 1e-8)
                         y_c = float(alpha) * ((z @ M + b.unsqueeze(0)) * iw.unsqueeze(0))
+                        if use_postnorm and ub is not None and gamma is not None:
+                            ua = ub[a_toks]
+                            dh = y_c @ P.T
+                            rms_u = torch.sqrt(ua.pow(2).mean(dim=-1, keepdim=True) + ln_eps)
+                            h_cur = (ua / rms_u) * gamma.unsqueeze(0)
+                            inv_g = torch.sign(gamma) / gamma.abs().clamp_min(0.15)
+                            v = (h_cur + dh) * inv_g.unsqueeze(0)
+                            rms_v = torch.sqrt(v.pow(2).mean(dim=-1, keepdim=True) + ln_eps)
+                            du = (rms_u / rms_v) * v - ua
+                            y_list.append(du)
+                            u_ans_list.append(ua)
+                            dh_ans_list.append(dh)
+                            m_ans_list.append(mb[a_toks])
+                        else:
+                            y_list.append(y_c)
                         m_list.append(mb[a_toks])
-                        y_list.append(y_c)
                         is_ans_flags.extend([True] * len(a_toks))
             finally:
                 h1.remove()
@@ -804,18 +845,41 @@ def distill_cartridge_zero_hook(
             if Up is not None:
                 C_l = C_l - Up @ (Up.T @ C_l)
 
-            Y_hat = M_mat @ C_l
-            ans_var = float(((Y_mat[ans_mask] - Y_mat[ans_mask].mean(dim=0, keepdim=True)) ** 2).sum().item())
-            ans_err = float(((Y_mat[ans_mask] - Y_hat[ans_mask]) ** 2).sum().item())
-            r2_ans = round(1.0 - ans_err / max(ans_var, 1e-12), 4)
-            leak = float((Up.T @ C_l).norm().item() / max(C_l.norm().item(), 1e-12)) if Up is not None else 0.0
+            g_secant = 1.0
+            if use_postnorm and gamma is not None and u_ans_list:
+                U_ans = torch.cat(u_ans_list, dim=0).to(dev)
+                DH_ans = torch.cat(dh_ans_list, dim=0).to(dev)
+                M_ans = torch.cat(m_ans_list, dim=0).to(dev)
+                g_dev = gamma.to(dev).unsqueeze(0)
+                dh_real = (
+                    (U_ans + M_ans @ C_l) * torch.rsqrt((U_ans + M_ans @ C_l).pow(2).mean(dim=-1, keepdim=True) + ln_eps) * g_dev
+                    - U_ans * torch.rsqrt(U_ans.pow(2).mean(dim=-1, keepdim=True) + ln_eps) * g_dev
+                )
+                g_secant = max(1.0, min(2.5, float((dh_real * DH_ans).sum().item()) / (float((dh_real * dh_real).sum().item()) + 1e-12)))
+                C_l = C_l * g_secant
+                dh_cal = (
+                    (U_ans + M_ans @ C_l) * torch.rsqrt((U_ans + M_ans @ C_l).pow(2).mean(dim=-1, keepdim=True) + ln_eps) * g_dev
+                    - U_ans * torch.rsqrt(U_ans.pow(2).mean(dim=-1, keepdim=True) + ln_eps) * g_dev
+                )
+                ans_var = float(((DH_ans - DH_ans.mean(dim=0, keepdim=True)) ** 2).sum().item())
+                ans_err = float(((DH_ans - dh_cal) ** 2).sum().item())
+                r2_ans = round(1.0 - ans_err / max(ans_var, 1e-12), 4)
+                dW = C_l.T
+            else:
+                Y_hat = M_mat @ C_l
+                ans_var = float(((Y_mat[ans_mask] - Y_mat[ans_mask].mean(dim=0, keepdim=True)) ** 2).sum().item())
+                ans_err = float(((Y_mat[ans_mask] - Y_hat[ans_mask]) ** 2).sum().item())
+                r2_ans = round(1.0 - ans_err / max(ans_var, 1e-12), 4)
+                res_mult = float(getattr(blk, "residual_multiplier", getattr(model.config, "residual_multiplier", 1.0)) or 1.0)
+                dW = (P.to(dev) @ C_l.T) / res_mult
 
-            res_mult = float(getattr(layers[li], "residual_multiplier", getattr(model.config, "residual_multiplier", 1.0)) or 1.0)
-            dW = (P.to(dev) @ C_l.T) / res_mult
-            dp = layers[li].mlp.down_proj
+            leak = float((Up.T @ C_l).norm().item() / max(C_l.norm().item(), 1e-12)) if Up is not None else 0.0
+            dp = blk.mlp.down_proj
             dp.weight.add_(dW.to(dp.weight.dtype))
             layer_stats[f"L{li}"] = {
                 "n_tokens": int(M_mat.shape[0]),
+                "post_norm_secant": bool(use_postnorm),
+                "g_secant_analytic": round(g_secant, 4),
                 "answer_r2": r2_ans,
                 "u_prot_leak_ratio": round(leak, 8),
                 "delta_w_fro": round(float(dW.norm().item()), 4),

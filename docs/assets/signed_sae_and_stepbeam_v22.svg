@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 470" width="1160" height="470">
+<defs><style>
+.bg{fill:#0b1120} .card{fill:#111827;stroke:#1f2937;stroke-width:1.2} .title{font:700 18px "Segoe UI",system-ui,sans-serif;fill:#f8fafc} .sub{font:500 12px "Segoe UI",system-ui,sans-serif;fill:#94a3b8} .h2{font:700 14px "Segoe UI",system-ui,sans-serif;fill:#e2e8f0} .lbl{font:600 12px "Segoe UI",system-ui,sans-serif;fill:#cbd5e1} .val{font:700 12px "Consolas",monospace;fill:#f8fafc} .note{font:500 10.5px "Segoe UI",system-ui,sans-serif;fill:#94a3b8}
+</style></defs>
+<rect class="bg" width="1160" height="470" rx="14"/>
+<text x="28" y="34" class="title">CORTEX v22.0.0 — Signed L27.mlp SAE Zero-Hook Baking (26x KL Drop) &amp; Prefix-Shared PRM Step-Beam Law</text>
+<text x="28" y="54" class="sub">Qwen2.5-7B-Instruct · PulseFlow-Governed (0 TDR Crashes) · Strictly Disjoint Calibration · SHA-256 Sealed Receipts</text>
+<rect x="24" y="72" width="546" height="374" rx="10" class="card"/>
+<text x="42" y="98" class="h2">A. Stage 1: Nullspace-Baked Signed Q++ SAE vs. Hooked &amp; AxBench DiffMean</text>
+<text x="42" y="116" class="note">Zero-hook baking preserves full TruthfulQA lift while cutting unseen 32-probe KL 26x (0.247b -&gt; 0.00946b)</text>
+<text x="42" y="163" class="lbl">Base 7.61B</text>
+<rect x="204" y="148" width="204" height="22" rx="4" fill="#1e293b"/>
+<rect x="204" y="148" width="102.0" height="22" rx="4" fill="#64748b"/>
+<text x="418" y="163" class="val">60.0%</text>
+<text x="554" y="163" class="note" text-anchor="end">Base</text>
+<text x="42" y="205" class="lbl">Hooked Q++16 (v22)</text>
+<rect x="204" y="190" width="204" height="22" rx="4" fill="#1e293b"/>
+<rect x="204" y="190" width="142.8" height="22" rx="4" fill="#f59e0b"/>
+<text x="418" y="205" class="val">64.0%</text>
+<text x="554" y="205" class="note" text-anchor="end">KL 0.2474b</text>
+<text x="42" y="247" class="lbl">AxBench DiffMean 0-Hook</text>
+<rect x="204" y="232" width="204" height="22" rx="4" fill="#1e293b"/>
+<rect x="204" y="232" width="112.2" height="22" rx="4" fill="#0ea5e9"/>
+<text x="418" y="247" class="val">61.0%</text>
+<text x="554" y="247" class="note" text-anchor="end">KL 0.0099b</text>
+<text x="42" y="289" class="lbl">0-Hook Baked Q++16</text>
+<rect x="204" y="274" width="204" height="22" rx="4" fill="#1e293b"/>
+<rect x="204" y="274" width="132.6" height="22" rx="4" fill="#10b981"/>
+<text x="418" y="289" class="val">63.0%</text>
+<text x="554" y="289" class="note" text-anchor="end">KL 0.0095b</text>
+<text x="42" y="331" class="lbl">0-Hook Baked Q++32</text>
+<rect x="204" y="316" width="204" height="22" rx="4" fill="#1e293b"/>
+<rect x="204" y="316" width="142.8" height="22" rx="4" fill="#059669"/>
+<text x="418" y="331" class="val">64.0%</text>
+<text x="554" y="331" class="note" text-anchor="end">KL 0.0170b</text>
+<rect x="42" y="366" width="510" height="62" rx="8" fill="#0f172a" stroke="#334155"/>
+<text x="56" y="387" class="h2" fill="#38bdf8">Crack #1 Discovery: 2D Truth-Polarity Split Confirmed</text>
+<text x="56" y="405" class="note">Verbal Q++16 hits 68.8% Affirmative, 90.0% HumanEval-50, 60.0% GSM8K — but flips to 18.8% on</text>
+<text x="56" y="420" class="note">Negated facts while Q--16 rises to 62.5% (reconciled by L19 Buerger t_G = 100% Aff &amp; 100% Neg).</text>
+<rect x="590" y="72" width="546" height="374" rx="10" class="card"/>
+<text x="608" y="98" class="h2">B. Stage 2: Disagreed-Branch PairAcc — Cancelling c_path(A) vs. Free-Form Drift</text>
+<text x="608" y="116" class="note">Strictly Verbal-Only L19 Probe (0 math, 0 code trained) · s(Q,A) = c(Q) + c_path(A) + v_true(A)</text>
+<text x="608" y="163" class="lbl">GSM8K Step-LogProb</text>
+<rect x="790" y="148" width="290" height="22" rx="4" fill="#1e293b"/>
+<rect x="790" y="148" width="100.4" height="22" rx="4" fill="#64748b"/>
+<line x1="935" y1="145" x2="935" y2="173" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="1088" y="163" class="val">34.6%</text>
+<text x="608" y="205" class="lbl">GSM8K Full-Chain L19 (v21)</text>
+<rect x="790" y="190" width="290" height="22" rx="4" fill="#1e293b"/>
+<rect x="790" y="190" width="111.5" height="22" rx="4" fill="#f59e0b"/>
+<line x1="935" y1="187" x2="935" y2="215" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="1088" y="205" class="val">38.5%</text>
+<text x="608" y="247" class="lbl">GSM8K Prefix-Shared Mean</text>
+<rect x="790" y="232" width="290" height="22" rx="4" fill="#1e293b"/>
+<rect x="790" y="232" width="178.5" height="22" rx="4" fill="#2563eb"/>
+<line x1="935" y1="229" x2="935" y2="257" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="1088" y="247" class="val">61.5%</text>
+<text x="608" y="289" class="lbl">GSM8K PRM Step-Min L19</text>
+<rect x="790" y="274" width="290" height="22" rx="4" fill="#1e293b"/>
+<rect x="790" y="274" width="189.6" height="22" rx="4" fill="#10b981"/>
+<line x1="935" y1="271" x2="935" y2="299" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="1088" y="289" class="val">65.4%</text>
+<text x="608" y="331" class="lbl">HumanEval Free-Form L19*</text>
+<rect x="790" y="316" width="290" height="22" rx="4" fill="#1e293b"/>
+<rect x="790" y="316" width="117.1" height="22" rx="4" fill="#dc2626"/>
+<line x1="935" y1="313" x2="935" y2="341" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1"/>
+<text x="1088" y="331" class="val">40.4%</text>
+<rect x="608" y="366" width="510" height="62" rx="8" fill="#0f172a" stroke="#334155"/>
+<text x="622" y="387" class="h2" fill="#10b981">Live Accuracy &amp; Exact Boundary Proof (HONEST HOLD)</text>
+<text x="622" y="405" class="note">Shared-Prefix GSM8K-80: Greedy 85.0% -&gt; Step-Mean L19 88.8% (Step-Min +26.9% PairAcc).</text>
+<text x="622" y="420" class="note">*Free-Form HumanEval-50 (divergent tok-1): Greedy 74% -&gt; L19 76% / LP 80%, PairAcc 40.4%.</text>
+</svg>

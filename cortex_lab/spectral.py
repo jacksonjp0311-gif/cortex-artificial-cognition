@@ -132,6 +132,37 @@ def analyze_matrix_mri(X, seed: int = 202616, compute_cv: bool = True) -> dict[s
     pr_ratio = round(null_stat["pr"] / max(real_stat["pr"], 1e-6), 2)
     k95_ratio = round(null_stat["k_95"] / max(real_stat["k_95"], 1), 2)
 
+    # Crack #2 Guard (Sun et al., 2024 Massive Activations / Inter-Channel Norm Imbalance):
+    # Compute outlier-ablated PR (dropping top-16 highest-variance axes) AND per-coordinate Z-scored
+    # correlation-matrix PR so spectral tightness can never be faked by a few outlier channels.
+    Xc_f64 = X_arr.astype(np.float64) - X_arr.astype(np.float64).mean(axis=0, keepdims=True)
+    col_var = Xc_f64.var(axis=0)
+    med_var = float(np.median(col_var))
+    max_over_med = round(float(col_var.max() / max(med_var, 1e-12)), 2) if d > 0 else 1.0
+    k_drop = min(16, max(1, d // 8))
+    keep_mask = np.ones(d, dtype=bool)
+    if d > k_drop + 4:
+        keep_mask[np.argsort(-col_var)[:k_drop]] = False
+        ev_drop = cov_eigs_float64(Xc_f64[:, keep_mask])
+        pr_drop = float((ev_drop.sum() ** 2) / max(float(np.sum(ev_drop ** 2)), 1e-30))
+    else:
+        pr_drop = real_stat["pr"]
+    col_std = np.sqrt(col_var)
+    active_cols = col_std > 1e-8
+    if int(active_cols.sum()) > 4:
+        Xz = Xc_f64[:, active_cols] / col_std[active_cols][None, :]
+        ev_z = cov_eigs_float64(Xz)
+        pr_z = float((ev_z.sum() ** 2) / max(float(np.sum(ev_z ** 2)), 1e-30))
+    else:
+        pr_z = real_stat["pr"]
+    outlier_audit = {
+        "max_over_median_coord_var": max_over_med,
+        "drop16_outlier_pr": round(pr_drop, 2),
+        "drop16_tightness_vs_null": round(null_stat["pr"] / max(pr_drop, 1e-6), 2),
+        "zscore_corr_pr": round(pr_z, 2),
+        "zscore_tightness_vs_null": round(null_stat["pr"] / max(pr_z, 1e-6), 2),
+    }
+
     cv_out: dict[str, float] = {}
     if compute_cv and N >= 24:
         split = int(N * 0.75)
@@ -157,6 +188,7 @@ def analyze_matrix_mri(X, seed: int = 202616, compute_cv: bool = True) -> dict[s
         "null": null_stat,
         "pr_tightness_vs_null": pr_ratio,
         "k95_compression_vs_null": k95_ratio,
+        "outlier_resistance_audit": outlier_audit,
         "cv_heldout_variance": cv_out,
     }
 

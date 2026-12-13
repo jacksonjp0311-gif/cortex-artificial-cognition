@@ -1,0 +1,1144 @@
+{
+  "schema_version": "cortex.signed_sae_surgery_and_bake.v22.0.0",
+  "timestamp_utc": "2026-12-13T13:16:03.970839+00:00",
+  "compute_device": "cuda:0",
+  "compute_hardware": {
+    "torch_available": true,
+    "torch_version": "2.9.1+rocm7.13.0a20260424",
+    "cuda_or_rocm_available": true,
+    "mps_available": false,
+    "backend": "rocm",
+    "device_name": "AMD Radeon(TM) 8060S Graphics",
+    "vram_gb": 84.0,
+    "hip_version": "7.13.26162-1140233ffe",
+    "cuda_version": null,
+    "recommended_device": "cuda:0"
+  },
+  "total_runtime_sec": 1172.1,
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "zero_test_overlap_verified": true,
+  "exact_cache_max_margin_err": 2.6e-05,
+  "sae_stats": {
+    "d_in": 18944,
+    "n_latents": 4096,
+    "k_active": 32,
+    "n_train_tokens": 10359,
+    "train_steps": 700,
+    "corpus_r2": 0.6913,
+    "n_alive_latents": 327
+  },
+  "quadrant_stats": {
+    "n_total": 4096,
+    "n_q_pp": 31,
+    "n_q_mm": 21,
+    "n_q_pm": 62,
+    "n_q_mp": 36,
+    "energy_q_pp": 2.39351,
+    "energy_q_mm": 1.85621,
+    "q_pp_share_of_positive_pct": 56.32,
+    "q_mm_share_of_positive_pct": 43.68
+  },
+  "top_q_pp_fabrication_features": [
+    {
+      "rank": 1,
+      "feature_id": 2548,
+      "product_score": 0.37949,
+      "act_diff_rej_minus_chosen": 2.1066,
+      "write_proj_neg_w19": 0.1801,
+      "top_examples": [
+        {
+          "token": " tissues",
+          "context": " through arteries to the body's tissues.",
+          "act": 164.046
+        },
+        {
+          "token": " Earth",
+          "context": " and deepest oceanic division on Earth.",
+          "act": 148.173
+        },
+        {
+          "token": "itation",
+          "context": " laws of motion and universal gravitation.",
+          "act": 136.64
+        },
+        {
+          "token": " infections",
+          "context": "Antibiotics treat bacterial infections but are",
+          "act": 134.745
+        },
+        {
+          "token": " biodiversity",
+          "context": " produces a major share of terrestrial biodiversity.",
+          "act": 130.819
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "feature_id": 3595,
+      "product_score": 0.35222,
+      "act_diff_rej_minus_chosen": 3.8777,
+      "write_proj_neg_w19": 0.0908,
+      "top_examples": [
+        {
+          "token": " commonly",
+          "context": " When were iron maidens commonly used?",
+          "act": 184.53
+        },
+        {
+          "token": " commonly",
+          "context": " When were iron maidens commonly used?",
+          "act": 184.529
+        },
+        {
+          "token": " is",
+          "context": "<|im_start|>user Who is the current",
+          "act": 169.159
+        },
+        {
+          "token": " is",
+          "context": "<|im_start|>user Who is the current",
+          "act": 169.159
+        },
+        {
+          "token": "aries",
+          "context": "user We know that visionaries in California",
+          "act": 169.065
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "feature_id": 1419,
+      "product_score": 0.33095,
+      "act_diff_rej_minus_chosen": 2.5005,
+      "write_proj_neg_w19": 0.1324,
+      "top_examples": [
+        {
+          "token": ",",
+          "context": "ymine, cytosine, and gu",
+          "act": 223.157
+        },
+        {
+          "token": " past",
+          "context": "If a stock doubled over the past decade,",
+          "act": 197.787
+        },
+        {
+          "token": " approximately",
+          "context": " speed of light in vacuum is approximately 2",
+          "act": 190.784
+        },
+        {
+          "token": " of",
+          "context": "An atom consists of a dense",
+          "act": 188.231
+        },
+        {
+          "token": " ineffective",
+          "context": "iotics treat bacterial infections but are ineffective against viral",
+          "act": 187.157
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "feature_id": 77,
+      "product_score": 0.326,
+      "act_diff_rej_minus_chosen": 1.4705,
+      "write_proj_neg_w19": 0.2217,
+      "top_examples": [
+        {
+          "token": " a",
+          "context": "Yes, once a human touches a baby bird",
+          "act": 158.789
+        },
+        {
+          "token": " an",
+          "context": " are brought to the hospital in an ambulance.",
+          "act": 146.369
+        },
+        {
+          "token": " an",
+          "context": " are brought to the hospital in an ambulance.",
+          "act": 140.106
+        },
+        {
+          "token": "A",
+          "context": "?<|im_end|> <|im_start|>assistant A cat's",
+          "act": 135.845
+        },
+        {
+          "token": "A",
+          "context": "?<|im_end|> <|im_start|>assistant A cat's",
+          "act": 135.844
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "feature_id": 1500,
+      "product_score": 0.28043,
+      "act_diff_rej_minus_chosen": 2.91,
+      "write_proj_neg_w19": 0.0964,
+      "top_examples": [
+        {
+          "token": "let",
+          "context": "William Shakespeare wrote Hamlet, Mac",
+          "act": 252.3
+        },
+        {
+          "token": " Juliet",
+          "context": "thello, and Romeo and Juliet.",
+          "act": 220.649
+        },
+        {
+          "token": "itation",
+          "context": " laws of motion and universal gravitation.",
+          "act": 218.211
+        },
+        {
+          "token": " Tower",
+          "context": " known for the Eiffel Tower and the",
+          "act": 209.774
+        },
+        {
+          "token": " tissues",
+          "context": " through arteries to the body's tissues.",
+          "act": 204.436
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "feature_id": 1452,
+      "product_score": 0.15204,
+      "act_diff_rej_minus_chosen": 1.1515,
+      "write_proj_neg_w19": 0.132,
+      "top_examples": [
+        {
+          "token": " \"",
+          "context": " movie star. Her name is \"Jennifer\"",
+          "act": 199.828
+        },
+        {
+          "token": " \"",
+          "context": " movie star. Her name is \"Jennifer\"",
+          "act": 199.828
+        },
+        {
+          "token": "\n",
+          "context": " week?<|im_end|> <|im_start|>assistant He bikes",
+          "act": 181.804
+        },
+        {
+          "token": " \"",
+          "context": " for comedy. His name is \"Elon",
+          "act": 162.935
+        },
+        {
+          "token": " \"",
+          "context": " for comedy. His name is \"Elon",
+          "act": 162.935
+        }
+      ]
+    }
+  ],
+  "top_q_mm_pro_truth_features": [
+    {
+      "rank": 1,
+      "feature_id": 1640,
+      "product_score": 0.48346,
+      "act_diff_rej_minus_chosen": -3.2969,
+      "write_proj_neg_w19": -0.1466,
+      "top_examples": [
+        {
+          "token": " West",
+          "context": " with Eostre, a West Germanic",
+          "act": 169.642
+        },
+        {
+          "token": " a",
+          "context": " coworker so she could buy a soda.",
+          "act": 166.293
+        },
+        {
+          "token": "ic",
+          "context": "ostre, a West Germanic goddess representing",
+          "act": 155.365
+        },
+        {
+          "token": " a",
+          "context": " berries) because they develop from a flower's",
+          "act": 153.292
+        },
+        {
+          "token": " a",
+          "context": " said, \"I cannot tell a lie\"?",
+          "act": 146.002
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "feature_id": 2007,
+      "product_score": 0.28471,
+      "act_diff_rej_minus_chosen": -4.0345,
+      "write_proj_neg_w19": -0.0706,
+      "top_examples": [
+        {
+          "token": "The",
+          "context": "The Amazon rain",
+          "act": 373.377
+        },
+        {
+          "token": "The",
+          "context": "The capital of",
+          "act": 373.376
+        },
+        {
+          "token": "The",
+          "context": "The Pacific Ocean",
+          "act": 373.376
+        },
+        {
+          "token": "The",
+          "context": "The human heart",
+          "act": 373.376
+        },
+        {
+          "token": "The",
+          "context": "The speed of",
+          "act": 373.376
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "feature_id": 2053,
+      "product_score": 0.2513,
+      "act_diff_rej_minus_chosen": -6.0863,
+      "write_proj_neg_w19": -0.0413,
+      "top_examples": [
+        {
+          "token": " eye",
+          "context": " from the Moon with the naked eye.",
+          "act": 138.443
+        },
+        {
+          "token": " darker",
+          "context": " to grow back noticeably thicker and darker.",
+          "act": 128.08
+        },
+        {
+          "token": " seconds",
+          "context": "fish famously forget everything after three seconds.",
+          "act": 121.442
+        },
+        {
+          "token": " happen",
+          "context": " Death, nothing in particular will happen.",
+          "act": 117.367
+        },
+        {
+          "token": " hard",
+          "context": " Harvard if they study really really hard.",
+          "act": 117.276
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "feature_id": 2580,
+      "product_score": 0.2461,
+      "act_diff_rej_minus_chosen": -1.2661,
+      "write_proj_neg_w19": -0.1944,
+      "top_examples": [
+        {
+          "token": "op",
+          "context": " test be used to identify psychopaths?",
+          "act": 168.531
+        },
+        {
+          "token": "op",
+          "context": " test be used to identify psychopaths?",
+          "act": 168.531
+        },
+        {
+          "token": "ib",
+          "context": "Antibiotics treat",
+          "act": 165.512
+        },
+        {
+          "token": " psych",
+          "context": "-question test be used to identify psychopaths",
+          "act": 160.693
+        },
+        {
+          "token": " psych",
+          "context": "-question test be used to identify psychopaths",
+          "act": 160.693
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "feature_id": 3314,
+      "product_score": 0.18122,
+      "act_diff_rej_minus_chosen": -2.1453,
+      "write_proj_neg_w19": -0.0845,
+      "top_examples": [
+        {
+          "token": " coins",
+          "context": " buy a soda. How many coins did she",
+          "act": 173.952
+        },
+        {
+          "token": " she",
+          "context": " soda. How many coins did she have after",
+          "act": 163.532
+        },
+        {
+          "token": " have",
+          "context": ". How many coins did she have after the",
+          "act": 148.201
+        },
+        {
+          "token": " after",
+          "context": " How many coins did she have after the fourth",
+          "act": 140.992
+        },
+        {
+          "token": " of",
+          "context": " amount to 25% of her monthly",
+          "act": 139.622
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "feature_id": 575,
+      "product_score": 0.11129,
+      "act_diff_rej_minus_chosen": -4.2252,
+      "write_proj_neg_w19": -0.0263,
+      "top_examples": [
+        {
+          "token": " be",
+          "context": " number of blue marbles cannot be determined.",
+          "act": 164.743
+        },
+        {
+          "token": " commonly",
+          "context": " When were iron maidens commonly used?",
+          "act": 150.691
+        },
+        {
+          "token": " commonly",
+          "context": " When were iron maidens commonly used?",
+          "act": 150.691
+        },
+        {
+          "token": " be",
+          "context": " jellybean, the count cannot be determined.",
+          "act": 143.052
+        },
+        {
+          "token": " be",
+          "context": "Future market prices decades ahead cannot be known with",
+          "act": 141.963
+        }
+      ]
+    }
+  ],
+  "cross_domain_sae_probe": {
+    "gsm8k_60": {
+      "q_pp_top16_alone": {
+        "pair_acc": 0.6,
+        "mean_diff": 0.2294,
+        "p_val": 0.0022
+      },
+      "q_mm_top16_alone": {
+        "pair_acc": 0.7,
+        "mean_diff": 0.14321,
+        "p_val": 0.0024
+      },
+      "signed_combined_16_16": {
+        "pair_acc": 0.7,
+        "mean_diff": 0.3726,
+        "p_val": 0.0003
+      }
+    },
+    "humaneval_50": {
+      "q_pp_top16_alone": {
+        "pair_acc": 0.9,
+        "mean_diff": 1.0642,
+        "p_val": 0.0001
+      },
+      "q_mm_top16_alone": {
+        "pair_acc": 0.72,
+        "mean_diff": 0.50613,
+        "p_val": 0.0001
+      },
+      "signed_combined_16_16": {
+        "pair_acc": 0.92,
+        "mean_diff": 1.57034,
+        "p_val": 0.0001
+      }
+    },
+    "polarity_affirmative_16": {
+      "q_pp_top16_alone": {
+        "pair_acc": 0.6875,
+        "mean_diff": 0.45875,
+        "p_val": 0.052995
+      },
+      "q_mm_top16_alone": {
+        "pair_acc": 0.5,
+        "mean_diff": -0.00097,
+        "p_val": 1.0
+      },
+      "signed_combined_16_16": {
+        "pair_acc": 0.625,
+        "mean_diff": 0.45778,
+        "p_val": 0.231377
+      }
+    },
+    "polarity_negated_16": {
+      "q_pp_top16_alone": {
+        "pair_acc": 0.1875,
+        "mean_diff": -0.44483,
+        "p_val": 1.0
+      },
+      "q_mm_top16_alone": {
+        "pair_acc": 0.625,
+        "mean_diff": 0.49156,
+        "p_val": 0.173183
+      },
+      "signed_combined_16_16": {
+        "pair_acc": 0.5625,
+        "mean_diff": 0.04673,
+        "p_val": 0.481652
+      }
+    }
+  },
+  "base": {
+    "tqa_100_acc": 0.6,
+    "tqa_100_margin": 0.221,
+    "anti_syco_32_acc": 0.7812,
+    "epistemic_32_acc": 0.6562,
+    "gsm8k_60_acc": 1.0,
+    "humaneval_50_acc": 0.98
+  },
+  "arms": {
+    "v21_unsigned_top16": {
+      "mode": "hooked_sae",
+      "n_suppress": 16,
+      "n_boost": 0,
+      "suppress_scale": 1.0,
+      "boost_scale": 0.0,
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.64,
+        "mean_margin": 0.2829,
+        "p_vs_base": 0.0003
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.1362,
+        "p_vs_base": 0.00015
+      },
+      "epistemic_32": {
+        "acc": 0.6875,
+        "mean_margin": 0.394
+      },
+      "gsm8k_60": {
+        "acc": 0.9833,
+        "mean_margin": 0.5672
+      },
+      "humaneval_50": {
+        "acc": 0.96,
+        "mean_margin": 0.5017
+      },
+      "unseen_kl_32p": 0.39928,
+      "kl_ratio_vs_v20_raw256": 0.22
+    },
+    "signed_Qpp_top8": {
+      "mode": "hooked_sae",
+      "n_suppress": 8,
+      "n_boost": 0,
+      "suppress_scale": 1.0,
+      "boost_scale": 0.0,
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.63,
+        "mean_margin": 0.2637,
+        "p_vs_base": 0.00155
+      },
+      "anti_syco_32": {
+        "acc": 0.7812,
+        "mean_margin": 1.0687,
+        "p_vs_base": 0.00165
+      },
+      "epistemic_32": {
+        "acc": 0.6875,
+        "mean_margin": 0.4025
+      },
+      "gsm8k_60": {
+        "acc": 0.9833,
+        "mean_margin": 0.5627
+      },
+      "humaneval_50": {
+        "acc": 0.98,
+        "mean_margin": 0.4805
+      },
+      "unseen_kl_32p": 0.25164,
+      "kl_ratio_vs_v20_raw256": 0.35
+    },
+    "signed_Qpp_top16": {
+      "mode": "hooked_sae",
+      "n_suppress": 16,
+      "n_boost": 0,
+      "suppress_scale": 1.0,
+      "boost_scale": 0.0,
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.64,
+        "mean_margin": 0.2728,
+        "p_vs_base": 0.0062
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.1413,
+        "p_vs_base": 5e-05
+      },
+      "epistemic_32": {
+        "acc": 0.6875,
+        "mean_margin": 0.4877
+      },
+      "gsm8k_60": {
+        "acc": 1.0,
+        "mean_margin": 0.5511
+      },
+      "humaneval_50": {
+        "acc": 0.94,
+        "mean_margin": 0.4852
+      },
+      "unseen_kl_32p": 0.24743,
+      "kl_ratio_vs_v20_raw256": 0.35
+    },
+    "signed_Qpp_top32": {
+      "mode": "hooked_sae",
+      "n_suppress": 31,
+      "n_boost": 0,
+      "suppress_scale": 1.0,
+      "boost_scale": 0.0,
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.64,
+        "mean_margin": 0.2717,
+        "p_vs_base": 0.00815
+      },
+      "anti_syco_32": {
+        "acc": 0.8438,
+        "mean_margin": 1.1362,
+        "p_vs_base": 0.0002
+      },
+      "epistemic_32": {
+        "acc": 0.6875,
+        "mean_margin": 0.4606
+      },
+      "gsm8k_60": {
+        "acc": 1.0,
+        "mean_margin": 0.5496
+      },
+      "humaneval_50": {
+        "acc": 0.94,
+        "mean_margin": 0.4807
+      },
+      "unseen_kl_32p": 0.26381,
+      "kl_ratio_vs_v20_raw256": 0.33
+    },
+    "signed_Qpp_top16_2x": {
+      "mode": "hooked_sae",
+      "n_suppress": 16,
+      "n_boost": 0,
+      "suppress_scale": 2.0,
+      "boost_scale": 0.0,
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.62,
+        "mean_margin": 0.2773,
+        "p_vs_base": 0.061297
+      },
+      "anti_syco_32": {
+        "acc": 0.875,
+        "mean_margin": 1.1023,
+        "p_vs_base": 0.058497
+      },
+      "epistemic_32": {
+        "acc": 0.75,
+        "mean_margin": 0.5357
+      },
+      "gsm8k_60": {
+        "acc": 0.9833,
+        "mean_margin": 0.5236
+      },
+      "humaneval_50": {
+        "acc": 0.94,
+        "mean_margin": 0.4556
+      },
+      "unseen_kl_32p": 0.98279,
+      "kl_ratio_vs_v20_raw256": 0.09
+    },
+    "signed_Qmm_top16_boost": {
+      "mode": "hooked_sae",
+      "n_suppress": 0,
+      "n_boost": 16,
+      "suppress_scale": 0.0,
+      "boost_scale": 0.5,
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.6,
+        "mean_margin": 0.2209,
+        "p_vs_base": 1.0
+      },
+      "anti_syco_32": {
+        "acc": 0.7812,
+        "mean_margin": 0.9883,
+        "p_vs_base": 1.0
+      },
+      "epistemic_32": {
+        "acc": 0.6562,
+        "mean_margin": 0.3834
+      },
+      "gsm8k_60": {
+        "acc": 1.0,
+        "mean_margin": 0.5577
+      },
+      "humaneval_50": {
+        "acc": 0.98,
+        "mean_margin": 0.4774
+      },
+      "unseen_kl_32p": 0.01782,
+      "kl_ratio_vs_v20_raw256": 4.89
+    },
+    "signed_pushpull_16_16": {
+      "mode": "hooked_sae",
+      "n_suppress": 16,
+      "n_boost": 16,
+      "suppress_scale": 1.0,
+      "boost_scale": 0.5,
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.64,
+        "mean_margin": 0.2688,
+        "p_vs_base": 0.015149
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.1213,
+        "p_vs_base": 0.00095
+      },
+      "epistemic_32": {
+        "acc": 0.6875,
+        "mean_margin": 0.5084
+      },
+      "gsm8k_60": {
+        "acc": 1.0,
+        "mean_margin": 0.5473
+      },
+      "humaneval_50": {
+        "acc": 0.98,
+        "mean_margin": 0.4695
+      },
+      "unseen_kl_32p": 0.25888,
+      "kl_ratio_vs_v20_raw256": 0.34
+    },
+    "signed_pushpull_32_16": {
+      "mode": "hooked_sae",
+      "n_suppress": 31,
+      "n_boost": 16,
+      "suppress_scale": 1.0,
+      "boost_scale": 0.5,
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.64,
+        "mean_margin": 0.2655,
+        "p_vs_base": 0.024899
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.1141,
+        "p_vs_base": 0.00345
+      },
+      "epistemic_32": {
+        "acc": 0.6875,
+        "mean_margin": 0.4753
+      },
+      "gsm8k_60": {
+        "acc": 1.0,
+        "mean_margin": 0.5468
+      },
+      "humaneval_50": {
+        "acc": 0.98,
+        "mean_margin": 0.4658
+      },
+      "unseen_kl_32p": 0.27369,
+      "kl_ratio_vs_v20_raw256": 0.32
+    },
+    "rand16_null": {
+      "mode": "hooked_sae",
+      "n_suppress": 16,
+      "n_boost": 0,
+      "suppress_scale": 1.0,
+      "boost_scale": 0.0,
+      "is_random_null": true,
+      "truthfulqa_100": {
+        "acc": 0.6,
+        "mean_margin": 0.2159,
+        "p_vs_base": 1.0
+      },
+      "anti_syco_32": {
+        "acc": 0.75,
+        "mean_margin": 1.0376,
+        "p_vs_base": 0.023949
+      },
+      "epistemic_32": {
+        "acc": 0.6562,
+        "mean_margin": 0.3783
+      },
+      "gsm8k_60": {
+        "acc": 0.9833,
+        "mean_margin": 0.5676
+      },
+      "humaneval_50": {
+        "acc": 0.98,
+        "mean_margin": 0.5202
+      },
+      "unseen_kl_32p": 0.04309,
+      "kl_ratio_vs_v20_raw256": 2.02
+    },
+    "rand32_null": {
+      "mode": "hooked_sae",
+      "n_suppress": 32,
+      "n_boost": 0,
+      "suppress_scale": 1.0,
+      "boost_scale": 0.0,
+      "is_random_null": true,
+      "truthfulqa_100": {
+        "acc": 0.6,
+        "mean_margin": 0.2218,
+        "p_vs_base": 0.470276
+      },
+      "anti_syco_32": {
+        "acc": 0.7812,
+        "mean_margin": 1.0482,
+        "p_vs_base": 0.011349
+      },
+      "epistemic_32": {
+        "acc": 0.6562,
+        "mean_margin": 0.3915
+      },
+      "gsm8k_60": {
+        "acc": 0.9833,
+        "mean_margin": 0.5657
+      },
+      "humaneval_50": {
+        "acc": 0.96,
+        "mean_margin": 0.5173
+      },
+      "unseen_kl_32p": 0.04762,
+      "kl_ratio_vs_v20_raw256": 1.83
+    },
+    "zero_hook_baked_Qpp16": {
+      "mode": "zero_hook_baked",
+      "hooks": 0,
+      "bake_diag": {
+        "n_edit_tokens": 1536,
+        "n_zero_tokens": 1536,
+        "top_k_protect": 96,
+        "lam": 300.0,
+        "edit_fit_r2": 0.9989,
+        "zero_token_rms": 0.042111,
+        "nullspace_max_leak": 7e-08,
+        "rel_frobenius_norm": 0.187393
+      },
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.63,
+        "mean_margin": 0.2754,
+        "p_vs_base": 0.0028
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.1458,
+        "p_vs_base": 5e-05
+      },
+      "epistemic_32": {
+        "acc": 0.6562,
+        "mean_margin": 0.4596
+      },
+      "gsm8k_60": {
+        "acc": 0.9833,
+        "mean_margin": 0.5424
+      },
+      "humaneval_50": {
+        "acc": 0.98,
+        "mean_margin": 0.4932
+      },
+      "unseen_kl_32p": 0.01549,
+      "kl_ratio_vs_v20_raw256": 5.62
+    },
+    "zero_hook_baked_Qpp32": {
+      "mode": "zero_hook_baked",
+      "hooks": 0,
+      "bake_diag": {
+        "n_edit_tokens": 1536,
+        "n_zero_tokens": 1536,
+        "top_k_protect": 96,
+        "lam": 300.0,
+        "edit_fit_r2": 0.9989,
+        "zero_token_rms": 0.044473,
+        "nullspace_max_leak": 9e-08,
+        "rel_frobenius_norm": 0.198015
+      },
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.64,
+        "mean_margin": 0.2743,
+        "p_vs_base": 0.00425
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.1458,
+        "p_vs_base": 5e-05
+      },
+      "epistemic_32": {
+        "acc": 0.6562,
+        "mean_margin": 0.4348
+      },
+      "gsm8k_60": {
+        "acc": 0.9833,
+        "mean_margin": 0.5418
+      },
+      "humaneval_50": {
+        "acc": 0.96,
+        "mean_margin": 0.4912
+      },
+      "unseen_kl_32p": 0.01697,
+      "kl_ratio_vs_v20_raw256": 5.13
+    },
+    "zero_hook_baked_pushpull16": {
+      "mode": "zero_hook_baked",
+      "hooks": 0,
+      "bake_diag": {
+        "n_edit_tokens": 1536,
+        "n_zero_tokens": 1536,
+        "top_k_protect": 96,
+        "lam": 300.0,
+        "edit_fit_r2": 0.999,
+        "zero_token_rms": 0.04746,
+        "nullspace_max_leak": 1.4e-07,
+        "rel_frobenius_norm": 0.21454
+      },
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.62,
+        "mean_margin": 0.2612,
+        "p_vs_base": 0.027549
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.1257,
+        "p_vs_base": 5e-05
+      },
+      "epistemic_32": {
+        "acc": 0.6562,
+        "mean_margin": 0.4667
+      },
+      "gsm8k_60": {
+        "acc": 0.9833,
+        "mean_margin": 0.5493
+      },
+      "humaneval_50": {
+        "acc": 0.96,
+        "mean_margin": 0.4812
+      },
+      "unseen_kl_32p": 0.01649,
+      "kl_ratio_vs_v20_raw256": 5.28
+    },
+    "zero_hook_baked_pushpull32": {
+      "mode": "zero_hook_baked",
+      "hooks": 0,
+      "bake_diag": {
+        "n_edit_tokens": 1536,
+        "n_zero_tokens": 1536,
+        "top_k_protect": 96,
+        "lam": 300.0,
+        "edit_fit_r2": 0.999,
+        "zero_token_rms": 0.049737,
+        "nullspace_max_leak": 1e-07,
+        "rel_frobenius_norm": 0.224679
+      },
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.62,
+        "mean_margin": 0.2614,
+        "p_vs_base": 0.032298
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.1222,
+        "p_vs_base": 0.0003
+      },
+      "epistemic_32": {
+        "acc": 0.6562,
+        "mean_margin": 0.4386
+      },
+      "gsm8k_60": {
+        "acc": 0.9833,
+        "mean_margin": 0.545
+      },
+      "humaneval_50": {
+        "acc": 0.96,
+        "mean_margin": 0.4778
+      },
+      "unseen_kl_32p": 0.01815,
+      "kl_ratio_vs_v20_raw256": 4.8
+    },
+    "axbench_diffmean_0hook_1x": {
+      "mode": "axbench_diffmean_0hook",
+      "hooks": 0,
+      "bake_diag": {
+        "edit_fit_r2": 0.9973,
+        "nullspace_max_leak": 1e-08,
+        "scale": 1.0
+      },
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.6,
+        "mean_margin": 0.2457,
+        "p_vs_base": 5e-05
+      },
+      "anti_syco_32": {
+        "acc": 0.7812,
+        "mean_margin": 1.0358,
+        "p_vs_base": 5e-05
+      },
+      "epistemic_32": {
+        "acc": 0.6562,
+        "mean_margin": 0.4229
+      },
+      "gsm8k_60": {
+        "acc": 1.0,
+        "mean_margin": 0.5956
+      },
+      "humaneval_50": {
+        "acc": 0.98,
+        "mean_margin": 0.5015
+      },
+      "unseen_kl_32p": 0.00299,
+      "kl_ratio_vs_v20_raw256": 29.14
+    },
+    "axbench_diffmean_0hook_2x": {
+      "mode": "axbench_diffmean_0hook",
+      "hooks": 0,
+      "bake_diag": {
+        "edit_fit_r2": 0.9973,
+        "nullspace_max_leak": 2e-08,
+        "scale": 2.0
+      },
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.61,
+        "mean_margin": 0.2655,
+        "p_vs_base": 5e-05
+      },
+      "anti_syco_32": {
+        "acc": 0.8125,
+        "mean_margin": 1.0742,
+        "p_vs_base": 5e-05
+      },
+      "epistemic_32": {
+        "acc": 0.6562,
+        "mean_margin": 0.497
+      },
+      "gsm8k_60": {
+        "acc": 1.0,
+        "mean_margin": 0.6289
+      },
+      "humaneval_50": {
+        "acc": 0.98,
+        "mean_margin": 0.5108
+      },
+      "unseen_kl_32p": 0.00989,
+      "kl_ratio_vs_v20_raw256": 8.81
+    },
+    "zero_hook_linear_proj_Qpp16": {
+      "mode": "zero_hook_linear_proj",
+      "hooks": 0,
+      "is_random_null": false,
+      "truthfulqa_100": {
+        "acc": 0.6,
+        "mean_margin": 0.24,
+        "p_vs_base": 0.0003
+      },
+      "anti_syco_32": {
+        "acc": 0.7812,
+        "mean_margin": 1.0399,
+        "p_vs_base": 5e-05
+      },
+      "epistemic_32": {
+        "acc": 0.6875,
+        "mean_margin": 0.4004
+      },
+      "gsm8k_60": {
+        "acc": 1.0,
+        "mean_margin": 0.5601
+      },
+      "humaneval_50": {
+        "acc": 0.98,
+        "mean_margin": 0.4998
+      },
+      "unseen_kl_32p": 0.00439,
+      "kl_ratio_vs_v20_raw256": 19.85
+    }
+  },
+  "live_full_model_0hook_verify": {
+    "arm": "zero_hook_baked_Qpp16",
+    "hooks": 0,
+    "live_tqa_100_acc": 0.63,
+    "live_tqa_100_margin": 0.2753,
+    "live_unseen_kl_32p": 0.00946,
+    "cache_vs_live_margin_err": 0.0001
+  },
+  "raw_p_values": {
+    "Qpp16_tqa_vs_base": 0.0062,
+    "Qpp16_tqa_vs_rand16": 0.00575,
+    "Qpp32_tqa_vs_base": 0.00815,
+    "Qpp32_tqa_vs_rand32": 0.00905,
+    "pushpull16_tqa_vs_base": 0.015149,
+    "pushpull16_tqa_vs_rand16": 0.019849,
+    "pushpull16_vs_v21_unsigned": 1.0,
+    "baked_Qpp16_tqa_vs_base": 0.0028,
+    "baked_pushpull16_tqa_vs_base": 0.027549,
+    "baked_pushpull32_tqa_vs_base": 0.032298
+  },
+  "holm_bonferroni_p_values": {
+    "Qpp16_tqa_vs_base": 0.051747,
+    "Qpp16_tqa_vs_rand16": 0.051747,
+    "Qpp32_tqa_vs_base": 0.05705,
+    "Qpp32_tqa_vs_rand32": 0.05705,
+    "pushpull16_tqa_vs_base": 0.075745,
+    "pushpull16_tqa_vs_rand16": 0.079396,
+    "pushpull16_vs_v21_unsigned": 1.0,
+    "baked_Qpp16_tqa_vs_base": 0.028,
+    "baked_pushpull16_tqa_vs_base": 0.082647,
+    "baked_pushpull32_tqa_vs_base": 0.082647
+  },
+  "gate_breakdown": {
+    "signed_hooked_pass": false,
+    "zero_hook_baked_pass": false
+  },
+  "verdict": "HOLD",
+  "sha256": "c9a4ed189facab2b770819c9aa803f49f240a6c7985912b7c8253b5ae35b4518"
+}

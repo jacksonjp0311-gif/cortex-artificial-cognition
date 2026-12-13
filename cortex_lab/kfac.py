@@ -385,46 +385,73 @@ def append_orthogonal_basis(
     *,
     exclude_Q=None,
     k_cap: int = 192,
+    tol: float = 1e-6,
 ):
     """
-    Zero-extra-backward QR subspace accumulator:
-      1. Projects `new_cols` orthogonal to `exclude_Q` (e.g. permanent general core U_in^gen)
-         so task subspaces never duplicate or contaminate the permanent general shield.
-      2. Concatenates `[prev_Q, new_cols]` and extracts an orthonormal basis via thin QR (or SVD cap).
+    Eviction-safe incremental SVD subspace accumulator (v22.0):
+      1. Locks mandatory `prev_Q` directions outside truncation (orthogonalized against
+         `exclude_Q`, never evicted by duplicate or high-energy columns in `new_cols`,
+         e.g. `prev_Q=[e_1], new_cols=[e_2, e_2], k_cap=1` strictly preserves `e_1`).
+      2. Projects `new_cols` twice orthogonal to `[exclude_Q, Q_keep]` and spends ONLY
+         the remaining capacity `rem = k_cap - Q_keep.shape[1]` via float64 rank-revealing
+         thin SVD on the orthogonal residual (immune to both unpivoted-QR column drops
+         on `[e_1, e_1, e_2]` and capped-SVD eviction of mandatory shields).
     """
     import torch
 
-    cols = new_cols.detach().float().cpu()
+    def _svd_orthonormalize(M_in: torch.Tensor, max_cols: int) -> torch.Tensor | None:
+        if M_in is None or M_in.numel() == 0 or max_cols <= 0:
+            return None
+        U, S, _ = torch.linalg.svd(M_in.detach().double().cpu(), full_matrices=False)
+        kc = min(int(max_cols), int((S > tol).sum().item()))
+        return U[:, :kc].contiguous() if kc > 0 else None
+
+    def _project_out(M_in: torch.Tensor, basis_f64: torch.Tensor | None) -> torch.Tensor:
+        if basis_f64 is None or basis_f64.numel() == 0:
+            return M_in
+        # Twice-orthogonalized (CGS2) for machine-precision numerical stability
+        M_out = M_in - basis_f64 @ (basis_f64.T @ M_in)
+        M_out = M_out - basis_f64 @ (basis_f64.T @ M_out)
+        return M_out
+
+    ex_f64 = None
     if exclude_Q is not None and exclude_Q.numel() > 0:
-        ex = exclude_Q.detach().float().cpu()
-        cols = cols - ex @ (ex.T @ cols)
+        ex_f64 = _svd_orthonormalize(exclude_Q, exclude_Q.shape[1])
 
-    # Filter numerically zero columns
-    col_norms = cols.norm(dim=0)
-    keep = col_norms > 1e-6
-    cols = cols[:, keep]
-    if cols.shape[1] == 0:
-        return prev_Q.clone() if prev_Q is not None else None
+    # 1. Lock mandatory `prev_Q` outside truncation!
+    Q_keep = None
+    if prev_Q is not None and prev_Q.numel() > 0:
+        P_clean = _project_out(prev_Q.detach().double().cpu(), ex_f64)
+        Q_keep = _svd_orthonormalize(P_clean, int(k_cap))
 
-    if prev_Q is None or prev_Q.numel() == 0:
-        M = cols
-    else:
-        M = torch.cat([prev_Q.detach().float().cpu(), cols], dim=1)
+    keep_n = 0 if Q_keep is None else int(Q_keep.shape[1])
+    rem = int(k_cap) - keep_n
+    if rem <= 0 or new_cols is None or new_cols.numel() == 0:
+        return Q_keep.float().contiguous() if Q_keep is not None else None
 
-    if exclude_Q is not None and exclude_Q.numel() > 0:
-        ex = exclude_Q.detach().float().cpu()
-        M = M - ex @ (ex.T @ M)
+    # 2. Project `new_cols` orthogonal to BOTH `exclude_Q` and mandatory `Q_keep`, then spend `rem` slots!
+    C_new = new_cols.detach().double().cpu()
+    C_new = _project_out(C_new, ex_f64)
+    C_new = _project_out(C_new, Q_keep)
+    col_norms = C_new.norm(dim=0)
+    C_new = C_new[:, col_norms > tol]
+    if C_new.shape[1] == 0:
+        return Q_keep.float().contiguous() if Q_keep is not None else None
 
-    if M.shape[1] <= k_cap:
-        Q, R = torch.linalg.qr(M, mode="reduced")
-        diag = torch.abs(torch.diag(R))
-        rank_keep = diag > 1e-6
-        return Q[:, rank_keep].contiguous() if rank_keep.any() else None
+    Q_add = _svd_orthonormalize(C_new, rem)
+    if Q_add is None:
+        return Q_keep.float().contiguous() if Q_keep is not None else None
 
-    # If accumulated task columns exceed k_cap, keep top-k_cap principal directions via SVD
-    U, S, _ = torch.linalg.svd(M, full_matrices=False)
-    kc = min(k_cap, int((S > 1e-6).sum().item()))
-    return U[:, :kc].contiguous() if kc > 0 else None
+    # Re-project Q_add against ex_f64 & Q_keep once more to guarantee exact orthonormality
+    Q_add = _project_out(Q_add, ex_f64)
+    Q_add = _project_out(Q_add, Q_keep)
+    Q_add = _svd_orthonormalize(Q_add, rem)
+    if Q_add is None:
+        return Q_keep.float().contiguous() if Q_keep is not None else None
+
+    if Q_keep is None:
+        return Q_add.float().contiguous()
+    return torch.cat([Q_keep, Q_add], dim=1).float().contiguous()
 
 
 def _get_target_modules(model, layer_indices: list[int], proj_names: list[str]) -> dict[str, Any]:
@@ -795,9 +822,12 @@ def train_bilateral_kfac_skill(
         for h in handles:
             h.remove()
 
-    # Measure exact general nullspace leak & soft task overlap BEFORE folding
+    # Measure exact general nullspace leak BOTH on float32 factors BEFORE folding AND on the
+    # actual post-cast stored weight difference `dW_actual = W_after.float() - W_before.float()` AFTER folding!
     max_in_leak = 0.0
     max_out_leak = 0.0
+    post_fold_max_in_leak = 0.0
+    post_fold_max_out_leak = 0.0
     task_ov_vals: list[float] = []
     delta_weights: dict[str, torch.Tensor] = {}
     learned_factors: dict[str, dict[str, torch.Tensor]] = {}
@@ -818,7 +848,16 @@ def train_bilateral_kfac_skill(
             delta_weights[name] = dW.cpu()
             if fold_into_model:
                 mod = targets[name]
+                W_before = mod.weight.data.detach().float().clone()
                 mod.weight.data.add_(dW.to(mod.weight.dtype))
+                dW_actual = mod.weight.data.detach().float() - W_before
+                dw_norm = max(float(dW_actual.norm().item()), 1e-8)
+                if U_hard is not None:
+                    pf_in = float((dW_actual @ U_hard).norm().item() / dw_norm)
+                    post_fold_max_in_leak = max(post_fold_max_in_leak, pf_in)
+                if V_hard is not None:
+                    pf_out = float((V_hard.T @ dW_actual).norm().item() / dw_norm)
+                    post_fold_max_out_leak = max(post_fold_max_out_leak, pf_out)
 
     post_nll = eval_qa_nll(model, tokenizer, eval_set) if fold_into_model else base_nll
     nll_drop = base_nll - post_nll
@@ -835,6 +874,8 @@ def train_bilateral_kfac_skill(
         "loss_curve": loss_curve,
         "max_input_nullspace_leak": float(f"{max_in_leak:.2e}"),
         "max_output_nullspace_leak": float(f"{max_out_leak:.2e}"),
+        "post_fold_max_input_nullspace_leak": float(f"{post_fold_max_in_leak:.2e}") if fold_into_model else None,
+        "post_fold_max_output_nullspace_leak": float(f"{post_fold_max_out_leak:.2e}") if fold_into_model else None,
         "mean_task_overlap_energy": round(mean_task_ov, 5),
         "folded": bool(fold_into_model),
         "elapsed_sec": round(time.perf_counter() - t0, 2),

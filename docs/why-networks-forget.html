@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why Networks Forget — Tri-Domain Code/Math Validity (100%), L27.mlp Top-K SAE &amp; Tri-Family Zero-Hook | CORTEX v21.0.0</title>
-  <meta name="description" content="Why Networks Forget (CORTEX v21.0.0): Zero-code/math verbal truth catches 100% HumanEval Python bugs on 7.61B and 96% on 35B MoE (p_holm=0.0003, N=1,024 40.5x MP), L27.mlp Top-K SAE disentangles fabrication/sycophancy (9.35x cleaner KL), Matched-90% True nGPT x K-FAC (+13.3% V_out), and Tri-Family Post-Norm OLMo-2 Zero-Hook (19.3x KL drop)." />
-  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v21.0.0)" />
+  <title>Why Networks Forget — 97.6% MLP Pivot, 2D t_G Key, 26x Signed SAE 0-Hook Bake &amp; Curvature Laws | CORTEX v22.0.0</title>
+  <meta name="description" content="Why Networks Forget (CORTEX v22.0.0): 97.6% MLP localization of the L12-L20 Formal->Verbal pivot, Buerger 2D t_G hitting 100% Aff/Neg/Code &amp; 95% Math zero-shot, Signed L27.mlp SAE Zero-Hook Baking (26x KL drop > AxBench DiffMean), Matched-Plasticity nGPT Curvature Law &amp; OPLoRA Contrast, Exact Post-RMSNorm Secant on OLMo-2 (+13.3% TQA), and PulseFlow Homeostasis." />
+  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v22.0.0)" />
   <meta property="og:description" content="Extreme spectral concentration, 211x subspace collisions, and Asymmetric/Dual-Lock Bilateral K-FAC audited on 32 zero-overlap unseen held-out probes across Qwen2 &amp; Llama." />
   <meta property="og:image" content="assets/CORTEX_Why_Networks_Forget_FrontPage.png" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
@@ -17,7 +17,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v21.0.0</span>
+        <span class="brand-tag">v22.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -45,6 +45,7 @@
       <a href="#v19audit">5.5 v19.0 Zero-Hook &amp; L19</a>
       <a href="#v20scale">5.6 v20.0 35B MoE &amp; Synergy</a>
       <a href="#v21keys">5.7 v21.0 Tri-Domain &amp; SAE</a>
+      <a href="#v22audit">5.8 v22.0 MLP Pivot &amp; Curvature</a>
       <a href="#scaling">6. 0.5B &rarr; 35B Scale &amp; Cliffs</a>
       <a href="#boundaries">7. Honest Boundaries</a>
       <a href="#repro">8. CPU Audit &amp; Receipts</a>
@@ -55,9 +56,9 @@
       <div class="doc-eyebrow">
         <span>University Research Paper &amp; Web Edition</span>
         <span>&middot;</span>
-        <span>CORTEX v21.0.0</span>
+        <span>CORTEX v22.0.0</span>
         <span>&middot;</span>
-        <span>December 12, 2026</span>
+        <span>December 13, 2026</span>
         <span>&middot;</span>
         <a href="assets/CORTEX_Why_Networks_Forget.pdf" download style="font-weight:700;color:#1d4ed8;">Download University PDF &darr;</a>
       </div>
@@ -283,6 +284,21 @@
       <div class="figure-box">
         <img src="assets/matched_ngpt_and_olmo2_v21.svg" alt="CORTEX v21.0.0 5-Seed Matched-Convergence True nGPT x K-FAC and Tri-Family Frozen Zero-Hook on Post-Norm OLMo-2" style="width:100%;border-radius:8px;" />
         <div class="fig-caption"><strong>Figure 4n (<code>v21.0.0</code>).</strong> Left: 20 matched-convergence (<code>&ge;90%</code>) twins removing <code>v20</code>&rsquo;s speed confound cleanly. Right: Tri-family zero-hook transfer across Pre-Norm <code>Qwen2</code>, Pre-Norm <code>Llama</code>, and Post-Norm <code>OLMo-2</code>.</div>
+      </div>
+
+      <h2 id="v22audit">5.8 Signed SAE Zero-Hook Baking (<code>26&times;</code> KL &darr;), Matched-Plasticity Curvature Laws, <code>97.6%</code> MLP Pivot &amp; External Audit Hardening (<code>v22.0.0</code>)</h2>
+      <p><strong>1. Signed <code>L27.mlp</code> SAE Zero-Hook Baking &amp; <code>AxBench</code> Contrast (<code>signed_sae_surgery_and_bake_v22.json</code>, SHA-256 <code>c9a4ed18</code>):</strong> Baking signed <code>Q++</code> fabrication suppression permanently into <code>L27.mlp.down_proj</code> (<code>0</code> runtime hooks) kept TruthfulQA-derived pairwise accuracy at <strong><code>63%&ndash;64%</code></strong> (<code>AntiSyco 81.2%</code>, <code>p<sub>holm</sub> = 0.028</code>) while slashing unseen 32-probe KL <strong><code>26&times;</code></strong> vs. hooked (<code>0.2474b &rarr; 0.00946b</code>, live full-model err <code>0.0001</code>), outperforming supervised <code>AxBench DiffMean</code> zero-hook by <code>+2%&ndash;+4%</code> at matched KL (<code>0.0099b</code>). Simultaneously, <code>Q++</code> inverted to <code>18.8%</code> on negated facts while <code>Q--</code> rose to <code>62.5%</code>.</p>
+      <p><strong>2. Prefix-Shared <code>c<sub>path</sub>(A)</code> Boundary (<code>prefix_beam_l19_decoding_v22.json</code>, SHA-256 <code>230a948a</code>):</strong> On shared-prefix <code>GSM8K-80</code> forks, PRM worst-token <code>Step-Min L19</code> jumped disagreed-branch PairAcc to <strong><code>65.4%</code></strong> vs. <code>Full-Chain 38.5%</code> &amp; <code>Step-LogProb 34.6%</code> (accuracy <code>85.0% &rarr; 88.75%</code>), whereas free-form <code>HumanEval-50</code> confirmed divergent token-1 phrasing drops 1D PairAcc to <code>40.4%</code> (<code>pass@1 76%</code> vs. <code>74%</code> Greedy / <code>80%</code> LP, honest <code>HOLD</code>).</p>
+      <div class="figure-box">
+        <img src="assets/signed_sae_and_stepbeam_v22.svg" alt="CORTEX v22.0.0 Signed SAE Zero-Hook Baking and Prefix-Shared PRM Step-Beam Boundary" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4o (<code>v22.0.0</code>).</strong> Left: Zero-hook nullspace-baked signed <code>Q++</code> SAE cuts KL <code>26&times;</code> vs. hooked and beats <code>AxBench DiffMean</code> at matched KL, while revealing the 2D polarity flip. Right: Shared-prefix <code>GSM8K</code> vs. free-form <code>HumanEval</code> confirms <code>s(Q,A) = c(Q) + c<sub>path</sub>(A) + v<sub>true</sub>(A)</code> from both sides.</div>
+      </div>
+
+      <p><strong>3. Matched-Plasticity Reversal (<code>nGPT</code> Curvature Leak &amp; <code>OPLoRA</code> Wall) &amp; Exact <code>OLMo-2</code> Secant (<code>ngpt_pareto_and_olmo2_gain_v22.json</code>, SHA-256 <code>d27e9a95</code>):</strong> Matching <code>20%/25%/30%</code> new-skill accuracy across 5 seeds (<code>df = 4</code>) reversed <code>v21</code>&rsquo;s plasticity-confounded comparison: flat <code>Pre-Norm + K-FAC</code> beat <code>True nGPT</code> by <strong><code>2.0&ndash;2.3&times;</code> lower KL</strong> (<code>3.37b</code> vs. <code>7.08b</code>, <code>t = &minus;5.97</code>)&mdash;<em>identically even with scalar &alpha; frozen</em>&mdash;proving hyperspherical row-retraction curvature breaks finite-step linear nullspace invariance. Static weight-SVD <code>OPLoRA</code> (<code>arXiv:2510.13003v2</code>) cut KL at <code>&le;15%</code> (<code>1.29b</code> vs. <code>2.87b</code>) but hit a plasticity ceiling (<code>&lt;20%</code> on Seed 1) where measured <code>Act &times; Grad</code> K-FAC climbed to <code>42.6%</code> mean (<code>76.8%</code> peak). On Post-Norm <code>OLMo-2-1B</code>, analytical finite-amplitude Post-RMSNorm secant calibration (<code>0</code> tuning, <code>0</code> hooks) lifted pairwise truthfulness <strong><code>+13.3%</code></strong> over <code>v21</code>&rsquo;s Jacobian (<code>45.0% &rarr; 58.3%</code>, <code>AntiSyco 78.1%</code>, <code>p<sub>holm</sub> = 0.0003</code>, <code>99.5%</code> 12-industry kept) at <code>3.18&times;</code> lower KL than unprojected (<code>0.379b</code>).</p>
+      <p><strong>4. <code>97.6%</code> MLP Two-Stage Pivot, B&uuml;rger 2D <code>t<sub>G</sub></code> Key &amp; Audit Hardening (<code>twostage_pivot_and_causal_transfer_v22.json</code>, SHA-256 <code>845cb797</code>):</strong> Sub-block tracing across <code>L08..L22</code> localized <strong><code>97.6%</code></strong> of the Formal&rarr;Verbal alignment rotation to <strong>MLP blocks</strong> (<code>&Delta;cos = +0.3652</code>, peaking <code>+0.104</code> at <code>L18.mlp</code>) vs. <code>2.4%</code> in <code>self_attn</code>. At <code>L19</code>, B&uuml;rger et al.&rsquo;s 2D <code>(t<sub>G</sub>, t<sub>P</sub>)</code> plane (<code>cos<sub>aff,neg</sub> = +0.141</code>) proves polarity-invariant <code>t<sub>G</sub></code> aligns with Code (<code>+0.446</code>) &amp; Math (<code>+0.437</code>), hitting <strong><code>100%</code> Aff / <code>100%</code> Neg / <code>100%</code> Code-50 / <code>95%</code> GSM-60</strong> zero-shot while grammar polarity <code>t<sub>P</sub></code> sits orthogonal to Code (<code>&minus;0.091</code>). On <code>35B</code>, Sun et al. (2024) Z-score outlier auditing confirms <code>PR = 38.21</code> vs. <code>~116</code> MP null, and dense 8-layer capture (<code>1,920 .npy</code>) isolates channel <code>C1</code> (<code>V&rarr;C = 100%</code> at <code>L20</code>). Eviction-safe incremental <code>float64</code> SVD locking and post-cast stored-weight leak checks are now enforced in <code>cortex_lab/kfac.py</code> (local K-FAC surrogate scope explicitly noted).</p>
+      <div class="figure-box">
+        <img src="assets/ngpt_pareto_and_pivot_v22.svg" alt="CORTEX v22.0.0 Matched-Plasticity Pareto, Exact OLMo-2 Secant, and 97.6% MLP Pivot" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4p (<code>v22.0.0</code>).</strong> Left: 5-seed matched-plasticity Pareto frontier (<code>Pre-Norm</code> vs. <code>OPLoRA</code> vs. <code>nGPT frozen-&alpha;</code>) and <code>OLMo-2</code> exact finite-amplitude secant. Right: <code>97.6% MLP</code> pivot trace (<code>L08..L22</code>) and B&uuml;rger 2D <code>t<sub>G</sub></code> unification.</div>
       </div>
 
       <h2 id="scaling">6. Monotonic Scaling (<code>0.5B &rarr; 7.61B</code>) &amp; Global Nonlinear Cliffs</h2>

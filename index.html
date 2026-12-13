@@ -4,18 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX Studio v21.0.0 — Glass-Box AI Creator, Tri-Domain Validity Axis &amp; L27.mlp SAE Disentanglement</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=21.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=21.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=21.0.0" />
-  <link rel="stylesheet" href="css/cortex-studio.css?v=21.0.0" />
+  <title>CORTEX Studio v22.0.0 — PulseFlow Glass-Box AI Creator, Signed SAE Zero-Hook Baking &amp; Causal Validity Circuits</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=22.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=22.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=22.0.0" />
+  <link rel="stylesheet" href="css/cortex-studio.css?v=22.0.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v21.0 STUDIO</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v22.0 STUDIO</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -24,6 +24,7 @@
       <button class="tab-btn" data-view="view-compare">Compare</button>
       <button class="tab-btn" data-view="view-alignment">Probing Lab</button>
       <button class="tab-btn" data-view="view-ledger">Evidence</button>
+      <button class="tab-btn" data-view="view-system">💓 PulseFlow <span id="pf-topbar-slack" class="pf-mini-slack">--%</span></button>
     </nav>
 
     <div class="header-right">
@@ -1669,14 +1670,99 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
     </div>
   </section>
 
+  <!-- VIEW 6: PULSEFLOW SYSTEM MANAGEMENT & LIVE AI TESTING MONITOR -->
+  <section id="view-system" class="view">
+    <div class="pf-shell">
+      <div class="pf-hero-bar">
+        <div class="pf-hero-left">
+          <div id="pf-slack-ring" class="pf-slack-ring"></div>
+          <div class="pf-hero-copy">
+            <div class="pf-kicker">PULSEFLOW COMPUTATIONAL HOMEOSTASIS · HUMAN + AI LIVE MONITOR</div>
+            <div class="pf-title-row">
+              <h2 class="pf-title">System Governor &amp; Live Testing Telemetry</h2>
+              <span id="pf-directive-badge" class="pf-directive-badge pf-dir-green">OBSERVING...</span>
+            </div>
+            <p id="pf-directive-reason" class="pf-sub">Sampling host RAM, GPU VRAM, competing AI processes, and Windows TDR kernel latency...</p>
+          </div>
+        </div>
+        <div class="pf-hero-actions">
+          <button id="pf-run-canary-btn" class="btn primary" type="button">⚡ Run GPU Numeric Canary</button>
+          <button id="pf-refresh-btn" class="btn" type="button">↻ Refresh Now</button>
+          <button id="pf-copy-brief-btn" class="btn" type="button">Copy AI Brief JSON</button>
+        </div>
+      </div>
+
+      <div id="pf-canary-result" class="pf-canary-strip">GPU Numeric Integrity Canary: ready (tests 256×256 exact GEMM vs. CPU reference to detect post-TDR NaN/driver faults before any run).</div>
+
+      <div class="pf-grid-3">
+        <div class="pf-card">
+          <div class="pf-card-head"><span>HOST UNIFIED MEMORY</span><span id="pf-ram-free" class="mono pf-accent">-- GB free</span></div>
+          <div id="pf-ram-val" class="pf-big-val mono">-- / -- GB</div>
+          <div class="pf-bar-track"><div id="pf-ram-bar" class="pf-bar-fill pf-fill-cyan" style="width:0%"></div></div>
+        </div>
+        <div class="pf-card">
+          <div class="pf-card-head"><span>COMPUTE ACCELERATOR</span><span id="pf-gpu-name" class="mono pf-accent">Detecting...</span></div>
+          <div id="pf-vram-val" class="pf-big-val mono">--</div>
+          <div class="pf-bar-track"><div id="pf-vram-bar" class="pf-bar-fill pf-fill-violet" style="width:0%"></div></div>
+        </div>
+        <div class="pf-card">
+          <div class="pf-card-head"><span>COMPETING AI MEMORY</span><span class="mono pf-dim">llama-server · ollama · aperture</span></div>
+          <div id="pf-comp-gb" class="pf-big-val mono">0.0 GB</div>
+          <div class="pf-card-note">Flags unified-RAM contention before launching 7B+ training or SAE runs.</div>
+        </div>
+      </div>
+
+      <div class="pf-card pf-job-card">
+        <div class="pf-card-head">
+          <span>LIVE TRAINING &amp; TESTING EPOCH STREAM (<span class="mono">data/pulseflow_live.jsonl</span>)</span>
+          <span id="pf-job-stage" class="pf-stage-pill mono">STANDBY</span>
+        </div>
+        <div class="pf-job-row">
+          <strong id="pf-job-name" class="pf-job-title">Idle (No Active Governed Run)</strong>
+          <span id="pf-job-pct" class="mono pf-accent">0.0%</span>
+        </div>
+        <div class="pf-bar-track"><div id="pf-job-bar" class="pf-bar-fill pf-fill-emerald" style="width:0%"></div></div>
+        <div id="pf-job-metrics" class="pf-chip-row"></div>
+      </div>
+
+      <div class="pf-grid-2">
+        <div class="pf-card">
+          <div class="pf-card-head"><span>HOMEOSTATIC SLACK &amp; ECOSYSTEM PRESSURE OSCILLOSCOPE</span><span class="mono pf-dim">0–100%</span></div>
+          <svg id="pf-scope-homeo" viewBox="0 0 520 150" class="pf-scope-svg"></svg>
+        </div>
+        <div class="pf-card">
+          <div class="pf-card-head"><span>GPU KERNEL PULSE vs. WINDOWS 2s TDR CEILING</span><span class="mono pf-dim">Bounded Dwell Guard</span></div>
+          <svg id="pf-scope-kernel" viewBox="0 0 520 150" class="pf-scope-svg"></svg>
+        </div>
+      </div>
+
+      <div class="pf-grid-2">
+        <div class="pf-card">
+          <div class="pf-card-head"><span>ACTIVE HEAVY PROCESSES &amp; CONTENTION WATCH</span><span class="mono pf-dim">Live OS Snapshot</span></div>
+          <div class="table-wrap">
+            <table class="data-table" id="pf-proc-table">
+              <thead><tr><th>Process</th><th>PID</th><th>Resident RAM</th><th>Classification</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pf-card">
+          <div class="pf-card-head"><span>AI AGENT LIVE TELEMETRY CONTRACT (<span class="mono">GET /api/system/pulseflow/agent_brief</span>)</span><span class="mono pf-dim">Shadow-First Advisory</span></div>
+          <pre id="pf-agent-brief-json" class="pf-json-box">Loading AI agent brief...</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="toast" id="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-math3d.js?v=21.0.0"></script>
-  <script src="js/cortex-ac.js?v=21.0.0"></script>
-  <script src="js/cortex-studio.js?v=21.0.0"></script>
+  <script src="js/cortex-math3d.js?v=22.0.0"></script>
+  <script src="js/cortex-ac.js?v=22.0.0"></script>
+  <script src="js/cortex-studio.js?v=22.0.0"></script>
+  <script src="js/cortex-pulseflow.js?v=22.0.0"></script>
 </body>
 </html>

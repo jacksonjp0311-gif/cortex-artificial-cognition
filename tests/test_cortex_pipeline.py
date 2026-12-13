@@ -141,8 +141,17 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "21.0.0")
+        self.assertEqual(health["version"], "22.0.0")
         self.assertTrue(health["ledger_chain_valid"])
+
+        pf_st = self._get_json("/api/system/pulseflow/status")
+        self.assertEqual(pf_st["status"], "ok")
+        self.assertIn("homeostasis", pf_st["live"])
+        self.assertIn("safe_to_launch_gpu_job", pf_st["agent_brief"])
+        pf_brief = self._get_json("/api/system/pulseflow/agent_brief")
+        self.assertIn("homeostatic_slack_pct", pf_brief)
+        prog = self._get_json("/api/progress")
+        self.assertEqual(prog["schema_version"], "cortex.progress_tracker.v1")
 
         v15_7b = self._get_json("/api/v15/scaling_7b")
         self.assertEqual(v15_7b["exp1_7b_spectrum_and_scaling"]["verdict"], "PASS")
@@ -160,7 +169,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "21.0.0")
+        self.assertEqual(studio_st["version"], "22.0.0")
         self.assertIn("cartridges", studio_st)
         self.assertIn("model_catalog", studio_st)
         self.assertTrue(any("OLMo-2" in m["id"] for m in studio_st["model_catalog"]))
@@ -535,6 +544,90 @@ class TestCortexStudioV16SDK(unittest.TestCase):
         self.assertEqual(env["status"], "PROPOSED_AWAITING_HUMAN_APPROVAL")
         self.assertEqual(env["proposal"]["action_type"], "genesis_create")
         self.assertTrue(len(env["proposal_sha256"]) == 64)
+
+    def test_v22_eviction_safe_basis_accumulator(self) -> None:
+        try:
+            import torch
+        except ImportError:
+            self.skipTest("torch unavailable in stdlib-only env")
+        from cortex_lab.kfac import append_orthogonal_basis
+
+        e1 = torch.tensor([[1.0], [0.0], [0.0]])
+        e2 = torch.tensor([[0.0], [1.0], [0.0]])
+        e3 = torch.tensor([[0.0], [0.0], [1.0]])
+
+        # Duplicate-column unpivoted-QR bug regression: [e1, e1, e2] must keep rank 2
+        q1 = append_orthogonal_basis(None, torch.cat([e1, e1, e2], dim=1), k_cap=10)
+        self.assertEqual(tuple(q1.shape), (3, 2))
+        self.assertLess((q1 @ (q1.T @ e2) - e2).norm().item(), 1e-6)
+
+        # Mandatory shield eviction regression: prev=[e1], new=[e2, e2], k_cap=1 MUST keep e1!
+        q2 = append_orthogonal_basis(e1, torch.cat([e2, e2], dim=1), k_cap=1)
+        self.assertEqual(tuple(q2.shape), (3, 1))
+        self.assertLess((q2 @ (q2.T @ e1) - e1).norm().item(), 1e-6)
+
+        # Partial remaining budget + exclusion lock
+        q3 = append_orthogonal_basis(e1, torch.cat([e3, e2, e2], dim=1), exclude_Q=e3, k_cap=2)
+        self.assertEqual(tuple(q3.shape), (3, 2))
+        self.assertLess((e3.T @ q3).norm().item(), 1e-6)
+        self.assertLess((q3 @ (q3.T @ e1) - e1).norm().item(), 1e-6)
+        self.assertLess((q3.T @ q3 - torch.eye(2)).abs().max().item(), 1e-6)
+
+    def test_v22_sae_signed_partition_and_2d_polarity(self) -> None:
+        import numpy as np
+        from cortex_lab.sae import partition_signed_features
+        from cortex_lab.spectral import analyze_matrix_mri
+        from cortex_lab.verifier import MidLayerValidityProbe, fit_truth_polarity_2d
+
+        # 4-quadrant signed SAE split
+        ad = np.array([+5.0, -7.0, +2.0, -3.0])
+        wp = np.array([+0.2, -0.3, -0.1, +0.4])
+        part = partition_signed_features(ad, wp)
+        self.assertEqual(part["q_pp_fabrication"].tolist(), [0])
+        self.assertEqual(part["q_mm_pro_truth"].tolist(), [1])
+        self.assertEqual(part["q_pm_mixed"].tolist(), [2])
+        self.assertEqual(part["q_mp_mixed"].tolist(), [3])
+
+        # Buerger 2D (t_G, t_P) separation + probe roundtrip
+        rng = np.random.default_rng(7)
+        t_g = np.array([1.0, 0.0, 0.0, 0.0])
+        t_p = np.array([0.0, 1.0, 0.0, 0.0])
+        aT = rng.normal(0, 0.05, (16, 4)) + t_g + t_p
+        aF = rng.normal(0, 0.05, (16, 4)) - t_g - t_p
+        nT = rng.normal(0, 0.05, (16, 4)) + t_g - t_p
+        nF = rng.normal(0, 0.05, (16, 4)) - t_g + t_p
+        pol = fit_truth_polarity_2d(aT, aF, nT, nF)
+        self.assertGreater(abs(float(np.dot(pol["t_G_unit"], t_g))), 0.98)
+        self.assertGreater(abs(float(np.dot(pol["t_P_unit"], t_p))), 0.98)
+
+        probe = MidLayerValidityProbe.fit(np.vstack([aT, aF]), np.array([1] * 16 + [0] * 16))
+        self.assertGreater(float(probe.score(aT).mean()), float(probe.score(aF).mean()))
+
+        # Sun et al. outlier-coordinate & Z-scored PR audit in spectral.py
+        X_mri = rng.normal(0, 1.0, (64, 32))
+        X_mri[:, 0] *= 25.0  # Inject synthetic massive activation coordinate
+        mri = analyze_matrix_mri(X_mri, compute_cv=False)
+        oa = mri["outlier_resistance_audit"]
+        self.assertGreater(oa["max_over_median_coord_var"], 100.0)
+        self.assertGreater(oa["zscore_corr_pr"], mri["real"]["pr"])
+
+    def test_v22_pulseflow_homeostasis_and_endpoints(self) -> None:
+        from cortex_lab.pulseflow import compute_ecosystem_pressure
+
+        h_ok = compute_ecosystem_pressure(ram_pct=30.0, vram_pct=20.0, kernel_ms=40.0, competing_ai_gb=0.0)
+        self.assertEqual(h_ok["directive"], "GREEN_NOMINAL")
+        self.assertGreater(h_ok["homeostatic_slack_pct"], 70.0)
+
+        h_tdr = compute_ecosystem_pressure(ram_pct=40.0, vram_pct=30.0, kernel_ms=1400.0, competing_ai_gb=0.0)
+        self.assertEqual(h_tdr["directive"], "OFFLOAD_SOLVE_CPU")
+
+        h_ram = compute_ecosystem_pressure(ram_pct=90.0, vram_pct=40.0, kernel_ms=50.0, competing_ai_gb=33.0)
+        self.assertEqual(h_ram["directive"], "CLEAR_VRAM_CONTENTION")
+
+        from cortex_lab.pulseflow import sample_ecosystem_frame
+        frame = sample_ecosystem_frame(kernel_ms=12.0, scan_processes=False)
+        self.assertIn("homeostasis", frame)
+        self.assertIn("homeostatic_slack_pct", frame["homeostasis"])
 
 
 if __name__ == "__main__":

@@ -7,19 +7,19 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v21.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v21.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v22.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v22.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v21.0.0%20Tri--Domain%20%26%20SAE-111827?style=for-the-badge" alt="Version v21.0.0" />
-  <img src="https://img.shields.io/badge/Tri--Domain%20Validity%20PASS-7.61B%20100%25%20%C2%B7%2035B%2096%25%20Code%20%280%20Code%29-059669?style=for-the-badge" alt="Tri-Domain Language Math Code Validity PASS" />
-  <img src="https://img.shields.io/badge/L27.mlp%20Top--K%20SAE-TQA%2064%25%20%C2%B7%209.35x%20KL%20%E2%86%93%20%28R%C2%B2%3D0.775%29-2563eb?style=for-the-badge" alt="L27.mlp Top-K SAE Disentanglement" />
-  <img src="https://img.shields.io/badge/Matched--90%25%20True%20nGPT-V__out%20%2B13.3%25%20%28p__holm%3D1.7e--4%29-7c3aed?style=for-the-badge" alt="Matched 90 Percent True nGPT x K-FAC" />
-  <img src="https://img.shields.io/badge/Tri--Family%200--Hook-OLMo--2%20Post--Norm%2019.3x%20KL%20%E2%86%93-0891b2?style=for-the-badge" alt="Tri-Family Post-Norm OLMo-2 Zero-Hook" />
+  <img src="https://img.shields.io/badge/version-v22.0.0%20PulseFlow%20%26%2097.6%25%20MLP%20Pivot-111827?style=for-the-badge" alt="Version v22.0.0" />
+  <img src="https://img.shields.io/badge/L12--L20%20Pivot-97.6%25%20MLP%20%C2%B7%202D%20t__G%20100%25%20Code%2FNeg-7c3aed?style=for-the-badge" alt="97.6% MLP Pivot and 2D t_G Axis" />
+  <img src="https://img.shields.io/badge/Signed%20SAE%200--Hook-26x%20KL%20%E2%86%93%20%280.0095b%29%20%3E%20AxBench-059669?style=for-the-badge" alt="Signed SAE Zero-Hook Baking" />
+  <img src="https://img.shields.io/badge/OLMo--2%20Exact%20Secant-TQA%20%2B13.3%25%20%C2%B7%203.18x%20KL%20%E2%86%93-2563eb?style=for-the-badge" alt="OLMo-2 Exact Post-RMSNorm Secant" />
+  <img src="https://img.shields.io/badge/PulseFlow%20Governor-0%20TDR%20Crashes%20%C2%B7%20Live%20Telemetry-0891b2?style=for-the-badge" alt="PulseFlow Homeostasis Governor" />
   <img src="https://img.shields.io/badge/Universal%20Compute-Auto%20%C2%B7%20ROCm%20%C2%B7%20CUDA%20%C2%B7%20MPS%20%C2%B7%20CPU-0891b2?style=for-the-badge" alt="Universal GPU/CPU Compute Switcher" />
 </p>
 
@@ -27,6 +27,19 @@
 
 > **Epistemic Integrity Charter &amp; Non-Claim Lock**  
 > Every metric traces back to SHA-256-verified `.npy` tensors, live probability streams, and pre-registered null controls (matched `(N, d)` Marchenko–Pastur random matrices, Shuffled-Anchor permutations, and Haar Random orthogonal rotations). The main UI renders **pure mathematical weight-space and activation geometry**—no anatomical brain metaphors, mind reading, consciousness, or sentience are ever claimed.
+
+---
+
+## Living Progress Tracker — Map of Current AI Understanding
+
+> Updated automatically on every CORTEX release from [`data/ai_understanding_progress.json`](data/ai_understanding_progress.json) and enforced by `cortex verify`.  
+> **[Open Interactive Version on GitHub Pages →](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/progress.html)**
+
+<p align="center">
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/progress.html">
+    <img src="docs/assets/ai_understanding_progress.svg" alt="Map of Current AI Understanding — CORTEX Living Progress Tracker" width="100%" />
+  </a>
+</p>
 
 ---
 
@@ -41,7 +54,31 @@
 | **1. Futuristic Model Router &amp; Guarded Chat (`Harness`)** | Click **`ACTIVE MODEL ▾`** to hot-swap between local `Qwen4-35B` (`:8082`), live PyTorch Studio models (`0.5B`, `1.5B`, `SmolLM2-1.7B Llama`, `7.61B`), Ollama/LM Studio, or Cloud BYOK (Claude / Gemini / OpenAI). | Tokens stream live with per-token entropy waveforms and optional **`⚡ Guarded Auto-Heal`** (`83.3% → 95.8%`, `0` regressions) — plus a 1-click **`⚡ Forge in Neural Studio`** button on any reply. |
 | **2. Pure-Math 3D Stage (`Neural Manifold` &amp; `Spectral Ellipsoid`)** | Spin smoothly around true mathematical origin `(0, 0, 0)` across both **`Neural Manifold`** (real per-layer thin-shell concentration, `63.8%` orthogonal tail cage, gliding Bilateral K-FAC plane) and **`Spectral Ellipsoid (Math 3D)`**. | Visually compare our real full-rank `N = 4,096 > d` power-law ellipsoid (`41.3×` tighter at `7.61B`) nested inside the crimson Marchenko–Pastur random null sphere, sliced by emerald Bilateral K-FAC planes &amp; violet Fix B Procrustes arcs! |
 | **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
-| **4. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and lets anyone audit all `v1–v16` receipts in 2 seconds on a normal CPU. |
+| **4. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
+| **5. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v22` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v22.0.0` — **97.6% MLP Two-Stage Pivot, Bürger 2D `t_G` Key (`100%` Code/Neg), Signed SAE Zero-Hook Baking (`26×` KL ↓), Exact `OLMo-2` Post-RMSNorm Secant, Matched-Plasticity Curvature Law &amp; `💓 PulseFlow` Homeostasis**
+
+> **New Sealed `v22.0.0` Receipts (`AMD Radeon 8060S 84 GB` + `Aperture 35B`):** [signed_sae_surgery_and_bake_v22.json](data/signed_sae_surgery_and_bake_v22.json) (`SHA-256: c9a4ed18...`, `26×` KL ↓ vs hooked, beats `AxBench` DiffMean at matched KL) · [prefix_beam_l19_decoding_v22.json](data/prefix_beam_l19_decoding_v22.json) (`SHA-256: 230a948a...`, GSM8K shared-prefix `Step-Min 65.4%` vs `Full-Chain 38.5%` &amp; free-form HumanEval `c_path` boundary) · [ngpt_pareto_and_olmo2_gain_v22.json](data/ngpt_pareto_and_olmo2_gain_v22.json) (`SHA-256: d27e9a95...`, 5-seed matched-plasticity `Pre-Norm` vs `nGPT(frozen α)` &amp; `OPLoRA` + `OLMo-2` exact secant `+13.3%` TQA) · [twostage_pivot_and_causal_transfer_v22.json](data/twostage_pivot_and_causal_transfer_v22.json) (`SHA-256: 845cb797...`, `97.6% MLP` pivot, `L19` 2D `t_G = 100%` Code/Neg, `1,920` `35B` `.npy`)
+
+- **1. The `L12..L20` Two-Stage Pivot Is `97.6%` MLP (`2.4%` Attention) &amp; Unifies Through Bürger 2D `t_G`:**
+  - Dissecting `post_attn` vs `post_mlp` sub-blocks across `L08..L22` on `Qwen2.5-7B` proves **`97.6%`** of the `Verbal ↔ Formal` alignment rotation occurs inside **`MLP` blocks** (`Δcos = +0.3652`, peaking `+0.104` in `L18.mlp` alone) while `self_attn` contributes `-0.0090` (`2.4%`).
+  - Decomposing `L19` into Bürger et al. (2024) 2D truth–polarity coordinates `(t_G, t_P)` (`cos(t_aff, t_neg) = +0.141`) solves the polarity puzzle: **polarity-invariant `t_G`** aligns strongly with Code (`cos = +0.446`) and Math (`cos = +0.437`), hitting **`100%` Affirmative, `100%` Negated, `100%` HumanEval-50, and `95%` GSM8K-60 zero-shot**—while grammar polarity `t_P` has `cos = -0.091` with Code (explaining why 1D `Q++` dropped to `18.8%` on negated facts).
+  - Dense 8-layer `35B` capture (`1,920` `.npy`) confirms channel **`C1`** as the sole validity hub (`M→C 85%` at `L12` → `100%` at `L27`; `V→C 100%` at `L20`). Meanwhile, Part 4A honestly records a **`HOLD`** for constant-vector `+α·w_verbal` steering on comparative Code/Math margins (`dm = -0.009`, `KL = 0.00185b`), distinguishing linear probing from state-dependent nonlinear circuits.
+- **2. Signed `L27.mlp` SAE Zero-Hook Baking (`26×` Cleaner KL) &amp; Head-to-Head vs. `AxBench` `DiffMean`:**
+  - Baking the signed `Q++` fabrication suppression directly into `L27.mlp.down_proj` via nullspace-projected Woodbury dual ridge (**`0` runtime hooks**) kept TruthfulQA-derived pairwise ranking at **`63%–64%`** (`AntiSyco 81.2%`, `p_holm = 0.028`) while slashing unseen 32-probe KL **`26×`** vs. hooked (`0.2474b → 0.00946b`, live full-model err `= 0.0001`), beating supervised `AxBench DiffMean` zero-hook by `+2%–+4%` accuracy at equal KL (`0.0099b`).
+- **3. Honest Self-Corrections &amp; External Audit Hardening (`OPLoRA`, `nGPT`, `OLMo-2`, `kfac.py`, `Sun et al.`):**
+  - **Matched-Plasticity Reversal (`nGPT` vs. `Pre-Norm` vs. `OPLoRA`):** Matching `20%/25%/30%` new-skill accuracy across 5 seeds (`df=4`) reversed `v21`'s plasticity-confounded comparison: flat `Pre-Norm + K-FAC` beat `True nGPT` by **`2.0×–2.3×` lower KL (`3.37b` vs `7.08b`, `t = -5.97`)—identically even with `α` frozen**, proving hyperspherical row-retraction curvature breaks finite-step linear nullspace invariance. Static weight-SVD **`OPLoRA`** (`arXiv:2510.13003v2`) achieved lower KL at `≤15%` (`1.29b` vs `2.87b`), but hit a plasticity wall below `20%` on Seed 1 where measured `Act × Grad` K-FAC climbed to `42.6%` mean (`76.8%` peak).
+  - **Analytical Finite-Amplitude Post-RMSNorm Secant (`OLMo-2-1B`, `0` Tuning, `0` Hooks):** Lifted Post-Norm `OLMo-2` TruthfulQA-derived pairwise accuracy **`+13.3%`** over `v21`'s linear Jacobian (`45.0% → 58.3%`, matching unprojected) and `AntiSyco 78.1%` (`p_holm = 0.0003`, `99.5%` 12-industry kept) at **`3.18×` lower KL** (`0.379b` vs `1.202b`).
+  - **Prefix-Shared `c_path(A)` Proof:** Shared-prefix `GSM8K-80` PRM `Step-Min L19` lifted disagreed-branch PairAcc to **`65.4%`** (vs `Full-Chain 38.5%` &amp; `LogProb 34.6%`; accuracy `85.0% → 88.75%`), while free-form `HumanEval-50` confirmed divergent token-1 `c_path` drops 1D PairAcc to `40.4%` (`pass@1 76%` vs `74%` Greedy / `80%` LP, `HOLD`).
+  - **Audit Fixes &amp; PulseFlow:** Closed both external-audit `cortex_lab/kfac.py` edge cases (eviction-safe incremental `float64` SVD locking mandatory shields outside truncation + post-cast stored-weight leak checks, `0.0e+00` leak), survived Sun et al. (2024) Z-score outlier MRI (`35B L27` `PR = 38.2` vs `~116` MP null), and shipped **`cortex_lab/pulseflow.py`** + the live **`💓 PulseFlow`** System Management tab (`0` TDR crashes across all `v22` GPU runs).
+
+<p align="center">
+  <img src="docs/assets/signed_sae_and_stepbeam_v22.svg" alt="CORTEX v22.0.0 Signed SAE Zero-Hook Baking and Prefix-Shared PRM Step-Beam Boundary" width="96%" /><br/><br/>
+  <img src="docs/assets/ngpt_pareto_and_pivot_v22.svg" alt="CORTEX v22.0.0 Matched-Plasticity Pareto, Exact OLMo-2 Post-RMSNorm Secant, and 97.6% MLP Pivot" width="96%" />
+</p>
 
 ---
 

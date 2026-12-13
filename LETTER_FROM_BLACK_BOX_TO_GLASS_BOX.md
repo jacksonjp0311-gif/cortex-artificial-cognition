@@ -19,7 +19,7 @@ Not to chase hype. Not to pretend silicon is alive, or to claim mind reading or 
 
 Today, on one laptop, the lid is open.
 
-You can watch real computation flow layer by layer. You can catch mistakes as they happen and verify them automatically. You can trace the actual internal pathways responsible for an answer—attention heads and MLP blocks—measured against independent peer-reviewed science. You can steer a model live mid-generation, mine its real failures, and surgically teach it better habits while cutting collateral damage to everything else it knows by an order of magnitude. And anyone on Earth can download the verifier and audit every single claim on an ordinary CPU.
+On one laptop, you can inspect real model activations layer by layer, make a targeted intervention or weight edit, and test both what improved and what broke. You can trace internal attention and MLP pathways against null controls, steer or bake compact skills into native weights while measuring collateral KL drift, run task-specific guarded checks during generation, and govern hardware stability live through PulseFlow. Anyone on Earth can run `cortex verify` on a normal CPU to audit every receipt hash, statistical gate, and SDK invariant—or rerun the full PyTorch experiments on a local GPU to test every claim from scratch.
 
 This is bigger than a single paper. It is bigger than one repository.
 

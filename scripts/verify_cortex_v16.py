@@ -738,7 +738,99 @@ def main() -> int:
     else:
         check(False, "Missing data/matched_ngpt_and_olmo2_v21.json")
 
-    # Validate XML well-formedness on all v16.4-v21.0 vector SVGs
+    # 36. v22.0.0 Stage 1: Signed L27.mlp SAE Zero-Hook Baking (26x KL Drop vs Hooked) & AxBench Contrast
+    v22_s1_p = DATA_DIR / "signed_sae_surgery_and_bake_v22.json"
+    if v22_s1_p.exists():
+        v22_s1 = json.loads(v22_s1_p.read_text(encoding="utf-8"))
+        sha = v22_s1.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v22_s1.items() if k != "sha256"})
+        live = v22_s1["live_full_model_0hook_verify"]
+        hk16 = v22_s1["arms"]["signed_Qpp_top16"]
+        check(
+            sha == calc
+            and v22_s1.get("zero_test_overlap_verified") is True
+            and live["hooks"] == 0
+            and live["live_tqa_100_acc"] >= 0.63
+            and live["live_unseen_kl_32p"] < 0.015
+            and hk16["unseen_kl_32p"] / max(live["live_unseen_kl_32p"], 1e-6) >= 20.0,
+            f"v22.0 Stage 1 Signed SAE 0-Hook Bake verified (Live TQA={live['live_tqa_100_acc']*100:.1f}%, KL={live['live_unseen_kl_32p']}b [{hk16['unseen_kl_32p']/live['live_unseen_kl_32p']:.1f}x cleaner than hooked], SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/signed_sae_surgery_and_bake_v22.json")
+
+    # 37. v22.0.0 Stage 2: Prefix-Shared PRM Step-Beam L19 (GSM8K-80) & Free-Form HumanEval-50 c_path Boundary
+    v22_s2_p = DATA_DIR / "prefix_beam_l19_decoding_v22.json"
+    if v22_s2_p.exists():
+        v22_s2 = json.loads(v22_s2_p.read_text(encoding="utf-8"))
+        sha = v22_s2.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v22_s2.items() if k != "sha256"})
+        g2 = v22_s2["part_2a_gsm8k_prefix_fork"]
+        c2 = v22_s2["part_2b_humaneval_live_pass1"]
+        check(
+            sha == calc
+            and g2["n_problems"] == 80
+            and c2["n_problems"] == 50
+            and g2["pair_acc_step_min_l19"] > g2["pair_acc_full_chain_l19_v21_style"]
+            and c2["pass1_oracle"] >= 0.80,
+            f"v22.0 Stage 2 Prefix-Shared Step-Beam & c_path Boundary verified (GSM StepMin={g2['pair_acc_step_min_l19']*100:.1f}% vs Full={g2['pair_acc_full_chain_l19_v21_style']*100:.1f}%, Acc={g2['acc_step_l19_mean']*100:.2f}%; HE50={c2['pass1_verbal_l19_mean']*100:.1f}%/Oracle={c2['pass1_oracle']*100:.1f}%, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/prefix_beam_l19_decoding_v22.json")
+
+    # 38. v22.0.0 Stage 3: Matched-Plasticity nGPT (Unfrozen & Frozen-alpha) vs Pre-Norm/OPLoRA & OLMo-2 Exact Secant
+    v22_s3_p = DATA_DIR / "ngpt_pareto_and_olmo2_gain_v22.json"
+    if v22_s3_p.exists():
+        v22_s3 = json.loads(v22_s3_p.read_text(encoding="utf-8"))
+        sha = v22_s3.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v22_s3.items() if k != "sha256"})
+        sec = v22_s3["part_3b_olmo2_exact_secant"]["arms"]["v22_exact_secant_0hook"]
+        p30 = v22_s3["part_3a_ngpt_riemannian_pareto"]["matched_frozen_alpha_tests"]["matched_30pct"]
+        check(
+            sha == calc
+            and v22_s3["part_3a_ngpt_riemannian_pareto"]["n_seeds"] == 5
+            and sec["tqa_60_acc"] >= 0.55
+            and sec["anti_syco_32_acc"] >= 0.75
+            and sec["kl_reduction_vs_unprojected"] >= 3.0,
+            f"v22.0 Stage 3 Matched-Plasticity & OLMo-2 Secant verified (30% Pre={p30['pre_norm_mean_kl']}b vs nGPT-Frz={p30['true_ngpt_frozen_alpha_mean_kl']}b; OLMo2 Secant TQA={sec['tqa_60_acc']*100:.1f}%, Syco={sec['anti_syco_32_acc']*100:.1f}%, {sec['kl_reduction_vs_unprojected']}x KL drop, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/ngpt_pareto_and_olmo2_gain_v22.json")
+
+    # 39. v22.0.0 Stage 4: 97.6% MLP Pivot, Buerger 2D t_G (100% Code), & 35B C0-C3 Dense Trajectory
+    v22_s4_p = DATA_DIR / "twostage_pivot_and_causal_transfer_v22.json"
+    if v22_s4_p.exists():
+        v22_s4 = json.loads(v22_s4_p.read_text(encoding="utf-8"))
+        sha = v22_s4.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v22_s4.items() if k != "sha256"})
+        att = v22_s4["part_4b_7b_subblock_pivot"]["attribution"]
+        pol = v22_s4["part_4b_7b_subblock_pivot"]["polarity_2d_audit_l19"]
+        tr35 = v22_s4["part_4b_35b_channel_trajectory"]
+        check(
+            sha == calc
+            and att["mlp_abs_share_pct"] >= 90.0
+            and pol["tG_zs_aff_pair_acc"] >= 0.95
+            and pol["tG_zs_neg_pair_acc"] >= 0.95
+            and pol["tG_zs_code50_pair_acc"] >= 0.95
+            and tr35["n_npy_tensors"] == 1920,
+            f"v22.0 Stage 4 Pivot & 2D t_G verified (MLP={att['mlp_abs_share_pct']}% vs Attn={att['attn_abs_share_pct']}%, L19 t_G Code={pol['tG_zs_code50_pair_acc']*100:.0f}%/Neg={pol['tG_zs_neg_pair_acc']*100:.0f}%, 35B 1,920 .npy, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/twostage_pivot_and_causal_transfer_v22.json")
+
+    # 40. Living Progress Tracker sync check
+    prog_p = DATA_DIR / "ai_understanding_progress.json"
+    if prog_p.exists():
+        prog = json.loads(prog_p.read_text(encoding="utf-8"))
+        check(
+            prog.get("current_version") == "v22.0.0"
+            and len(prog.get("layers", [])) == 5
+            and (REPO_ROOT / "docs/progress.html").exists(),
+            f"Living AI Understanding Progress Tracker synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
+        )
+    else:
+        check(False, "Missing data/ai_understanding_progress.json")
+
+    # Validate XML well-formedness on all v16.4-v22.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -754,6 +846,9 @@ def main() -> int:
         "docs/assets/frozen_crossfamily_and_ngpt_v20.svg",
         "docs/assets/tridomain_and_sae_v21.svg",
         "docs/assets/matched_ngpt_and_olmo2_v21.svg",
+        "docs/assets/signed_sae_and_stepbeam_v22.svg",
+        "docs/assets/ngpt_pareto_and_pivot_v22.svg",
+        "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
         ok_xml = False
@@ -765,7 +860,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v21.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v22.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 490" width="1160" height="490">
+<defs><style>
+.bg{fill:#0b1120} .card{fill:#111827;stroke:#1f2937;stroke-width:1.2} .title{font:700 18px "Segoe UI",system-ui,sans-serif;fill:#f8fafc} .sub{font:500 12px "Segoe UI",system-ui,sans-serif;fill:#94a3b8} .h2{font:700 14px "Segoe UI",system-ui,sans-serif;fill:#e2e8f0} .lbl{font:600 11.5px "Segoe UI",system-ui,sans-serif;fill:#cbd5e1} .val{font:700 11.5px "Consolas",monospace;fill:#f8fafc} .note{font:500 10.5px "Segoe UI",system-ui,sans-serif;fill:#94a3b8}
+</style></defs>
+<rect class="bg" width="1160" height="490" rx="14"/>
+<text x="28" y="34" class="title">CORTEX v22.0.0 — Matched-Plasticity Pareto (Pre-Norm vs nGPT/OPLoRA), Exact OLMo-2 Secant &amp; 97.6% MLP Pivot</text>
+<text x="28" y="54" class="sub">5-Seed Matched-Plasticity Audit (df=4) · Analytical Post-RMSNorm Secant (0 Tuning, 0 Hooks) · 7.61B Sub-Blocks + 35B C0-C3 (1,920 .npy)</text>
+<rect x="24" y="72" width="546" height="394" rx="10" class="card"/>
+<text x="42" y="98" class="h2">A. Stage 3A: Matched-Plasticity Pareto (Lower KL at Higher New Acc Wins)</text>
+<text x="42" y="116" class="note">True nGPT (unfrozen &amp; frozen alpha identical!) leaks 2.0-2.3x more KL via hypersphere curvature</text>
+<rect x="78" y="134" width="468" height="188" fill="#0f172a" stroke="#334155"/>
+<line x1="163.1" y1="134" x2="163.1" y2="322" stroke="#1e293b"/>
+<text x="163.1" y="336" class="note" text-anchor="middle">10%</text>
+<line x1="248.2" y1="134" x2="248.2" y2="322" stroke="#1e293b"/>
+<text x="248.2" y="336" class="note" text-anchor="middle">20%</text>
+<line x1="333.3" y1="134" x2="333.3" y2="322" stroke="#1e293b"/>
+<text x="333.3" y="336" class="note" text-anchor="middle">30%</text>
+<line x1="418.4" y1="134" x2="418.4" y2="322" stroke="#1e293b"/>
+<text x="418.4" y="336" class="note" text-anchor="middle">40%</text>
+<line x1="503.5" y1="134" x2="503.5" y2="322" stroke="#1e293b"/>
+<text x="503.5" y="336" class="note" text-anchor="middle">50%</text>
+<line x1="78" y1="322.0" x2="546" y2="322.0" stroke="#1e293b"/>
+<text x="70" y="326.0" class="note" text-anchor="end">0b</text>
+<line x1="78" y1="280.2" x2="546" y2="280.2" stroke="#1e293b"/>
+<text x="70" y="284.2" class="note" text-anchor="end">2b</text>
+<line x1="78" y1="238.4" x2="546" y2="238.4" stroke="#1e293b"/>
+<text x="70" y="242.4" class="note" text-anchor="end">4b</text>
+<line x1="78" y1="196.7" x2="546" y2="196.7" stroke="#1e293b"/>
+<text x="70" y="200.7" class="note" text-anchor="end">6b</text>
+<line x1="78" y1="154.9" x2="546" y2="154.9" stroke="#1e293b"/>
+<text x="70" y="158.9" class="note" text-anchor="end">8b</text>
+<polyline fill="none" stroke="#10b981" stroke-width="2.6" points="263.0,286.2 314.8,272.3 359.1,255.6 440.6,230.4 415.9,191.5 334.5,147.1"/>
+<circle cx="263.0" cy="286.2" r="3.8" fill="#10b981"/>
+<circle cx="314.8" cy="272.3" r="3.8" fill="#10b981"/>
+<circle cx="359.1" cy="255.6" r="3.8" fill="#10b981"/>
+<circle cx="440.6" cy="230.4" r="3.8" fill="#10b981"/>
+<circle cx="415.9" cy="191.5" r="3.8" fill="#10b981"/>
+<circle cx="334.5" cy="147.1" r="3.8" fill="#10b981"/>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="5,3" points="245.7,303.8 250.6,293.8 287.7,277.1 351.7,251.5 344.3,202.9 334.5,153.6"/>
+<circle cx="245.7" cy="303.8" r="3.8" fill="#38bdf8"/>
+<circle cx="250.6" cy="293.8" r="3.8" fill="#38bdf8"/>
+<circle cx="287.7" cy="277.1" r="3.8" fill="#38bdf8"/>
+<circle cx="351.7" cy="251.5" r="3.8" fill="#38bdf8"/>
+<circle cx="344.3" cy="202.9" r="3.8" fill="#38bdf8"/>
+<circle cx="334.5" cy="153.6" r="3.8" fill="#38bdf8"/>
+<polyline fill="none" stroke="#f43f5e" stroke-width="2.6" points="127.4,285.9 139.7,233.3 253.1,174.1 420.8,149.2 485.0,157.1 470.2,161.1"/>
+<circle cx="127.4" cy="285.9" r="3.8" fill="#f43f5e"/>
+<circle cx="139.7" cy="233.3" r="3.8" fill="#f43f5e"/>
+<circle cx="253.1" cy="174.1" r="3.8" fill="#f43f5e"/>
+<circle cx="420.8" cy="149.2" r="3.8" fill="#f43f5e"/>
+<circle cx="485.0" cy="157.1" r="3.8" fill="#f43f5e"/>
+<circle cx="470.2" cy="161.1" r="3.8" fill="#f43f5e"/>
+<text x="312" y="346" class="note" text-anchor="middle">New-Skill Accuracy (%) — Green: Pre-Norm K-FAC | Cyan: OPLoRA SVD | Red: nGPT (Frozen α)</text>
+<rect x="42" y="362" width="510" height="88" rx="8" fill="#0f172a" stroke="#334155"/>
+<text x="56" y="382" class="h2" fill="#10b981">Stage 3B: OLMo-2-1B Exact Post-RMSNorm Secant (0 Tuning, 0 Hooks)</text>
+<text x="56" y="401" class="note">v21 Linear Jacobian: TQA 45.0% | AntiSyco 75.0% | 12-Ind 99.8% | KL 0.064b</text>
+<text x="56" y="419" class="val" fill="#34d399">v22 Exact Secant: TQA 58.3% (+13.3%) | Syco 78.1% | 12-Ind 99.5% | KL 0.379b</text>
+<text x="56" y="438" class="note">Matches Unprojected TQA (58.3%) &amp; Hooked Syco (78.1%, p_holm=0.0003) at 3.18x lower KL.</text>
+<rect x="590" y="72" width="546" height="394" rx="10" class="card"/>
+<text x="608" y="98" class="h2">B. Stage 4: Two-Stage Pivot = 97.6% MLP vs. 2.4% Attn (7.61B)</text>
+<text x="608" y="116" class="note">Step-by-step Verbal -&gt; Code zero-shot PairAcc jumps exclusively across MLP blocks (L15-L19)</text>
+<rect x="640" y="134" width="474" height="188" fill="#0f172a" stroke="#334155"/>
+<line x1="640" y1="284.4" x2="1114" y2="284.4" stroke="#1e293b"/>
+<text x="632" y="288.4" class="note" text-anchor="end">20%</text>
+<line x1="640" y1="246.8" x2="1114" y2="246.8" stroke="#1e293b"/>
+<text x="632" y="250.8" class="note" text-anchor="end">40%</text>
+<line x1="640" y1="209.2" x2="1114" y2="209.2" stroke="#1e293b"/>
+<text x="632" y="213.2" class="note" text-anchor="end">60%</text>
+<line x1="640" y1="171.6" x2="1114" y2="171.6" stroke="#1e293b"/>
+<text x="632" y="175.6" class="note" text-anchor="end">80%</text>
+<line x1="640" y1="134.0" x2="1114" y2="134.0" stroke="#1e293b"/>
+<text x="632" y="138.0" class="note" text-anchor="end">100%</text>
+<text x="660.6" y="336" class="note" text-anchor="middle">L8</text>
+<text x="743.0" y="336" class="note" text-anchor="middle">L12</text>
+<text x="866.7" y="336" class="note" text-anchor="middle">L15</text>
+<text x="949.1" y="336" class="note" text-anchor="middle">L17</text>
+<text x="990.3" y="336" class="note" text-anchor="middle">L18</text>
+<text x="1031.6" y="336" class="note" text-anchor="middle">L19</text>
+<text x="1114.0" y="336" class="note" text-anchor="middle">L22</text>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.4" points="640.0,186.6 660.6,179.1 681.2,175.4 701.8,171.6 722.4,164.1 743.0,164.1 763.7,160.3 784.3,149.0 804.9,137.8 825.5,137.8 846.1,134.0 866.7,137.8 887.3,137.8 907.9,137.8 928.5,137.8 949.1,134.0 969.7,134.0 990.3,134.0 1011.0,134.0 1031.6,134.0 1052.2,134.0 1072.8,134.0 1093.4,134.0 1114.0,134.0"/>
+<polyline fill="none" stroke="#a855f7" stroke-width="2.8" points="640.0,280.6 660.6,284.4 681.2,280.6 701.8,284.4 722.4,288.2 743.0,284.4 763.7,284.4 784.3,265.6 804.9,276.9 825.5,284.4 846.1,288.2 866.7,265.6 887.3,261.8 907.9,231.8 928.5,228.0 949.1,190.4 969.7,190.4 990.3,152.8 1011.0,156.6 1031.6,149.0 1052.2,152.8 1072.8,152.8 1093.4,160.3 1114.0,175.4"/>
+<circle cx="640.0" cy="280.6" r="2.2" fill="#64748b"/>
+<circle cx="660.6" cy="284.4" r="3.6" fill="#f59e0b"/>
+<circle cx="681.2" cy="280.6" r="2.2" fill="#64748b"/>
+<circle cx="701.8" cy="284.4" r="3.6" fill="#f59e0b"/>
+<circle cx="722.4" cy="288.2" r="2.2" fill="#64748b"/>
+<circle cx="743.0" cy="284.4" r="3.6" fill="#f59e0b"/>
+<circle cx="763.7" cy="284.4" r="2.2" fill="#64748b"/>
+<circle cx="784.3" cy="265.6" r="3.6" fill="#f59e0b"/>
+<circle cx="804.9" cy="276.9" r="2.2" fill="#64748b"/>
+<circle cx="825.5" cy="284.4" r="3.6" fill="#f59e0b"/>
+<circle cx="846.1" cy="288.2" r="2.2" fill="#64748b"/>
+<circle cx="866.7" cy="265.6" r="3.6" fill="#f59e0b"/>
+<circle cx="887.3" cy="261.8" r="2.2" fill="#64748b"/>
+<circle cx="907.9" cy="231.8" r="3.6" fill="#f59e0b"/>
+<circle cx="928.5" cy="228.0" r="2.2" fill="#64748b"/>
+<circle cx="949.1" cy="190.4" r="3.6" fill="#f59e0b"/>
+<circle cx="969.7" cy="190.4" r="2.2" fill="#64748b"/>
+<circle cx="990.3" cy="152.8" r="3.6" fill="#f59e0b"/>
+<circle cx="1011.0" cy="156.6" r="2.2" fill="#64748b"/>
+<circle cx="1031.6" cy="149.0" r="3.6" fill="#f59e0b"/>
+<circle cx="1052.2" cy="152.8" r="2.2" fill="#64748b"/>
+<circle cx="1072.8" cy="152.8" r="3.6" fill="#f59e0b"/>
+<circle cx="1093.4" cy="160.3" r="2.2" fill="#64748b"/>
+<circle cx="1114.0" cy="175.4" r="3.6" fill="#f59e0b"/>
+<text x="877" y="346" class="note" text-anchor="middle">Cyan: Math-&gt;Code (locks first L14) | Purple: Verbal-&gt;Code (snaps L15-L18 MLP, amber dots = post-MLP)</text>
+<rect x="608" y="362" width="510" height="88" rx="8" fill="#0f172a" stroke="#334155"/>
+<text x="622" y="382" class="h2" fill="#a855f7">Unified Key: Buerger 2D t_G (L19) &amp; 35B C1 Hub (1,920 .npy)</text>
+<text x="622" y="401" class="val" fill="#c084fc">L19 t_G: 100% Aff | 100% Neg | 100% Code | 95% GSM (cos=+0.446)</text>
+<text x="622" y="419" class="note">35B C1: M-&gt;C 85% (L12) -&gt; 100% (L27) | V-&gt;C 100% (L20) | t_P cos Code = -0.091</text>
+<text x="622" y="438" class="note">Part 4A Check: Constant-vec L19 steering gave HOLD on comparative margins -&gt; Frontier 1.</text>
+</svg>
