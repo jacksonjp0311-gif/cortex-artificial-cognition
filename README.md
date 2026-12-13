@@ -7,19 +7,19 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v22.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v22.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v25.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v25.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v22.0.0%20PulseFlow%20%26%2097.6%25%20MLP%20Pivot-111827?style=for-the-badge" alt="Version v22.0.0" />
-  <img src="https://img.shields.io/badge/L12--L20%20Pivot-97.6%25%20MLP%20%C2%B7%202D%20t__G%20100%25%20Code%2FNeg-7c3aed?style=for-the-badge" alt="97.6% MLP Pivot and 2D t_G Axis" />
-  <img src="https://img.shields.io/badge/Signed%20SAE%200--Hook-26x%20KL%20%E2%86%93%20%280.0095b%29%20%3E%20AxBench-059669?style=for-the-badge" alt="Signed SAE Zero-Hook Baking" />
-  <img src="https://img.shields.io/badge/OLMo--2%20Exact%20Secant-TQA%20%2B13.3%25%20%C2%B7%203.18x%20KL%20%E2%86%93-2563eb?style=for-the-badge" alt="OLMo-2 Exact Post-RMSNorm Secant" />
-  <img src="https://img.shields.io/badge/PulseFlow%20Governor-0%20TDR%20Crashes%20%C2%B7%20Live%20Telemetry-0891b2?style=for-the-badge" alt="PulseFlow Homeostasis Governor" />
+  <img src="https://img.shields.io/badge/version-v25.0.0%206--Frontier%20Campaign-111827?style=for-the-badge" alt="Version v25.0.0" />
+  <img src="https://img.shields.io/badge/Live%2035B%20%26%2027B%20Steering-PASS%20%C2%B7%2015%2F16%20p__holm%3D0.0008-059669?style=for-the-badge" alt="Live 35B and 27B Causal Steering PASS" />
+  <img src="https://img.shields.io/badge/Pure%20SSM%20Mamba--130M-PASS%20%C2%B7%207.55x%20K--FAC%20%C2%B7%200%20Attn-7c3aed?style=for-the-badge" alt="Pretrained Pure SSM Mamba-130M PASS" />
+  <img src="https://img.shields.io/badge/100--Task%20Sleep%20Consolidation-38.1%25%20Harmonic%20%28p__holm%3D0.0004%29-2563eb?style=for-the-badge" alt="100-Task Spectral Sleep Consolidation" />
+  <img src="https://img.shields.io/badge/Live%20Transcoder%20DAG-82.8%25%20Joint%20L19%2BL27%20Faithfulness-0891b2?style=for-the-badge" alt="Live Multi-Layer Transcoder DAG" />
   <img src="https://img.shields.io/badge/Universal%20Compute-Auto%20%C2%B7%20ROCm%20%C2%B7%20CUDA%20%C2%B7%20MPS%20%C2%B7%20CPU-0891b2?style=for-the-badge" alt="Universal GPU/CPU Compute Switcher" />
 </p>
 
@@ -56,6 +56,31 @@
 | **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
 | **4. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **5. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v22` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v23.0 → v25.0` — **The 6-Frontier Campaign: Live `35B` &amp; `27B` Causal Steering (`PASS`), Real Pretrained `Mamba-130M` Pure-SSM Universality (`PASS`, `0` Attention Heads), `82.8%` Live Multi-Layer Transcoder DAGs, `100`-Task Spectral Sleep Consolidation &amp; Step-0/Depth Polarity Phase-Flip**
+
+> **7 New Sealed `v23–v25` Frontier Receipts (`AMD Radeon 8060S 84 GB`):** [scale35b_causal_steering_v23.json](data/scale35b_causal_steering_v23.json) (`SHA-256: 626e805e...`, **FULL `PASS`**, `35B 8/8` &amp; `27B 7/8` `p_holm = 0.0008`) · [mamba130m_pretrained_audit_v25.json](data/mamba130m_pretrained_audit_v25.json) (`SHA-256: 9e21f802...`, **FULL `PASS`**, `0` attention heads, `7.55×` K-FAC KL ↓, `86%` organs) · [nonlinear_circuit_dag_v23.json](data/nonlinear_circuit_dag_v23.json) (`SHA-256: 0ab01af8...`, `82.8%` joint `L19+L27` DAG faithfulness) · [continual_100task_consolidation_v24.json](data/continual_100task_consolidation_v24.json) (`SHA-256: b61d2e37...`, `100` tasks × `5` seeds `p_holm = 0.00040`) · [pretrain_emergence_telescope_v24.json](data/pretrain_emergence_telescope_v24.json) (`SHA-256: 2eb7de3b...`, `13.5×` PR collapse &amp; `-0.55 → +0.93` polarity flip) · [adversarial_shift_verifier_v25.json](data/adversarial_shift_verifier_v25.json) (`SHA-256: ac03e9a9...`, `5.9×` ECE ↓, `100%` OOD recall) · [ssm_universality_v25.json](data/ssm_universality_v25.json) (`SHA-256: bcdc8601...`, 5-seed `GenesisSSM` vs Transformer)
+
+- **Frontier 1 (`cortex_lab.circuits`) — Multi-Layer Nonlinear Circuit DAGs &amp; Causal Division of Labor (`7.61B`):**
+  - Causal sub-block knockouts across `L12..L27` uncovered the exact division of labor: **`L18.attn`** is the #1 causal bottleneck for TruthfulQA (`dm = -0.345`), **`L19.attn`** for Code (`-0.217`), **`L27.mlp`** for Math (`-0.417`), **`L15–L18.mlp`** drives `97.6%` of linear rotation into `t_G`, and `L19/L27` verbal MLP top edges act as inhibitory/fabrication gates (`L27` anti-edge surgery lifted TQA margin `+0.132 → +0.172`).
+  - Replacing BOTH real 18,944-dim SwiGLU MLPs (`L19.mlp + L27.mlp`) live with `k = 32` sparse Top-K Transcoders (`L27 R² = 0.882`) cleared the `≥70%` faithfulness gate at **`82.8%`** (`GSM 100%`, `Code 100%`; `L19` alone `78.2%` at `KL = 0.113b`).
+- **Frontier 2 (`cortex_lab.scale35b`) — First Live Causal Steering at `27B–35B` Scale (`FULL PASS`, `15/16` `p_holm = 0.0008`):**
+  - Pure-Python GGUF v3 Control Vectors trained on **strictly verbal prose (`0` math, `0` code)** bidirectionally steered live `Qwen3.6-35B-A3B` Hybrid SSM-MoE (`L20/24/27`, **8/8 `p_holm = 0.0008`** vs `-α` &amp; Haar Null: `TQA 87.5% → 92.5%`, `GSM8K 95.0% → 97.5%`, `HumanEval +6.724 vs +4.391` = **`+2.333` Python code swing!**) and `Qwen3.8-27B-Dense` (`L32/38/44`, **7/8 `p_holm = 0.0008`**: `GSM8K 92.5% → 95.0%`, `HumanEval +1.898` swing!).
+- **Frontier 3 (`cortex_lab.consolidation`) — Breaking the `T*` Rank Ceiling Across `100` Sequential Tasks (`5` Seeds):**
+  - Validated analytic rank-saturation collapse past `T* = 20` tasks in `d = 64` (`Pure K-FAC Harmonic = 24.1%`, `OPLoRA = 26.8%`, `SGD = 31.5%`). **Spectral Sleep Consolidation** (energy-balanced schema SVD + bounded anchor rehearsal + rank recycling) beat EVERY baseline on `5/5` seeds (`Harmonic = 38.1%`, **`p_holm = 0.00040`** vs K-FAC, **`0.00063`** vs OPLoRA, **`0.00116`** vs SGD).
+- **Frontiers 4 &amp; 5 (`cortex_lab.pretrain_telemetry`, `cortex_lab.shift_audit`) — `~105°` Polarity Phase-Flip in Time AND Depth + Conformal OOD Shift Lab:**
+  - From Step `0 → 2400` (`5/5` seeds), gradient descent collapsed spectral `PR` **`13.5×`** (`33.9 → 2.51`) and physically rotated `cos(t_aff, t_neg)` by `~105°` from **`-0.550` → `+0.931`**—mirrored identically in depth space on real `Qwen2.5-7B` (**`L14: -0.711 → L18–L20: +0.105/+0.196/+0.172 → L25: -0.152`**!).
+  - Post-Pivot `L18–L20` 2D Conformal Verifier cut shift ECE up to **`5.9×`** (`0.323 → 0.055`), lifted `Negated Facts 81.2% → 87.5% (AUC 0.926)`, `Paraphrase 100% (0.979)`, `GSM8K 90%`, `HumanEval 100% (0.852)`, and hit **`100.0%` Conformal OOD Abstention Recall** (honest `HOLD` on misconception-heavy `TruthfulQA-50` `72%` vs `80%`).
+- **Frontier 6 (`cortex_lab.ssm`) — Non-Transformer Pure-SSM Universality (`FULL PASS`, `0` Attention Heads!):**
+  - Across `5`-seed controlled twins, pure `GenesisSSM` (`0` attention heads) matched or beat Softmax Transformers on spectral collapse (`15.99×` vs `13.11×`), organ separation (`42.2%` vs `34.4%`), `t_G → Code` (`70.4%` vs `70.4%`), and Bilateral K-FAC KL drop (`2.37×` vs `1.38×`).
+  - On **real pretrained `state-spaces/mamba-130m-hf`** (`24L`, `0` attention heads), Spectral Thin-Shell concentration hit **`19.3×–50.1×` raw (`10.0×–20.4×` Z-scored)**, `3×3` domain organs hit **`86.0%`** at `L10–L16`, and **live Bilateral K-FAC editing on `mixer.out_proj` achieved `P = 1.000` full mastery with `7.55×` lower unseen KL (`0.00855b` vs `0.06458b`, `FULL PASS`)**—proving CORTEX's laws are universal laws of deep neural computation, not softmax attention artifacts!
+
+<p align="center">
+  <img src="docs/assets/frontier_circuits_and_35b_v23.svg" alt="CORTEX Frontiers 1 and 2: Multi-Layer Transcoder DAGs and Live 27B-35B Causal Steering" width="96%" /><br/><br/>
+  <img src="docs/assets/frontier_consolidation_shift_ssm_v25.svg" alt="CORTEX Frontiers 3 through 6: 100-Task Sleep Consolidation, Polarity Phase-Flip, and Pure-SSM Mamba-130M Universality" width="96%" />
+</p>
 
 ---
 

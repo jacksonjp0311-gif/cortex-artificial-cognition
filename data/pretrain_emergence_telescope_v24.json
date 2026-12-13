@@ -1,0 +1,2188 @@
+{
+  "schema_version": "cortex.pretrain_emergence_telescope.v24.0.0",
+  "timestamp_utc": "2026-12-13T16:31:02.303429+00:00",
+  "compute_device": "cuda:0",
+  "total_runtime_sec": 82.9,
+  "n_seeds": 5,
+  "steps": 2400,
+  "mean_trajectory": [
+    {
+      "step": 0,
+      "mean_acc": 0.0,
+      "spectral_pr": 33.875,
+      "cos_math_code": 0.1114,
+      "cos_tG_formal": 0.02,
+      "cos_aff_vs_neg": -0.55,
+      "tG_over_tP_ratio": 0.5422,
+      "zs_math_to_code": 0.5542,
+      "zs_tG_to_code": 0.55,
+      "organ_orth_pct": 74.92
+    },
+    {
+      "step": 150,
+      "mean_acc": 0.5526,
+      "spectral_pr": 3.034,
+      "cos_math_code": 0.093,
+      "cos_tG_formal": 0.0388,
+      "cos_aff_vs_neg": -0.3714,
+      "tG_over_tP_ratio": 0.7748,
+      "zs_math_to_code": 0.5792,
+      "zs_tG_to_code": 0.5583,
+      "organ_orth_pct": 56.01
+    },
+    {
+      "step": 300,
+      "mean_acc": 0.624,
+      "spectral_pr": 2.331,
+      "cos_math_code": 0.0683,
+      "cos_tG_formal": 0.0212,
+      "cos_aff_vs_neg": 0.2942,
+      "tG_over_tP_ratio": 1.576,
+      "zs_math_to_code": 0.6458,
+      "zs_tG_to_code": 0.7166,
+      "organ_orth_pct": 48.58
+    },
+    {
+      "step": 450,
+      "mean_acc": 0.6453,
+      "spectral_pr": 2.314,
+      "cos_math_code": 0.0238,
+      "cos_tG_formal": 0.0096,
+      "cos_aff_vs_neg": 0.5904,
+      "tG_over_tP_ratio": 2.4068,
+      "zs_math_to_code": 0.6083,
+      "zs_tG_to_code": 0.7125,
+      "organ_orth_pct": 39.74
+    },
+    {
+      "step": 600,
+      "mean_acc": 0.6594,
+      "spectral_pr": 2.489,
+      "cos_math_code": 0.0006,
+      "cos_tG_formal": 0.0137,
+      "cos_aff_vs_neg": 0.734,
+      "tG_over_tP_ratio": 3.2476,
+      "zs_math_to_code": 0.6542,
+      "zs_tG_to_code": 0.6958,
+      "organ_orth_pct": 38.04
+    },
+    {
+      "step": 750,
+      "mean_acc": 0.676,
+      "spectral_pr": 2.854,
+      "cos_math_code": 0.0037,
+      "cos_tG_formal": 0.0113,
+      "cos_aff_vs_neg": 0.847,
+      "tG_over_tP_ratio": 3.3739,
+      "zs_math_to_code": 0.5875,
+      "zs_tG_to_code": 0.6917,
+      "organ_orth_pct": 33.56
+    },
+    {
+      "step": 900,
+      "mean_acc": 0.6771,
+      "spectral_pr": 2.812,
+      "cos_math_code": 0.0411,
+      "cos_tG_formal": 0.0108,
+      "cos_aff_vs_neg": 0.9037,
+      "tG_over_tP_ratio": 4.3164,
+      "zs_math_to_code": 0.6375,
+      "zs_tG_to_code": 0.7125,
+      "organ_orth_pct": 34.41
+    },
+    {
+      "step": 1050,
+      "mean_acc": 0.6943,
+      "spectral_pr": 2.487,
+      "cos_math_code": 0.0034,
+      "cos_tG_formal": 0.009,
+      "cos_aff_vs_neg": 0.9324,
+      "tG_over_tP_ratio": 4.7076,
+      "zs_math_to_code": 0.6125,
+      "zs_tG_to_code": 0.6917,
+      "organ_orth_pct": 34.4
+    },
+    {
+      "step": 1200,
+      "mean_acc": 0.7031,
+      "spectral_pr": 2.542,
+      "cos_math_code": 0.0297,
+      "cos_tG_formal": 0.0115,
+      "cos_aff_vs_neg": 0.9183,
+      "tG_over_tP_ratio": 5.0928,
+      "zs_math_to_code": 0.6417,
+      "zs_tG_to_code": 0.6875,
+      "organ_orth_pct": 33.64
+    },
+    {
+      "step": 1350,
+      "mean_acc": 0.7172,
+      "spectral_pr": 2.48,
+      "cos_math_code": -0.0357,
+      "cos_tG_formal": 0.0093,
+      "cos_aff_vs_neg": 0.9367,
+      "tG_over_tP_ratio": 5.9693,
+      "zs_math_to_code": 0.6417,
+      "zs_tG_to_code": 0.7167,
+      "organ_orth_pct": 35.03
+    },
+    {
+      "step": 1500,
+      "mean_acc": 0.712,
+      "spectral_pr": 2.547,
+      "cos_math_code": -0.0244,
+      "cos_tG_formal": 0.0065,
+      "cos_aff_vs_neg": 0.9341,
+      "tG_over_tP_ratio": 5.33,
+      "zs_math_to_code": 0.6333,
+      "zs_tG_to_code": 0.6875,
+      "organ_orth_pct": 35.73
+    },
+    {
+      "step": 1650,
+      "mean_acc": 0.7151,
+      "spectral_pr": 2.612,
+      "cos_math_code": 0.0133,
+      "cos_tG_formal": -0.0026,
+      "cos_aff_vs_neg": 0.9318,
+      "tG_over_tP_ratio": 5.0144,
+      "zs_math_to_code": 0.6,
+      "zs_tG_to_code": 0.6583,
+      "organ_orth_pct": 35.26
+    },
+    {
+      "step": 1800,
+      "mean_acc": 0.7162,
+      "spectral_pr": 2.403,
+      "cos_math_code": 0.0826,
+      "cos_tG_formal": -0.0012,
+      "cos_aff_vs_neg": 0.9272,
+      "tG_over_tP_ratio": 5.5555,
+      "zs_math_to_code": 0.6667,
+      "zs_tG_to_code": 0.6958,
+      "organ_orth_pct": 36.11
+    },
+    {
+      "step": 1950,
+      "mean_acc": 0.7208,
+      "spectral_pr": 2.455,
+      "cos_math_code": -0.0059,
+      "cos_tG_formal": 0.0082,
+      "cos_aff_vs_neg": 0.9218,
+      "tG_over_tP_ratio": 4.6537,
+      "zs_math_to_code": 0.6375,
+      "zs_tG_to_code": 0.6875,
+      "organ_orth_pct": 36.52
+    },
+    {
+      "step": 2100,
+      "mean_acc": 0.7245,
+      "spectral_pr": 2.594,
+      "cos_math_code": 0.0205,
+      "cos_tG_formal": 0.0094,
+      "cos_aff_vs_neg": 0.9296,
+      "tG_over_tP_ratio": 4.5523,
+      "zs_math_to_code": 0.6583,
+      "zs_tG_to_code": 0.7375,
+      "organ_orth_pct": 36.23
+    },
+    {
+      "step": 2250,
+      "mean_acc": 0.7318,
+      "spectral_pr": 2.387,
+      "cos_math_code": 0.0109,
+      "cos_tG_formal": 0.0096,
+      "cos_aff_vs_neg": 0.9337,
+      "tG_over_tP_ratio": 5.2888,
+      "zs_math_to_code": 0.6167,
+      "zs_tG_to_code": 0.7125,
+      "organ_orth_pct": 34.66
+    },
+    {
+      "step": 2400,
+      "mean_acc": 0.7292,
+      "spectral_pr": 2.51,
+      "cos_math_code": 0.0242,
+      "cos_tG_formal": -0.0055,
+      "cos_aff_vs_neg": 0.9307,
+      "tG_over_tP_ratio": 5.0291,
+      "zs_math_to_code": 0.625,
+      "zs_tG_to_code": 0.7042,
+      "organ_orth_pct": 37.63
+    }
+  ],
+  "summary": {
+    "init_pr": 33.875,
+    "final_pr": 2.51,
+    "pr_compression_ratio": 13.5,
+    "final_mean_acc": 0.7292,
+    "final_zs_math_to_code": 0.625,
+    "final_zs_tG_to_code": 0.7042,
+    "init_cos_aff_vs_neg": -0.55,
+    "final_cos_aff_vs_neg": 0.9307,
+    "final_organ_orth_pct": 37.63,
+    "seed_formal_locks": [
+      null,
+      600,
+      300,
+      null,
+      1200
+    ],
+    "seed_verbal_snaps": [
+      null,
+      450,
+      300,
+      null,
+      300
+    ]
+  },
+  "gate_breakdown": {
+    "pr_compressed": true,
+    "formal_transfer_emerged": false,
+    "tG_transfer_emerged": false
+  },
+  "per_seed": [
+    {
+      "seed": 202641,
+      "t_formal_lock": null,
+      "t_verbal_snap": null,
+      "t_polarity_emerge": null,
+      "step0": {
+        "accs": {
+          "math": 0.0,
+          "code": 0.0,
+          "aff_fact": 0.0,
+          "neg_fact": 0.0
+        },
+        "mean_acc": 0.0,
+        "spectral_pr": 34.927,
+        "cka_math_code": 0.858,
+        "cos_math_code": 0.0824,
+        "cos_aff_formal": -0.191,
+        "cos_tG_formal": -0.1801,
+        "cos_aff_vs_neg": -0.2979,
+        "tG_over_tP_ratio": 0.7498,
+        "organ_orth_math_vs_verb_pct": 74.03,
+        "zs_math_to_code": 0.5417,
+        "zs_tG_to_code": 0.5417,
+        "step": 0
+      },
+      "final": {
+        "accs": {
+          "math": 0.625,
+          "code": 0.6458,
+          "aff_fact": 0.7812,
+          "neg_fact": 0.7188
+        },
+        "mean_acc": 0.6927,
+        "spectral_pr": 2.425,
+        "cka_math_code": 0.2647,
+        "cos_math_code": 0.1769,
+        "cos_aff_formal": -0.0727,
+        "cos_tG_formal": -0.004,
+        "cos_aff_vs_neg": 0.8727,
+        "tG_over_tP_ratio": 3.7781,
+        "organ_orth_math_vs_verb_pct": 42.26,
+        "zs_math_to_code": 0.6042,
+        "zs_tG_to_code": 0.625,
+        "step": 2400
+      },
+      "trajectory": [
+        {
+          "accs": {
+            "math": 0.0,
+            "code": 0.0,
+            "aff_fact": 0.0,
+            "neg_fact": 0.0
+          },
+          "mean_acc": 0.0,
+          "spectral_pr": 34.927,
+          "cka_math_code": 0.858,
+          "cos_math_code": 0.0824,
+          "cos_aff_formal": -0.191,
+          "cos_tG_formal": -0.1801,
+          "cos_aff_vs_neg": -0.2979,
+          "tG_over_tP_ratio": 0.7498,
+          "organ_orth_math_vs_verb_pct": 74.03,
+          "zs_math_to_code": 0.5417,
+          "zs_tG_to_code": 0.5417,
+          "step": 0
+        },
+        {
+          "accs": {
+            "math": 0.625,
+            "code": 0.5521,
+            "aff_fact": 0.6458,
+            "neg_fact": 0.4583
+          },
+          "mean_acc": 0.5703,
+          "spectral_pr": 1.672,
+          "cka_math_code": 0.3617,
+          "cos_math_code": 0.0645,
+          "cos_aff_formal": 0.0587,
+          "cos_tG_formal": 0.0819,
+          "cos_aff_vs_neg": -0.6609,
+          "tG_over_tP_ratio": 0.6754,
+          "organ_orth_math_vs_verb_pct": 54.35,
+          "zs_math_to_code": 0.5208,
+          "zs_tG_to_code": 0.5833,
+          "step": 150
+        },
+        {
+          "accs": {
+            "math": 0.6146,
+            "code": 0.6563,
+            "aff_fact": 0.6146,
+            "neg_fact": 0.5208
+          },
+          "mean_acc": 0.6016,
+          "spectral_pr": 2.122,
+          "cka_math_code": 0.495,
+          "cos_math_code": 0.0786,
+          "cos_aff_formal": 0.0103,
+          "cos_tG_formal": 0.0269,
+          "cos_aff_vs_neg": -0.2049,
+          "tG_over_tP_ratio": 0.8501,
+          "organ_orth_math_vs_verb_pct": 52.45,
+          "zs_math_to_code": 0.5,
+          "zs_tG_to_code": 0.7083,
+          "step": 300
+        },
+        {
+          "accs": {
+            "math": 0.6458,
+            "code": 0.6563,
+            "aff_fact": 0.5729,
+            "neg_fact": 0.5625
+          },
+          "mean_acc": 0.6094,
+          "spectral_pr": 1.787,
+          "cka_math_code": 0.4732,
+          "cos_math_code": 0.0961,
+          "cos_aff_formal": 0.3078,
+          "cos_tG_formal": 0.0453,
+          "cos_aff_vs_neg": 0.0232,
+          "tG_over_tP_ratio": 1.0216,
+          "organ_orth_math_vs_verb_pct": 43.29,
+          "zs_math_to_code": 0.4792,
+          "zs_tG_to_code": 0.6458,
+          "step": 450
+        },
+        {
+          "accs": {
+            "math": 0.625,
+            "code": 0.6562,
+            "aff_fact": 0.5625,
+            "neg_fact": 0.625
+          },
+          "mean_acc": 0.6172,
+          "spectral_pr": 2.244,
+          "cka_math_code": 0.3141,
+          "cos_math_code": -0.1246,
+          "cos_aff_formal": -0.0411,
+          "cos_tG_formal": 0.0314,
+          "cos_aff_vs_neg": 0.1884,
+          "tG_over_tP_ratio": 1.1941,
+          "organ_orth_math_vs_verb_pct": 43.6,
+          "zs_math_to_code": 0.5417,
+          "zs_tG_to_code": 0.6667,
+          "step": 600
+        },
+        {
+          "accs": {
+            "math": 0.6146,
+            "code": 0.6563,
+            "aff_fact": 0.5521,
+            "neg_fact": 0.6458
+          },
+          "mean_acc": 0.6172,
+          "spectral_pr": 2.569,
+          "cka_math_code": 0.3911,
+          "cos_math_code": -0.0121,
+          "cos_aff_formal": 0.1902,
+          "cos_tG_formal": 0.0155,
+          "cos_aff_vs_neg": 0.7258,
+          "tG_over_tP_ratio": 2.4864,
+          "organ_orth_math_vs_verb_pct": 37.4,
+          "zs_math_to_code": 0.625,
+          "zs_tG_to_code": 0.625,
+          "step": 750
+        },
+        {
+          "accs": {
+            "math": 0.5625,
+            "code": 0.6354,
+            "aff_fact": 0.7083,
+            "neg_fact": 0.6563
+          },
+          "mean_acc": 0.6406,
+          "spectral_pr": 3.491,
+          "cka_math_code": 0.4379,
+          "cos_math_code": -0.0202,
+          "cos_aff_formal": 0.0868,
+          "cos_tG_formal": 0.009,
+          "cos_aff_vs_neg": 0.8528,
+          "tG_over_tP_ratio": 3.1313,
+          "organ_orth_math_vs_verb_pct": 38.12,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.6667,
+          "step": 900
+        },
+        {
+          "accs": {
+            "math": 0.6042,
+            "code": 0.6562,
+            "aff_fact": 0.6458,
+            "neg_fact": 0.6458
+          },
+          "mean_acc": 0.638,
+          "spectral_pr": 2.559,
+          "cka_math_code": 0.3616,
+          "cos_math_code": 0.1933,
+          "cos_aff_formal": 0.0076,
+          "cos_tG_formal": 0.0112,
+          "cos_aff_vs_neg": 0.8921,
+          "tG_over_tP_ratio": 3.5289,
+          "organ_orth_math_vs_verb_pct": 38.81,
+          "zs_math_to_code": 0.6667,
+          "zs_tG_to_code": 0.6875,
+          "step": 1050
+        },
+        {
+          "accs": {
+            "math": 0.6354,
+            "code": 0.6875,
+            "aff_fact": 0.6354,
+            "neg_fact": 0.6875
+          },
+          "mean_acc": 0.6614,
+          "spectral_pr": 2.659,
+          "cka_math_code": 0.4379,
+          "cos_math_code": 0.1592,
+          "cos_aff_formal": -0.0284,
+          "cos_tG_formal": 0.0252,
+          "cos_aff_vs_neg": 0.8904,
+          "tG_over_tP_ratio": 3.9258,
+          "organ_orth_math_vs_verb_pct": 35.21,
+          "zs_math_to_code": 0.625,
+          "zs_tG_to_code": 0.6667,
+          "step": 1200
+        },
+        {
+          "accs": {
+            "math": 0.6042,
+            "code": 0.6354,
+            "aff_fact": 0.7917,
+            "neg_fact": 0.6979
+          },
+          "mean_acc": 0.6823,
+          "spectral_pr": 2.563,
+          "cka_math_code": 0.3668,
+          "cos_math_code": -0.035,
+          "cos_aff_formal": -0.083,
+          "cos_tG_formal": 0.0095,
+          "cos_aff_vs_neg": 0.9161,
+          "tG_over_tP_ratio": 4.6165,
+          "organ_orth_math_vs_verb_pct": 34.98,
+          "zs_math_to_code": 0.6042,
+          "zs_tG_to_code": 0.6458,
+          "step": 1350
+        },
+        {
+          "accs": {
+            "math": 0.625,
+            "code": 0.6771,
+            "aff_fact": 0.6979,
+            "neg_fact": 0.6667
+          },
+          "mean_acc": 0.6667,
+          "spectral_pr": 2.438,
+          "cka_math_code": 0.3897,
+          "cos_math_code": 0.0903,
+          "cos_aff_formal": 0.0542,
+          "cos_tG_formal": 0.0171,
+          "cos_aff_vs_neg": 0.8945,
+          "tG_over_tP_ratio": 2.9481,
+          "organ_orth_math_vs_verb_pct": 39.92,
+          "zs_math_to_code": 0.625,
+          "zs_tG_to_code": 0.6667,
+          "step": 1500
+        },
+        {
+          "accs": {
+            "math": 0.625,
+            "code": 0.6354,
+            "aff_fact": 0.6771,
+            "neg_fact": 0.6667
+          },
+          "mean_acc": 0.6511,
+          "spectral_pr": 2.762,
+          "cka_math_code": 0.3448,
+          "cos_math_code": -0.1158,
+          "cos_aff_formal": -0.0901,
+          "cos_tG_formal": 0.0192,
+          "cos_aff_vs_neg": 0.874,
+          "tG_over_tP_ratio": 3.8027,
+          "organ_orth_math_vs_verb_pct": 35.62,
+          "zs_math_to_code": 0.4792,
+          "zs_tG_to_code": 0.6667,
+          "step": 1650
+        },
+        {
+          "accs": {
+            "math": 0.6146,
+            "code": 0.6562,
+            "aff_fact": 0.7083,
+            "neg_fact": 0.6667
+          },
+          "mean_acc": 0.6614,
+          "spectral_pr": 2.447,
+          "cka_math_code": 0.3053,
+          "cos_math_code": 0.0811,
+          "cos_aff_formal": 0.0122,
+          "cos_tG_formal": 0.0026,
+          "cos_aff_vs_neg": 0.8808,
+          "tG_over_tP_ratio": 3.4344,
+          "organ_orth_math_vs_verb_pct": 36.85,
+          "zs_math_to_code": 0.4792,
+          "zs_tG_to_code": 0.7083,
+          "step": 1800
+        },
+        {
+          "accs": {
+            "math": 0.6458,
+            "code": 0.6458,
+            "aff_fact": 0.7188,
+            "neg_fact": 0.7188
+          },
+          "mean_acc": 0.6823,
+          "spectral_pr": 2.41,
+          "cka_math_code": 0.3662,
+          "cos_math_code": -0.0086,
+          "cos_aff_formal": 0.0153,
+          "cos_tG_formal": 0.018,
+          "cos_aff_vs_neg": 0.9063,
+          "tG_over_tP_ratio": 4.4757,
+          "organ_orth_math_vs_verb_pct": 36.48,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.6458,
+          "step": 1950
+        },
+        {
+          "accs": {
+            "math": 0.6458,
+            "code": 0.625,
+            "aff_fact": 0.75,
+            "neg_fact": 0.7292
+          },
+          "mean_acc": 0.6875,
+          "spectral_pr": 2.451,
+          "cka_math_code": 0.2784,
+          "cos_math_code": 0.0752,
+          "cos_aff_formal": 0.1207,
+          "cos_tG_formal": -0.0007,
+          "cos_aff_vs_neg": 0.9118,
+          "tG_over_tP_ratio": 3.4743,
+          "organ_orth_math_vs_verb_pct": 37.91,
+          "zs_math_to_code": 0.6042,
+          "zs_tG_to_code": 0.6875,
+          "step": 2100
+        },
+        {
+          "accs": {
+            "math": 0.6458,
+            "code": 0.6771,
+            "aff_fact": 0.7604,
+            "neg_fact": 0.75
+          },
+          "mean_acc": 0.7083,
+          "spectral_pr": 2.572,
+          "cka_math_code": 0.2831,
+          "cos_math_code": 0.0364,
+          "cos_aff_formal": 0.1299,
+          "cos_tG_formal": 0.0099,
+          "cos_aff_vs_neg": 0.8985,
+          "tG_over_tP_ratio": 4.0018,
+          "organ_orth_math_vs_verb_pct": 39.29,
+          "zs_math_to_code": 0.5,
+          "zs_tG_to_code": 0.6875,
+          "step": 2250
+        },
+        {
+          "accs": {
+            "math": 0.625,
+            "code": 0.6458,
+            "aff_fact": 0.7812,
+            "neg_fact": 0.7188
+          },
+          "mean_acc": 0.6927,
+          "spectral_pr": 2.425,
+          "cka_math_code": 0.2647,
+          "cos_math_code": 0.1769,
+          "cos_aff_formal": -0.0727,
+          "cos_tG_formal": -0.004,
+          "cos_aff_vs_neg": 0.8727,
+          "tG_over_tP_ratio": 3.7781,
+          "organ_orth_math_vs_verb_pct": 42.26,
+          "zs_math_to_code": 0.6042,
+          "zs_tG_to_code": 0.625,
+          "step": 2400
+        }
+      ]
+    },
+    {
+      "seed": 202642,
+      "t_formal_lock": 600,
+      "t_verbal_snap": 450,
+      "t_polarity_emerge": null,
+      "step0": {
+        "accs": {
+          "math": 0.0,
+          "code": 0.0,
+          "aff_fact": 0.0,
+          "neg_fact": 0.0
+        },
+        "mean_acc": 0.0,
+        "spectral_pr": 33.361,
+        "cka_math_code": 0.8301,
+        "cos_math_code": 0.1275,
+        "cos_aff_formal": 0.0645,
+        "cos_tG_formal": 0.0721,
+        "cos_aff_vs_neg": -0.5093,
+        "tG_over_tP_ratio": 0.5731,
+        "organ_orth_math_vs_verb_pct": 74.02,
+        "zs_math_to_code": 0.5625,
+        "zs_tG_to_code": 0.5625,
+        "step": 0
+      },
+      "final": {
+        "accs": {
+          "math": 0.6563,
+          "code": 0.6875,
+          "aff_fact": 0.7708,
+          "neg_fact": 0.7292
+        },
+        "mean_acc": 0.7109,
+        "spectral_pr": 3.229,
+        "cka_math_code": 0.1152,
+        "cos_math_code": -0.0569,
+        "cos_aff_formal": -0.041,
+        "cos_tG_formal": -0.002,
+        "cos_aff_vs_neg": 0.9425,
+        "tG_over_tP_ratio": 5.5652,
+        "organ_orth_math_vs_verb_pct": 37.77,
+        "zs_math_to_code": 0.6875,
+        "zs_tG_to_code": 0.7292,
+        "step": 2400
+      },
+      "trajectory": [
+        {
+          "accs": {
+            "math": 0.0,
+            "code": 0.0,
+            "aff_fact": 0.0,
+            "neg_fact": 0.0
+          },
+          "mean_acc": 0.0,
+          "spectral_pr": 33.361,
+          "cka_math_code": 0.8301,
+          "cos_math_code": 0.1275,
+          "cos_aff_formal": 0.0645,
+          "cos_tG_formal": 0.0721,
+          "cos_aff_vs_neg": -0.5093,
+          "tG_over_tP_ratio": 0.5731,
+          "organ_orth_math_vs_verb_pct": 74.02,
+          "zs_math_to_code": 0.5625,
+          "zs_tG_to_code": 0.5625,
+          "step": 0
+        },
+        {
+          "accs": {
+            "math": 0.5833,
+            "code": 0.5208,
+            "aff_fact": 0.4688,
+            "neg_fact": 0.5208
+          },
+          "mean_acc": 0.5234,
+          "spectral_pr": 3.156,
+          "cka_math_code": 0.4992,
+          "cos_math_code": 0.0447,
+          "cos_aff_formal": -0.0353,
+          "cos_tG_formal": 0.0209,
+          "cos_aff_vs_neg": 0.1853,
+          "tG_over_tP_ratio": 1.2023,
+          "organ_orth_math_vs_verb_pct": 55.87,
+          "zs_math_to_code": 0.5625,
+          "zs_tG_to_code": 0.5833,
+          "step": 150
+        },
+        {
+          "accs": {
+            "math": 0.6667,
+            "code": 0.7083,
+            "aff_fact": 0.5521,
+            "neg_fact": 0.5938
+          },
+          "mean_acc": 0.6302,
+          "spectral_pr": 2.45,
+          "cka_math_code": 0.5765,
+          "cos_math_code": -0.1188,
+          "cos_aff_formal": -0.03,
+          "cos_tG_formal": 0.032,
+          "cos_aff_vs_neg": 0.7801,
+          "tG_over_tP_ratio": 2.2861,
+          "organ_orth_math_vs_verb_pct": 48.67,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.7083,
+          "step": 300
+        },
+        {
+          "accs": {
+            "math": 0.7083,
+            "code": 0.7396,
+            "aff_fact": 0.5938,
+            "neg_fact": 0.5625
+          },
+          "mean_acc": 0.6511,
+          "spectral_pr": 2.405,
+          "cka_math_code": 0.4104,
+          "cos_math_code": 0.1765,
+          "cos_aff_formal": -0.0217,
+          "cos_tG_formal": 0.0025,
+          "cos_aff_vs_neg": 0.5309,
+          "tG_over_tP_ratio": 1.4791,
+          "organ_orth_math_vs_verb_pct": 33.82,
+          "zs_math_to_code": 0.6875,
+          "zs_tG_to_code": 0.7708,
+          "step": 450
+        },
+        {
+          "accs": {
+            "math": 0.6875,
+            "code": 0.7188,
+            "aff_fact": 0.6458,
+            "neg_fact": 0.5729
+          },
+          "mean_acc": 0.6562,
+          "spectral_pr": 3.185,
+          "cka_math_code": 0.4628,
+          "cos_math_code": -0.0885,
+          "cos_aff_formal": 0.0355,
+          "cos_tG_formal": 0.004,
+          "cos_aff_vs_neg": 0.7889,
+          "tG_over_tP_ratio": 1.9031,
+          "organ_orth_math_vs_verb_pct": 33.92,
+          "zs_math_to_code": 0.75,
+          "zs_tG_to_code": 0.7292,
+          "step": 600
+        },
+        {
+          "accs": {
+            "math": 0.7083,
+            "code": 0.7396,
+            "aff_fact": 0.6875,
+            "neg_fact": 0.625
+          },
+          "mean_acc": 0.6901,
+          "spectral_pr": 2.767,
+          "cka_math_code": 0.1017,
+          "cos_math_code": -0.1452,
+          "cos_aff_formal": 0.0207,
+          "cos_tG_formal": -0.0011,
+          "cos_aff_vs_neg": 0.9171,
+          "tG_over_tP_ratio": 4.1543,
+          "organ_orth_math_vs_verb_pct": 33.01,
+          "zs_math_to_code": 0.5833,
+          "zs_tG_to_code": 0.6875,
+          "step": 750
+        },
+        {
+          "accs": {
+            "math": 0.6771,
+            "code": 0.6667,
+            "aff_fact": 0.6771,
+            "neg_fact": 0.6562
+          },
+          "mean_acc": 0.6693,
+          "spectral_pr": 2.872,
+          "cka_math_code": 0.1174,
+          "cos_math_code": 0.0083,
+          "cos_aff_formal": 0.0028,
+          "cos_tG_formal": 0.0073,
+          "cos_aff_vs_neg": 0.8955,
+          "tG_over_tP_ratio": 4.1686,
+          "organ_orth_math_vs_verb_pct": 35.11,
+          "zs_math_to_code": 0.625,
+          "zs_tG_to_code": 0.7292,
+          "step": 900
+        },
+        {
+          "accs": {
+            "math": 0.6875,
+            "code": 0.7188,
+            "aff_fact": 0.7083,
+            "neg_fact": 0.7292
+          },
+          "mean_acc": 0.7109,
+          "spectral_pr": 2.867,
+          "cka_math_code": 0.2423,
+          "cos_math_code": 0.005,
+          "cos_aff_formal": -0.1435,
+          "cos_tG_formal": 0.0241,
+          "cos_aff_vs_neg": 0.9496,
+          "tG_over_tP_ratio": 4.9865,
+          "organ_orth_math_vs_verb_pct": 35.61,
+          "zs_math_to_code": 0.6875,
+          "zs_tG_to_code": 0.7083,
+          "step": 1050
+        },
+        {
+          "accs": {
+            "math": 0.7083,
+            "code": 0.6875,
+            "aff_fact": 0.7083,
+            "neg_fact": 0.7396
+          },
+          "mean_acc": 0.7109,
+          "spectral_pr": 2.924,
+          "cka_math_code": 0.0803,
+          "cos_math_code": -0.0335,
+          "cos_aff_formal": 0.0487,
+          "cos_tG_formal": 0.0156,
+          "cos_aff_vs_neg": 0.9547,
+          "tG_over_tP_ratio": 6.5652,
+          "organ_orth_math_vs_verb_pct": 35.19,
+          "zs_math_to_code": 0.4583,
+          "zs_tG_to_code": 0.6875,
+          "step": 1200
+        },
+        {
+          "accs": {
+            "math": 0.6667,
+            "code": 0.6771,
+            "aff_fact": 0.7188,
+            "neg_fact": 0.7396
+          },
+          "mean_acc": 0.7006,
+          "spectral_pr": 2.497,
+          "cka_math_code": 0.1756,
+          "cos_math_code": -0.1193,
+          "cos_aff_formal": -0.1583,
+          "cos_tG_formal": 0.0208,
+          "cos_aff_vs_neg": 0.9721,
+          "tG_over_tP_ratio": 8.3602,
+          "organ_orth_math_vs_verb_pct": 37.89,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.7292,
+          "step": 1350
+        },
+        {
+          "accs": {
+            "math": 0.6354,
+            "code": 0.7188,
+            "aff_fact": 0.7083,
+            "neg_fact": 0.7708
+          },
+          "mean_acc": 0.7083,
+          "spectral_pr": 3.018,
+          "cka_math_code": 0.1337,
+          "cos_math_code": -0.0667,
+          "cos_aff_formal": 0.0982,
+          "cos_tG_formal": 0.0198,
+          "cos_aff_vs_neg": 0.9583,
+          "tG_over_tP_ratio": 5.9092,
+          "organ_orth_math_vs_verb_pct": 34.67,
+          "zs_math_to_code": 0.5833,
+          "zs_tG_to_code": 0.7083,
+          "step": 1500
+        },
+        {
+          "accs": {
+            "math": 0.6875,
+            "code": 0.6979,
+            "aff_fact": 0.7083,
+            "neg_fact": 0.8021
+          },
+          "mean_acc": 0.724,
+          "spectral_pr": 2.693,
+          "cka_math_code": 0.1961,
+          "cos_math_code": 0.0606,
+          "cos_aff_formal": 0.0303,
+          "cos_tG_formal": 0.0053,
+          "cos_aff_vs_neg": 0.9528,
+          "tG_over_tP_ratio": 5.4612,
+          "organ_orth_math_vs_verb_pct": 33.66,
+          "zs_math_to_code": 0.75,
+          "zs_tG_to_code": 0.7083,
+          "step": 1650
+        },
+        {
+          "accs": {
+            "math": 0.7188,
+            "code": 0.7292,
+            "aff_fact": 0.75,
+            "neg_fact": 0.6667
+          },
+          "mean_acc": 0.7162,
+          "spectral_pr": 2.833,
+          "cka_math_code": 0.1076,
+          "cos_math_code": -0.0267,
+          "cos_aff_formal": -0.1226,
+          "cos_tG_formal": -0.0031,
+          "cos_aff_vs_neg": 0.9567,
+          "tG_over_tP_ratio": 6.5476,
+          "organ_orth_math_vs_verb_pct": 34.92,
+          "zs_math_to_code": 0.7083,
+          "zs_tG_to_code": 0.6875,
+          "step": 1800
+        },
+        {
+          "accs": {
+            "math": 0.625,
+            "code": 0.6771,
+            "aff_fact": 0.6875,
+            "neg_fact": 0.7292
+          },
+          "mean_acc": 0.6797,
+          "spectral_pr": 2.762,
+          "cka_math_code": 0.1319,
+          "cos_math_code": -0.1378,
+          "cos_aff_formal": -0.0883,
+          "cos_tG_formal": -0.0048,
+          "cos_aff_vs_neg": 0.9173,
+          "tG_over_tP_ratio": 4.7449,
+          "organ_orth_math_vs_verb_pct": 40.78,
+          "zs_math_to_code": 0.5625,
+          "zs_tG_to_code": 0.7083,
+          "step": 1950
+        },
+        {
+          "accs": {
+            "math": 0.6458,
+            "code": 0.7083,
+            "aff_fact": 0.7396,
+            "neg_fact": 0.75
+          },
+          "mean_acc": 0.7109,
+          "spectral_pr": 2.694,
+          "cka_math_code": 0.0597,
+          "cos_math_code": -0.0932,
+          "cos_aff_formal": 0.1814,
+          "cos_tG_formal": 0.0292,
+          "cos_aff_vs_neg": 0.9389,
+          "tG_over_tP_ratio": 5.5273,
+          "organ_orth_math_vs_verb_pct": 34.78,
+          "zs_math_to_code": 0.625,
+          "zs_tG_to_code": 0.7708,
+          "step": 2100
+        },
+        {
+          "accs": {
+            "math": 0.6875,
+            "code": 0.6979,
+            "aff_fact": 0.6979,
+            "neg_fact": 0.7708
+          },
+          "mean_acc": 0.7135,
+          "spectral_pr": 2.325,
+          "cka_math_code": 0.1274,
+          "cos_math_code": 0.0358,
+          "cos_aff_formal": 0.0803,
+          "cos_tG_formal": 0.0242,
+          "cos_aff_vs_neg": 0.9461,
+          "tG_over_tP_ratio": 5.299,
+          "organ_orth_math_vs_verb_pct": 39.38,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.75,
+          "step": 2250
+        },
+        {
+          "accs": {
+            "math": 0.6563,
+            "code": 0.6875,
+            "aff_fact": 0.7708,
+            "neg_fact": 0.7292
+          },
+          "mean_acc": 0.7109,
+          "spectral_pr": 3.229,
+          "cka_math_code": 0.1152,
+          "cos_math_code": -0.0569,
+          "cos_aff_formal": -0.041,
+          "cos_tG_formal": -0.002,
+          "cos_aff_vs_neg": 0.9425,
+          "tG_over_tP_ratio": 5.5652,
+          "organ_orth_math_vs_verb_pct": 37.77,
+          "zs_math_to_code": 0.6875,
+          "zs_tG_to_code": 0.7292,
+          "step": 2400
+        }
+      ]
+    },
+    {
+      "seed": 202643,
+      "t_formal_lock": 300,
+      "t_verbal_snap": 300,
+      "t_polarity_emerge": null,
+      "step0": {
+        "accs": {
+          "math": 0.0,
+          "code": 0.0,
+          "aff_fact": 0.0,
+          "neg_fact": 0.0
+        },
+        "mean_acc": 0.0,
+        "spectral_pr": 33.123,
+        "cka_math_code": 0.8264,
+        "cos_math_code": 0.1398,
+        "cos_aff_formal": 0.0307,
+        "cos_tG_formal": 0.0168,
+        "cos_aff_vs_neg": -0.6889,
+        "tG_over_tP_ratio": 0.4292,
+        "organ_orth_math_vs_verb_pct": 74.05,
+        "zs_math_to_code": 0.5625,
+        "zs_tG_to_code": 0.5625,
+        "step": 0
+      },
+      "final": {
+        "accs": {
+          "math": 0.6354,
+          "code": 0.6563,
+          "aff_fact": 0.7813,
+          "neg_fact": 0.7917
+        },
+        "mean_acc": 0.7162,
+        "spectral_pr": 1.834,
+        "cka_math_code": 0.2972,
+        "cos_math_code": -0.0595,
+        "cos_aff_formal": -0.1591,
+        "cos_tG_formal": -0.0101,
+        "cos_aff_vs_neg": 0.9661,
+        "tG_over_tP_ratio": 5.1704,
+        "organ_orth_math_vs_verb_pct": 36.47,
+        "zs_math_to_code": 0.5,
+        "zs_tG_to_code": 0.625,
+        "step": 2400
+      },
+      "trajectory": [
+        {
+          "accs": {
+            "math": 0.0,
+            "code": 0.0,
+            "aff_fact": 0.0,
+            "neg_fact": 0.0
+          },
+          "mean_acc": 0.0,
+          "spectral_pr": 33.123,
+          "cka_math_code": 0.8264,
+          "cos_math_code": 0.1398,
+          "cos_aff_formal": 0.0307,
+          "cos_tG_formal": 0.0168,
+          "cos_aff_vs_neg": -0.6889,
+          "tG_over_tP_ratio": 0.4292,
+          "organ_orth_math_vs_verb_pct": 74.05,
+          "zs_math_to_code": 0.5625,
+          "zs_tG_to_code": 0.5625,
+          "step": 0
+        },
+        {
+          "accs": {
+            "math": 0.6146,
+            "code": 0.6146,
+            "aff_fact": 0.5,
+            "neg_fact": 0.5938
+          },
+          "mean_acc": 0.5807,
+          "spectral_pr": 3.846,
+          "cka_math_code": 0.4284,
+          "cos_math_code": 0.1553,
+          "cos_aff_formal": -0.0189,
+          "cos_tG_formal": -0.0196,
+          "cos_aff_vs_neg": -0.4414,
+          "tG_over_tP_ratio": 0.6855,
+          "organ_orth_math_vs_verb_pct": 53.85,
+          "zs_math_to_code": 0.625,
+          "zs_tG_to_code": 0.6667,
+          "step": 150
+        },
+        {
+          "accs": {
+            "math": 0.6563,
+            "code": 0.6667,
+            "aff_fact": 0.5625,
+            "neg_fact": 0.625
+          },
+          "mean_acc": 0.6276,
+          "spectral_pr": 2.035,
+          "cka_math_code": 0.3659,
+          "cos_math_code": 0.1762,
+          "cos_aff_formal": 0.0933,
+          "cos_tG_formal": 0.0056,
+          "cos_aff_vs_neg": 0.918,
+          "tG_over_tP_ratio": 2.7616,
+          "organ_orth_math_vs_verb_pct": 49.33,
+          "zs_math_to_code": 0.7917,
+          "zs_tG_to_code": 0.75,
+          "step": 300
+        },
+        {
+          "accs": {
+            "math": 0.6979,
+            "code": 0.6875,
+            "aff_fact": 0.6667,
+            "neg_fact": 0.6458
+          },
+          "mean_acc": 0.6745,
+          "spectral_pr": 2.468,
+          "cka_math_code": 0.3802,
+          "cos_math_code": -0.0389,
+          "cos_aff_formal": -0.1068,
+          "cos_tG_formal": -0.0081,
+          "cos_aff_vs_neg": 0.9447,
+          "tG_over_tP_ratio": 4.869,
+          "organ_orth_math_vs_verb_pct": 45.58,
+          "zs_math_to_code": 0.5417,
+          "zs_tG_to_code": 0.7292,
+          "step": 450
+        },
+        {
+          "accs": {
+            "math": 0.6563,
+            "code": 0.6458,
+            "aff_fact": 0.6979,
+            "neg_fact": 0.6562
+          },
+          "mean_acc": 0.6641,
+          "spectral_pr": 2.215,
+          "cka_math_code": 0.4664,
+          "cos_math_code": 0.0794,
+          "cos_aff_formal": -0.1022,
+          "cos_tG_formal": 0.0109,
+          "cos_aff_vs_neg": 0.9563,
+          "tG_over_tP_ratio": 5.1937,
+          "organ_orth_math_vs_verb_pct": 37.08,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.6458,
+          "step": 600
+        },
+        {
+          "accs": {
+            "math": 0.7083,
+            "code": 0.6667,
+            "aff_fact": 0.7396,
+            "neg_fact": 0.6979
+          },
+          "mean_acc": 0.7031,
+          "spectral_pr": 2.196,
+          "cka_math_code": 0.5005,
+          "cos_math_code": -0.0007,
+          "cos_aff_formal": -0.0051,
+          "cos_tG_formal": 0.011,
+          "cos_aff_vs_neg": 0.9437,
+          "tG_over_tP_ratio": 3.8552,
+          "organ_orth_math_vs_verb_pct": 33.74,
+          "zs_math_to_code": 0.4375,
+          "zs_tG_to_code": 0.6667,
+          "step": 750
+        },
+        {
+          "accs": {
+            "math": 0.625,
+            "code": 0.6667,
+            "aff_fact": 0.8021,
+            "neg_fact": 0.6979
+          },
+          "mean_acc": 0.6979,
+          "spectral_pr": 2.578,
+          "cka_math_code": 0.4241,
+          "cos_math_code": 0.1891,
+          "cos_aff_formal": -0.0559,
+          "cos_tG_formal": 0.0159,
+          "cos_aff_vs_neg": 0.9702,
+          "tG_over_tP_ratio": 5.3971,
+          "organ_orth_math_vs_verb_pct": 34.78,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.7083,
+          "step": 900
+        },
+        {
+          "accs": {
+            "math": 0.6354,
+            "code": 0.6354,
+            "aff_fact": 0.7604,
+            "neg_fact": 0.7708
+          },
+          "mean_acc": 0.7005,
+          "spectral_pr": 2.155,
+          "cka_math_code": 0.2789,
+          "cos_math_code": 0.0341,
+          "cos_aff_formal": -0.0671,
+          "cos_tG_formal": 0.005,
+          "cos_aff_vs_neg": 0.9666,
+          "tG_over_tP_ratio": 5.2193,
+          "organ_orth_math_vs_verb_pct": 32.77,
+          "zs_math_to_code": 0.5833,
+          "zs_tG_to_code": 0.6458,
+          "step": 1050
+        },
+        {
+          "accs": {
+            "math": 0.625,
+            "code": 0.6042,
+            "aff_fact": 0.7813,
+            "neg_fact": 0.7917
+          },
+          "mean_acc": 0.7006,
+          "spectral_pr": 2.049,
+          "cka_math_code": 0.3254,
+          "cos_math_code": 0.0338,
+          "cos_aff_formal": 0.0693,
+          "cos_tG_formal": -0.0004,
+          "cos_aff_vs_neg": 0.9655,
+          "tG_over_tP_ratio": 6.9253,
+          "organ_orth_math_vs_verb_pct": 30.77,
+          "zs_math_to_code": 0.7292,
+          "zs_tG_to_code": 0.5833,
+          "step": 1200
+        },
+        {
+          "accs": {
+            "math": 0.6146,
+            "code": 0.6354,
+            "aff_fact": 0.7813,
+            "neg_fact": 0.7917
+          },
+          "mean_acc": 0.7057,
+          "spectral_pr": 2.083,
+          "cka_math_code": 0.369,
+          "cos_math_code": -0.0484,
+          "cos_aff_formal": 0.0145,
+          "cos_tG_formal": 0.0017,
+          "cos_aff_vs_neg": 0.961,
+          "tG_over_tP_ratio": 5.7446,
+          "organ_orth_math_vs_verb_pct": 31.4,
+          "zs_math_to_code": 0.625,
+          "zs_tG_to_code": 0.7083,
+          "step": 1350
+        },
+        {
+          "accs": {
+            "math": 0.6667,
+            "code": 0.625,
+            "aff_fact": 0.7813,
+            "neg_fact": 0.8021
+          },
+          "mean_acc": 0.7188,
+          "spectral_pr": 1.895,
+          "cka_math_code": 0.3203,
+          "cos_math_code": -0.2418,
+          "cos_aff_formal": 0.0126,
+          "cos_tG_formal": -0.0022,
+          "cos_aff_vs_neg": 0.9742,
+          "tG_over_tP_ratio": 8.0372,
+          "organ_orth_math_vs_verb_pct": 36.97,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.6042,
+          "step": 1500
+        },
+        {
+          "accs": {
+            "math": 0.7083,
+            "code": 0.6458,
+            "aff_fact": 0.8125,
+            "neg_fact": 0.7604
+          },
+          "mean_acc": 0.7317,
+          "spectral_pr": 2.087,
+          "cka_math_code": 0.3964,
+          "cos_math_code": -0.0827,
+          "cos_aff_formal": -0.0069,
+          "cos_tG_formal": -0.0053,
+          "cos_aff_vs_neg": 0.9453,
+          "tG_over_tP_ratio": 4.5696,
+          "organ_orth_math_vs_verb_pct": 34.41,
+          "zs_math_to_code": 0.5208,
+          "zs_tG_to_code": 0.5417,
+          "step": 1650
+        },
+        {
+          "accs": {
+            "math": 0.6563,
+            "code": 0.6667,
+            "aff_fact": 0.8333,
+            "neg_fact": 0.7917
+          },
+          "mean_acc": 0.737,
+          "spectral_pr": 1.835,
+          "cka_math_code": 0.3959,
+          "cos_math_code": -0.0103,
+          "cos_aff_formal": -0.167,
+          "cos_tG_formal": 0.0124,
+          "cos_aff_vs_neg": 0.9744,
+          "tG_over_tP_ratio": 8.5688,
+          "organ_orth_math_vs_verb_pct": 35.81,
+          "zs_math_to_code": 0.6875,
+          "zs_tG_to_code": 0.625,
+          "step": 1800
+        },
+        {
+          "accs": {
+            "math": 0.6667,
+            "code": 0.6667,
+            "aff_fact": 0.8229,
+            "neg_fact": 0.7708
+          },
+          "mean_acc": 0.7318,
+          "spectral_pr": 1.975,
+          "cka_math_code": 0.3481,
+          "cos_math_code": 0.0557,
+          "cos_aff_formal": 0.0083,
+          "cos_tG_formal": 0.0131,
+          "cos_aff_vs_neg": 0.9509,
+          "tG_over_tP_ratio": 4.9155,
+          "organ_orth_math_vs_verb_pct": 31.98,
+          "zs_math_to_code": 0.6875,
+          "zs_tG_to_code": 0.625,
+          "step": 1950
+        },
+        {
+          "accs": {
+            "math": 0.6563,
+            "code": 0.6771,
+            "aff_fact": 0.7396,
+            "neg_fact": 0.7708
+          },
+          "mean_acc": 0.711,
+          "spectral_pr": 1.941,
+          "cka_math_code": 0.3319,
+          "cos_math_code": 0.0293,
+          "cos_aff_formal": 0.2605,
+          "cos_tG_formal": 0.0241,
+          "cos_aff_vs_neg": 0.9687,
+          "tG_over_tP_ratio": 4.8526,
+          "organ_orth_math_vs_verb_pct": 36.47,
+          "zs_math_to_code": 0.7083,
+          "zs_tG_to_code": 0.7083,
+          "step": 2100
+        },
+        {
+          "accs": {
+            "math": 0.5938,
+            "code": 0.6458,
+            "aff_fact": 0.7604,
+            "neg_fact": 0.8021
+          },
+          "mean_acc": 0.7005,
+          "spectral_pr": 1.991,
+          "cka_math_code": 0.3967,
+          "cos_math_code": -0.0418,
+          "cos_aff_formal": 0.1609,
+          "cos_tG_formal": 0.0094,
+          "cos_aff_vs_neg": 0.9622,
+          "tG_over_tP_ratio": 6.7013,
+          "organ_orth_math_vs_verb_pct": 29.89,
+          "zs_math_to_code": 0.6667,
+          "zs_tG_to_code": 0.6458,
+          "step": 2250
+        },
+        {
+          "accs": {
+            "math": 0.6354,
+            "code": 0.6563,
+            "aff_fact": 0.7813,
+            "neg_fact": 0.7917
+          },
+          "mean_acc": 0.7162,
+          "spectral_pr": 1.834,
+          "cka_math_code": 0.2972,
+          "cos_math_code": -0.0595,
+          "cos_aff_formal": -0.1591,
+          "cos_tG_formal": -0.0101,
+          "cos_aff_vs_neg": 0.9661,
+          "tG_over_tP_ratio": 5.1704,
+          "organ_orth_math_vs_verb_pct": 36.47,
+          "zs_math_to_code": 0.5,
+          "zs_tG_to_code": 0.625,
+          "step": 2400
+        }
+      ]
+    },
+    {
+      "seed": 202644,
+      "t_formal_lock": null,
+      "t_verbal_snap": null,
+      "t_polarity_emerge": null,
+      "step0": {
+        "accs": {
+          "math": 0.0,
+          "code": 0.0,
+          "aff_fact": 0.0,
+          "neg_fact": 0.0
+        },
+        "mean_acc": 0.0,
+        "spectral_pr": 33.487,
+        "cka_math_code": 0.836,
+        "cos_math_code": 0.0911,
+        "cos_aff_formal": 0.1551,
+        "cos_tG_formal": -0.0093,
+        "cos_aff_vs_neg": -0.641,
+        "tG_over_tP_ratio": 0.4681,
+        "organ_orth_math_vs_verb_pct": 77.54,
+        "zs_math_to_code": 0.5417,
+        "zs_tG_to_code": 0.5625,
+        "step": 0
+      },
+      "final": {
+        "accs": {
+          "math": 0.7188,
+          "code": 0.6563,
+          "aff_fact": 0.8021,
+          "neg_fact": 0.7812
+        },
+        "mean_acc": 0.7396,
+        "spectral_pr": 2.659,
+        "cka_math_code": 0.2615,
+        "cos_math_code": -0.0263,
+        "cos_aff_formal": 0.1177,
+        "cos_tG_formal": 0.0001,
+        "cos_aff_vs_neg": 0.9357,
+        "tG_over_tP_ratio": 5.2757,
+        "organ_orth_math_vs_verb_pct": 36.25,
+        "zs_math_to_code": 0.6458,
+        "zs_tG_to_code": 0.7083,
+        "step": 2400
+      },
+      "trajectory": [
+        {
+          "accs": {
+            "math": 0.0,
+            "code": 0.0,
+            "aff_fact": 0.0,
+            "neg_fact": 0.0
+          },
+          "mean_acc": 0.0,
+          "spectral_pr": 33.487,
+          "cka_math_code": 0.836,
+          "cos_math_code": 0.0911,
+          "cos_aff_formal": 0.1551,
+          "cos_tG_formal": -0.0093,
+          "cos_aff_vs_neg": -0.641,
+          "tG_over_tP_ratio": 0.4681,
+          "organ_orth_math_vs_verb_pct": 77.54,
+          "zs_math_to_code": 0.5417,
+          "zs_tG_to_code": 0.5625,
+          "step": 0
+        },
+        {
+          "accs": {
+            "math": 0.6458,
+            "code": 0.6042,
+            "aff_fact": 0.4896,
+            "neg_fact": 0.4896
+          },
+          "mean_acc": 0.5573,
+          "spectral_pr": 3.253,
+          "cka_math_code": 0.4184,
+          "cos_math_code": 0.2887,
+          "cos_aff_formal": 0.1684,
+          "cos_tG_formal": 0.0884,
+          "cos_aff_vs_neg": -0.3801,
+          "tG_over_tP_ratio": 0.7054,
+          "organ_orth_math_vs_verb_pct": 56.06,
+          "zs_math_to_code": 0.6667,
+          "zs_tG_to_code": 0.3958,
+          "step": 150
+        },
+        {
+          "accs": {
+            "math": 0.7292,
+            "code": 0.6875,
+            "aff_fact": 0.4792,
+            "neg_fact": 0.5938
+          },
+          "mean_acc": 0.6224,
+          "spectral_pr": 2.387,
+          "cka_math_code": 0.3489,
+          "cos_math_code": 0.224,
+          "cos_aff_formal": 0.1041,
+          "cos_tG_formal": -0.0228,
+          "cos_aff_vs_neg": -0.1169,
+          "tG_over_tP_ratio": 0.9034,
+          "organ_orth_math_vs_verb_pct": 43.58,
+          "zs_math_to_code": 0.625,
+          "zs_tG_to_code": 0.6458,
+          "step": 300
+        },
+        {
+          "accs": {
+            "math": 0.6979,
+            "code": 0.6563,
+            "aff_fact": 0.5729,
+            "neg_fact": 0.5833
+          },
+          "mean_acc": 0.6276,
+          "spectral_pr": 2.54,
+          "cka_math_code": 0.2538,
+          "cos_math_code": 0.0152,
+          "cos_aff_formal": 0.1676,
+          "cos_tG_formal": -0.0112,
+          "cos_aff_vs_neg": 0.8056,
+          "tG_over_tP_ratio": 3.0207,
+          "organ_orth_math_vs_verb_pct": 41.78,
+          "zs_math_to_code": 0.6875,
+          "zs_tG_to_code": 0.6458,
+          "step": 450
+        },
+        {
+          "accs": {
+            "math": 0.7292,
+            "code": 0.6771,
+            "aff_fact": 0.5729,
+            "neg_fact": 0.6562
+          },
+          "mean_acc": 0.6588,
+          "spectral_pr": 2.251,
+          "cka_math_code": 0.2933,
+          "cos_math_code": 0.3173,
+          "cos_aff_formal": 0.0712,
+          "cos_tG_formal": 0.0235,
+          "cos_aff_vs_neg": 0.9444,
+          "tG_over_tP_ratio": 5.2045,
+          "organ_orth_math_vs_verb_pct": 38.24,
+          "zs_math_to_code": 0.6042,
+          "zs_tG_to_code": 0.6875,
+          "step": 600
+        },
+        {
+          "accs": {
+            "math": 0.7083,
+            "code": 0.6563,
+            "aff_fact": 0.7083,
+            "neg_fact": 0.6563
+          },
+          "mean_acc": 0.6823,
+          "spectral_pr": 3.361,
+          "cka_math_code": 0.2487,
+          "cos_math_code": 0.1392,
+          "cos_aff_formal": -0.0484,
+          "cos_tG_formal": 0.0248,
+          "cos_aff_vs_neg": 0.8901,
+          "tG_over_tP_ratio": 4.1428,
+          "organ_orth_math_vs_verb_pct": 32.21,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.6875,
+          "step": 750
+        },
+        {
+          "accs": {
+            "math": 0.7083,
+            "code": 0.6771,
+            "aff_fact": 0.6563,
+            "neg_fact": 0.7292
+          },
+          "mean_acc": 0.6927,
+          "spectral_pr": 2.664,
+          "cka_math_code": 0.3168,
+          "cos_math_code": 0.0046,
+          "cos_aff_formal": -0.0845,
+          "cos_tG_formal": 0.0109,
+          "cos_aff_vs_neg": 0.8682,
+          "tG_over_tP_ratio": 3.5587,
+          "organ_orth_math_vs_verb_pct": 32.5,
+          "zs_math_to_code": 0.6042,
+          "zs_tG_to_code": 0.6667,
+          "step": 900
+        },
+        {
+          "accs": {
+            "math": 0.6458,
+            "code": 0.6458,
+            "aff_fact": 0.7188,
+            "neg_fact": 0.7083
+          },
+          "mean_acc": 0.6797,
+          "spectral_pr": 2.484,
+          "cka_math_code": 0.3053,
+          "cos_math_code": -0.0108,
+          "cos_aff_formal": 0.1042,
+          "cos_tG_formal": 0.0065,
+          "cos_aff_vs_neg": 0.8945,
+          "tG_over_tP_ratio": 4.0763,
+          "organ_orth_math_vs_verb_pct": 28.19,
+          "zs_math_to_code": 0.6042,
+          "zs_tG_to_code": 0.6875,
+          "step": 1050
+        },
+        {
+          "accs": {
+            "math": 0.6667,
+            "code": 0.6458,
+            "aff_fact": 0.7604,
+            "neg_fact": 0.75
+          },
+          "mean_acc": 0.7057,
+          "spectral_pr": 2.866,
+          "cka_math_code": 0.2096,
+          "cos_math_code": -0.1229,
+          "cos_aff_formal": 0.0372,
+          "cos_tG_formal": 0.0188,
+          "cos_aff_vs_neg": 0.8579,
+          "tG_over_tP_ratio": 3.317,
+          "organ_orth_math_vs_verb_pct": 32.37,
+          "zs_math_to_code": 0.625,
+          "zs_tG_to_code": 0.6875,
+          "step": 1200
+        },
+        {
+          "accs": {
+            "math": 0.6979,
+            "code": 0.6875,
+            "aff_fact": 0.7813,
+            "neg_fact": 0.7396
+          },
+          "mean_acc": 0.7266,
+          "spectral_pr": 2.971,
+          "cka_math_code": 0.2195,
+          "cos_math_code": 0.0655,
+          "cos_aff_formal": -0.072,
+          "cos_tG_formal": -0.0011,
+          "cos_aff_vs_neg": 0.8601,
+          "tG_over_tP_ratio": 3.6114,
+          "organ_orth_math_vs_verb_pct": 36.38,
+          "zs_math_to_code": 0.6875,
+          "zs_tG_to_code": 0.6667,
+          "step": 1350
+        },
+        {
+          "accs": {
+            "math": 0.7083,
+            "code": 0.6354,
+            "aff_fact": 0.7604,
+            "neg_fact": 0.75
+          },
+          "mean_acc": 0.7135,
+          "spectral_pr": 3.024,
+          "cka_math_code": 0.2181,
+          "cos_math_code": -0.0483,
+          "cos_aff_formal": -0.1127,
+          "cos_tG_formal": -0.007,
+          "cos_aff_vs_neg": 0.9089,
+          "tG_over_tP_ratio": 4.3089,
+          "organ_orth_math_vs_verb_pct": 35.48,
+          "zs_math_to_code": 0.6042,
+          "zs_tG_to_code": 0.6667,
+          "step": 1500
+        },
+        {
+          "accs": {
+            "math": 0.6771,
+            "code": 0.625,
+            "aff_fact": 0.7813,
+            "neg_fact": 0.8229
+          },
+          "mean_acc": 0.7266,
+          "spectral_pr": 3.026,
+          "cka_math_code": 0.2528,
+          "cos_math_code": 0.0403,
+          "cos_aff_formal": 0.0037,
+          "cos_tG_formal": -0.0192,
+          "cos_aff_vs_neg": 0.9379,
+          "tG_over_tP_ratio": 5.4144,
+          "organ_orth_math_vs_verb_pct": 37.11,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.6042,
+          "step": 1650
+        },
+        {
+          "accs": {
+            "math": 0.7188,
+            "code": 0.6354,
+            "aff_fact": 0.75,
+            "neg_fact": 0.7708
+          },
+          "mean_acc": 0.7188,
+          "spectral_pr": 2.655,
+          "cka_math_code": 0.2433,
+          "cos_math_code": 0.0949,
+          "cos_aff_formal": -0.0996,
+          "cos_tG_formal": -0.0016,
+          "cos_aff_vs_neg": 0.8907,
+          "tG_over_tP_ratio": 4.0608,
+          "organ_orth_math_vs_verb_pct": 39.41,
+          "zs_math_to_code": 0.7083,
+          "zs_tG_to_code": 0.6458,
+          "step": 1800
+        },
+        {
+          "accs": {
+            "math": 0.7188,
+            "code": 0.6458,
+            "aff_fact": 0.7917,
+            "neg_fact": 0.8125
+          },
+          "mean_acc": 0.7422,
+          "spectral_pr": 2.793,
+          "cka_math_code": 0.1471,
+          "cos_math_code": 0.0872,
+          "cos_aff_formal": -0.0064,
+          "cos_tG_formal": -0.0001,
+          "cos_aff_vs_neg": 0.9089,
+          "tG_over_tP_ratio": 4.2066,
+          "organ_orth_math_vs_verb_pct": 36.75,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.6458,
+          "step": 1950
+        },
+        {
+          "accs": {
+            "math": 0.7604,
+            "code": 0.7083,
+            "aff_fact": 0.7604,
+            "neg_fact": 0.7604
+          },
+          "mean_acc": 0.7474,
+          "spectral_pr": 3.299,
+          "cka_math_code": 0.251,
+          "cos_math_code": -0.0084,
+          "cos_aff_formal": -0.084,
+          "cos_tG_formal": 0.0028,
+          "cos_aff_vs_neg": 0.9132,
+          "tG_over_tP_ratio": 4.4118,
+          "organ_orth_math_vs_verb_pct": 37.72,
+          "zs_math_to_code": 0.6875,
+          "zs_tG_to_code": 0.7292,
+          "step": 2100
+        },
+        {
+          "accs": {
+            "math": 0.7812,
+            "code": 0.6563,
+            "aff_fact": 0.7708,
+            "neg_fact": 0.8021
+          },
+          "mean_acc": 0.7526,
+          "spectral_pr": 2.711,
+          "cka_math_code": 0.1988,
+          "cos_math_code": -0.035,
+          "cos_aff_formal": -0.1647,
+          "cos_tG_formal": 0.0121,
+          "cos_aff_vs_neg": 0.9248,
+          "tG_over_tP_ratio": 4.9099,
+          "organ_orth_math_vs_verb_pct": 32.19,
+          "zs_math_to_code": 0.625,
+          "zs_tG_to_code": 0.7083,
+          "step": 2250
+        },
+        {
+          "accs": {
+            "math": 0.7188,
+            "code": 0.6563,
+            "aff_fact": 0.8021,
+            "neg_fact": 0.7812
+          },
+          "mean_acc": 0.7396,
+          "spectral_pr": 2.659,
+          "cka_math_code": 0.2615,
+          "cos_math_code": -0.0263,
+          "cos_aff_formal": 0.1177,
+          "cos_tG_formal": 0.0001,
+          "cos_aff_vs_neg": 0.9357,
+          "tG_over_tP_ratio": 5.2757,
+          "organ_orth_math_vs_verb_pct": 36.25,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.7083,
+          "step": 2400
+        }
+      ]
+    },
+    {
+      "seed": 202645,
+      "t_formal_lock": 1200,
+      "t_verbal_snap": 300,
+      "t_polarity_emerge": null,
+      "step0": {
+        "accs": {
+          "math": 0.0,
+          "code": 0.0,
+          "aff_fact": 0.0,
+          "neg_fact": 0.0
+        },
+        "mean_acc": 0.0,
+        "spectral_pr": 34.476,
+        "cka_math_code": 0.8496,
+        "cos_math_code": 0.1162,
+        "cos_aff_formal": -0.1903,
+        "cos_tG_formal": 0.2003,
+        "cos_aff_vs_neg": -0.6129,
+        "tG_over_tP_ratio": 0.4907,
+        "organ_orth_math_vs_verb_pct": 74.97,
+        "zs_math_to_code": 0.5625,
+        "zs_tG_to_code": 0.5208,
+        "step": 0
+      },
+      "final": {
+        "accs": {
+          "math": 0.7083,
+          "code": 0.7292,
+          "aff_fact": 0.8125,
+          "neg_fact": 0.8958
+        },
+        "mean_acc": 0.7864,
+        "spectral_pr": 2.402,
+        "cka_math_code": 0.4376,
+        "cos_math_code": 0.0867,
+        "cos_aff_formal": 0.2447,
+        "cos_tG_formal": -0.0113,
+        "cos_aff_vs_neg": 0.9365,
+        "tG_over_tP_ratio": 5.356,
+        "organ_orth_math_vs_verb_pct": 35.4,
+        "zs_math_to_code": 0.6875,
+        "zs_tG_to_code": 0.8333,
+        "step": 2400
+      },
+      "trajectory": [
+        {
+          "accs": {
+            "math": 0.0,
+            "code": 0.0,
+            "aff_fact": 0.0,
+            "neg_fact": 0.0
+          },
+          "mean_acc": 0.0,
+          "spectral_pr": 34.476,
+          "cka_math_code": 0.8496,
+          "cos_math_code": 0.1162,
+          "cos_aff_formal": -0.1903,
+          "cos_tG_formal": 0.2003,
+          "cos_aff_vs_neg": -0.6129,
+          "tG_over_tP_ratio": 0.4907,
+          "organ_orth_math_vs_verb_pct": 74.97,
+          "zs_math_to_code": 0.5625,
+          "zs_tG_to_code": 0.5208,
+          "step": 0
+        },
+        {
+          "accs": {
+            "math": 0.5729,
+            "code": 0.5104,
+            "aff_fact": 0.4792,
+            "neg_fact": 0.5625
+          },
+          "mean_acc": 0.5312,
+          "spectral_pr": 3.244,
+          "cka_math_code": 0.0544,
+          "cos_math_code": -0.0881,
+          "cos_aff_formal": 0.0536,
+          "cos_tG_formal": 0.0223,
+          "cos_aff_vs_neg": -0.56,
+          "tG_over_tP_ratio": 0.6053,
+          "organ_orth_math_vs_verb_pct": 59.91,
+          "zs_math_to_code": 0.5208,
+          "zs_tG_to_code": 0.5625,
+          "step": 150
+        },
+        {
+          "accs": {
+            "math": 0.7604,
+            "code": 0.6771,
+            "aff_fact": 0.5313,
+            "neg_fact": 0.5833
+          },
+          "mean_acc": 0.638,
+          "spectral_pr": 2.662,
+          "cka_math_code": 0.4789,
+          "cos_math_code": -0.0184,
+          "cos_aff_formal": 0.2297,
+          "cos_tG_formal": 0.0644,
+          "cos_aff_vs_neg": 0.0948,
+          "tG_over_tP_ratio": 1.0787,
+          "organ_orth_math_vs_verb_pct": 48.88,
+          "zs_math_to_code": 0.6667,
+          "zs_tG_to_code": 0.7708,
+          "step": 300
+        },
+        {
+          "accs": {
+            "math": 0.7188,
+            "code": 0.7292,
+            "aff_fact": 0.6875,
+            "neg_fact": 0.5208
+          },
+          "mean_acc": 0.6641,
+          "spectral_pr": 2.372,
+          "cka_math_code": 0.4185,
+          "cos_math_code": -0.1297,
+          "cos_aff_formal": 0.0333,
+          "cos_tG_formal": 0.0196,
+          "cos_aff_vs_neg": 0.6478,
+          "tG_over_tP_ratio": 1.6438,
+          "organ_orth_math_vs_verb_pct": 34.23,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.7708,
+          "step": 450
+        },
+        {
+          "accs": {
+            "math": 0.7604,
+            "code": 0.7188,
+            "aff_fact": 0.6667,
+            "neg_fact": 0.6562
+          },
+          "mean_acc": 0.7005,
+          "spectral_pr": 2.55,
+          "cka_math_code": 0.3109,
+          "cos_math_code": -0.1808,
+          "cos_aff_formal": 0.1199,
+          "cos_tG_formal": -0.0013,
+          "cos_aff_vs_neg": 0.7922,
+          "tG_over_tP_ratio": 2.7428,
+          "organ_orth_math_vs_verb_pct": 37.38,
+          "zs_math_to_code": 0.7292,
+          "zs_tG_to_code": 0.75,
+          "step": 600
+        },
+        {
+          "accs": {
+            "math": 0.7083,
+            "code": 0.7083,
+            "aff_fact": 0.7188,
+            "neg_fact": 0.6146
+          },
+          "mean_acc": 0.6875,
+          "spectral_pr": 3.375,
+          "cka_math_code": 0.5152,
+          "cos_math_code": 0.0373,
+          "cos_aff_formal": 0.0652,
+          "cos_tG_formal": 0.0065,
+          "cos_aff_vs_neg": 0.7584,
+          "tG_over_tP_ratio": 2.2309,
+          "organ_orth_math_vs_verb_pct": 31.45,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.7917,
+          "step": 750
+        },
+        {
+          "accs": {
+            "math": 0.6771,
+            "code": 0.6771,
+            "aff_fact": 0.6875,
+            "neg_fact": 0.6979
+          },
+          "mean_acc": 0.6849,
+          "spectral_pr": 2.456,
+          "cka_math_code": 0.4614,
+          "cos_math_code": 0.0239,
+          "cos_aff_formal": -0.0988,
+          "cos_tG_formal": 0.0107,
+          "cos_aff_vs_neg": 0.9319,
+          "tG_over_tP_ratio": 5.3261,
+          "organ_orth_math_vs_verb_pct": 31.56,
+          "zs_math_to_code": 0.6667,
+          "zs_tG_to_code": 0.7917,
+          "step": 900
+        },
+        {
+          "accs": {
+            "math": 0.7083,
+            "code": 0.7083,
+            "aff_fact": 0.7604,
+            "neg_fact": 0.7917
+          },
+          "mean_acc": 0.7422,
+          "spectral_pr": 2.368,
+          "cka_math_code": 0.4286,
+          "cos_math_code": -0.2047,
+          "cos_aff_formal": -0.1204,
+          "cos_tG_formal": -0.0017,
+          "cos_aff_vs_neg": 0.9593,
+          "tG_over_tP_ratio": 5.7271,
+          "organ_orth_math_vs_verb_pct": 36.64,
+          "zs_math_to_code": 0.5208,
+          "zs_tG_to_code": 0.7292,
+          "step": 1050
+        },
+        {
+          "accs": {
+            "math": 0.75,
+            "code": 0.6771,
+            "aff_fact": 0.7917,
+            "neg_fact": 0.7292
+          },
+          "mean_acc": 0.737,
+          "spectral_pr": 2.213,
+          "cka_math_code": 0.3077,
+          "cos_math_code": 0.112,
+          "cos_aff_formal": -0.1589,
+          "cos_tG_formal": -0.0018,
+          "cos_aff_vs_neg": 0.9232,
+          "tG_over_tP_ratio": 4.7309,
+          "organ_orth_math_vs_verb_pct": 34.68,
+          "zs_math_to_code": 0.7708,
+          "zs_tG_to_code": 0.8125,
+          "step": 1200
+        },
+        {
+          "accs": {
+            "math": 0.7917,
+            "code": 0.75,
+            "aff_fact": 0.7083,
+            "neg_fact": 0.8333
+          },
+          "mean_acc": 0.7708,
+          "spectral_pr": 2.284,
+          "cka_math_code": 0.2748,
+          "cos_math_code": -0.0412,
+          "cos_aff_formal": 0.2008,
+          "cos_tG_formal": 0.0156,
+          "cos_aff_vs_neg": 0.974,
+          "tG_over_tP_ratio": 7.5137,
+          "organ_orth_math_vs_verb_pct": 34.49,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.8333,
+          "step": 1350
+        },
+        {
+          "accs": {
+            "math": 0.7396,
+            "code": 0.7188,
+            "aff_fact": 0.7083,
+            "neg_fact": 0.8438
+          },
+          "mean_acc": 0.7526,
+          "spectral_pr": 2.36,
+          "cka_math_code": 0.4091,
+          "cos_math_code": 0.1444,
+          "cos_aff_formal": 0.2396,
+          "cos_tG_formal": 0.0047,
+          "cos_aff_vs_neg": 0.9348,
+          "tG_over_tP_ratio": 5.4468,
+          "organ_orth_math_vs_verb_pct": 31.61,
+          "zs_math_to_code": 0.7083,
+          "zs_tG_to_code": 0.7917,
+          "step": 1500
+        },
+        {
+          "accs": {
+            "math": 0.7396,
+            "code": 0.6563,
+            "aff_fact": 0.7708,
+            "neg_fact": 0.8021
+          },
+          "mean_acc": 0.7422,
+          "spectral_pr": 2.491,
+          "cka_math_code": 0.4355,
+          "cos_math_code": 0.1641,
+          "cos_aff_formal": -0.0675,
+          "cos_tG_formal": -0.0129,
+          "cos_aff_vs_neg": 0.9488,
+          "tG_over_tP_ratio": 5.824,
+          "organ_orth_math_vs_verb_pct": 35.48,
+          "zs_math_to_code": 0.6042,
+          "zs_tG_to_code": 0.7708,
+          "step": 1650
+        },
+        {
+          "accs": {
+            "math": 0.7188,
+            "code": 0.75,
+            "aff_fact": 0.7396,
+            "neg_fact": 0.7813
+          },
+          "mean_acc": 0.7474,
+          "spectral_pr": 2.243,
+          "cka_math_code": 0.4435,
+          "cos_math_code": 0.274,
+          "cos_aff_formal": -0.1252,
+          "cos_tG_formal": -0.0164,
+          "cos_aff_vs_neg": 0.9333,
+          "tG_over_tP_ratio": 5.1661,
+          "organ_orth_math_vs_verb_pct": 33.58,
+          "zs_math_to_code": 0.75,
+          "zs_tG_to_code": 0.8125,
+          "step": 1800
+        },
+        {
+          "accs": {
+            "math": 0.75,
+            "code": 0.7813,
+            "aff_fact": 0.7188,
+            "neg_fact": 0.8229
+          },
+          "mean_acc": 0.7682,
+          "spectral_pr": 2.335,
+          "cka_math_code": 0.5127,
+          "cos_math_code": -0.0259,
+          "cos_aff_formal": -0.0216,
+          "cos_tG_formal": 0.015,
+          "cos_aff_vs_neg": 0.9256,
+          "tG_over_tP_ratio": 4.9256,
+          "organ_orth_math_vs_verb_pct": 36.61,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.8125,
+          "step": 1950
+        },
+        {
+          "accs": {
+            "math": 0.7292,
+            "code": 0.7188,
+            "aff_fact": 0.7708,
+            "neg_fact": 0.8438
+          },
+          "mean_acc": 0.7656,
+          "spectral_pr": 2.586,
+          "cka_math_code": 0.454,
+          "cos_math_code": 0.0995,
+          "cos_aff_formal": -0.0417,
+          "cos_tG_formal": -0.0086,
+          "cos_aff_vs_neg": 0.9156,
+          "tG_over_tP_ratio": 4.4956,
+          "organ_orth_math_vs_verb_pct": 34.25,
+          "zs_math_to_code": 0.6667,
+          "zs_tG_to_code": 0.7917,
+          "step": 2100
+        },
+        {
+          "accs": {
+            "math": 0.7604,
+            "code": 0.6979,
+            "aff_fact": 0.8229,
+            "neg_fact": 0.8542
+          },
+          "mean_acc": 0.7839,
+          "spectral_pr": 2.334,
+          "cka_math_code": 0.5732,
+          "cos_math_code": 0.0593,
+          "cos_aff_formal": 0.1005,
+          "cos_tG_formal": -0.0075,
+          "cos_aff_vs_neg": 0.9367,
+          "tG_over_tP_ratio": 5.5319,
+          "organ_orth_math_vs_verb_pct": 32.56,
+          "zs_math_to_code": 0.6458,
+          "zs_tG_to_code": 0.7708,
+          "step": 2250
+        },
+        {
+          "accs": {
+            "math": 0.7083,
+            "code": 0.7292,
+            "aff_fact": 0.8125,
+            "neg_fact": 0.8958
+          },
+          "mean_acc": 0.7864,
+          "spectral_pr": 2.402,
+          "cka_math_code": 0.4376,
+          "cos_math_code": 0.0867,
+          "cos_aff_formal": 0.2447,
+          "cos_tG_formal": -0.0113,
+          "cos_aff_vs_neg": 0.9365,
+          "tG_over_tP_ratio": 5.356,
+          "organ_orth_math_vs_verb_pct": 35.4,
+          "zs_math_to_code": 0.6875,
+          "zs_tG_to_code": 0.8333,
+          "step": 2400
+        }
+      ]
+    }
+  ],
+  "verdict": "HOLD",
+  "sha256": "2eb7de3b4228f95b8c188d7ddf2f0cc9d9dfac1e1a1118f0ec9fdae10d62e63f"
+}

@@ -141,8 +141,14 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "22.0.0")
+        self.assertEqual(health["version"], "25.0.0")
         self.assertTrue(health["ledger_chain_valid"])
+
+        f2 = self._get_json("/api/v23/scale35b_causal_steering")
+        self.assertEqual(f2["verdict"], "PASS")
+        f6b = self._get_json("/api/v25/mamba130m_pretrained_audit")
+        self.assertEqual(f6b["verdict"], "PASS")
+        self.assertEqual(f6b["attention_heads"], 0)
 
         pf_st = self._get_json("/api/system/pulseflow/status")
         self.assertEqual(pf_st["status"], "ok")
@@ -169,7 +175,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "22.0.0")
+        self.assertEqual(studio_st["version"], "25.0.0")
         self.assertIn("cartridges", studio_st)
         self.assertIn("model_catalog", studio_st)
         self.assertTrue(any("OLMo-2" in m["id"] for m in studio_st["model_catalog"]))
@@ -628,6 +634,54 @@ class TestCortexStudioV16SDK(unittest.TestCase):
         frame = sample_ecosystem_frame(kernel_ms=12.0, scan_processes=False)
         self.assertIn("homeostasis", frame)
         self.assertIn("homeostatic_slack_pct", frame["homeostasis"])
+
+    def test_v25_six_frontier_sdk_modules(self) -> None:
+        import tempfile
+        import numpy as np
+        from cortex_lab.scale35b import read_gguf_metadata, write_control_vector_gguf
+        from cortex_lab.shift_audit import MultiLayerInvariantVerifier, evaluate_shift_group
+
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "cv.gguf"
+            write_control_vector_gguf(p, {20: np.ones(64, dtype=np.float32)}, total_layers=40, model_hint="qwen35moe")
+            meta = read_gguf_metadata(p)
+            self.assertEqual(meta["architecture"], "controlvector")
+            self.assertEqual(meta["block_count"], 40)
+
+        rng = np.random.default_rng(7)
+        H1 = {18: rng.normal(0, 1, (16, 16)), 19: rng.normal(0, 1, (16, 16))}
+        H0 = {18: rng.normal(0, 1, (16, 16)), 19: rng.normal(0, 1, (16, 16))}
+        for li in (18, 19):
+            H1[li][:, 0] += 3.0
+        v = MultiLayerInvariantVerifier([18, 19], pca_rank=6, ood_alpha=0.1)
+        v.fit(H1, H0, H1, H0)
+        out = v.score_multilayer({18: np.vstack([H1[18], H0[18]]), 19: np.vstack([H1[19], H0[19]])})
+        ev = evaluate_shift_group(out["fused_score"], out["probs"], np.concatenate([np.ones(16), np.zeros(16)]), out["abstain"])
+        self.assertGreaterEqual(ev["auroc"], 0.99)
+
+        try:
+            import torch
+        except ImportError:
+            return
+        from cortex_lab.circuits import train_topk_transcoder
+        from cortex_lab.consolidation import compress_schema_basis_weighted, estimate_rank_saturation_bound
+        from cortex_lab.pretrain_telemetry import build_four_domain_curriculum, snapshot_emergence_metrics
+        from cortex_lab.ssm import GenesisSSM
+
+        bnd = estimate_rank_saturation_bound(64, 3.0, 0.15)
+        self.assertGreater(bnd["t_star_linear"], 15.0)
+        covs = [torch.eye(16) + 0.05 * torch.randn(16, 16) for _ in range(3)]
+        covs = [c @ c.T for c in covs]
+        Q, _ = compress_schema_basis_weighted(covs, k_schema=6)
+        self.assertEqual(tuple(Q.shape), (16, 6))
+
+        tc, _ = train_topk_transcoder(rng.normal(0, 1, (32, 16)), rng.normal(0, 1, (32, 16)), n_features=32, k=4, epochs=2, batch_size=16, device="cpu")
+        self.assertEqual(tc.n_features, 32)
+
+        cur = build_four_domain_curriculum(seed=11, n_train_per_domain=16, n_probe_pairs=8)
+        ssm = GenesisSSM(vocab_size=256, d_model=32, n_layers=2, d_state=8)
+        snap = snapshot_emergence_metrics(ssm, cur["probes"], layer_idx=-1, device="cpu")
+        self.assertGreater(snap["spectral_pr"], 1.0)
 
 
 if __name__ == "__main__":

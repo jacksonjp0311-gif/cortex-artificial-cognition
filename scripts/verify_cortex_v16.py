@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v22.0.0"
+            prog.get("current_version") == "v25.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Living AI Understanding Progress Tracker synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -830,7 +830,121 @@ def main() -> int:
     else:
         check(False, "Missing data/ai_understanding_progress.json")
 
-    # Validate XML well-formedness on all v16.4-v22.0 vector SVGs
+    # 41. Frontier 1 (v23.0): Multi-Layer Nonlinear Circuit DAG & Live Top-K Transcoder Faithfulness
+    f1_p = DATA_DIR / "nonlinear_circuit_dag_v23.json"
+    if f1_p.exists():
+        f1 = json.loads(f1_p.read_text(encoding="utf-8"))
+        sha = f1.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in f1.items() if k != "sha256"})
+        jnt = f1["part_1c_circuit_arms"]["replace_JOINT_L19_L27_dag"]
+        check(
+            sha == calc
+            and jnt["mean_margin_faithfulness_pct"] >= 70.0
+            and f1["part_1b_transcoder_stats"]["L27_mlp"]["r2"] >= 0.80,
+            f"Frontier 1 (v23.0) Nonlinear Circuit DAG verified (Joint L19+L27 Faith={jnt['mean_margin_faithfulness_pct']}%, L27 R2={f1['part_1b_transcoder_stats']['L27_mlp']['r2']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/nonlinear_circuit_dag_v23.json")
+
+    # 42. Frontier 2 (v23.0): Live 35B Hybrid SSM-MoE & 27B Dense GGUF Causal Steering PASS
+    f2_p = DATA_DIR / "scale35b_causal_steering_v23.json"
+    if f2_p.exists():
+        f2 = json.loads(f2_p.read_text(encoding="utf-8"))
+        sha = f2.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in f2.items() if k != "sha256"})
+        hb = f2["holm_bonferroni_p_values"]
+        check(
+            sha == calc
+            and f2.get("verdict") == "PASS"
+            and f2["gate_breakdown"]["qwen36_35b_causal_pass"] is True
+            and f2["gate_breakdown"]["qwen38_27b_causal_pass"] is True
+            and hb["qwen36_35b_moe_humaneval_40_pos_vs_haar"] < 0.01
+            and hb["qwen36_35b_moe_gsm8k_40_pos_vs_haar"] < 0.01,
+            f"Frontier 2 (v23.0) Live 35B MoE & 27B Dense GGUF Causal Steering PASS (35B 8/8 & 27B 7/8 p_holm=0.0008 across Verbal/Math/Code, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/scale35b_causal_steering_v23.json")
+
+    # 43. Frontier 3 (v24.0): 100-Task Continual Learning & Spectral Sleep Consolidation
+    f3_p = DATA_DIR / "continual_100task_consolidation_v24.json"
+    if f3_p.exists():
+        f3 = json.loads(f3_p.read_text(encoding="utf-8"))
+        sha = f3.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in f3.items() if k != "sha256"})
+        ms = f3["mean_summary"]
+        hb = f3["holm_bonferroni_p_values"]
+        check(
+            sha == calc
+            and f3["n_tasks"] == 100
+            and f3["n_seeds"] == 5
+            and ms["spectral_sleep_consolidation"]["mean_harmonic_ret_plast"] > ms["pure_kfac_nullspace"]["mean_harmonic_ret_plast"]
+            and hb["sleep_vs_kfac_harm"] < 0.01
+            and hb["sleep_vs_oplora_harm"] < 0.01,
+            f"Frontier 3 (v24.0) 100-Task Spectral Sleep Consolidation verified (Harm={ms['spectral_sleep_consolidation']['mean_harmonic_ret_plast']*100:.1f}% vs KFAC {ms['pure_kfac_nullspace']['mean_harmonic_ret_plast']*100:.1f}% p_holm={hb['sleep_vs_kfac_harm']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/continual_100task_consolidation_v24.json")
+
+    # 44. Frontier 4 (v24.0): Step-0 Pretraining Emergence Telescope
+    f4_p = DATA_DIR / "pretrain_emergence_telescope_v24.json"
+    if f4_p.exists():
+        f4 = json.loads(f4_p.read_text(encoding="utf-8"))
+        sha = f4.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in f4.items() if k != "sha256"})
+        sm = f4["summary"]
+        check(
+            sha == calc
+            and f4["n_seeds"] == 5
+            and sm["pr_compression_ratio"] >= 5.0
+            and sm["init_cos_aff_vs_neg"] < -0.2
+            and sm["final_cos_aff_vs_neg"] > 0.7,
+            f"Frontier 4 (v24.0) Step-0 Pretraining Telescope verified (PR {sm['pr_compression_ratio']}x collapse, Polarity flip {sm['init_cos_aff_vs_neg']:+.3f}->{sm['final_cos_aff_vs_neg']:+.3f}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/pretrain_emergence_telescope_v24.json")
+
+    # 45. Frontier 5 (v25.0): Adversarial OOD Shift Lab & Conformal Abstention Verifier
+    f5_p = DATA_DIR / "adversarial_shift_verifier_v25.json"
+    if f5_p.exists():
+        f5 = json.loads(f5_p.read_text(encoding="utf-8"))
+        sha = f5.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in f5.items() if k != "sha256"})
+        ood = f5["ood_abstention_audit"]
+        v25_neg = f5["v25_multilayer_2d_conformal"]["2_neg_facts_polarity_flip"]
+        check(
+            sha == calc
+            and ood["ood_abstain_recall"] >= 0.90
+            and v25_neg["pair_acc"] >= 0.85
+            and f5["fit_info_wide"]["L14"]["cos_aff_vs_neg"] < -0.5,
+            f"Frontier 5 (v25.0) Adversarial OOD Shift Lab verified (L14=-0.71->L19=+0.20, Neg={v25_neg['pair_acc']*100:.1f}%/ECE={v25_neg['ece']}, OOD Recall={ood['ood_abstain_recall']*100:.0f}%, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/adversarial_shift_verifier_v25.json")
+
+    # 46. Frontier 6A & 6B (v25.0): Non-Transformer Pure-SSM Universality (GenesisSSM + Real Mamba-130M PASS!)
+    f6a_p = DATA_DIR / "ssm_universality_v25.json"
+    f6b_p = DATA_DIR / "mamba130m_pretrained_audit_v25.json"
+    if f6a_p.exists() and f6b_p.exists():
+        f6a = json.loads(f6a_p.read_text(encoding="utf-8"))
+        f6b = json.loads(f6b_p.read_text(encoding="utf-8"))
+        sha_a = f6a.get("sha256", "")
+        sha_b = f6b.get("sha256", "")
+        calc_a = canonical_sha256({k: v for k, v in f6a.items() if k != "sha256"})
+        calc_b = canonical_sha256({k: v for k, v in f6b.items() if k != "sha256"})
+        check(
+            sha_a == calc_a
+            and sha_b == calc_b
+            and f6b.get("verdict") == "PASS"
+            and f6b.get("attention_heads") == 0
+            and f6b["kfac_kl_reduction_x"] >= 5.0
+            and f6b["spectral_and_organs_by_layer"]["L16"]["organ_orth_mean_pct"] >= 80.0
+            and f6a["summary"]["pure_ssm_mamba"]["mean_kfac_kl_reduction_x"] >= 2.0,
+            f"Frontier 6 (v25.0) Pure-SSM Universality PASS (Mamba-130M 0 attn: L16 {f6b['spectral_and_organs_by_layer']['L16']['zscore_x_mp']}x Z-MP, {f6b['spectral_and_organs_by_layer']['L16']['organ_orth_mean_pct']}% organs, {f6b['kfac_kl_reduction_x']}x KFAC KL drop; 5-Seed GenesisSSM {f6a['summary']['pure_ssm_mamba']['mean_kfac_kl_reduction_x']}x, SHA={sha_b[:12]})",
+        )
+    else:
+        check(False, "Missing Frontier 6 SSM universality receipts")
+
+    # Validate XML well-formedness on all v16.4-v25.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -848,6 +962,8 @@ def main() -> int:
         "docs/assets/matched_ngpt_and_olmo2_v21.svg",
         "docs/assets/signed_sae_and_stepbeam_v22.svg",
         "docs/assets/ngpt_pareto_and_pivot_v22.svg",
+        "docs/assets/frontier_circuits_and_35b_v23.svg",
+        "docs/assets/frontier_consolidation_shift_ssm_v25.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -860,7 +976,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v22.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v25.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

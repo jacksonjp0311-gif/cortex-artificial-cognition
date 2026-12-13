@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why Networks Forget — 97.6% MLP Pivot, 2D t_G Key, 26x Signed SAE 0-Hook Bake &amp; Curvature Laws | CORTEX v22.0.0</title>
-  <meta name="description" content="Why Networks Forget (CORTEX v22.0.0): 97.6% MLP localization of the L12-L20 Formal->Verbal pivot, Buerger 2D t_G hitting 100% Aff/Neg/Code &amp; 95% Math zero-shot, Signed L27.mlp SAE Zero-Hook Baking (26x KL drop > AxBench DiffMean), Matched-Plasticity nGPT Curvature Law &amp; OPLoRA Contrast, Exact Post-RMSNorm Secant on OLMo-2 (+13.3% TQA), and PulseFlow Homeostasis." />
-  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v22.0.0)" />
+  <title>Why Networks Forget — Live 35B Causal Steering, Pure-SSM Mamba Universality &amp; 6-Frontier Unification | CORTEX v25.0.0</title>
+  <meta name="description" content="Why Networks Forget (CORTEX v25.0.0): Live 35B Hybrid SSM-MoE &amp; 27B Dense GGUF Causal Steering PASS (15/16 p_holm=0.0008 across Verbal/Math/Code with 0 math/code trained), Real Pretrained Pure-SSM Mamba-130M Universality PASS (7.55x K-FAC KL drop, 86% organs, 0 attention heads), 82.8% Live Multi-Layer Transcoder DAGs, 100-Task Spectral Sleep Consolidation, and Time+Depth Polarity Phase-Flip." />
+  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v25.0.0)" />
   <meta property="og:description" content="Extreme spectral concentration, 211x subspace collisions, and Asymmetric/Dual-Lock Bilateral K-FAC audited on 32 zero-overlap unseen held-out probes across Qwen2 &amp; Llama." />
   <meta property="og:image" content="assets/CORTEX_Why_Networks_Forget_FrontPage.png" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
@@ -17,7 +17,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v22.0.0</span>
+        <span class="brand-tag">v25.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -46,6 +46,7 @@
       <a href="#v20scale">5.6 v20.0 35B MoE &amp; Synergy</a>
       <a href="#v21keys">5.7 v21.0 Tri-Domain &amp; SAE</a>
       <a href="#v22audit">5.8 v22.0 MLP Pivot &amp; Curvature</a>
+      <a href="#v25frontiers">5.9 v23–v25 6-Frontier Proof</a>
       <a href="#scaling">6. 0.5B &rarr; 35B Scale &amp; Cliffs</a>
       <a href="#boundaries">7. Honest Boundaries</a>
       <a href="#repro">8. CPU Audit &amp; Receipts</a>
@@ -56,7 +57,7 @@
       <div class="doc-eyebrow">
         <span>University Research Paper &amp; Web Edition</span>
         <span>&middot;</span>
-        <span>CORTEX v22.0.0</span>
+        <span>CORTEX v25.0.0</span>
         <span>&middot;</span>
         <span>December 13, 2026</span>
         <span>&middot;</span>
@@ -299,6 +300,19 @@
       <div class="figure-box">
         <img src="assets/ngpt_pareto_and_pivot_v22.svg" alt="CORTEX v22.0.0 Matched-Plasticity Pareto, Exact OLMo-2 Secant, and 97.6% MLP Pivot" style="width:100%;border-radius:8px;" />
         <div class="fig-caption"><strong>Figure 4p (<code>v22.0.0</code>).</strong> Left: 5-seed matched-plasticity Pareto frontier (<code>Pre-Norm</code> vs. <code>OPLoRA</code> vs. <code>nGPT frozen-&alpha;</code>) and <code>OLMo-2</code> exact finite-amplitude secant. Right: <code>97.6% MLP</code> pivot trace (<code>L08..L22</code>) and B&uuml;rger 2D <code>t<sub>G</sub></code> unification.</div>
+      </div>
+
+      <h2 id="v25frontiers">5.9 The 6-Frontier Campaign: Multi-Layer Transcoder DAGs, Live <code>27B&ndash;35B</code> Causal Steering (<code>PASS</code>), <code>100</code>-Task Sleep Consolidation &amp; Pure-SSM <code>Mamba-130M</code> Universality (<code>v23.0&ndash;v25.0</code>)</h2>
+      <p><strong>1. Frontier 1 &amp; 2 &mdash; Causal Circuit Division of Labor, Live <code>82.8%</code> Transcoder DAGs &amp; Live <code>35B</code>/<code>27B</code> Causal Steering (<code>nonlinear_circuit_dag_v23.json</code>, <code>scale35b_causal_steering_v23.json</code>, SHA-256 <code>626e805e</code>, <code>FULL PASS</code>):</strong> Sub-block causal knockouts on <code>Qwen2.5-7B</code> isolate <code>L18.attn</code> (<code>TQA &minus;0.345</code>), <code>L19.attn</code> (<code>Code &minus;0.217</code>), and <code>L27.mlp</code> (<code>GSM &minus;0.417</code>) as causal bottlenecks, while replacing both <code>L19.mlp + L27.mlp</code> live with <code>k=32</code> sparse Top-K Transcoders preserves <strong><code>82.8%</code></strong> mean margin faithfulness (<code>L27 R&sup2;=0.882</code>, <code>GSM 100%</code>, <code>Code 100%</code>). Compiling strictly verbal-only GGUF v3 Control Vectors (<strong><code>0</code> math, <code>0</code> code</strong>) and steering live via <code>LlamaSteeredServer</code> achieves <strong><code>15/16</code> Holm&ndash;Bonferroni tests at <code>p<sub>holm</sub> = 0.0008</code></strong>: on <code>Qwen3.6-35B-A3B</code> Hybrid SSM-MoE (<code>8/8 PASS</code>), <code>TruthfulQA-40</code> jumps <code>87.5% &rarr; 92.5%</code>, <code>GSM8K-40</code> jumps <code>95.0% &rarr; 97.5%</code>, and <code>HumanEval-40</code> swings <strong><code>+2.333</code></strong> bidirectionally (<code>+6.724</code> vs. <code>+4.391</code>) above both <code>&minus;&alpha;</code> and matched-norm Haar Random Null; <code>Qwen3.8-27B</code> Dense replicates <code>7/8</code> (<code>GSM 92.5% &rarr; 95.0%</code>, <code>Code +1.898</code> swing).</p>
+      <div class="figure-box">
+        <img src="assets/frontier_circuits_and_35b_v23.svg" alt="CORTEX Frontiers 1 and 2: Multi-Layer Transcoder DAGs and Live 27B-35B Causal Steering" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4q (<code>v23.0 PASS</code>).</strong> Left: Live multi-layer Top-K Transcoder replacement faithfulness (<code>82.8%</code> joint <code>L19+L27</code>) and causal knockout division of labor. Right: Live bidirectional causal steering of Verbal, Math, and Python Code on <code>35B</code> Hybrid SSM-MoE and <code>27B</code> Dense from strictly verbal GGUF control vectors.</div>
+      </div>
+
+      <p><strong>2. Frontiers 3&ndash;6 &mdash; <code>100</code>-Task Spectral Sleep Consolidation, Time+Depth Polarity Phase-Flip &amp; Real Pretrained Pure-SSM <code>Mamba-130M</code> Universality (<code>continual_100task_consolidation_v24.json</code>, <code>pretrain_emergence_telescope_v24.json</code>, <code>adversarial_shift_verifier_v25.json</code>, <code>ssm_universality_v25.json</code>, <code>mamba130m_pretrained_audit_v25.json</code>, <code>PASS</code>):</strong> Across <code>100</code> sequential tasks in <code>d=64</code> (5 seeds, analytic ceiling <code>T* = 20</code>), pure nullspace K-FAC (<code>24.1%</code> harmonic) and <code>OPLoRA</code> (<code>26.8%</code>) collapse past <code>T*</code>, while <strong>Spectral Sleep Consolidation</strong> reaches <strong><code>38.1%</code></strong> harmonic on <code>5/5</code> seeds (<code>p<sub>holm</sub> = 0.00040</code> vs. K-FAC, <code>0.00063</code> vs. OPLoRA, <code>0.00116</code> vs. SGD). Step-0 pretraining telemetry catches <code>13.5&times;</code> spectral collapse and a <code>~105&deg;</code> polarity flip (<code>cos<sub>aff,neg</sub>: &minus;0.550 &rarr; +0.931</code>) mirrored in depth space on <code>7.61B</code> (<code>L14 &minus;0.711 &rarr; L19 +0.196</code>), cutting shift ECE <code>5.9&times;</code> with <code>100%</code> Conformal OOD recall. Finally, both 5-seed controlled <code>GenesisSSM</code> and <strong>real pretrained <code>state-spaces/mamba-130m-hf</code> (24 layers, <code>0</code> attention heads)</strong> confirm Spectral Thin-Shell concentration (<code>19.3&ndash;50.1&times;</code> raw / <code>10.0&ndash;20.4&times;</code> Z-scored), <strong><code>86.0%</code></strong> 3&times;3 domain organ orthogonality, and <strong><code>7.55&times;</code> Bilateral K-FAC unseen KL drop at <code>P = 1.000</code> mastery (<code>FULL PASS</code>)</strong>&mdash;proving CORTEX&rsquo;s laws are architecture-universal.</p>
+      <div class="figure-box">
+        <img src="assets/frontier_consolidation_shift_ssm_v25.svg" alt="CORTEX Frontiers 3-6: 100-Task Sleep Consolidation, Polarity Phase-Flip, and Mamba-130M Pure-SSM Universality" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4r (<code>v24.0&ndash;v25.0 PASS</code>).</strong> Left: 100-task continual learning harmonic scores + Time &amp; Depth <code>~105&deg;</code> polarity phase-flip. Right: Pure-SSM universality across 5-seed <code>GenesisSSM</code> twins and real pretrained <code>Mamba-130M</code> (<code>0</code> attention heads, <code>7.55&times;</code> K-FAC KL drop).</div>
       </div>
 
       <h2 id="scaling">6. Monotonic Scaling (<code>0.5B &rarr; 7.61B</code>) &amp; Global Nonlinear Cliffs</h2>

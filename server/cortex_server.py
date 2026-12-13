@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "22.0.0",
-                    "edition": "v22.0: PulseFlow Homeostasis Governor, Signed SAE 0-Hook Baking (26x KL Drop vs Hooked), Eviction-Safe K-FAC, Matched-Plasticity nGPT/OPLoRA Audit, Exact Post-RMSNorm Secant OLMo-2 & Verbal->Code/Math Causal Steering",
+                    "version": "25.0.0",
+                    "edition": "v25.0 6-Frontier Campaign: Live 35B/27B GGUF Causal Steering PASS (p_holm=0.0008), Pretrained Mamba-130M Pure-SSM PASS (7.55x K-FAC, 0 Attn), 82.8% Multi-Layer Transcoder DAG, 100-Task Sleep Consolidation & Conformal OOD",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1560,6 +1560,13 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v22/prefix_beam_l19": DATA_DIR / "prefix_beam_l19_decoding_v22.json",
             "/api/v22/ngpt_pareto_olmo2": DATA_DIR / "ngpt_pareto_and_olmo2_gain_v22.json",
             "/api/v22/twostage_pivot_steering": DATA_DIR / "twostage_pivot_and_causal_transfer_v22.json",
+            "/api/v23/nonlinear_circuit_dag": DATA_DIR / "nonlinear_circuit_dag_v23.json",
+            "/api/v23/scale35b_causal_steering": DATA_DIR / "scale35b_causal_steering_v23.json",
+            "/api/v24/continual_100task_consolidation": DATA_DIR / "continual_100task_consolidation_v24.json",
+            "/api/v24/pretrain_emergence_telescope": DATA_DIR / "pretrain_emergence_telescope_v24.json",
+            "/api/v25/adversarial_shift_verifier": DATA_DIR / "adversarial_shift_verifier_v25.json",
+            "/api/v25/ssm_universality": DATA_DIR / "ssm_universality_v25.json",
+            "/api/v25/mamba130m_pretrained_audit": DATA_DIR / "mamba130m_pretrained_audit_v25.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1579,7 +1586,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "22.0.0",
+                        "version": "25.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,

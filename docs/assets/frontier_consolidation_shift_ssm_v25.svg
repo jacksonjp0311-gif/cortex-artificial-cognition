@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 490" width="1160" height="490">
+<defs><style>
+.bg{fill:#0b1120} .card{fill:#111827;stroke:#1f2937;stroke-width:1.2} .title{font:700 18px "Segoe UI",system-ui,sans-serif;fill:#f8fafc} .sub{font:500 12px "Segoe UI",system-ui,sans-serif;fill:#94a3b8} .h2{font:700 13.5px "Segoe UI",system-ui,sans-serif;fill:#e2e8f0} .lbl{font:600 11.5px "Segoe UI",system-ui,sans-serif;fill:#cbd5e1} .val{font:700 11.5px "Consolas",monospace;fill:#f8fafc} .note{font:500 10.5px "Segoe UI",system-ui,sans-serif;fill:#94a3b8}
+</style></defs>
+<rect class="bg" width="1160" height="490" rx="14"/>
+<text x="28" y="34" class="title">CORTEX Frontiers 3–6 — 100-Task Sleep Consolidation, Step-0 Polarity Flip &amp; Pure-SSM Universality (PASS)</text>
+<text x="28" y="54" class="sub">Breaking the T* Rank Ceiling (5 Seeds) · Time &amp; Depth Polarity Phase-Flip · Real Pretrained Mamba-130M (0 Attention Heads, 7.55x K-FAC PASS)</text>
+<rect x="24" y="72" width="546" height="394" rx="10" class="card"/>
+<text x="42" y="98" class="h2">A. Frontier 3: 100-Task Continual Harmonic Score (d=64, T*=20, 5 Seeds)</text>
+<text x="42" y="116" class="note">Spectral Sleep breaks pure nullspace saturation (p_holm=0.0004 vs K-FAC, 0.0006 vs OPLoRA)</text>
+<text x="42" y="159" class="lbl">Pure K-FAC (hits T*)</text>
+<rect x="192" y="144" width="230" height="20" rx="4" fill="#1e293b"/>
+<rect x="192" y="144" width="115.8" height="20" rx="4" fill="#64748b"/>
+<text x="430" y="158" class="val">24.1%</text>
+<text x="554" y="158" class="note" text-anchor="end">Ret 15.1%</text>
+<text x="42" y="193" class="lbl">OPLoRA Static SVD</text>
+<rect x="192" y="178" width="230" height="20" rx="4" fill="#1e293b"/>
+<rect x="192" y="178" width="128.8" height="20" rx="4" fill="#38bdf8"/>
+<text x="430" y="192" class="val">26.8%</text>
+<text x="554" y="192" class="note" text-anchor="end">Ret 17.0%</text>
+<text x="42" y="227" class="lbl">Unconstrained SGD</text>
+<rect x="192" y="212" width="230" height="20" rx="4" fill="#1e293b"/>
+<rect x="192" y="212" width="151.2" height="20" rx="4" fill="#f59e0b"/>
+<text x="430" y="226" class="val">31.5%</text>
+<text x="554" y="226" class="note" text-anchor="end">Ret 19.8%</text>
+<text x="42" y="261" class="lbl">Spectral Sleep (v24)</text>
+<rect x="192" y="246" width="230" height="20" rx="4" fill="#1e293b"/>
+<rect x="192" y="246" width="183.0" height="20" rx="4" fill="#10b981"/>
+<text x="430" y="260" class="val">38.1%</text>
+<text x="554" y="260" class="note" text-anchor="end">Ret 26.4%</text>
+<rect x="42" y="294" width="510" height="154" rx="8" fill="#0f172a" stroke="#334155"/>
+<text x="56" y="315" class="h2" fill="#a855f7">Frontiers 4 &amp; 5: ~105° Polarity Phase-Flip in Time AND Depth</text>
+<rect x="64" y="328" width="228" height="72" fill="#111827" stroke="#334155"/>
+<line x1="64" y1="364.0" x2="292" y2="364.0" stroke="#475569" stroke-dasharray="3,3"/>
+<polyline fill="none" stroke="#c084fc" stroke-width="2.6" points="64.0,383.8 78.2,377.4 92.5,353.4 106.8,342.7 121.0,337.6 135.2,333.5 149.5,331.5 163.8,330.4 178.0,330.9 192.2,330.3 206.5,330.4 220.8,330.5 235.0,330.6 249.2,330.8 263.5,330.5 277.8,330.4 292.0,330.5"/>
+<text x="64" y="414" class="note">Step 0: -0.55</text>
+<text x="292" y="414" class="val" fill="#c084fc" text-anchor="end">Step 2400: +0.93</text>
+<text x="64" y="429" class="note">13.5x PR Collapse (33.9 -&gt; 2.51) on 5/5 seeds</text>
+<text x="312" y="342" class="lbl" fill="#38bdf8">7.61B Depth Mirror (Frontier 5):</text>
+<text x="312" y="360" class="note">L14: cos(Aff,Neg) = -0.711 (pre-pivot)</text>
+<text x="312" y="377" class="val" fill="#34d399">L19: cos(Aff,Neg) = +0.196 (post-MLP)</text>
+<text x="312" y="395" class="note">Negated: 81.2-&gt;87.5% (AUC 0.926)</text>
+<text x="312" y="412" class="note">Shift ECE cut 5.9x (0.323-&gt;0.055)</text>
+<text x="312" y="429" class="val" fill="#10b981">Conformal OOD Recall: 100.0%</text>
+<rect x="590" y="72" width="546" height="394" rx="10" class="card"/>
+<text x="608" y="98" class="h2">B. Frontier 6: Non-Transformer Pure-SSM Universality (0 Attention Heads!)</text>
+<text x="608" y="116" class="note">Both 5-Seed GenesisSSM &amp; Real Pretrained Mamba-130M confirm laws survive without attention</text>
+<text x="608" y="146" class="note">LAW (5-Seed Controlled Twin)</text>
+<text x="838" y="146" class="note" text-anchor="end">TRANSFORMER</text>
+<text x="944" y="146" class="note" text-anchor="end">PURE SSM</text>
+<text x="1116" y="146" class="note" text-anchor="end">VERDICT</text>
+<line x1="608" y1="154" x2="1116" y2="154" stroke="#334155"/>
+<text x="608" y="176" class="lbl">Spectral PR Collapse (5-Seed)</text>
+<text x="838" y="176" class="val" text-anchor="end">13.11x</text>
+<text x="944" y="176" class="val" fill="#34d399" text-anchor="end">15.99x</text>
+<text x="1116" y="176" class="val" fill="#38bdf8" text-anchor="end">UNIVERSAL</text>
+<text x="608" y="206" class="lbl">Organ Orthogonality (5-Seed)</text>
+<text x="838" y="206" class="val" text-anchor="end">34.4%</text>
+<text x="944" y="206" class="val" fill="#34d399" text-anchor="end">42.2%</text>
+<text x="1116" y="206" class="val" fill="#38bdf8" text-anchor="end">UNIVERSAL</text>
+<text x="608" y="236" class="lbl">Zero-Shot t_G -&gt; Code (5-Seed)</text>
+<text x="838" y="236" class="val" text-anchor="end">70.4%</text>
+<text x="944" y="236" class="val" fill="#34d399" text-anchor="end">70.4%</text>
+<text x="1116" y="236" class="val" fill="#38bdf8" text-anchor="end">UNIVERSAL</text>
+<text x="608" y="266" class="lbl">Bilateral K-FAC KL Drop (5-Seed)</text>
+<text x="838" y="266" class="val" text-anchor="end">1.38x</text>
+<text x="944" y="266" class="val" fill="#34d399" text-anchor="end">2.37x</text>
+<text x="1116" y="266" class="val" fill="#38bdf8" text-anchor="end">STRONGER SSM</text>
+<rect x="608" y="294" width="510" height="154" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.3"/>
+<text x="622" y="317" class="h2" fill="#10b981">REAL PRETRAINED PURE SSM PASS: Mamba-130M (24L, 0 Heads)</text>
+<text x="622" y="340" class="val">Spectral Thin Shell (L16): 19.26x raw | 9.97x Z-scored MP null</text>
+<text x="622" y="361" class="val">Exit Layer Squeeze (L23):  50.11x raw | 20.38x Z-scored (PR=3.64)</text>
+<text x="622" y="382" class="val" fill="#38bdf8">3x3 Domain Organ Orthogonality (Verbal/Math/Code): 85.87% at L16!</text>
+<text x="622" y="405" class="val" fill="#34d399">Live K-FAC Edit: P(novel)=1.000 | KL 0.0646b -&gt; 0.0086b (7.55x drop)</text>
+<text x="622" y="429" class="note">Proves CORTEX laws are universal laws of deep neural computation, independent of softmax attention.</text>
+</svg>

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "22.0.0"
-description = "CORTEX v22.0.0 — Open Glass-Box AI Engineering Studio: PulseFlow Computational Homeostasis Governor, Signed L27.mlp SAE Zero-Hook Baking (26x lower KL, beats AxBench DiffMean at matched KL), Eviction-Safe K-FAC + Post-Fold Leak Audit, Matched-Plasticity nGPT vs Pre-Norm & OPLoRA Contrast, Analytical Post-RMSNorm Secant on OLMo-2 (+13.3% TQA), Prefix-Shared PRM Step-Beam L19 Decoding, and Verbal->Code/Math Causal Steering."
+version = "25.0.0"
+description = "CORTEX v25.0.0 — 6-Frontier Open Glass-Box AI Engineering Studio: Live 35B Hybrid SSM-MoE & 27B Dense GGUF Causal Steering PASS (p_holm=0.0008 across Verbal/Math/Code with 0 math/code trained), Real Pretrained Pure-SSM Mamba-130M Universality PASS (7.55x K-FAC KL drop, 86% organs, 0 attention heads), 82.8% Live Multi-Layer Transcoder DAGs, 100-Task Spectral Sleep Consolidation (p_holm=0.0004), Step-0/Depth Polarity Phase-Flip, and Conformal OOD Shift Verification."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
