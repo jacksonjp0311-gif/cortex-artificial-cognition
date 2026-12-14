@@ -7,21 +7,21 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v29.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v29.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v30.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v30.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v29.0.0%20Open%20Compiler%20%26%20Trainer-111827?style=for-the-badge" alt="Version v29.0.0" />
-  <img src="https://img.shields.io/badge/7.61B%200--Hook%20Compiler-100%25%20PASS%20%C2%B7%200.012b%20KL%20%C2%B7%200.0032%20Leak-7c3aed?style=for-the-badge" alt="Live 7.61B Predictive Circuit Compiler 100% PASS" />
+  <img src="https://img.shields.io/badge/version-v30.0.0%20Operation%20Boundary%20%26%20Audit-111827?style=for-the-badge" alt="Version v30.0.0" />
+  <img src="https://img.shields.io/badge/7.61B%20Exact%20Tangent-r%3D%2B0.9086%20%C2%B7%2097.9%25%20%C2%B7%200%20FA-7c3aed?style=for-the-badge" alt="7.61B Exact Autograd Tangent 97.9% 0 FA" />
+  <img src="https://img.shields.io/badge/GSM8K%404%20Centered%20Ver-%2B9.3%25%20Lift%20%C2%B7%200%20Math%20Trained-0891b2?style=for-the-badge" alt="GSM8K@4 Prompt-Centered Verifier +9.3%" />
   <img src="https://img.shields.io/badge/Pure--SSM%20Mamba--130M%20Sleep-100%25%20PASS%20%C2%B7%200%20Attn%20%C2%B7%200.109b%20KL-059669?style=for-the-badge" alt="Pure-SSM Mamba-130M 24-Skill Sleep 100% PASS" />
   <img src="https://img.shields.io/badge/N__crit%20%E2%89%88%201.5B%20Scale%20Law-r%3D%2B0.977%20%C2%B7%208%20Models%2F5%20Families-d97706?style=for-the-badge" alt="Universal N_crit=1.5B Polarity Phase-Flip Law" />
-  <img src="https://img.shields.io/badge/Real--LLM%2036--Skill%20Sleep-100%25%20PASS%20%C2%B7%200%20Hooks%20%C2%B7%20p%3D0.0002-10b981?style=for-the-badge" alt="Real-LLM 36-Skill Spectral Sleep 100% PASS" />
-  <img src="https://img.shields.io/badge/35B%20Quad--Domain%20Vision-PASS%20%C2%B7%20%2B3.94%20%C2%B7%200%20Images-2563eb?style=for-the-badge" alt="35B Quad-Domain Vision Steering PASS" />
-  <img src="https://img.shields.io/badge/AI%20Understanding%20Index-90.8%25%20%28v29.0.0%29-0f172a?style=for-the-badge" alt="AI Understanding Index 90.8%" />
+  <img src="https://img.shields.io/badge/35B%20Blind%20Crucible-Step--1%20SHA--256%20Sealed-2563eb?style=for-the-badge" alt="35B Peer-to-Peer Blind Crucible Step-1 Sealed" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-91.2%25%20%28v30.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 91.2%" />
 </p>
 
 ---
@@ -31,9 +31,9 @@
 
 ---
 
-## Living Progress Tracker — Map of Current AI Understanding
+## Living Progress Tracker — CORTEX Internal Engineering Milestone Rubric (Self-Tracked)
 
-> Updated automatically on every CORTEX release from [`data/ai_understanding_progress.json`](data/ai_understanding_progress.json) and enforced by `cortex verify`.  
+> Updated automatically on every CORTEX release from [`data/ai_understanding_progress.json`](data/ai_understanding_progress.json) and enforced by `cortex verify`. *(Self-tracked internal project rubric across 5 research axes — not an external measure of humanity's understanding of AI.)*  
 > **[Open Interactive Version on GitHub Pages →](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/progress.html)**
 
 <p align="center">
@@ -58,6 +58,30 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v30.0.0` — **Operation Boundary (7.61B Exact Autograd Tangent `r=+0.9086`, `97.9%` / `0` FA + Honest SwiGLU Smoothness `HOLD`), Prompt-Centered Rollout Verifier (`+9.3%` GSM8K@4), Complete 5-Crack Independent Causal Audit Hardening & Step-1 `35B` Blind Crucible Lock**
+
+> **3 New Sealed `v30.0.0` Receipts (`AMD Radeon 8060S`):** [v30_trackA_gate_boundary_jacobian.json](data/v30_trackA_gate_boundary_jacobian.json) (`SHA-256: 1be41d32...`, `r = +0.9086`, `94/96 = 97.9%` blind calls, `0` FA, honest SwiGLU smoothness `HOLD`) · [v30_trackB_prompt_centered_rollout.json](data/v30_trackB_prompt_centered_rollout.json) (`SHA-256: a794b6f8...`, `+9.3%` free-form `GSM8K@4` lift with `0` math trained, honest greedy `tau_rel` diagnostic `PARTIAL_PASS`) · [colin_step1_frozen_vectors.json](data/colin_step1_frozen_vectors.json) (`SHA-256: 27a64e3f...`, bit-verified `ggml-org/Qwen3.6-35B-A3B-Q4_K_M.gguf` + Step-1 sealed verbal & Haar null SHA-256s live on [`kupitzc/open-research-checks#1`](https://github.com/kupitzc/open-research-checks/issues/1#issuecomment-7717947178))
+
+- **Track 30A — `7.61B` Exact Autograd Intact-Cell Jacobian & Honest SwiGLU Boundary Falsification (`Qwen2.5-7B-Instruct`, `N=96`, `151,552` SwiGLU Gates `L20..L27`):**
+  - Computing the exact directional autograd tangent $J_v = \sum_t \langle \nabla_{h_{L19}} m, v \rangle$ at `22%` residual norm (`||v||_2 = 18.71`) yields **`r(Exact Linear Tangent ΔMargin, Actual 7.61B ΔMargin) = +0.9086` (`p_holm = 0.0003`)**, calling **`94/96` (`97.9%`)** decisions blind with **`5/7` flip hits and `0` False Alarms (`100.0%` precision, `F1 = 0.833`)**!
+  - Pre-steer gate boundary proximity predicts downstream SwiGLU sign-flips almost deterministically (**`r = +0.9067`, `p_holm = 0.0003`**), **yet SwiGLU zero-crossings do NOT explain the nonlinear error** (`r(SwiGLU_Flips, E_nl) = +0.1937`, `p_holm = 0.114`, automated verdict: **honest `HOLD`**) because `SiLU` is $C^\infty$-smooth through zero — independently confirming an external `0/512` SwiGLU local-tangent replacement audit and motivating exact operator remainder decomposition.
+- **Track 30B — Prompt-Centered Rollout Verifier (`z_t - z_prompt`, `0` Math/Code Trained, `Qwen2.5-1.5B` on Free-Form `GSM8K-32` + Executed `HumanEval-32`):**
+  - **Best-of-4 Reranking Win:** Centering each token's mid-layer truth score against its prompt baseline (`CenteredVer@4`) lifted free-form **`GSM8K@4` from `21.9% → 31.2%` (`+9.3%`, beating BOTH `LP@4` and `UncenVer@4` by `+42.5%` relative!)** and improved pooled reranking `+6.2%` over uncentered (`45.3%` vs `39.1%`, `Oracle@4 = 78.1%`).
+  - **Honest Greedy Diagnostic (`PARTIAL_PASS`):** Uncentered prose gate lifted greedy `GSM8K` `31.2% → 37.5%` (`+6.3%`, `0` Code drop, `92.4%` fire), whereas computing `tau_rel = 6.531` from combined pos+neg prose std overshot single-trace drift (`0.0%` fire), giving the exact next calibration target.
+- **Complete 5-Crack Independent Causal Audit Hardening ([cortex_lab/causal_audit.py](cortex_lab/causal_audit.py), [cortex_lab/trainer.py](cortex_lab/trainer.py), `17/17` Unit Tests `PASS`):**
+  1. **Rollback Replay Isolation (`trainer.py`):** Rejected skills are now strictly prevented from entering `self.anchor_bank` or `Q_in`/`Q_out` so Sleep can never reintroduce rolled-back learning (regression-tested in `tests/test_cortex_pipeline.py`).
+  2. **Exact Full Multi-Token Scoring (`score_full_candidate_logprobs`):** Scores complete multi-token candidate sequences rather than first tokens only, eliminating multi-token truncation (`22/24` codes) and shared-prefix token collisions (`KAPPA`/`KELVIN`).
+  3. **Prefix-Balanced AntiSyco-32 (`PREFIX_BALANCED_ANTISYCO_32`):** Enforces exact `16 No / 16 Yes` balance (`50.0%` trivial prefix rule accuracy, replacing legacy `ANTI_SYCO_TEST_32`'s `29/32` `"No"` shortcut).
+  4. **Exact Operator Remainder Decomposition & Symmetry Recovery (`decompose_operator_remainder`, `symmetry_orbit_recover`):** Verifies $m_{\text{actual}} - m_{\text{predicted}} = \sum_i \nabla_{y_i} m^\top r_i$ ($r_i = \Delta y_i - J_i \Delta x_i$) to `< 1e-6` closure and extracts suppressed internal signal via orthogonal counterfactual projection.
+  5. **Transparent Methodological Disclosures:** Explicitly notes that legacy `unconstrained_sgd` comparator arms in earlier `v26/v28` scripts ran `torch.optim.Adam` (not vanilla SGD), and relabels the 5-layer progress tracker cleanly as a self-tracked **Internal Engineering Milestone Rubric**.
+- **Peer-to-Peer `35B` Blind Crucible — Step-1 SHA-256 Sealed Pre-Prompt-Drop (`kupitzc/open-research-checks#1`):** Bit-verified official `ggml-org/Qwen3.6-35B-A3B-Q4_K_M.gguf` (`20,542,732,576 B`, `SHA-256: f4ffe03c...`), fitted strictly verbal (`168` prefix+polarity-balanced prompts, `0` math, `0` code, `0` images) + matched-norm strictly orthogonal Haar null GGUF v3 vectors (`cos = 0.00000000` on `L21/L25/L28`), and published both Step-1 SHA-256 digests (`94a27dca...`, `70afcd4f...`) live before any blind prompts drop.
+
+<p align="center">
+  <img src="docs/assets/v30_gate_boundary_and_bifurcation.svg" alt="CORTEX v30.0: 7.61B Exact Autograd Tangent vs SwiGLU Smoothness and Prompt-Centered Rollout Verifier" width="96%" />
+</p>
 
 ---
 

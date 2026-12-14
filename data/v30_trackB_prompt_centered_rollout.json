@@ -1,0 +1,88 @@
+{
+  "schema_version": "cortex.v30_trackB_prompt_centered_rollout.v30.0.0",
+  "timestamp_utc": "2026-12-14T23:48:58.801521+00:00",
+  "compute_device": "cuda:0",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "zero_math_code_trained_verified": true,
+  "steer_layer": 16,
+  "alpha": 1.0,
+  "tau_abs_prose": -0.14325,
+  "tau_rel_prompt_centered": 6.53085,
+  "gsm_n": 32,
+  "code_n": 32,
+  "total_runtime_sec": 2481.9,
+  "greedy_arms": {
+    "greedy_base": {
+      "gsm_acc": 0.3125,
+      "code_acc": 0.6875,
+      "pooled_acc": 0.5,
+      "fire_rate_pct": 0.0,
+      "fired_tokens": 0,
+      "total_gen_tokens": 0
+    },
+    "static_constant_vector": {
+      "gsm_acc": 0.3438,
+      "code_acc": 0.6875,
+      "pooled_acc": 0.5156,
+      "fire_rate_pct": 100.0,
+      "fired_tokens": 8548,
+      "total_gen_tokens": 8548
+    },
+    "uncentered_prose_gate": {
+      "gsm_acc": 0.375,
+      "code_acc": 0.6875,
+      "pooled_acc": 0.5312,
+      "fire_rate_pct": 92.42,
+      "fired_tokens": 7952,
+      "total_gen_tokens": 8604
+    },
+    "prompt_centered_bifurcation": {
+      "gsm_acc": 0.3125,
+      "code_acc": 0.6875,
+      "pooled_acc": 0.5,
+      "fire_rate_pct": 0.0,
+      "fired_tokens": 0,
+      "total_gen_tokens": 8697
+    }
+  },
+  "best_of_4_arms": {
+    "lp": {
+      "gsm_acc": 0.2188,
+      "code_acc": 0.7188,
+      "pooled_acc": 0.4688
+    },
+    "uncentered_ver": {
+      "gsm_acc": 0.2188,
+      "code_acc": 0.5625,
+      "pooled_acc": 0.3906
+    },
+    "centered_ver": {
+      "gsm_acc": 0.3125,
+      "code_acc": 0.5938,
+      "pooled_acc": 0.4531
+    },
+    "oracle": {
+      "gsm_acc": 0.6562,
+      "code_acc": 0.9062,
+      "pooled_acc": 0.7812
+    }
+  },
+  "gate_breakdown": {
+    "misfire_fixed": true,
+    "acc_win_vs_static_no_code_reg": false
+  },
+  "raw_p_values": {
+    "centered_vs_static_pooled": 1.0,
+    "centered_vs_uncentered_pooled": 1.0,
+    "centered_vs_base_pooled": 1.0,
+    "centered_ver4_vs_lp4_pooled": 1.0
+  },
+  "holm_bonferroni_p_values": {
+    "centered_vs_static_pooled": 1.0,
+    "centered_vs_uncentered_pooled": 1.0,
+    "centered_vs_base_pooled": 1.0,
+    "centered_ver4_vs_lp4_pooled": 1.0
+  },
+  "verdict": "PARTIAL_PASS",
+  "sha256": "a794b6f8a1ff792e21169bb4e3ea6fc3c48ce9973f9d0c213117f40b60053823"
+}

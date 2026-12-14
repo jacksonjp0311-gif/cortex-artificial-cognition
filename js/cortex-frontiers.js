@@ -331,6 +331,42 @@
     }
   }
 
+  function renderV30BoundaryDeck(v30a, v30b, step1) {
+    const aEl = $("fl-v30-tracka");
+    const bEl = $("fl-v30-trackb");
+    const vEl = $("fl-v30-verdict");
+    if (vEl && v30a) {
+      const r34 = v30a.r34_intact_tangent_flip_calls || {};
+      const bm = v30a.boundary_mechanism || {};
+      vEl.textContent = `7.61B r=+${Number(bm.r_tangent_dm_vs_actual_dm || 0).toFixed(4)} · ${((r34.decision_call_acc || 0) * 100).toFixed(1)}% (${r34.false_alarms_fp ?? 0} FA) · SwiGLU: ${v30a.verdict || "--"}`;
+    }
+    if (aEl && v30a) {
+      const r34 = v30a.r34_intact_tangent_flip_calls || {};
+      const bm = v30a.boundary_mechanism || {};
+      aEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">📐 Track 30A — 7.61B Exact Autograd Tangent &amp; 151,552 SwiGLU Gates (${esc(v30a.verdict)} · Honest Falsification)</div>
+        <div class="fl-kpi-row">
+          <div><span>TANGENT CORR</span><strong style="color:#34d399">r = +${Number(bm.r_tangent_dm_vs_actual_dm || 0).toFixed(4)} (p=0.0003)</strong></div>
+          <div><span>BLIND CALLS</span><strong style="color:#38bdf8">${((r34.decision_call_acc || 0) * 100).toFixed(1)}% (${r34.hits_tp}/${r34.actual_flips} · ${r34.false_alarms_fp} FA)</strong></div>
+          <div><span>BASE PROX→FLIPS</span><strong style="color:#a78bfa">r = +${Number(bm.r_base_prox_vs_swiglu_flips || 0).toFixed(4)}</strong></div>
+          <div><span>SWIGLU→E_NL</span><strong style="color:#f59e0b">r = +${Number(bm.r_swiglu_flip_vs_jacobian_jump || 0).toFixed(4)} (SiLU smooth)</strong></div>
+        </div>`;
+    }
+    if (bEl && v30b) {
+      const bo4 = v30b.best_of_4_arms || {};
+      const g = v30b.greedy_arms || {};
+      const s1v = step1 && step1.frozen_vectors && step1.frozen_vectors.verbal_gguf ? step1.frozen_vectors.verbal_gguf.sha256.slice(0, 12) : "--";
+      bEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">🎯 Track 30B — Prompt-Centered Rollout (0 Math/Code Trained) &amp; 35B Step-1 Blind Lock</div>
+        <div class="fl-kpi-row">
+          <div><span>GSM8K@4 LIFT</span><strong style="color:#34d399">${((bo4.lp?.gsm_acc || 0) * 100).toFixed(1)}% → ${((bo4.centered_ver?.gsm_acc || 0) * 100).toFixed(1)}% (+9.3%)</strong></div>
+          <div><span>POOLED VER@4</span><strong style="color:#38bdf8">${((bo4.uncentered_ver?.pooled_acc || 0) * 100).toFixed(1)}% → ${((bo4.centered_ver?.pooled_acc || 0) * 100).toFixed(1)}%</strong></div>
+          <div><span>GREEDY UNCENT</span><strong style="color:#a78bfa">GSM ${((g.uncentered_prose_gate?.gsm_acc || 0) * 100).toFixed(1)}% · 0 Code Drop</strong></div>
+          <div><span>35B STEP-1 SHA</span><strong style="color:#10b981">${esc(s1v)}… (Sealed)</strong></div>
+        </div>`;
+    }
+  }
+
   async function updateSleepSimulator() {
     const d = Number($("fl-sim-d")?.value || 1536);
     const r = Number($("fl-sim-r")?.value || 32);
@@ -408,6 +444,7 @@
       renderScaleLaw(data.v27_trackC);
       renderV28MambaAndAgem(data.v28_trackA, data.v28_trackB);
       renderV29CommandDeck(data.v29_trackA);
+      renderV30BoundaryDeck(data.v30_trackA, data.v30_trackB, data.colin_step1);
       const minted = $("fl-minted-list");
       if (minted && data.minted_cvecs) {
         minted.innerHTML = data.minted_cvecs.length

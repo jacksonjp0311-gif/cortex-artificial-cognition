@@ -62,11 +62,11 @@ def render_svg(doc: dict[str, Any]) -> str:
         # Header band
         '  <rect x="0" y="0" width="1160" height="72" rx="16" fill="#0f172a"/>',
         '  <rect x="0" y="56" width="1160" height="16" fill="#0f172a"/>',
-        '  <text x="28" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">Map of Current AI Understanding — CORTEX Progress Tracker</text>',
-        f'  <text x="28" y="54" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#94a3b8">Audited release {_esc(ver)} · Every percentage jump tied to SHA-256 receipts, null controls &amp; honest HOLD boundaries (0.5B → 35B MoE)</text>',
+        '  <text x="28" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">CORTEX Internal Engineering Milestone Rubric (Self-Tracked)</text>',
+        f'  <text x="28" y="54" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#94a3b8">Release {_esc(ver)} · Self-tracked project rubric tied to SHA-256 receipts, null controls &amp; honest HOLD boundaries (0.13B → 35B MoE)</text>',
         # Right header pill: composite score
         '  <rect x="916" y="16" width="218" height="40" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>',
-        '  <text x="930" y="32" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">COMPOSITE INDEX (5 LAYERS)</text>',
+        '  <text x="930" y="32" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">INTERNAL RUBRIC (5 LAYERS)</text>',
         f'  <text x="930" y="49" font-family="JetBrains Mono, Consolas, monospace" font-size="15" font-weight="800" fill="#38bdf8">{mean_pct:.1f}%</text>',
         f'  <text x="998" y="49" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#34d399">(+{mean_delta:.1f}% in {_esc(ver)})</text>',
     ]

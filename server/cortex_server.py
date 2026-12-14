@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "29.0.0",
-                    "edition": "v26.0 Frontier Lab: Real-LLM 36-Skill Spectral Sleep (100% PASS, 0 hooks), Myth-Proof t_G+t_E_perp (7/7 PASS), Pythia 300B Emergence, 56-Head Circuits, 35B Multimodal & Free-Form Boundary, Pure-SSM Mamba-130M (7.55x) & Split-Anchor Guards",
+                    "version": "30.0.0",
+                    "edition": "v30.0 Operation Boundary & Causal Audit: 7.61B Exact Autograd Tangent (r=+0.9086, 97.9% / 0 FA + SwiGLU Smoothness HOLD), +9.3% GSM8K@4 Prompt-Centered Verifier, Complete Causal Audit Hardening & 35B Step-1 Blind Lock",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1577,6 +1577,9 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v28/trackA": DATA_DIR / "v28_trackA_paraphrased_sleep_vs_agem.json",
             "/api/v28/trackB": DATA_DIR / "v28_trackB_mamba_continual_sleep.json",
             "/api/v29/trackA": DATA_DIR / "v29_trackA_compiler_and_trainer_7b.json",
+            "/api/v30/trackA": DATA_DIR / "v30_trackA_gate_boundary_jacobian.json",
+            "/api/v30/trackB": DATA_DIR / "v30_trackB_prompt_centered_rollout.json",
+            "/api/colin/step1": DATA_DIR / "colin_step1_frozen_vectors.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1596,7 +1599,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "29.0.0",
+                        "version": "30.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1667,6 +1670,9 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v28_trackA": _load_opt("v28_trackA_paraphrased_sleep_vs_agem.json"),
                     "v28_trackB": _load_opt("v28_trackB_mamba_continual_sleep.json"),
                     "v29_trackA": _load_opt("v29_trackA_compiler_and_trainer_7b.json"),
+                    "v30_trackA": _load_opt("v30_trackA_gate_boundary_jacobian.json"),
+                    "v30_trackB": _load_opt("v30_trackB_prompt_centered_rollout.json"),
+                    "colin_step1": _load_opt("colin_step1_frozen_vectors.json"),
                     "minted_cvecs": cvecs,
                 }
             )

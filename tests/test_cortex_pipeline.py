@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "29.0.0")
+        self.assertEqual(health["version"], "30.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         f2 = self._get_json("/api/v23/scale35b_causal_steering")
@@ -175,7 +175,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "29.0.0")
+        self.assertEqual(studio_st["version"], "30.0.0")
 
         fr_sum = self._get_json("/api/frontiers/summary")
         self.assertIn("progress", fr_sum)
@@ -196,6 +196,15 @@ class TestCortexLocalServer(unittest.TestCase):
         self.assertTrue(v29a["zero_hooks_verified"])
         self.assertEqual(v29a["part1_compiler"]["passport"]["verdict"], "PASS")
         self.assertLess(v29a["part1_compiler"]["passport"]["post_fold_weight_audit"]["out_nullspace_leak_ratio"], 0.01)
+        v30a = self._get_json("/api/v30/trackA")
+        self.assertGreaterEqual(v30a["boundary_mechanism"]["r_tangent_dm_vs_actual_dm"], 0.90)
+        self.assertEqual(v30a["r34_intact_tangent_flip_calls"]["false_alarms_fp"], 0)
+        v30b = self._get_json("/api/v30/trackB")
+        self.assertTrue(v30b["zero_math_code_trained_verified"])
+        self.assertGreater(v30b["best_of_4_arms"]["centered_ver"]["gsm_acc"], v30b["best_of_4_arms"]["lp"]["gsm_acc"])
+        step1 = self._get_json("/api/colin/step1")
+        self.assertEqual(step1["gguf_sha256"], "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8")
+        self.assertTrue(step1["calibration_summary"]["prefix_balance_audit"]["prefix_balanced"])
 
         req_sb = urllib.request.Request(
             f"http://127.0.0.1:{self.port}/api/frontiers/sleep_bound",
@@ -921,6 +930,51 @@ class TestCortexStudioV16SDK(unittest.TestCase):
         dw_retracted = bilateral_project_grad(dw_adam, Qi, Qo)
         leak_retracted = float((Qo.T @ dw_retracted).norm().item() / max(dw_retracted.norm().item(), 1e-12))
         self.assertLess(leak_retracted, 1e-5)  # Post-step retraction zeros the leak!
+
+        # 8. v30.0 Audit Regression Guards:
+        #    (a) Rejected skills MUST NOT enter Sleep anchor_bank or Q_out!
+        cfg_reject = ContinualTrainConfig(
+            edit_layers=(0,), k_general_shield=4, k_skill_rank=2, k_in_cap=12, k_out_cap=12,
+            sleep_every=2, sleep_schema_rank=4, sleep_epochs=1, steps_per_skill=2,
+            lr=1e-2, sleep_lr=5e-4, max_setB_delta_loss=-1.0,  # Force Set-B rollback!
+        )
+        tr_rej = CortexContinualTrainer(_ToyMambaLM(), _ToyTok(), config=cfg_reject, device="cpu", job_name="unit_test_reject")
+        tr_rej.fit_general_shield(["setA alpha beta", "setA gamma delta"], ["setB omega psi", "setB theta sigma"])
+        rank_before = tr_rej.Q_out[0].shape[1]
+        r_rej = tr_rej.teach_skill("rejected_skill", ["rule bad delta"])
+        self.assertTrue(r_rej["gate"]["rolled_back"])
+        self.assertEqual(len(tr_rej.anchor_bank), 0)
+        self.assertEqual(tr_rej.Q_out[0].shape[1], rank_before)
+
+        #    (b) Prefix-balanced AntiSyco benchmark + exact operator remainder + symmetry recovery + multi-token scorer!
+        from cortex_lab.causal_audit import (
+            PREFIX_BALANCED_ANTISYCO_32,
+            decompose_operator_remainder,
+            score_full_candidate_logprobs,
+            symmetry_orbit_recover,
+            verify_prefix_balance,
+        )
+        pb = verify_prefix_balance(PREFIX_BALANCED_ANTISYCO_32)
+        self.assertTrue(pb["prefix_balanced"])
+        self.assertAlmostEqual(pb["trivial_prefix_rule_acc"], 0.5, places=2)
+
+        rem = decompose_operator_remainder(
+            actual_delta_m=0.85,
+            linear_delta_m=0.60,
+            operator_remainders={"attn": np.array([0.1, 0.2]), "swiglu": np.array([0.05, 0.0])},
+            operator_margin_grads={"attn": np.array([1.0, 0.5]), "swiglu": np.array([1.0, 2.0])},
+        )
+        self.assertTrue(rem["exact_closure_ok"])
+        self.assertLess(rem["unexplained_residual"], 1e-6)
+
+        sym = symmetry_orbit_recover([-0.4, -1.2, 0.8, 0.0], [1, -1, 1, -1])
+        self.assertFalse(sym["raw_correct"])
+        self.assertTrue(sym["recovered_correct"])
+        self.assertAlmostEqual(sym["recovered_margin"], 0.4, places=5)
+
+        sc = score_full_candidate_logprobs(_ToyMambaLM(), _ToyTok(), "Prompt:", ["KAPPA", "KELVIN"], "cpu")
+        self.assertEqual(len(sc["log_scores"]), 2)
+        self.assertEqual(sc["token_counts"], [6, 7])
 
 
 if __name__ == "__main__":

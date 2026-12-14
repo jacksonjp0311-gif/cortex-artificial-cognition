@@ -180,17 +180,18 @@ class CortexContinualTrainer:
                     mod.weight.copy_((w_snap[li] + dw_clean).to(mod.weight.dtype))
 
         gate_rec = self.gate.evaluate_and_commit(self.model, _edit_fn, self._eval_setB_loss, label=skill_id)
-        self.anchor_bank.append(anchor_text or train_texts[0])
+        if gate_rec["accepted"]:
+            self.anchor_bank.append(anchor_text or train_texts[0])
 
-        # Update cumulative skill subspaces
-        a_s, g_s = self._capture_act_grad(train_texts)
-        for li in self.targets:
-            _, _, Vtx = torch.linalg.svd(a_s[li], full_matrices=False)
-            _, _, Vtg = torch.linalg.svd(g_s[li], full_matrices=False)
-            self.skill_cov_out[li].append((g_s[li].T @ g_s[li]) / max(g_s[li].shape[0], 1))
-            r_take = min(self.cfg.k_skill_rank, Vtg.shape[0], Vtx.shape[0])
-            self.Q_in[li] = append_orthogonal_basis(self.Q_in[li], Vtx[:r_take].T, k_cap=self.cfg.k_in_cap)
-            self.Q_out[li] = append_orthogonal_basis(self.Q_out[li], Vtg[:r_take].T, k_cap=self.cfg.k_out_cap)
+            # Update cumulative skill subspaces ONLY for accepted (non-rolled-back) skills!
+            a_s, g_s = self._capture_act_grad(train_texts)
+            for li in self.targets:
+                _, _, Vtx = torch.linalg.svd(a_s[li], full_matrices=False)
+                _, _, Vtg = torch.linalg.svd(g_s[li], full_matrices=False)
+                self.skill_cov_out[li].append((g_s[li].T @ g_s[li]) / max(g_s[li].shape[0], 1))
+                r_take = min(self.cfg.k_skill_rank, Vtg.shape[0], Vtx.shape[0])
+                self.Q_in[li] = append_orthogonal_basis(self.Q_in[li], Vtx[:r_take].T, k_cap=self.cfg.k_in_cap)
+                self.Q_out[li] = append_orthogonal_basis(self.Q_out[li], Vtg[:r_take].T, k_cap=self.cfg.k_out_cap)
 
         step_num = len(self.skill_log) + 1
         rec = {
@@ -202,7 +203,7 @@ class CortexContinualTrainer:
         self.skill_log.append(rec)
         self.gov.pulse(step=step_num, total_steps=max(step_num, self.cfg.sleep_every), stage="teach_skill", kernel_ms=30.0)
 
-        if self.cfg.sleep_every > 0 and step_num % self.cfg.sleep_every == 0:
+        if self.cfg.sleep_every > 0 and step_num % self.cfg.sleep_every == 0 and len(self.anchor_bank) > 0:
             rec["sleep_event"] = self.run_spectral_sleep(tag=f"sleep_after_{step_num}")
         return rec
 

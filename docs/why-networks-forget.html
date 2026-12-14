@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why Networks Forget — Universal N_crit=1.5B Scale Law, Pure-SSM Mamba Sleep &amp; 7.61B 0-Hook Circuit Compiler | CORTEX v29.0.0</title>
-  <meta name="description" content="Why Networks Forget (CORTEX v29.0.0): Universal N_crit=1.5B Polarity Scale Law (8 Models/5 Families r=+0.977), Pure-SSM Mamba-130M 24-Skill Spectral Sleep 100% PASS (0 Attn), Live A-GEM Uphill Leak Proof, Adam Hadamard Retraction Fix (22.3x leak drop), and Live 7.61B 0-Hook Circuit Compiler (100% PASS, 0.012b KL)." />
-  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v29.0.0)" />
+  <title>Why Networks Forget — Operation Boundary, Causal Audit, Scale Law &amp; 7.61B Circuit Compiler | CORTEX v30.0.0</title>
+  <meta name="description" content="Why Networks Forget (CORTEX v30.0.0): 7.61B Exact Autograd Tangent (r=+0.9086, 97.9% / 0 FA + honest SwiGLU smoothness HOLD), +9.3% GSM8K@4 Prompt-Centered Verifier, Complete 5-Crack Causal Audit Hardening, Pure-SSM Mamba-130M 24-Skill Sleep 100% PASS, and Step-1 35B Blind Crucible Lock." />
+  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v30.0.0)" />
   <meta property="og:description" content="Extreme spectral concentration, 211x subspace collisions, and Asymmetric/Dual-Lock Bilateral K-FAC audited on 32 zero-overlap unseen held-out probes across Qwen2 &amp; Llama." />
   <meta property="og:image" content="assets/CORTEX_Why_Networks_Forget_FrontPage.png" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
@@ -17,7 +17,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v29.0.0</span>
+        <span class="brand-tag">v30.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -48,6 +48,7 @@
       <a href="#v22audit">5.8 v22.0 MLP Pivot &amp; Curvature</a>
       <a href="#v25frontiers">5.9 v23–v25 6-Frontier Proof</a>
       <a href="#v29stack">5.10 v26–v29 Scale Law &amp; Compiler</a>
+      <a href="#v30boundary">5.11 v30.0 Operation Boundary &amp; Audit</a>
       <a href="#scaling">6. 0.5B &rarr; 35B Scale &amp; Cliffs</a>
       <a href="#boundaries">7. Honest Boundaries</a>
       <a href="#repro">8. CPU Audit &amp; Receipts</a>
@@ -58,7 +59,7 @@
       <div class="doc-eyebrow">
         <span>University Research Paper &amp; Web Edition</span>
         <span>&middot;</span>
-        <span>CORTEX v29.0.0</span>
+        <span>CORTEX v30.0.0</span>
         <span>&middot;</span>
         <span>December 14, 2026</span>
         <span>&middot;</span>
@@ -346,6 +347,14 @@
       <div class="figure-box">
         <img src="assets/v29_compiler_and_trainer_7b.svg" alt="CORTEX v29.0: Live 7.61B Predictive Circuit Compiler PASS and Continual Trainer Engine" style="width:100%;border-radius:8px;" />
         <div class="fig-caption"><strong>Figure 4w (<code>v29.0.0</code>).</strong> Left: Live <code>7.61B</code> <code>cortex compile</code> 0-hook passport (<code>68.8% &rarr; 100.0%</code>, <code>OutLeak = 0.00321</code>, <code>KL = 0.01203b</code>, <code>PASS</code>). Right: Live <code>7.61B</code> <code>cortex train</code> 12-skill unseen 2-hop paraphrased continual session (<code>0% &rarr; 41.7%</code>, Early <code>50.0%</code>, <code>KL = 0.1903b</code>).</div>
+      </div>
+
+      <h2 id="v30boundary">5.11 Operation Boundary, Exact Operator Remainder Audit, Prompt-Centered Rollout Verifier &amp; 35B Step-1 Blind Lock (<code>v30.0.0</code>)</h2>
+      <p><strong>1. Live <code>7.61B</code> Exact Autograd Tangent (<code>r = +0.9086</code>, <code>97.9%</code> / <code>0</code> FA) &amp; Honest SwiGLU Smoothness Falsification (<code>v30_trackA_gate_boundary_jacobian.json</code>, SHA-256 <code>1be41d32</code>, honest <code>HOLD</code>):</strong> Tracing all <code>151,552</code> downstream SwiGLU gates (<code>L20..L27</code>) on <code>Qwen2.5-7B-Instruct</code> across <code>N = 96</code> held-out prompts under a <code>22%</code> residual-norm perturbation (<code>||v||<sub>2</sub> = 18.71</code>), the machine-exact autograd intact-cell directional Jacobian achieves <strong><code>r(Tangent &Delta;Margin, Actual &Delta;Margin) = +0.9086</code> (<code>p<sub>holm</sub> = 0.0003</code>)</strong>, calling <strong><code>94/96</code> (<code>97.9%</code>)</strong> decisions blind with <code>5/7</code> flip hits and <strong><code>0</code> False Alarms (<code>100.0%</code> precision, <code>F1 = 0.833</code>)</strong>. Pre-steer boundary proximity predicts downstream SwiGLU sign-flips tightly (<code>r = +0.9067, p<sub>holm</sub> = 0.0003</code>), yet SwiGLU zero-crossings do <em>not</em> explain nonlinear Jacobian jumps (<code>r = +0.1937, p<sub>holm</sub> = 0.114</code>, automated <code>HOLD</code>) because <code>SiLU</code> is <code>C<sup>&infin;</sup></code>-smooth through zero&mdash;independently matching an external <code>0/512</code> local-tangent replacement audit and motivating exact operator remainder decomposition (<code>m<sub>actual</sub> &minus; m<sub>predicted</sub> = &Sigma;<sub>i</sub> &nabla;<sub>y<sub>i</sub></sub> m<sup>T</sup> r<sub>i</sub></code>, closure <code>&lt; 10<sup>&minus;6</sup></code>) in <code>cortex_lab/causal_audit.py</code>.</p>
+      <p><strong>2. Prompt-Centered Rollout Verifier (<code>+9.3%</code> <code>GSM8K@4</code> Lift, <code>0</code> Math/Code Trained) &amp; 5-Crack Independent Causal Audit Hardening (<code>v30_trackB_prompt_centered_rollout.json</code>, SHA-256 <code>a794b6f8</code>, <code>PARTIAL_PASS</code>; <code>colin_step1_frozen_vectors.json</code>, SHA-256 <code>27a64e3f</code>):</strong> On free-form <code>GSM8K-32</code> + executed <code>HumanEval-32</code> (<code>Qwen2.5-1.5B</code>, <code>0</code> math/code trained), prompt-centered Best-of-4 reranking (<code>z<sub>t</sub> &minus; z<sub>prompt</sub></code>) lifted <code>GSM8K@4</code> from <strong><code>21.9% &rarr; 31.2%</code> (<code>+9.3%</code>, beating both <code>LP@4</code> and <code>UncenVer@4</code> by <code>+42.5%</code> relative)</strong> and pooled reranking <code>+6.2%</code> over uncentered (<code>45.3%</code> vs. <code>39.1%</code>), while honestly recording greedy <code>&tau;<sub>rel</sub> = 6.531</code> overshoot (<code>0%</code> fire). Simultaneously, CORTEX closed all 5 findings from an independent causal audit: (i) rollback replay isolation in <code>cortex_lab/trainer.py</code> so rejected skills cannot re-enter Sleep; (ii) exact full multi-token candidate scoring (eliminating <code>22/24</code> multi-token truncation and <code>KAPPA/KELVIN</code> prefix collisions); (iii) exact <code>16 No / 16 Yes</code> <code>PREFIX_BALANCED_ANTISYCO_32</code> (replacing legacy <code>ANTI_SYCO_TEST_32</code>&rsquo;s <code>29/32</code> prefix skew); (iv) transparent disclosure that legacy <code>unconstrained_sgd</code> arms in <code>v26/v28</code> scripts used <code>torch.optim.Adam</code>; and (v) relabeling the 5-layer progress chart explicitly as a self-tracked internal engineering rubric. For cross-machine blind validation, Step-1 frozen verbal and strictly orthogonal matched-norm Haar null GGUF v3 vectors on bit-verified <code>ggml-org/Qwen3.6-35B-A3B-Q4_K_M.gguf</code> (<code>f4ffe03c...</code>) were SHA-256-sealed pre-prompt-drop on <code>kupitzc/open-research-checks#1</code>.</p>
+      <div class="figure-box">
+        <img src="assets/v30_gate_boundary_and_bifurcation.svg" alt="CORTEX v30.0: 7.61B Exact Autograd Tangent, SwiGLU Smoothness Finding, and Prompt-Centered Rollout Verifier" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4x (<code>v30.0.0</code>).</strong> Left: Live <code>7.61B</code> exact autograd tangent vs. actual steering shift (<code>r = +0.9086</code>, <code>94/96 = 97.9%</code>, <code>0</code> FA) and honest <code>SiLU</code> smoothness finding (<code>r = +0.1937</code>). Right: Prompt-centered <code>z<sub>t</sub> &minus; z<sub>prompt</sub></code> Best-of-4 <code>GSM8K</code> lift (<code>+9.3%</code>, <code>0</code> math trained) and honest greedy <code>&tau;<sub>rel</sub></code> calibration diagnostic.</div>
       </div>
 
       <h2 id="scaling">6. Monotonic Scaling (<code>0.5B &rarr; 7.61B</code>) &amp; Global Nonlinear Cliffs</h2>

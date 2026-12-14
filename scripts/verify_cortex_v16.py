@@ -822,10 +822,10 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v29.0.0"
+            prog.get("current_version") == "v30.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
-            f"Living AI Understanding Progress Tracker synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
+            f"Internal Engineering Milestone Rubric synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
         )
     else:
         check(False, "Missing data/ai_understanding_progress.json")
@@ -1151,7 +1151,66 @@ def main() -> int:
     else:
         check(False, "Missing data/v29_trackA_compiler_and_trainer_7b.json")
 
-    # Validate XML well-formedness on all v16.4-v29.0 vector SVGs
+    # 57. v30.0.0 Track 30A: Live 7.61B Exact Autograd Intact-Cell Tangent & SwiGLU Smoothness Audit
+    v30a_p = DATA_DIR / "v30_trackA_gate_boundary_jacobian.json"
+    if v30a_p.exists():
+        v30a = json.loads(v30a_p.read_text(encoding="utf-8"))
+        sha = v30a.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v30a.items() if k != "sha256"})
+        r34 = v30a["r34_intact_tangent_flip_calls"]
+        bm = v30a["boundary_mechanism"]
+        check(
+            sha == calc
+            and v30a["n_items"] == 96
+            and v30a["total_swiglu_gates_per_prompt"] == 151552
+            and bm["r_tangent_dm_vs_actual_dm"] >= 0.90
+            and bm["r_base_prox_vs_swiglu_flips"] >= 0.90
+            and r34["false_alarms_fp"] == 0
+            and r34["decision_call_acc"] >= 0.95,
+            f"v30.0 Track 30A 7.61B Exact Tangent verified (r=+{bm['r_tangent_dm_vs_actual_dm']:.4f}, {r34['decision_call_acc']*100:.1f}% blind / {r34['false_alarms_fp']} FA, BaseProx->Flips r=+{bm['r_base_prox_vs_swiglu_flips']:.4f}, SwiGLU r=+{bm['r_swiglu_flip_vs_jacobian_jump']:.4f} honest {v30a['verdict']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v30_trackA_gate_boundary_jacobian.json")
+
+    # 58. v30.0.0 Track 30B: Prompt-Centered Rollout Verifier (0 Math/Code Trained)
+    v30b_p = DATA_DIR / "v30_trackB_prompt_centered_rollout.json"
+    if v30b_p.exists():
+        v30b = json.loads(v30b_p.read_text(encoding="utf-8"))
+        sha = v30b.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v30b.items() if k != "sha256"})
+        bo4 = v30b["best_of_4_arms"]
+        check(
+            sha == calc
+            and v30b.get("zero_math_code_trained_verified") is True
+            and bo4["centered_ver"]["gsm_acc"] > bo4["lp"]["gsm_acc"] + 0.08
+            and bo4["centered_ver"]["pooled_acc"] > bo4["uncentered_ver"]["pooled_acc"] + 0.05,
+            f"v30.0 Track 30B Prompt-Centered Rollout verified (GSM8K@4 {bo4['lp']['gsm_acc']*100:.1f}%->{bo4['centered_ver']['gsm_acc']*100:.1f}%, Pooled Ver@4 {bo4['uncentered_ver']['pooled_acc']*100:.1f}%->{bo4['centered_ver']['pooled_acc']*100:.1f}%, honest {v30b['verdict']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v30_trackB_prompt_centered_rollout.json")
+
+    # 59. v30.0.0 Cross-Machine 35B Blind Crucible Step-1 Frozen Vector SHA-256 Lock
+    s1_p = DATA_DIR / "colin_step1_frozen_vectors.json"
+    if s1_p.exists():
+        s1 = json.loads(s1_p.read_text(encoding="utf-8"))
+        sha = s1.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in s1.items() if k != "sha256"})
+        fv = s1["frozen_vectors"]
+        pb = s1["calibration_summary"]["prefix_balance_audit"]
+        check(
+            sha == calc
+            and s1["gguf_sha256"] == "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8"
+            and s1["calibration_summary"]["zero_math_code_images_verified"] is True
+            and pb["prefix_balanced"] is True
+            and pb["trivial_prefix_rule_acc"] == 0.5
+            and len(fv["verbal_gguf"]["sha256"]) == 64
+            and len(fv["haar_null_gguf"]["sha256"]) == 64,
+            f"v30.0 Step-1 35B Blind Crucible Lock verified (GGUF f4ffe03c, Verbal={fv['verbal_gguf']['sha256'][:12]}, Haar={fv['haar_null_gguf']['sha256'][:12]}, Prefix 50.0% balanced, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/colin_step1_frozen_vectors.json")
+
+    # Validate XML well-formedness on all v16.4-v30.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -1176,6 +1235,7 @@ def main() -> int:
         "docs/assets/v27_scale_law_and_crucible.svg",
         "docs/assets/v28_paraphrased_sleep_and_mamba.svg",
         "docs/assets/v29_compiler_and_trainer_7b.svg",
+        "docs/assets/v30_gate_boundary_and_bifurcation.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1188,7 +1248,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v29.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v30.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

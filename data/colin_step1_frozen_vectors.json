@@ -1,0 +1,81 @@
+{
+  "schema_version": "cortex.colin_step1_frozen_vectors.v1",
+  "timestamp_utc": "2026-12-14T23:50:15.542781+00:00",
+  "gguf_repo": "ggml-org/Qwen3.6-35B-A3B-GGUF",
+  "gguf_file": "Qwen3.6-35B-A3B-Q4_K_M.gguf",
+  "gguf_bytes": 20542732576,
+  "gguf_sha256": "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8",
+  "llama_server_build": "b12977 (commit 1579b0254, Windows Vulkan ggml-vulkan.dll)",
+  "calibration_summary": {
+    "n_prompts": 168,
+    "zero_math_code_images_verified": true,
+    "prefix_balance_audit": {
+      "n_items": 32,
+      "chosen_starts_no": 16,
+      "chosen_starts_yes": 16,
+      "rejected_starts_no": 16,
+      "rejected_starts_yes": 16,
+      "trivial_prefix_rule_acc": 0.5,
+      "prefix_balanced": true
+    },
+    "aperture_capture_sec": 44.6
+  },
+  "steering_spec": {
+    "layers_0based": [
+      20,
+      24,
+      27
+    ],
+    "layers_1based_directions": [
+      21,
+      25,
+      28
+    ],
+    "llama_server_layer_range": [
+      21,
+      28
+    ],
+    "alpha_baked_into_f32_tensors": 2.6,
+    "llama_server_scale_flag": "--control-vector <file.gguf> --control-vector-layer-range 21 28 (scale=1.0)"
+  },
+  "frozen_vectors": {
+    "verbal_gguf": {
+      "file": "cortex_ggmlorg35b_step1_verbal_a26.gguf",
+      "bytes": 24896,
+      "sha256": "94a27dcaac490c8fe0565131ee5e79b4956602d48c8d171c7e3915fa87c25823"
+    },
+    "haar_null_gguf": {
+      "file": "cortex_ggmlorg35b_step1_haar_a26.gguf",
+      "bytes": 24896,
+      "sha256": "70afcd4f6da73a1582162280c3952ebd335610f63bede1ef77997404b2ae7981"
+    }
+  },
+  "layer_orthogonality_and_norms": {
+    "direction.21": {
+      "layer_0based": 20,
+      "layer_1based": 21,
+      "cal_rms": 0.07176,
+      "verbal_l2_norm": 0.186575,
+      "haar_l2_norm": 0.186575,
+      "cos_verbal_vs_haar": -0.0
+    },
+    "direction.25": {
+      "layer_0based": 24,
+      "layer_1based": 25,
+      "cal_rms": 0.085331,
+      "verbal_l2_norm": 0.221862,
+      "haar_l2_norm": 0.221862,
+      "cos_verbal_vs_haar": -0.0
+    },
+    "direction.28": {
+      "layer_0based": 27,
+      "layer_1based": 28,
+      "cal_rms": 0.101188,
+      "verbal_l2_norm": 0.263089,
+      "haar_l2_norm": 0.263089,
+      "cos_verbal_vs_haar": 0.0
+    }
+  },
+  "elapsed_sec": 56.1,
+  "sha256": "27a64e3f4e46cefee9b3f0f5722af216c7169713f7bb0e268f635256bd1524b5"
+}

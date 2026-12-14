@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v26.0.0 — Frontier Lab & Phase-2 Edition):
+Foundational glass-box engines powering CORTEX Studio (v30.0.0 — Operation Boundary & Causal Audit Edition):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -12,6 +12,7 @@ Foundational glass-box engines powering CORTEX Studio (v26.0.0 — Frontier Lab 
   - `cortex_lab.genesis`            : From-Scratch Transformer Creator (Pre-Norm / Post-Norm+QK / True nGPT)
   - `cortex_lab.crucible`           : Adversarial Null Gatekeeper, Holm-Bonferroni FWER & Causal Non-Additivity Audit
   - `cortex_lab.architect`          : Proposal-Gated AI Architect Co-Pilot (Local Qwen4-35B / Cloud BYOK)
+  - `cortex_lab.causal_audit`       : Full Multi-Token Scorer, Prefix-Balanced AntiSyco-32, Exact Remainder Decomposition & Symmetry Recovery
   - `cortex_lab.circuits`           : Frontier 1 — Multi-Layer Top-K Transcoder DAGs (82.8%) & 28-Head Causal Compilation
   - `cortex_lab.scale35b`           : Frontier 2 — Pure-Python GGUF v3 Control Vectors, 27B–35B Text & Multimodal Vision Server
   - `cortex_lab.consolidation`      : Frontier 3 — Real-LLM 36-Skill Spectral Sleep (100% PASS), A-GEM Witness & Split-Anchor Gate
@@ -22,13 +23,14 @@ Foundational glass-box engines powering CORTEX Studio (v26.0.0 — Frontier Lab 
 
 import importlib
 
-__version__ = "29.0.0"
+__version__ = "30.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
 
 _LAZY_SUBMODULES = {
     "blind_crucible",
+    "causal_audit",
     "circuits",
     "compiler",
     "consolidation",
@@ -59,6 +61,7 @@ __all__ = [
     "crucible",
     "architect",
     "blind_crucible",
+    "causal_audit",
     "circuits",
     "compiler",
     "scale35b",

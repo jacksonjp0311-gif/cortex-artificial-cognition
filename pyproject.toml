@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "29.0.0"
-description = "CORTEX v29.0.0 — Open Glass-Box AI Compiler (`cortex compile`), Continual Training Engine (`cortex train`), Blind Crucible (`cortex crucible`) & Frontier Lab Studio: Live 7.61B 0-Hook Circuit Compiler PASS (68.8%->100%, 0.012b KL, 0.0032 leak via Post-Step Retraction), Pure-SSM Mamba-130M 24-Skill Spectral Sleep 100% PASS (0 Attn), Universal N_crit=1.5B Polarity Scale Law (8 Models/5 Families r=+0.977), Real-LLM 36-Skill Sleep 100% PASS, 35B Quad-Domain Vision & PulseFlow Homeostasis."
+version = "30.0.0"
+description = "CORTEX v30.0.0 — Operation Boundary & Causal Audit Edition: Live 7.61B Exact Autograd Intact-Cell Jacobian (r=+0.9086, 97.9% blind flip calls, 0 FA + honest SwiGLU smoothness falsification), Prompt-Centered Rollout Verifier (+9.3% free-form GSM8K@4 with 0 math trained), Complete Causal Audit Hardening (Full Multi-Token Scorer, Prefix-Balanced AntiSyco-32, Exact Operator Remainder Decomposition, Trainer Rollback Isolation), and SHA-256 Sealed Cross-Machine 35B Blind Crucible Step-1 Lock."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

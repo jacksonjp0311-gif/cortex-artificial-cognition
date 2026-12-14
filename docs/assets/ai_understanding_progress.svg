@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 620" width="1160" height="620" role="img" aria-label="CORTEX Map of Current AI Understanding (v29.0.0)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 620" width="1160" height="620" role="img" aria-label="CORTEX Map of Current AI Understanding (v30.0.0)">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#f8fafc"/>
@@ -11,12 +11,12 @@
   <rect x="0" y="0" width="1160" height="620" rx="16" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
   <rect x="0" y="0" width="1160" height="72" rx="16" fill="#0f172a"/>
   <rect x="0" y="56" width="1160" height="16" fill="#0f172a"/>
-  <text x="28" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">Map of Current AI Understanding — CORTEX Progress Tracker</text>
-  <text x="28" y="54" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#94a3b8">Audited release v29.0.0 · Every percentage jump tied to SHA-256 receipts, null controls &amp; honest HOLD boundaries (0.5B → 35B MoE)</text>
+  <text x="28" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">CORTEX Internal Engineering Milestone Rubric (Self-Tracked)</text>
+  <text x="28" y="54" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#94a3b8">Release v30.0.0 · Self-tracked project rubric tied to SHA-256 receipts, null controls &amp; honest HOLD boundaries (0.13B → 35B MoE)</text>
   <rect x="916" y="16" width="218" height="40" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <text x="930" y="32" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">COMPOSITE INDEX (5 LAYERS)</text>
-  <text x="930" y="49" font-family="JetBrains Mono, Consolas, monospace" font-size="15" font-weight="800" fill="#38bdf8">90.8%</text>
-  <text x="998" y="49" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#34d399">(+0.8% in v29.0.0)</text>
+  <text x="930" y="32" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">INTERNAL RUBRIC (5 LAYERS)</text>
+  <text x="930" y="49" font-family="JetBrains Mono, Consolas, monospace" font-size="15" font-weight="800" fill="#38bdf8">91.2%</text>
+  <text x="998" y="49" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#34d399">(+0.4% in v30.0.0)</text>
   <rect x="26" y="90" width="744" height="92" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>
   <text x="42" y="112" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">1. Representation Geometry</text>
   <rect x="438" y="98" width="188" height="20" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
@@ -40,35 +40,35 @@
   <rect x="26" y="296" width="744" height="92" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>
   <text x="42" y="318" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">3. Circuits &amp; Routing</text>
   <rect x="438" y="304" width="188" height="20" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
-  <text x="532" y="317.5" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#047857">Live 7.61B 0-Hook Circuit Compiler 100% PASS</text>
-  <text x="754" y="318" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="800" fill="#0f172a">92% <tspan fill="#059669" font-size="11.5" font-weight="700">(+2%)</tspan></text>
+  <text x="532" y="317.5" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#047857">7.61B Exact Tangent (r=+0.909, 0 FA) + Remainder Audit</text>
+  <text x="754" y="318" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="800" fill="#0f172a">93% <tspan fill="#059669" font-size="11.5" font-weight="700">(+1%)</tspan></text>
   <rect x="42" y="330" width="712" height="13" rx="6.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
-  <rect x="42" y="330" width="655.0" height="13" rx="6.5" fill="#7c3aed"/>
-  <line x1="682.8" y1="328" x2="682.8" y2="345" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"/>
-  <text x="42" y="361" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">Holds:</tspan> v29 Track 29A executed PredictiveCircuitCompiler (cortex compile) end-to-end live on Qwen2.5-7B-Instruct…</text>
-  <text x="42" y="377" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#64748b"><tspan font-weight="700" fill="#b45309">Open Seam:</tspan> Full-depth 28-80L multi-step algorithmic circuit synthesis and blind flip compilers on 70B+ dense/MoE…</text>
+  <rect x="42" y="330" width="662.2" height="13" rx="6.5" fill="#7c3aed"/>
+  <line x1="697.0" y1="328" x2="697.0" y2="345" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"/>
+  <text x="42" y="361" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">Holds:</tspan> v30 Track 30A measured machine-exact autograd intact-cell directional Jacobians across 151,552 real SwiGLU…</text>
+  <text x="42" y="377" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#64748b"><tspan font-weight="700" fill="#b45309">Open Seam:</tspan> Coupled Attention o_proj + MLP down_proj circuit compilation, operator-level attribution across…</text>
   <rect x="26" y="399" width="744" height="92" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>
   <text x="42" y="421" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">4. Training &amp; Architecture Dynamics</text>
   <rect x="438" y="407" width="188" height="20" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
   <text x="532" y="420.5" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#047857">N_crit=1.5B Law (r=+0.977) + Adam Leak Fix</text>
-  <text x="754" y="421" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="800" fill="#0f172a">88% <tspan fill="#059669" font-size="11.5" font-weight="700">(+1%)</tspan></text>
+  <text x="754" y="421" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="800" fill="#0f172a">88% <tspan fill="#059669" font-size="11.5" font-weight="700">(+0%)</tspan></text>
   <rect x="42" y="433" width="712" height="13" rx="6.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
   <rect x="42" y="433" width="626.6" height="13" rx="6.5" fill="#d97706"/>
-  <line x1="661.4" y1="431" x2="661.4" y2="448" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"/>
+  <line x1="668.6" y1="431" x2="668.6" y2="448" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"/>
   <text x="42" y="464" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">Holds:</tspan> v27 Track 27C established the universal N_crit ~ 1.5B polarity phase-flip scaling law across 8 pretrained…</text>
   <text x="42" y="480" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#64748b"><tspan font-weight="700" fill="#b45309">Open Seam:</tspan> Analytical first-principles PDE predicting N_crit ~ 1.5B from architecture width/depth and training…</text>
   <rect x="26" y="502" width="744" height="92" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>
   <text x="42" y="524" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">5. Reasoning &amp; Hallucination Control</text>
   <rect x="438" y="510" width="188" height="20" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
-  <text x="532" y="523.5" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#047857">7.61B 0-Hook 100% + 10x Chance 2-Hop Continual</text>
-  <text x="754" y="524" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="800" fill="#0f172a">82% <tspan fill="#059669" font-size="11.5" font-weight="700">(+1%)</tspan></text>
+  <text x="532" y="523.5" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#047857">+9.3% GSM8K@4 Centered Verifier + 35B Step-1 Blind Lock</text>
+  <text x="754" y="524" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="800" fill="#0f172a">83% <tspan fill="#059669" font-size="11.5" font-weight="700">(+1%)</tspan></text>
   <rect x="42" y="536" width="712" height="13" rx="6.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
-  <rect x="42" y="536" width="583.8" height="13" rx="6.5" fill="#0891b2"/>
-  <line x1="618.7" y1="534" x2="618.7" y2="551" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"/>
-  <text x="42" y="567" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">Holds:</tspan> v29 Track 29A compiled a 0-hook 7.61B patch hitting 100.0% (32/32) held-out AntiSyco at 0.012b KL, while…</text>
-  <text x="42" y="583" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#64748b"><tspan font-weight="700" fill="#b45309">Open Seam:</tspan> Prompt-centered adaptive steering on free-form rollouts, multi-hop continual plasticity &gt;75%, and…</text>
+  <rect x="42" y="536" width="591.0" height="13" rx="6.5" fill="#0891b2"/>
+  <line x1="625.8" y1="534" x2="625.8" y2="551" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"/>
+  <text x="42" y="567" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">Holds:</tspan> v30 Track 30B evaluated prompt-centered gating &amp; reranking (z_t - z_prompt) on free-form GSM8K-32 +…</text>
+  <text x="42" y="583" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#64748b"><tspan font-weight="700" fill="#b45309">Open Seam:</tspan> Calibrating greedy prompt-centered drift thresholds on single-trace distributions, closing the…</text>
   <rect x="788" y="90" width="346" height="282" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>
-  <text x="804" y="114" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Version Trajectory (v16.5 → v29.0.0)</text>
+  <text x="804" y="114" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Version Trajectory (v16.5 → v30.0.0)</text>
   <text x="804" y="130" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#64748b">Empirical progress across all 5 understanding layers</text>
   <line x1="830" y1="326.0" x2="1116" y2="326.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
   <text x="824" y="329.5" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#64748b">20%</text>
@@ -81,82 +81,88 @@
   <line x1="830" y1="146.0" x2="1116" y2="146.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
   <text x="824" y="149.5" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#64748b">100%</text>
   <text x="830.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v16.5</text>
-  <text x="856.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v17</text>
-  <text x="882.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v18</text>
-  <text x="908.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v19</text>
-  <text x="934.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v20</text>
-  <text x="960.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v21</text>
-  <text x="986.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v22</text>
-  <text x="1012.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v25</text>
-  <text x="1038.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v26</text>
-  <text x="1064.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v27</text>
-  <text x="1090.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v28</text>
-  <text x="1116.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v29</text>
-  <polyline fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="830.0,218.0 856.0,204.5 882.0,195.5 908.0,191.0 934.0,179.8 960.0,170.8 986.0,168.5 1012.0,159.5 1038.0,157.2 1064.0,157.2 1090.0,157.2 1116.0,157.2"/>
+  <text x="853.8" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v17</text>
+  <text x="877.7" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v18</text>
+  <text x="901.5" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v19</text>
+  <text x="925.3" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v20</text>
+  <text x="949.2" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v21</text>
+  <text x="973.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v22</text>
+  <text x="996.8" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v25</text>
+  <text x="1020.7" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v26</text>
+  <text x="1044.5" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v27</text>
+  <text x="1068.3" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v28</text>
+  <text x="1092.2" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v29</text>
+  <text x="1116.0" y="342" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">v30</text>
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="830.0,218.0 853.8,204.5 877.7,195.5 901.5,191.0 925.3,179.8 949.2,170.8 973.0,168.5 996.8,159.5 1020.7,157.2 1044.5,157.2 1068.3,157.2 1092.2,157.2 1116.0,157.2"/>
   <circle cx="830.0" cy="218.0" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="856.0" cy="204.5" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="882.0" cy="195.5" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="908.0" cy="191.0" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="934.0" cy="179.8" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="960.0" cy="170.8" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="986.0" cy="168.5" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="1012.0" cy="159.5" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="1038.0" cy="157.2" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="1064.0" cy="157.2" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="1090.0" cy="157.2" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="853.8" cy="204.5" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="877.7" cy="195.5" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="901.5" cy="191.0" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="925.3" cy="179.8" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="949.2" cy="170.8" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="973.0" cy="168.5" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="996.8" cy="159.5" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="1020.7" cy="157.2" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="1044.5" cy="157.2" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="1068.3" cy="157.2" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="1092.2" cy="157.2" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
   <circle cx="1116.0" cy="157.2" r="3.2" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-  <polyline fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="830.0,224.8 856.0,211.2 882.0,200.0 908.0,186.5 934.0,175.2 960.0,170.8 986.0,166.2 1012.0,159.5 1038.0,155.0 1064.0,155.0 1090.0,152.8 1116.0,152.8"/>
+  <polyline fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="830.0,224.8 853.8,211.2 877.7,200.0 901.5,186.5 925.3,175.2 949.2,170.8 973.0,166.2 996.8,159.5 1020.7,155.0 1044.5,155.0 1068.3,152.8 1092.2,152.8 1116.0,152.8"/>
   <circle cx="830.0" cy="224.8" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <circle cx="856.0" cy="211.2" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <circle cx="882.0" cy="200.0" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <circle cx="908.0" cy="186.5" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <circle cx="934.0" cy="175.2" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <circle cx="960.0" cy="170.8" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <circle cx="986.0" cy="166.2" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <circle cx="1012.0" cy="159.5" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <circle cx="1038.0" cy="155.0" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <circle cx="1064.0" cy="155.0" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <circle cx="1090.0" cy="152.8" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <circle cx="853.8" cy="211.2" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <circle cx="877.7" cy="200.0" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <circle cx="901.5" cy="186.5" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <circle cx="925.3" cy="175.2" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <circle cx="949.2" cy="170.8" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <circle cx="973.0" cy="166.2" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <circle cx="996.8" cy="159.5" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <circle cx="1020.7" cy="155.0" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <circle cx="1044.5" cy="155.0" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <circle cx="1068.3" cy="152.8" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <circle cx="1092.2" cy="152.8" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
   <circle cx="1116.0" cy="152.8" r="3.2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <polyline fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="830.0,281.0 856.0,263.0 882.0,247.2 908.0,236.0 934.0,227.0 960.0,206.8 986.0,193.2 1012.0,177.5 1038.0,168.5 1064.0,168.5 1090.0,168.5 1116.0,164.0"/>
+  <polyline fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="830.0,281.0 853.8,263.0 877.7,247.2 901.5,236.0 925.3,227.0 949.2,206.8 973.0,193.2 996.8,177.5 1020.7,168.5 1044.5,168.5 1068.3,168.5 1092.2,164.0 1116.0,161.8"/>
   <circle cx="830.0" cy="281.0" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <circle cx="856.0" cy="263.0" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <circle cx="882.0" cy="247.2" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <circle cx="908.0" cy="236.0" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <circle cx="934.0" cy="227.0" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <circle cx="960.0" cy="206.8" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <circle cx="986.0" cy="193.2" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <circle cx="1012.0" cy="177.5" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <circle cx="1038.0" cy="168.5" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <circle cx="1064.0" cy="168.5" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <circle cx="1090.0" cy="168.5" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <circle cx="1116.0" cy="164.0" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <polyline fill="none" stroke="#d97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="830.0,292.2 856.0,278.8 882.0,265.2 908.0,256.2 934.0,245.0 960.0,227.0 986.0,222.5 1012.0,193.2 1038.0,186.5 1064.0,175.2 1090.0,175.2 1116.0,173.0"/>
+  <circle cx="853.8" cy="263.0" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="877.7" cy="247.2" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="901.5" cy="236.0" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="925.3" cy="227.0" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="949.2" cy="206.8" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="973.0" cy="193.2" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="996.8" cy="177.5" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="1020.7" cy="168.5" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="1044.5" cy="168.5" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="1068.3" cy="168.5" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="1092.2" cy="164.0" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="1116.0" cy="161.8" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <polyline fill="none" stroke="#d97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="830.0,292.2 853.8,278.8 877.7,265.2 901.5,256.2 925.3,245.0 949.2,227.0 973.0,222.5 996.8,193.2 1020.7,186.5 1044.5,175.2 1068.3,175.2 1092.2,173.0 1116.0,173.0"/>
   <circle cx="830.0" cy="292.2" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-  <circle cx="856.0" cy="278.8" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-  <circle cx="882.0" cy="265.2" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-  <circle cx="908.0" cy="256.2" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-  <circle cx="934.0" cy="245.0" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-  <circle cx="960.0" cy="227.0" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-  <circle cx="986.0" cy="222.5" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-  <circle cx="1012.0" cy="193.2" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-  <circle cx="1038.0" cy="186.5" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-  <circle cx="1064.0" cy="175.2" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-  <circle cx="1090.0" cy="175.2" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="853.8" cy="278.8" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="877.7" cy="265.2" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="901.5" cy="256.2" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="925.3" cy="245.0" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="949.2" cy="227.0" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="973.0" cy="222.5" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="996.8" cy="193.2" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="1020.7" cy="186.5" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="1044.5" cy="175.2" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="1068.3" cy="175.2" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="1092.2" cy="173.0" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
   <circle cx="1116.0" cy="173.0" r="3.2" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-  <polyline fill="none" stroke="#0891b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="830.0,308.0 856.0,296.8 882.0,285.5 908.0,274.2 934.0,265.2 960.0,251.8 986.0,245.0 1012.0,200.0 1038.0,191.0 1064.0,188.8 1090.0,188.8 1116.0,186.5"/>
+  <polyline fill="none" stroke="#0891b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="830.0,308.0 853.8,296.8 877.7,285.5 901.5,274.2 925.3,265.2 949.2,251.8 973.0,245.0 996.8,200.0 1020.7,191.0 1044.5,188.8 1068.3,188.8 1092.2,186.5 1116.0,184.2"/>
   <circle cx="830.0" cy="308.0" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-  <circle cx="856.0" cy="296.8" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-  <circle cx="882.0" cy="285.5" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-  <circle cx="908.0" cy="274.2" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-  <circle cx="934.0" cy="265.2" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-  <circle cx="960.0" cy="251.8" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-  <circle cx="986.0" cy="245.0" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-  <circle cx="1012.0" cy="200.0" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-  <circle cx="1038.0" cy="191.0" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-  <circle cx="1064.0" cy="188.8" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-  <circle cx="1090.0" cy="188.8" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-  <circle cx="1116.0" cy="186.5" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="853.8" cy="296.8" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="877.7" cy="285.5" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="901.5" cy="274.2" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="925.3" cy="265.2" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="949.2" cy="251.8" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="973.0" cy="245.0" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="996.8" cy="200.0" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="1020.7" cy="191.0" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="1044.5" cy="188.8" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="1068.3" cy="188.8" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="1092.2" cy="186.5" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="1116.0" cy="184.2" r="3.2" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
   <rect x="802" y="351" width="8" height="8" rx="2" fill="#2563eb"/>
   <text x="813" y="358" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">L1 Geom</text>
   <rect x="868" y="351" width="8" height="8" rx="2" fill="#059669"/>
