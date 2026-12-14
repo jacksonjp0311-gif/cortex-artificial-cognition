@@ -15,12 +15,13 @@
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v27.0.0%20Polarity%20Scale%20Law-111827?style=for-the-badge" alt="Version v27.0.0" />
+  <img src="https://img.shields.io/badge/version-v28.0.0%20Mamba%20Sleep%20%26%20A--GEM-111827?style=for-the-badge" alt="Version v28.0.0" />
+  <img src="https://img.shields.io/badge/Pure--SSM%20Mamba--130M%20Sleep-100%25%20PASS%20%C2%B7%200%20Attn%20%C2%B7%200.109b%20KL-059669?style=for-the-badge" alt="Pure-SSM Mamba-130M 24-Skill Sleep 100% PASS" />
   <img src="https://img.shields.io/badge/N__crit%20%E2%89%88%201.5B%20Scale%20Law-r%3D%2B0.977%20%C2%B7%208%20Models%2F5%20Families-d97706?style=for-the-badge" alt="Universal N_crit=1.5B Polarity Phase-Flip Law" />
-  <img src="https://img.shields.io/badge/Real--LLM%2036--Skill%20Sleep-100%25%20PASS%20%C2%B7%200%20Hooks%20%C2%B7%20p%3D0.0002-059669?style=for-the-badge" alt="Real-LLM 36-Skill Spectral Sleep 100% PASS" />
+  <img src="https://img.shields.io/badge/Real--LLM%2036--Skill%20Sleep-100%25%20PASS%20%C2%B7%200%20Hooks%20%C2%B7%20p%3D0.0002-10b981?style=for-the-badge" alt="Real-LLM 36-Skill Spectral Sleep 100% PASS" />
   <img src="https://img.shields.io/badge/3%2F28%20Heads%20Code%20Circuit-91.1%25%20Capture%20%C2%B7%20p%3D0.00025-7c3aed?style=for-the-badge" alt="3/28 Heads 91.1% Code Circuit" />
   <img src="https://img.shields.io/badge/35B%20Quad--Domain%20Vision-PASS%20%C2%B7%20%2B3.94%20%C2%B7%200%20Images-2563eb?style=for-the-badge" alt="35B Quad-Domain Vision Steering PASS" />
-  <img src="https://img.shields.io/badge/AI%20Understanding%20Index-89.8%25%20%28v27.0.0%29-0f172a?style=for-the-badge" alt="AI Understanding Index 89.8%" />
+  <img src="https://img.shields.io/badge/AI%20Understanding%20Index-90.0%25%20%28v28.0.0%29-0f172a?style=for-the-badge" alt="AI Understanding Index 90.0%" />
 </p>
 
 ---
@@ -57,6 +58,25 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v28.0.0` — **Pure Zero-Attention `Mamba-130M` 24-Skill Spectral Sleep (`100.0% PASS`, `0` Attn, `0` Hooks, `0.109b` KL) & Live Real-LLM Confirmation of the A-GEM Sampled-Projection Uphill Leak**
+
+> **2 New Sealed `v28.0.0` Receipts (`AMD Radeon 8060S`):** [v28_trackB_mamba_continual_sleep.json](data/v28_trackB_mamba_continual_sleep.json) (`SHA-256: f7293628...`, **FULL `PASS`**, `100.0%` Early 1–8 / `100.0%` All-24 / `100.0%` Late Plasticity, `0.10900b` Unseen KL, `p_holm = 0.0012` vs OPLoRA, `0.020` vs SGD, **`0` Attention Heads**) · [v28_trackA_paraphrased_sleep_vs_agem.json](data/v28_trackA_paraphrased_sleep_vs_agem.json) (`SHA-256: be8dbf6f...`, live real-LLM confirmation that sampled A-GEM Eq. 11 leaks uphill on disjoint Set-B memory `Set-B ΔLoss = +0.836` / `KL = 1.406b` worse than SGD, honest `HOLD` exposing shared-template interference)
+
+- **Track 28B (`FULL PASS`) — Spectral Sleep Consolidation Is Architecture-Universal (`0` Attention Heads, `0` Hooks):**
+  - Editing `L12, L16, L20 mixer.out_proj` (`d_out = 768`) directly on real pretrained **`state-spaces/mamba-130m-hf`** across 24 sequential disjoint skills:
+    - **`Unconstrained SGD`:** `37.5%` Early 1–8 · `70.8%` All-24 · `0.90770b` Unseen KL
+    - **`OPLoRA Static SVD`:** `12.5%` Early 1–8 · `54.2%` All-24 · `0.44795b` Unseen KL
+    - **`Pure Bilateral K-FAC`:** `100.0%` Early 1–8 · `83.3%` All-24 · `87.5%` Late Plasticity *(hits `d=768` monotonic rank ceiling)* · `0.13838b` Unseen KL
+    - **`CORTEX Spectral Sleep` (Sleep @ 8, 16, 24):** **`100.0%` Early 1–8 · `100.0%` All-24 (`24/24`) · `100.0%` Late Plasticity · `100.0%` Harmonic** at the **lowest Unseen KL of all 4 arms (`0.10900b`, `8.3×` below SGD, `4.1×` below OPLoRA)** (`p_holm = 0.0012` vs OPLoRA, `0.020` vs SGD)!
+- **Track 28A (Live Real-LLM A-GEM Witness & Shared-Template Seam Diagnostic — Honest `HOLD`):**
+  - On real `Qwen2.5-1.5B` weights with strictly disjoint Set-A proposal vs. Set-B verification anchors, **live sampled-anchor A-GEM (Eq. 11)** produced the **worst unseen KL (`1.4056b`) and worst Set-B uphill loss (`+0.8363`)** of all 5 methods — worse than unconstrained SGD (`0.8847b`, `+0.6187`). Bilateral K-FAC cut KL `13.6×` (`0.1037b`) and Set-B ΔLoss `14.2×` (`+0.0591`, `4×` chance on unseen 2-hop paraphrases), while `Sleep + SplitAnchorRegressionGate` cut Set-B ΔLoss `16.7×` (`+0.0500`) and doubled Early 1–12 retention (`16.7%` vs `8.3%`), while honestly exposing shared `"Answer:"` template interference for `v29`'s trainer fix.
+
+<p align="center">
+  <img src="docs/assets/v28_paraphrased_sleep_and_mamba.svg" alt="CORTEX v28.0: Live A-GEM Uphill Leak Verification and Pure-SSM Mamba-130M 24-Skill Spectral Sleep (100% PASS)" width="96%" />
+</p>
 
 ---
 

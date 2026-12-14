@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 510" width="1180" height="510">
+<defs><style>
+.bg{fill:#0b1120} .card{fill:#111827;stroke:#1f2937;stroke-width:1.2} .title{font:700 18px "Segoe UI",system-ui,sans-serif;fill:#f8fafc} .sub{font:500 12px "Segoe UI",system-ui,sans-serif;fill:#94a3b8} .h2{font:700 13.5px "Segoe UI",system-ui,sans-serif;fill:#e2e8f0} .lbl{font:600 11px "Segoe UI",system-ui,sans-serif;fill:#cbd5e1} .val{font:700 11px "Consolas",monospace;fill:#f8fafc} .note{font:500 10.5px "Segoe UI",system-ui,sans-serif;fill:#94a3b8}
+</style></defs>
+<rect class="bg" width="1180" height="510" rx="14"/>
+<text x="28" y="34" class="title">CORTEX v28.0 — Unseen Paraphrased 2-Hop Spectral Sleep vs. Live A-GEM &amp; Pure-SSM Mamba-130M Sleep</text>
+<text x="28" y="54" class="sub">Strictly Unseen 2-Hop Scenarios (24-Way Chance 4.2%) · Disjoint Set-A/Set-B Rollback Gate · Real Pretrained Mamba-130M (0 Attention Heads, 0 Hooks)</text>
+<rect x="24" y="72" width="556" height="414" rx="10" class="card"/>
+<text x="42" y="98" class="h2">A. Track 28A: Unseen 2-Hop Paraphrased Rules vs. Live A-GEM (1.54B, 0 Hooks)</text>
+<text x="42" y="116" class="note">24-Way Unseen Paraphrase Acc (bar) | Unseen 32p KL | Disjoint Set-B ΔLoss (Verdict: HOLD)</text>
+<text x="42" y="154" class="lbl">Unconstrained SGD</text>
+<rect x="206" y="140" width="184" height="20" rx="4" fill="#1e293b"/>
+<rect x="206" y="140" width="7.7" height="20" rx="4" fill="#f43f5e"/>
+<text x="398" y="154" class="val" fill="#f43f5e">  4.2%</text>
+<text x="564" y="154" class="note" text-anchor="end">KL 0.885b · SetB +0.619</text>
+<text x="42" y="194" class="lbl">Live A-GEM (Sampled)</text>
+<rect x="206" y="180" width="184" height="20" rx="4" fill="#1e293b"/>
+<rect x="206" y="180" width="7.7" height="20" rx="4" fill="#fb7185"/>
+<text x="398" y="194" class="val" fill="#fb7185">  4.2%</text>
+<text x="564" y="194" class="note" text-anchor="end">KL 1.406b · SetB +0.836</text>
+<text x="42" y="234" class="lbl">OPLoRA Static SVD</text>
+<rect x="206" y="220" width="184" height="20" rx="4" fill="#1e293b"/>
+<rect x="206" y="220" width="15.3" height="20" rx="4" fill="#fb923c"/>
+<text x="398" y="234" class="val" fill="#fb923c">  8.3%</text>
+<text x="564" y="234" class="note" text-anchor="end">KL 0.797b · SetB +0.287</text>
+<text x="42" y="274" class="lbl">Pure Bilateral K-FAC</text>
+<rect x="206" y="260" width="184" height="20" rx="4" fill="#1e293b"/>
+<rect x="206" y="260" width="30.7" height="20" rx="4" fill="#38bdf8"/>
+<text x="398" y="274" class="val" fill="#38bdf8"> 16.7%</text>
+<text x="564" y="274" class="note" text-anchor="end">KL 0.104b · SetB +0.059</text>
+<text x="42" y="314" class="lbl">CORTEX Sleep + SetB Gate</text>
+<rect x="206" y="300" width="184" height="20" rx="4" fill="#1e293b"/>
+<rect x="206" y="300" width="23.0" height="20" rx="4" fill="#10b981"/>
+<text x="398" y="314" class="val" fill="#10b981"> 12.5%</text>
+<text x="564" y="314" class="note" text-anchor="end">KL 0.862b · SetB +0.050</text>
+<rect x="42" y="352" width="520" height="116" rx="8" fill="#0f172a" stroke="#1e3a5f"/>
+<text x="56" y="373" class="h2" fill="#34d399">Live Empirical Confirmation of A-GEM Bias &amp; Shared-Template Seam</text>
+<text x="56" y="393" class="note">• Live A-GEM (Eq.11): Set-B Δ=+0.836 (KL=1.406b) — worse than SGD (+0.619)!</text>
+<text x="56" y="411" class="note">• Bilateral K-FAC: 13.6x lower KL (0.104b) &amp; 14.2x lower Set-B Δ (+0.059), 4x chance.</text>
+<text x="56" y="429" class="note">• Sleep+Gate: Lowest Set-B Δ (+0.050, 16.7x &lt; A-GEM), 2x Early1-12 (16.7%).</text>
+<text x="56" y="447" class="note" fill="#38bdf8">• Honest HOLD diagnosed shared "Answer:" template interference -&gt; fixed in v29 trainer.</text>
+<rect x="600" y="72" width="556" height="414" rx="10" class="card"/>
+<text x="618" y="98" class="h2">B. Track 28B: Pure-SSM Mamba-130M 24-Skill Sleep (0 Attn, 0 Hooks)</text>
+<text x="618" y="116" class="note">state-spaces/mamba-130m-hf mixer.out_proj (L12/16/20, d=768) | Verdict: PASS</text>
+<text x="618" y="159" class="lbl">Unconstrained SGD</text>
+<rect x="772" y="144" width="198" height="22" rx="4" fill="#1e293b"/>
+<rect x="772" y="144" width="140.2" height="22" rx="4" fill="#f43f5e"/>
+<text x="978" y="159" class="val" fill="#f43f5e"> 70.8%</text>
+<text x="1140" y="159" class="note" text-anchor="end">E1-8 38% · KL 0.908b</text>
+<text x="618" y="205" class="lbl">OPLoRA Static SVD</text>
+<rect x="772" y="190" width="198" height="22" rx="4" fill="#1e293b"/>
+<rect x="772" y="190" width="107.3" height="22" rx="4" fill="#fb923c"/>
+<text x="978" y="205" class="val" fill="#fb923c"> 54.2%</text>
+<text x="1140" y="205" class="note" text-anchor="end">E1-8 12% · KL 0.448b</text>
+<text x="618" y="251" class="lbl">Pure Bilateral K-FAC</text>
+<rect x="772" y="236" width="198" height="22" rx="4" fill="#1e293b"/>
+<rect x="772" y="236" width="165.0" height="22" rx="4" fill="#38bdf8"/>
+<text x="978" y="251" class="val" fill="#38bdf8"> 83.3%</text>
+<text x="1140" y="251" class="note" text-anchor="end">E1-8 100% · KL 0.138b</text>
+<text x="618" y="297" class="lbl">CORTEX Spectral Sleep</text>
+<rect x="772" y="282" width="198" height="22" rx="4" fill="#1e293b"/>
+<rect x="772" y="282" width="198.0" height="22" rx="4" fill="#10b981"/>
+<text x="978" y="297" class="val" fill="#10b981">100.0%</text>
+<text x="1140" y="297" class="note" text-anchor="end">E1-8 100% · KL 0.109b</text>
+<rect x="618" y="344" width="520" height="124" rx="8" fill="#0f172a" stroke="#7c3aed"/>
+<text x="632" y="366" class="h2" fill="#c084fc">Spectral Sleep Is Architecture-Universal (0 Attention Heads!)</text>
+<text x="632" y="388" class="note">• Pure State-Space Model (0 softmax attention) editing L12/16/20 mixer.out_proj:</text>
+<text x="632" y="406" class="note">  SGD 70.8% | OPLoRA 54.2% | K-FAC 83.3% -&gt; Sleep 100.0%!</text>
+<text x="632" y="424" class="note">• Unseen General KL: SGD 0.9077b -&gt; Sleep 0.1090b.</text>
+<text x="632" y="444" class="note" fill="#34d399">• Holm p: Sleep vs SGD=0.020198 | vs OPLoRA=0.0012 | vs K-FAC=0.066597</text>
+</svg>

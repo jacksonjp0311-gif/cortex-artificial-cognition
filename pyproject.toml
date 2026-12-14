@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "27.0.0"
+version = "28.0.0"
 description = "CORTEX v26.0.0 — Frontier Lab Open Glass-Box AI Engineering Studio: Real-LLM 36-Skill Spectral Sleep Consolidation (100% PASS, 0 hooks, p_holm=0.0002 vs SGD/OPLoRA), Myth-Proof Orthogonal (t_G + t_E_perp) 7/7 Shift Verifier, Real Public Pythia 300B-Token Pretraining Emergence, 56-Head Circuit Compilation, Quad-Domain 35B Steering & Honest Free-Form Boundary Audit, Pure-SSM Mamba-130M Universality, plus NeurIPS NC & A-GEM Split-Anchor CI Guards."
 readme = "README.md"
 license = "MIT"

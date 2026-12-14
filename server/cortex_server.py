@@ -1370,7 +1370,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "27.0.0",
+                    "version": "28.0.0",
                     "edition": "v26.0 Frontier Lab: Real-LLM 36-Skill Spectral Sleep (100% PASS, 0 hooks), Myth-Proof t_G+t_E_perp (7/7 PASS), Pythia 300B Emergence, 56-Head Circuits, 35B Multimodal & Free-Form Boundary, Pure-SSM Mamba-130M (7.55x) & Split-Anchor Guards",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
@@ -1590,7 +1590,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "27.0.0",
+                        "version": "28.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,

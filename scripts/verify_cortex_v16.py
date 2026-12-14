@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v27.0.0"
+            prog.get("current_version") == "v28.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Living AI Understanding Progress Tracker synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1086,7 +1086,49 @@ def main() -> int:
     else:
         check(False, "Missing data/v27_trackC_polarity_scale_ladder.json")
 
-    # Validate XML well-formedness on all v16.4-v27.0 vector SVGs
+    # 54. v28.0.0 Track 28A: Unseen Paraphrased 2-Hop Sleep vs Live Sampled A-GEM (Real-LLM Bias Witness)
+    v28a_p = DATA_DIR / "v28_trackA_paraphrased_sleep_vs_agem.json"
+    if v28a_p.exists():
+        v28a = json.loads(v28a_p.read_text(encoding="utf-8"))
+        sha = v28a.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v28a.items() if k != "sha256"})
+        aa = v28a["arms"]
+        check(
+            sha == calc
+            and v28a.get("strictly_unseen_paraphrased_2hop_eval") is True
+            and v28a.get("strictly_disjoint_setA_vs_setB_anchors") is True
+            and aa["live_agem_sampled"]["setB_loss_delta"] > aa["unconstrained_sgd"]["setB_loss_delta"]
+            and aa["cortex_spectral_sleep_splitgate"]["setB_loss_delta"] < 0.10
+            and aa["pure_bilateral_kfac"]["unseen_kl_32p"] < 0.20,
+            f"v28.0 Track 28A Live A-GEM Uphill Leak & Split-Anchor Gate verified (A-GEM SetB={aa['live_agem_sampled']['setB_loss_delta']:+.3f}/KL={aa['live_agem_sampled']['unseen_kl_32p']:.3f}b vs Sleep+Gate SetB={aa['cortex_spectral_sleep_splitgate']['setB_loss_delta']:+.3f}, honest HOLD, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v28_trackA_paraphrased_sleep_vs_agem.json")
+
+    # 55. v28.0.0 Track 28B: Pure Zero-Attention Mamba-130M 24-Skill Continual Spectral Sleep (100% PASS)
+    v28b_p = DATA_DIR / "v28_trackB_mamba_continual_sleep.json"
+    if v28b_p.exists():
+        v28b = json.loads(v28b_p.read_text(encoding="utf-8"))
+        sha = v28b.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v28b.items() if k != "sha256"})
+        ab = v28b["arms"]
+        hp = v28b["holm_bonferroni_p_values"]
+        check(
+            sha == calc
+            and v28b.get("verdict") == "PASS"
+            and v28b.get("attention_heads") == 0
+            and v28b.get("zero_hooks_verified") is True
+            and ab["cortex_spectral_sleep"]["all_24_acc"] >= 0.95
+            and ab["cortex_spectral_sleep"]["early_1_8_acc"] >= 0.95
+            and ab["cortex_spectral_sleep"]["unseen_kl_32p"] < ab["unconstrained_sgd"]["unseen_kl_32p"]
+            and hp["sleep_vs_oplora_all24"] < 0.01
+            and hp["sleep_vs_sgd_all24"] < 0.05,
+            f"v28.0 Track 28B Pure-SSM Mamba-130M 24-Skill Spectral Sleep PASS (0 Attn, Sleep={ab['cortex_spectral_sleep']['all_24_acc']*100:.1f}% vs KFAC {ab['pure_bilateral_kfac']['all_24_acc']*100:.1f}%/OPLoRA {ab['oplora_static_svd']['all_24_acc']*100:.1f}%, KL={ab['cortex_spectral_sleep']['unseen_kl_32p']}b, p_holm={hp['sleep_vs_oplora_all24']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v28_trackB_mamba_continual_sleep.json")
+
+    # Validate XML well-formedness on all v16.4-v28.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -1109,6 +1151,7 @@ def main() -> int:
         "docs/assets/v26_freeform35b_and_sleep36.svg",
         "docs/assets/v26_pythia_heads_and_vision.svg",
         "docs/assets/v27_scale_law_and_crucible.svg",
+        "docs/assets/v28_paraphrased_sleep_and_mamba.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1121,7 +1164,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v27.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v28.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

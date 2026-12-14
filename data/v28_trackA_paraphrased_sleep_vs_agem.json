@@ -1,0 +1,92 @@
+{
+  "schema_version": "cortex.v28_trackA_paraphrased_sleep_vs_agem.v28.0.0",
+  "timestamp_utc": "2026-12-14T15:45:16.479077+00:00",
+  "compute_device": "cuda:0",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "n_skills": 24,
+  "strictly_unseen_paraphrased_2hop_eval": true,
+  "strictly_disjoint_setA_vs_setB_anchors": true,
+  "base_setB_loss": 2.35089,
+  "total_runtime_sec": 1175.3,
+  "arms": {
+    "unconstrained_sgd": {
+      "elapsed_sec": 120.1,
+      "hooks": 0,
+      "early_1_12_paraphrase_acc": 0.0,
+      "all_24_paraphrase_acc": 0.0417,
+      "all_24_mean_prob": 0.0423,
+      "late_13_24_plast": 0.9167,
+      "harmonic_ret_plast": 0.0797,
+      "unseen_kl_32p": 0.8847,
+      "setB_loss_delta": 0.61873,
+      "setB_uphill_step_count": 9,
+      "split_gate_rollbacks": 0
+    },
+    "live_agem_sampled": {
+      "elapsed_sec": 144.3,
+      "hooks": 0,
+      "early_1_12_paraphrase_acc": 0.0,
+      "all_24_paraphrase_acc": 0.0417,
+      "all_24_mean_prob": 0.0447,
+      "late_13_24_plast": 0.8333,
+      "harmonic_ret_plast": 0.0794,
+      "unseen_kl_32p": 1.40556,
+      "setB_loss_delta": 0.83634,
+      "setB_uphill_step_count": 10,
+      "split_gate_rollbacks": 0
+    },
+    "oplora_static_svd": {
+      "elapsed_sec": 210.2,
+      "hooks": 0,
+      "early_1_12_paraphrase_acc": 0.0,
+      "all_24_paraphrase_acc": 0.0833,
+      "all_24_mean_prob": 0.0095,
+      "late_13_24_plast": 0.9167,
+      "harmonic_ret_plast": 0.1528,
+      "unseen_kl_32p": 0.79715,
+      "setB_loss_delta": 0.28697,
+      "setB_uphill_step_count": 18,
+      "split_gate_rollbacks": 0
+    },
+    "pure_bilateral_kfac": {
+      "elapsed_sec": 315.6,
+      "hooks": 0,
+      "early_1_12_paraphrase_acc": 0.0833,
+      "all_24_paraphrase_acc": 0.1667,
+      "all_24_mean_prob": 0.0392,
+      "late_13_24_plast": 0.75,
+      "harmonic_ret_plast": 0.2727,
+      "unseen_kl_32p": 0.10369,
+      "setB_loss_delta": 0.0591,
+      "setB_uphill_step_count": 16,
+      "split_gate_rollbacks": 0
+    },
+    "cortex_spectral_sleep_splitgate": {
+      "elapsed_sec": 348.5,
+      "hooks": 0,
+      "early_1_12_paraphrase_acc": 0.1667,
+      "all_24_paraphrase_acc": 0.125,
+      "all_24_mean_prob": 0.0145,
+      "late_13_24_plast": 0.0833,
+      "harmonic_ret_plast": 0.1,
+      "unseen_kl_32p": 0.86175,
+      "setB_loss_delta": 0.04996,
+      "setB_uphill_step_count": 14,
+      "split_gate_rollbacks": 0
+    }
+  },
+  "raw_p_values": {
+    "sleep_vs_sgd_all24": 0.312284,
+    "sleep_vs_agem_all24": 0.312284,
+    "sleep_vs_oplora_all24": 0.498075,
+    "sleep_vs_kfac_all24": 1.0
+  },
+  "holm_bonferroni_p_values": {
+    "sleep_vs_sgd_all24": 1.0,
+    "sleep_vs_agem_all24": 1.0,
+    "sleep_vs_oplora_all24": 1.0,
+    "sleep_vs_kfac_all24": 1.0
+  },
+  "verdict": "HOLD",
+  "sha256": "be8dbf6f348ed5400c2f44629982a5c6bb053e6f08e421e4411a52c0ea72e60e"
+}

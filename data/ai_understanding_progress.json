@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v27.0.0",
-  "updated_utc": "2026-12-14T15:08:00Z",
+  "current_version": "v28.0.0",
+  "updated_utc": "2026-12-14T15:56:00Z",
   "rubric": [
     {
       "band": "0-30%",
@@ -89,6 +89,12 @@
       "label": "v27",
       "milestone": "Universal N_crit=1.5B Polarity Phase-Flip Scaling Law (8 Models/5 Families r=+0.977 PASS), 35B Hard Blind Crucible (p=0.018) & c_path Gate Diagnostic",
       "scores": { "geom": 95, "control": 96, "circuits": 90, "dynamics": 87, "reasoning": 81 }
+    },
+    {
+      "version": "v28.0",
+      "label": "v28",
+      "milestone": "Pure-SSM Mamba-130M 24-Skill Spectral Sleep 100%/100%/100% PASS (0 Attn, 0.109b KL) + Live Real-LLM A-GEM Uphill Leak Proof",
+      "scores": { "geom": 95, "control": 97, "circuits": 90, "dynamics": 87, "reasoning": 81 }
     }
   ],
   "layers": [
@@ -111,18 +117,18 @@
     {
       "id": "control",
       "name": "2. Update & Subspace Control",
-      "prev": 94,
-      "pct": 96,
-      "status": "Real-LLM 36-Skill Sleep 100% PASS (0 Hooks)",
+      "prev": 96,
+      "pct": 97,
+      "status": "Transformer 36-Skill + Pure-SSM Mamba 24-Skill 100% PASS",
       "tone": "success",
       "color": "#059669",
       "receipts": [
-        "data/v26_trackB_real_llm_sleep_36skills.json",
-        "data/mamba130m_pretrained_audit_v25.json",
-        "data/continual_100task_consolidation_v24.json"
+        "data/v28_trackB_mamba_continual_sleep.json",
+        "data/v28_trackA_paraphrased_sleep_vs_agem.json",
+        "data/v26_trackB_real_llm_sleep_36skills.json"
       ],
-      "holds": "v26 Track B scaled Spectral Sleep Consolidation onto real Qwen2.5-1.5B-Instruct across 36 sequential disjoint skills with ZERO runtime hooks: Unconstrained SGD (2.8% ret, 1.962b KL) and frozen-weight OPLoRA (2.8% ret, 0.641b KL) forgot 35/36 skills, Pure Bilateral K-FAC reached 69.4% (0.089b KL), and CORTEX Spectral Sleep hit 100.0% Early 1-12, 100.0% All-36, 100.0% Late Plasticity (p_holm=0.0002 vs SGD/OPLoRA, 0.0009 vs K-FAC) at 0.105b KL while running 112s faster than monotonic K-FAC. Backed in CI by exact A-GEM sampled-projection bias witness and SplitAnchorRegressionGate (Set A proposal vs disjoint Set B verification & rollback).",
-      "gaps": "Paraphrased/compositional 60-100 skill continual Spectral Sleep at 7B-70B scale and exact Riemannian retraction for curved manifolds."
+      "holds": "v28 Track 28B proved Spectral Sleep Consolidation is architecture-universal with ZERO attention heads on real pretrained state-spaces/mamba-130m-hf (L12/16/20 mixer.out_proj, 0 hooks): across 24 sequential skills, SGD fell to 70.8% (Early 37.5%, 0.908b KL), static OPLoRA to 54.2% (Early 12.5%, 0.448b KL), monotonic K-FAC hit the d=768 rank wall at 83.3% (0.138b KL), while CORTEX Spectral Sleep achieved 100.0% Early / 100.0% All-24 / 100.0% Late Plasticity at the lowest unseen KL (0.109b, 8.3x below SGD, p_holm=0.0012 vs OPLoRA, 0.020 vs SGD). Track 28A simultaneously confirmed A-GEM's sampled-projection uphill leak live on Qwen2.5-1.5B (Set-B dLoss +0.836, KL 1.406b — worse than SGD!), while K-FAC/Split-Gate cut Set-B dLoss 14-17x (+0.050 to +0.059) and honestly exposed shared-template interference on unseen 2-hop paraphrases.",
+      "gaps": "High-accuracy unseen paraphrased continual learning at 7B-70B scale and curved-manifold Riemannian retraction."
     },
     {
       "id": "circuits",

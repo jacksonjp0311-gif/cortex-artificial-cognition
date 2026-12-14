@@ -1,0 +1,68 @@
+{
+  "schema_version": "cortex.v28_trackB_mamba_continual_sleep.v28.0.0",
+  "timestamp_utc": "2026-12-14T15:55:09.833752+00:00",
+  "compute_device": "cuda:0",
+  "model_id": "state-spaces/mamba-130m-hf",
+  "attention_heads": 0,
+  "zero_hooks_verified": true,
+  "n_skills": 24,
+  "total_runtime_sec": 487.2,
+  "arms": {
+    "unconstrained_sgd": {
+      "elapsed_sec": 82.3,
+      "hooks": 0,
+      "attention_heads": 0,
+      "early_1_8_acc": 0.375,
+      "all_24_acc": 0.7083,
+      "all_24_mean_prob": 0.6717,
+      "late_17_24_plast": 1.0,
+      "harmonic_ret_plast": 0.8293,
+      "unseen_kl_32p": 0.9077
+    },
+    "oplora_static_svd": {
+      "elapsed_sec": 90.2,
+      "hooks": 0,
+      "attention_heads": 0,
+      "early_1_8_acc": 0.125,
+      "all_24_acc": 0.5417,
+      "all_24_mean_prob": 0.4211,
+      "late_17_24_plast": 1.0,
+      "harmonic_ret_plast": 0.7027,
+      "unseen_kl_32p": 0.44795
+    },
+    "pure_bilateral_kfac": {
+      "elapsed_sec": 131.4,
+      "hooks": 0,
+      "attention_heads": 0,
+      "early_1_8_acc": 1.0,
+      "all_24_acc": 0.8333,
+      "all_24_mean_prob": 0.5195,
+      "late_17_24_plast": 0.875,
+      "harmonic_ret_plast": 0.8537,
+      "unseen_kl_32p": 0.13838
+    },
+    "cortex_spectral_sleep": {
+      "elapsed_sec": 146.8,
+      "hooks": 0,
+      "attention_heads": 0,
+      "early_1_8_acc": 1.0,
+      "all_24_acc": 1.0,
+      "all_24_mean_prob": 0.9805,
+      "late_17_24_plast": 1.0,
+      "harmonic_ret_plast": 1.0,
+      "unseen_kl_32p": 0.109
+    }
+  },
+  "raw_p_values": {
+    "sleep_vs_sgd_all24": 0.010099,
+    "sleep_vs_oplora_all24": 0.0004,
+    "sleep_vs_kfac_all24": 0.066597
+  },
+  "holm_bonferroni_p_values": {
+    "sleep_vs_sgd_all24": 0.020198,
+    "sleep_vs_oplora_all24": 0.0012,
+    "sleep_vs_kfac_all24": 0.066597
+  },
+  "verdict": "PASS",
+  "sha256": "f7293628797b0b3f0698e15b76b07d6cf5160ccd4e0f43e84c3efc26b40a1973"
+}
