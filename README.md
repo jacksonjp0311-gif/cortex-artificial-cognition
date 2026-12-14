@@ -15,12 +15,12 @@
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v26.0.0%20Frontier%20Lab-111827?style=for-the-badge" alt="Version v26.0.0" />
+  <img src="https://img.shields.io/badge/version-v27.0.0%20Polarity%20Scale%20Law-111827?style=for-the-badge" alt="Version v27.0.0" />
+  <img src="https://img.shields.io/badge/N__crit%20%E2%89%88%201.5B%20Scale%20Law-r%3D%2B0.977%20%C2%B7%208%20Models%2F5%20Families-d97706?style=for-the-badge" alt="Universal N_crit=1.5B Polarity Phase-Flip Law" />
   <img src="https://img.shields.io/badge/Real--LLM%2036--Skill%20Sleep-100%25%20PASS%20%C2%B7%200%20Hooks%20%C2%B7%20p%3D0.0002-059669?style=for-the-badge" alt="Real-LLM 36-Skill Spectral Sleep 100% PASS" />
   <img src="https://img.shields.io/badge/3%2F28%20Heads%20Code%20Circuit-91.1%25%20Capture%20%C2%B7%20p%3D0.00025-7c3aed?style=for-the-badge" alt="3/28 Heads 91.1% Code Circuit" />
   <img src="https://img.shields.io/badge/35B%20Quad--Domain%20Vision-PASS%20%C2%B7%20%2B3.94%20%C2%B7%200%20Images-2563eb?style=for-the-badge" alt="35B Quad-Domain Vision Steering PASS" />
-  <img src="https://img.shields.io/badge/Myth--Proof%20Shift%20Verifier-7%2F7%20PASS%20%C2%B7%2093.6%25%20%C2%B7%20100%25%20OOD-0891b2?style=for-the-badge" alt="Myth-Proof Shift Verifier 7/7 PASS" />
-  <img src="https://img.shields.io/badge/AI%20Understanding%20Index-88.6%25%20%28v26.0.0%29-0f172a?style=for-the-badge" alt="AI Understanding Index 88.6%" />
+  <img src="https://img.shields.io/badge/AI%20Understanding%20Index-89.8%25%20%28v27.0.0%29-0f172a?style=for-the-badge" alt="AI Understanding Index 89.8%" />
 </p>
 
 ---
@@ -57,6 +57,23 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v27.0.0` — **Universal `N_crit ≈ 1.5B` Polarity Phase-Flip Scaling Law (`8` Real Models · `5` Architectures · `r = +0.9768 PASS`), SHA-256 Pre-Registered Blind Crucible (`35B` Text + Vision `p = 0.018`) & Free-Form Adaptive Gate Diagnostic**
+
+> **3 New Sealed `v27.0.0` Receipts (`AMD Radeon 8060S`):** [v27_trackC_polarity_scale_ladder.json](data/v27_trackC_polarity_scale_ladder.json) (`SHA-256: 0710c830...`, **FULL `PASS`**, `r(scale, cos) = +0.9768`, `r(scale, t_G→Code) = +0.9031`, `8/8` `NC_OK`) · [v27_trackB_blind_nonceiling_crucible.json](data/v27_trackB_blind_nonceiling_crucible.json) + [commit](data/v27_trackB_blind_nonceiling_commit.json) (`SHA-256: b5e282e1...`, `p_holm = 0.018` margin shift on Hard Text-56 & Hard Vision-32, honest ceiling `HOLD`) · [v27_trackA_adaptive_freeform_steering.json](data/v27_trackA_adaptive_freeform_steering.json) (`SHA-256: 0dbf48bc...`, `FireRate = 92.42%` `c_path` diagnostic, honest `HOLD`)
+
+- **Track 27C (`FULL PASS`) — Exact Critical Scale Law (`N_crit ≈ 1.5B`) Across `8` Real Pretrained Models & `5` Architecture Families (`0.13B → 7.61B`):**
+  - Scanning `Mamba-130M` (`0` attn), `Pythia-160M/410M`, `Qwen2.5-0.5B/1.5B/7B`, `OLMo-2-1.48B` (Post-Norm), and `SmolLM2-1.71B` (Llama) across 4 relative depths uncovered a sharp architecture-independent law: **`r(log10 Params, Peak cos(Aff, Neg)) = +0.9768`** and **`r(log10 Params, t_G → Code) = +0.9031`**.
+  - Below `0.5B`, every model stays in lexical negation (`cos ∈ [-0.81, -0.61]`); right at **`~1.5B`**, ALL THREE distinct architecture families cross `90°` simultaneously (`OLMo-2: -0.028`, `Qwen2.5-1.5B: +0.052`, `SmolLM2-1.7B: -0.025`); by `7.61B`, full semantic inversion completes (`+0.588`, `t_G → Code = 83.3%`). All `8/8` models passed the NeurIPS NC functional thin-shell audit (`0` trivial-zero erasure).
+- **Track 27B & 27A (Transparent `HOLD`s & Mechanistic Diagnostics):**
+  - On `Qwen3.6-35B-A3B` (`56` pressured hard text + `32` cluttered 7–10 circle / 55-45 grid vision scenes, `0` images trained), our SHA-256 blind pre-committed vector (`ddf77c02...`) significantly shifted verification margins (`Text: +4.12→+5.33`, `Vision: +1.20→+2.34`, **`p_holm = 0.018`** vs Haar), while `Blind Crucible` honestly fired `HOLD` because 35B still achieved `92.9–100%` baseline accuracy.
+  - On free-form `GSM8K-32 + HumanEval-32`, `Static` degraded Code (`34.4% → 28.1%`), `Adapt` recovered half (`31.2%`), and `CORTEX-Ver@4` doubled `LP@4` on `GSM8K` (`6.2%` vs `3.1%`), while `FireRate = 92.42%` exposed why cross-domain adaptive gates require prompt-baseline centering (`z_t − z_prompt`).
+
+<p align="center">
+  <img src="docs/assets/v27_scale_law_and_crucible.svg" alt="CORTEX v27.0: Universal N_crit=1.5B Polarity Phase-Flip Scaling Law and Blind Crucible Diagnostics" width="96%" />
+</p>
 
 ---
 

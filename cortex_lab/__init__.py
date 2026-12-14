@@ -22,7 +22,7 @@ Foundational glass-box engines powering CORTEX Studio (v26.0.0 — Frontier Lab 
 
 import importlib
 
-__version__ = "26.0.0"
+__version__ = "27.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
@@ -30,11 +30,13 @@ from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pu
 _LAZY_SUBMODULES = {
     "blind_crucible",
     "circuits",
+    "compiler",
     "consolidation",
     "pretrain_telemetry",
     "scale35b",
     "shift_audit",
     "ssm",
+    "trainer",
 }
 
 
@@ -58,9 +60,11 @@ __all__ = [
     "architect",
     "blind_crucible",
     "circuits",
+    "compiler",
     "scale35b",
     "consolidation",
     "pretrain_telemetry",
     "shift_audit",
     "ssm",
+    "trainer",
 ]

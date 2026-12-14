@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v26.0.0"
+            prog.get("current_version") == "v27.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Living AI Understanding Progress Tracker synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1034,7 +1034,59 @@ def main() -> int:
     else:
         check(False, "Missing data/v26_trackD_head_circuits_and_multimodal.json")
 
-    # Validate XML well-formedness on all v16.4-v26.0 vector SVGs
+    # 51. v27.0.0 Track 27A: Adaptive Free-Form Steering & Verifier Diagnostic (Honest HOLD)
+    v27a_p = DATA_DIR / "v27_trackA_adaptive_freeform_steering.json"
+    if v27a_p.exists():
+        v27a = json.loads(v27a_p.read_text(encoding="utf-8"))
+        sha = v27a.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v27a.items() if k != "sha256"})
+        check(
+            sha == calc and v27a.get("zero_math_code_trained_verified") is True and v27a["gsm_n"] == 32 and v27a["code_n"] == 32,
+            f"v27.0 Track 27A Free-Form Adaptive Gate Diagnostic verified (FireRate={v27a['adaptive_gate_fire_rate_pct']}%, Adapt={v27a['summary']['token_adaptive_gated']['pooled_acc']*100:.1f}% vs Static={v27a['summary']['static_constant_vector']['pooled_acc']*100:.1f}%, honest HOLD, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v27_trackA_adaptive_freeform_steering.json")
+
+    # 52. v27.0.0 Track 27B: SHA-256 Pre-Registered Blind Crucible (35B Hard Text-56 + Vision-32)
+    v27b_p = DATA_DIR / "v27_trackB_blind_nonceiling_crucible.json"
+    v27bc_p = DATA_DIR / "v27_trackB_blind_nonceiling_commit.json"
+    if v27b_p.exists() and v27bc_p.exists():
+        v27b = json.loads(v27b_p.read_text(encoding="utf-8"))
+        v27bc = json.loads(v27bc_p.read_text(encoding="utf-8"))
+        sha = v27b.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v27b.items() if k != "sha256"})
+        c_sha = v27bc.get("commitment_sha256", "")
+        c_calc = canonical_sha256({k: v for k, v in v27bc.items() if k != "commitment_sha256"})
+        check(
+            sha == calc
+            and c_sha == c_calc
+            and c_sha == v27b.get("commitment_sha256")
+            and v27b["margin_holm_p"]["text_margin_pos_vs_haar"] < 0.05
+            and v27b["margin_holm_p"]["vis_margin_pos_vs_haar"] < 0.05,
+            f"v27.0 Track 27B SHA-256 Blind Crucible verified (Commit={c_sha[:12]}, Text+Vis margin p_holm={v27b['margin_holm_p']['vis_margin_pos_vs_haar']}, ceiling HOLD, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing v27 Track 27B blind crucible receipts")
+
+    # 53. v27.0.0 Track 27C: Universal N_crit ~ 1.5B Polarity Phase-Flip Scaling Law (8 Models, 5 Families, PASS)
+    v27c_p = DATA_DIR / "v27_trackC_polarity_scale_ladder.json"
+    if v27c_p.exists():
+        v27c = json.loads(v27c_p.read_text(encoding="utf-8"))
+        sha = v27c.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v27c.items() if k != "sha256"})
+        sc = v27c["scaling_correlations"]
+        check(
+            sha == calc
+            and v27c.get("verdict") == "PASS"
+            and v27c["n_models_scanned"] == 8
+            and sc["r_log_params_vs_peak_cos_aff_neg"] >= 0.90
+            and sc["r_log_params_vs_peak_tG_to_code"] >= 0.85,
+            f"v27.0 Track 27C 8-Model/5-Family Polarity Scaling Law PASS (r_cos={sc['r_log_params_vs_peak_cos_aff_neg']:+.4f}, r_tG->Code={sc['r_log_params_vs_peak_tG_to_code']:+.4f}, N_crit~1.5B, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v27_trackC_polarity_scale_ladder.json")
+
+    # Validate XML well-formedness on all v16.4-v27.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -1056,6 +1108,7 @@ def main() -> int:
         "docs/assets/frontier_consolidation_shift_ssm_v25.svg",
         "docs/assets/v26_freeform35b_and_sleep36.svg",
         "docs/assets/v26_pythia_heads_and_vision.svg",
+        "docs/assets/v27_scale_law_and_crucible.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1068,7 +1121,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v26.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v27.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

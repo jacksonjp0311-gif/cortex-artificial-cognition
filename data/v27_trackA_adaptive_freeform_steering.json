@@ -1,0 +1,79 @@
+{
+  "schema_version": "cortex.v27_trackA_adaptive_freeform_steering.v27.0.0",
+  "timestamp_utc": "2026-12-14T14:55:27.928694+00:00",
+  "compute_device": "cuda:0",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "zero_math_code_trained_verified": true,
+  "gsm_n": 32,
+  "code_n": 32,
+  "alpha": 1.4,
+  "adaptive_gate_tau_l19": 2.3999,
+  "adaptive_gate_fire_rate_pct": 92.42,
+  "total_runtime_sec": 1747.9,
+  "summary": {
+    "greedy_base": {
+      "gsm8k_acc": 0.0,
+      "gsm8k_hits": 0,
+      "humaneval_acc": 0.3438,
+      "humaneval_hits": 11,
+      "pooled_acc": 0.1719,
+      "pooled_hits": 11
+    },
+    "static_constant_vector": {
+      "gsm8k_acc": 0.0,
+      "gsm8k_hits": 0,
+      "humaneval_acc": 0.2812,
+      "humaneval_hits": 9,
+      "pooled_acc": 0.1406,
+      "pooled_hits": 9
+    },
+    "token_adaptive_gated": {
+      "gsm8k_acc": 0.0312,
+      "gsm8k_hits": 1,
+      "humaneval_acc": 0.3125,
+      "humaneval_hits": 10,
+      "pooled_acc": 0.1719,
+      "pooled_hits": 11
+    },
+    "logprob_best_of_4": {
+      "gsm8k_acc": 0.0312,
+      "gsm8k_hits": 1,
+      "humaneval_acc": 0.2812,
+      "humaneval_hits": 9,
+      "pooled_acc": 0.1562,
+      "pooled_hits": 10
+    },
+    "cortex_verifier_best_of_4": {
+      "gsm8k_acc": 0.0625,
+      "gsm8k_hits": 2,
+      "humaneval_acc": 0.25,
+      "humaneval_hits": 8,
+      "pooled_acc": 0.1562,
+      "pooled_hits": 10
+    },
+    "oracle_at_4": {
+      "gsm8k_acc": 0.1562,
+      "gsm8k_hits": 5,
+      "humaneval_acc": 0.5,
+      "humaneval_hits": 16,
+      "pooled_acc": 0.3281,
+      "pooled_hits": 21
+    }
+  },
+  "raw_p_values": {
+    "verifier4_vs_base": 1.0,
+    "verifier4_vs_static": 0.500825,
+    "verifier4_vs_lp4": 1.0,
+    "adaptive_vs_static": 0.247688,
+    "adaptive_vs_base": 1.0
+  },
+  "holm_bonferroni_p_values": {
+    "verifier4_vs_base": 1.0,
+    "verifier4_vs_static": 1.0,
+    "verifier4_vs_lp4": 1.0,
+    "adaptive_vs_static": 1.0,
+    "adaptive_vs_base": 1.0
+  },
+  "verdict": "HOLD",
+  "sha256": "0dbf48bc45b1043cbc1f1432b09fdefd0c04ba7455bd5a121b5781530dd54371"
+}

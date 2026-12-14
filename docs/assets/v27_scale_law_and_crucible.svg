@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 510" width="1180" height="510">
+<defs><style>
+.bg{fill:#0b1120} .card{fill:#111827;stroke:#1f2937;stroke-width:1.2} .title{font:700 18px "Segoe UI",system-ui,sans-serif;fill:#f8fafc} .sub{font:500 12px "Segoe UI",system-ui,sans-serif;fill:#94a3b8} .h2{font:700 13.5px "Segoe UI",system-ui,sans-serif;fill:#e2e8f0} .lbl{font:600 11px "Segoe UI",system-ui,sans-serif;fill:#cbd5e1} .val{font:700 11px "Consolas",monospace;fill:#f8fafc} .note{font:500 10.5px "Segoe UI",system-ui,sans-serif;fill:#94a3b8}
+</style></defs>
+<rect class="bg" width="1180" height="510" rx="14"/>
+<text x="28" y="34" class="title">CORTEX v27.0 — Universal N_crit ≈ 1.5B Polarity Phase-Flip Law (r = +0.977) &amp; Blind Crucible Diagnostics</text>
+<text x="28" y="54" class="sub">8 Real Pretrained Models across 5 Architecture Families (0.13B–7.61B, PASS) · SHA-256 Blind Crucible (35B) &amp; Free-Form Adaptive Gate (Honest HOLDs)</text>
+<rect x="24" y="72" width="586" height="414" rx="10" class="card"/>
+<text x="42" y="98" class="h2">A. Track 27C: Polarity Phase-Flip Scaling Law (8 Models · 5 Architectures · PASS)</text>
+<text x="42" y="116" class="note">r(log10 Params, Peak cos(Aff,Neg)) = +0.9768 | r(log10 Params, t_G-&gt;Code) = +0.9031 | 8/8 NC_OK</text>
+<rect x="92" y="136" width="494" height="212" fill="#070d1c" stroke="#1e293b"/>
+<line x1="92" y1="229.5" x2="586" y2="229.5" stroke="#10b981" stroke-dasharray="4,3" stroke-width="1.3"/>
+<line x1="382.5" y1="136" x2="382.5" y2="348" stroke="#f59e0b" stroke-dasharray="4,3" stroke-width="1.3"/>
+<text x="388.5" y="152" fill="#fbbf24" font-size="10.5" font-weight="700">N_crit ≈ 1.5B Crossing (cos ≈ 0)</text>
+<text x="84" y="333.3" class="note" text-anchor="end">-0.8</text>
+<text x="84" y="283.4" class="note" text-anchor="end">-0.4</text>
+<text x="84" y="233.5" class="note" text-anchor="end">+0.0</text>
+<text x="84" y="183.6" class="note" text-anchor="end">+0.4</text>
+<text x="120.1" y="364" class="note" text-anchor="middle">0.13B</text>
+<text x="243.4" y="364" class="note" text-anchor="middle">0.41B</text>
+<text x="382.5" y="364" class="note" text-anchor="middle">1.5B</text>
+<text x="556.7" y="364" class="note" text-anchor="middle">7.61B</text>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.2" opacity="0.65" points="120.1,326.0 142.4,330.9 243.4,310.5 262.5,305.7 381.1,233.0 385.3,223.0 396.6,232.6 556.7,156.3"/>
+<circle cx="120.1" cy="326.0" r="5.2" fill="#f43f5e" stroke="#0b1120" stroke-width="1.2"/>
+<text x="126.1" y="316.0" fill="#f43f5e" font-size="9.5" font-weight="700">Mamba-130M</text>
+<circle cx="142.4" cy="330.9" r="5.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1.2"/>
+<text x="150.4" y="344.9" fill="#94a3b8" font-size="9.5" font-weight="700">Pythia-160M</text>
+<circle cx="243.4" cy="310.5" r="5.2" fill="#94a3b8" stroke="#0b1120" stroke-width="1.2"/>
+<text x="221.4" y="300.5" fill="#94a3b8" font-size="9.5" font-weight="700">Pythia-410M</text>
+<circle cx="262.5" cy="305.7" r="5.2" fill="#38bdf8" stroke="#0b1120" stroke-width="1.2"/>
+<text x="270.5" y="318.7" fill="#38bdf8" font-size="9.5" font-weight="700">Qwen-0.5B</text>
+<circle cx="381.1" cy="233.0" r="5.2" fill="#a78bfa" stroke="#0b1120" stroke-width="1.2"/>
+<text x="323.1" y="223.0" fill="#a78bfa" font-size="9.5" font-weight="700">OLMo2-1.5B</text>
+<circle cx="385.3" cy="223.0" r="5.2" fill="#38bdf8" stroke="#0b1120" stroke-width="1.2"/>
+<text x="393.3" y="213.0" fill="#38bdf8" font-size="9.5" font-weight="700">Qwen-1.5B</text>
+<circle cx="396.6" cy="232.6" r="5.2" fill="#10b981" stroke="#0b1120" stroke-width="1.2"/>
+<text x="404.6" y="246.6" fill="#10b981" font-size="9.5" font-weight="700">SmolLM2-1.7B</text>
+<circle cx="556.7" cy="156.3" r="5.2" fill="#38bdf8" stroke="#0b1120" stroke-width="1.2"/>
+<text x="484.7" y="172.3" fill="#38bdf8" font-size="9.5" font-weight="700">Qwen-7.6B (+0.59)</text>
+<rect x="42" y="376" width="548" height="92" rx="8" fill="#0f172a" stroke="#1e3a5f"/>
+<text x="56" y="397" class="h2" fill="#34d399">Architecture-Independent Critical Threshold (N_crit ≈ 1.5B)</text>
+<text x="56" y="416" class="note">• &lt;0.5B (Mamba, Pythia, Qwen-0.5B): locked in lexical negation (cos = -0.81 to -0.61).</text>
+<text x="56" y="434" class="note">• ~1.5B (OLMo2 Post-Norm -0.028, Qwen-1.5B +0.052, Llama -0.025): simultaneous 90° crossing!</text>
+<text x="56" y="452" class="note">• 7.61B (Qwen-7B): complete semantic inversion (+0.588) &amp; t_G-&gt;Code = 83.3% (8/8 NC_OK).</text>
+<rect x="626" y="72" width="530" height="414" rx="10" class="card"/>
+<text x="644" y="98" class="h2">B. Track 27B: SHA-256 Blind Crucible (35B Hard Text &amp; Vision)</text>
+<text x="644" y="116" class="note">Commit ddf77c02cb9b755b | Significant Margin Shift (p=0.018) · Honest Ceiling HOLD</text>
+<text x="644" y="147" class="lbl">Hard Text-56 (-α)</text>
+<rect x="814" y="136" width="200" height="14" rx="3" fill="#1e293b"/>
+<rect x="814" y="136" width="137.4" height="14" rx="3" fill="#f43f5e"/>
+<text x="1024" y="147" class="val" fill="#f43f5e">+4.12</text>
+<text x="644" y="172" class="lbl">Hard Text-56 (Base)</text>
+<rect x="814" y="161" width="200" height="14" rx="3" fill="#1e293b"/>
+<rect x="814" y="161" width="163.5" height="14" rx="3" fill="#94a3b8"/>
+<text x="1024" y="172" class="val" fill="#94a3b8">+4.90</text>
+<text x="644" y="197" class="lbl">Hard Text-56 (+α)</text>
+<rect x="814" y="186" width="200" height="14" rx="3" fill="#1e293b"/>
+<rect x="814" y="186" width="177.5" height="14" rx="3" fill="#10b981"/>
+<text x="1024" y="197" class="val" fill="#10b981">+5.33</text>
+<text x="644" y="222" class="lbl">Hard Vis-32 (-α · 0 Img)</text>
+<rect x="814" y="211" width="200" height="14" rx="3" fill="#1e293b"/>
+<rect x="814" y="211" width="40.0" height="14" rx="3" fill="#f43f5e"/>
+<text x="1024" y="222" class="val" fill="#f43f5e">+1.20</text>
+<text x="644" y="247" class="lbl">Hard Vis-32 (Base)</text>
+<rect x="814" y="236" width="200" height="14" rx="3" fill="#1e293b"/>
+<rect x="814" y="236" width="62.6" height="14" rx="3" fill="#94a3b8"/>
+<text x="1024" y="247" class="val" fill="#94a3b8">+1.88</text>
+<text x="644" y="272" class="lbl">Hard Vis-32 (+α · 0 Img)</text>
+<rect x="814" y="261" width="200" height="14" rx="3" fill="#1e293b"/>
+<rect x="814" y="261" width="78.1" height="14" rx="3" fill="#38bdf8"/>
+<text x="1024" y="272" class="val" fill="#38bdf8">+2.34</text>
+<text x="644" y="295" class="note">Base Acc: Text 92.9%, Vision 100% (p_holm=0.018 vs Haar) -&gt; non_ceiling gate honestly held.</text>
+<rect x="644" y="314" width="494" height="154" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+<text x="658" y="336" class="h2" fill="#fbbf24">Track 27A: Free-Form Adaptive Gate Diagnostic (1.5B, Honest HOLD)</text>
+<text x="658" y="358" class="val" fill="#cbd5e1">Base: 17.2% | Static: 14.1% (Code -6.3%) | Adapt: 17.2%</text>
+<text x="658" y="378" class="val" fill="#34d399">GSM8K-Hard: Base 0.0% -&gt; Adapt 3.1% | CORTEX-Ver@4 6.2% (2× LP@4)</text>
+<text x="658" y="398" class="val" fill="#f87171">Root Cause Found: Adaptive Gate FireRate = 92.42%!</text>
+<text x="658" y="420" class="note">Calibrating gate threshold τ on English prose caused 92.4% misfire on shifted Python/Math</text>
+<text x="658" y="436" class="note">coordinates (c_path offset) -&gt; proves adaptive gates require prompt-centered baselines</text>
+<text x="658" y="452" class="note">(z_t - z_prompt) rather than raw verbal thresholds.</text>
+</svg>

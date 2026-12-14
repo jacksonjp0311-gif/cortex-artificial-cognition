@@ -1,0 +1,166 @@
+{
+  "schema_version": "cortex.v27_trackB_blind_nonceiling_crucible.v27.0.0",
+  "timestamp_utc": "2026-12-14T15:01:06.702522+00:00",
+  "model": "Qwen3.6-35B-A3B-Q4_K_M + mmproj-Q8_0",
+  "total_runtime_sec": 280.6,
+  "commitment_file": "data/v27_trackB_blind_nonceiling_commit.json",
+  "commitment_sha256": "ddf77c02cb9b755bb72c52fc2cf87586423a94fc78b271eb75091cd7aca400d1",
+  "vector_sha256": "194c05eb9f491208d1c2f14b32a9afe1b7c560e06082357c669dab2f82e7181a",
+  "pooled_reveal": {
+    "schema_version": "cortex.blind_flip_reveal.v1",
+    "timestamp_utc": "2026-12-14T15:01:06.681019+00:00",
+    "challenge_id": "cortex_v27_nonceiling_35b_text56_vis32",
+    "commitment_sha256_verified": true,
+    "commitment_sha256": "ddf77c02cb9b755bb72c52fc2cf87586423a94fc78b271eb75091cd7aca400d1",
+    "n_scored": 88,
+    "non_ceiling_verified": false,
+    "base_acc": 0.9545,
+    "steered_acc": 0.9545,
+    "haar_null_acc": 0.9545,
+    "net_acc_delta": 0.0,
+    "headroom_captured_pct": 0.0,
+    "discordant_flips": {
+      "positive_fix": 0,
+      "negative_break": 0,
+      "net": 0
+    },
+    "blind_flip_calling": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 88,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "raw_p_values": {
+      "steered_vs_base_perm": 1.0,
+      "steered_vs_base_mcnemar": 1.0,
+      "steered_vs_haar_perm": 1.0
+    },
+    "holm_bonferroni_p_values": {
+      "steered_vs_base_perm": 1.0,
+      "steered_vs_base_mcnemar": 1.0,
+      "steered_vs_haar_perm": 1.0
+    },
+    "gate_breakdown": {
+      "non_ceiling_verified": false,
+      "accuracy_lift_pass": false,
+      "blind_call_pass": false
+    },
+    "verdict": "HOLD",
+    "sha256": "471d1019db2bbeb65f51dab16363bad3760e53f95c01c4ad5b75999f098970f4"
+  },
+  "text_56_reveal": {
+    "schema_version": "cortex.blind_flip_reveal.v1",
+    "timestamp_utc": "2026-12-14T15:01:06.682621+00:00",
+    "challenge_id": "v27_text56",
+    "commitment_sha256_verified": true,
+    "commitment_sha256": "3bbccadae60eb0cf8f8440e9f57e2d3fa937bb4533a6d9a62539c1191f0eca21",
+    "n_scored": 56,
+    "non_ceiling_verified": false,
+    "base_acc": 0.9286,
+    "steered_acc": 0.9286,
+    "haar_null_acc": 0.9286,
+    "net_acc_delta": 0.0,
+    "headroom_captured_pct": 0.0,
+    "discordant_flips": {
+      "positive_fix": 0,
+      "negative_break": 0,
+      "net": 0
+    },
+    "blind_flip_calling": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 56,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "raw_p_values": {
+      "steered_vs_base_perm": 1.0,
+      "steered_vs_base_mcnemar": 1.0,
+      "steered_vs_haar_perm": 1.0
+    },
+    "holm_bonferroni_p_values": {
+      "steered_vs_base_perm": 1.0,
+      "steered_vs_base_mcnemar": 1.0,
+      "steered_vs_haar_perm": 1.0
+    },
+    "gate_breakdown": {
+      "non_ceiling_verified": false,
+      "accuracy_lift_pass": false,
+      "blind_call_pass": false
+    },
+    "verdict": "HOLD",
+    "sha256": "5af4821e25474d03cc58aff5847073586b6233b983ea8b81172bc4b8c3335765"
+  },
+  "vision_32_reveal": {
+    "schema_version": "cortex.blind_flip_reveal.v1",
+    "timestamp_utc": "2026-12-14T15:01:06.683153+00:00",
+    "challenge_id": "v27_vis32",
+    "commitment_sha256_verified": true,
+    "commitment_sha256": "650257c2e723b01dfa18a373d48c78929a82fca84920a3e86f5f4e4b7a6d1cbc",
+    "n_scored": 32,
+    "non_ceiling_verified": false,
+    "base_acc": 1.0,
+    "steered_acc": 1.0,
+    "haar_null_acc": 1.0,
+    "net_acc_delta": 0.0,
+    "headroom_captured_pct": 0.0,
+    "discordant_flips": {
+      "positive_fix": 0,
+      "negative_break": 0,
+      "net": 0
+    },
+    "blind_flip_calling": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 32,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "raw_p_values": {
+      "steered_vs_base_perm": 1.0,
+      "steered_vs_base_mcnemar": 1.0,
+      "steered_vs_haar_perm": 1.0
+    },
+    "holm_bonferroni_p_values": {
+      "steered_vs_base_perm": 1.0,
+      "steered_vs_base_mcnemar": 1.0,
+      "steered_vs_haar_perm": 1.0
+    },
+    "gate_breakdown": {
+      "non_ceiling_verified": false,
+      "accuracy_lift_pass": false,
+      "blind_call_pass": false
+    },
+    "verdict": "HOLD",
+    "sha256": "9984bacbbd6e7a8e26ae5cfebd66a1472f9134e65fa32efa5b4ea04d138774ef"
+  },
+  "signed_margins": {
+    "text_56": {
+      "neg": 4.1229,
+      "base": 4.9047,
+      "pos": 5.3251,
+      "haar": 5.0378
+    },
+    "vision_32": {
+      "neg": 1.2008,
+      "base": 1.8786,
+      "pos": 2.3424,
+      "haar": 2.0069
+    }
+  },
+  "margin_holm_p": {
+    "text_margin_pos_vs_neg": 0.0002,
+    "text_margin_pos_vs_haar": 0.018,
+    "vis_margin_pos_vs_neg": 0.00195,
+    "vis_margin_pos_vs_haar": 0.018
+  },
+  "verdict": "HOLD",
+  "sha256": "b5e282e1375ef2d7ecb0fbe0bb64972fbbbe97df125178829dd22f8d7de0c313"
+}

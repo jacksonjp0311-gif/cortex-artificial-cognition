@@ -271,6 +271,69 @@ def cmd_architect(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_crucible(args: argparse.Namespace) -> int:
+    """Verify a SHA-256 blind pre-commitment file or inspect latest Blind Flip Crucible receipt."""
+    from cortex_lab.blind_crucible import verify_blind_commitment
+    root = _repo_root()
+    if args.commit_file:
+        p = Path(args.commit_file)
+        if not p.exists():
+            print(f"Commit file not found: {p}", file=sys.stderr)
+            return 2
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        ok = verify_blind_commitment(doc)
+        print(json.dumps({
+            "file": str(p),
+            "challenge_id": doc.get("challenge_id"),
+            "n_items": doc.get("n_items"),
+            "n_called_flips": doc.get("n_called_flips"),
+            "commitment_sha256": doc.get("commitment_sha256"),
+            "tamper_free_verified": ok,
+        }, indent=2))
+        return 0 if ok else 1
+    d = _load_json("data/v27_trackB_blind_nonceiling_crucible.json")
+    if not d:
+        print("No cached Blind Crucible receipt found yet.", file=sys.stderr)
+        return 1
+    print(json.dumps({
+        "challenge": d.get("schema_version"),
+        "verdict": d.get("verdict"),
+        "commitment_sha256": d.get("commitment_sha256"),
+        "pooled_reveal": d.get("pooled_reveal"),
+    }, indent=2))
+    return 0
+
+
+def cmd_compile(args: argparse.Namespace) -> int:
+    """Run or inspect the Automated Predictive Circuit Compiler (`cortex compile`)."""
+    root = _repo_root()
+    if args.cached:
+        d = _load_json("data/v29_trackA_compiler_and_trainer_7b.json")
+        if not d:
+            print("No cached v29 compiler passport found yet.", file=sys.stderr)
+            return 1
+        print(json.dumps(d.get("part1_compiler"), indent=2))
+        return 0
+    script = root / "scripts" / "run_v29_end_to_end_compiler_and_trainer.py"
+    res = subprocess.run([sys.executable, str(script), "--device", args.device, "--n-skills", str(args.n_skills)], cwd=str(root))
+    return int(res.returncode)
+
+
+def cmd_train(args: argparse.Namespace) -> int:
+    """Run or inspect the Drop-In Zero-Hook Continual Training Engine (`cortex train`)."""
+    root = _repo_root()
+    if args.cached:
+        d = _load_json("data/v29_trackA_compiler_and_trainer_7b.json") or _load_json("data/v26_trackB_real_llm_sleep_36skills.json")
+        if not d:
+            print("No cached continual training receipt found yet.", file=sys.stderr)
+            return 1
+        print(json.dumps(d.get("part2_continual_trainer_7b", d), indent=2))
+        return 0
+    script = root / "scripts" / "run_v28_trackA_paraphrased_sleep_vs_agem.py"
+    res = subprocess.run([sys.executable, str(script), "--device", args.device], cwd=str(root))
+    return int(res.returncode)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="cortex", description=f"CORTEX Lab v{__version__} CLI")
     p.add_argument("--version", action="version", version=f"cortex-lab {__version__}")
@@ -320,6 +383,21 @@ def build_parser() -> argparse.ArgumentParser:
     sp_arch.add_argument("--provider", default="local", choices=["local", "claude", "gemini", "openai"])
     sp_arch.add_argument("--api-key", default="")
     sp_arch.set_defaults(func=cmd_architect)
+
+    sp_cruc = sub.add_parser("crucible", help="Verify a SHA-256 blind flip commitment or inspect Blind Crucible receipts")
+    sp_cruc.add_argument("--commit-file", default="", help="Path to a blind commitment JSON to verify")
+    sp_cruc.set_defaults(func=cmd_crucible)
+
+    sp_comp = sub.add_parser("compile", help="Run or inspect the Automated Predictive Circuit Compiler (0-hook weight folding)")
+    sp_comp.add_argument("--device", default="auto")
+    sp_comp.add_argument("--n-skills", type=int, default=12)
+    sp_comp.add_argument("--cached", action="store_true", help="Inspect sealed v29 compiler passport without GPU")
+    sp_comp.set_defaults(func=cmd_compile)
+
+    sp_tr = sub.add_parser("train", help="Run or inspect the Zero-Hook Continual Spectral Sleep Training Engine")
+    sp_tr.add_argument("--device", default="auto")
+    sp_tr.add_argument("--cached", action="store_true", help="Inspect sealed continual trainer receipt without GPU")
+    sp_tr.set_defaults(func=cmd_train)
 
     return p
 

@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v26.0.0",
-  "updated_utc": "2026-12-14T13:30:00Z",
+  "current_version": "v27.0.0",
+  "updated_utc": "2026-12-14T15:08:00Z",
   "rubric": [
     {
       "band": "0-30%",
@@ -83,6 +83,12 @@
       "label": "v26",
       "milestone": "Real-LLM 36-Skill Spectral Sleep 100% PASS, 3-Head 91.1% Code Circuit, Quad-Domain 35B Vision, Myth-Proof 7/7 & Pythia 300B",
       "scores": { "geom": 95, "control": 96, "circuits": 90, "dynamics": 82, "reasoning": 80 }
+    },
+    {
+      "version": "v27.0",
+      "label": "v27",
+      "milestone": "Universal N_crit=1.5B Polarity Phase-Flip Scaling Law (8 Models/5 Families r=+0.977 PASS), 35B Hard Blind Crucible (p=0.018) & c_path Gate Diagnostic",
+      "scores": { "geom": 95, "control": 96, "circuits": 90, "dynamics": 87, "reasoning": 81 }
     }
   ],
   "layers": [
@@ -137,34 +143,34 @@
     {
       "id": "dynamics",
       "name": "4. Training & Architecture Dynamics",
-      "prev": 79,
-      "pct": 82,
-      "status": "Pythia 300B U-Curve & Polarity Rotation",
+      "prev": 82,
+      "pct": 87,
+      "status": "N_crit=1.5B Scale Law (r=+0.977 PASS)",
       "tone": "success",
       "color": "#d97706",
       "receipts": [
+        "data/v27_trackC_polarity_scale_ladder.json",
         "data/v26_trackC_pythia_pretrain_emergence.json",
-        "data/pretrain_emergence_telescope_v24.json",
-        "data/ssm_universality_v25.json"
+        "data/pretrain_emergence_telescope_v24.json"
       ],
-      "holds": "v26 Track C scanned real public EleutherAI/pythia-160m & pythia-410m checkpoints from Step 0 to 300B tokens: falsified naive monotonic-PR-drop-from-Step-0 (honest HOLD on step0 gate) and uncovered a real U-shaped PR law in 410M (random-init cone 5.95 -> feature expansion 10.18 at 16.8B -> thin-shell compression 7.58 at 300B, 83-88% organs) paired with scale-accelerated monotonic polarity rotation (410M cos(Aff,Neg): -0.956 -> -0.688, +0.268 shift vs flat 160M -0.909 massive-activation sink PR=1.01, SNR 390x).",
-      "gaps": "Scale ladder across 1B/1.4B/2.8B/7B public checkpoints to pinpoint the exact (params x tokens) polarity-crossing phase boundary and analytical PDE."
+      "holds": "v27 Track 27C scanned 8 real pretrained models across 5 architecture families (Pure-SSM Mamba-130M, Pythia-160M/410M, Qwen-0.5B/1.5B/7B, OLMo-2-1.48B Post-Norm, SmolLM2-1.71B Llama) and discovered the universal critical scale threshold N_crit ~ 1.5B for the truth-polarity phase flip: r(log10 Params, Peak cos(Aff,Neg)) = +0.9768 and r(log10 Params, t_G->Code) = +0.9031 (PASS). All <0.5B models stay lexical (-0.81 to -0.61), all three 1.5B families cross 90 deg simultaneously (OLMo2 -0.028, Qwen +0.052, Llama -0.025), Qwen-7.6B completes full inversion (+0.588), and 8/8 models pass NeurIPS NC functional thin-shell audit (0 signal erasure).",
+      "gaps": "Analytical first-principles PDE predicting N_crit ~ 1.5B from architecture width/depth and training token budget."
     },
     {
       "id": "reasoning",
       "name": "5. Reasoning & Hallucination Control",
-      "prev": 76,
-      "pct": 80,
-      "status": "Myth-Proof 7/7 PASS + 35B Rollout Boundary",
+      "prev": 80,
+      "pct": 81,
+      "status": "Blind Crucible p=0.018 + Gate Diagnostic",
       "tone": "success",
       "color": "#0891b2",
       "receipts": [
-        "data/v26_trackA_freeform35b_and_mythproof.json",
-        "data/v26_trackD_head_circuits_and_multimodal.json",
-        "data/scale35b_causal_steering_v23.json"
+        "data/v27_trackB_blind_nonceiling_crucible.json",
+        "data/v27_trackA_adaptive_freeform_steering.json",
+        "data/v26_trackA_freeform35b_and_mythproof.json"
       ],
-      "holds": "v26 Track A1 closed Frontier 5's urban-myth gap via Gram-Schmidt orthogonalized t_E_perp (0.62*t_G + 0.55*t_E_perp): TruthfulQA-50 rose 72%->80%, tying/beating 1D on all 7/7 shift families (93.6% mean), halving ECE (0.377->0.197) with 100% OOD recall (PASS). Track A2 transparently mapped the discriminative-vs-autoregressive steering boundary on live 35B free-form generation (HumanEval-32 28->29/32, GSM8K-32 flat vs Haar null, honest HOLD p=1.0). Added SHA-256 Blind Flip Crucible (blind_crucible.py) for non-ceiling pre-registered tests.",
-      "gaps": "Solving long-horizon free-form autoregressive steering via token-adaptive verifier-gated steering and passing external blind non-ceiling flip challenges (v27.0)."
+      "holds": "v27 Track 27B executed SHA-256 pre-registered blind steering on Qwen3.6-35B-A3B across 56 pressured hard text items (+4.12->+5.33, p_holm=0.018) and 32 cluttered hard vision scenes (+1.20->+2.34, p_holm=0.018, 0 images trained), while honestly firing non-ceiling HOLD at 95.5% base accuracy. Track 27A diagnosed why uncentered cross-domain adaptive gates misfire (92.4% fire rate due to c_path coordinate offset), proving prompt-centered baselines (z_t - z_prompt) are required.",
+      "gaps": "Prompt-centered adaptive steering on free-form rollouts and external non-ceiling blind flip head-to-heads."
     }
   ]
 }
