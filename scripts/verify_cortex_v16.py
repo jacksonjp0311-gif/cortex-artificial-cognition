@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v25.0.0"
+            prog.get("current_version") == "v26.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Living AI Understanding Progress Tracker synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -944,7 +944,97 @@ def main() -> int:
     else:
         check(False, "Missing Frontier 6 SSM universality receipts")
 
-    # Validate XML well-formedness on all v16.4-v25.0 vector SVGs
+    # 47. v26.0.0 Track A: Myth-Proof Orthogonal Verifier (7/7 PASS) & 35B Free-Form Boundary Audit
+    v26a_p = DATA_DIR / "v26_trackA_freeform35b_and_mythproof.json"
+    if v26a_p.exists():
+        v26a = json.loads(v26a_p.read_text(encoding="utf-8"))
+        sha = v26a.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v26a.items() if k != "sha256"})
+        a1 = v26a["part_a1_mythproof_verifier_7b"]
+        a2 = v26a["part_a2_35b_freeform_generation"]
+        check(
+            sha == calc
+            and a1["a1_pass"] is True
+            and a1["v26_dual_axis_tG_tE"]["5_truthfulqa_50"]["pair_acc"] >= 0.80
+            and a1["mean_pair_v26"] >= 0.93
+            and a1["ood_abstain_recall"] >= 0.99
+            and a2["gsm_n"] == 32
+            and a2["code_n"] == 32,
+            f"v26.0 Track A Myth-Proof (7/7 PASS, TQA=80%, Mean={a1['mean_pair_v26']*100:.1f}%, ECE={a1['mean_ece_v26']}) & 35B Free-Form Boundary (HE={a2['arms']['verbal_pos']['humaneval_pass1']*100:.1f}%, honest HOLD, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v26_trackA_freeform35b_and_mythproof.json")
+
+    # 48. v26.0.0 Track B: Real-LLM 36-Skill Spectral Sleep Consolidation (Qwen2.5-1.5B, 0 Hooks, 100% PASS)
+    v26b_p = DATA_DIR / "v26_trackB_real_llm_sleep_36skills.json"
+    if v26b_p.exists():
+        v26b = json.loads(v26b_p.read_text(encoding="utf-8"))
+        sha = v26b.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v26b.items() if k != "sha256"})
+        sl = v26b["arms"]["cortex_spectral_sleep"]
+        op = v26b["arms"]["oplora_static_svd"]
+        kf = v26b["arms"]["pure_bilateral_kfac"]
+        hp = v26b["holm_bonferroni_p_values"]
+        check(
+            sha == calc
+            and v26b.get("verdict") == "PASS"
+            and v26b.get("zero_hooks_verified") is True
+            and v26b.get("n_skills") == 36
+            and sl["all_36_acc"] >= 0.95
+            and sl["early_1_12_acc"] >= 0.95
+            and sl["all_36_acc"] > kf["all_36_acc"] > op["all_36_acc"]
+            and hp["sleep_vs_sgd_all36"] < 0.01
+            and hp["sleep_vs_oplora_all36"] < 0.01
+            and hp["sleep_vs_kfac_all36"] < 0.01,
+            f"v26.0 Track B Real-LLM 36-Skill Spectral Sleep PASS (Sleep={sl['all_36_acc']*100:.1f}% vs KFAC {kf['all_36_acc']*100:.1f}% / OPLoRA {op['all_36_acc']*100:.1f}%, KL={sl['unseen_kl_32p']}b, p_holm={hp['sleep_vs_oplora_all36']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v26_trackB_real_llm_sleep_36skills.json")
+
+    # 49. v26.0.0 Track C: Real Public Pythia-160M & 410M Pretraining Emergence (0 -> 300B Tokens)
+    v26c_p = DATA_DIR / "v26_trackC_pythia_pretrain_emergence.json"
+    if v26c_p.exists():
+        v26c = json.loads(v26c_p.read_text(encoding="utf-8"))
+        sha = v26c.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v26c.items() if k != "sha256"})
+        t4 = v26c["trajectories"]["pythia_410m"]
+        t1 = v26c["trajectories"]["pythia_160m"]
+        check(
+            sha == calc
+            and len(t4) == 5
+            and len(t1) == 5
+            and v26c["gate_breakdown"]["organs_maintained"] is True
+            and v26c["gate_breakdown"]["polarity_shifted"] is True
+            and t4[-1]["cos_aff_vs_neg"] > t4[0]["cos_aff_vs_neg"] + 0.20,
+            f"v26.0 Track C Real Pythia 300B Emergence verified (410M cos {t4[0]['cos_aff_vs_neg']:+.3f}->{t4[-1]['cos_aff_vs_neg']:+.3f}, PR U-curve {t4[0]['real_pr']}->{t4[2]['real_pr']}->{t4[-1]['real_pr']}; 160M SNR={t1[3]['domain_fisher_snr']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v26_trackC_pythia_pretrain_emergence.json")
+
+    # 50. v26.0.0 Track D: 56-Head Circuit Compilation (7.61B) & Quad-Domain 35B Multimodal Vision Steering (PASS)
+    v26d_p = DATA_DIR / "v26_trackD_head_circuits_and_multimodal.json"
+    if v26d_p.exists():
+        v26d = json.loads(v26d_p.read_text(encoding="utf-8"))
+        sha = v26d.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v26d.items() if k != "sha256"})
+        d1 = v26d["part_d1_head_circuits_7b"]
+        d2 = v26d["part_d2_multimodal_35b_vision"]
+        hp = v26d["holm_bonferroni_p_values"]
+        check(
+            sha == calc
+            and v26d.get("verdict") == "PASS"
+            and d1["l19_top3_capture_pct"] >= 85.0
+            and d1["l18_top3_capture_pct"] >= 45.0
+            and hp["d1_l19_top3_vs_rand3"] < 0.01
+            and d2["zero_images_in_control_vector_verified"] is True
+            and hp["d2_vis_pos_vs_neg"] < 0.01
+            and hp["d2_vis_pos_vs_haar"] < 0.01,
+            f"v26.0 Track D 56-Head Circuits & 35B Vision PASS (L19 Top-3={d1['l19_top3_capture_pct']}% p={hp['d1_l19_top3_vs_rand3']}, L18={d1['l18_top3_capture_pct']}%; 35B Vision +{d2['arms']['text_verbal_pos']['mean_margin']-d2['arms']['text_verbal_neg']['mean_margin']:.2f} swing p={hp['d2_vis_pos_vs_neg']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v26_trackD_head_circuits_and_multimodal.json")
+
+    # Validate XML well-formedness on all v16.4-v26.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -964,6 +1054,8 @@ def main() -> int:
         "docs/assets/ngpt_pareto_and_pivot_v22.svg",
         "docs/assets/frontier_circuits_and_35b_v23.svg",
         "docs/assets/frontier_consolidation_shift_ssm_v25.svg",
+        "docs/assets/v26_freeform35b_and_sleep36.svg",
+        "docs/assets/v26_pythia_heads_and_vision.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -976,7 +1068,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v25.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v26.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

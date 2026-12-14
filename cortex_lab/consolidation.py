@@ -285,3 +285,139 @@ class SpectralSleepConsolidator:
         }
         self.sleep_events.append(ev)
         return ev
+
+
+def verify_agem_projection_bias_witness(
+    step_sizes: tuple[float, ...] = (0.01, 0.1, 0.5, 1.0),
+) -> dict[str, Any]:
+    """
+    Exact two-weight quadratic witness for the A-GEM sampled-gradient projection bias
+    (Chaudhry et al., ICLR 2019, §4.2 Eqs. 9-11):
+
+      - Full memory loss L_mem(w) = 0.5 * (L_1(w) + L_2(w)) with unbiased sampled gradients
+        g_ref^(1) = (1, 1) and g_ref^(2) = (1, -1) at w = 0, so E[g_ref] = (1, 0).
+      - New-task gradient g = (-1, 0).
+      - A-GEM Eq. (11) projection g_tilde = g - ((g · g_ref) / ||g_ref||^2) * g_ref gives:
+          g_tilde^(1) = (-0.5, +0.5),  g_tilde^(2) = (-0.5, -0.5).
+      - BOTH projected steps pass their sampled check EXACTLY (g_tilde^(i) · g_ref^(i) = 0),
+        yet BOTH move strictly uphill on true full-memory loss:
+          w' = w - eta * g_tilde  =>  <E[g_ref], -g_tilde> = +0.5 > 0  (loss increases for EVERY eta > 0!).
+      - By contrast, CORTEX full-subspace orthogonal projection (I - Q Q^T) over span{g_ref^(1), g_ref^(2)}
+        projects g -> (0, 0), guaranteeing ZERO uphill drift on full memory loss.
+    """
+    g = np.array([-1.0, 0.0], dtype=np.float64)
+    g_refs = [
+        np.array([1.0, 1.0], dtype=np.float64),
+        np.array([1.0, -1.0], dtype=np.float64),
+    ]
+    g_true = 0.5 * (g_refs[0] + g_refs[1])  # (1, 0)
+
+    # Quadratic full-memory loss whose exact per-sample gradients at w=0 are g_ref^(1), g_ref^(2):
+    # L_i(w) = g_ref^(i) · w + 0.5 * ||w||^2  =>  L_mem(w) = g_true · w + 0.5 * ||w||^2
+    def _true_mem_loss(w: np.ndarray) -> float:
+        return float(np.dot(g_true, w) + 0.5 * np.dot(w, w))
+
+    agem_branches = []
+    for idx, gr in enumerate(g_refs):
+        dot_val = float(np.dot(g, gr))
+        denom = float(np.dot(gr, gr))
+        g_tilde = g - (dot_val / denom) * gr if dot_val < 0.0 else g.copy()
+        sampled_dot = float(np.dot(g_tilde, gr))
+        true_dot = float(np.dot(g_tilde, g_true))
+        step_deltas = {
+            f"eta_{eta}": round(_true_mem_loss(-eta * g_tilde) - _true_mem_loss(np.zeros(2)), 8)
+            for eta in step_sizes
+        }
+        agem_branches.append(
+            {
+                "branch": idx + 1,
+                "g_ref": gr.tolist(),
+                "g_tilde": g_tilde.tolist(),
+                "sampled_constraint_dot": round(sampled_dot, 12),
+                "true_mem_grad_dot": round(true_dot, 12),
+                "passes_sampled_check": bool(sampled_dot >= -1e-12),
+                "moves_uphill_on_true_memory": bool(all(v > 0.0 for v in step_deltas.values())),
+                "true_memory_loss_deltas": step_deltas,
+            }
+        )
+
+    # CORTEX full-subspace orthogonal projection across the spanned memory subspace Q
+    M = np.stack(g_refs, axis=1)
+    Q, _ = np.linalg.qr(M, mode="reduced")
+    g_cortex = g - Q @ (Q.T @ g)
+    cortex_deltas = {
+        f"eta_{eta}": round(_true_mem_loss(-eta * g_cortex) - _true_mem_loss(np.zeros(2)), 8)
+        for eta in step_sizes
+    }
+
+    return {
+        "g_new": g.tolist(),
+        "true_expected_g_ref": g_true.tolist(),
+        "agem_branches": agem_branches,
+        "all_agem_branches_pass_sampled_but_degrade_true_memory": bool(
+            all(b["passes_sampled_check"] and b["moves_uphill_on_true_memory"] for b in agem_branches)
+        ),
+        "cortex_subspace_projected_g": [round(float(x), 12) for x in g_cortex],
+        "cortex_true_memory_loss_deltas": cortex_deltas,
+        "cortex_zero_uphill_drift": bool(all(v <= 1e-12 for v in cortex_deltas.values())),
+    }
+
+
+class SplitAnchorRegressionGate:
+    """
+    Cheap, zero-leakage two-set continual-edit gate immune to sampled-constraint projection bias:
+      - **Set A (`proposal_anchors`)** proposes the protected basis / candidate weight edit.
+      - **Set B (`verification_anchors`, strictly disjoint from Set A)** measures the actual
+        realized loss / KL delta after applying the candidate edit.
+      - If Set B degrades beyond `max_delta_loss`, the gate rejects the edit and restores the
+        pre-edit weight snapshot bit-for-bit.
+    """
+
+    def __init__(self, max_delta_loss: float = 0.02) -> None:
+        self.max_delta_loss = float(max_delta_loss)
+        self.history: list[dict[str, Any]] = []
+
+    @staticmethod
+    def assert_disjoint(proposal_ids: list[Any], verification_ids: list[Any]) -> None:
+        overlap = set(proposal_ids).intersection(set(verification_ids))
+        if overlap:
+            raise ValueError(f"Proposal and verification anchors must be strictly disjoint; overlap={len(overlap)}")
+
+    def evaluate_and_commit(
+        self,
+        model: nn.Module,
+        apply_edit_fn,
+        verify_loss_fn,
+        *,
+        proposal_ids: list[Any] | None = None,
+        verification_ids: list[Any] | None = None,
+        label: str = "candidate_edit",
+    ) -> dict[str, Any]:
+        """Snapshot weights, run `apply_edit_fn(model)`, check `verify_loss_fn(model)` on Set B, rollback on regression."""
+        if proposal_ids is not None and verification_ids is not None:
+            self.assert_disjoint(proposal_ids, verification_ids)
+
+        loss_before = float(verify_loss_fn(model))
+        snapshot = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+
+        apply_edit_fn(model)
+        loss_after = float(verify_loss_fn(model))
+        delta = loss_after - loss_before
+        accepted = bool(delta <= self.max_delta_loss)
+
+        if not accepted:
+            with torch.no_grad():
+                for k, p in model.state_dict().items():
+                    p.copy_(snapshot[k].to(device=p.device, dtype=p.dtype))
+
+        rec = {
+            "label": str(label),
+            "verify_loss_before": round(loss_before, 6),
+            "verify_loss_after": round(loss_after, 6),
+            "delta_loss": round(delta, 6),
+            "max_delta_loss": self.max_delta_loss,
+            "accepted": accepted,
+            "rolled_back": not accepted,
+        }
+        self.history.append(rec)
+        return rec

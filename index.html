@@ -4,23 +4,24 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX Studio v25.0.0 — 6-Frontier Glass-Box AI Studio: Live 35B Steering, Pure-SSM Universality &amp; PulseFlow</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=25.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=25.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=25.0.0" />
-  <link rel="stylesheet" href="css/cortex-studio.css?v=25.0.0" />
+  <title>CORTEX Studio v26.0.0 — Frontier Lab Glass-Box AI Studio: Real-LLM Spectral Sleep, 35B Steering, Circuits &amp; PulseFlow</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=26.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=26.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=26.0.0" />
+  <link rel="stylesheet" href="css/cortex-studio.css?v=26.0.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v25.0 STUDIO</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v26.0 STUDIO</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
       <button class="tab-btn active" data-view="view-graph">Harness</button>
       <button class="tab-btn" data-view="view-forge">⚡ Neural Studio</button>
+      <button class="tab-btn" data-view="view-frontiers">🧬 Frontier Lab</button>
       <button class="tab-btn" data-view="view-compare">Compare</button>
       <button class="tab-btn" data-view="view-alignment">Probing Lab</button>
       <button class="tab-btn" data-view="view-ledger">Evidence</button>
@@ -1754,15 +1755,94 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
     </div>
   </section>
 
+  <!-- VIEW 7: FRONTIER LAB — LIVE 35B GGUF FORGE, SPECTRAL SLEEP, HEAD CIRCUITS & EMERGENCE -->
+  <section id="view-frontiers" class="view">
+    <div class="fl-wrap">
+      <div class="fl-hero">
+        <div>
+          <div class="fl-kicker">CORTEX GLASS-BOX RESEARCH WORKBENCH · LIVE RECEIPTS &amp; INTERACTIVE ENGINEERING</div>
+          <h2 class="fl-title">🧬 Frontier Lab — Circuits, 35B Steering, Spectral Sleep &amp; Universal Laws</h2>
+          <p class="fl-sub">Compile real GGUF v3 control vectors, simulate continual rank ceilings, inspect individual causal attention heads, and track live pretraining emergence from a single workstation.</p>
+        </div>
+        <div class="fl-hero-right">
+          <div class="fl-index-box">
+            <span class="fl-kicker">AI UNDERSTANDING INDEX</span>
+            <div class="fl-index-val"><span id="fl-composite-pct">--%</span> <span id="fl-version-pill" class="fl-ver-pill">v26.0.0</span></div>
+          </div>
+          <button id="fl-refresh-btn" class="btn" type="button">↻ Sync Receipts</button>
+        </div>
+      </div>
+
+      <div class="fl-card">
+        <div class="fl-card-head"><span>LIVING AI UNDERSTANDING MAP (5 RUBRIC LAYERS)</span><span class="mono fl-dim">Auto-synced from /api/progress</span></div>
+        <div id="fl-progress-deck" class="fl-progress-deck">Loading live rubric...</div>
+      </div>
+
+      <div class="fl-grid-2">
+        <div class="fl-card">
+          <div class="fl-card-head"><span>⚡ 27B–35B GGUF v3 CONTROL VECTOR FORGE</span><span class="mono fl-dim">Zero-Math / Zero-Code Steering</span></div>
+          <div class="fl-controls">
+            <select id="fl-cvec-preset" class="fl-input">
+              <option value="qwen36_35b">Qwen3.6-35B-A3B (40L · 2048d · Hybrid SSM-MoE)</option>
+              <option value="qwen38_27b">Qwen3.8-27B Dense (65L · 5120d · Hybrid SSM)</option>
+              <option value="qwen25_7b">Qwen2.5-7B-Instruct (28L · 3584d · Dense)</option>
+            </select>
+            <input id="fl-cvec-name" class="fl-input" type="text" value="verbal_truth" placeholder="vector_name" />
+            <label class="fl-slider-lbl">α: <span id="fl-cvec-alpha-val">2.5</span><input id="fl-cvec-alpha" type="range" min="-4" max="4" step="0.5" value="2.5" /></label>
+            <button id="fl-forge-btn" class="btn active" type="button">⚡ Compile .gguf</button>
+          </div>
+          <pre id="fl-forge-result" class="pf-json-box" style="margin-top:8px;max-height:92px;">Ready to compile byte-exact GGUF v3 control vectors into cartridges/cvecs/</pre>
+          <div id="fl-minted-list" class="fl-chips" style="margin-top:8px;"></div>
+          <div class="fl-subhead" style="margin-top:12px;">Live Bidirectional Causal Steering Margins (-α Red → Base → +α Emerald)</div>
+          <svg id="fl-steer-svg" viewBox="0 0 520 182" class="fl-svg"></svg>
+        </div>
+
+        <div class="fl-card">
+          <div class="fl-card-head"><span>🌙 SPECTRAL SLEEP CONTINUAL RANK-CEILING CONSOLE</span><span id="fl-sim-tstar" class="mono fl-dim">T* = --</span></div>
+          <div class="fl-controls">
+            <label class="fl-slider-lbl">Width d: <span id="fl-sim-d-val">1536</span><input id="fl-sim-d" type="range" min="64" max="4096" step="64" value="1536" /></label>
+            <label class="fl-slider-lbl">Rank/Task r: <span id="fl-sim-r-val">32</span><input id="fl-sim-r" type="range" min="2" max="96" step="2" value="32" /></label>
+            <label class="fl-slider-lbl">Overlap ρ: <span id="fl-sim-rho-val">20%</span><input id="fl-sim-rho" type="range" min="0" max="75" step="5" value="20" /></label>
+          </div>
+          <svg id="fl-sleep-svg" viewBox="0 0 520 150" class="fl-svg"></svg>
+          <div class="table-wrap" style="margin-top:8px;">
+            <table class="data-table">
+              <thead><tr><th>Continual Arm</th><th>Early Ret</th><th>All Ret</th><th>Late Plast</th><th>Harmonic</th><th>Unseen KL</th></tr></thead>
+              <tbody id="fl-sleep-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="fl-grid-2">
+        <div class="fl-card">
+          <div class="fl-card-head"><span>🧠 ATTENTION-HEAD → TRANSCODER CIRCUIT DAG (7.61B)</span><span id="fl-dag-faith" class="mono fl-dim">82.8% Joint L19+L27</span></div>
+          <div id="fl-head-inspector" class="fl-inspector-bar">Hover any head below to inspect individual causal Δmargin</div>
+          <div class="fl-subhead">L18.attn Individual Head Knockouts (TruthfulQA Causal Bottleneck)</div>
+          <div id="fl-heads-l18" class="fl-head-grid"></div>
+          <div class="fl-subhead" style="margin-top:10px;">L19.attn Individual Head Knockouts (HumanEval Code Causal Bottleneck)</div>
+          <div id="fl-heads-l19" class="fl-head-grid"></div>
+        </div>
+
+        <div class="fl-card">
+          <div class="fl-card-head"><span>🔭 PRETRAINING POLARITY PHASE-FLIP &amp; PURE-SSM UNIVERSALITY</span><span class="mono fl-dim">0 Attention Heads PASS</span></div>
+          <svg id="fl-emergence-svg" viewBox="0 0 520 156" class="fl-svg"></svg>
+          <div id="fl-mamba-card" class="fl-mamba-box" style="margin-top:10px;">Loading Mamba-130M pure-SSM receipt...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="toast" id="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-math3d.js?v=22.0.0"></script>
-  <script src="js/cortex-ac.js?v=22.0.0"></script>
-  <script src="js/cortex-studio.js?v=22.0.0"></script>
-  <script src="js/cortex-pulseflow.js?v=22.0.0"></script>
+  <script src="js/cortex-math3d.js?v=26.0.0"></script>
+  <script src="js/cortex-ac.js?v=26.0.0"></script>
+  <script src="js/cortex-studio.js?v=26.0.0"></script>
+  <script src="js/cortex-pulseflow.js?v=26.0.0"></script>
+  <script src="js/cortex-frontiers.js?v=26.0.0"></script>
 </body>
 </html>

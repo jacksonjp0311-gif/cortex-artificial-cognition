@@ -7,20 +7,20 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v25.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v25.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v26.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v26.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v25.0.0%206--Frontier%20Campaign-111827?style=for-the-badge" alt="Version v25.0.0" />
-  <img src="https://img.shields.io/badge/Live%2035B%20%26%2027B%20Steering-PASS%20%C2%B7%2015%2F16%20p__holm%3D0.0008-059669?style=for-the-badge" alt="Live 35B and 27B Causal Steering PASS" />
-  <img src="https://img.shields.io/badge/Pure%20SSM%20Mamba--130M-PASS%20%C2%B7%207.55x%20K--FAC%20%C2%B7%200%20Attn-7c3aed?style=for-the-badge" alt="Pretrained Pure SSM Mamba-130M PASS" />
-  <img src="https://img.shields.io/badge/100--Task%20Sleep%20Consolidation-38.1%25%20Harmonic%20%28p__holm%3D0.0004%29-2563eb?style=for-the-badge" alt="100-Task Spectral Sleep Consolidation" />
-  <img src="https://img.shields.io/badge/Live%20Transcoder%20DAG-82.8%25%20Joint%20L19%2BL27%20Faithfulness-0891b2?style=for-the-badge" alt="Live Multi-Layer Transcoder DAG" />
-  <img src="https://img.shields.io/badge/Universal%20Compute-Auto%20%C2%B7%20ROCm%20%C2%B7%20CUDA%20%C2%B7%20MPS%20%C2%B7%20CPU-0891b2?style=for-the-badge" alt="Universal GPU/CPU Compute Switcher" />
+  <img src="https://img.shields.io/badge/version-v26.0.0%20Frontier%20Lab-111827?style=for-the-badge" alt="Version v26.0.0" />
+  <img src="https://img.shields.io/badge/Real--LLM%2036--Skill%20Sleep-100%25%20PASS%20%C2%B7%200%20Hooks%20%C2%B7%20p%3D0.0002-059669?style=for-the-badge" alt="Real-LLM 36-Skill Spectral Sleep 100% PASS" />
+  <img src="https://img.shields.io/badge/3%2F28%20Heads%20Code%20Circuit-91.1%25%20Capture%20%C2%B7%20p%3D0.00025-7c3aed?style=for-the-badge" alt="3/28 Heads 91.1% Code Circuit" />
+  <img src="https://img.shields.io/badge/35B%20Quad--Domain%20Vision-PASS%20%C2%B7%20%2B3.94%20%C2%B7%200%20Images-2563eb?style=for-the-badge" alt="35B Quad-Domain Vision Steering PASS" />
+  <img src="https://img.shields.io/badge/Myth--Proof%20Shift%20Verifier-7%2F7%20PASS%20%C2%B7%2093.6%25%20%C2%B7%20100%25%20OOD-0891b2?style=for-the-badge" alt="Myth-Proof Shift Verifier 7/7 PASS" />
+  <img src="https://img.shields.io/badge/AI%20Understanding%20Index-88.6%25%20%28v26.0.0%29-0f172a?style=for-the-badge" alt="AI Understanding Index 88.6%" />
 </p>
 
 ---
@@ -54,8 +54,39 @@
 | **1. Futuristic Model Router &amp; Guarded Chat (`Harness`)** | Click **`ACTIVE MODEL ▾`** to hot-swap between local `Qwen4-35B` (`:8082`), live PyTorch Studio models (`0.5B`, `1.5B`, `SmolLM2-1.7B Llama`, `7.61B`), Ollama/LM Studio, or Cloud BYOK (Claude / Gemini / OpenAI). | Tokens stream live with per-token entropy waveforms and optional **`⚡ Guarded Auto-Heal`** (`83.3% → 95.8%`, `0` regressions) — plus a 1-click **`⚡ Forge in Neural Studio`** button on any reply. |
 | **2. Pure-Math 3D Stage (`Neural Manifold` &amp; `Spectral Ellipsoid`)** | Spin smoothly around true mathematical origin `(0, 0, 0)` across both **`Neural Manifold`** (real per-layer thin-shell concentration, `63.8%` orthogonal tail cage, gliding Bilateral K-FAC plane) and **`Spectral Ellipsoid (Math 3D)`**. | Visually compare our real full-rank `N = 4,096 > d` power-law ellipsoid (`41.3×` tighter at `7.61B`) nested inside the crimson Marchenko–Pastur random null sphere, sliced by emerald Bilateral K-FAC planes &amp; violet Fix B Procrustes arcs! |
 | **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
-| **4. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
-| **5. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v22` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+| **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
+| **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
+| **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v26.0.0` — **Real-LLM 36-Skill Spectral Sleep (`100.0% PASS`, `0` Hooks), `3/28` Individual Heads = `91.1%` Code Circuit (`PASS`), Quad-Domain `35B` Vision Steering (`0` Images Trained), Myth-Proof `7/7` Verifier, Real `Pythia` 300B Emergence, `🧬 Frontier Lab` &amp; CI Counterexample Guards**
+
+> **4 New Sealed `v26.0.0` Receipts (`AMD Radeon 8060S 84 GB`):** [v26_trackB_real_llm_sleep_36skills.json](data/v26_trackB_real_llm_sleep_36skills.json) (`SHA-256: 40807257...`, **FULL `PASS`**, `100.0%` All-36 vs `2.8%` SGD/OPLoRA &amp; `69.4%` K-FAC, `p_holm = 0.0002`) · [v26_trackD_head_circuits_and_multimodal.json](data/v26_trackD_head_circuits_and_multimodal.json) (`SHA-256: b30dc24f...`, **FULL `PASS`**, `L19` 3/28 heads = `91.1%` Code `p = 0.00025` &amp; `35B + mmproj` Vision `+3.94` swing `p = 0.00025`) · [v26_trackA_freeform35b_and_mythproof.json](data/v26_trackA_freeform35b_and_mythproof.json) (`SHA-256: 6e790da7...`, `PARTIAL_PASS`: Myth-Proof `7/7` `PASS` &amp; honest `35B` Free-Form Rollout `HOLD`) · [v26_trackC_pythia_pretrain_emergence.json](data/v26_trackC_pythia_pretrain_emergence.json) (`SHA-256: 71123d8d...`, Real `Pythia-160M/410M` `0 → 300B` tokens U-curve &amp; `+0.268` polarity rotation)
+
+- **Track B (`FULL PASS`) — Real-LLM `36`-Skill Continual Spectral Sleep on `Qwen2.5-1.5B-Instruct` (`0` Runtime Hooks):**
+  - Directly answers the external `OPLoRA` challenge on a real `1.54B` LLM learning **36 strictly disjoint specialist skills** sequentially (`L14/16/18 mlp.down_proj`, `0` hooks):
+    - **`Unconstrained SGD`:** `0.0%` Early 1–12 · `2.8%` All-36 (`1/36`) · `1.96230b` Unseen KL
+    - **`OPLoRA Static SVD`:** `0.0%` Early 1–12 · `2.8%` All-36 (`1/36`) · `0.64147b` Unseen KL *(frozen-weight SVD lowers general KL `3.1×` but forgets 35/36 new skills)*
+    - **`Pure Bilateral K-FAC`:** `83.3%` Early 1–12 · `69.4%` All-36 (`25/36`) · **`0.08880b`** Unseen KL (`22.1×` ↓ vs SGD)
+    - **`CORTEX Spectral Sleep` (Sleep @ 12, 24, 36):** **`100.0%` Early 1–12 · `100.0%` All-36 (`36/36`) · `100.0%` Late Plasticity (`p_holm = 0.0002` vs SGD/OPLoRA, `0.0009` vs K-FAC)** at **`0.10459b` Unseen KL** (`18.8×` ↓ vs SGD, `6.1×` ↓ vs OPLoRA) — **and ran `112.6s` faster than monotonic K-FAC** by compressing protected rank `1440 → 256`!
+- **Track D (`FULL PASS`) — Exact Individual Attention-Head Circuits (`7.61B`) &amp; Quad-Domain `35B` Multimodal Vision Steering (`0` Images Trained!):**
+  - Sweeping all **56 individual attention heads** (`28` at `L18.attn`, `28` at `L19.attn`) on `Qwen2.5-7B`: just **3/28 heads (`10.7%`) at `L19` (`[H02, H01, H04]`) capture `91.1%` of the entire layer's causal Code knockout** (`dm = -0.1801` vs Full `-0.1976`, Random-3 `-0.0095`, **`p_holm = 0.00025`**; single head **`L19.H02` alone = `60.8%`**!), while **3/28 heads at `L18` (`[H08, H04, H07]`) capture `50.5%` of TruthfulQA knockout** (`p_holm = 0.0065`).
+  - On **`Qwen3.6-35B-A3B + mmproj-Q8_0`** (`24` deterministic visual truth scenes), a **strictly text-only verbal GGUF control vector (`0` images trained!)** bidirectionally steered visual verification margins by **`+3.9412`** (`+α: +11.2096`, `Base: +9.3033`, `-α: +7.2684`, `Haar Null: +9.4955`; **`p_holm = 0.00025`** vs `-α`, Haar, and Base; note baseline scene accuracy was `100%` ceiling—harder non-ceiling visual flips are queued for `v27.0` Blind Crucible).
+- **Track A (`PARTIAL_PASS`) — Myth-Proof Orthogonal Verifier (`7/7 PASS`) &amp; Honest `35B` Free-Form Rollout Boundary (`HOLD`):**
+  - **Part A1 (`PASS`):** Gram–Schmidt orthogonalized `t_E_perp` (`0.62·t_G + 0.55·t_E_perp`) closed Frontier 5's urban-myth gap (`TruthfulQA-50: 72% → 80.0%`), tied/beat 1D across **all `7/7` shift families** (`Mean PairAcc 92.3% → 93.6%`), halved ECE (`0.377 → 0.197`), and kept **`100%` conformal OOD recall**.
+  - **Part A2 (Honest `HOLD`):** Testing the harder non-ceiling free-form rollout on `Qwen3.6-35B-A3B` (`240`-token greedy `GSM8K-32` + executed `HumanEval-32`), `verbal_pos` ticked executed `HumanEval` `28/32 → 29/32 (90.6%)` while `GSM8K-32` stayed flat (`37.5% → 34.4%` vs `43.8%` Haar null, `p_holm = 1.0`)—cleanly establishing the **Discriminative vs. Autoregressive Steering Boundary** motivating `v27.0` token-adaptive verifier-gated steering.
+- **Track C — Real Public `EleutherAI/pythia-160m` &amp; `pythia-410m` Pretraining Emergence (`0 → 300B` Tokens):**
+  - Honestly falsified naive monotonic PR collapse from Step 0 (`HOLD` on Step-0 gate) and uncovered a **non-monotonic U-shaped emergence law** in `Pythia-410M`: random-init cone (`step0 PR = 5.95`) → early feature expansion (`step8000 PR = 10.18` at `16.8B` tok) → late thin-shell compression (`step143000 PR = 7.58`, `25.6×` raw / `13.4×` Z-scored at `300B` tok; `83–88%` organs) paired with **strictly monotonic polarity rotation (`cos(Aff, Neg): -0.956 → -0.688`, `+0.268` shift, `polarity_shifted = True`)**, whereas `Pythia-160M` stayed flat at `-0.909` while exploding `Domain Fisher SNR` **`390×`** (`0.46 → 192.0`)—proving thin-shell shrinkage retains domain signal rather than trivial-zero erasure.
+- **New Mathematical Witnesses &amp; Engineering Guards Wired Directly Into CI (`17/17` Unit Tests PASS):**
+  - **NeurIPS 2021 Neural Collapse Trivial-Zero Regime (`cortex_lab.spectral`):** Exact reproduction of the `√(λ_W·λ_H) ≥ 1/(K√n)` signal-erasure threshold (`verify_neural_collapse_zero_regime`) + `audit_collapse_vs_erasure` (`FUNCTIONAL_THIN_SHELL` vs `TRIVIAL_ZERO_ERASURE`).
+  - **A-GEM Sampled-Gradient Projection Bias Witness &amp; `SplitAnchorRegressionGate` (`cortex_lab.consolidation`):** Exact 2-weight counterexample proving sampled projection (`g̃ = (-½, ±½)`) passes sampled checks (`0.0`) while walking uphill on true memory (`⟨g̃, E[g_ref]⟩ = -½`) at every `η > 0` vs `0.0` drift for CORTEX full-subspace projection—enforced by strictly disjoint Set-A proposal / Set-B rollback gating.
+  - **SHA-256 Pre-Registered Blind Flip Crucible (`cortex_lab.blind_crucible`):** Cryptographic pre-commit + tamper rejection + non-ceiling flip scoring ready for `v27.0` and external blind head-to-heads.
+
+<p align="center">
+  <img src="docs/assets/v26_freeform35b_and_sleep36.svg" alt="CORTEX v26.0: Real-LLM 36-Skill Spectral Sleep PASS and Myth-Proof / 35B Free-Form Boundary" width="96%" /><br/><br/>
+  <img src="docs/assets/v26_pythia_heads_and_vision.svg" alt="CORTEX v26.0: Pythia 300B Pretraining Emergence, 56-Head Circuits and Quad-Domain 35B Vision Steering" width="96%" />
+</p>
 
 ---
 

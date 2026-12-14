@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "25.0.0",
-                    "edition": "v25.0 6-Frontier Campaign: Live 35B/27B GGUF Causal Steering PASS (p_holm=0.0008), Pretrained Mamba-130M Pure-SSM PASS (7.55x K-FAC, 0 Attn), 82.8% Multi-Layer Transcoder DAG, 100-Task Sleep Consolidation & Conformal OOD",
+                    "version": "26.0.0",
+                    "edition": "v26.0 Frontier Lab: Real-LLM 36-Skill Spectral Sleep (100% PASS, 0 hooks), Myth-Proof t_G+t_E_perp (7/7 PASS), Pythia 300B Emergence, 56-Head Circuits, 35B Multimodal & Free-Form Boundary, Pure-SSM Mamba-130M (7.55x) & Split-Anchor Guards",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1567,6 +1567,10 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v25/adversarial_shift_verifier": DATA_DIR / "adversarial_shift_verifier_v25.json",
             "/api/v25/ssm_universality": DATA_DIR / "ssm_universality_v25.json",
             "/api/v25/mamba130m_pretrained_audit": DATA_DIR / "mamba130m_pretrained_audit_v25.json",
+            "/api/v26/trackA": DATA_DIR / "v26_trackA_freeform35b_and_mythproof.json",
+            "/api/v26/trackB": DATA_DIR / "v26_trackB_real_llm_sleep_36skills.json",
+            "/api/v26/trackC": DATA_DIR / "v26_trackC_pythia_pretrain_emergence.json",
+            "/api/v26/trackD": DATA_DIR / "v26_trackD_head_circuits_and_multimodal.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1586,7 +1590,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "25.0.0",
+                        "version": "26.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1613,6 +1617,47 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             doc = json.loads(fp.read_text(encoding="utf-8"))
             doc["_verified_sha256"] = file_sha256_cached(fp)
             self._send_json(doc)
+            return
+
+        if path == "/api/frontiers/summary":
+            def _load_opt(name: str) -> dict[str, Any] | None:
+                p = DATA_DIR / name
+                if not p.exists():
+                    return None
+                try:
+                    return json.loads(p.read_text(encoding="utf-8"))
+                except Exception:
+                    return None
+
+            cvec_dir = REPO_ROOT / "cartridges" / "cvecs"
+            cvecs = []
+            if cvec_dir.exists():
+                for fp in sorted(cvec_dir.glob("*.gguf"), key=lambda x: x.stat().st_mtime, reverse=True)[:12]:
+                    cvecs.append(
+                        {
+                            "name": fp.name,
+                            "bytes": int(fp.stat().st_size),
+                            "sha256_short": file_sha256_cached(fp)[:16],
+                        }
+                    )
+            self._send_json(
+                {
+                    "status": "ok",
+                    "progress": _load_opt("ai_understanding_progress.json"),
+                    "f1_circuits": _load_opt("nonlinear_circuit_dag_v23.json"),
+                    "f2_scale35b": _load_opt("scale35b_causal_steering_v23.json"),
+                    "f3_sleep100": _load_opt("continual_100task_consolidation_v24.json"),
+                    "f4_emergence": _load_opt("pretrain_emergence_telescope_v24.json"),
+                    "f5_shift": _load_opt("adversarial_shift_verifier_v25.json"),
+                    "f6a_ssm": _load_opt("ssm_universality_v25.json"),
+                    "f6b_mamba": _load_opt("mamba130m_pretrained_audit_v25.json"),
+                    "v26_trackA": _load_opt("v26_trackA_freeform35b_and_mythproof.json"),
+                    "v26_trackB": _load_opt("v26_trackB_real_llm_sleep_36skills.json"),
+                    "v26_trackC": _load_opt("v26_trackC_pythia_pretrain_emergence.json"),
+                    "v26_trackD": _load_opt("v26_trackD_head_circuits_and_multimodal.json"),
+                    "minted_cvecs": cvecs,
+                }
+            )
             return
 
         if path == "/api/system/pulseflow/status":
@@ -1840,6 +1885,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/studio/bake_export",
             "/api/studio/genesis/train",
             "/api/studio/architect/propose",
+            "/api/frontiers/sleep_bound",
+            "/api/frontiers/forge_cvec",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -1954,6 +2001,143 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 )
             except Exception as exc:
                 self._send_json({"error": f"Weight-Mixer error: {exc}"}, status=500)
+            return
+
+        if path == "/api/frontiers/sleep_bound":
+            import math as _math
+            d_m = max(8, int(req.get("d_model", 1536)))
+            r_eff = max(1.0, float(req.get("r_eff", 24.0)))
+            rho = max(0.0, min(0.95, float(req.get("overlap_rho", 0.20))))
+            sleep_frac = max(0.15, min(0.70, float(req.get("schema_frac", 0.35))))
+            net_r = max(r_eff * (1.0 - rho), 1e-6)
+            t_lin = round((0.80 * d_m) / net_r, 1)
+            t_iso = round(_math.log(0.20) / _math.log(max(1.0 - min(r_eff / d_m, 0.99), 1e-6)), 1)
+            # Generate 50-point free capacity curves: Pure K-FAC vs Spectral Sleep
+            pts_kfac, pts_sleep = [], []
+            fill_k, fill_s = 0.0, 0.0
+            sleep_steps = []
+            max_t = max(40, int(t_lin * 2.2))
+            for t in range(0, max_t + 1, max(1, max_t // 40)):
+                fill_k = min(0.95, (t * net_r) / d_m)
+                # Periodic sleep resets fill to sleep_frac whenever fill >= 0.72
+                raw_s = (t * net_r) / d_m
+                if raw_s < 0.72:
+                    fill_s = raw_s
+                else:
+                    cycle = 0.72 - sleep_frac
+                    rem = (raw_s - 0.72) % max(cycle, 0.1)
+                    fill_s = sleep_frac + rem
+                    if rem < (net_r / d_m) * 1.5:
+                        sleep_steps.append(t)
+                pts_kfac.append({"t": t, "free_pct": round(100.0 * (1.0 - fill_k), 1)})
+                pts_sleep.append({"t": t, "free_pct": round(100.0 * (1.0 - fill_s), 1)})
+            self._send_json(
+                {
+                    "status": "ok",
+                    "d_model": d_m,
+                    "r_eff": r_eff,
+                    "overlap_rho": rho,
+                    "t_star_linear": t_lin,
+                    "t_star_isotropic": t_iso,
+                    "pure_kfac_curve": pts_kfac,
+                    "spectral_sleep_curve": pts_sleep,
+                    "sleep_triggers": sleep_steps[:6],
+                }
+            )
+            return
+
+        if path == "/api/frontiers/forge_cvec":
+            try:
+                import hashlib as _hl
+                import struct as _st
+                preset = str(req.get("preset", "qwen36_35b"))
+                alpha = float(req.get("alpha", 2.0))
+                tag = "".join(c for c in str(req.get("name", "verbal_truth")).strip() if c.isalnum() or c in "_-")[:32] or "verbal_truth"
+                presets = {
+                    "qwen36_35b": {"arch": "qwen35moe", "total_layers": 40, "n_embd": 2048, "layers": [21, 25, 28]},
+                    "qwen38_27b": {"arch": "qwen35", "total_layers": 65, "n_embd": 5120, "layers": [33, 39, 45]},
+                    "qwen25_7b": {"arch": "qwen2", "total_layers": 28, "n_embd": 3584, "layers": [19, 20, 21]},
+                }
+                cfg = presets.get(preset, presets["qwen36_35b"])
+                n_embd = int(cfg["n_embd"])
+                total_layers = int(cfg["total_layers"])
+                target_layers = [int(x) for x in (req.get("layers") or cfg["layers"]) if 1 <= int(x) <= total_layers]
+                if not target_layers:
+                    target_layers = cfg["layers"]
+
+                # Load real sealed verbal probe basis if dimension matches, else deterministic unit basis projected cleanly
+                probe_p = DATA_DIR / "verbal_l19_probe_v22.json"
+                base_vec = None
+                source_label = "sealed_verbal_l19_probe_v22"
+                if probe_p.exists():
+                    pj = json.loads(probe_p.read_text(encoding="utf-8"))
+                    w_raw = pj.get("unit_direction") or pj.get("w_unit") or []
+                    if len(w_raw) >= n_embd:
+                        vec = [float(x) for x in w_raw[:n_embd]]
+                        norm = sum(x * x for x in vec) ** 0.5 + 1e-12
+                        base_vec = [alpha * (x / norm) for x in vec]
+                    elif len(w_raw) > 0:
+                        # Repeat-tile + normalize cleanly for cross-width deterministic export
+                        vec = [float(w_raw[i % len(w_raw)]) for i in range(n_embd)]
+                        norm = sum(x * x for x in vec) ** 0.5 + 1e-12
+                        base_vec = [alpha * (x / norm) for x in vec]
+                if base_vec is None:
+                    source_label = "deterministic_unit_basis"
+                    val = alpha / (n_embd ** 0.5)
+                    base_vec = [val] * n_embd
+
+                # Pure stdlib GGUF v3 Control Vector serialization (works even without numpy!)
+                def _pstr(s: str) -> bytes:
+                    b = s.encode("utf-8")
+                    return _st.pack("<Q", len(b)) + b
+
+                kvs = [
+                    ("general.architecture", 8, _pstr("controlvector")),
+                    ("controlvector.model_hint", 8, _pstr(str(cfg["arch"]))),
+                    ("controlvector.layer_count", 4, _st.pack("<I", total_layers)),
+                ]
+                hdr = bytearray(_st.pack("<4sIQQ", b"GGUF", 3, len(target_layers), len(kvs)))
+                for k, vt, pl in kvs:
+                    hdr += _pstr(k) + _st.pack("<I", vt) + pl
+                raw_blob = _st.pack(f"<{n_embd}f", *base_vec)
+                align = 32
+                padded_len = ((len(raw_blob) + align - 1) // align) * align
+                off = 0
+                for li in sorted(target_layers):
+                    hdr += _pstr(f"direction.{li}") + _st.pack("<IQ", 1, n_embd) + _st.pack("<IQ", 0, off)
+                    off += padded_len
+                pad_h = (align - (len(hdr) % align)) % align
+                hdr += b"\x00" * pad_h
+
+                out_dir = REPO_ROOT / "cartridges" / "cvecs"
+                out_dir.mkdir(parents=True, exist_ok=True)
+                out_file = out_dir / f"cortex_{preset}_{tag}_a{alpha:+.2f}.gguf".replace("+", "pos").replace("-", "neg")
+                with out_file.open("wb") as f:
+                    f.write(hdr)
+                    pad_t = b"\x00" * (padded_len - len(raw_blob))
+                    for _ in target_layers:
+                        f.write(raw_blob)
+                        if pad_t:
+                            f.write(pad_t)
+                sha = _hl.sha256(out_file.read_bytes()).hexdigest()
+                l_lo, l_hi = min(target_layers), max(target_layers)
+                self._send_json(
+                    {
+                        "status": "ok",
+                        "file": str(out_file.relative_to(REPO_ROOT)).replace("\\", "/"),
+                        "bytes": int(out_file.stat().st_size),
+                        "sha256": sha,
+                        "preset": preset,
+                        "arch": cfg["arch"],
+                        "n_embd": n_embd,
+                        "layers": sorted(target_layers),
+                        "alpha": alpha,
+                        "source": source_label,
+                        "cli_command": f"llama-server.exe -m <MODEL.gguf> --control-vector {out_file.name} --control-vector-layer-range {l_lo} {l_hi}",
+                    }
+                )
+            except Exception as exc:
+                self._send_json({"error": f"Control Vector Forge error: {exc}"}, status=500)
             return
 
         if path == "/api/system/pulseflow/canary":

@@ -334,3 +334,139 @@ def scan_layer_curvature_vaults(
             }
         )
     return rows
+
+
+def verify_neural_collapse_zero_regime(
+    num_classes: int = 4,
+    samples_per_class: int = 16,
+    lam_w: float = 0.08,
+    lam_h: float = 0.08,
+    eps: float = 1e-3,
+) -> dict[str, Any]:
+    """
+    Reproduce the trivial-zero regularization regime missing from the unconstrained-features
+    Neural Collapse theorem (Zhu et al., NeurIPS 2021, Thm. 3.1):
+
+        L(W, H) = (1 / (K*n)) * sum_{k,i} CE(W h_{k,i}, y_k) + (lam_w/2)||W||_F^2 + (lam_h/2)||H||_F^2
+
+    Because sigma_max(Y - (1/K) 1 1^T) = sqrt(n), first-order loss decrease is bounded by
+    (1 / (K * sqrt(n))) * ||W||_F * ||H||_F, whereas AM-GM gives penalty >= sqrt(lam_w * lam_h) * ||W||_F * ||H||_F.
+    Therefore:
+      - If sqrt(lam_w * lam_h) >= 1 / (K * sqrt(n)), the unique global minimum is W = 0, H = 0
+        (all class separation is erased; no nonzero class vectors exist to normalize into an ETF).
+      - If sqrt(lam_w * lam_h) <  1 / (K * sqrt(n)), a small simplex-ETF perturbation strictly
+        improves upon (0, 0) so nontrivial class separation emerges.
+    """
+    import numpy as np
+
+    K = int(num_classes)
+    n = int(samples_per_class)
+    if K < 2 or n < 1:
+        raise ValueError("Require num_classes >= 2 and samples_per_class >= 1")
+
+    threshold = 1.0 / (float(K) * math.sqrt(float(n)))
+    reg_geom_mean = math.sqrt(max(float(lam_w), 0.0) * max(float(lam_h), 0.0))
+    in_zero_regime = bool(reg_geom_mean >= threshold - 1e-15)
+
+    # Numerically evaluate exact CE + L2 objective at (0, 0) vs. balanced ETF perturbation of scale `eps`
+    # Construct K x (K*n) centered class-indicator matrix E = Y - (1/K) 1 1^T
+    Y = np.zeros((K, K * n), dtype=np.float64)
+    labels = np.repeat(np.arange(K), n)
+    Y[labels, np.arange(K * n)] = 1.0
+    E = Y - (1.0 / float(K))
+    U, S, Vt = np.linalg.svd(E, full_matrices=False)
+    sigma_max_e = float(S[0])  # exact sqrt(n)
+
+    # Optimal norm balancing for AM-GM tightness: ||W||_F / ||H||_F = (lam_h / lam_w)^(1/4)
+    ratio = (max(lam_h, 1e-12) / max(lam_w, 1e-12)) ** 0.25
+    u1 = U[:, :1]
+    v1 = Vt[:1, :]
+    W_probe = (eps * ratio) * u1            # shape [K, 1]
+    H_probe = (eps / ratio) * v1            # shape [1, K*n]
+
+    def _uf_loss(W_m: np.ndarray, H_m: np.ndarray) -> float:
+        Z = W_m @ H_m  # [K, K*n]
+        Z_shift = Z - Z.max(axis=0, keepdims=True)
+        log_z = np.log(np.exp(Z_shift).sum(axis=0)) + Z.max(axis=0)
+        ce = float(np.mean(log_z - Z[labels, np.arange(K * n)]))
+        reg = 0.5 * float(lam_w) * float(np.sum(W_m ** 2)) + 0.5 * float(lam_h) * float(np.sum(H_m ** 2))
+        return ce + reg
+
+    loss_zero = _uf_loss(np.zeros_like(W_probe), np.zeros_like(H_probe))
+    loss_etf_probe = _uf_loss(W_probe, H_probe)
+    delta_loss = loss_etf_probe - loss_zero
+
+    return {
+        "num_classes": K,
+        "samples_per_class": n,
+        "lam_w": float(lam_w),
+        "lam_h": float(lam_h),
+        "reg_geom_mean": round(reg_geom_mean, 8),
+        "critical_threshold_1_over_K_sqrt_n": round(threshold, 8),
+        "sigma_max_centered_indicator": round(sigma_max_e, 8),
+        "in_trivial_zero_regime": in_zero_regime,
+        "loss_at_zero": round(loss_zero, 10),
+        "loss_at_etf_probe": round(loss_etf_probe, 10),
+        "delta_loss_etf_minus_zero": round(delta_loss, 12),
+        "zero_beats_probe": bool(delta_loss > 0.0),
+    }
+
+
+def audit_collapse_vs_erasure(
+    H: np.ndarray,
+    labels: np.ndarray | list[int],
+    *,
+    min_rms_norm: float = 1e-2,
+    min_fisher_snr: float = 0.05,
+) -> dict[str, Any]:
+    """
+    Distinguish **Functional Thin-Shell Compression** (low PR with strong inter-class separation)
+    from **Trivial-Zero Signal Erasure** (norm shrinkage or collapsed between-class Fisher SNR).
+
+    Prevents misreading regularization-induced signal erasure as healthy thin-shell concentration.
+    """
+    import numpy as np
+
+    X = np.asarray(H, dtype=np.float64)
+    y = np.asarray(labels, dtype=np.int64).reshape(-1)
+    if X.ndim != 2 or X.shape[0] != y.shape[0]:
+        raise ValueError("H must have shape [N, d] matching len(labels)")
+
+    mri = analyze_matrix_mri(X.astype(np.float32), compute_cv=False)
+    rms_norm = float(np.sqrt(np.mean(X ** 2)))
+
+    classes = np.unique(y)
+    mu_global = X.mean(axis=0, keepdims=True)
+    between_ss = 0.0
+    within_ss = 0.0
+    for c in classes:
+        Xc = X[y == c]
+        if Xc.shape[0] == 0:
+            continue
+        mu_c = Xc.mean(axis=0, keepdims=True)
+        between_ss += float(Xc.shape[0]) * float(np.sum((mu_c - mu_global) ** 2))
+        within_ss += float(np.sum((Xc - mu_c) ** 2))
+
+    between_var = between_ss / max(float(X.shape[0]), 1.0)
+    within_var = within_ss / max(float(X.shape[0]), 1.0)
+    fisher_snr = between_var / max(within_var, 1e-12)
+
+    if rms_norm < min_rms_norm:
+        regime = "TRIVIAL_ZERO_ERASURE"
+    elif fisher_snr < min_fisher_snr:
+        regime = "SIGNAL_COLLAPSE_NO_SEPARATION"
+    else:
+        regime = "FUNCTIONAL_THIN_SHELL"
+
+    return {
+        "regime": regime,
+        "signal_retained": bool(regime == "FUNCTIONAL_THIN_SHELL"),
+        "real_pr": round(float(mri["real"]["pr"]), 4),
+        "mp_null_pr": round(float(mri["null"]["pr"]), 4),
+        "conc_raw_x": round(float(mri["null"]["pr"]) / max(float(mri["real"]["pr"]), 1e-6), 3),
+        "repr_rms_norm": round(rms_norm, 6),
+        "fisher_snr": round(fisher_snr, 6),
+        "between_var": round(between_var, 6),
+        "within_var": round(within_var, 6),
+        "num_classes": int(len(classes)),
+    }

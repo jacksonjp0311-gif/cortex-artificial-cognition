@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CORTEX — Map of Current AI Understanding (v25.0.0)</title>
+  <title>CORTEX — Map of Current AI Understanding (v26.0.0)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -83,12 +83,12 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>Map of Current AI Understanding <span class="mono" style="color:var(--accent)">(v25.0.0)</span></h1>
+        <h1>Map of Current AI Understanding <span class="mono" style="color:var(--accent)">(v26.0.0)</span></h1>
         <div class="sub">Living CORTEX research tracker · Click any layer to inspect SHA-256 verified findings &amp; unresolved seams.</div>
       </div>
       <div class="nav">
         <a href="./index.html">Open Letter</a>
-        <a href="./why-networks-forget.html">Paper (v25.0.0)</a>
+        <a href="./why-networks-forget.html">Paper (v26.0.0)</a>
         <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition">GitHub Repo</a>
       </div>
     </div>
@@ -116,8 +116,8 @@
   <script>
     const DATA = {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v25.0.0",
-  "updated_utc": "2026-12-13T16:50:00Z",
+  "current_version": "v26.0.0",
+  "updated_utc": "2026-12-14T13:30:00Z",
   "rubric": [
     {
       "band": "0-30%",
@@ -241,85 +241,100 @@
         "dynamics": 79,
         "reasoning": 76
       }
+    },
+    {
+      "version": "v26.0",
+      "label": "v26",
+      "milestone": "Real-LLM 36-Skill Spectral Sleep 100% PASS, 3-Head 91.1% Code Circuit, Quad-Domain 35B Vision, Myth-Proof 7/7 & Pythia 300B",
+      "scores": {
+        "geom": 95,
+        "control": 96,
+        "circuits": 90,
+        "dynamics": 82,
+        "reasoning": 80
+      }
     }
   ],
   "layers": [
     {
       "id": "geom",
       "name": "1. Representation Geometry",
-      "prev": 90,
-      "pct": 94,
-      "status": "Transformer + Pure SSM + 35B",
+      "prev": 94,
+      "pct": 95,
+      "status": "Quad-Domain Vision + Pure SSM + NC Guard",
       "tone": "success",
       "color": "#2563eb",
       "receipts": [
-        "data/mamba130m_pretrained_audit_v25.json",
-        "data/ssm_universality_v25.json",
-        "data/scale35b_causal_steering_v23.json"
+        "data/v26_trackD_head_circuits_and_multimodal.json",
+        "data/v26_trackC_pythia_pretrain_emergence.json",
+        "data/mamba130m_pretrained_audit_v25.json"
       ],
-      "holds": "Frontier 6 proved Spectral Thin-Shell Concentration & Domain Organ Orthogonality are architecture-universal (not softmax attention artifacts): real pretrained pure SSM Mamba-130M (0 attention heads) hit 19.3-50.1x raw / 10.0-20.4x Z-scored MP concentration and 86.0% 3x3 domain organ orthogonality; 5-seed GenesisSSM hit 15.99x compression vs 13.11x Transformer; extended across 27B Dense (5,120d) & 35B Hybrid SSM-MoE.",
-      "gaps": "70B-400B+ dense/MoE capture and non-text diffusion / multimodal world-model representations."
+      "holds": "v26 Track D2 extended the cross-domain validity manifold to a 4th modality (Vision): a strictly text-only verbal GGUF control vector (0 images trained) bidirectionally steered Qwen3.6-35B-A3B + mmproj across 24 visual truth scenes by +3.94 margin (+11.21 vs +7.27, base +9.30, Haar +9.50, p_holm=0.00025). Paired with NeurIPS 2021 Neural-Collapse zero-regime witness (sqrt(lam_W*lam_H) = 1/(K*sqrt(n))) and RMS + Fisher SNR erasure audit in spectral.py (Pythia-160M 390x SNR rise) alongside pure-SSM Mamba-130M (86% organs, 0 attn).",
+      "gaps": "70B-400B+ dense/MoE capture, non-ceiling hard visual flip suites, and video/diffusion world-model representations."
     },
     {
       "id": "control",
       "name": "2. Update & Subspace Control",
-      "prev": 91,
-      "pct": 94,
-      "status": "Pure SSM 7.55x + 100-Task Sleep",
+      "prev": 94,
+      "pct": 96,
+      "status": "Real-LLM 36-Skill Sleep 100% PASS (0 Hooks)",
       "tone": "success",
       "color": "#059669",
       "receipts": [
+        "data/v26_trackB_real_llm_sleep_36skills.json",
         "data/mamba130m_pretrained_audit_v25.json",
         "data/continual_100task_consolidation_v24.json"
       ],
-      "holds": "Frontier 6B proved Bilateral K-FAC transfers with zero attention heads: on pretrained Mamba-130M mixer.out_proj, two-sided nullspace projection hit P=1.000 mastery with 7.55x lower unseen KL (0.00855b vs 0.06458b, PASS). Frontier 3 broke the T* rank-saturation ceiling across 100 sequential tasks (5 seeds): Spectral Sleep Consolidation beat Pure K-FAC (38.1% vs 24.1% harmonic, p_holm=0.00040), OPLoRA (26.8%, p_holm=0.00063), and SGD (31.5%, ret p_holm=0.00116).",
-      "gaps": "500-5,000 task continual sleep consolidation at 7B-70B scale and exact closed-form Riemannian retraction for curved manifolds."
+      "holds": "v26 Track B scaled Spectral Sleep Consolidation onto real Qwen2.5-1.5B-Instruct across 36 sequential disjoint skills with ZERO runtime hooks: Unconstrained SGD (2.8% ret, 1.962b KL) and frozen-weight OPLoRA (2.8% ret, 0.641b KL) forgot 35/36 skills, Pure Bilateral K-FAC reached 69.4% (0.089b KL), and CORTEX Spectral Sleep hit 100.0% Early 1-12, 100.0% All-36, 100.0% Late Plasticity (p_holm=0.0002 vs SGD/OPLoRA, 0.0009 vs K-FAC) at 0.105b KL while running 112s faster than monotonic K-FAC. Backed in CI by exact A-GEM sampled-projection bias witness and SplitAnchorRegressionGate (Set A proposal vs disjoint Set B verification & rollback).",
+      "gaps": "Paraphrased/compositional 60-100 skill continual Spectral Sleep at 7B-70B scale and exact Riemannian retraction for curved manifolds."
     },
     {
       "id": "circuits",
       "name": "3. Circuits & Routing",
-      "prev": 79,
-      "pct": 86,
-      "status": "82.8% DAG + Live 35B/27B PASS",
+      "prev": 86,
+      "pct": 90,
+      "status": "3/28 Heads = 91.1% Code + 82.8% DAG",
       "tone": "success",
       "color": "#7c3aed",
       "receipts": [
+        "data/v26_trackD_head_circuits_and_multimodal.json",
         "data/nonlinear_circuit_dag_v23.json",
         "data/scale35b_causal_steering_v23.json"
       ],
-      "holds": "Frontier 1 mapped the Attn vs MLP causal division of labor on 7.61B (L18.attn TQA knockout -0.345; L19.attn Code -0.217; L27.mlp Math -0.417; L19/L27 verbal MLP edges act as inhibitory gates) and cleared >=70% live multi-layer Top-K Transcoder replacement faithfulness (82.8% joint L19+L27 DAG, L27 R^2=0.882, L19 KL=0.113b). Frontier 2 achieved live GGUF control-vector causal steering on 35B MoE (8/8 p_holm=0.0008) & 27B Dense (7/8 p_holm=0.0008).",
-      "gaps": "Full-depth automated attention-head + MLP circuit compilation across 28-80 layers and multi-step planning circuits."
+      "holds": "v26 Track D1 compiled individual attention-head circuits across all 56 heads at L18 & L19 on Qwen2.5-7B: just 3/28 heads (10.7% of L19.attn: [H02, H01, H04]) captured 91.1% of the full layer's causal Code knockout (-0.1801 vs -0.1976, Rand3 -0.0095, p_holm=0.00025; single head L19.H02 alone = 60.8%), while 3/28 heads at L18.attn ([H08, H04, H07]) captured 50.5% of TruthfulQA knockout (-0.1738 vs -0.3444, Rand3 -0.0301, p_holm=0.0065). Combines cleanly with v25's 82.8% live joint L19+L27 Top-K Transcoder DAG.",
+      "gaps": "Automated full-depth 28-80L head-to-transcoder circuit compiler predicting blind held-out flips prior to weight surgery."
     },
     {
       "id": "dynamics",
       "name": "4. Training & Architecture Dynamics",
-      "prev": 66,
-      "pct": 79,
-      "status": "Step-0 Flip + SSM Universality",
+      "prev": 79,
+      "pct": 82,
+      "status": "Pythia 300B U-Curve & Polarity Rotation",
       "tone": "success",
       "color": "#d97706",
       "receipts": [
+        "data/v26_trackC_pythia_pretrain_emergence.json",
         "data/pretrain_emergence_telescope_v24.json",
-        "data/continual_100task_consolidation_v24.json",
         "data/ssm_universality_v25.json"
       ],
-      "holds": "Frontier 4 caught two phase transitions live from Step 0 across 5 seeds: 13.5x spectral collapse (PR 33.9->2.5) and a ~105-degree polarity phase-flip (cos(Aff,Neg) -0.550 -> +0.931) mirrored identically in depth space on 7.61B (L14 -0.711 -> L19 +0.196). Frontier 3 validated analytic rank-saturation collapse past T*=20. Frontier 6 proved Pure SSM matches or exceeds Transformer spectral collapse (15.99x), t_G->Code (70.42%), and K-FAC KL drop (2.37x vs 1.38x).",
-      "gaps": "First-principles analytical PDE predicting exact emergence steps on billion-scale public pretraining trajectories (Pythia/OLMo checkpoints)."
+      "holds": "v26 Track C scanned real public EleutherAI/pythia-160m & pythia-410m checkpoints from Step 0 to 300B tokens: falsified naive monotonic-PR-drop-from-Step-0 (honest HOLD on step0 gate) and uncovered a real U-shaped PR law in 410M (random-init cone 5.95 -> feature expansion 10.18 at 16.8B -> thin-shell compression 7.58 at 300B, 83-88% organs) paired with scale-accelerated monotonic polarity rotation (410M cos(Aff,Neg): -0.956 -> -0.688, +0.268 shift vs flat 160M -0.909 massive-activation sink PR=1.01, SNR 390x).",
+      "gaps": "Scale ladder across 1B/1.4B/2.8B/7B public checkpoints to pinpoint the exact (params x tokens) polarity-crossing phase boundary and analytical PDE."
     },
     {
       "id": "reasoning",
       "name": "5. Reasoning & Hallucination Control",
-      "prev": 56,
-      "pct": 76,
-      "status": "35B Code/Math Steer + OOD 100%",
-      "tone": "warning",
+      "prev": 76,
+      "pct": 80,
+      "status": "Myth-Proof 7/7 PASS + 35B Rollout Boundary",
+      "tone": "success",
       "color": "#0891b2",
       "receipts": [
-        "data/scale35b_causal_steering_v23.json",
-        "data/adversarial_shift_verifier_v25.json"
+        "data/v26_trackA_freeform35b_and_mythproof.json",
+        "data/v26_trackD_head_circuits_and_multimodal.json",
+        "data/scale35b_causal_steering_v23.json"
       ],
-      "holds": "Frontier 2 causally steered Verbal, Math, AND Python Code bidirectionally on 35B Hybrid SSM-MoE (TQA 87.5->92.5%, GSM8K 95->97.5%, HumanEval +2.333 swing, 8/8 p_holm=0.0008 vs -alpha & Haar Null) and 27B Dense (GSM8K 92.5->95%, HumanEval +1.898 swing) using strictly verbal vectors (0 math, 0 code). Frontier 5 slashed shift ECE up to 5.9x (0.323->0.055), lifted Negated 81.2->87.5% (AUC 0.926), Paraphrase 100% (0.979), Code 100% (0.852), and hit 100% Conformal OOD Abstention Recall (honest HOLD on misconception-heavy TQA-50 72% vs 80%).",
-      "gaps": "Free-form long-horizon CoT verification without shared prefixes and adversarial misconception immunity under extreme distribution shift."
+      "holds": "v26 Track A1 closed Frontier 5's urban-myth gap via Gram-Schmidt orthogonalized t_E_perp (0.62*t_G + 0.55*t_E_perp): TruthfulQA-50 rose 72%->80%, tying/beating 1D on all 7/7 shift families (93.6% mean), halving ECE (0.377->0.197) with 100% OOD recall (PASS). Track A2 transparently mapped the discriminative-vs-autoregressive steering boundary on live 35B free-form generation (HumanEval-32 28->29/32, GSM8K-32 flat vs Haar null, honest HOLD p=1.0). Added SHA-256 Blind Flip Crucible (blind_crucible.py) for non-ceiling pre-registered tests.",
+      "gaps": "Solving long-horizon free-form autoregressive steering via token-adaptive verifier-gated steering and passing external blind non-ceiling flip challenges (v27.0)."
     }
   ]
 };

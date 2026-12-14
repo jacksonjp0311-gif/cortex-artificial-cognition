@@ -364,6 +364,8 @@ class LlamaSteeredServer:
         cvec_path: str | Path | None = None,
         cvec_scale: float = 1.0,
         layer_range: tuple[int, int] | None = None,
+        mmproj_path: str | Path | None = None,
+        disable_thinking: bool = False,
         ctx_size: int = 2048,
         ngl: int = 999,
         llama_server_exe: str | Path = DEFAULT_LLAMA_SERVER_EXE,
@@ -373,6 +375,8 @@ class LlamaSteeredServer:
         self.cvec_path = Path(cvec_path) if cvec_path is not None else None
         self.cvec_scale = float(cvec_scale)
         self.layer_range = layer_range
+        self.mmproj_path = Path(mmproj_path) if mmproj_path is not None else None
+        self.disable_thinking = bool(disable_thinking)
         self.ctx_size = int(ctx_size)
         self.ngl = int(ngl)
         self.llama_server_exe = Path(llama_server_exe)
@@ -399,6 +403,10 @@ class LlamaSteeredServer:
             "1",
             "--no-webui",
         ]
+        if self.mmproj_path is not None:
+            cmd.extend(["--mmproj", str(self.mmproj_path)])
+        if self.disable_thinking:
+            cmd.extend(["--reasoning", "off", "--reasoning-budget", "0"])
         if self.cvec_path is not None:
             # Always pass --control-vector (without :scale) to avoid Windows drive-letter colon parsing bugs!
             cmd.extend(["--control-vector", str(self.cvec_path)])

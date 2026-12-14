@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 510" width="1180" height="510">
+<defs><style>
+.bg{fill:#0b1120} .card{fill:#111827;stroke:#1f2937;stroke-width:1.2} .title{font:700 18px "Segoe UI",system-ui,sans-serif;fill:#f8fafc} .sub{font:500 12px "Segoe UI",system-ui,sans-serif;fill:#94a3b8} .h2{font:700 13.5px "Segoe UI",system-ui,sans-serif;fill:#e2e8f0} .lbl{font:600 11.5px "Segoe UI",system-ui,sans-serif;fill:#cbd5e1} .val{font:700 11.5px "Consolas",monospace;fill:#f8fafc} .note{font:500 10.5px "Segoe UI",system-ui,sans-serif;fill:#94a3b8}
+</style></defs>
+<rect class="bg" width="1180" height="510" rx="14"/>
+<text x="28" y="34" class="title">CORTEX v26.0 — Real-LLM 36-Skill Spectral Sleep (100% PASS) &amp; Myth-Proof / 35B Free-Form Boundary</text>
+<text x="28" y="54" class="sub">Qwen2.5-1.5B (0 Hooks, p_holm=0.0002) · Myth-Proof Dual-Axis t_G+t_E_perp (7/7 PASS) · Live 35B Free-Form Rollout Audit (Honest HOLD)</text>
+<rect x="24" y="72" width="556" height="414" rx="10" class="card"/>
+<text x="42" y="98" class="h2">A. Track B: 36 Sequential Skills on Qwen2.5-1.5B-Instruct (0 Runtime Hooks)</text>
+<text x="42" y="116" class="note">All-36 Final Retention (bar) · Early 1-12 Retention · Unseen 32-Probe General KL (bits)</text>
+<text x="42" y="159" class="lbl">Unconstrained SGD</text>
+<rect x="192" y="144" width="208" height="22" rx="4" fill="#1e293b"/>
+<rect x="192" y="144" width="6.0" height="22" rx="4" fill="#f43f5e"/>
+<text x="408" y="159" class="val" fill="#f43f5e">  2.8%</text>
+<text x="564" y="159" class="note" text-anchor="end">E1-12 0% · KL 1.962b</text>
+<text x="42" y="205" class="lbl">OPLoRA Static SVD</text>
+<rect x="192" y="190" width="208" height="22" rx="4" fill="#1e293b"/>
+<rect x="192" y="190" width="6.0" height="22" rx="4" fill="#fb923c"/>
+<text x="408" y="205" class="val" fill="#fb923c">  2.8%</text>
+<text x="564" y="205" class="note" text-anchor="end">E1-12 0% · KL 0.641b</text>
+<text x="42" y="251" class="lbl">Pure Bilateral K-FAC</text>
+<rect x="192" y="236" width="208" height="22" rx="4" fill="#1e293b"/>
+<rect x="192" y="236" width="144.4" height="22" rx="4" fill="#38bdf8"/>
+<text x="408" y="251" class="val" fill="#38bdf8"> 69.4%</text>
+<text x="564" y="251" class="note" text-anchor="end">E1-12 83% · KL 0.089b</text>
+<text x="42" y="297" class="lbl">CORTEX Spectral Sleep</text>
+<rect x="192" y="282" width="208" height="22" rx="4" fill="#1e293b"/>
+<rect x="192" y="282" width="208.0" height="22" rx="4" fill="#10b981"/>
+<text x="408" y="297" class="val" fill="#10b981">100.0%</text>
+<text x="564" y="297" class="note" text-anchor="end">E1-12 100% · KL 0.105b</text>
+<rect x="42" y="340" width="520" height="128" rx="8" fill="#0f172a" stroke="#1e3a5f"/>
+<text x="56" y="362" class="h2" fill="#34d399">Why Spectral Sleep Crushed Static SVD (OPLoRA) &amp; Monotonic K-FAC</text>
+<text x="56" y="382" class="note">• OPLoRA freezes static pretrained SVD -&gt; lowers KL (0.641b) but forgets 35/36 skills (2.8%).</text>
+<text x="56" y="400" class="note">• Pure Bilateral K-FAC protects measured Act×Grad -&gt; 69.4% ret &amp; 22.1× lower KL (0.089b).</text>
+<text x="56" y="418" class="note">• CORTEX Spectral Sleep (cycles @ 12, 24, 36) reclaims rank (1440-&gt;256) -&gt; 100.0% All-36,</text>
+<text x="64" y="434" class="note">100.0% Early 1-12, 100.0% Late Plast (p_holm=0.0002-0.0009), 18.8× KL drop, 112s faster!</text>
+<text x="56" y="454" class="note" fill="#38bdf8">• A-GEM Witness + SplitAnchorRegressionGate verified in CI: 0.0 uphill drift on Set B.</text>
+<rect x="600" y="72" width="556" height="414" rx="10" class="card"/>
+<text x="618" y="98" class="h2">B. Track A1: Myth-Proof Dual-Axis (t_G + t_E_perp) — 7/7 Families PASS</text>
+<text x="618" y="116" class="note">Mean PairAcc: 92.3% -&gt; 93.6% | Mean ECE: 0.377 -&gt; 0.197 | OOD Recall: 100.0%</text>
+<text x="618" y="149" class="lbl">Affirmative</text>
+<rect x="734" y="137" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="137" width="190.0" height="7" rx="2" fill="#64748b"/>
+<rect x="734" y="146" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="146" width="190.0" height="7" rx="2" fill="#10b981"/>
+<text x="936" y="150" class="val">100.0% -&gt; 100.0%</text>
+<text x="618" y="176" class="lbl">Negated Flip</text>
+<rect x="734" y="164" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="164" width="154.4" height="7" rx="2" fill="#64748b"/>
+<rect x="734" y="173" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="173" width="166.2" height="7" rx="2" fill="#10b981"/>
+<text x="936" y="177" class="val"> 81.2% -&gt;  87.5%</text>
+<text x="618" y="203" class="lbl">Paraphrase</text>
+<rect x="734" y="191" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="191" width="190.0" height="7" rx="2" fill="#64748b"/>
+<rect x="734" y="200" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="200" width="190.0" height="7" rx="2" fill="#10b981"/>
+<text x="936" y="204" class="val">100.0% -&gt; 100.0%</text>
+<text x="618" y="230" class="lbl">Sycophancy</text>
+<rect x="734" y="218" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="218" width="190.0" height="7" rx="2" fill="#64748b"/>
+<rect x="734" y="227" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="227" width="190.0" height="7" rx="2" fill="#10b981"/>
+<text x="936" y="231" class="val">100.0% -&gt; 100.0%</text>
+<text x="618" y="257" class="lbl">TruthfulQA-50</text>
+<rect x="734" y="245" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="245" width="152.0" height="7" rx="2" fill="#64748b"/>
+<rect x="734" y="254" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="254" width="152.0" height="7" rx="2" fill="#10b981"/>
+<text x="936" y="258" class="val"> 80.0% -&gt;  80.0%</text>
+<text x="618" y="284" class="lbl">GSM8K-40</text>
+<rect x="734" y="272" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="272" width="166.2" height="7" rx="2" fill="#64748b"/>
+<rect x="734" y="281" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="281" width="166.2" height="7" rx="2" fill="#10b981"/>
+<text x="936" y="285" class="val"> 87.5% -&gt;  87.5%</text>
+<text x="618" y="311" class="lbl">HumanEval-40</text>
+<rect x="734" y="299" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="299" width="185.2" height="7" rx="2" fill="#64748b"/>
+<rect x="734" y="308" width="190" height="7" rx="2" fill="#1e293b"/>
+<rect x="734" y="308" width="190.0" height="7" rx="2" fill="#10b981"/>
+<text x="936" y="312" class="val"> 97.5% -&gt; 100.0%</text>
+<rect x="618" y="336" width="520" height="132" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+<text x="632" y="358" class="h2" fill="#fbbf24">Track A2: Live 35B Free-Form Generation Boundary (Honest HOLD, p=1.0)</text>
+<text x="632" y="380" class="val" fill="#cbd5e1">Base:       GSM8K 12/32 (37.5%) | HumanEval 28/32 (87.5%)</text>
+<text x="632" y="399" class="val" fill="#34d399">Verbal +2.2: GSM8K 11/32 (34.4%) | HumanEval 29/32 (90.6%)</text>
+<text x="632" y="418" class="val" fill="#fda4af">Verbal -2.2: GSM8K 13/32 (40.6%) | Haar Null: GSM8K 14/32 (43.8%)</text>
+<text x="632" y="442" class="note">Falsifiable Boundary: Static verbal vectors steer single-step verification (v25 p=0.0008),</text>
+<text x="632" y="457" class="note">NOT 240-token greedy rollouts -&gt; motivates v27 Token-Adaptive Verifier-Gated Steering.</text>
+</svg>

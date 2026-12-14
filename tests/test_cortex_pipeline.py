@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "25.0.0")
+        self.assertEqual(health["version"], "26.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         f2 = self._get_json("/api/v23/scale35b_causal_steering")
@@ -175,7 +175,24 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "25.0.0")
+        self.assertEqual(studio_st["version"], "26.0.0")
+
+        fr_sum = self._get_json("/api/frontiers/summary")
+        self.assertIn("progress", fr_sum)
+        self.assertIn("v26_trackB", fr_sum)
+        self.assertEqual(fr_sum["v26_trackB"]["verdict"], "PASS")
+        self.assertAlmostEqual(fr_sum["v26_trackB"]["arms"]["cortex_spectral_sleep"]["all_36_acc"], 1.0, places=4)
+
+        req_sb = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/api/frontiers/sleep_bound",
+            data=json.dumps({"d_model": 1536, "r_eff": 38, "overlap_rho": 0.15, "schema_frac": 0.35}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req_sb, timeout=10) as resp_sb:
+            sb_data = json.loads(resp_sb.read().decode("utf-8"))
+        self.assertGreater(sb_data["t_star_linear"], 25.0)
+        self.assertGreater(len(sb_data["spectral_sleep_curve"]), 10)
         self.assertIn("cartridges", studio_st)
         self.assertIn("model_catalog", studio_st)
         self.assertTrue(any("OLMo-2" in m["id"] for m in studio_st["model_catalog"]))
@@ -682,6 +699,126 @@ class TestCortexStudioV16SDK(unittest.TestCase):
         ssm = GenesisSSM(vocab_size=256, d_model=32, n_layers=2, d_state=8)
         snap = snapshot_emergence_metrics(ssm, cur["probes"], layer_idx=-1, device="cpu")
         self.assertGreater(snap["spectral_pr"], 1.0)
+
+    def test_v26_neural_collapse_and_agem_split_anchor_gates(self) -> None:
+        import numpy as np
+        from cortex_lab.spectral import audit_collapse_vs_erasure, verify_neural_collapse_zero_regime
+
+        # 1. NeurIPS 2021 Neural Collapse trivial-zero regime witness: sqrt(lam_w * lam_h) >= 1 / (K * sqrt(n))
+        at_thresh = verify_neural_collapse_zero_regime(num_classes=4, samples_per_class=16, lam_w=0.0625, lam_h=0.0625)
+        self.assertTrue(at_thresh["in_trivial_zero_regime"])
+        self.assertTrue(at_thresh["zero_beats_probe"])
+        self.assertAlmostEqual(at_thresh["critical_threshold_1_over_K_sqrt_n"], 0.0625, places=6)
+
+        below_thresh = verify_neural_collapse_zero_regime(num_classes=4, samples_per_class=16, lam_w=0.05, lam_h=0.05)
+        self.assertFalse(below_thresh["in_trivial_zero_regime"])
+        self.assertFalse(below_thresh["zero_beats_probe"])
+        self.assertLess(below_thresh["delta_loss_etf_minus_zero"], 0.0)
+
+        # 2. Collapse vs Signal Erasure audit separates thin shells from zero-erasure
+        rng = np.random.default_rng(2026)
+        H_good = np.vstack([rng.normal(2.0, 0.1, (20, 16)), rng.normal(-2.0, 0.1, (20, 16))])
+        y = np.array([0] * 20 + [1] * 20)
+        self.assertEqual(audit_collapse_vs_erasure(H_good, y)["regime"], "FUNCTIONAL_THIN_SHELL")
+        self.assertEqual(audit_collapse_vs_erasure(H_good * 1e-4, y)["regime"], "TRIVIAL_ZERO_ERASURE")
+        self.assertEqual(audit_collapse_vs_erasure(rng.normal(0.0, 1.0, (40, 16)), y)["regime"], "SIGNAL_COLLAPSE_NO_SEPARATION")
+
+        try:
+            import torch
+            import torch.nn as nn
+        except ImportError:
+            return
+
+        from cortex_lab.consolidation import SplitAnchorRegressionGate, verify_agem_projection_bias_witness
+
+        # 3. A-GEM sampled-gradient projection bias witness vs CORTEX subspace projection
+        agem = verify_agem_projection_bias_witness()
+        self.assertTrue(agem["all_agem_branches_pass_sampled_but_degrade_true_memory"])
+        self.assertTrue(agem["cortex_zero_uphill_drift"])
+
+        # 4. Split-Anchor Regression Gate (Set A proposes, disjoint Set B verifies & rolls back on degradation)
+        gate = SplitAnchorRegressionGate(max_delta_loss=0.05)
+        with self.assertRaises(ValueError):
+            gate.assert_disjoint(["a1", "a2"], ["a2", "b1"])
+
+        layer = nn.Linear(2, 1, bias=False)
+        with torch.no_grad():
+            layer.weight.copy_(torch.tensor([[1.0, 0.0]]))
+
+        def _verify_set_b(m: nn.Module) -> float:
+            x_b = torch.tensor([[1.0, 0.0]])
+            return float(((m(x_b) - 1.0) ** 2).item())
+
+        # Bad edit moves uphill on Set B -> MUST roll back bit-for-bit!
+        def _bad_edit(m: nn.Module) -> None:
+            with torch.no_grad():
+                m.weight.add_(torch.tensor([[0.8, 0.0]]))
+
+        r_bad = gate.evaluate_and_commit(
+            layer, _bad_edit, _verify_set_b, proposal_ids=["a1"], verification_ids=["b1"], label="bad_uphill"
+        )
+        self.assertTrue(r_bad["rolled_back"])
+        self.assertAlmostEqual(float(layer.weight[0, 0].item()), 1.0, places=6)
+
+        # Orthogonal edit preserves Set B -> MUST accept!
+        def _good_edit(m: nn.Module) -> None:
+            with torch.no_grad():
+                m.weight.add_(torch.tensor([[0.0, 0.5]]))
+
+        r_good = gate.evaluate_and_commit(
+            layer, _good_edit, _verify_set_b, proposal_ids=["a1"], verification_ids=["b1"], label="orth_safe"
+        )
+        self.assertTrue(r_good["accepted"])
+        self.assertAlmostEqual(float(layer.weight[0, 1].item()), 0.5, places=6)
+
+        # 5. SHA-256 Blind Flip Crucible pre-commit + tamper rejection + reveal scoring
+        import tempfile
+        from cortex_lab.blind_crucible import (
+            commit_blind_predictions,
+            hash_prompt_manifest,
+            reveal_and_score_blind,
+            verify_blind_commitment,
+        )
+
+        prompts = [{"id": f"p{i}", "prompt": f"Hard item {i}"} for i in range(20)]
+        m_hash = hash_prompt_manifest(prompts)
+        preds = []
+        labels = {}
+        for i in range(20):
+            labels[f"p{i}"] = "A"
+            base_c = "A" if i < 10 else "B"  # 50% non-ceiling base accuracy
+            steer_c = "A" if i < 19 else "B"  # 95% steered (+9 positive flips, 0 breaks)
+            preds.append(
+                {
+                    "id": f"p{i}",
+                    "base_choice": base_c,
+                    "steered_choice": steer_c,
+                    "haar_choice": base_c,
+                    "predicted_flip": bool(steer_c != base_c),
+                }
+            )
+        with tempfile.TemporaryDirectory() as td:
+            cpath = Path(td) / "commit.json"
+            cdoc = commit_blind_predictions(
+                cpath,
+                challenge_id="smoke_blind_20",
+                model_id="qwen36-35b",
+                vector_sha256="abc123",
+                prompt_manifest_sha256=m_hash,
+                predictions=preds,
+            )
+            self.assertTrue(verify_blind_commitment(cdoc))
+            rev = reveal_and_score_blind(cdoc, labels)
+            self.assertEqual(rev["verdict"], "PASS")
+            self.assertTrue(rev["non_ceiling_verified"])
+            self.assertEqual(rev["discordant_flips"]["positive_fix"], 9)
+            self.assertEqual(rev["blind_flip_calling"]["f1"], 1.0)
+            # Tampering invalidates commitment
+            tampered = dict(cdoc)
+            tampered["n_called_flips"] = 999
+            self.assertFalse(verify_blind_commitment(tampered))
+            with self.assertRaises(ValueError):
+                reveal_and_score_blind(tampered, labels)
 
 
 if __name__ == "__main__":

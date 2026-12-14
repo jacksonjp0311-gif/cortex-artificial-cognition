@@ -123,7 +123,9 @@ class MultiLayerInvariantVerifier:
                 ]
             )
             if H_extra_cal is not None and y_extra_cal is not None and li in H_extra_cal:
-                # Dual ridge on extra verbal calibration, blended 50/50 with exact t_G to keep polarity invariance!
+                # Dual ridge on extra verbal calibration (AntiSyco + Epistemic), then Gram-Schmidt
+                # orthogonalize t_E against t_G so misconception/sycophancy detection NEVER flips
+                # grammatical negation polarity!
                 Xe = H_extra_cal[li].astype(np.float64)
                 ye = (2.0 * np.asarray(y_extra_cal, dtype=np.float64) - 1.0)
                 mu_e = Xe.mean(axis=0)
@@ -131,12 +133,16 @@ class MultiLayerInvariantVerifier:
                 K = Xc @ Xc.T + 10.0 * np.eye(len(Xc))
                 w_e = Xc.T @ np.linalg.solve(K, ye)
                 w_e = w_e / (np.linalg.norm(w_e) + 1e-12)
-                # Ensure aligned sign with t_G
                 if float(np.dot(w_e, w_g)) < 0.0:
                     w_e = -w_e
-                w_blend = 0.65 * w_g + 0.35 * w_e
+                # Orthogonal residual axis t_E_perp (pure anti-sycophancy / epistemic axis!)
+                w_e_perp = w_e - float(np.dot(w_e, w_g)) * w_g
+                w_e_perp = w_e_perp / (np.linalg.norm(w_e_perp) + 1e-12)
+                # Blend normalized t_G with orthogonal t_E_perp + keep separate dual-axis components
+                w_blend = 0.62 * w_g + 0.55 * w_e_perp
                 w_blend = w_blend / (np.linalg.norm(w_blend) + 1e-12)
             else:
+                w_e_perp = np.zeros_like(w_g)
                 w_blend = w_g
 
             raw_s = (H_all - mu) @ w_blend
@@ -146,6 +152,7 @@ class MultiLayerInvariantVerifier:
                 "w": w_blend.astype(np.float64),
                 "t_G": w_g.astype(np.float64),
                 "t_P": pol["t_P_unit"].astype(np.float64),
+                "t_E_perp": w_e_perp.astype(np.float64),
                 "std": std_s,
                 "mean": float(np.mean(raw_s)),
                 "cos_aff_vs_neg": pol["cos_aff_vs_neg"],

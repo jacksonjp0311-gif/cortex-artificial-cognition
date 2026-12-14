@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "25.0.0"
-description = "CORTEX v25.0.0 — 6-Frontier Open Glass-Box AI Engineering Studio: Live 35B Hybrid SSM-MoE & 27B Dense GGUF Causal Steering PASS (p_holm=0.0008 across Verbal/Math/Code with 0 math/code trained), Real Pretrained Pure-SSM Mamba-130M Universality PASS (7.55x K-FAC KL drop, 86% organs, 0 attention heads), 82.8% Live Multi-Layer Transcoder DAGs, 100-Task Spectral Sleep Consolidation (p_holm=0.0004), Step-0/Depth Polarity Phase-Flip, and Conformal OOD Shift Verification."
+version = "26.0.0"
+description = "CORTEX v26.0.0 — Frontier Lab Open Glass-Box AI Engineering Studio: Real-LLM 36-Skill Spectral Sleep Consolidation (100% PASS, 0 hooks, p_holm=0.0002 vs SGD/OPLoRA), Myth-Proof Orthogonal (t_G + t_E_perp) 7/7 Shift Verifier, Real Public Pythia 300B-Token Pretraining Emergence, 56-Head Circuit Compilation, Quad-Domain 35B Steering & Honest Free-Form Boundary Audit, Pure-SSM Mamba-130M Universality, plus NeurIPS NC & A-GEM Split-Anchor CI Guards."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
