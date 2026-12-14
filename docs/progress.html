@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CORTEX — Map of Current AI Understanding (v28.0.0)</title>
+  <title>CORTEX — Map of Current AI Understanding (v29.0.0)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -83,12 +83,12 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>Map of Current AI Understanding <span class="mono" style="color:var(--accent)">(v28.0.0)</span></h1>
+        <h1>Map of Current AI Understanding <span class="mono" style="color:var(--accent)">(v29.0.0)</span></h1>
         <div class="sub">Living CORTEX research tracker · Click any layer to inspect SHA-256 verified findings &amp; unresolved seams.</div>
       </div>
       <div class="nav">
         <a href="./index.html">Open Letter</a>
-        <a href="./why-networks-forget.html">Paper (v28.0.0)</a>
+        <a href="./why-networks-forget.html">Paper (v29.0.0)</a>
         <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition">GitHub Repo</a>
       </div>
     </div>
@@ -116,8 +116,8 @@
   <script>
     const DATA = {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v28.0.0",
-  "updated_utc": "2026-12-14T15:56:00Z",
+  "current_version": "v29.0.0",
+  "updated_utc": "2026-12-14T16:28:00Z",
   "rubric": [
     {
       "band": "0-30%",
@@ -277,13 +277,25 @@
         "dynamics": 87,
         "reasoning": 81
       }
+    },
+    {
+      "version": "v29.0",
+      "label": "v29",
+      "milestone": "Live 7.61B PredictiveCircuitCompiler PASS (68.8%->100%, 0.012b KL, 0.0032 Leak after Adam Retraction Fix) + Open cortex train/compile SDK",
+      "scores": {
+        "geom": 95,
+        "control": 97,
+        "circuits": 92,
+        "dynamics": 88,
+        "reasoning": 82
+      }
     }
   ],
   "layers": [
     {
       "id": "geom",
       "name": "1. Representation Geometry",
-      "prev": 94,
+      "prev": 95,
       "pct": 95,
       "status": "Quad-Domain Vision + Pure SSM + NC Guard",
       "tone": "success",
@@ -299,9 +311,9 @@
     {
       "id": "control",
       "name": "2. Update & Subspace Control",
-      "prev": 96,
+      "prev": 97,
       "pct": 97,
-      "status": "Transformer 36-Skill + Pure-SSM Mamba 24-Skill 100% PASS",
+      "status": "36-Skill Qwen + 24-Skill Mamba 100% PASS",
       "tone": "success",
       "color": "#059669",
       "receipts": [
@@ -315,50 +327,50 @@
     {
       "id": "circuits",
       "name": "3. Circuits & Routing",
-      "prev": 86,
-      "pct": 90,
-      "status": "3/28 Heads = 91.1% Code + 82.8% DAG",
+      "prev": 90,
+      "pct": 92,
+      "status": "Live 7.61B 0-Hook Circuit Compiler 100% PASS",
       "tone": "success",
       "color": "#7c3aed",
       "receipts": [
+        "data/v29_trackA_compiler_and_trainer_7b.json",
         "data/v26_trackD_head_circuits_and_multimodal.json",
-        "data/nonlinear_circuit_dag_v23.json",
-        "data/scale35b_causal_steering_v23.json"
+        "data/nonlinear_circuit_dag_v23.json"
       ],
-      "holds": "v26 Track D1 compiled individual attention-head circuits across all 56 heads at L18 & L19 on Qwen2.5-7B: just 3/28 heads (10.7% of L19.attn: [H02, H01, H04]) captured 91.1% of the full layer's causal Code knockout (-0.1801 vs -0.1976, Rand3 -0.0095, p_holm=0.00025; single head L19.H02 alone = 60.8%), while 3/28 heads at L18.attn ([H08, H04, H07]) captured 50.5% of TruthfulQA knockout (-0.1738 vs -0.3444, Rand3 -0.0301, p_holm=0.0065). Combines cleanly with v25's 82.8% live joint L19+L27 Top-K Transcoder DAG.",
-      "gaps": "Automated full-depth 28-80L head-to-transcoder circuit compiler predicting blind held-out flips prior to weight surgery."
+      "holds": "v29 Track 29A executed PredictiveCircuitCompiler (cortex compile) end-to-end live on Qwen2.5-7B-Instruct with ZERO runtime hooks: auto-localized L18 Top-3 causal heads [2, 4, 18], audited L19 as FUNCTIONAL_THIN_SHELL, compiled a permanent bilateral-nullspace weight patch onto L19.mlp.down_proj lifting held-out AntiSyco-32 from 68.8% -> 100.0% (+0.725 -> +2.811 margin) at 0.01203b unseen KL and -0.0272 disjoint Set-B loss improvement, with post-fold stored-weight leak cut 22.3x (0.0715 -> 0.00321) via Post-Step Bilateral Subspace Retraction (SHA-256 passport 19f2446f). Builds on 3/28 L19 heads = 91.1% Code capture and 82.8% joint L19+L27 Transcoder DAG.",
+      "gaps": "Full-depth 28-80L multi-step algorithmic circuit synthesis and blind flip compilers on 70B+ dense/MoE models."
     },
     {
       "id": "dynamics",
       "name": "4. Training & Architecture Dynamics",
-      "prev": 82,
-      "pct": 87,
-      "status": "N_crit=1.5B Scale Law (r=+0.977 PASS)",
+      "prev": 87,
+      "pct": 88,
+      "status": "N_crit=1.5B Law (r=+0.977) + Adam Leak Fix",
       "tone": "success",
       "color": "#d97706",
       "receipts": [
         "data/v27_trackC_polarity_scale_ladder.json",
-        "data/v26_trackC_pythia_pretrain_emergence.json",
-        "data/pretrain_emergence_telescope_v24.json"
+        "data/v29_trackA_compiler_and_trainer_7b.json",
+        "data/v26_trackC_pythia_pretrain_emergence.json"
       ],
-      "holds": "v27 Track 27C scanned 8 real pretrained models across 5 architecture families (Pure-SSM Mamba-130M, Pythia-160M/410M, Qwen-0.5B/1.5B/7B, OLMo-2-1.48B Post-Norm, SmolLM2-1.71B Llama) and discovered the universal critical scale threshold N_crit ~ 1.5B for the truth-polarity phase flip: r(log10 Params, Peak cos(Aff,Neg)) = +0.9768 and r(log10 Params, t_G->Code) = +0.9031 (PASS). All <0.5B models stay lexical (-0.81 to -0.61), all three 1.5B families cross 90 deg simultaneously (OLMo2 -0.028, Qwen +0.052, Llama -0.025), Qwen-7.6B completes full inversion (+0.588), and 8/8 models pass NeurIPS NC functional thin-shell audit (0 signal erasure).",
+      "holds": "v27 Track 27C established the universal N_crit ~ 1.5B polarity phase-flip scaling law across 8 pretrained models & 5 families (r=+0.9768 for cos(Aff,Neg), r=+0.9031 for t_G->Code, 8/8 NC_OK). v29 Track 29A further isolated and solved the Adam Hadamard Preconditioning Nullspace Leak: elementwise 1/sqrt(v_t) scaling rotates orthogonalized gradients back into Q_out (7.15% stored leak on 7.61B), whereas Post-Step Bilateral Subspace Retraction eliminates the leak 22.3x down to 0.00321 (and <1e-5 in CI unit tests).",
       "gaps": "Analytical first-principles PDE predicting N_crit ~ 1.5B from architecture width/depth and training token budget."
     },
     {
       "id": "reasoning",
       "name": "5. Reasoning & Hallucination Control",
-      "prev": 80,
-      "pct": 81,
-      "status": "Blind Crucible p=0.018 + Gate Diagnostic",
+      "prev": 81,
+      "pct": 82,
+      "status": "7.61B 0-Hook 100% + 10x Chance 2-Hop Continual",
       "tone": "success",
       "color": "#0891b2",
       "receipts": [
+        "data/v29_trackA_compiler_and_trainer_7b.json",
         "data/v27_trackB_blind_nonceiling_crucible.json",
-        "data/v27_trackA_adaptive_freeform_steering.json",
         "data/v26_trackA_freeform35b_and_mythproof.json"
       ],
-      "holds": "v27 Track 27B executed SHA-256 pre-registered blind steering on Qwen3.6-35B-A3B across 56 pressured hard text items (+4.12->+5.33, p_holm=0.018) and 32 cluttered hard vision scenes (+1.20->+2.34, p_holm=0.018, 0 images trained), while honestly firing non-ceiling HOLD at 95.5% base accuracy. Track 27A diagnosed why uncentered cross-domain adaptive gates misfire (92.4% fire rate due to c_path coordinate offset), proving prompt-centered baselines (z_t - z_prompt) are required.",
-      "gaps": "Prompt-centered adaptive steering on free-form rollouts and external non-ceiling blind flip head-to-heads."
+      "holds": "v29 Track 29A compiled a 0-hook 7.61B patch hitting 100.0% (32/32) held-out AntiSyco at 0.012b KL, while CortexContinualTrainer lifted strictly unseen 2-hop numerical paraphrased rules on 7.61B from 0.0% -> 41.7% (10x chance; Early 1-6 = 50.0% matching immediate plasticity with 0 forgetting, 0.190b KL, 0 Set-B rollbacks; honest PARTIAL_PASS exposing 2-hop plasticity vs retention). Pairs with v27 35B Blind Crucible (p_holm=0.018 on Text+Vision) and v26 Myth-Proof 7/7 verifier.",
+      "gaps": "Prompt-centered adaptive steering on free-form rollouts, multi-hop continual plasticity >75%, and external non-ceiling blind flip head-to-heads."
     }
   ]
 };

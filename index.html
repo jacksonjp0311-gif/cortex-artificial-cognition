@@ -4,18 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX Studio v26.0.0 — Frontier Lab Glass-Box AI Studio: Real-LLM Spectral Sleep, 35B Steering, Circuits &amp; PulseFlow</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=26.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=26.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=26.0.0" />
-  <link rel="stylesheet" href="css/cortex-studio.css?v=26.0.0" />
+  <title>CORTEX Studio v29.0.0 — Open Glass-Box AI Compiler, Continual Trainer, Scale Laws &amp; PulseFlow</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=29.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=29.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=29.0.0" />
+  <link rel="stylesheet" href="css/cortex-studio.css?v=29.0.0" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v27.0 STUDIO</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v29.0 STUDIO</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -1767,7 +1767,7 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
         <div class="fl-hero-right">
           <div class="fl-index-box">
             <span class="fl-kicker">AI UNDERSTANDING INDEX</span>
-            <div class="fl-index-val"><span id="fl-composite-pct">--%</span> <span id="fl-version-pill" class="fl-ver-pill">v26.0.0</span></div>
+            <div class="fl-index-val"><span id="fl-composite-pct">--%</span> <span id="fl-version-pill" class="fl-ver-pill">v29.0.0</span></div>
           </div>
           <button id="fl-refresh-btn" class="btn" type="button">↻ Sync Receipts</button>
         </div>
@@ -1830,6 +1830,35 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
           <div id="fl-mamba-card" class="fl-mamba-box" style="margin-top:10px;">Loading Mamba-130M pure-SSM receipt...</div>
         </div>
       </div>
+
+      <!-- v27.0 + v28.0 UNIVERSAL SCALING LAW, PURE-SSM SLEEP & A-GEM AUDIT -->
+      <div class="fl-grid-2">
+        <div class="fl-card">
+          <div class="fl-card-head"><span>📏 UNIVERSAL N_crit ≈ 1.5B POLARITY SCALE LAW (v27.0)</span><span id="fl-scale-corr" class="mono fl-dim">r = +0.9768 PASS</span></div>
+          <svg id="fl-scale-svg" viewBox="0 0 520 184" class="fl-svg"></svg>
+          <div id="fl-scale-summary" class="fl-inspector-bar" style="margin-top:8px;">Loading 8-model / 5-architecture critical scaling ladder...</div>
+        </div>
+
+        <div class="fl-card">
+          <div class="fl-card-head"><span>🛡️ PURE-SSM MAMBA-130M 24-SKILL SLEEP &amp; LIVE A-GEM AUDIT (v28.0)</span><span id="fl-v28-badge" class="mono fl-dim">0 Attn · 100% PASS</span></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Mamba-130M Arm (0 Attn)</th><th>Early 1–8</th><th>All 24</th><th>Late Plast</th><th>Unseen KL</th></tr></thead>
+              <tbody id="fl-mamba-sleep-tbody"></tbody>
+            </table>
+          </div>
+          <div id="fl-agem-witness" class="fl-mamba-box" style="margin-top:10px;">Loading live real-LLM A-GEM Set-B uphill leak audit...</div>
+        </div>
+      </div>
+
+      <!-- v29.0 OPEN SDK COMMAND DECK: LIVE 7.61B COMPILER & CONTINUAL TRAINER -->
+      <div class="fl-card">
+        <div class="fl-card-head"><span>🚀 CORTEX v29.0 OPEN ENGINEERING STACK — LIVE 7.61B COMPILER (cortex compile) &amp; CONTINUAL TRAINER (cortex train)</span><span id="fl-v29-verdict" class="mono fl-dim">0 Runtime Hooks</span></div>
+        <div id="fl-v29-deck" class="fl-grid-2" style="margin-top:8px;">
+          <div class="fl-mamba-box" id="fl-v29-compiler">Loading live 7.61B PredictiveCircuitCompiler passport...</div>
+          <div class="fl-mamba-box" id="fl-v29-trainer">Loading live 7.61B CortexContinualTrainer receipt...</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1839,10 +1868,10 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-math3d.js?v=26.0.0"></script>
-  <script src="js/cortex-ac.js?v=26.0.0"></script>
-  <script src="js/cortex-studio.js?v=26.0.0"></script>
-  <script src="js/cortex-pulseflow.js?v=26.0.0"></script>
-  <script src="js/cortex-frontiers.js?v=26.0.0"></script>
+  <script src="js/cortex-math3d.js?v=29.0.0"></script>
+  <script src="js/cortex-ac.js?v=29.0.0"></script>
+  <script src="js/cortex-studio.js?v=29.0.0"></script>
+  <script src="js/cortex-pulseflow.js?v=29.0.0"></script>
+  <script src="js/cortex-frontiers.js?v=29.0.0"></script>
 </body>
 </html>

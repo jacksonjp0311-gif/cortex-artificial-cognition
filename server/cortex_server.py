@@ -1370,7 +1370,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "28.0.0",
+                    "version": "29.0.0",
                     "edition": "v26.0 Frontier Lab: Real-LLM 36-Skill Spectral Sleep (100% PASS, 0 hooks), Myth-Proof t_G+t_E_perp (7/7 PASS), Pythia 300B Emergence, 56-Head Circuits, 35B Multimodal & Free-Form Boundary, Pure-SSM Mamba-130M (7.55x) & Split-Anchor Guards",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
@@ -1571,6 +1571,12 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v26/trackB": DATA_DIR / "v26_trackB_real_llm_sleep_36skills.json",
             "/api/v26/trackC": DATA_DIR / "v26_trackC_pythia_pretrain_emergence.json",
             "/api/v26/trackD": DATA_DIR / "v26_trackD_head_circuits_and_multimodal.json",
+            "/api/v27/trackA": DATA_DIR / "v27_trackA_adaptive_freeform_steering.json",
+            "/api/v27/trackB": DATA_DIR / "v27_trackB_blind_nonceiling_crucible.json",
+            "/api/v27/trackC": DATA_DIR / "v27_trackC_polarity_scale_ladder.json",
+            "/api/v28/trackA": DATA_DIR / "v28_trackA_paraphrased_sleep_vs_agem.json",
+            "/api/v28/trackB": DATA_DIR / "v28_trackB_mamba_continual_sleep.json",
+            "/api/v29/trackA": DATA_DIR / "v29_trackA_compiler_and_trainer_7b.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1590,7 +1596,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "28.0.0",
+                        "version": "29.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1655,6 +1661,12 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v26_trackB": _load_opt("v26_trackB_real_llm_sleep_36skills.json"),
                     "v26_trackC": _load_opt("v26_trackC_pythia_pretrain_emergence.json"),
                     "v26_trackD": _load_opt("v26_trackD_head_circuits_and_multimodal.json"),
+                    "v27_trackA": _load_opt("v27_trackA_adaptive_freeform_steering.json"),
+                    "v27_trackB": _load_opt("v27_trackB_blind_nonceiling_crucible.json"),
+                    "v27_trackC": _load_opt("v27_trackC_polarity_scale_ladder.json"),
+                    "v28_trackA": _load_opt("v28_trackA_paraphrased_sleep_vs_agem.json"),
+                    "v28_trackB": _load_opt("v28_trackB_mamba_continual_sleep.json"),
+                    "v29_trackA": _load_opt("v29_trackA_compiler_and_trainer_7b.json"),
                     "minted_cvecs": cvecs,
                 }
             )

@@ -7,21 +7,21 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v26.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v26.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v29.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v29.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v28.0.0%20Mamba%20Sleep%20%26%20A--GEM-111827?style=for-the-badge" alt="Version v28.0.0" />
+  <img src="https://img.shields.io/badge/version-v29.0.0%20Open%20Compiler%20%26%20Trainer-111827?style=for-the-badge" alt="Version v29.0.0" />
+  <img src="https://img.shields.io/badge/7.61B%200--Hook%20Compiler-100%25%20PASS%20%C2%B7%200.012b%20KL%20%C2%B7%200.0032%20Leak-7c3aed?style=for-the-badge" alt="Live 7.61B Predictive Circuit Compiler 100% PASS" />
   <img src="https://img.shields.io/badge/Pure--SSM%20Mamba--130M%20Sleep-100%25%20PASS%20%C2%B7%200%20Attn%20%C2%B7%200.109b%20KL-059669?style=for-the-badge" alt="Pure-SSM Mamba-130M 24-Skill Sleep 100% PASS" />
   <img src="https://img.shields.io/badge/N__crit%20%E2%89%88%201.5B%20Scale%20Law-r%3D%2B0.977%20%C2%B7%208%20Models%2F5%20Families-d97706?style=for-the-badge" alt="Universal N_crit=1.5B Polarity Phase-Flip Law" />
   <img src="https://img.shields.io/badge/Real--LLM%2036--Skill%20Sleep-100%25%20PASS%20%C2%B7%200%20Hooks%20%C2%B7%20p%3D0.0002-10b981?style=for-the-badge" alt="Real-LLM 36-Skill Spectral Sleep 100% PASS" />
-  <img src="https://img.shields.io/badge/3%2F28%20Heads%20Code%20Circuit-91.1%25%20Capture%20%C2%B7%20p%3D0.00025-7c3aed?style=for-the-badge" alt="3/28 Heads 91.1% Code Circuit" />
   <img src="https://img.shields.io/badge/35B%20Quad--Domain%20Vision-PASS%20%C2%B7%20%2B3.94%20%C2%B7%200%20Images-2563eb?style=for-the-badge" alt="35B Quad-Domain Vision Steering PASS" />
-  <img src="https://img.shields.io/badge/AI%20Understanding%20Index-90.0%25%20%28v28.0.0%29-0f172a?style=for-the-badge" alt="AI Understanding Index 90.0%" />
+  <img src="https://img.shields.io/badge/AI%20Understanding%20Index-90.8%25%20%28v29.0.0%29-0f172a?style=for-the-badge" alt="AI Understanding Index 90.8%" />
 </p>
 
 ---
@@ -58,6 +58,22 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v29.0.0` — **Open Glass-Box Engineering Stack (`cortex compile`, `cortex train`, `cortex crucible`), Live `7.61B` Predictive Circuit Compiler (`100.0% PASS`, `0` Hooks, `0.012b` KL), Adam Hadamard Retraction Fix (`22.3×` Leak ↓) & Studio `v29.0` Command Deck**
+
+> **Sealed Live `7.61B` Receipt (`AMD Radeon 8060S`):** [v29_trackA_compiler_and_trainer_7b.json](data/v29_trackA_compiler_and_trainer_7b.json) (`SHA-256: 25fa958e...`, **`PARTIAL_PASS`**: Part 1 `PredictiveCircuitCompiler` **FULL `PASS`** `68.8% → 100.0%`, `OutLeak = 0.00321`, `KL = 0.01203b`, Set-B `ΔLoss = -0.0272`; Part 2 `CortexContinualTrainer` `0.0% → 41.7%` [`10×` chance] on strictly unseen 2-hop numerical paraphrases, Early Half `50.0%` matching immediate plasticity with `0` forgetting, `KL = 0.19030b`)
+
+- **New Open-Source CLI & SDK Engines (MIT Licensed, Transformer + Pure-SSM Compatible):**
+  - `cortex compile` ([cortex_lab/compiler.py](cortex_lab/compiler.py)): Automated attention-head causal localization (`L18` Top-3 `[2, 4, 18]`) → NeurIPS NC `audit_collapse_vs_erasure` (`FUNCTIONAL_THIN_SHELL`) → zero-hook bilateral-nullspace weight folding + **Post-Step Bilateral Subspace Retraction** → `SplitAnchorRegressionGate` on disjoint Set B → SHA-256 sealed passport (`19f2446f...`). On flagship **`Qwen2.5-7B-Instruct`**, lifted held-out `AntiSyco-32` **`68.8% → 100.0%` (`+0.725 → +2.811` margin)** while **improving** disjoint Set-B loss (`-0.0272`) at **`0.01203` bits unseen KL** (`0` runtime hooks)!
+  - **Discovery & Fix — The Adam Hadamard Preconditioning Nullspace Leak:** Our post-fold stored-weight audit caught that even when gradients are strictly orthogonalized ($Q_{\text{out}}^T g_\perp = 0$), Adam's entrywise $1/\sqrt{v_t}$ scaling rotates $\Delta W$ back into `Q_out` by **`7.15%`** on `7.61B` (`OutLeak = 0.07148`). Applying **Post-Step Bilateral Subspace Retraction** ($W \leftarrow W_0 + P_{\text{out}}(W - W_0)P_{\text{in}}$) slashed actual stored-weight leak **`22.3×` down to `0.00321`** (`0.00139` input leak; `< 10⁻⁵` in CI unit test)!
+  - `cortex train` ([cortex_lab/trainer.py](cortex_lab/trainer.py)) & `cortex crucible` ([cortex_lab/blind_crucible.py](cortex_lab/blind_crucible.py)): One-command continual training engine fusing PulseFlow Homeostasis + Eviction-Safe Bilateral K-FAC + Post-Step Retraction + Periodic Spectral Sleep + Disjoint Set-B Gate across both Transformers (`mlp.down_proj`) and Pure-SSM Mamba (`mixer.out_proj`). On `7.61B` across 12 strictly unseen 2-hop numerical paraphrases (`0` hooks, `2` Sleep cycles, `0` rollbacks), lifted unseen 2-hop accuracy **`0.0% → 41.7%`** (`10×` chance; Early Half `50.0%` matching `50.0%` immediate plasticity) at **`0.19030` bits unseen KL** — transparently recording `PARTIAL_PASS` against our strict `≥ 75%` 2-hop generalization bar.
+  - **CORTEX Studio `v29.0` Command Deck (`🧬 Frontier Lab`):** Live interactive 8-model `N_crit ≈ 1.5B` scale-law plot, Pure-SSM Mamba-130M 24-skill + live A-GEM leak panel, and live `7.61B` `cortex compile` + `cortex train` telemetry cards.
+
+<p align="center">
+  <img src="docs/assets/v29_compiler_and_trainer_7b.svg" alt="CORTEX v29.0: Live 7.61B Predictive Circuit Compiler PASS and Continual Trainer Engine" width="96%" />
+</p>
 
 ---
 

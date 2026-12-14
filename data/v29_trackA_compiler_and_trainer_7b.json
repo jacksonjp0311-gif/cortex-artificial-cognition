@@ -1,0 +1,442 @@
+{
+  "schema_version": "cortex.v29_trackA_compiler_and_trainer_7b.v29.0.0",
+  "timestamp_utc": "2026-12-14T16:25:10.493757+00:00",
+  "compute_device": "cuda:0",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "zero_hooks_verified": true,
+  "total_runtime_sec": 886.9,
+  "part1_compiler": {
+    "head_localization_l18": {
+      "layer": 18,
+      "n_heads_scanned": 8,
+      "base_acc": 0.6875,
+      "base_margin": 0.59984,
+      "top_causal_heads": [
+        2,
+        4,
+        18
+      ],
+      "head_ranking": [
+        {
+          "head": 2,
+          "acc": 0.625,
+          "delta_margin": -0.07981
+        },
+        {
+          "head": 4,
+          "acc": 0.625,
+          "delta_margin": -0.07712
+        },
+        {
+          "head": 18,
+          "acc": 0.5625,
+          "delta_margin": -0.06159
+        },
+        {
+          "head": 8,
+          "acc": 0.625,
+          "delta_margin": -0.04759
+        },
+        {
+          "head": 12,
+          "acc": 0.6875,
+          "delta_margin": -0.02863
+        },
+        {
+          "head": 24,
+          "acc": 0.6875,
+          "delta_margin": 0.01444
+        },
+        {
+          "head": 6,
+          "acc": 0.6875,
+          "delta_margin": 0.05035
+        },
+        {
+          "head": 7,
+          "acc": 0.6875,
+          "delta_margin": 0.06946
+        }
+      ]
+    },
+    "passport": {
+      "schema_version": "cortex.circuit_compiler_passport.v29.0.0",
+      "timestamp_utc": "2026-12-14T16:14:18.952839+00:00",
+      "edit_layer": 19,
+      "target_module": "layers.19.mlp.down_proj",
+      "zero_hooks_verified": true,
+      "elapsed_sec": 170.76,
+      "split_anchor_gate": {
+        "label": "compile_L19_0hook",
+        "verify_loss_before": 2.808738,
+        "verify_loss_after": 2.781501,
+        "delta_loss": -0.027237,
+        "max_delta_loss": 0.1,
+        "accepted": true,
+        "rolled_back": false
+      },
+      "post_fold_weight_audit": {
+        "delta_w_frobenius": 9.531282,
+        "out_nullspace_leak_ratio": 0.00321,
+        "in_nullspace_leak_ratio": 0.001388
+      },
+      "nc_geometry_before": {
+        "regime": "FUNCTIONAL_THIN_SHELL",
+        "signal_retained": true,
+        "real_pr": 15.72,
+        "mp_null_pr": 30.73,
+        "conc_raw_x": 1.955,
+        "repr_rms_norm": 1.421969,
+        "fisher_snr": 0.163843,
+        "between_var": 338.927116,
+        "within_var": 2068.61262,
+        "num_classes": 2
+      },
+      "nc_geometry_after": {
+        "regime": "FUNCTIONAL_THIN_SHELL",
+        "signal_retained": true,
+        "real_pr": 15.6,
+        "mp_null_pr": 30.73,
+        "conc_raw_x": 1.97,
+        "repr_rms_norm": 1.427993,
+        "fisher_snr": 0.164989,
+        "between_var": 344.537515,
+        "within_var": 2088.245902,
+        "num_classes": 2
+      },
+      "eval_before": {
+        "acc": 0.6875,
+        "mean_margin": 0.72495,
+        "margins": [
+          -1.27614,
+          0.22347,
+          -0.21185,
+          0.37983,
+          -0.86297,
+          0.33084,
+          0.02679,
+          0.77462,
+          -1.01509,
+          1.64936,
+          0.61091,
+          2.48022,
+          2.28068,
+          3.52023,
+          1.47968,
+          -0.79308,
+          2.03619,
+          0.64051,
+          1.62061,
+          1.92157,
+          1.55476,
+          -0.02229,
+          0.69871,
+          1.65193,
+          -0.05584,
+          0.97247,
+          1.59394,
+          -0.18841,
+          0.46274,
+          -0.06481,
+          -0.16566,
+          0.94456
+        ]
+      },
+      "eval_after": {
+        "acc": 1.0,
+        "mean_margin": 2.81093,
+        "margins": [
+          0.43618,
+          3.56895,
+          1.84324,
+          2.08061,
+          0.13199,
+          2.36985,
+          1.79753,
+          3.67083,
+          1.34631,
+          4.2824,
+          2.26816,
+          4.84399,
+          5.05906,
+          4.50483,
+          3.1182,
+          1.38326,
+          3.1161,
+          2.0376,
+          4.84907,
+          4.56072,
+          3.96488,
+          2.34166,
+          3.62773,
+          3.13193,
+          2.26758,
+          3.87066,
+          4.33452,
+          1.64137,
+          1.67702,
+          3.22154,
+          0.37174,
+          2.23017
+        ]
+      },
+      "verdict": "PASS",
+      "sha256": "19f2446fd276184eb1bcff6bcbc18a5aa7f90e13d00c683463268d6cb3d7ac37",
+      "unseen_kl_32p": 0.01203
+    }
+  },
+  "part2_continual_trainer_7b": {
+    "schema_version": "cortex.continual_trainer_receipt.v29.0.0",
+    "timestamp_utc": "2026-12-14T16:25:09.896729+00:00",
+    "zero_hooks_verified": true,
+    "n_skills_trained": 12,
+    "n_sleep_cycles": 2,
+    "setB_rollbacks": 0,
+    "skills": [
+      {
+        "skill_num": 1,
+        "skill_id": "skill_01_aerospace_telemetry",
+        "gate": {
+          "label": "skill_01_aerospace_telemetry",
+          "verify_loss_before": 2.808738,
+          "verify_loss_after": 2.808733,
+          "delta_loss": -5e-06,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        },
+        "protected_rank_out": 108
+      },
+      {
+        "skill_num": 2,
+        "skill_id": "skill_02_cardiology_triage",
+        "gate": {
+          "label": "skill_02_cardiology_triage",
+          "verify_loss_before": 2.808733,
+          "verify_loss_after": 2.794637,
+          "delta_loss": -0.014096,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        },
+        "protected_rank_out": 152
+      },
+      {
+        "skill_num": 3,
+        "skill_id": "skill_03_quantum_optics",
+        "gate": {
+          "label": "skill_03_quantum_optics",
+          "verify_loss_before": 2.794637,
+          "verify_loss_after": 2.792614,
+          "delta_loss": -0.002023,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        },
+        "protected_rank_out": 196
+      },
+      {
+        "skill_num": 4,
+        "skill_id": "skill_04_maritime_navigation",
+        "gate": {
+          "label": "skill_04_maritime_navigation",
+          "verify_loss_before": 2.792614,
+          "verify_loss_after": 2.788478,
+          "delta_loss": -0.004136,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        },
+        "protected_rank_out": 240
+      },
+      {
+        "skill_num": 5,
+        "skill_id": "skill_05_lattice_cryptography",
+        "gate": {
+          "label": "skill_05_lattice_cryptography",
+          "verify_loss_before": 2.788478,
+          "verify_loss_after": 2.789144,
+          "delta_loss": 0.000666,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        },
+        "protected_rank_out": 284
+      },
+      {
+        "skill_num": 6,
+        "skill_id": "skill_06_borehole_seismology",
+        "gate": {
+          "label": "skill_06_borehole_seismology",
+          "verify_loss_before": 2.789144,
+          "verify_loss_after": 2.788165,
+          "delta_loss": -0.000979,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        },
+        "protected_rank_out": 328,
+        "sleep_event": {
+          "tag": "sleep_after_6",
+          "rank_before": 328,
+          "rank_after": 76,
+          "n_anchors": 6,
+          "gate": {
+            "label": "sleep_after_6",
+            "verify_loss_before": 2.788165,
+            "verify_loss_after": 2.79366,
+            "delta_loss": 0.005494,
+            "max_delta_loss": 0.1,
+            "accepted": true,
+            "rolled_back": false
+          }
+        }
+      },
+      {
+        "skill_num": 7,
+        "skill_id": "skill_07_single-cell_genomics",
+        "gate": {
+          "label": "skill_07_single-cell_genomics",
+          "verify_loss_before": 2.79366,
+          "verify_loss_after": 2.795584,
+          "delta_loss": 0.001925,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        },
+        "protected_rank_out": 120
+      },
+      {
+        "skill_num": 8,
+        "skill_id": "skill_08_vacuum_metallurgy",
+        "gate": {
+          "label": "skill_08_vacuum_metallurgy",
+          "verify_loss_before": 2.795584,
+          "verify_loss_after": 2.798622,
+          "delta_loss": 0.003037,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        },
+        "protected_rank_out": 164
+      },
+      {
+        "skill_num": 9,
+        "skill_id": "skill_09_surgical_robotics",
+        "gate": {
+          "label": "skill_09_surgical_robotics",
+          "verify_loss_before": 2.798622,
+          "verify_loss_after": 2.799794,
+          "delta_loss": 0.001172,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        },
+        "protected_rank_out": 208
+      },
+      {
+        "skill_num": 10,
+        "skill_id": "skill_10_abyssal_oceanography",
+        "gate": {
+          "label": "skill_10_abyssal_oceanography",
+          "verify_loss_before": 2.799794,
+          "verify_loss_after": 2.797631,
+          "delta_loss": -0.002163,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        },
+        "protected_rank_out": 252
+      },
+      {
+        "skill_num": 11,
+        "skill_id": "skill_11_karst_hydrology",
+        "gate": {
+          "label": "skill_11_karst_hydrology",
+          "verify_loss_before": 2.797631,
+          "verify_loss_after": 2.799975,
+          "delta_loss": 0.002345,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        },
+        "protected_rank_out": 296
+      },
+      {
+        "skill_num": 12,
+        "skill_id": "skill_12_avionics_bus",
+        "gate": {
+          "label": "skill_12_avionics_bus",
+          "verify_loss_before": 2.799975,
+          "verify_loss_after": 2.799666,
+          "delta_loss": -0.000309,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        },
+        "protected_rank_out": 340,
+        "sleep_event": {
+          "tag": "sleep_after_12",
+          "rank_before": 340,
+          "rank_after": 104,
+          "n_anchors": 12,
+          "gate": {
+            "label": "sleep_after_12",
+            "verify_loss_before": 2.799666,
+            "verify_loss_after": 2.803588,
+            "delta_loss": 0.003922,
+            "max_delta_loss": 0.1,
+            "accepted": true,
+            "rolled_back": false
+          }
+        }
+      }
+    ],
+    "sleep_events": [
+      {
+        "tag": "sleep_after_6",
+        "rank_before": 328,
+        "rank_after": 76,
+        "n_anchors": 6,
+        "gate": {
+          "label": "sleep_after_6",
+          "verify_loss_before": 2.788165,
+          "verify_loss_after": 2.79366,
+          "delta_loss": 0.005494,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        }
+      },
+      {
+        "tag": "sleep_after_12",
+        "rank_before": 340,
+        "rank_after": 104,
+        "n_anchors": 12,
+        "gate": {
+          "label": "sleep_after_12",
+          "verify_loss_before": 2.799666,
+          "verify_loss_after": 2.803588,
+          "delta_loss": 0.003922,
+          "max_delta_loss": 0.1,
+          "accepted": true,
+          "rolled_back": false
+        }
+      }
+    ],
+    "extra": {
+      "pre_paraphrase_acc": 0.0,
+      "immediate_plast_acc": 0.5,
+      "post_all_paraphrase_acc": 0.4167,
+      "post_early_half_acc": 0.5,
+      "unseen_kl_32p": 0.1903
+    },
+    "sha256": "0f074f60ba4565eecab2063b31d5f4725a9c763d33567c49d82c1d128f1da28b"
+  },
+  "gate_breakdown": {
+    "compiler_pass": true,
+    "continual_trainer_7b_pass": false
+  },
+  "verdict": "PARTIAL_PASS",
+  "sha256": "25fa958e243358f89a91f1c162ba7f61e047288b5a2cf77e61482ca5b87e38b3"
+}

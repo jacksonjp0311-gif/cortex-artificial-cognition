@@ -22,7 +22,7 @@ Foundational glass-box engines powering CORTEX Studio (v26.0.0 — Frontier Lab 
 
 import importlib
 
-__version__ = "28.0.0"
+__version__ = "29.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier

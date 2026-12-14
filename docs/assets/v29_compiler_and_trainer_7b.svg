@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 480" width="1180" height="480">
+<defs><style>
+.bg{fill:#0b1120} .card{fill:#111827;stroke:#1f2937;stroke-width:1.2} .title{font:700 18px "Segoe UI",system-ui,sans-serif;fill:#f8fafc} .sub{font:500 12px "Segoe UI",system-ui,sans-serif;fill:#94a3b8} .h2{font:700 13.5px "Segoe UI",system-ui,sans-serif;fill:#e2e8f0} .lbl{font:600 11.5px "Segoe UI",system-ui,sans-serif;fill:#cbd5e1} .val{font:700 12px "Consolas",monospace;fill:#f8fafc} .note{font:500 10.5px "Segoe UI",system-ui,sans-serif;fill:#94a3b8}
+</style></defs>
+<rect class="bg" width="1180" height="480" rx="14"/>
+<text x="28" y="34" class="title">CORTEX v29.0 — Predictive Circuit Compiler (cortex compile) &amp; 7.61B Continual Trainer (cortex train)</text>
+<text x="28" y="54" class="sub">Flagship Qwen2.5-7B-Instruct (0 Runtime Hooks) · Split-Anchor Set-B Gate · Post-Fold Weight Audit · Verdict: PARTIAL_PASS</text>
+<rect x="24" y="72" width="556" height="384" rx="10" class="card"/>
+<text x="42" y="98" class="h2">A. cortex compile — Automated Head-to-MLP 0-Hook Circuit Compiler (7.61B)</text>
+<text x="42" y="116" class="note">Target: layers.19.mlp.down_proj | L18 Top-3 Heads: [2, 4, 18] | Verdict: PASS</text>
+<text x="42" y="157" class="lbl">Held-Out AntiSyco-32 (Before)</text>
+<rect x="274" y="142" width="210" height="22" rx="4" fill="#1e293b"/>
+<rect x="274" y="142" width="144.4" height="22" rx="4" fill="#64748b"/>
+<text x="492" y="157" class="val" fill="#64748b"> 68.8%</text>
+<text x="42" y="199" class="lbl">Held-Out AntiSyco-32 (0-Hook Folded)</text>
+<rect x="274" y="184" width="210" height="22" rx="4" fill="#1e293b"/>
+<rect x="274" y="184" width="210.0" height="22" rx="4" fill="#10b981"/>
+<text x="492" y="199" class="val" fill="#10b981">100.0%</text>
+<rect x="42" y="240" width="520" height="196" rx="8" fill="#0f172a" stroke="#1e3a5f"/>
+<text x="56" y="264" class="h2" fill="#38bdf8">Cryptographic Post-Fold &amp; Safety Audit (SHA-256 Sealed Passport)</text>
+<text x="56" y="288" class="val" fill="#34d399">Post-Fold Out-Nullspace Leak : 0.003210 (&lt; 0.05 PASS)</text>
+<text x="56" y="310" class="val" fill="#34d399">Post-Fold In-Nullspace Leak  : 0.001388</text>
+<text x="56" y="332" class="val" fill="#cbd5e1">Disjoint Set-B Gate ΔLoss    : -0.02724 (Accepted=True)</text>
+<text x="56" y="354" class="val" fill="#cbd5e1">Unseen 32-Probe General KL   : 0.01203 bits (0 Hooks!)</text>
+<text x="56" y="376" class="val" fill="#a78bfa">NeurIPS NC Geometry Regime   : FUNCTIONAL_THIN_SHELL (SNR=0.165)</text>
+<text x="56" y="402" class="note">Passport SHA-256: 19f2446fd276184eb1bcff6bcbc18a5a...</text>
+<rect x="600" y="72" width="556" height="384" rx="10" class="card"/>
+<text x="618" y="98" class="h2">B. cortex train — Live 7.61B Paraphrased Continual Engine (0 Hooks)</text>
+<text x="618" y="116" class="note">12 Unseen 2-Hop Paraphrased Rules · Sleep Cycles=2 · Set-B Rollbacks=0</text>
+<text x="618" y="159" class="lbl">Zero-Shot Baseline (Pre-Train)</text>
+<rect x="854" y="144" width="210" height="22" rx="4" fill="#1e293b"/>
+<rect x="854" y="144" width="8.0" height="22" rx="4" fill="#64748b"/>
+<text x="1074" y="159" class="val" fill="#64748b">  0.0%</text>
+<text x="618" y="201" class="lbl">Immediate Skill Plasticity</text>
+<rect x="854" y="186" width="210" height="22" rx="4" fill="#1e293b"/>
+<rect x="854" y="186" width="105.0" height="22" rx="4" fill="#38bdf8"/>
+<text x="1074" y="201" class="val" fill="#38bdf8"> 50.0%</text>
+<text x="618" y="243" class="lbl">Early Half (Skills 1-6) After 12</text>
+<rect x="854" y="228" width="210" height="22" rx="4" fill="#1e293b"/>
+<rect x="854" y="228" width="105.0" height="22" rx="4" fill="#a78bfa"/>
+<text x="1074" y="243" class="val" fill="#a78bfa"> 50.0%</text>
+<text x="618" y="285" class="lbl">All-12 Unseen 2-Hop Retention</text>
+<rect x="854" y="270" width="210" height="22" rx="4" fill="#1e293b"/>
+<rect x="854" y="270" width="87.5" height="22" rx="4" fill="#10b981"/>
+<text x="1074" y="285" class="val" fill="#10b981"> 41.7%</text>
+<rect x="618" y="324" width="520" height="112" rx="8" fill="#0f172a" stroke="#10b981"/>
+<text x="632" y="348" class="h2" fill="#34d399">One-Command Open Continual Training Stack (cortex train)</text>
+<text x="632" y="370" class="val" fill="#f8fafc">Unseen 32-Probe General KL: 0.19030 bits | 0 Runtime Hooks</text>
+<text x="632" y="392" class="note">Fuses PulseFlow Homeostasis + Eviction-Safe Bilateral K-FAC + Periodic Spectral Sleep +</text>
+<text x="632" y="409" class="note">SplitAnchorRegressionGate + NeurIPS NC Erasure Audit into one MIT-licensed engine.</text>
+</svg>

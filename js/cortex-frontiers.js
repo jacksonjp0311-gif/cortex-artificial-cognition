@@ -210,6 +210,127 @@
     }
   }
 
+  function renderScaleLaw(v27c) {
+    const svg = $("fl-scale-svg");
+    const sum = $("fl-scale-summary");
+    const rows = v27c && (v27c.summary_ladder || v27c.models);
+    if (!svg || !rows || !rows.length) return;
+    const sc = v27c.scaling_correlations || {};
+    if ($("fl-scale-corr")) {
+      $("fl-scale-corr").textContent = `r(cos)=+${Number(sc.r_log_params_vs_peak_cos_aff_neg || 0).toFixed(4)} · ${v27c.verdict || "PASS"}`;
+    }
+    const x0 = 46, y0 = 18, w = 454, h = 132;
+    const minL = Math.log10(0.10), maxL = Math.log10(10.0);
+    const mapX = (p) => x0 + ((Math.log10(Math.max(0.1, Number(p))) - minL) / (maxL - minL)) * w;
+    const mapY = (c) => y0 + h * (1 - (Math.max(-1, Math.min(1, Number(c))) + 1) / 2);
+    const yZero = mapY(0), xCrit = mapX(1.5);
+    let s = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#070d1c" stroke="#1e293b"/>`;
+    s += `<line x1="${x0}" y1="${yZero.toFixed(1)}" x2="${x0 + w}" y2="${yZero.toFixed(1)}" stroke="#475569" stroke-dasharray="3,3"/>`;
+    s += `<line x1="${xCrit.toFixed(1)}" y1="${y0}" x2="${xCrit.toFixed(1)}" y2="${y0 + h}" stroke="#f59e0b" stroke-dasharray="4,3" opacity="0.75"/>`;
+    s += `<text x="${(xCrit + 4).toFixed(1)}" y="${y0 + 13}" fill="#fbbf24" font-size="9.5" font-weight="700">N_crit ≈ 1.5B</text>`;
+    const sorted = [...rows].sort((a, b) => Number(a.params_b) - Number(b.params_b));
+    const cosOf = (m) => Number(m.peak_cos ?? m.peak_cos_aff_neg ?? 0);
+    const poly = sorted.map((m) => `${mapX(m.params_b).toFixed(1)},${mapY(cosOf(m)).toFixed(1)}`).join(" ");
+    s += `<polyline fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.7" points="${poly}"/>`;
+    const colorOf = (fam) => {
+      const f = String(fam || "");
+      if (f.includes("SSM") || f.includes("Mamba")) return "#a78bfa";
+      if (f.includes("NeoX") || f.includes("Pythia")) return "#38bdf8";
+      if (f.includes("Qwen")) return "#10b981";
+      if (f.includes("OLMo")) return "#f59e0b";
+      return "#fb7185";
+    };
+    sorted.forEach((m) => {
+      const cx = mapX(m.params_b), cy = mapY(cosOf(m));
+      const col = colorOf(m.family);
+      const lbl = m.label || m.key || "model";
+      const nc = m.all_functional_thin_shell ?? m.nc_ok ?? true;
+      s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="${col}" stroke="#0f172a" stroke-width="1.2"><title>${esc(lbl)} (${m.params_b}B, ${esc(m.family)}): cos=${cosOf(m).toFixed(3)}, tG->Code=${(Number(m.peak_tG_to_code || 0) * 100).toFixed(1)}%, NC_OK=${nc}</title></circle>`;
+    });
+    s += `<text x="40" y="${y0 + 8}" fill="#94a3b8" font-size="9.5" text-anchor="end">+1</text>`;
+    s += `<text x="40" y="${yZero + 3}" fill="#94a3b8" font-size="9.5" text-anchor="end">0</text>`;
+    s += `<text x="40" y="${y0 + h}" fill="#94a3b8" font-size="9.5" text-anchor="end">-1</text>`;
+    [0.13, 0.5, 1.5, 7.6].forEach((p) => {
+      s += `<text x="${mapX(p).toFixed(1)}" y="${y0 + h + 14}" fill="#94a3b8" font-size="9.5" text-anchor="middle">${p}B</text>`;
+    });
+    svg.innerHTML = s;
+    if (sum) {
+      sum.textContent = `8 Models / 5 Families: r(log10 N, cos)=+${Number(sc.r_log_params_vs_peak_cos_aff_neg || 0).toFixed(4)} | r(log10 N, tG->Code)=+${Number(sc.r_log_params_vs_peak_tG_to_code || 0).toFixed(4)} | 8/8 NC_OK (0 erasure)`;
+    }
+  }
+
+  function renderV28MambaAndAgem(v28a, v28b) {
+    const tbody = $("fl-mamba-sleep-tbody");
+    if (tbody && v28b && v28b.arms) {
+      const labels = [
+        ["unconstrained_sgd", "Unconstrained SGD"],
+        ["oplora_static_svd", "OPLoRA Static SVD"],
+        ["pure_bilateral_kfac", "Pure Bilateral K-FAC"],
+        ["cortex_spectral_sleep", "CORTEX Spectral Sleep"],
+      ];
+      tbody.innerHTML = labels
+        .map(([k, name]) => {
+          const a = v28b.arms[k];
+          if (!a) return "";
+          const hi = k === "cortex_spectral_sleep" ? ' style="color:#34d399;font-weight:700"' : "";
+          return `<tr${hi}><td>${esc(name)}</td><td>${(a.early_1_8_acc * 100).toFixed(1)}%</td><td>${(a.all_24_acc * 100).toFixed(1)}%</td><td>${(a.late_17_24_plast * 100).toFixed(1)}%</td><td>${a.unseen_kl_32p.toFixed(4)}b</td></tr>`;
+        })
+        .join("");
+      if ($("fl-v28-badge") && v28b.holm_bonferroni_p_values) {
+        $("fl-v28-badge").textContent = `0 Attn · 100% PASS (p=${v28b.holm_bonferroni_p_values.sleep_vs_oplora_all24})`;
+      }
+    }
+    const ag = $("fl-agem-witness");
+    if (ag && v28a && v28a.arms) {
+      const am = v28a.arms.live_agem_sampled;
+      const kf = v28a.arms.pure_bilateral_kfac;
+      const sl = v28a.arms.cortex_spectral_sleep_splitgate;
+      ag.innerHTML = `
+        <div class="fl-kpi-row">
+          <div><span>LIVE A-GEM (EQ.11)</span><strong style="color:#fb7185">Set-B Δ${am.setB_loss_delta >= 0 ? "+" : ""}${am.setB_loss_delta.toFixed(3)} · KL ${am.unseen_kl_32p.toFixed(3)}b</strong></div>
+          <div><span>BILATERAL K-FAC</span><strong style="color:#38bdf8">Set-B Δ+${kf.setB_loss_delta.toFixed(3)} · KL ${kf.unseen_kl_32p.toFixed(3)}b (13.6×↓)</strong></div>
+          <div><span>SPLIT-ANCHOR GATE</span><strong style="color:#34d399">Set-B Δ+${sl.setB_loss_delta.toFixed(3)} (16.7× &lt; A-GEM)</strong></div>
+        </div>`;
+    }
+  }
+
+  function renderV29CommandDeck(v29a) {
+    const cEl = $("fl-v29-compiler");
+    const tEl = $("fl-v29-trainer");
+    const vEl = $("fl-v29-verdict");
+    if (!v29a) {
+      if (vEl) vEl.textContent = "Awaiting live 7.61B receipt...";
+      return;
+    }
+    if (vEl) vEl.textContent = `7.61B LIVE · 0 HOOKS · VERDICT: ${v29a.verdict || "--"}`;
+    const p1 = v29a.part1_compiler && v29a.part1_compiler.passport;
+    const hl = v29a.part1_compiler && v29a.part1_compiler.head_localization_l18;
+    if (cEl && p1) {
+      cEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">⚡ cortex compile — Automated 7.61B Head-to-MLP 0-Hook Patch (${esc(p1.verdict)})</div>
+        <div class="fl-kpi-row">
+          <div><span>L18 TOP-3 HEADS</span><strong style="color:#a78bfa">[${(hl?.top_causal_heads || []).join(", ")}]</strong></div>
+          <div><span>ANTISYCO-32</span><strong style="color:#34d399">${(p1.eval_before.acc * 100).toFixed(1)}% → ${(p1.eval_after.acc * 100).toFixed(1)}%</strong></div>
+          <div><span>POST-FOLD LEAK</span><strong style="color:#38bdf8">${Number(p1.post_fold_weight_audit.out_nullspace_leak_ratio).toFixed(5)}</strong></div>
+          <div><span>UNSEEN 32P KL</span><strong style="color:#10b981">${Number(p1.unseen_kl_32p).toFixed(4)}b</strong></div>
+          <div><span>NC AUDIT</span><strong style="color:#a78bfa">${p1.nc_geometry_after.regime === "FUNCTIONAL_THIN_SHELL" ? "THIN SHELL ✓" : esc(p1.nc_geometry_after.regime)}</strong></div>
+        </div>`;
+    }
+    const p2 = v29a.part2_continual_trainer_7b;
+    if (tEl && p2 && p2.extra) {
+      const ex = p2.extra;
+      tEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">🌙 cortex train — 7.61B Paraphrased Continual Trainer (${p2.n_skills_trained} Skills · ${p2.n_sleep_cycles} Sleep Cycles)</div>
+        <div class="fl-kpi-row">
+          <div><span>ZERO-SHOT PRE</span><strong>${(ex.pre_paraphrase_acc * 100).toFixed(1)}%</strong></div>
+          <div><span>IMMEDIATE PLAST</span><strong style="color:#38bdf8">${(ex.immediate_plast_acc * 100).toFixed(1)}%</strong></div>
+          <div><span>ALL-${p2.n_skills_trained} RETENTION</span><strong style="color:#34d399">${(ex.post_all_paraphrase_acc * 100).toFixed(1)}%</strong></div>
+          <div><span>UNSEEN 32P KL</span><strong style="color:#10b981">${Number(ex.unseen_kl_32p).toFixed(4)}b</strong></div>
+          <div><span>SET-B ROLLBACKS</span><strong>${p2.setB_rollbacks}</strong></div>
+        </div>`;
+    }
+  }
+
   async function updateSleepSimulator() {
     const d = Number($("fl-sim-d")?.value || 1536);
     const r = Number($("fl-sim-r")?.value || 32);
@@ -284,6 +405,9 @@
       renderHeadCircuits(data.f1_circuits, data.v26_trackD);
       renderRealSleepTable(data.f3_sleep100, data.v26_trackB);
       renderEmergenceAndSSM(data.f4_emergence, data.f6b_mamba, data.v26_trackC);
+      renderScaleLaw(data.v27_trackC);
+      renderV28MambaAndAgem(data.v28_trackA, data.v28_trackB);
+      renderV29CommandDeck(data.v29_trackA);
       const minted = $("fl-minted-list");
       if (minted && data.minted_cvecs) {
         minted.innerHTML = data.minted_cvecs.length

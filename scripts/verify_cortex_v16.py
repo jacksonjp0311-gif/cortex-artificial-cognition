@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v28.0.0"
+            prog.get("current_version") == "v29.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Living AI Understanding Progress Tracker synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1128,7 +1128,30 @@ def main() -> int:
     else:
         check(False, "Missing data/v28_trackB_mamba_continual_sleep.json")
 
-    # Validate XML well-formedness on all v16.4-v28.0 vector SVGs
+    # 56. v29.0.0 Track 29A: Live 7.61B PredictiveCircuitCompiler (PASS, 0 Hooks) & CortexContinualTrainer Engine
+    v29a_p = DATA_DIR / "v29_trackA_compiler_and_trainer_7b.json"
+    if v29a_p.exists():
+        v29a = json.loads(v29a_p.read_text(encoding="utf-8"))
+        sha = v29a.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v29a.items() if k != "sha256"})
+        pp = v29a["part1_compiler"]["passport"]
+        p2 = v29a["part2_continual_trainer_7b"]
+        ex = p2["extra"]
+        check(
+            sha == calc
+            and v29a.get("zero_hooks_verified") is True
+            and pp["verdict"] == "PASS"
+            and pp["eval_after"]["acc"] >= 0.95
+            and pp["post_fold_weight_audit"]["out_nullspace_leak_ratio"] < 0.01
+            and pp["unseen_kl_32p"] < 0.05
+            and ex["unseen_kl_32p"] < 0.20
+            and ex["post_all_paraphrase_acc"] > ex["pre_paraphrase_acc"] + 0.30,
+            f"v29.0 Track 29A Live 7.61B Compiler PASS (AntiSyco {pp['eval_before']['acc']*100:.1f}%->{pp['eval_after']['acc']*100:.1f}%, Leak={pp['post_fold_weight_audit']['out_nullspace_leak_ratio']:.5f}, KL={pp['unseen_kl_32p']}b) & Continual Trainer ({ex['pre_paraphrase_acc']*100:.1f}%->{ex['post_all_paraphrase_acc']*100:.1f}%, KL={ex['unseen_kl_32p']}b, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v29_trackA_compiler_and_trainer_7b.json")
+
+    # Validate XML well-formedness on all v16.4-v29.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -1152,6 +1175,7 @@ def main() -> int:
         "docs/assets/v26_pythia_heads_and_vision.svg",
         "docs/assets/v27_scale_law_and_crucible.svg",
         "docs/assets/v28_paraphrased_sleep_and_mamba.svg",
+        "docs/assets/v29_compiler_and_trainer_7b.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1164,7 +1188,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v28.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v29.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "28.0.0")
+        self.assertEqual(health["version"], "29.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         f2 = self._get_json("/api/v23/scale35b_causal_steering")
@@ -175,13 +175,27 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "28.0.0")
+        self.assertEqual(studio_st["version"], "29.0.0")
 
         fr_sum = self._get_json("/api/frontiers/summary")
         self.assertIn("progress", fr_sum)
         self.assertIn("v26_trackB", fr_sum)
+        self.assertIn("v27_trackC", fr_sum)
+        self.assertIn("v28_trackB", fr_sum)
         self.assertEqual(fr_sum["v26_trackB"]["verdict"], "PASS")
         self.assertAlmostEqual(fr_sum["v26_trackB"]["arms"]["cortex_spectral_sleep"]["all_36_acc"], 1.0, places=4)
+        self.assertEqual(fr_sum["v27_trackC"]["verdict"], "PASS")
+        self.assertEqual(fr_sum["v28_trackB"]["verdict"], "PASS")
+
+        v27c = self._get_json("/api/v27/trackC")
+        self.assertEqual(v27c["n_models_scanned"], 8)
+        v28b = self._get_json("/api/v28/trackB")
+        self.assertEqual(v28b["attention_heads"], 0)
+        self.assertAlmostEqual(v28b["arms"]["cortex_spectral_sleep"]["all_24_acc"], 1.0, places=4)
+        v29a = self._get_json("/api/v29/trackA")
+        self.assertTrue(v29a["zero_hooks_verified"])
+        self.assertEqual(v29a["part1_compiler"]["passport"]["verdict"], "PASS")
+        self.assertLess(v29a["part1_compiler"]["passport"]["post_fold_weight_audit"]["out_nullspace_leak_ratio"], 0.01)
 
         req_sb = urllib.request.Request(
             f"http://127.0.0.1:{self.port}/api/frontiers/sleep_bound",
@@ -819,6 +833,94 @@ class TestCortexStudioV16SDK(unittest.TestCase):
             self.assertFalse(verify_blind_commitment(tampered))
             with self.assertRaises(ValueError):
                 reveal_and_score_blind(tampered, labels)
+
+        # 6. v29.0 CortexContinualTrainer (Pure-SSM Mamba architecture dispatch + Spectral Sleep + SHA-256 receipt)
+        from cortex_lab.trainer import ContinualTrainConfig, CortexContinualTrainer
+
+        class _ToyTok:
+            def __call__(self, text: str, return_tensors="pt", truncation=True, max_length=96):
+                ids = [max(1, (ord(c) % 29) + 1) for c in text[:24]] or [1, 2]
+                return {"input_ids": torch.tensor([ids], dtype=torch.long)}
+
+        class _ToyOut:
+            def __init__(self, logits, loss):
+                self.logits = logits
+                self.loss = loss
+
+        class _ToyMambaLayer(nn.Module):
+            def __init__(self, d=16, di=24):
+                super().__init__()
+                self.mixer = nn.Module()
+                self.mixer.in_proj = nn.Linear(d, di, bias=False)
+                self.mixer.out_proj = nn.Linear(di, d, bias=False)
+
+            def forward(self, x):
+                return x + self.mixer.out_proj(torch.relu(self.mixer.in_proj(x)))
+
+        class _ToyMambaLM(nn.Module):
+            def __init__(self, vocab=32, d=16):
+                super().__init__()
+                self.emb = nn.Embedding(vocab, d)
+                self.backbone = nn.Module()
+                self.backbone.layers = nn.ModuleList([_ToyMambaLayer(d, 24)])
+                self.lm_head = nn.Linear(d, vocab, bias=False)
+
+            def forward(self, input_ids, labels=None, use_cache=False):
+                h = self.emb(input_ids)
+                for blk in self.backbone.layers:
+                    h = blk(h)
+                logits = self.lm_head(h)
+                loss = None
+                if labels is not None:
+                    loss = nn.functional.cross_entropy(logits[:, :-1, :].reshape(-1, logits.size(-1)), labels[:, 1:].reshape(-1))
+                return _ToyOut(logits, loss)
+
+        torch.manual_seed(42)
+        toy_ssm = _ToyMambaLM()
+        cfg = ContinualTrainConfig(
+            edit_layers=(0,),
+            k_general_shield=4,
+            k_skill_rank=2,
+            k_in_cap=12,
+            k_out_cap=12,
+            sleep_every=2,
+            sleep_schema_rank=4,
+            sleep_epochs=1,
+            steps_per_skill=2,
+            lr=1e-3,
+            sleep_lr=5e-4,
+            max_setB_delta_loss=1.0,
+        )
+        tr = CortexContinualTrainer(toy_ssm, _ToyTok(), config=cfg, device="cpu", job_name="unit_test_ssm")
+        sh = tr.fit_general_shield(["setA alpha beta", "setA gamma delta"], ["setB omega psi", "setB theta sigma"])
+        self.assertEqual(sh["k_general_shield"], 4)
+        tr.teach_skill("s1", ["rule one alpha"])
+        rec2 = tr.teach_skill("s2", ["rule two beta"])
+        self.assertIn("sleep_event", rec2)
+        rcpt = tr.seal_receipt()
+        self.assertTrue(rcpt["zero_hooks_verified"])
+        self.assertEqual(rcpt["n_skills_trained"], 2)
+        self.assertEqual(rcpt["n_sleep_cycles"], 1)
+        self.assertEqual(len(rcpt["sha256"]), 64)
+
+        # 7. Exact Post-Step Bilateral Retraction eliminates Adam Hadamard Nullspace Leak!
+        from cortex_lab.consolidation import bilateral_project_grad
+        W0 = torch.randn(16, 24)
+        W = nn.Parameter(W0.clone())
+        Qo, _ = torch.linalg.qr(torch.randn(16, 4))
+        Qi, _ = torch.linalg.qr(torch.randn(24, 4))
+        opt = torch.optim.Adam([W], lr=1e-2)
+        for step_i in range(6):
+            opt.zero_grad()
+            raw_g = torch.randn(16, 24) * (1.0 + 3.0 * (step_i % 2))
+            W.grad = bilateral_project_grad(raw_g, Qi, Qo)
+            opt.step()
+        dw_adam = W.detach() - W0
+        leak_adam = float((Qo.T @ dw_adam).norm().item() / max(dw_adam.norm().item(), 1e-12))
+        self.assertGreater(leak_adam, 0.01)  # Proves raw Adam leaks back into Qo!
+        dw_retracted = bilateral_project_grad(dw_adam, Qi, Qo)
+        leak_retracted = float((Qo.T @ dw_retracted).norm().item() / max(dw_retracted.norm().item(), 1e-12))
+        self.assertLess(leak_retracted, 1e-5)  # Post-step retraction zeros the leak!
 
 
 if __name__ == "__main__":
