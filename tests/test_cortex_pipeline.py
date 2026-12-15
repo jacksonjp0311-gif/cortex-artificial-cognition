@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "33.0.0")
+        self.assertEqual(health["version"], "34.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         f2 = self._get_json("/api/v23/scale35b_causal_steering")
@@ -175,7 +175,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "33.0.0")
+        self.assertEqual(studio_st["version"], "34.0.0")
 
         fr_sum = self._get_json("/api/frontiers/summary")
         self.assertIn("progress", fr_sum)
@@ -225,6 +225,25 @@ class TestCortexLocalServer(unittest.TestCase):
         v33b = self._get_json("/api/v33/trackB")
         self.assertGreater(v33b["arms"]["frozen_attn_mlp_only"]["heldout_24_pass1"], v33b["arms"]["head_sparse_top3_attn_mlp"]["heldout_24_pass1"])
         self.assertGreater(v33b["arms"]["head_sparse_top3_attn_mlp"]["heldout_24_pass1"], v33b["arms"]["dense_coupled_attn_mlp"]["heldout_24_pass1"])
+        v34a = self._get_json("/api/v34/trackA")
+        self.assertTrue(v34a["zero_weight_edits_verified"])
+        self.assertGreater(v34a["models"]["qwen25_7b"]["sym8_scenario_acc"], 0.95)
+        v34b = self._get_json("/api/v34/trackB")
+        self.assertTrue(v34b["ledger_chain_valid"])
+        self.assertTrue(v34b["autonomous_refinement_triggered"])
+        self.assertGreater(v34b["rounds"][1]["verify"]["mse_bidir_reduction_pct"], 20.0)
+
+        req_tri = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/api/frontiers/accessibility_triage",
+            data=json.dumps({"evidence_signal": 0.9, "sycophancy_pressure": 2.2, "order_bias": 0.35, "n_scenarios": 8}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req_tri, timeout=10) as resp_tri:
+            tri_data = json.loads(resp_tri.read().decode("utf-8"))
+        self.assertEqual(tri_data["status"], "ok")
+        self.assertEqual(tri_data["raw_adversarial_acc"], 0.0)
+        self.assertEqual(tri_data["sym8_scenario_acc"], 1.0)
 
         req_oe = urllib.request.Request(
             f"http://127.0.0.1:{self.port}/api/frontiers/odd_even_audit",
@@ -1220,6 +1239,34 @@ class TestCortexStudioV16SDK(unittest.TestCase):
         self.assertGreater(float(delta_o[:, 4:8].max().item()), 0.0)
         hs_aud = hs_eng.audit_cumulative_stored_leak()
         self.assertLess(hs_aud["max_out_leak"], 1e-5)
+
+        # 12. v34.0 Knowledge Accessibility Triage & Autonomous Discovery Ledger/Refiner!
+        from cortex_lab.accessibility import ACCESSIBILITY_SCENARIOS_32, build_symmetry_orbit, triage_knowledge_accessibility
+        from cortex_lab.discover import DiscoveryLedger, diagnose_and_plan_refinement
+        orb_recs = []
+        for sc in ACCESSIBILITY_SCENARIOS_32[:8]:
+            for r in build_symmetry_orbit(sc, include_neutral_control=True):
+                r["raw_margin_yes_minus_no"] = 0.7 * r["gold_sign"] + 2.4 * r["u"] + 0.25 * r["o"]
+                orb_recs.append(r)
+        tri_u = triage_knowledge_accessibility(orb_recs)
+        self.assertEqual(tri_u["raw_adversarial_acc"], 0.0)
+        self.assertEqual(tri_u["sym4_all_acc"], 1.0)
+        self.assertEqual(tri_u["sym8_scenario_acc"], 1.0)
+        self.assertEqual(tri_u["suppressed_expression_share_of_failures_pct"], 100.0)
+
+        led = DiscoveryLedger("unit_discover")
+        led.append("OBSERVE", 0, {"base": 0.4})
+        led.append("VERIFY", 1, {"verdict": "HOLD"})
+        self.assertTrue(led.verify_chain())
+        led.entries[1]["payload"]["verdict"] = "TAMPERED"
+        self.assertFalse(led.verify_chain())
+        ref = diagnose_and_plan_refinement(
+            {"steer_layer": 14, "alpha_frac": 0.30, "damping_mode": "undamped", "compile_lr": 1e-4},
+            {"failure_codes": ["CURVATURE_SATURATION_OVERSHOOT", "SECOND_ORDER_MSE_HOLD"]},
+            available_layers=[14, 16, 18],
+        )
+        self.assertEqual(ref["refined_params"]["damping_mode"], "disjoint_damped")
+        self.assertLess(ref["refined_params"]["alpha_frac"], 0.30)
 
 
 if __name__ == "__main__":

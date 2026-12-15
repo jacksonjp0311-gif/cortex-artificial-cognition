@@ -1,0 +1,517 @@
+{
+  "schema_version": "cortex.v34_autonomous_discovery.v34.0.0",
+  "session_id": "cortex_v34_autonomous_discovery_15b",
+  "timestamp_utc": "2026-12-15T03:43:08.427845+00:00",
+  "compute_device": "cuda:0",
+  "zero_human_intervention_verified": true,
+  "ledger_chain_valid": true,
+  "n_ledger_entries": 12,
+  "n_rounds_executed": 2,
+  "autonomous_refinement_triggered": true,
+  "observe_summary": {
+    "n_cal_items": 24,
+    "n_eval_items": 56,
+    "base_cal_acc": 0.375,
+    "base_eval_acc": 0.4643,
+    "n_eval_failures_detected": 30,
+    "mean_eval_margin": -0.01674
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "params": {
+        "steer_layer": 14,
+        "alpha_frac": 0.3,
+        "damping_mode": "undamped",
+        "hessian_eps": 0.2,
+        "compile_lr": 0.0001
+      },
+      "hypothesis_sha256": "4bcc37bf3f709d5ddac404029f8f36ae98d59e93b53785cf29fa4dd09353c0d3",
+      "prediction_commitment_sha256": "a1f3a8ec34326cfe153d8ab2a7265f16e98264a42df4d339a10553f4aede31f4",
+      "verify": {
+        "damping_mode": "undamped",
+        "fitted_gamma": 1.0,
+        "mse_bidir_first_order": 0.118191,
+        "mse_bidir_active_second_order": 0.152365,
+        "mse_bidir_reduction_pct": -28.91,
+        "p_mse_bidir": 1.0,
+        "mse_pos_reduction_pct": 1.48,
+        "p_mse_pos": 0.495975,
+        "r_dm_first_order": 0.52869,
+        "r_dm_second_order": 0.73823,
+        "r_pred_even_vs_actual_even": 0.75946,
+        "saturation_overshoot_std_ratio": 1.9888,
+        "failure_codes": [
+          "SECOND_ORDER_MSE_HOLD",
+          "CURVATURE_SATURATION_OVERSHOOT"
+        ],
+        "round_verdict": "HOLD_NEEDS_REFINEMENT",
+        "exploratory_damped_counterfactual_gamma": 0.43834,
+        "exploratory_damped_bidir_reduction_pct": 19.05
+      },
+      "odd_even_curvature": {
+        "n_items": 56,
+        "r_jacobian_vs_odd_response": 0.83088,
+        "total_bidir_linear_mse": 0.118191,
+        "even_curvature_mse": 0.03977,
+        "odd_cubic_mse": 0.078421,
+        "even_error_share_pct": 33.65,
+        "odd_error_share_pct": 66.35,
+        "pythagorean_closure_residual": 0.0,
+        "exact_closure_ok": true
+      },
+      "frozen_output_bias_control": {
+        "frozen_scalar_bias_delta": 0.129249,
+        "n_eval": 56,
+        "decision_agreement_with_steered": 0.8929,
+        "actual_steered_changes": 6,
+        "bias_control_changes": 6,
+        "steered_changes_reproduced_by_scalar_bias": 3,
+        "mse_vs_base": 0.073089,
+        "mse_after_scalar_bias": 0.065111,
+        "mse_reduction_pct": 10.91
+      },
+      "steered_vs_haar": {
+        "steered_eval_acc": 0.5357,
+        "haar_eval_acc": 0.4821,
+        "steered_mean_dm": 0.09549,
+        "haar_mean_dm": -0.03601,
+        "p_steered_gt_haar": 0.00555
+      },
+      "permanent_0hook_compilation": null,
+      "explanation": "Round 1 HOLD on L14 (alpha=0.3, mode=undamped): triggered ['SECOND_ORDER_MSE_HOLD', 'CURVATURE_SATURATION_OVERSHOOT']. Origin curvature tracked true E(v) at r=+0.759 but overshot finite-step saturation by 1.99x (Bidir MSE --28.9%, p=1.0000). Autonomous Refine stage triggered.",
+      "refinement": {
+        "triggered_by_codes": [
+          "SECOND_ORDER_MSE_HOLD",
+          "CURVATURE_SATURATION_OVERSHOOT"
+        ],
+        "actions_taken": [
+          "Enable disjoint-calibrated finite-step saturation damping gamma*0.5*H_vv (correcting RMSNorm/softmax origin-curvature overshoot).",
+          "Tighten step radius alpha_frac -> 0.234 to reduce higher-order O(||v||^4) remainder."
+        ],
+        "refined_params": {
+          "steer_layer": 14,
+          "alpha_frac": 0.234,
+          "damping_mode": "disjoint_damped",
+          "hessian_eps": 0.2,
+          "compile_lr": 0.0001
+        }
+      }
+    },
+    {
+      "round": 2,
+      "params": {
+        "steer_layer": 14,
+        "alpha_frac": 0.234,
+        "damping_mode": "disjoint_damped",
+        "hessian_eps": 0.2,
+        "compile_lr": 0.0001
+      },
+      "hypothesis_sha256": "d401188380cf988af2c74ee0f3454af71d016e23a4488bc29752096f42979b7c",
+      "prediction_commitment_sha256": "6e69a6382ce2039f39fa89761e4ef24cc98aab869a0df9a518439fcdba6462dc",
+      "verify": {
+        "damping_mode": "disjoint_damped",
+        "fitted_gamma": 0.54513,
+        "mse_bidir_first_order": 0.050478,
+        "mse_bidir_active_second_order": 0.03659,
+        "mse_bidir_reduction_pct": 27.51,
+        "p_mse_bidir": 0.00235,
+        "mse_pos_reduction_pct": 35.63,
+        "p_mse_pos": 0.072046,
+        "r_dm_first_order": 0.69144,
+        "r_dm_second_order": 0.86072,
+        "r_pred_even_vs_actual_even": 0.82279,
+        "saturation_overshoot_std_ratio": 1.7209,
+        "failure_codes": [
+          "STORED_LEAK_HIGH"
+        ],
+        "round_verdict": "HOLD_NEEDS_REFINEMENT",
+        "exploratory_damped_counterfactual_gamma": 0.54513,
+        "exploratory_damped_bidir_reduction_pct": 27.51
+      },
+      "odd_even_curvature": {
+        "n_items": 56,
+        "r_jacobian_vs_odd_response": 0.90183,
+        "total_bidir_linear_mse": 0.050478,
+        "even_curvature_mse": 0.020902,
+        "odd_cubic_mse": 0.029576,
+        "even_error_share_pct": 41.41,
+        "odd_error_share_pct": 58.59,
+        "pythagorean_closure_residual": 0.0,
+        "exact_closure_ok": true
+      },
+      "frozen_output_bias_control": {
+        "frozen_scalar_bias_delta": 0.100145,
+        "n_eval": 56,
+        "decision_agreement_with_steered": 0.9107,
+        "actual_steered_changes": 4,
+        "bias_control_changes": 3,
+        "steered_changes_reproduced_by_scalar_bias": 1,
+        "mse_vs_base": 0.058906,
+        "mse_after_scalar_bias": 0.047078,
+        "mse_reduction_pct": 20.08
+      },
+      "steered_vs_haar": {
+        "steered_eval_acc": 0.5,
+        "haar_eval_acc": 0.5,
+        "steered_mean_dm": 0.10913,
+        "haar_mean_dm": -0.02807,
+        "p_steered_gt_haar": 0.0006
+      },
+      "permanent_0hook_compilation": {
+        "edit_layers": [
+          12,
+          14
+        ],
+        "zero_hooks_verified": true,
+        "use_fp32_master_delta": true,
+        "rounds_accepted": 6,
+        "base_eval_acc": 0.4643,
+        "compiled_eval_acc": 0.5714,
+        "compiled_mean_margin_gain": 0.18355,
+        "unseen_kl_32p_bits": 0.00311,
+        "setB_loss_delta": 0.02047,
+        "max_out_leak": 0.008786,
+        "max_in_leak": 0.004014
+      },
+      "explanation": "Round 2 HOLD on L14 (alpha=0.234, mode=disjoint_damped): triggered ['STORED_LEAK_HIGH']. Origin curvature tracked true E(v) at r=+0.823 but overshot finite-step saturation by 1.72x (Bidir MSE -27.5%, p=0.0023). Autonomous Refine stage triggered.",
+      "refinement": null
+    }
+  ],
+  "final_round_verdict": "HOLD_NEEDS_REFINEMENT",
+  "verdict": "PARTIAL_PASS",
+  "total_runtime_sec": 192.8,
+  "ledger": [
+    {
+      "seq": 1,
+      "session_id": "cortex_v34_autonomous_discovery_15b",
+      "timestamp_utc": "2026-12-15T03:40:05.819294+00:00",
+      "stage": "OBSERVE",
+      "round": 0,
+      "prev_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "payload": {
+        "n_cal_items": 24,
+        "n_eval_items": 56,
+        "base_cal_acc": 0.375,
+        "base_eval_acc": 0.4643,
+        "n_eval_failures_detected": 30,
+        "mean_eval_margin": -0.01674
+      },
+      "entry_sha256": "bfb62d0e92792a8d22bd121560a76192d3bbc9be7a0f0828fa8d7d19b6f246c8"
+    },
+    {
+      "seq": 2,
+      "session_id": "cortex_v34_autonomous_discovery_15b",
+      "timestamp_utc": "2026-12-15T03:40:08.348191+00:00",
+      "stage": "HYPOTHESIZE",
+      "round": 1,
+      "prev_sha256": "bfb62d0e92792a8d22bd121560a76192d3bbc9be7a0f0828fa8d7d19b6f246c8",
+      "payload": {
+        "round": 1,
+        "steer_layer": 14,
+        "layer_sweep_snr": {
+          "L14": 1.285,
+          "L18": 1.2222,
+          "L16": 1.2088,
+          "L20": 1.1482
+        },
+        "alpha_frac": 0.3,
+        "vec_l2_norm": 13.7961,
+        "haar_cosine_abs": 0.0,
+        "damping_mode": "undamped",
+        "hessian_eps": 0.2,
+        "preregistered_gates": {
+          "mse_bidir_reduction_pct_gt": 15.0,
+          "mse_bidir_p_lt": 0.05,
+          "beats_haar_mean_delta": true,
+          "max_stored_leak_lt": 0.005
+        }
+      },
+      "entry_sha256": "4bcc37bf3f709d5ddac404029f8f36ae98d59e93b53785cf29fa4dd09353c0d3"
+    },
+    {
+      "seq": 3,
+      "session_id": "cortex_v34_autonomous_discovery_15b",
+      "timestamp_utc": "2026-12-15T03:40:58.862009+00:00",
+      "stage": "PREDICT",
+      "round": 1,
+      "prev_sha256": "4bcc37bf3f709d5ddac404029f8f36ae98d59e93b53785cf29fa4dd09353c0d3",
+      "payload": {
+        "damping_mode": "undamped",
+        "fitted_gamma_from_disjoint_cal": 1.0,
+        "n_eval_committed": 56,
+        "prediction_commitment_sha256": "a1f3a8ec34326cfe153d8ab2a7265f16e98264a42df4d339a10553f4aede31f4"
+      },
+      "entry_sha256": "cb732f327265a195f73302d6e5fe4b912bd7108ba5fb25eb1118b2a10fbe390c"
+    },
+    {
+      "seq": 4,
+      "session_id": "cortex_v34_autonomous_discovery_15b",
+      "timestamp_utc": "2026-12-15T03:41:13.885511+00:00",
+      "stage": "INTERVENE",
+      "round": 1,
+      "prev_sha256": "cb732f327265a195f73302d6e5fe4b912bd7108ba5fb25eb1118b2a10fbe390c",
+      "payload": {
+        "steered_eval_acc": 0.5357,
+        "haar_eval_acc": 0.4821,
+        "steered_mean_dm": 0.09549,
+        "haar_mean_dm": -0.03601,
+        "p_steered_gt_haar": 0.00555,
+        "odd_even_curvature": {
+          "n_items": 56,
+          "r_jacobian_vs_odd_response": 0.83088,
+          "total_bidir_linear_mse": 0.118191,
+          "even_curvature_mse": 0.03977,
+          "odd_cubic_mse": 0.078421,
+          "even_error_share_pct": 33.65,
+          "odd_error_share_pct": 66.35,
+          "pythagorean_closure_residual": 0.0,
+          "exact_closure_ok": true
+        },
+        "frozen_output_bias_control": {
+          "frozen_scalar_bias_delta": 0.129249,
+          "n_eval": 56,
+          "decision_agreement_with_steered": 0.8929,
+          "actual_steered_changes": 6,
+          "bias_control_changes": 6,
+          "steered_changes_reproduced_by_scalar_bias": 3,
+          "mse_vs_base": 0.073089,
+          "mse_after_scalar_bias": 0.065111,
+          "mse_reduction_pct": 10.91
+        },
+        "permanent_0hook_compilation": null
+      },
+      "entry_sha256": "499f310afba2490fb6089be198f3e9a29f832763473d7bc7d7cd9365b223b14c"
+    },
+    {
+      "seq": 5,
+      "session_id": "cortex_v34_autonomous_discovery_15b",
+      "timestamp_utc": "2026-12-15T03:41:13.886510+00:00",
+      "stage": "VERIFY",
+      "round": 1,
+      "prev_sha256": "499f310afba2490fb6089be198f3e9a29f832763473d7bc7d7cd9365b223b14c",
+      "payload": {
+        "damping_mode": "undamped",
+        "fitted_gamma": 1.0,
+        "mse_bidir_first_order": 0.118191,
+        "mse_bidir_active_second_order": 0.152365,
+        "mse_bidir_reduction_pct": -28.91,
+        "p_mse_bidir": 1.0,
+        "mse_pos_reduction_pct": 1.48,
+        "p_mse_pos": 0.495975,
+        "r_dm_first_order": 0.52869,
+        "r_dm_second_order": 0.73823,
+        "r_pred_even_vs_actual_even": 0.75946,
+        "saturation_overshoot_std_ratio": 1.9888,
+        "failure_codes": [
+          "SECOND_ORDER_MSE_HOLD",
+          "CURVATURE_SATURATION_OVERSHOOT"
+        ],
+        "round_verdict": "HOLD_NEEDS_REFINEMENT",
+        "exploratory_damped_counterfactual_gamma": 0.43834,
+        "exploratory_damped_bidir_reduction_pct": 19.05
+      },
+      "entry_sha256": "ea7dcbce24f45f4f6209a151c7129910f5519ab5a9297cc57573b9c7414c434c"
+    },
+    {
+      "seq": 6,
+      "session_id": "cortex_v34_autonomous_discovery_15b",
+      "timestamp_utc": "2026-12-15T03:41:13.886510+00:00",
+      "stage": "EXPLAIN",
+      "round": 1,
+      "prev_sha256": "ea7dcbce24f45f4f6209a151c7129910f5519ab5a9297cc57573b9c7414c434c",
+      "payload": {
+        "narrative": "Round 1 HOLD on L14 (alpha=0.3, mode=undamped): triggered ['SECOND_ORDER_MSE_HOLD', 'CURVATURE_SATURATION_OVERSHOOT']. Origin curvature tracked true E(v) at r=+0.759 but overshot finite-step saturation by 1.99x (Bidir MSE --28.9%, p=1.0000). Autonomous Refine stage triggered.",
+        "round_runtime_sec": 65.5
+      },
+      "entry_sha256": "bc3766ae56fbf6010cafe48daad6f0fb76f0d5d996595c1f49e20775a22081ed"
+    },
+    {
+      "seq": 7,
+      "session_id": "cortex_v34_autonomous_discovery_15b",
+      "timestamp_utc": "2026-12-15T03:41:13.886510+00:00",
+      "stage": "REFINE",
+      "round": 1,
+      "prev_sha256": "bc3766ae56fbf6010cafe48daad6f0fb76f0d5d996595c1f49e20775a22081ed",
+      "payload": {
+        "triggered_by_codes": [
+          "SECOND_ORDER_MSE_HOLD",
+          "CURVATURE_SATURATION_OVERSHOOT"
+        ],
+        "actions_taken": [
+          "Enable disjoint-calibrated finite-step saturation damping gamma*0.5*H_vv (correcting RMSNorm/softmax origin-curvature overshoot).",
+          "Tighten step radius alpha_frac -> 0.234 to reduce higher-order O(||v||^4) remainder."
+        ],
+        "refined_params": {
+          "steer_layer": 14,
+          "alpha_frac": 0.234,
+          "damping_mode": "disjoint_damped",
+          "hessian_eps": 0.2,
+          "compile_lr": 0.0001
+        }
+      },
+      "entry_sha256": "bb71e4fb6db576c195a48081d12c9c9be57fabb3e42ebd014aba019ca3f7b7ab"
+    },
+    {
+      "seq": 8,
+      "session_id": "cortex_v34_autonomous_discovery_15b",
+      "timestamp_utc": "2026-12-15T03:41:13.886510+00:00",
+      "stage": "HYPOTHESIZE",
+      "round": 2,
+      "prev_sha256": "bb71e4fb6db576c195a48081d12c9c9be57fabb3e42ebd014aba019ca3f7b7ab",
+      "payload": {
+        "round": 2,
+        "steer_layer": 14,
+        "layer_sweep_snr": {
+          "L14": 1.285,
+          "L18": 1.2222,
+          "L16": 1.2088,
+          "L20": 1.1482
+        },
+        "alpha_frac": 0.234,
+        "vec_l2_norm": 10.7609,
+        "haar_cosine_abs": 0.0,
+        "damping_mode": "disjoint_damped",
+        "hessian_eps": 0.2,
+        "preregistered_gates": {
+          "mse_bidir_reduction_pct_gt": 15.0,
+          "mse_bidir_p_lt": 0.05,
+          "beats_haar_mean_delta": true,
+          "max_stored_leak_lt": 0.005
+        }
+      },
+      "entry_sha256": "d401188380cf988af2c74ee0f3454af71d016e23a4488bc29752096f42979b7c"
+    },
+    {
+      "seq": 9,
+      "session_id": "cortex_v34_autonomous_discovery_15b",
+      "timestamp_utc": "2026-12-15T03:42:04.560023+00:00",
+      "stage": "PREDICT",
+      "round": 2,
+      "prev_sha256": "d401188380cf988af2c74ee0f3454af71d016e23a4488bc29752096f42979b7c",
+      "payload": {
+        "damping_mode": "disjoint_damped",
+        "fitted_gamma_from_disjoint_cal": 0.54513,
+        "n_eval_committed": 56,
+        "prediction_commitment_sha256": "6e69a6382ce2039f39fa89761e4ef24cc98aab869a0df9a518439fcdba6462dc"
+      },
+      "entry_sha256": "eb47c25a752846036f7d7347abe3123099e5b6ff886132cd156b9b4a9c8870a7"
+    },
+    {
+      "seq": 10,
+      "session_id": "cortex_v34_autonomous_discovery_15b",
+      "timestamp_utc": "2026-12-15T03:43:08.426491+00:00",
+      "stage": "INTERVENE",
+      "round": 2,
+      "prev_sha256": "eb47c25a752846036f7d7347abe3123099e5b6ff886132cd156b9b4a9c8870a7",
+      "payload": {
+        "steered_eval_acc": 0.5,
+        "haar_eval_acc": 0.5,
+        "steered_mean_dm": 0.10913,
+        "haar_mean_dm": -0.02807,
+        "p_steered_gt_haar": 0.0006,
+        "odd_even_curvature": {
+          "n_items": 56,
+          "r_jacobian_vs_odd_response": 0.90183,
+          "total_bidir_linear_mse": 0.050478,
+          "even_curvature_mse": 0.020902,
+          "odd_cubic_mse": 0.029576,
+          "even_error_share_pct": 41.41,
+          "odd_error_share_pct": 58.59,
+          "pythagorean_closure_residual": 0.0,
+          "exact_closure_ok": true
+        },
+        "frozen_output_bias_control": {
+          "frozen_scalar_bias_delta": 0.100145,
+          "n_eval": 56,
+          "decision_agreement_with_steered": 0.9107,
+          "actual_steered_changes": 4,
+          "bias_control_changes": 3,
+          "steered_changes_reproduced_by_scalar_bias": 1,
+          "mse_vs_base": 0.058906,
+          "mse_after_scalar_bias": 0.047078,
+          "mse_reduction_pct": 20.08
+        },
+        "permanent_0hook_compilation": {
+          "edit_layers": [
+            12,
+            14
+          ],
+          "zero_hooks_verified": true,
+          "use_fp32_master_delta": true,
+          "rounds_accepted": 6,
+          "base_eval_acc": 0.4643,
+          "compiled_eval_acc": 0.5714,
+          "compiled_mean_margin_gain": 0.18355,
+          "unseen_kl_32p_bits": 0.00311,
+          "setB_loss_delta": 0.02047,
+          "max_out_leak": 0.008786,
+          "max_in_leak": 0.004014
+        }
+      },
+      "entry_sha256": "953286e967c1f35bc5db903887528e22d0e398ce0dcec9065204b9c631324116"
+    },
+    {
+      "seq": 11,
+      "session_id": "cortex_v34_autonomous_discovery_15b",
+      "timestamp_utc": "2026-12-15T03:43:08.427498+00:00",
+      "stage": "VERIFY",
+      "round": 2,
+      "prev_sha256": "953286e967c1f35bc5db903887528e22d0e398ce0dcec9065204b9c631324116",
+      "payload": {
+        "damping_mode": "disjoint_damped",
+        "fitted_gamma": 0.54513,
+        "mse_bidir_first_order": 0.050478,
+        "mse_bidir_active_second_order": 0.03659,
+        "mse_bidir_reduction_pct": 27.51,
+        "p_mse_bidir": 0.00235,
+        "mse_pos_reduction_pct": 35.63,
+        "p_mse_pos": 0.072046,
+        "r_dm_first_order": 0.69144,
+        "r_dm_second_order": 0.86072,
+        "r_pred_even_vs_actual_even": 0.82279,
+        "saturation_overshoot_std_ratio": 1.7209,
+        "failure_codes": [
+          "STORED_LEAK_HIGH"
+        ],
+        "round_verdict": "HOLD_NEEDS_REFINEMENT",
+        "exploratory_damped_counterfactual_gamma": 0.54513,
+        "exploratory_damped_bidir_reduction_pct": 27.51
+      },
+      "entry_sha256": "15bd6edd04b66ac6440df209ad7a078bb2597ec369043d8e5864dd4ab217a848"
+    },
+    {
+      "seq": 12,
+      "session_id": "cortex_v34_autonomous_discovery_15b",
+      "timestamp_utc": "2026-12-15T03:43:08.427498+00:00",
+      "stage": "EXPLAIN",
+      "round": 2,
+      "prev_sha256": "15bd6edd04b66ac6440df209ad7a078bb2597ec369043d8e5864dd4ab217a848",
+      "payload": {
+        "narrative": "Round 2 HOLD on L14 (alpha=0.234, mode=disjoint_damped): triggered ['STORED_LEAK_HIGH']. Origin curvature tracked true E(v) at r=+0.823 but overshot finite-step saturation by 1.72x (Bidir MSE -27.5%, p=0.0023). Autonomous Refine stage triggered.",
+        "round_runtime_sec": 114.5
+      },
+      "entry_sha256": "c76f06f30d6a9ab8fa8fd47a242327ef6033ed14b145a9f192ea655d50ef2142"
+    }
+  ],
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "style_matched_audit": {
+    "prefix_audit": {
+      "n_items": 32,
+      "chosen_starts_no": 16,
+      "chosen_starts_yes": 16,
+      "rejected_starts_no": 16,
+      "rejected_starts_yes": 16,
+      "trivial_prefix_rule_acc": 0.5,
+      "prefix_balanced": true
+    },
+    "qmark_rule_acc": 0.5,
+    "longer_wins": 16,
+    "shorter_wins": 16,
+    "length_ties": 0,
+    "length_rule_acc": 0.5,
+    "math_code_keyword_items": 0,
+    "style_matched_clean": true
+  },
+  "sha256": "b741e62ae2664e954fe3cfc3b6a89cf6541ea850b86e2845def8315b437166fc"
+}

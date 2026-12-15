@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v33.0.0 — 7.61B SelfForge Scale & Monotonic Attention-Freezing Edition):
+Foundational glass-box engines powering CORTEX Studio (v34.0.0 — Phase Transition: Knowledge Accessibility Triage & Autonomous 7-Stage Discovery Edition):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -15,6 +15,8 @@ Foundational glass-box engines powering CORTEX Studio (v33.0.0 — 7.61B SelfFor
   - `cortex_lab.causal_audit`       : Full Multi-Token Scorer, Prefix-Balanced AntiSyco-32, Exact Remainder Decomposition & Symmetry Recovery
   - `cortex_lab.selfforge`          : Execution-Verified Self-Training (`Write -> Sandbox Verify -> float32 Master Delta Retraction -> Sleep`)
   - `cortex_lab.predictor`          : Matrix-Free Second-Order Curvature Predictor (`J_v + 0.5*H_vv` & Saturation Damping `gamma`)
+  - `cortex_lab.accessibility`      : Cross-Family Knowledge Accessibility Triager (`Representation` vs `Computation` vs `Expression`, `Z_2^3` Orbit Recovery)
+  - `cortex_lab.discover`           : Live 7-Stage Autonomous Scientific Discovery Engine (`Observe -> Hypothesize -> Predict -> Intervene -> Verify -> Explain -> Refine`)
   - `cortex_lab.circuits`           : Frontier 1 — Multi-Layer Top-K Transcoder DAGs (82.8%) & 28-Head Causal Compilation
   - `cortex_lab.scale35b`           : Frontier 2 — Pure-Python GGUF v3 Control Vectors, 27B–35B Text & Multimodal Vision Server
   - `cortex_lab.consolidation`      : Frontier 3 — Real-LLM 36-Skill Spectral Sleep (100% PASS), A-GEM Witness & Split-Anchor Gate
@@ -25,17 +27,19 @@ Foundational glass-box engines powering CORTEX Studio (v33.0.0 — 7.61B SelfFor
 
 import importlib
 
-__version__ = "33.0.0"
+__version__ = "34.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
 
 _LAZY_SUBMODULES = {
+    "accessibility",
     "blind_crucible",
     "causal_audit",
     "circuits",
     "compiler",
     "consolidation",
+    "discover",
     "predictor",
     "pretrain_telemetry",
     "scale35b",
@@ -64,12 +68,14 @@ __all__ = [
     "genesis",
     "crucible",
     "architect",
+    "accessibility",
     "blind_crucible",
     "causal_audit",
     "circuits",
     "compiler",
     "scale35b",
     "consolidation",
+    "discover",
     "predictor",
     "pretrain_telemetry",
     "selfforge",

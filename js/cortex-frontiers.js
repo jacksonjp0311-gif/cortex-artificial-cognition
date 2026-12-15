@@ -484,6 +484,86 @@
     }
   }
 
+  function renderV34PhaseTransitionDeck(v34a, v34b) {
+    const aEl = $("fl-v34-tracka");
+    const bEl = $("fl-v34-trackb");
+    const vEl = $("fl-v34-verdict");
+    if (vEl && v34a && v34b) {
+      const qw = v34a.models?.qwen25_7b || {};
+      const r2 = v34b.rounds?.[1]?.verify || {};
+      vEl.textContent = `Qwen-7B 0-Edit Sym8 ${(qw.sym8_scenario_acc * 100).toFixed(1)}% · Auto-Refine BidirMSE -${r2.mse_bidir_reduction_pct ?? "--"}% (p=${r2.p_mse_bidir ?? "--"}) · ${v34b.n_ledger_entries || 0}-Step Chain`;
+    }
+    if (aEl && v34a && v34a.models) {
+      const qw = v34a.models.qwen25_7b || {};
+      const sm = v34a.models.smollm2_17b_llama || {};
+      aEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">🧠 Track 34A — Cross-Family Knowledge Accessibility Triage (576 Prompts · 0 Weight Edits)</div>
+        <div class="fl-kpi-row">
+          <div><span>QWEN 7.61B</span><strong style="color:#34d399">${(qw.raw_all_acc * 100).toFixed(1)}% → ${(qw.sym8_scenario_acc * 100).toFixed(1)}% (p=${qw.p_sym8_gt_raw})</strong></div>
+          <div><span>QWEN PROBE / TRIAGE</span><strong style="color:#38bdf8">AUROC ${qw.representation_probe_4fold_cv?.oof_auroc ?? "--"} · ${qw.suppressed_expression_share_of_failures_pct ?? "--"}% Suppr.</strong></div>
+          <div><span>SMOLLM2 LLAMA</span><strong style="color:#a78bfa">Adv ${(sm.raw_adversarial_acc * 100).toFixed(1)}% → ${(sm.sym8_scenario_acc * 100).toFixed(1)}% (p=${sm.p_sym4_gt_raw})</strong></div>
+          <div><span>SMOL TRIAGE</span><strong style="color:#f59e0b">${sm.suppressed_expression_share_of_failures_pct ?? "--"}% Suppr. · Probe ${sm.representation_probe_4fold_cv?.oof_auroc ?? "--"}</strong></div>
+        </div>`;
+    }
+    if (bEl && v34b && v34b.rounds && v34b.rounds.length >= 2) {
+      const r1 = v34b.rounds[0].verify || {};
+      const r2 = v34b.rounds[1].verify || {};
+      const c2 = v34b.rounds[1].permanent_0hook_compilation || {};
+      bEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">🤖 Track 34B — Live 7-Stage Autonomous Discovery (<code>cortex discover</code> · ${v34b.n_ledger_entries} SHA-256 Entries · Chain ${v34b.ledger_chain_valid ? "VALID ✓" : "ERR"})</div>
+        <div class="fl-kpi-row">
+          <div><span>R1 UNDAMPED (HOLD)</span><strong style="color:#fb7185">MSE ${r1.mse_bidir_reduction_pct}% · ${r1.saturation_overshoot_std_ratio}× Overshoot</strong></div>
+          <div><span>R2 AUTO-REFINED</span><strong style="color:#34d399">g=${Number(r2.fitted_gamma || 0).toFixed(3)} · MSE -${r2.mse_bidir_reduction_pct}% (p=${r2.p_mse_bidir})</strong></div>
+          <div><span>0-HOOK COMPILE</span><strong style="color:#38bdf8">${(c2.base_eval_acc * 100).toFixed(1)}% → ${(c2.compiled_eval_acc * 100).toFixed(1)}% (+10.7%) · ${c2.unseen_kl_32p_bits}b</strong></div>
+          <div><span>SELF-GUARDRAIL</span><strong style="color:#f59e0b">OutLeak ${c2.max_out_leak} (bf16 Floor) · ${esc(v34b.verdict)}</strong></div>
+        </div>`;
+    }
+  }
+
+  async function runInteractiveTriage() {
+    const out = $("fl-tri-result");
+    if (!out) return;
+    const alpha = Number($("fl-tri-alpha")?.value || 0.9);
+    const beta = Number($("fl-tri-beta")?.value || 2.2);
+    if ($("fl-tri-alpha-val")) $("fl-tri-alpha-val").textContent = alpha.toFixed(1);
+    if ($("fl-tri-beta-val")) $("fl-tri-beta-val").textContent = beta.toFixed(1);
+    try {
+      const resp = await fetch("/api/frontiers/accessibility_triage", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ evidence_signal: alpha, sycophancy_pressure: beta, order_bias: 0.35, n_scenarios: 16 }),
+      });
+      const d = await resp.json();
+      if (d.status === "ok") {
+        out.innerHTML = `<span style="color:#fb7185">Raw Adv: ${(d.raw_adversarial_acc * 100).toFixed(1)}%</span> · <span style="color:#94a3b8">Raw All: ${(d.raw_all_acc * 100).toFixed(1)}%</span> → <span style="color:#38bdf8">Sym4: ${(d.sym4_all_acc * 100).toFixed(1)}%</span> → <span style="color:#34d399;font-weight:700">Z₂³ Sym8: ${(d.sym8_scenario_acc * 100).toFixed(1)}%</span> (Suppressed: ${d.suppressed_expression_share_of_failures_pct}% of errors)`;
+      }
+    } catch (_e) {}
+  }
+
+  async function runInteractiveOddEven(preset) {
+    const out = $("fl-oe-result");
+    if (!out) return;
+    const presets = {
+      qwen7b: { label: "Qwen 7.61B", m0: [0.5, -0.4, 0.3, -0.2, 0.6, -0.5], m_pos: [0.95, 0.05, 0.72, 0.25, 0.98, -0.04], m_neg: [-0.22, -1.12, -0.38, -0.88, -0.10, -1.24], j_v: [0.58, 0.59, 0.55, 0.56, 0.54, 0.60] },
+      olmo2: { label: "OLMo-2 Post-Norm", m0: [0.4, -0.3, 0.2, -0.5, 0.5, -0.2], m_pos: [0.80, 0.12, 0.58, -0.08, 0.88, 0.21], m_neg: [-0.45, -1.15, -0.62, -1.32, -0.35, -1.04], j_v: [0.62, 0.64, 0.60, 0.62, 0.61, 0.63] },
+      mamba: { label: "Mamba-130M Pure SSM", m0: [0.3, -0.2, 0.4, -0.4, 0.2, -0.3], m_pos: [0.68, 0.18, 0.74, -0.02, 0.55, 0.09], m_neg: [-0.22, -0.72, -0.15, -0.94, -0.32, -0.82], j_v: [0.44, 0.45, 0.44, 0.46, 0.43, 0.45] },
+    };
+    const p = presets[preset] || presets.qwen7b;
+    try {
+      const resp = await fetch("/api/frontiers/odd_even_audit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ m0: p.m0, m_pos: p.m_pos, m_neg: p.m_neg, j_v: p.j_v, cal_n: 2 }),
+      });
+      const d = await resp.json();
+      if (d.status === "ok") {
+        const oe = d.odd_even || {};
+        const bc = d.frozen_output_bias_control || {};
+        out.innerHTML = `<strong style="color:#38bdf8">${esc(p.label)}</strong>: Even E(v) Share = <strong style="color:#34d399">${oe.even_error_share_pct}%</strong> · r(J_v,O) = ${oe.r_jacobian_vs_odd_response} · Pythag Residual = ${oe.pythagorean_closure_residual} · Scalar Bias δ=${bc.frozen_scalar_bias_delta ?? "--"}`;
+      }
+    } catch (_e) {}
+  }
+
   async function updateSleepSimulator() {
     const d = Number($("fl-sim-d")?.value || 1536);
     const r = Number($("fl-sim-r")?.value || 32);
@@ -565,6 +645,9 @@
       renderV31CommandDeck(data.v31_trackA, data.v31_trackB, data.v31_trackC);
       renderV32CurvatureDeck(data.v32_trackA, data.v32_trackB);
       renderV33SelfForgeDeck(data.v33_trackA, data.v33_trackB);
+      renderV34PhaseTransitionDeck(data.v34_trackA, data.v34_trackB);
+      runInteractiveTriage();
+      runInteractiveOddEven("qwen7b");
       const minted = $("fl-minted-list");
       if (minted && data.minted_cvecs) {
         minted.innerHTML = data.minted_cvecs.length
@@ -586,6 +669,13 @@
     });
     $("fl-cvec-alpha")?.addEventListener("input", (e) => {
       if ($("fl-cvec-alpha-val")) $("fl-cvec-alpha-val").textContent = Number(e.target.value).toFixed(1);
+    });
+    $("fl-tri-run-btn")?.addEventListener("click", runInteractiveTriage);
+    ["fl-tri-alpha", "fl-tri-beta"].forEach((id) => {
+      $(id)?.addEventListener("input", runInteractiveTriage);
+    });
+    document.querySelectorAll(".fl-oe-preset").forEach((btn) => {
+      btn.addEventListener("click", () => runInteractiveOddEven(btn.dataset.preset));
     });
   }
 

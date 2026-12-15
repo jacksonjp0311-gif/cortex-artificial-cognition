@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v33.0.0"
+            prog.get("current_version") == "v34.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Internal Engineering Milestone Rubric synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1354,7 +1354,63 @@ def main() -> int:
     else:
         check(False, "Missing data/v33_trackB_head_sparse_attention.json")
 
-    # Validate XML well-formedness on all v16.4-v33.0 vector SVGs
+    # 67. v34.0.0 Track 34A: Cross-Family Knowledge Accessibility Triage (576 Prompts, 0 Weight Edits)
+    v34a_p = DATA_DIR / "v34_trackA_accessibility_diagnostics.json"
+    if v34a_p.exists():
+        v34a = json.loads(v34a_p.read_text(encoding="utf-8"))
+        sha = v34a.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v34a.items() if k != "sha256"})
+        qw = v34a["models"]["qwen25_7b"]
+        sm = v34a["models"]["smollm2_17b_llama"]
+        check(
+            sha == calc
+            and v34a.get("zero_weight_edits_verified") is True
+            and qw["sym8_scenario_acc"] > qw["raw_all_acc"]
+            and qw["p_sym8_gt_raw"] < 0.01
+            and qw["representation_probe_4fold_cv"]["oof_auroc"] >= 0.95
+            and sm["sym8_scenario_acc"] > sm["raw_all_acc"] + 0.20
+            and sm["p_sym4_gt_raw"] < 0.01,
+            f"v34.0 Track 34A Cross-Family Accessibility Triage verified (Qwen-7B {qw['raw_all_acc']*100:.1f}%->{qw['sym8_scenario_acc']*100:.1f}% AUROC={qw['representation_probe_4fold_cv']['oof_auroc']:.4f}, SmolLM2 {sm['raw_adversarial_acc']*100:.1f}% Adv->{sm['sym8_scenario_acc']*100:.1f}%, 84-91% Suppressed, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v34_trackA_accessibility_diagnostics.json")
+
+    # 68. v34.0.0 Track 34B: Live 7-Stage Autonomous Scientific Discovery Engine (cortex discover)
+    v34b_p = DATA_DIR / "v34_trackB_autonomous_discovery.json"
+    if v34b_p.exists():
+        v34b = json.loads(v34b_p.read_text(encoding="utf-8"))
+        sha = v34b.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v34b.items() if k != "sha256"})
+        r1 = v34b["rounds"][0]["verify"]
+        r2 = v34b["rounds"][1]["verify"]
+        c2 = v34b["rounds"][1]["permanent_0hook_compilation"]
+        # Independently verify the 12-entry SHA-256 discovery ledger hash chain!
+        prev_h = "0" * 64
+        chain_ok = True
+        for ent in v34b.get("ledger", []):
+            if ent.get("prev_sha256") != prev_h:
+                chain_ok = False
+                break
+            e_calc = canonical_sha256({k: v for k, v in ent.items() if k != "entry_sha256"})
+            if ent.get("entry_sha256") != e_calc:
+                chain_ok = False
+                break
+            prev_h = e_calc
+        check(
+            sha == calc
+            and chain_ok
+            and v34b.get("zero_human_intervention_verified") is True
+            and v34b.get("autonomous_refinement_triggered") is True
+            and r1["round_verdict"] == "HOLD_NEEDS_REFINEMENT"
+            and r2["mse_bidir_reduction_pct"] > 20.0
+            and r2["p_mse_bidir"] < 0.01
+            and c2["compiled_eval_acc"] > c2["base_eval_acc"],
+            f"v34.0 Track 34B Autonomous 7-Stage Discovery verified (R1 HOLD {r1['mse_bidir_reduction_pct']:+.1f}% -> Auto-Refine -> R2 -{r2['mse_bidir_reduction_pct']:.1f}% p={r2['p_mse_bidir']:.5f}, 0-Hook +{100*(c2['compiled_eval_acc']-c2['base_eval_acc']):.1f}%, {len(v34b['ledger'])}-entry SHA chain OK, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v34_trackB_autonomous_discovery.json")
+
+    # Validate XML well-formedness on all v16.4-v34.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -1383,6 +1439,7 @@ def main() -> int:
         "docs/assets/v31_operator_remainder_and_selfforge.svg",
         "docs/assets/v32_crossarch_and_second_order.svg",
         "docs/assets/v33_selfforge7b_and_headsparse.svg",
+        "docs/assets/v34_accessibility_and_autonomous_discovery.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1395,7 +1452,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v33.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v34.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

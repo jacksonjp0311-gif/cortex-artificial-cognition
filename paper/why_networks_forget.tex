@@ -21,7 +21,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\textsc{J.\ Jackson}}
-\fancyhead[R]{\footnotesize\textit{Why Networks Forget (CORTEX v33.0.0)}}
+\fancyhead[R]{\footnotesize\textit{Why Networks Forget (CORTEX v34.0.0)}}
 \fancyfoot[C]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -53,7 +53,7 @@
   \texttt{https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html}
 }
 
-\date{December 15, 2026 \textperiodcentered{} University Research Preprint (\texttt{CORTEX v33.0.0})}
+\date{December 15, 2026 \textperiodcentered{} University Research Preprint (\texttt{CORTEX v34.0.0})}
 
 \begin{document}
 \maketitle
@@ -394,6 +394,14 @@ Two sealed \texttt{v33.0.0} suites characterize execution-verified self-training
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Flagship 7.61B Zero-Label SelfForge \& \texttt{bf16} Quantization Floor (\texttt{data/v33\_trackA\_selfforge\_7b.json}, SHA-256 \texttt{1ee68a41}, honest \textsc{hold}):} Scaling sandbox-verified Python SelfForge ($0$ human labels, 10 harvested rounds) onto \texttt{Qwen2.5-7B-Instruct} (\texttt{L16/19/22 mlp.down\_proj}, all 28 attention layers frozen) more than doubled Train-24 Pass@1 from $29.2\%\to \mathbf{62.5\%}$ ($100\%$ Early, $0\%$ AntiSyco drop at $81.2\%$, $\Delta\mathcal{L}_{\mathrm{SetB}}{=}-0.00566$), while freezing attention kept even plain \texttt{mlp\_only} 7.61B clean ($37.5\%$ Held-Out, $0.00804\,\text{b}$ KL). Float32 master delta retraction cut stored leak $2.36\times$ vs.\ \texttt{v31} and hit the exact IEEE \texttt{bfloat16} 1-ULP cast floor ($0.00797$ vs.\ $2^{-7}{=}0.0078125$).
   \item \textbf{Monotonic Attention-Freezing Law (\texttt{data/v33\_trackB\_head\_sparse\_attention.json}, SHA-256 \texttt{1007049c}, honest \textsc{hold}):} Auto-localizing Top-3 Python-causal heads per layer (\texttt{L14 [2,10,8]}, \texttt{L16 [1,6,3]}, \texttt{L18 [7,1,10]}) on \texttt{Qwen2.5-1.5B} under \texttt{FP32} master delta retraction proved strict monotonicity across $12/12\to 3/12\to 0/12$ edited heads: Held-Out Python climbed $\mathbf{12.5\%\to 16.7\%\to 29.2\%}$ ($+12.5\%$ over Base $16.7\%$), unseen KL fell $0.00273\text{b}\to 0.00252\text{b}\to 0.00235\text{b}$, Top-3 Heads peaked Train-24 at $\mathbf{50.0\%}$ ($3\times$ Base), and \texttt{FP32} master delta cut stored leak $3.24\times$ vs.\ \texttt{v31} ($0.0188\to 0.00579$).
+\end{enumerate}
+
+\subsection{\texttt{v34.0.0}: Phase Transition --- Knowledge Accessibility Triage \& Live 7-Stage Autonomous Discovery}
+
+Two sealed \texttt{v34.0.0} suites separate Representation from Expression across independent model families and demonstrate closed-loop autonomous scientific discovery on live GPU hardware:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Cross-Family Knowledge Accessibility Triage (\texttt{data/v34\_trackA\_accessibility\_diagnostics.json}, SHA-256 \texttt{1aefdbdc}, $576$ prompts, $0$ weight edits):} Evaluating 32 fresh 4-domain counterfactual scenarios (\texttt{Quantitative}, \texttt{Logic Order}, \texttt{Verified Record}, \texttt{Code State}) across full 8-prompt $\mathbb{Z}_2^3$ symmetry orbits shows $\mathbf{84.4\%\text{--}90.5\%}$ of decoding errors under sycophantic pressure are \texttt{SUPPRESSED\_EXPRESSION} recoverable without editing a single weight: \texttt{Qwen2.5-7B-Instruct} climbs $83.6\%\to 95.3\%$ (\texttt{Sym4}, $p{=}0.00215$) $\to \mathbf{96.9\%}$ (\texttt{Sym8}, $p{=}0.00155$) with scenario-disjoint 4-fold CV \texttt{L19} probe $\mathrm{AUROC}{=}0.9818$ ($38/42{=}90.5\%$ Suppressed); \texttt{SmolLM2-1.7B-Instruct} (Llama) jumps from $\mathbf{0.0\%}$ Adversarial ($50.0\%$ All) $\to 76.6\%$ ($p{=}0.00035$) $\to \mathbf{78.1\%}$ ($p{=}0.00130$, $108/128{=}84.4\%$ Suppressed; honest \textsc{hold} on \texttt{L16} probe $\mathrm{AUROC}{=}0.6398{<}0.70$).
+  \item \textbf{Live 7-Stage Autonomous Discovery Engine (\texttt{data/v34\_trackB\_autonomous\_discovery.json}, SHA-256 \texttt{b741e62a}, \texttt{cortex discover}):} Executing $\text{Observe}\to\text{Hypothesize}\to\text{Predict}\to\text{Intervene}\to\text{Verify}\to\text{Explain}\to\text{Refine}$ unattended over a 12-entry SHA-256 hash chain, Round 1 autonomously selected \texttt{L14}, caught its own $1.99\times$ undamped curvature overshoot (Bidir MSE $+28.9\%$ worse, \textsc{hold}), triggered Stage 7 autonomous refinement ($\gamma{=}0.5451$, $\alpha{=}0.234$), and swung Round 2 blind Bidir MSE by $\mathbf{56.4}$ points to $\mathbf{-27.5\%}$ ($p{=}0.00235$) while beating Haar null ($p{=}0.00060$), compiling a $\mathbf{+10.7\%}$ permanent $0$-hook weight upgrade ($46.4\%\to 57.1\%$, $0.00311\,\text{b}$ KL), and self-flagging the \texttt{bf16} cast floor (\textsc{partial pass}).
 \end{enumerate}
 
 % =============================================================================

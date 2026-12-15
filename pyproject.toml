@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "33.0.0"
-description = "CORTEX v33.0.0 — Flagship 7.61B Execution-Verified Zero-Label SelfForge (Train-24 29.2%->62.5%, 100% Early, 0% AntiSyco drop, exact bf16 2^-7 quantization floor characterization) and Monotonic Attention-Freezing Law (12/12->3/12->0/12 heads: Held-Out 12.5%->16.7%->29.2% +12.5% over Base, KL 0.00273b->0.00235b, 3.24x cleaner stored leak via FP32 Master Delta Retraction)."
+version = "34.0.0"
+description = "CORTEX v34.0.0 Phase Transition — Cross-Family Knowledge Accessibility Triage (0 Weight Edits: 84%-91% of decoding failures = Suppressed Expression; Qwen-7B 83.6%->96.9% p=0.00155 AUROC=0.982, SmolLM2-1.7B 0% Adv->78.1% p=0.00035) & Live 7-Stage Autonomous Scientific Discovery Engine (`cortex discover`: Round-1 HOLD -> Auto-Refine -> Round-2 -27.5% Bidir MSE p=0.00235, +10.7% 0-Hook Compile, 12-entry SHA-256 chain)."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

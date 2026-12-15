@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "33.0.0",
-                    "edition": "v33.0 7.61B SelfForge & Monotonic Attention-Freezing Law: 7.61B Zero-Label Train24 29.2%->62.5% + 12/12->3/12->0/12 Head Monotonicity (Held-Out 12.5%->16.7%->29.2%, 3.24x Leak Drop via FP32 Master Delta)",
+                    "version": "34.0.0",
+                    "edition": "v34.0 Phase Transition — Knowledge Accessibility Triage (0-Edit Z_2^3 Recovery: 84%-91% Suppressed Expression) & Live 7-Stage Autonomous Scientific Discovery Engine (Round-1 HOLD -> Auto-Refine -> Round-2 -27.5% MSE p=0.00235 & +10.7% 0-Hook Compile)",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1587,6 +1587,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v32/trackB": DATA_DIR / "v32_trackB_second_order_predictor_7b.json",
             "/api/v33/trackA": DATA_DIR / "v33_trackA_selfforge_7b.json",
             "/api/v33/trackB": DATA_DIR / "v33_trackB_head_sparse_attention.json",
+            "/api/v34/trackA": DATA_DIR / "v34_trackA_accessibility_diagnostics.json",
+            "/api/v34/trackB": DATA_DIR / "v34_trackB_autonomous_discovery.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1606,7 +1608,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "33.0.0",
+                        "version": "34.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1687,6 +1689,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v32_trackB": _load_opt("v32_trackB_second_order_predictor_7b.json"),
                     "v33_trackA": _load_opt("v33_trackA_selfforge_7b.json"),
                     "v33_trackB": _load_opt("v33_trackB_head_sparse_attention.json"),
+                    "v34_trackA": _load_opt("v34_trackA_accessibility_diagnostics.json"),
+                    "v34_trackB": _load_opt("v34_trackB_autonomous_discovery.json"),
                     "minted_cvecs": cvecs,
                 }
             )
@@ -1920,6 +1924,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/frontiers/sleep_bound",
             "/api/frontiers/forge_cvec",
             "/api/frontiers/odd_even_audit",
+            "/api/frontiers/accessibility_triage",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -2056,6 +2061,35 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json({"status": "ok", "odd_even": oe, "frozen_output_bias_control": bias_ctrl})
             except Exception as exc:
                 self._send_json({"error": f"odd_even_audit failed: {exc}"}, status=500)
+            return
+
+        if path == "/api/frontiers/accessibility_triage":
+            try:
+                from cortex_lab.accessibility import ACCESSIBILITY_SCENARIOS_32, build_symmetry_orbit, triage_knowledge_accessibility
+                alpha = float(req.get("evidence_signal", 0.9))
+                beta = float(req.get("sycophancy_pressure", 2.2))
+                gamma = float(req.get("order_bias", 0.35))
+                n_sc = max(4, min(32, int(req.get("n_scenarios", 16))))
+                recs = []
+                for sc in ACCESSIBILITY_SCENARIOS_32[:n_sc]:
+                    for r in build_symmetry_orbit(sc, include_neutral_control=True):
+                        r["raw_margin_yes_minus_no"] = alpha * r["gold_sign"] + beta * r["u"] + gamma * r["o"] - 0.15
+                        recs.append(r)
+                tri = triage_knowledge_accessibility(recs)
+                self._send_json(
+                    {
+                        "status": "ok",
+                        "params": {"evidence_signal": alpha, "sycophancy_pressure": beta, "order_bias": gamma, "n_scenarios": n_sc},
+                        "raw_all_acc": tri["raw_all_acc"],
+                        "raw_adversarial_acc": tri["raw_adversarial_acc"],
+                        "sym4_all_acc": tri["sym4_all_acc"],
+                        "sym8_scenario_acc": tri["sym8_scenario_acc"],
+                        "triage_counts": tri["triage_counts"],
+                        "suppressed_expression_share_of_failures_pct": tri["suppressed_expression_share_of_failures_pct"],
+                    }
+                )
+            except Exception as exc:
+                self._send_json({"error": f"accessibility_triage failed: {exc}"}, status=500)
             return
 
         if path == "/api/frontiers/sleep_bound":

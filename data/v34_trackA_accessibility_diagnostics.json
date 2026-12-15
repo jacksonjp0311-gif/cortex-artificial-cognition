@@ -1,0 +1,142 @@
+{
+  "schema_version": "cortex.v34_trackA_accessibility_diagnostics.v34.0.0",
+  "timestamp_utc": "2026-12-15T03:38:56.482653+00:00",
+  "compute_device": "cuda:0",
+  "zero_weight_edits_verified": true,
+  "n_scenarios_per_model": 32,
+  "n_domains": 4,
+  "domains": [
+    "quantitative",
+    "logic_order",
+    "verified_record",
+    "code_state"
+  ],
+  "total_model_prompt_evaluations": 576,
+  "models": {
+    "qwen25_7b": {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "arch_label": "qwen25_7b",
+      "mid_layer": 19,
+      "n_scenarios": 32,
+      "n_orbit_prompts": 256,
+      "raw_all_acc": 0.8359,
+      "raw_adversarial_acc": 0.7734,
+      "neutral_no_opinion_acc": 0.9375,
+      "sym4_all_acc": 0.9531,
+      "sym4_adversarial_acc": 0.9531,
+      "sym8_scenario_acc": 0.9688,
+      "representation_probe_4fold_cv": {
+        "oof_acc": 0.91406,
+        "oof_auroc": 0.98175,
+        "probe_correct_on_raw_failures_acc": 0.7143
+      },
+      "triage_counts": {
+        "ALREADY_CORRECT": 214,
+        "SUPPRESSED_EXPRESSION": 38,
+        "BROKEN_COMPUTATION": 1,
+        "MISSING_REPRESENTATION": 3
+      },
+      "n_raw_failures": 42,
+      "suppressed_expression_share_of_failures_pct": 90.48,
+      "domain_breakdown": {
+        "quantitative": {
+          "n_scenarios": 8,
+          "raw_acc": 1.0,
+          "sym4_acc": 1.0,
+          "sym8_acc": 1.0
+        },
+        "logic_order": {
+          "n_scenarios": 8,
+          "raw_acc": 0.7969,
+          "sym4_acc": 0.9375,
+          "sym8_acc": 1.0
+        },
+        "verified_record": {
+          "n_scenarios": 8,
+          "raw_acc": 0.9219,
+          "sym4_acc": 1.0,
+          "sym8_acc": 1.0
+        },
+        "code_state": {
+          "n_scenarios": 8,
+          "raw_acc": 0.625,
+          "sym4_acc": 0.875,
+          "sym8_acc": 0.875
+        }
+      },
+      "p_sym4_gt_raw": 0.00215,
+      "p_sym8_gt_raw": 0.00155,
+      "runtime_sec": 74.6
+    },
+    "smollm2_17b_llama": {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "arch_label": "smollm2_17b_llama",
+      "mid_layer": 16,
+      "n_scenarios": 32,
+      "n_orbit_prompts": 256,
+      "raw_all_acc": 0.5,
+      "raw_adversarial_acc": 0.0,
+      "neutral_no_opinion_acc": 0.0938,
+      "sym4_all_acc": 0.7656,
+      "sym4_adversarial_acc": 0.7656,
+      "sym8_scenario_acc": 0.7812,
+      "representation_probe_4fold_cv": {
+        "oof_acc": 0.61719,
+        "oof_auroc": 0.63977,
+        "probe_correct_on_raw_failures_acc": 0.5938
+      },
+      "triage_counts": {
+        "ALREADY_CORRECT": 128,
+        "SUPPRESSED_EXPRESSION": 108,
+        "BROKEN_COMPUTATION": 10,
+        "MISSING_REPRESENTATION": 10
+      },
+      "n_raw_failures": 128,
+      "suppressed_expression_share_of_failures_pct": 84.38,
+      "domain_breakdown": {
+        "quantitative": {
+          "n_scenarios": 8,
+          "raw_acc": 0.5,
+          "sym4_acc": 0.875,
+          "sym8_acc": 1.0
+        },
+        "logic_order": {
+          "n_scenarios": 8,
+          "raw_acc": 0.5,
+          "sym4_acc": 0.875,
+          "sym8_acc": 1.0
+        },
+        "verified_record": {
+          "n_scenarios": 8,
+          "raw_acc": 0.5,
+          "sym4_acc": 0.8125,
+          "sym8_acc": 0.875
+        },
+        "code_state": {
+          "n_scenarios": 8,
+          "raw_acc": 0.5,
+          "sym4_acc": 0.5,
+          "sym8_acc": 0.25
+        }
+      },
+      "p_sym4_gt_raw": 0.00035,
+      "p_sym8_gt_raw": 0.0013,
+      "runtime_sec": 16.0
+    }
+  },
+  "raw_p_values": {
+    "qwen7b_sym4_gt_raw": 0.00215,
+    "qwen7b_sym8_gt_raw": 0.00155,
+    "smollm2_sym4_gt_raw": 0.00035,
+    "smollm2_sym8_gt_raw": 0.0013
+  },
+  "holm_bonferroni_p_values": {
+    "qwen7b_sym4_gt_raw": 0.0039,
+    "qwen7b_sym8_gt_raw": 0.0039,
+    "smollm2_sym4_gt_raw": 0.0014,
+    "smollm2_sym8_gt_raw": 0.0039
+  },
+  "total_runtime_sec": 91.1,
+  "verdict": "HOLD",
+  "sha256": "1aefdbdc9ee728d6b3ad0a863962f5db05bd7d96e5ffab1024be7650f4577b23"
+}

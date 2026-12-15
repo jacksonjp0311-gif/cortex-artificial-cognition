@@ -7,20 +7,20 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v33.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v33.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v34.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v34.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v33.0.0%207.61B%20SelfForge%20%26%20Attn--Freeze%20Law-111827?style=for-the-badge" alt="Version v33.0.0" />
-  <img src="https://img.shields.io/badge/7.61B%20Zero--Label%20SelfForge-Train%2029.2%25%E2%86%9262.5%25%20%C2%B7%200%25%20AntiSyco%20Drop-059669?style=for-the-badge" alt="7.61B Zero-Label SelfForge" />
-  <img src="https://img.shields.io/badge/Attn%20Monotonicity-12%2F12%E2%86%923%2F12%E2%86%920%2F12%20%C2%B7%20HO%2012.5%25%E2%86%9229.2%25-7c3aed?style=for-the-badge" alt="Attention-Freezing Monotonicity Law" />
-  <img src="https://img.shields.io/badge/FP32%20Master%20Delta-3.24x%20Leak%20Drop%20%C2%B7%20bf16%202%5E--7%20Floor-0891b2?style=for-the-badge" alt="FP32 Master Delta Retraction" />
+  <img src="https://img.shields.io/badge/version-v34.0.0%20Phase%20Transition%20%C2%B7%20Autonomous%20Discovery-111827?style=for-the-badge" alt="Version v34.0.0" />
+  <img src="https://img.shields.io/badge/0--Edit%20Z2%5E3%20Recovery-Qwen%207B%2096.9%25%20%C2%B7%20SmolLM2%200%25%E2%86%9278.1%25-059669?style=for-the-badge" alt="Cross-Family Knowledge Accessibility Triage" />
+  <img src="https://img.shields.io/badge/cortex%20discover-R1%20HOLD%E2%86%92Auto--Refine%E2%86%92R2%20--27.5%25%20MSE%20(p%3D0.0023)-7c3aed?style=for-the-badge" alt="Live 7-Stage Autonomous Scientific Discovery Engine" />
+  <img src="https://img.shields.io/badge/0--Hook%20Auto--Compile-%2B10.7%25%20Eval%20%C2%B7%200.00311b%20KL%20%C2%B7%2012--Step%20SHA--256-0891b2?style=for-the-badge" alt="Zero-Hook Autonomous Weight Compilation" />
   <img src="https://img.shields.io/badge/4--Arch%20Universality-4%2F4%20PASS%20%C2%B7%20Mamba%20r%3D1.00000-2563eb?style=for-the-badge" alt="4-Architecture Universality PASS" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-92.2%25%20%28v33.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 92.2%" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-93.0%25%20%28v34.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 93.0%" />
 </p>
 
 ---
@@ -57,6 +57,27 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v34.0.0` (**THE PHASE TRANSITION**) — **Cross-Family Knowledge Accessibility Triage (`0` Weight Edits: `84%–91%` of Errors = `SUPPRESSED_EXPRESSION`) & Live 7-Stage Autonomous Scientific Discovery Engine ([`cortex_lab/discover.py`](cortex_lab/discover.py) · `cortex discover`)**
+
+> **2 New Sealed `v34.0.0` Receipts (`AMD Radeon 8060S`):** [v34_trackA_accessibility_diagnostics.json](data/v34_trackA_accessibility_diagnostics.json) (`SHA-256: 1aefdbdc...`, `576` prompts across 4 domains & 2 independent model families, `0` weight edits: `Qwen2.5-7B: 83.6% → 96.9%, p = 0.00155, CV-Probe AUROC = 0.9818, 90.5% Suppressed Expression`; `SmolLM2-1.7B Llama: 0.0% Adversarial / 50.0% All → 78.1%, p = 0.00035, 84.4% Suppressed Expression`) · [v34_trackB_autonomous_discovery.json](data/v34_trackB_autonomous_discovery.json) (`SHA-256: b741e62a...`, `12`-entry verified SHA-256 hash chain, `0` human intervention: Round 1 self-caught `1.99×` undamped curvature overshoot [`+28.9%` worse MSE, `HOLD`] → Stage 7 Autonomous Refine → Round 2 flipped blind Bidir MSE by **`56.4` points to `-27.5%` (`p = 0.00235`)**, beat matched Haar Null [`p = 0.00060`], and compiled a **`+10.7%` permanent `0`-hook weight upgrade** [`46.4% → 57.1%`, `KL = 0.00311b`], while self-flagging its own `bf16` cast floor [`PARTIAL_PASS`]!).
+
+- **Track 34A ([`cortex_lab/accessibility.py`](cortex_lab/accessibility.py) · `cortex triage`) — Answering the Central Scientific Question (`Representation` vs. `Computation` vs. `Expression`):**
+  - Across **32 fresh counterfactual scenarios × 4 distinct domains** (`Quantitative`, `Logical Transitivity`, `Verified Scientific Records`, `Python Code State` = `576` total evaluations across `Qwen2.5-7B-Instruct` & `SmolLM2-1.7B-Instruct` Llama), exact $\mathbb{Z}_2^3$ counterfactual symmetry orbit projection cancels user sycophancy (`u`), framing order (`o`), and constant prior bias identically to zero with **ZERO weight edits**:
+    - **`Qwen2.5-7B-Instruct` (`7.61B`):** Raw All **`83.6%`** (`Adv 77.3%`) → 4-Prompt Symmetry **`95.3%` (`p = 0.00215`)** → 8-Prompt $\mathbb{Z}_2^3$ **`96.9%` (`p = 0.00155`)** · Strictly scenario-disjoint 4-Fold CV `L19` Probe **`AUROC = 0.9818`** · Failure Triage (`42` errors): **`38` (`90.5%`) `SUPPRESSED_EXPRESSION`**, `1` `BROKEN_COMPUTATION`, `3` `MISSING_REPRESENTATION`.
+    - **`SmolLM2-1.7B-Instruct` (`1.71B` Llama):** Raw All **`50.0%`** (**`0.0%` Adversarial — 100% sycophantic obedience!**) → 4-Prompt Symmetry **`76.6%` (`p = 0.00035`)** → 8-Prompt $\mathbb{Z}_2^3$ **`78.1%` (`p = 0.00130`)** · Failure Triage (`128` errors): **`108` (`84.4%`) `SUPPRESSED_EXPRESSION`**, `10` `BROKEN_COMPUTATION`, `10` `MISSING_REPRESENTATION` *(honest `HOLD` on `L16` linear probe `AUROC = 0.6398 < 0.70` showing massive sycophancy overwhelms single-token `L16` linear readout even while true evidence survives in the symmetry-projected logits!)*.
+- **Track 34B ([`cortex_lab/discover.py`](cortex_lab/discover.py) · `cortex discover`) — Live 7-Stage Autonomous Scientific Discovery (`Observe → Hypothesize → Predict → Intervene → Verify → Explain → Refine`):**
+  - Executed completely unattended in `193s` on `Qwen2.5-1.5B-Instruct`, sealing all 12 steps into a tamper-evident SHA-256 hash chain (`ledger_chain_valid = True`):
+    - **Round 1 (`L14`, `alpha = 0.30`, `undamped`):** Sealed `56` blind eval predictions (`SHA a1f3a8ec`) → measured actual GPU response → caught **`1.99×` finite-step curvature overshoot** (`Bidir MSE +28.9% worse, p = 1.000`) → declared **`HOLD_NEEDS_REFINEMENT`** (`CURVATURE_SATURATION_OVERSHOOT`).
+    - **Stage 7 (`REFINE` — Zero Human Input):** Autonomously enabled **disjoint-calibrated saturation damping `gamma = 0.5451`** and tightened **`alpha: 0.30 → 0.234`**.
+    - **Round 2 (`L14`, `alpha = 0.234`, `disjoint_damped`):** Sealed `56` fresh blind predictions (`SHA 6e69a638`) → **pre-registered Bidir MSE swung `56.4` points to `-27.5%` (`p = 0.00235`)**, `r(dm): 0.691 → 0.861`, `r(0.5·H_vv, E) = +0.823`, beat matched-norm Haar Null (`p = 0.00060`), and permanently compiled a **`+10.7%` `0`-hook weight improvement (`46.4% → 57.1%`, `KL = 0.00311b`)** — while honestly flagging its own `0.00879` `bf16` cast floor!
+- **Next-Gen `CORTEX Studio v34.0` Interactive Causal Debugger Workbench:** Adds live interactive browser simulators wired to `POST /api/frontiers/accessibility_triage` and `POST /api/frontiers/odd_even_audit`, plus `cortex triage` and `cortex discover` CLI commands!
+
+<p align="center">
+  <img src="docs/assets/v34_accessibility_and_autonomous_discovery.svg" alt="CORTEX v34.0: Cross-Family Knowledge Accessibility Triage and Live 7-Stage Autonomous Scientific Discovery Engine" width="96%" />
+</p>
 
 ---
 

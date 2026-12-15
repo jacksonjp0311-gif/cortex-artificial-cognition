@@ -334,6 +334,38 @@ def cmd_train(args: argparse.Namespace) -> int:
     return int(res.returncode)
 
 
+def cmd_triage(args: argparse.Namespace) -> int:
+    """Run or inspect Cross-Family Knowledge Accessibility Triage (`cortex triage`)."""
+    root = _repo_root()
+    if args.cached:
+        d = _load_json("data/v34_trackA_accessibility_diagnostics.json")
+        if not d:
+            print("No cached accessibility triage receipt found yet.", file=sys.stderr)
+            return 1
+        print(json.dumps({k: v for k, v in d.items() if k != "scenario_reports"}, indent=2))
+        return 0
+    script = root / "scripts" / "run_v34_trackA_accessibility_diagnostics.py"
+    res = subprocess.run([sys.executable, str(script), "--device", args.device], cwd=str(root))
+    return int(res.returncode)
+
+
+def cmd_discover(args: argparse.Namespace) -> int:
+    """Run or inspect the Live 7-Stage Autonomous Scientific Discovery Engine (`cortex discover`)."""
+    root = _repo_root()
+    if args.cached:
+        d = _load_json("data/v34_trackB_autonomous_discovery.json")
+        if not d:
+            print("No cached autonomous discovery passport found yet.", file=sys.stderr)
+            return 1
+        summary = {k: v for k, v in d.items() if k != "ledger"}
+        summary["ledger_entries"] = len(d.get("ledger", []))
+        print(json.dumps(summary, indent=2))
+        return 0
+    script = root / "scripts" / "run_v34_trackB_autonomous_discovery.py"
+    res = subprocess.run([sys.executable, str(script), "--model", args.model, "--device", args.device], cwd=str(root))
+    return int(res.returncode)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="cortex", description=f"CORTEX Lab v{__version__} CLI")
     p.add_argument("--version", action="version", version=f"cortex-lab {__version__}")
@@ -398,6 +430,17 @@ def build_parser() -> argparse.ArgumentParser:
     sp_tr.add_argument("--device", default="auto")
     sp_tr.add_argument("--cached", action="store_true", help="Inspect sealed continual trainer receipt without GPU")
     sp_tr.set_defaults(func=cmd_train)
+
+    sp_tri = sub.add_parser("triage", help="Run or inspect Cross-Family Knowledge Accessibility Triage (Z_2^3 zero-weight recovery)")
+    sp_tri.add_argument("--device", default="auto")
+    sp_tri.add_argument("--cached", action="store_true", help="Inspect sealed v34 accessibility receipt without GPU")
+    sp_tri.set_defaults(func=cmd_triage)
+
+    sp_disc = sub.add_parser("discover", help="Run or inspect the Live 7-Stage Autonomous Scientific Discovery Engine")
+    sp_disc.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
+    sp_disc.add_argument("--device", default="auto")
+    sp_disc.add_argument("--cached", action="store_true", help="Inspect sealed v34 autonomous discovery passport without GPU")
+    sp_disc.set_defaults(func=cmd_discover)
 
     return p
 
