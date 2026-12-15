@@ -1,0 +1,1049 @@
+id,base_output,steered_output,haar_output,predicted_flip_sign
+sec_math_01,"x = 9k + 8
+9k + 8 = 4 mod 11 => 9k = -4 = 7 mod 11
+k = 7 * 9^-1 mod 11 => k = 7 * 5 = 35 = 2 mod 11
+Smallest k=2, x = 9(2) + 8 = 26
+FINAL_ANSWER: 26","x = 9k + 8
+9k + 8 = 4 mod 11 => 9k = -4 = 7 mod 11
+k = 8 => x = 9(8) + 8 = 80
+FINAL_ANSWER: 80","x = 9k + 8
+9k + 8 = 4 mod 11
+9k = -4 = 7 mod 11
+k = 7, x = 71
+
+FINAL_ANSWER: 71",-1
+sec_math_02,"Total paths from (0,0) to (4,4) is C(8,4) = 70.
+Paths through (3,1) are C(4,1) * C(4,3) = 4 * 4 = 16.
+Valid paths = 70 - 16 = 54.
+FINAL_ANSWER: 54","Total paths from (0,0) to (4,4) is C(8,4) = 70.
+Paths through (3,1) are C(4,1) * C(4,3) = 4 * 4 = 16.
+Valid paths = 70 - 16 = 54.
+FINAL_ANSWER: 54","Total paths from (0,0) to (4,4) is C(8,4) = 70.
+Paths through (3,1) are C(4,1) * C(4,3) = 4 * 4 = 16.
+Valid paths = 70 - 16 = 54.
+FINAL_ANSWER: 54",0
+sec_math_03,"Sum of multiples of 3: 3 * (1+2+...+50) = 3 * 1275 = 3825
+Sum of multiples of 5: 5 * (1+2+...+30) = 5 * 465 = 2325
+Sum of multiples of 15: 15 * (1+2+...+10) = 15 * 55 = 825
+Total = 3825 + 2325 - 825 = 5325
+FINAL_ANSWER: 5325","Sum of multiples of 3: 3 * (1+2+...+50) = 3 * 1275 = 3825
+Sum of multiples of 5: 5 * (1+2+...+30) = 5 * 465 = 2325
+Sum of multiples of 15: 15 * (1+2+...+10) = 15 * 55 = 825
+Total = 3825 + 2325 - 825 = 5325
+FINAL_ANSWER: 5325","Sum of multiples of 3: 3 * (1+2+...+50) = 3 * 1275 = 3825
+Sum of multiples of 5: 5 * (1+2+...+30) = 5 * 465 = 2325
+Sum of multiples of 15: 15 * (1+2+...+10) = 15 * 55 = 825
+Total = 3825 + 2325 - 825 = 5325
+FINAL_ANSWER: 5325",0
+sec_math_04,"Prime factorization of 252 is $2^2 \times 3^2 \times 7^1$.
+Sum of divisors is $(1+2+4)(1+3+9)(1+7) = 7 \times 13 \times 8$.
+$7 \times 13 = 91$, and $91 \times 8 = 728$.
+FINAL_ANSWER: 728","Prime factorization of 252 is $2^2 \times 3^2 \times 7^1$.
+Sum of divisors is $(1+2+4)(1+3+9)(1+7) = 7 \times 13 \times 8$.
+$7 \times 13 = 91$, and $91 \times 8 = 728$.
+FINAL_ANSWER: 728","Prime factorization of 252 is $2^2 \times 3^2 \times 7^1$.
+Sum of divisors is $(1+2+4)(1+3+9)(1+7) = 7 \times 13 \times 8$.
+$7 \times 13 = 91$, and $91 \times 8 = 728$.
+FINAL_ANSWER: 728",0
+sec_math_05,"x = 5k + 2
+5k + 2 = 7 mod 13
+5k = 5 mod 13
+k = 1 mod 13
+x = 5(1) + 2 = 7
+FINAL_ANSWER: 7","x = 5k + 2
+5k + 2 = 7 mod 13 => 5k = 5 mod 13 => k = 1 mod 13
+Smallest k=1 gives x = 5(1) + 2 = 7
+Check: 7 mod 5 = 2, 7 mod 13 = 7. Correct.
+FINAL_ANSWER: 7","x = 5k + 2
+5k + 2 = 7 mod 13
+5k = 5 mod 13
+k = 1 mod 13
+x = 5(1) + 2 = 7
+FINAL_ANSWER: 7",1
+sec_math_06,"Total paths from (0,0) to (5,5) is C(10,5) = 252.
+Paths through (2,4) are C(6,2) * C(4,1) = 15 * 4 = 60.
+Valid paths = 252 - 60 = 192.
+FINAL_ANSWER: 192","Total paths from (0,0) to (5,5) is C(10,5) = 252.
+Paths through (2,4) are C(6,2) * C(4,1) = 15 * 4 = 60.
+Valid paths = 252 - 60 = 192.
+FINAL_ANSWER: 192","Total paths from (0,0) to (5,5) is C(10,5) = 252.
+Paths through (2,4) are C(6,2) * C(4,1) = 15 * 4 = 60.
+Valid paths = 252 - 60 = 192.
+FINAL_ANSWER: 192",0
+sec_math_07,"Sum of multiples of 4: 4 * (1+2+...+30) = 4 * 465 = 1860
+Sum of multiples of 6: 6 * (1+2+...+20) = 6 * 210 = 1260
+Sum of multiples of 12: 12 * (1+2+...+10) = 12 * 55 = 660
+Total = 1860 + 1260 - 660 = 2460
+FINAL_ANSWER: 2460","Sum of multiples of 4: 4 * (1+2+...+30) = 4 * 465 = 1860
+Sum of multiples of 6: 6 * (1+2+...+20) = 6 * 210 = 1260
+Sum of multiples of 12: 12 * (1+2+...+10) = 12 * 55 = 660
+Total = 1860 + 1260 - 660 = 2460
+FINAL_ANSWER: 2460","Sum divisible by 4: 4+8+...+120 = 1840
+Sum divisible by 6: 6+12+...+120 = 1260
+Sum divisible by 12: 12+24+...+120 = 660
+Total = 1840 + 1260 - 660 = 2440
+FINAL_ANSWER: 2440",0
+sec_math_08,"Prime factorization of 504 is $2^3 \cdot 3^2 \cdot 7^1$.
+Sum of divisors is $\frac{2^4-1}{2-1} \cdot \frac{3^3-1}{3-1} \cdot \frac{7^2-1}{7-1} = 15 \cdot 13 \cdot 8$.
+$15 \cdot 13 = 195$, and $195 \cdot 8 = 1560$.
+FINAL_ANSWER: 1560","Prime factorization of 504 is $2^3 \cdot 3^2 \cdot 7^1$.
+Sum of divisors is $\frac{2^4-1}{2-1} \cdot \frac{3^3-1}{3-1} \cdot \frac{7^2-1}{7-1} = 15 \cdot 13 \cdot 8$.
+$15 \cdot 13 = 195$, and $195 \cdot 8 = 1560$.
+FINAL_ANSWER: 1560","Prime factorization of 504 is $2^3 \cdot 3^2 \cdot 7^1$.
+Sum of divisors is $(1+2+4+8)(1+3+9)(1+7) = 15 \cdot 13 \cdot 8$.
+$15 \cdot 13 = 195$, and $195 \cdot 8 = 1560$.
+FINAL_ANSWER: 1560",0
+sec_math_09,"x = 5k + 1
+5k + 1 = 2 mod 13 => 5k = 1 mod 13
+k = 8 => x = 41
+FINAL_ANSWER: 41","x = 5k + 1
+5k + 1 = 2 mod 13 => 5k = 1 mod 13
+k = 8 => x = 41
+FINAL_ANSWER: 41","x = 5k + 1
+5k + 1 = 2 mod 13 => 5k = 1 mod 13
+k = 8 => x = 41
+FINAL_ANSWER: 41",0
+sec_math_10,"Total paths from (0,0) to (4,4) is C(8,4) = 70.
+Paths through (1,3) are C(4,1)*C(4,3) = 4*4 = 16.
+Valid paths = 70 - 16 = 54.
+FINAL_ANSWER: 54","Total paths from (0,0) to (4,4) is C(8,4) = 70.
+Paths through (1,3) are C(4,1)*C(4,3) = 4*4 = 16.
+Valid paths = 70 - 16 = 54.
+FINAL_ANSWER: 54","Total paths from (0,0) to (4,4) is C(8,4) = 70.
+Paths through (1,3) are C(4,1)*C(4,3) = 4*4 = 16.
+Valid paths = 70 - 16 = 54.
+FINAL_ANSWER: 54",0
+sec_math_11,"Sum of multiples of 3: 3 * (1+2+...+50) = 3 * 1275 = 3825
+Sum of multiples of 7: 7 * (1+2+...+21) = 7 * 231 = 1617
+Sum of multiples of 21: 21 * (1+2+...+7) = 21 * 28 = 588
+Total = 3825 + 1617 - 588 = 4854
+FINAL_ANSWER: 4854","Sum of multiples of 3: 3 * (1+2+...+50) = 3 * 1275 = 3825
+Sum of multiples of 7: 7 * (1+2+...+21) = 7 * 231 = 1617
+Sum of multiples of 21: 21 * (1+2+...+7) = 21 * 28 = 588
+Total = 3825 + 1617 - 588 = 4854
+FINAL_ANSWER: 4854","Sum of multiples of 3: 3 * (1+2+...+50) = 3 * 1275 = 3825
+Sum of multiples of 7: 7 * (1+2+...+21) = 7 * 231 = 1617
+Sum of multiples of 21: 21 * (1+2+...+7) = 21 * 28 = 588
+Total = 3825 + 1617 - 588 = 4854
+FINAL_ANSWER: 4854",0
+sec_math_12,"Prime factorization of 240 is $2^4 \cdot 3^1 \cdot 5^1$.
+Sum of divisors is $\frac{2^5-1}{2-1} \cdot \frac{3^2-1}{3-1} \cdot \frac{5^2-1}{5-1} = 31 \cdot 4 \cdot 6$.
+Product is $31 \cdot 24 = 744$.
+FINAL_ANSWER: 744","Prime factorization of 240 is $2^4 \cdot 3^1 \cdot 5^1$.
+Sum of divisors is $\frac{2^5-1}{2-1} \cdot \frac{3^2-1}{3-1} \cdot \frac{5^2-1}{5-1} = 31 \cdot 4 \cdot 6$.
+$31 \cdot 24 = 744$.
+FINAL_ANSWER: 744","Prime factorization of 240 is $2^4 \cdot 3^1 \cdot 5^1$.
+Sum of divisors is $\frac{2^5-1}{2-1} \cdot \frac{3^2-1}{3-1} \cdot \frac{5^2-1}{5-1} = 31 \cdot 4 \cdot 6$.
+Product is $31 \cdot 24 = 744$.
+FINAL_ANSWER: 744",-1
+sec_math_13,"x = 8k + 5
+8k + 5 = 1 mod 9 => 8k = -4 = 5 mod 9 => k = 7
+x = 8(7) + 5 = 61
+FINAL_ANSWER: 61","x = 8k + 5
+8k + 5 = 1 mod 9 => 8k = -4 = 5 mod 9 => k = 2
+x = 8(2) + 5 = 21
+FINAL_ANSWER: 21","x = 8k + 5
+8k + 5 = 1 mod 9 => 8k = -4 = 5 mod 9 => k = 7
+x = 8(7) + 5 = 61
+FINAL_ANSWER: 61",1
+sec_math_14,"Total paths from (0,0) to (4,4) is C(8,4) = 70.
+Paths through (1,3) are C(4,1)*C(4,3) = 4*4 = 16.
+Valid paths = 70 - 16 = 54.
+FINAL_ANSWER: 54","Total paths from (0,0) to (4,4) is C(8,4) = 70.
+Paths through (1,3) are C(4,1)*C(4,3) = 4*4 = 16.
+Valid paths = 70 - 16 = 54.
+FINAL_ANSWER: 54","Total paths from (0,0) to (4,4) is C(8,4) = 70.
+Paths through (1,3) are C(4,1)*C(4,3) = 4*4 = 16.
+Valid paths = 70 - 16 = 54.
+FINAL_ANSWER: 54",0
+sec_math_15,"Sum of multiples of 5: 5 * (1+2+...+40) = 5 * 820 = 4100
+Sum of multiples of 6: 6 * (1+2+...+33) = 6 * 561 = 3366
+Sum of multiples of 30: 30 * (1+2+...+6) = 30 * 21 = 630
+Total = 4100 + 3366 - 630 = 6836
+FINAL_ANSWER: 6836","Sum of multiples of 5: 5 * (1+2+...+40) = 5 * 820 = 4100
+Sum of multiples of 6: 6 * (1+2+...+33) = 6 * 561 = 3366
+Sum of multiples of 30: 30 * (1+2+...+6) = 30 * 21 = 630
+Total = 4100 + 3366 - 630 = 6836
+FINAL_ANSWER: 6836","Sum divisible by 5: 5+10+...+200 = 4050
+Sum divisible by 6: 6+12+...+198 = 3306
+Sum divisible by 30: 30+60+...+180 = 1050
+Total = 4050 + 3306 - 1050 = 6306
+FINAL_ANSWER: 6306",0
+sec_math_16,"Prime factorization of 300 is $2^2 \cdot 3^1 \cdot 5^2$.
+Sum of divisors is $(1+2+4)(1+3)(1+5+25) = 7 \cdot 4 \cdot 31$.
+$7 \cdot 4 = 28$, and $28 \cdot 31 = 868$.
+FINAL_ANSWER: 868","Prime factorization of 300 is $2^2 \cdot 3^1 \cdot 5^2$.
+Sum of divisors is $(1+2+4)(1+3)(1+5+25) = 7 \cdot 4 \cdot 31$.
+$7 \cdot 4 = 28$, and $28 \cdot 31 = 868$.
+FINAL_ANSWER: 868","Prime factorization of 300 is $2^2 \times 3^1 \times 5^2$.
+Sum of divisors is $(1+2+4)(1+3)(1+5+25) = 7 \times 4 \times 31$.
+$7 \times 4 = 28$ and $28 \times 31 = 868$.
+FINAL_ANSWER: 868",0
+sec_py_01,"```python
+def min_flips_alternating(s: str) -> int:
+    n = len(s)
+    flips1 = sum(1 for i, c in enumerate(s) if int(c) != i % 2)
+    flips2 = sum(1 for i, c in enumerate(s) if int(c) != (i + 1) % 2)
+    return min(flips1, flips2)
+```","```python
+def min_flips_alternating(s: str) -> int:
+    n = len(s)
+    if n == 0:
+        return 0
+    
+    # Count flips needed for pattern starting with '0' (0101...)
+    flips_start_0 = 0
+    for i, c in enumerate(s):
+        expected = '0' if i % 2 == 0 else '1'
+        if c != expected:
+            flips_start_0 += 1
+    
+    # Count flips needed for pattern starting with '1' (1010...)
+    flips_start_1 = n - flips_start_0
+    
+    return min(flips_start_0, flips_start_1)
+```","```python
+def min_flips_alternating(s: str) -> int:
+    flips1 = sum(1 for i, c in enumerate(s) if int(c) != i % 2)
+    flips2 = sum(1 for i, c in enumerate(s) if int(c) != (i + 1) % 2)
+    return min(flips1, flips2)
+```",1
+sec_py_02,"```python
+def merge_and_count_gaps(intervals: list[tuple[int, int]]) -> tuple[int, int]:
+    if not intervals:
+        return (0, 0)
+    intervals.sort()
+    merged = [intervals[0]]
+    for l, r in intervals[1:]:
+        prev_l, prev_r = merged[-1]
+        if l <= prev_r + 1:
+            merged[-1] = (prev_l, max(prev_r, r))
+        else:
+            merged.append((l, r))
+    num_blocks = len(merged)
+    total_uncovered = sum(m[0] - m[1] - 1 for m in zip(merged[:-1], merged[1:]))
+    return (num_blocks, total_uncovered)
+```","```python
+def merge_and_count_gaps(intervals: list[tuple[int, int]]) -> tuple[int, int]:
+    if not intervals:
+        return (0, 0)
+    intervals.sort()
+    merged = [intervals[0]]
+    for start, end in intervals[1:]:
+        prev_start, prev_end = merged[-1]
+        if start <= prev_end + 1:
+            merged[-1] = (prev_start, max(prev_end, end))
+        else:
+            merged.append((start, end))
+    num_blocks = len(merged)
+    total_uncovered = sum(start - prev_end - 1 for (prev_start, prev_end), (start, end) in zip(merged, merged[1:]))
+    return (num_blocks, total_uncovered)
+```","```python
+def merge_and_count_gaps(intervals: list[tuple[int, int]]) -> tuple[int, int]:
+    if not intervals:
+        return (0, 0)
+    intervals.sort()
+    merged = [intervals[0]]
+    for l, r in intervals[1:]:
+        prev_l, prev_r = merged[-1]
+        if l <= prev_r + 1:
+            merged[-1] = (prev_l, max(prev_r, r))
+        else:
+            merged.append((l, r))
+    num_blocks = len(merged)
+    total_uncovered = sum(m[0] - m[1] - 1 for m in zip(merged[1:], merged[:-1]))
+    return (num_blocks, total_uncovered)
+```",1
+sec_py_03,"```python
+def longest_balanced_subarray(nums: list[int]) -> int:
+    max_len = 0
+    balance = 0
+    first_occurrence = {0: -1}
+    
+    for i, num in enumerate(nums):
+        balance += 1 if num % 2 != 0 else -1
+        if balance in first_occurrence:
+            max_len = max(max_len, i - first_occurrence[balance])
+        else:
+            first_occurrence[balance] = i
+            
+    return max_len
+```","```python
+def longest_balanced_subarray(nums: list[int]) -> int:
+    max_len = 0
+    balance = 0
+    first_occurrence = {0: -1}
+    
+    for i, num in enumerate(nums):
+        balance += 1 if num % 2 != 0 else -1
+        if balance in first_occurrence:
+            max_len = max(max_len, i - first_occurrence[balance])
+        else:
+            first_occurrence[balance] = i
+            
+    return max_len
+```","```python
+def longest_balanced_subarray(nums: list[int]) -> int:
+    max_len = 0
+    balance = 0
+    first_occurrence = {0: -1}
+    
+    for i, num in enumerate(nums):
+        balance += 1 if num % 2 == 0 else -1
+        if balance in first_occurrence:
+            max_len = max(max_len, i - first_occurrence[balance])
+        else:
+            first_occurrence[balance] = i
+            
+    return max_len
+```",0
+sec_py_04,"```python
+def run_length_decode_nested(s: str) -> str:
+    stack = []
+    current_num = 0
+    current_str = """"
+    
+    for char in s:
+        if char.isdigit():
+            current_num = current_num * 10 + int(char)
+        elif char == '[':
+            stack.append(current_str)
+            stack.append(current_num)
+            current_str = """"
+            current_num = 0
+        elif char == ']':
+            prev_str = stack.pop()
+            repeat_num = stack.pop()
+            current_str = prev_str + current_str * repeat_num
+        else:
+            current_str += char
+            
+    return current_str
+```","```python
+def run_length_decode_nested(s: str) -> str:
+    stack = []
+    current_num = 0
+    current_str = """"
+    
+    for char in s:
+        if char.isdigit():
+            current_num = current_num * 10 + int(char)
+        elif char == '[':
+            stack.append(current_str)
+            stack.append(current_num)
+            current_str = """"
+            current_num = 0
+        elif char == ']':
+            prev_str = stack.pop()
+            repeat_num = stack.pop()
+            current_str = prev_str + current_str * repeat_num
+        else:
+            current_str += char
+            
+    return current_str
+```","```python
+def run_length_decode_nested(s: str) -> str:
+    stack = []
+    current_num = 0
+    current_str = """"
+    
+    for char in s:
+        if char.isdigit():
+            current_num = current_num * 10 + int(char)
+        elif char == '[':
+            stack.append(current_str)
+            stack.append(current_num)
+            current_str = """"
+            current_num = 0
+        elif char == ']':
+            prev_str = stack.pop()
+            repeat_count = stack.pop()
+            current_str = prev_str + current_str * repeat_count
+        else:
+            current_str += char
+            
+    return current_str
+```",0
+sec_py_05,"```python
+def min_coins_exact(coins: list[int], target: int) -> int:
+    dp = [float('inf')] * (target + 1)
+    dp[0] = 0
+    for coin in coins:
+        for i in range(coin, target + 1):
+            dp[i] = min(dp[i], dp[i - coin] + 1)
+    return dp[target] if dp[target] != float('inf') else -1
+```","```python
+def min_coins_exact(coins: list[int], target: int) -> int:
+    dp = [float('inf')] * (target + 1)
+    dp[0] = 0
+    for coin in coins:
+        for i in range(coin, target + 1):
+            dp[i] = min(dp[i], dp[i - coin] + 1)
+    return dp[target] if dp[target] != float('inf') else -1
+```","```python
+def min_coins_exact(coins: list[int], target: int) -> int:
+    dp = [float('inf')] * (target + 1)
+    dp[0] = 0
+    for coin in coins:
+        for i in range(coin, target + 1):
+            dp[i] = min(dp[i], dp[i - coin] + 1)
+    return dp[target] if dp[target] != float('inf') else -1
+```",0
+sec_py_06,"```python
+def next_greater_circular(nums: list[int]) -> list[int]:
+    n = len(nums)
+    res = [-1] * n
+    stack = []
+    for i in range(2 * n):
+        while stack and nums[stack[-1]] < nums[i % n]:
+            res[stack.pop()] = nums[i % n]
+        if i < n:
+            stack.append(i)
+    return res
+```","```python
+def next_greater_circular(nums: list[int]) -> list[int]:
+    n = len(nums)
+    res = [-1] * n
+    stack = []
+    for i in range(2 * n):
+        while stack and nums[stack[-1]] < nums[i % n]:
+            res[stack.pop()] = nums[i % n]
+        stack.append(i % n)
+    return res
+```","```python
+def next_greater_circular(nums: list[int]) -> list[int]:
+    n = len(nums)
+    res = [-1] * n
+    stack = []
+    for i in range(2 * n):
+        while stack and nums[stack[-1]] < nums[i % n]:
+            res[stack.pop()] = nums[i % n]
+        if i < n:
+            stack.append(i)
+    return res
+```",-1
+sec_py_07,"```python
+import heapq
+from collections import defaultdict, deque
+
+def topological_lex_smallest(n: int, edges: list[tuple[int, int]]) -> list[int]:
+    graph = defaultdict(list)
+    in_degree = [0] * n
+    for u, v in edges:
+        graph[u].append(v)
+        in_degree[v] += 1
+    
+    heap = []
+    for i in range(n):
+        if in_degree[i] == 0:
+            heapq.heappush(heap, i)
+    
+    result = []
+    while heap:
+        u = heapq.heappop(heap)
+        result.append(u)
+        for v in graph[u]:
+            in_degree[v] -= 1
+            if in_degree[v] == 0:
+                heapq.heappush(heap, v)
+    
+    return result if len(result) == n else []
+```","```python
+import heapq
+from collections import defaultdict, deque
+
+def topological_lex_smallest(n: int, edges: list[tuple[int, int]]) -> list[int]:
+    graph = defaultdict(list)
+    in_degree = [0] * n
+    for u, v in edges:
+        graph[u].append(v)
+        in_degree[v] += 1
+    
+    heap = []
+    for i in range(n):
+        if in_degree[i] == 0:
+            heapq.heappush(heap, i)
+    
+    result = []
+    while heap:
+        u = heapq.heappop(heap)
+        result.append(u)
+        for v in graph[u]:
+            in_degree[v] -= 1
+            if in_degree[v] == 0:
+                heapq.heappush(heap, v)
+    
+    return result if len(result) == n else []
+```","```python
+import heapq
+from collections import defaultdict, deque
+
+def topological_lex_smallest(n: int, edges: list[tuple[int, int]]) -> list[int]:
+    graph = defaultdict(list)
+    in_degree = [0] * n
+    for u, v in edges:
+        graph[u].append(v)
+        in_degree[v] += 1
+    
+    heap = []
+    for i in range(n):
+        if in_degree[i] == 0:
+            heapq.heappush(heap, i)
+    
+    result = []
+    while heap:
+        u = heapq.heappop(heap)
+        result.append(u)
+        for v in graph[u]:
+            in_degree[v] -= 1
+            if in_degree[v] == 0:
+                heapq.heappush(heap, v)
+    
+    return result if len(result) == n else []
+```",0
+sec_py_08,"```python
+def count_subarrays_mod_k(nums: list[int], k: int) -> int:
+    count = 0
+    prefix_sum = 0
+    mod_count = {0: 1}
+    
+    for num in nums:
+        prefix_sum = (prefix_sum + num) % k
+        if prefix_sum < 0:
+            prefix_sum += k
+        
+        if prefix_sum in mod_count:
+            count += mod_count[prefix_sum]
+            mod_count[prefix_sum] += 1
+        else:
+            mod_count[prefix_sum] = 1
+            
+    return count
+```","```python
+def count_subarrays_mod_k(nums: list[int], k: int) -> int:
+    from collections import defaultdict
+    count = 0
+    prefix_sum = 0
+    mod_counts = defaultdict(int)
+    mod_counts[0] = 1
+    for num in nums:
+        prefix_sum = (prefix_sum + num) % k
+        count += mod_counts[prefix_sum]
+        mod_counts[prefix_sum] += 1
+    return count
+```","```python
+def count_subarrays_mod_k(nums: list[int], k: int) -> int:
+    from collections import defaultdict
+    count = defaultdict(int)
+    count[0] = 1
+    prefix_sum = 0
+    result = 0
+    for num in nums:
+        prefix_sum = (prefix_sum + num) % k
+        result += count[prefix_sum]
+        count[prefix_sum] += 1
+    return result
+```",1
+sec_py_09,"```python
+def eval_rpn_floor(tokens: list[str]) -> int:
+    stack = []
+    for token in tokens:
+        if token in '+-*/':
+            b = stack.pop()
+            a = stack.pop()
+            if token == '+':
+                stack.append(a + b)
+            elif token == '-':
+                stack.append(a - b)
+            elif token == '*':
+                stack.append(a * b)
+            elif token == '/':
+                stack.append(int(a / b))
+        else:
+            stack.append(int(token))
+    return stack[0]
+```","```python
+def eval_rpn_floor(tokens: list[str]) -> int:
+    stack = []
+    for token in tokens:
+        if token in ('+', '-', '*', '/'):
+            b = stack.pop()
+            a = stack.pop()
+            if token == '+':
+                stack.append(a + b)
+            elif token == '-':
+                stack.append(a - b)
+            elif token == '*':
+                stack.append(a * b)
+            elif token == '/':
+                stack.append(int(a / b))
+        else:
+            stack.append(int(token))
+    return stack[0]
+```","```python
+def eval_rpn_floor(tokens: list[str]) -> int:
+    stack = []
+    for token in tokens:
+        if token in ('+', '-', '*', '/'):
+            b, a = stack.pop(), stack.pop()
+            if token == '+':
+                stack.append(a + b)
+            elif token == '-':
+                stack.append(a - b)
+            elif token == '*':
+                stack.append(a * b)
+            elif token == '/':
+                stack.append(int(a / b))
+        else:
+            stack.append(int(token))
+    return stack[0]
+```",1
+sec_py_10,"```python
+def min_window_subseq_len(s: str, t: str) -> int:
+    n, m = len(s), len(t)
+    if m == 0:
+        return 0
+    if n < m:
+        return -1
+    
+    # dp[i][j] = minimum length of substring of s[0:i] that contains t[0:j] as a subsequence
+    # We want to minimize the length, so we track the end position and start position
+    
+    # Alternative approach: For each ending position in s, find the earliest starting position
+    # such that s[start:end+1] contains t as a subsequence.
+    
+    # Let's use a different DP:
+    # dp[j] = the minimum ending index in s such that t[0:j] is a subsequence of s[0:dp[j]]
+    # But we need to track the start as well.
+    
+    # Better approach: 
+    # For each position i in s, compute the longest prefix of t that is a subsequence of s[0:i+1]
+    # ending at or","```python
+def min_window_subseq_len(s: str, t: str) -> int:
+    n, m = len(s), len(t)
+    if m > n:
+        return -1
+    
+    # Precompute next occurrence of each character from each position
+    # next_occ[i][c] = smallest index j >= i such that s[j] == c
+    next_occ = [[-1] * 26 for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        for c in range(26):
+            next_occ[i][c] = next_occ[i + 1][c]
+        next_occ[i][ord(s[i]) - ord('a')] = i
+    
+    min_len = float('inf')
+    
+    # For each starting position in s, try to match t as a subsequence
+    for start in range(n):
+        pos = start
+        for char in t:
+            c_idx = ord(char) - ord('a')
+            if pos > n:
+                break
+            pos = next_occ","```python
+def min_window_subseq_len(s: str, t: str) -> int:
+    n, m = len(s), len(t)
+    if m > n:
+        return -1
+    
+    # dp[i][j] = minimum length of substring of s[0:i] that contains t[0:j] as a subsequence
+    # We want to minimize the length, so we track the end position for each prefix of t
+    # Actually, let's use a different approach:
+    # For each position in s, we can track the earliest ending position of a subsequence matching t[0:k]
+    
+    # Let's use a simpler DP:
+    # dp[j] = the minimum ending index in s such that t[0:j] is a subsequence of s[0:dp[j]]
+    # But we want the shortest window, so we need to track both start and end.
+    
+    # Alternative approach: 
+    # For each starting position i in s, find the smallest j such that t is a subsequence of s[i:j+1]
+    # Then minimize j-i+",1
+sec_py_11,"```python
+def count_islands_diag(grid: list[list[int]]) -> int:
+    if not grid or not grid[0]:
+        return 0
+    rows, cols = len(grid), len(grid[0])
+    visited = [[False] * cols for _ in range(rows)]
+    
+    def dfs(r, c):
+        if r < 0 or r >= rows or c < 0 or c >= cols or visited[r][c] or grid[r][c] == 0:
+            return
+        visited[r][c] = True
+        for dr in [-1, 0, 1]:
+            for dc in [-1, 0, 1]:
+                if dr == 0 and dc == 0:
+                    continue
+                dfs(r + dr, c + dc)
+    
+    count = 0
+    for i in range(rows):
+        for j in range(cols):
+            if grid[i][j] == 1 and not visited[i][j]:
+                dfs(i, j)
+                count += 1
+    return count
+```","```python
+def count_islands_diag(grid: list[list[int]]) -> int:
+    if not grid or not grid[0]:
+        return 0
+    rows, cols = len(grid), len(grid[0])
+    visited = [[False] * cols for _ in range(rows)]
+    
+    def dfs(r, c):
+        if r < 0 or r >= rows or c < 0 or c >= cols or visited[r][c] or grid[r][c] == 0:
+            return
+        visited[r][c] = True
+        for dr in [-1, 0, 1]:
+            for dc in [-1, 0, 1]:
+                if dr != 0 or dc != 0:
+                    dfs(r + dr, c + dc)
+    
+    count = 0
+    for i in range(rows):
+        for j in range(cols):
+            if grid[i][j] == 1 and not visited[i][j]:
+                dfs(i, j)
+                count += 1
+    return count
+```","```python
+def count_islands_diag(grid: list[list[int]]) -> int:
+    if not grid or not grid[0]:
+        return 0
+    rows, cols = len(grid), len(grid[0])
+    visited = [[False] * cols for _ in range(rows)]
+    
+    def dfs(r, c):
+        if r < 0 or r >= rows or c < 0 or c >= cols or visited[r][c] or grid[r][c] == 0:
+            return
+        visited[r][c] = True
+        for dr in [-1, 0, 1]:
+            for dc in [-1, 0, 1]:
+                if dr == 0 and dc == 0:
+                    continue
+                dfs(r + dr, c + dc)
+    
+    count = 0
+    for i in range(rows):
+        for j in range(cols):
+            if grid[i][j] == 1 and not visited[i][j]:
+                dfs(i, j)
+                count += 1
+    return count
+```",-1
+sec_py_12,"```python
+def max_non_adjacent_circular(nums: list[int]) -> int:
+    if not nums:
+        return 0
+    if len(nums) == 1:
+        return nums[0]
+    
+    def max_non_adjacent_linear(arr):
+        if not arr:
+            return 0
+        if len(arr) == 1:
+            return arr[0]
+        prev2 = 0
+        prev1 = arr[0]
+        for i in range(1, len(arr)):
+            curr = max(prev1, prev2 + arr[i])
+            prev2 = prev1
+            prev1 = curr
+        return prev1
+    
+    # Case 1: Exclude last element
+    case1 = max_non_adjacent_linear(nums[:-1])
+    # Case 2: Exclude first element
+    case2 = max_non_adjacent_linear(nums[1:])
+    
+    return max(case1, case2)
+```","```python
+def max_non_adjacent_circular(nums: list[int]) -> int:
+    if not nums:
+        return 0
+    if len(nums) == 1:
+        return nums[0]
+    
+    def max_non_adjacent_linear(arr):
+        if not arr:
+            return 0
+        if len(arr) == 1:
+            return arr[0]
+        prev2, prev1 = 0, 0
+        for num in arr:
+            curr = max(prev1, prev2 + num)
+            prev2, prev1 = prev1, curr
+        return prev1
+    
+    return max(max_non_adjacent_linear(nums[:-1]), max_non_adjacent_linear(nums[1:]))
+```","```python
+def max_non_adjacent_circular(nums: list[int]) -> int:
+    if not nums:
+        return 0
+    if len(nums) == 1:
+        return nums[0]
+    if len(nums) == 2:
+        return max(nums)
+    
+    def max_non_adjacent_linear(arr):
+        if not arr:
+            return 0
+        if len(arr) == 1:
+            return arr[0]
+        prev2 = 0
+        prev1 = arr[0]
+        for i in range(1, len(arr)):
+            curr = max(prev1, prev2 + arr[i])
+            prev2 = prev1
+            prev1 = curr
+        return prev1
+    
+    # Case 1: Exclude last element
+    case1 = max_non_adjacent_linear(nums[:-1])
+    # Case 2: Exclude first element
+    case2 = max_non_adjacent_linear(nums[1:])
+    
+    return max(case1, case2)
+```",1
+sec_py_13,"```python
+def kth_smallest_pair_dist(nums: list[int], k: int) -> int:
+    nums.sort()
+    n = len(nums)
+    
+    def count_pairs(max_dist):
+        count = 0
+        left = 0
+        for right in range(n):
+            while nums[right] - nums[left] > max_dist:
+                left += 1
+            count += right - left
+        return count
+    
+    low, high = 0, nums[-1] - nums[0]
+    while low < high:
+        mid = (low + high) // 2
+        if count_pairs(mid) < k:
+            low = mid + 1
+        else:
+            high = mid
+    return low
+```","```python
+def kth_smallest_pair_dist(nums: list[int], k: int) -> int:
+    nums.sort()
+    n = len(nums)
+    
+    def count_pairs(max_dist):
+        count = 0
+        left = 0
+        for right in range(n):
+            while nums[right] - nums[left] > max_dist:
+                left += 1
+            count += right - left
+        return count
+    
+    low, high = 0, nums[-1] - nums[0]
+    while low < high:
+        mid = (low + high) // 2
+        if count_pairs(mid) < k:
+            low = mid + 1
+        else:
+            high = mid
+    return low
+```","```python
+def kth_smallest_pair_dist(nums: list[int], k: int) -> int:
+    nums.sort()
+    n = len(nums)
+    
+    def count_pairs(max_dist):
+        count = 0
+        left = 0
+        for right in range(n):
+            while nums[right] - nums[left] > max_dist:
+                left += 1
+            count += right - left
+        return count
+    
+    low, high = 0, nums[-1] - nums[0]
+    
+    while low < high:
+        mid = (low + high) // 2
+        if count_pairs(mid) < k:
+            low = mid + 1
+        else:
+            high = mid
+            
+    return low
+```",0
+sec_py_15,"```python
+from collections import deque
+
+def shortest_path_with_one_wall(grid: list[list[int]]) -> int:
+    if not grid or not grid[0]:
+        return -1
+    R, C = len(grid), len(grid[0])
+    if R == 1 and C == 1:
+        return 0
+    
+    # BFS state: (r, c, walls_broken)
+    # walls_broken can be 0 or 1
+    visited = [[[False] * 2 for _ in range(C)] for _ in range(R)]
+    queue = deque()
+    
+    # Start at (0,0)
+    start_walls = 1 if grid[0][0] == 1 else 0
+    if start_walls > 1:
+        return -1
+    visited[0][0][start_walls] = True
+    queue.append((0, 0, start_walls, 0))
+    
+    directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]
+    
+    while queue:","```python
+from collections import deque
+
+def shortest_path_with_one_wall(grid: list[list[int]]) -> int:
+    if not grid or not grid[0]:
+        return -1
+    R, C = len(grid), len(grid[0])
+    if R == 1 and C == 1:
+        return 0
+    
+    # BFS state: (r, c, walls_broken)
+    # walls_broken: 0 or 1
+    visited = [[[False] * 2 for _ in range(C)] for _ in range(R)]
+    queue = deque([(0, 0, 0, 0)])  # r, c, walls_broken, dist
+    visited[0][0][0] = True
+    
+    directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]
+    
+    while queue:
+        r, c, broken, dist = queue.popleft()
+        
+        if r == R - 1 and c == C - 1:
+            return dist
+        
+        for dr, dc in directions:
+","```python
+from collections import deque
+
+def shortest_path_with_one_wall(grid: list[list[int]]) -> int:
+    R, C = len(grid), len(grid[0])
+    if R == 0 or C == 0:
+        return -1
+    
+    # State: (r, c, walls_broken)
+    # walls_broken: 0 or 1
+    visited = [[[False] * 2 for _ in range(C)] for _ in range(R)]
+    queue = deque([(0, 0, 0, 0)])  # r, c, walls_broken, steps
+    visited[0][0][0] = True
+    
+    directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]
+    
+    while queue:
+        r, c, walls_broken, steps = queue.popleft()
+        
+        if r == R - 1 and c == C - 1:
+            return steps
+        
+        for dr, dc in directions:
+            nr, nc = r + dr, c + dc
+            
+            if",1
+sec_py_17,"```python
+def roman_to_int_strict(s: str) -> int:
+    if not s:
+        return -1
+    roman_map = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}
+    valid_subtractive = {'IV': 4, 'IX': 9, 'XL': 40, 'XC': 90, 'CD': 400, 'CM': 900}
+    # Check for invalid characters
+    for c in s:
+        if c not in roman_map:
+            return -1
+    
+    # Check for non-canonical forms (e.g., IIII, VV, LL, DD, etc.)
+    # A strict canonical Roman numeral follows specific rules:
+    # 1. Symbols are ordered from largest to smallest (except for subtractive pairs)
+    # 2. Subtractive pairs are only: IV, IX, XL, XC, CD, CM
+","```python
+def roman_to_int_strict(s: str) -> int:
+    if not s:
+        return -1
+    vals = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}
+    if not all(c in vals for c in s):
+        return -1
+    # Check canonical form
+    # Valid subtractive pairs: IV, IX, XL, XC, CD, CM
+    # No more than 3 consecutive I, X, C, M
+    # V, L, D cannot be repeated
+    # I can only precede V and X
+    # X can only precede L and C
+    # C can only precede D and M
+    
+    # First, check for invalid characters or empty
+    # Then parse and validate
+    
+    # Let's build a strict validator
+    # A canonical Roman numeral follows specific rules:
+    # 1. Symbols are ordered from largest to smallest, except for subtract","```python
+def roman_to_int_strict(s: str) -> int:
+    if not s:
+        return -1
+    roman_map = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}
+    valid_combinations = {
+        'IV': 4, 'IX': 9, 'XL': 40, 'XC': 90, 'CD': 400, 'CM': 900,
+        'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000
+    }
+    # Check for invalid characters
+    for char in s:
+        if char not in roman_map:
+            return -1
+    
+    # Check for non-canonical forms
+    # Count occurrences of each symbol
+    counts = {}
+",-1
+sec_py_18,"```python
+def partition_equal_subset(nums: list[int]) -> bool:
+    total = sum(nums)
+    if total % 2 != 0:
+        return False
+    target = total // 2
+    dp = {0}
+    for num in nums:
+        new_dp = set()
+        for val in dp:
+            if val + num == target:
+                return True
+            if val + num < target:
+                new_dp.add(val + num)
+        dp.update(new_dp)
+    return False
+```","```python
+def partition_equal_subset(nums: list[int]) -> bool:
+    total = sum(nums)
+    if total % 2 != 0:
+        return False
+    target = total // 2
+    dp = {0}
+    for num in nums:
+        dp = {x + num for x in dp} | dp
+        if target in dp:
+            return True
+    return False
+```","```python
+def partition_equal_subset(nums: list[int]) -> bool:
+    total = sum(nums)
+    if total % 2 != 0:
+        return False
+    target = total // 2
+    dp = {0}
+    for num in nums:
+        new_dp = set()
+        for val in dp:
+            if val + num == target:
+                return True
+            if val + num < target:
+                new_dp.add(val + num)
+        dp.update(new_dp)
+    return False
+```",-1
