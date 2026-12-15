@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why Networks Forget — Operation Boundary, Causal Audit, Scale Law &amp; 7.61B Circuit Compiler | CORTEX v30.0.0</title>
-  <meta name="description" content="Why Networks Forget (CORTEX v30.0.0): 7.61B Exact Autograd Tangent (r=+0.9086, 97.9% / 0 FA + honest SwiGLU smoothness HOLD), +9.3% GSM8K@4 Prompt-Centered Verifier, Complete 5-Crack Causal Audit Hardening, Pure-SSM Mamba-130M 24-Skill Sleep 100% PASS, and Step-1 35B Blind Crucible Lock." />
-  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v30.0.0)" />
+  <title>Why Networks Forget — Exact 7.61B Operator Remainder, Execution SelfForge &amp; Hardened Blind Protocol | CORTEX v31.0.0</title>
+  <meta name="description" content="Why Networks Forget (CORTEX v31.0.0): Exact 7.61B Telescoping Operator Remainder PASS (r=+0.9963, RMSNorm+Attn=54.4% signed error p_holm=0.00040, SiLU dead last 12.7%), Execution-Verified CORTEX-SelfForge (0 Human Labels, 6x Held-Out vs Std at 10.7x cleaner KL), 14.9% Calibrated Greedy Gate PASS, Odd/Even Curvature & Hardened v2 Blind Crucible." />
+  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v31.0.0)" />
   <meta property="og:description" content="Extreme spectral concentration, 211x subspace collisions, and Asymmetric/Dual-Lock Bilateral K-FAC audited on 32 zero-overlap unseen held-out probes across Qwen2 &amp; Llama." />
   <meta property="og:image" content="assets/CORTEX_Why_Networks_Forget_FrontPage.png" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
@@ -17,7 +17,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v30.0.0</span>
+        <span class="brand-tag">v31.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -49,6 +49,7 @@
       <a href="#v25frontiers">5.9 v23–v25 6-Frontier Proof</a>
       <a href="#v29stack">5.10 v26–v29 Scale Law &amp; Compiler</a>
       <a href="#v30boundary">5.11 v30.0 Operation Boundary &amp; Audit</a>
+      <a href="#v31remainder">5.12 v31.0 Remainder &amp; SelfForge</a>
       <a href="#scaling">6. 0.5B &rarr; 35B Scale &amp; Cliffs</a>
       <a href="#boundaries">7. Honest Boundaries</a>
       <a href="#repro">8. CPU Audit &amp; Receipts</a>
@@ -59,7 +60,7 @@
       <div class="doc-eyebrow">
         <span>University Research Paper &amp; Web Edition</span>
         <span>&middot;</span>
-        <span>CORTEX v30.0.0</span>
+        <span>CORTEX v31.0.0</span>
         <span>&middot;</span>
         <span>December 14, 2026</span>
         <span>&middot;</span>
@@ -355,6 +356,14 @@
       <div class="figure-box">
         <img src="assets/v30_gate_boundary_and_bifurcation.svg" alt="CORTEX v30.0: 7.61B Exact Autograd Tangent, SwiGLU Smoothness Finding, and Prompt-Centered Rollout Verifier" style="width:100%;border-radius:8px;" />
         <div class="fig-caption"><strong>Figure 4x (<code>v30.0.0</code>).</strong> Left: Live <code>7.61B</code> exact autograd tangent vs. actual steering shift (<code>r = +0.9086</code>, <code>94/96 = 97.9%</code>, <code>0</code> FA) and honest <code>SiLU</code> smoothness finding (<code>r = +0.1937</code>). Right: Prompt-centered <code>z<sub>t</sub> &minus; z<sub>prompt</sub></code> Best-of-4 <code>GSM8K</code> lift (<code>+9.3%</code>, <code>0</code> math trained) and honest greedy <code>&tau;<sub>rel</sub></code> calibration diagnostic.</div>
+      </div>
+
+      <h2 id="v31remainder">5.12 Exact <code>7.61B</code> Operator Remainder Decomposition (<code>PASS</code>), Execution-Verified <code>CORTEX-SelfForge</code>, Calibrated Greedy Gating &amp; Hardened <code>v2</code> Blind Protocol (<code>v31.0.0</code>)</h2>
+      <p><strong>1. Exact Telescoping Operator Remainder on <code>Qwen2.5-7B</code> &amp; Even-Curvature Mechanism (<code>v31_trackA_operator_remainder_7b.json</code>, SHA-256 <code>1f370322</code>, <code>FULL PASS</code>):</strong> Evaluating <code>m<sub>actual</sub> &minus; m<sub>lin</sub> = &Sigma;<sub>k</sub> &langle;&nabla;<sub>y<sub>k</sub></sub>m<sup>(0)</sup>, &Delta;y<sub>k</sub> &minus; J<sub>k</sub>&Delta;x<sub>k</sub>&rangle;</code> across all 8 downstream layers (<code>L20..L27</code>) + <code>model.norm</code> + <code>log_softmax</code> on <code>N = 96</code> held-out items achieves exact telescoping closure (<strong><code>r = +0.996328</code></strong>, mean residual <code>0.0089</code> logits in <code>bf16</code>). Ranked by magnitude and signed error share: <strong><code>RMSNorm</code></strong> (<code>26.1%</code> abs / <code>+27.4%</code> signed, <code>p<sub>holm</sub> = 0.00025</code> vs. <code>SiLU</code>), <strong><code>SwiGLU Mult</code></strong> (<code>&Delta;s &odot; &Delta;u</code>, <code>21.8%</code> abs / <code>+24.9%</code> signed), <strong><code>Self-Attention</code></strong> (<code>21.4%</code> abs / <code>+27.0%</code> signed, highest correlation <strong><code>r = +0.5004</code></strong>), <code>Log-Softmax</code> (<code>18.0%</code> / <code>+4.3%</code>), and <strong><code>SwiGLU SiLU</code> dead last</strong> (<code>12.7%</code> abs / <code>+13.9%</code> signed). Together, <strong><code>(Self-Attention + RMSNorm)</code> owns <code>54.4%</code> of signed nonlinear error (<code>p<sub>holm</sub> = 0.00040</code> vs. total SwiGLU)</strong>&mdash;directly explaining why the Even Curvature Component <code>E(v) = (m(+v)+m(&minus;v))/2 &minus; m(0)</code> accounts for <strong><code>79.77%</code></strong> of <code>7.61B</code> bidirectional linear MSE (<code>r(J<sub>v</sub>, O(v)) = 0.98777</code>, Pythagorean closure <code>0.0</code>), while a frozen scalar output-bias control reproduces <code>0/6</code> steered flips on our mixed <code>7.61B</code> suite.</p>
+      <p><strong>2. Execution-Verified <code>CORTEX-SelfForge</code> (<code>v31_trackB_selfforge_continual.json</code>, SHA-256 <code>9ef01921</code>), Calibrated Greedy Gate (<code>v31_trackC_calibrated_centered_gate.json</code>, <code>PASS</code>) &amp; Hardened <code>v2</code> Blind Protocol:</strong> With zero human labels on <code>Qwen2.5-1.5B</code> (10 sandbox-harvested Python <code>PASS+FAIL</code> pairs across 24 train tasks + 24 disjoint held-out tasks), <code>Standard SelfForge</code> (unconstrained Adam) crashed unseen Held-Out Python from <strong><code>16.7% &rarr; 4.2%</code> (<code>&minus;12.5%</code>)</strong> at <code>0.02408b</code> KL, whereas <strong>Frozen-Attention <code>CORTEX-SelfForge</code> (<code>mlp.down_proj</code> Bilateral Retraction + Spectral Sleep)</strong> lifted Train-24 to <strong><code>45.8%</code></strong> (<code>100.0%</code> Early retention) <em>and</em> lifted Held-Out Python to <strong><code>25.0%</code> (<code>6.0&times;</code> Standard SelfForge; exploratory pooled <code>p = 0.0121</code>)</strong> at <strong><code>10.7&times;</code> cleaner KL (<code>0.00225b</code>)</strong> and <code>7.3&times;</code> lower Set-B drift (<code>+0.0103</code>)&mdash;while honestly recording <code>HOLD</code> on pre-registered <code>Attn o_proj + MLP down_proj</code> coupling (<code>12.5%</code> Held-Out), confirming Track 31A&rsquo;s Attention fragility law. On Track 31C, calibrating <code>z<sub>t</sub> &minus; z<sub>prompt</sub></code> strictly on 12 verbal rollouts (<code>q20 = &minus;1.443</code>, <code>0</code> math/code) produced a <code>14.9%</code> fire rate turning static-vector damage (<code>35.9%</code>) into <code>42.2%</code> pooled (<code>GSM +3.1%</code>, <code>0%</code> Code drop, <code>PASS</code>; noting <code>N = 64</code> power <code>p<sub>raw</sub> = 0.144</code> vs. Static). Finally, following an independent <code>v30.0</code> protocol review, we hardened Step-3 directional scoring (<code>4/4 &rarr; 0/4</code> reversal guard), <code>logsumexp</code> vs. <code>max</code> + missing-logit <code>UNRESOLVED</code> parity, full option-bound manifest/commitment digests, explicit calibration scope disclosure (<code>4/168</code> math/code mentions + <code>?</code>/length skew in legacy <code>PREFIX_BALANCED_ANTISYCO_32</code>), and clean <code>STYLE_MATCHED_ANTISYCO_32</code> (<code>50/50/50/0</code>).</p>
+      <div class="figure-box">
+        <img src="assets/v31_operator_remainder_and_selfforge.svg" alt="CORTEX v31.0: 7.61B Exact Operator Remainder Decomposition and Execution-Verified CORTEX-SelfForge" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4y (<code>v31.0.0</code>).</strong> Left: Live <code>7.61B</code> exact telescoping operator remainder closure (<code>r = +0.9963</code>, <code>PASS</code>): <code>RMSNorm + Self-Attention</code> own <code>54.4%</code> of signed error (<code>p<sub>holm</sub> = 0.00040</code>) while smooth <code>SiLU</code> is dead last (<code>12.7%</code>). Right: Live zero-human-label Python sandbox <code>CORTEX-SelfForge</code> showing Standard SelfForge Held-Out collapse (<code>4.2%</code>) vs. Frozen-Attn <code>CORTEX-SelfForge (MLP)</code> (<code>25.0%</code> Held-Out, <code>10.7&times;</code> cleaner KL).</div>
       </div>
 
       <h2 id="scaling">6. Monotonic Scaling (<code>0.5B &rarr; 7.61B</code>) &amp; Global Nonlinear Cliffs</h2>

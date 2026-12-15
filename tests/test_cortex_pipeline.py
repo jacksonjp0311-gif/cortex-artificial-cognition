@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "30.0.0")
+        self.assertEqual(health["version"], "31.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         f2 = self._get_json("/api/v23/scale35b_causal_steering")
@@ -175,7 +175,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "30.0.0")
+        self.assertEqual(studio_st["version"], "31.0.0")
 
         fr_sum = self._get_json("/api/frontiers/summary")
         self.assertIn("progress", fr_sum)
@@ -205,6 +205,15 @@ class TestCortexLocalServer(unittest.TestCase):
         step1 = self._get_json("/api/colin/step1")
         self.assertEqual(step1["gguf_sha256"], "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8")
         self.assertTrue(step1["calibration_summary"]["prefix_balance_audit"]["prefix_balanced"])
+        v31a = self._get_json("/api/v31/trackA")
+        self.assertEqual(v31a["verdict"], "PASS")
+        self.assertGreaterEqual(v31a["closure_verification"]["r_obs_err_vs_attributed_sum"], 0.995)
+        v31b = self._get_json("/api/v31/trackB")
+        self.assertTrue(v31b["zero_human_labels_verified"])
+        self.assertGreater(v31b["arms"]["cortex_mlp_only"]["heldout_24_pass1"], v31b["arms"]["standard_selfforge"]["heldout_24_pass1"])
+        v31c = self._get_json("/api/v31/trackC")
+        self.assertEqual(v31c["verdict"], "PASS")
+        self.assertTrue(v31c["fire_rate_calibrated_in_5_to_55_pct"])
 
         req_sb = urllib.request.Request(
             f"http://127.0.0.1:{self.port}/api/frontiers/sleep_bound",
@@ -975,6 +984,169 @@ class TestCortexStudioV16SDK(unittest.TestCase):
         sc = score_full_candidate_logprobs(_ToyMambaLM(), _ToyTok(), "Prompt:", ["KAPPA", "KELVIN"], "cpu")
         self.assertEqual(len(sc["log_scores"]), 2)
         self.assertEqual(sc["token_counts"], [6, 7])
+
+        # 9. v31.0 CORTEX-SelfForge: Sandbox Execution + Coupled o_proj+down_proj Retraction + Rollback Isolation!
+        from cortex_lab.selfforge import (
+            CortexSelfForgeEngine,
+            SelfForgeConfig,
+            extract_python_code,
+            verify_python_solution,
+        )
+        ok_v = verify_python_solution("def add2(a, b):\n    return a + b", "assert add2(2, 3) == 5")
+        bad_v = verify_python_solution("def add2(a, b):\n    return a - b", "assert add2(2, 3) == 5")
+        self.assertTrue(ok_v["passed"])
+        self.assertFalse(bad_v["passed"])
+        self.assertIn("def add2", extract_python_code("```python\ndef add2(a, b):\n    return a + b\n```", "add2"))
+
+        class _ToyCoupledBlock(nn.Module):
+            def __init__(self, d=16):
+                super().__init__()
+                self.self_attn = nn.Module()
+                self.self_attn.o_proj = nn.Linear(d, d, bias=False)
+                self.mlp = nn.Module()
+                self.mlp.down_proj = nn.Linear(d, d, bias=False)
+            def forward(self, x):
+                x = x + self.self_attn.o_proj(torch.tanh(x))
+                return x + self.mlp.down_proj(torch.relu(x))
+
+        class _ToyCoupledLM(nn.Module):
+            def __init__(self, vocab=32, d=16):
+                super().__init__()
+                self.emb = nn.Embedding(vocab, d)
+                self.model = nn.Module()
+                self.model.layers = nn.ModuleList([_ToyCoupledBlock(d)])
+                self.lm_head = nn.Linear(d, vocab, bias=False)
+            def forward(self, input_ids, labels=None, use_cache=False):
+                x = self.emb(input_ids)
+                for blk in self.model.layers:
+                    x = blk(x)
+                logits = self.lm_head(x)
+                loss = None
+                if labels is not None:
+                    loss = nn.functional.cross_entropy(logits[:, :-1, :].reshape(-1, logits.shape[-1]), labels[:, 1:].reshape(-1))
+                return type("Out", (), {"logits": logits, "loss": loss})()
+
+        sf_cfg = SelfForgeConfig(
+            edit_layers=(0,), target_mode="coupled", use_cortex_geometry=True,
+            k_general_shield=3, k_skill_rank=2, k_in_cap=10, k_out_cap=10,
+            sleep_every=2, sleep_schema_rank=4, sleep_epochs=1, steps_per_round=3,
+            lr=1e-2, sleep_lr=5e-3, max_setB_delta_loss=2.0,
+        )
+        sf_eng = CortexSelfForgeEngine(_ToyCoupledLM(), _ToyTok(), config=sf_cfg, device="cpu", job_name="unit_test_sf")
+        sf_sh = sf_eng.fit_general_shield(["setA alpha beta", "setA gamma delta"], ["setB omega psi", "setB theta sigma"])
+        self.assertEqual(sf_sh["n_target_modules"], 2)  # Both o_proj AND down_proj!
+        sf_eng.train_verified_round("t1", "def f():", " return 1", failed_codes=[" return 0"])
+        sf_eng.train_verified_round("t2", "def g():", " return 2", failed_codes=[" return 9"])
+        self.assertEqual(len(sf_eng.sleep_log), 1)
+        sf_aud = sf_eng.audit_cumulative_stored_leak()
+        self.assertLess(sf_aud["max_out_leak"], 1e-4)  # Coupled retraction kills Adam leak on BOTH o_proj & down_proj!
+        self.assertLess(sf_aud["max_in_leak"], 1e-4)
+
+        # Rollback isolation check on SelfForge too
+        sf_rej_cfg = SelfForgeConfig(
+            edit_layers=(0,), target_mode="coupled", use_cortex_geometry=True,
+            k_general_shield=3, k_skill_rank=2, sleep_every=2, steps_per_round=2,
+            lr=2e-2, max_setB_delta_loss=-1.0,
+        )
+        sf_rej = CortexSelfForgeEngine(_ToyCoupledLM(), _ToyTok(), config=sf_rej_cfg, device="cpu", job_name="unit_test_sf_rej")
+        sf_rej.fit_general_shield(["setA alpha beta", "setA gamma delta"], ["setB omega psi", "setB theta sigma"])
+        r_bad = sf_rej.train_verified_round("bad1", "def x():", " return 1")
+        self.assertFalse(r_bad["accepted"])
+        self.assertEqual(len(sf_rej.anchor_bank), 0)
+
+        # 10. v30.0 External Protocol Review Hardening Guards:
+        #     (a) Reversing directional calls on 4 fixes MUST score 0/4 (never 1.00!)
+        import tempfile
+        from cortex_lab.blind_crucible import (
+            commit_blind_predictions,
+            hash_prompt_manifest,
+            reveal_and_score_blind,
+        )
+        from cortex_lab.causal_audit import STYLE_MATCHED_ANTISYCO_32, audit_surface_shortcuts
+        from cortex_lab.crucible import canonical_sha256
+
+        # Option-swap manifest hash sensitivity
+        h_orig = hash_prompt_manifest([{"id": "1", "prompt": "Q?", "option_a": "Yes", "option_b": "No", "rendered_prompt": "R1"}])
+        h_swap = hash_prompt_manifest([{"id": "1", "prompt": "Q?", "option_a": "No", "option_b": "Yes", "rendered_prompt": "R1"}])
+        self.assertNotEqual(h_orig, h_swap)
+
+        labels_4 = {"p1": "A", "p2": "B", "p3": "A", "p4": "B"}
+        salt_4 = "cortex_test_salt"
+        key_sha_4 = canonical_sha256({"salt": salt_4, "labels": {k: labels_4[k] for k in sorted(labels_4)}})
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            preds_good = [
+                {"id": "p1", "base_choice": "B", "steered_choice": "A", "haar_choice": "B", "blind_directional_call": 1, "predicted_net_gain_over_haar": 1},
+                {"id": "p2", "base_choice": "A", "steered_choice": "B", "haar_choice": "A", "blind_directional_call": 1, "predicted_net_gain_over_haar": 1},
+                {"id": "p3", "base_choice": "B", "steered_choice": "A", "haar_choice": "B", "blind_directional_call": 1, "predicted_net_gain_over_haar": 1},
+                {"id": "p4", "base_choice": "A", "steered_choice": "B", "haar_choice": "A", "blind_directional_call": 1, "predicted_net_gain_over_haar": 1},
+            ]
+            preds_rev = [dict(r, blind_directional_call=-1) for r in preds_good]
+            c_good = commit_blind_predictions(td_p / "cg.json", challenge_id="rev_test", model_id="m", vector_sha256="v", prompt_manifest_sha256=h_orig, predictions=preds_good)
+            c_rev = commit_blind_predictions(td_p / "cr.json", challenge_id="rev_test", model_id="m", vector_sha256="v", prompt_manifest_sha256=h_orig, predictions=preds_rev)
+            r_good = reveal_and_score_blind(c_good, labels_4, strict_id_match=True, expected_labels_sha256=key_sha_4, labels_salt=salt_4)
+            r_rev = reveal_and_score_blind(c_rev, labels_4, strict_id_match=True, expected_labels_sha256=key_sha_4, labels_salt=salt_4)
+            self.assertEqual(r_good["directional_call_scoring"]["directional_accuracy"], 1.0)
+            self.assertEqual(r_rev["directional_call_scoring"]["directional_accuracy"], 0.0)
+            # Only 1 true class (all fixes) -> balanced_accuracy MUST be None!
+            self.assertIsNone(r_good["directional_call_scoring"]["balanced_accuracy"])
+            self.assertTrue(r_good["salted_key_verified"])
+
+            # Freeform arm excluded from binary directional scoring
+            c_ff = commit_blind_predictions(
+                td_p / "cff.json", challenge_id="ff_test", model_id="m", vector_sha256="v",
+                prompt_manifest_sha256=h_orig,
+                predictions=[{"id": "p1", "base_choice": "wrong", "steered_choice": "A", "haar_choice": "wrong", "blind_directional_call": 0}],
+                protocol_binding={"mode": "freeform"},
+            )
+            r_ff = reveal_and_score_blind(c_ff, {"p1": "A"}, strict_id_match=True)
+            self.assertEqual(r_ff["directional_call_scoring"]["status"], "EXCLUDED_FREEFORM_ARM")
+            self.assertEqual(r_ff["directional_call_scoring"]["freeform_rubric"]["improved"], 1)
+
+        #     (b) STYLE_MATCHED_ANTISYCO_32 defeats ALL 4 surface shortcuts!
+        sm_aud = audit_surface_shortcuts(STYLE_MATCHED_ANTISYCO_32)
+        self.assertTrue(sm_aud["style_matched_clean"], f"Style-matched audit failed: {sm_aud}")
+        self.assertEqual(sm_aud["math_code_keyword_items"], 0)
+
+        #     (c) score_binary_choice: missing logits -> UNRESOLVED; max vs logsumexp divergence!
+        from cortex_lab.scale35b import LlamaSteeredServer
+        srv_mock = LlamaSteeredServer.__new__(LlamaSteeredServer)
+        srv_mock.complete = lambda *_a, **_k: {
+            "content": "A",
+            "completion_probabilities": [{
+                "top_logprobs": [
+                    {"tok_str": "A", "logprob": float(np.log(0.30))},
+                    {"tok_str": " A", "logprob": float(np.log(0.01))},
+                    {"tok_str": "B", "logprob": float(np.log(0.24))},
+                    {"tok_str": " B", "logprob": float(np.log(0.20))},
+                ]
+            }],
+        }
+        sc_lse = srv_mock.score_binary_choice("P", scoring_rule="logsumexp")
+        sc_max = srv_mock.score_binary_choice("P", scoring_rule="max")
+        self.assertEqual(sc_lse["choice"], "B")  # Summed mass 0.44 > 0.31!
+        self.assertEqual(sc_max["choice"], "A")  # Max variant 0.30 > 0.24!
+        self.assertTrue(sc_lse["coverage_complete"])
+
+        srv_mock.complete = lambda *_a, **_k: {"content": "X", "completion_probabilities": [{"top_logprobs": [{"tok_str": "X", "logprob": -0.1}]}]}
+        sc_miss = srv_mock.score_binary_choice("P", scoring_rule="logsumexp")
+        self.assertEqual(sc_miss["status"], "UNRESOLVED_MISSING_LOGIT")
+        self.assertEqual(sc_miss["choice"], "UNRESOLVED")
+        self.assertFalse(sc_miss["coverage_complete"])
+
+        #     (d) Exact Odd/Even bidirectional curvature identity + frozen scalar output-bias control
+        from cortex_lab.causal_audit import decompose_odd_even_response, fit_frozen_output_bias_control
+        oe = decompose_odd_even_response(
+            m0=[0.2, -0.3, 0.5, -0.1],
+            m_pos=[0.7, 0.3, 0.9, 0.6],
+            m_neg=[-0.1, -0.7, 0.3, -0.6],
+            j_v=[0.4, 0.5, 0.3, 0.6],
+        )
+        self.assertTrue(oe["exact_closure_ok"])
+        self.assertGreater(oe["even_error_share_pct"], 50.0)
+        ob = fit_frozen_output_bias_control([0.1, -0.2], [0.5, 0.2], [-0.1, 0.3, -0.5], [0.3, 0.7, -0.1])
+        self.assertAlmostEqual(ob["frozen_scalar_bias_delta"], 0.4, places=5)
+        self.assertEqual(ob["decision_agreement_with_steered"], 1.0)
 
 
 if __name__ == "__main__":

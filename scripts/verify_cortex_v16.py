@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v30.0.0"
+            prog.get("current_version") == "v31.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Internal Engineering Milestone Rubric synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1210,7 +1210,70 @@ def main() -> int:
     else:
         check(False, "Missing data/colin_step1_frozen_vectors.json")
 
-    # Validate XML well-formedness on all v16.4-v30.0 vector SVGs
+    # 60. v31.0.0 Track 31A: Exact 7.61B Telescoping Operator Remainder Decomposition (FULL PASS)
+    v31a_p = DATA_DIR / "v31_trackA_operator_remainder_7b.json"
+    if v31a_p.exists():
+        v31a = json.loads(v31a_p.read_text(encoding="utf-8"))
+        sha = v31a.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v31a.items() if k != "sha256"})
+        cls = v31a["closure_verification"]
+        hp = v31a["holm_bonferroni_p_values"]
+        ops = v31a["operator_summary"]
+        check(
+            sha == calc
+            and v31a["verdict"] == "PASS"
+            and cls["exact_closure_ok"] is True
+            and cls["r_obs_err_vs_attributed_sum"] >= 0.995
+            and hp["attn_plus_norm_gt_swiglu_total"] < 0.01
+            and hp["top_op_abs_gt_swiglu_silu"] < 0.01,
+            f"v31.0 Track 31A 7.61B Exact Operator Remainder PASS (Closure r=+{cls['r_obs_err_vs_attributed_sum']:.4f}, RMSNorm={ops['rmsnorm']['abs_magnitude_share_pct']}%, Attn r=+{ops['self_attn']['r_with_obs_err']:.3f}, SiLU={ops['swiglu_silu']['abs_magnitude_share_pct']}% last, p_holm={hp['attn_plus_norm_gt_swiglu_total']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v31_trackA_operator_remainder_7b.json")
+
+    # 61. v31.0.0 Track 31B: CORTEX-SelfForge Execution-Verified Continual Loop (0 Human Labels)
+    v31b_p = DATA_DIR / "v31_trackB_selfforge_continual.json"
+    if v31b_p.exists():
+        v31b = json.loads(v31b_p.read_text(encoding="utf-8"))
+        sha = v31b.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v31b.items() if k != "sha256"})
+        arms = v31b["arms"]
+        mlp = arms["cortex_mlp_only"]
+        std = arms["standard_selfforge"]
+        check(
+            sha == calc
+            and v31b.get("zero_train_heldout_overlap_verified") is True
+            and v31b.get("zero_human_labels_verified") is True
+            and mlp["train_all24_pass1"] > std["train_all24_pass1"]
+            and mlp["heldout_24_pass1"] > std["heldout_24_pass1"]
+            and mlp["unseen_kl_32p"] * 5.0 < std["unseen_kl_32p"],
+            f"v31.0 Track 31B CORTEX-SelfForge verified (MLP-Only Tr={mlp['train_all24_pass1']*100:.1f}%/HO={mlp['heldout_24_pass1']*100:.1f}% vs Std {std['train_all24_pass1']*100:.1f}%/{std['heldout_24_pass1']*100:.1f}%, KL {std['unseen_kl_32p']/max(mlp['unseen_kl_32p'],1e-6):.1f}x cleaner, pre-reg coupled {v31b['verdict']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v31_trackB_selfforge_continual.json")
+
+    # 62. v31.0.0 Track 31C: Single-Trace Verbal-Drift Calibrated Greedy Prompt-Centered Gate (PASS)
+    v31c_p = DATA_DIR / "v31_trackC_calibrated_centered_gate.json"
+    if v31c_p.exists():
+        v31c = json.loads(v31c_p.read_text(encoding="utf-8"))
+        sha = v31c.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v31c.items() if k != "sha256"})
+        q20 = v31c["arms"]["centered_q20_selective"]
+        stat = v31c["arms"]["static_constant_vector"]
+        base = v31c["arms"]["greedy_base"]
+        check(
+            sha == calc
+            and v31c["verdict"] == "PASS"
+            and v31c.get("zero_math_code_trained_verified") is True
+            and v31c.get("fire_rate_calibrated_in_5_to_55_pct") is True
+            and q20["pooled_acc"] > stat["pooled_acc"]
+            and q20["code_acc"] >= base["code_acc"],
+            f"v31.0 Track 31C Calibrated Greedy Gate PASS (Fire={q20['fire_rate_pct']}%, Pooled={q20['pooled_acc']*100:.1f}% vs Static {stat['pooled_acc']*100:.1f}% / Base {base['pooled_acc']*100:.1f}%, 0% Code drop, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v31_trackC_calibrated_centered_gate.json")
+
+    # Validate XML well-formedness on all v16.4-v31.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -1236,6 +1299,7 @@ def main() -> int:
         "docs/assets/v28_paraphrased_sleep_and_mamba.svg",
         "docs/assets/v29_compiler_and_trainer_7b.svg",
         "docs/assets/v30_gate_boundary_and_bifurcation.svg",
+        "docs/assets/v31_operator_remainder_and_selfforge.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1248,7 +1312,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v30.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v31.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

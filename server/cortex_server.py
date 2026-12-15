@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "30.0.0",
-                    "edition": "v30.0 Operation Boundary & Causal Audit: 7.61B Exact Autograd Tangent (r=+0.9086, 97.9% / 0 FA + SwiGLU Smoothness HOLD), +9.3% GSM8K@4 Prompt-Centered Verifier, Complete Causal Audit Hardening & 35B Step-1 Blind Lock",
+                    "version": "31.0.0",
+                    "edition": "v31.0 Operator Remainder & SelfForge: 7.61B Exact Telescoping Remainder (r=0.9963, RMSNorm+Attn=54.4%, SiLU last 12.7%), Execution-Verified CORTEX-SelfForge (6x Held-Out vs Std, 10.7x KL drop), Odd/Even Curvature & Hardened v2 Blind Crucible",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1580,6 +1580,9 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v30/trackA": DATA_DIR / "v30_trackA_gate_boundary_jacobian.json",
             "/api/v30/trackB": DATA_DIR / "v30_trackB_prompt_centered_rollout.json",
             "/api/colin/step1": DATA_DIR / "colin_step1_frozen_vectors.json",
+            "/api/v31/trackA": DATA_DIR / "v31_trackA_operator_remainder_7b.json",
+            "/api/v31/trackB": DATA_DIR / "v31_trackB_selfforge_continual.json",
+            "/api/v31/trackC": DATA_DIR / "v31_trackC_calibrated_centered_gate.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1599,7 +1602,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "30.0.0",
+                        "version": "31.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1673,6 +1676,9 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v30_trackA": _load_opt("v30_trackA_gate_boundary_jacobian.json"),
                     "v30_trackB": _load_opt("v30_trackB_prompt_centered_rollout.json"),
                     "colin_step1": _load_opt("colin_step1_frozen_vectors.json"),
+                    "v31_trackA": _load_opt("v31_trackA_operator_remainder_7b.json"),
+                    "v31_trackB": _load_opt("v31_trackB_selfforge_continual.json"),
+                    "v31_trackC": _load_opt("v31_trackC_calibrated_centered_gate.json"),
                     "minted_cvecs": cvecs,
                 }
             )

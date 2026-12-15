@@ -367,6 +367,47 @@
     }
   }
 
+  function renderV31CommandDeck(v31a, v31b, v31c) {
+    const aEl = $("fl-v31-tracka");
+    const bEl = $("fl-v31-trackb");
+    const vEl = $("fl-v31-verdict");
+    if (vEl && v31a && v31b) {
+      const cls = v31a.closure_verification || {};
+      const mlp = v31b.arms && v31b.arms.cortex_mlp_only;
+      const std = v31b.arms && v31b.arms.standard_selfforge;
+      const klx = mlp && std ? (std.unseen_kl_32p / Math.max(mlp.unseen_kl_32p, 1e-6)).toFixed(1) : "--";
+      vEl.textContent = `7.61B Closure r=+${Number(cls.r_obs_err_vs_attributed_sum || 0).toFixed(4)} (${v31a.verdict}) · SelfForge MLP ${klx}× KL↓`;
+    }
+    if (aEl && v31a) {
+      const ops = v31a.operator_summary || {};
+      const cls = v31a.closure_verification || {};
+      aEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">🧮 Track 31A — 7.61B Exact Telescoping Operator Remainder (${esc(v31a.verdict)} · r=+${Number(cls.r_obs_err_vs_attributed_sum || 0).toFixed(4)})</div>
+        <div class="fl-kpi-row">
+          <div><span>#1 RMSNORM</span><strong style="color:#38bdf8">${ops.rmsnorm?.abs_magnitude_share_pct ?? "--"}% abs (${ops.rmsnorm?.signed_error_share_pct > 0 ? "+" : ""}${ops.rmsnorm?.signed_error_share_pct ?? "--"}%)</strong></div>
+          <div><span>SELF-ATTN</span><strong style="color:#34d399">${ops.self_attn?.signed_error_share_pct > 0 ? "+" : ""}${ops.self_attn?.signed_error_share_pct ?? "--"}% (r=+${Number(ops.self_attn?.r_with_obs_err || 0).toFixed(3)})</strong></div>
+          <div><span>SWIGLU MULT</span><strong style="color:#a78bfa">${ops.swiglu_mult?.abs_magnitude_share_pct ?? "--"}% abs (+${ops.swiglu_mult?.signed_error_share_pct ?? "--"}%)</strong></div>
+          <div><span>SWIGLU SILU</span><strong style="color:#f59e0b">${ops.swiglu_silu?.abs_magnitude_share_pct ?? "--"}% (DEAD LAST)</strong></div>
+        </div>`;
+    }
+    if (bEl && v31b) {
+      const arms = v31b.arms || {};
+      const mlp = arms.cortex_mlp_only || {};
+      const std = arms.standard_selfforge || {};
+      const cpl = arms.cortex_coupled || {};
+      const c31 = v31c && v31c.best_centered_arm && v31c.arms ? v31c.arms[v31c.best_centered_arm] : null;
+      const cTag = c31 ? `Fire ${c31.fire_rate_pct}% · Pooled ${(c31.pooled_acc * 100).toFixed(1)}%` : "Running...";
+      bEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">🛠️ Track 31B — CORTEX-SelfForge (0 Human Labels) &amp; Track 31C Calibrated Gate</div>
+        <div class="fl-kpi-row">
+          <div><span>CORTEX MLP-ONLY</span><strong style="color:#34d399">Tr ${(mlp.train_all24_pass1 * 100).toFixed(1)}% · HO ${(mlp.heldout_24_pass1 * 100).toFixed(1)}%</strong></div>
+          <div><span>STD SELFFORGE</span><strong style="color:#fb7185">Tr ${(std.train_all24_pass1 * 100).toFixed(1)}% · HO ${(std.heldout_24_pass1 * 100).toFixed(1)}% (Crash)</strong></div>
+          <div><span>ATTN+MLP (HOLD)</span><strong style="color:#a78bfa">HO ${(cpl.heldout_24_pass1 * 100).toFixed(1)}% · KL ${Number(mlp.unseen_kl_32p || 0).toFixed(5)}b</strong></div>
+          <div><span>31C CAL GATE</span><strong style="color:#38bdf8">${esc(cTag)}</strong></div>
+        </div>`;
+    }
+  }
+
   async function updateSleepSimulator() {
     const d = Number($("fl-sim-d")?.value || 1536);
     const r = Number($("fl-sim-r")?.value || 32);
@@ -445,6 +486,7 @@
       renderV28MambaAndAgem(data.v28_trackA, data.v28_trackB);
       renderV29CommandDeck(data.v29_trackA);
       renderV30BoundaryDeck(data.v30_trackA, data.v30_trackB, data.colin_step1);
+      renderV31CommandDeck(data.v31_trackA, data.v31_trackB, data.v31_trackC);
       const minted = $("fl-minted-list");
       if (minted && data.minted_cvecs) {
         minted.innerHTML = data.minted_cvecs.length

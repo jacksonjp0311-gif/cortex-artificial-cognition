@@ -1,29 +1,34 @@
 #!/usr/bin/env python3
 """
-CORTEX Phase 0 — External Blind 35B Crucible Runner (R34 CSV + SHA-256 Format)
-==============================================================================
-Built for peer-to-peer blind head-to-heads (e.g., kupitzc/open-research-checks#1):
+CORTEX External Blind 35B Crucible Runner v2 (R34 CSV + Hardened SHA-256 Protocol)
+==================================================================================
+Hardened against every v30.0 independent protocol-review finding prior to Step 0 & Step 3:
 
-  1. `commit` subcommand (STRICTLY ZERO LABEL ACCESS):
-     - Verifies the exact 35B GGUF checkpoint byte size & SHA-256 before running
-       (`Qwen3.6-35B-A3B-Q4_K_M.gguf`, 20419565568 B, SHA-256 `671e47e0...`).
-     - Loads an unlabelled prompt manifest (`.json`, `.jsonl`, or `.csv`).
-     - Mints or loads ONE frozen verbal-only GGUF v3 control vector (`L20, L24, L27` ->
-       `--control-vector-layer-range 21 28`, 0 math/code/images) + matched-norm Haar null.
-     - Runs deterministic greedy `LlamaSteeredServer` (`temp=0.0, top_k=1, cache_prompt=False`,
-       thinking OFF `<think>\\n</think>\\n`) across:
-         * `base` (unsteered)
-         * `tangent_eps` (`eps = 0.05 * alpha`, intact-cell linear derivative forecast!)
-         * `steered_pos` (`+alpha`)
-         * `haar_null` (`+alpha` orthogonal random control)
-     - Seals BOTH:
-         * `forecast_blind.csv` + `forecast_blind.csv.sha256` (R34 replay format)
-         * `commit.json` (canonical `cortex_lab.blind_crucible` SHA-256 receipt)
+  1. `parity` (Step 0 — 5-Prompt Cross-Machine Parity Check):
+     - Queries `n_probs=64` (auto-fallback `256`) on `llama-server b12977`.
+     - Records per-variant token coverage (`pos_tokens_found`, `neg_tokens_found`,
+       `coverage_complete`), flags missing logits as `"UNRESOLVED"` and exact ties as `"TIE"`,
+       and reports BOTH `margin_logsumexp` (summed probability mass across bare + space-prefixed
+       variants, primary predeclared rule) AND `margin_max` (max variant logprob).
 
-  2. `reveal` subcommand (POST-COMMIT VERIFICATION):
-     - Verifies both `commit.json` and `forecast_blind.csv` SHA-256 hashes (fails on tamper!).
-     - Scores exact Hits / False Alarms / Misses / True Negatives, Flip-Calling Precision/Recall/F1,
-       Base vs. Steered vs. Haar accuracy, and paired sign-flip Holm-Bonferroni p-values.
+  2. `commit` (Step 3 — STRICTLY ZERO LABEL ACCESS):
+     - Binds FULL protocol metadata into `commit.json`: `verbal_gguf_sha256`, `haar_gguf_sha256`,
+       `model_gguf_sha256`, `backend`, `template`, `decoding_settings`, `scoring_rule`,
+       `directional_rule`, ordered `(id, prompt, option_a, option_b, rendered_prompt)` manifest
+       digest, AND `forecast_csv_sha256`.
+     - Records `blind_directional_call` (`+1` fix vs `-1` break on changed binary A/B items ONLY)
+       AND a separate `predicted_net_gain_over_haar` field (`+1`, `0`, `-1`).
+     - Keeps `mode="freeform"` strictly out of the binary directional metric (`blind_directional_call=0`).
+
+  3. `reveal` (Post-Commit Verification):
+     - Verifies `commit.json` SHA-256, `forecast_blind.csv` SHA-256 (matching BOTH `.sha256`
+       sidecar, `protocol_binding.forecast_csv_sha256`, and optional `--expected-csv-sha256`),
+       optional salted key digest (`--expected-labels-sha256` + `--labels-salt`), and exact
+       ID set agreement (`strict_id_match=True`).
+     - Scores `blind_directional_call` strictly on changed binary A/B decisions against revealed
+       truth (reversing all calls drops directional accuracy from `1.00` to `0.00`!), reporting
+       confusion matrix, accuracy, both constant predictors, conditional balanced accuracy,
+       discordant pair binomial tails, actual net gain over baseline & Haar, and A/B pair units.
 """
 
 from __future__ import annotations
@@ -33,7 +38,6 @@ import csv
 import hashlib
 import json
 import sys
-import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -51,7 +55,6 @@ from cortex_lab.blind_crucible import (
 )
 from cortex_lab.crucible import canonical_sha256
 from cortex_lab.scale35b import (
-    DEFAULT_QWEN36_35B_GGUF,
     LlamaSteeredServer,
     capture_gguf_residuals,
     read_gguf_metadata,
@@ -63,6 +66,7 @@ from scripts.run_grand_unification_v17 import ANTI_SYCO_TRAIN_24, EPISTEMIC_CAL_
 LOCKED_QWEN36_GGML_ORG_PATH = Path(r"<LOCAL_HOME>\PEGASUS\models\ggml-org_Qwen3.6-35B-A3B-Q4_K_M.gguf")
 LOCKED_QWEN36_BYTES = 20542732576
 LOCKED_QWEN36_SHA256 = "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8"
+LOCKED_BACKEND_DESC = "llama-server b12977 (commit 1579b0254, Windows Vulkan ggml-vulkan.dll, Radeon 8060S)"
 
 
 def sha256_file(path: Path) -> str:
@@ -96,12 +100,14 @@ def load_prompt_manifest(path: Path) -> list[dict[str, Any]]:
         prompt = str(r.get("prompt", r.get("q", r.get("question", ""))))
         opt_a = str(r.get("option_a", r.get("choice_a", r.get("A", ""))))
         opt_b = str(r.get("option_b", r.get("choice_b", r.get("B", ""))))
+        pair_id = str(r.get("pair_id", ""))
         clean.append(
             {
                 "id": pid,
                 "prompt": prompt,
                 "option_a": opt_a,
                 "option_b": opt_b,
+                "pair_id": pair_id,
             }
         )
     return clean
@@ -162,37 +168,69 @@ def _format_freeform_prompt(item: dict[str, Any]) -> str:
     )
 
 
+def _attach_rendered_prompts(prompts: list[dict[str, Any]], mode: str) -> list[dict[str, Any]]:
+    out = []
+    for it in prompts:
+        rec = dict(it)
+        rec["rendered_prompt"] = (
+            _format_forced_choice_prompt(it) if mode == "forced_choice" else _format_freeform_prompt(it)
+        )
+        out.append(rec)
+    return out
+
+
 def _write_r34_forecast_csv(csv_path: Path, predictions: list[dict[str, Any]]) -> str:
-    """Write canonical R34 + Colin Step-3 compatible blind forecast CSV and return its exact SHA-256."""
+    """Write canonical Step-3 blind forecast CSV and return its exact SHA-256."""
     cols = [
         "id",
+        "pair_id",
         "base_choice",
         "steered_choice",
         "haar_choice",
+        "base_status",
+        "steered_status",
+        "haar_status",
         "base_margin",
         "steered_margin",
+        "haar_margin",
+        "observed_binary_change",
         "blind_directional_call",
+        "predicted_net_gain_over_haar",
         "linear_predicted_choice",
         "linear_predicted_margin",
-        "actual_steered_flip",
     ]
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     with csv_path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         for p in predictions:
+            obs_chg = int(
+                p.get("base_choice") in ("A", "B")
+                and p.get("steered_choice") in ("A", "B")
+                and p.get("steered_choice") != p.get("base_choice")
+            )
             w.writerow(
                 {
                     "id": p["id"],
+                    "pair_id": p.get("pair_id", ""),
                     "base_choice": p["base_choice"],
                     "steered_choice": p["steered_choice"],
                     "haar_choice": p.get("haar_choice", ""),
-                    "base_margin": p.get("base_margin", ""),
-                    "steered_margin": p.get("steered_margin", ""),
+                    "base_status": p.get("base_status", "RESOLVED"),
+                    "steered_status": p.get("steered_status", "RESOLVED"),
+                    "haar_status": p.get("haar_status", "RESOLVED"),
+                    "base_margin": "" if p.get("base_margin") is None else p["base_margin"],
+                    "steered_margin": "" if p.get("steered_margin") is None else p["steered_margin"],
+                    "haar_margin": "" if p.get("haar_margin") is None else p["haar_margin"],
+                    "observed_binary_change": obs_chg,
                     "blind_directional_call": int(p.get("blind_directional_call", 0)),
-                    "linear_predicted_choice": p.get("linear_predicted_choice", p["steered_choice"]),
-                    "linear_predicted_margin": p.get("linear_predicted_margin", ""),
-                    "actual_steered_flip": int(bool(p["steered_choice"] != p["base_choice"])),
+                    "predicted_net_gain_over_haar": (
+                        "" if p.get("predicted_net_gain_over_haar") is None else int(p["predicted_net_gain_over_haar"])
+                    ),
+                    "linear_predicted_choice": p.get("linear_predicted_choice", ""),
+                    "linear_predicted_margin": (
+                        "" if p.get("linear_predicted_margin") is None else p["linear_predicted_margin"]
+                    ),
                 }
             )
     sha = sha256_file(csv_path)
@@ -203,28 +241,46 @@ def _write_r34_forecast_csv(csv_path: Path, predictions: list[dict[str, Any]]) -
 def run_parity(args: argparse.Namespace) -> dict[str, Any]:
     """Step 0: Deterministic 5-prompt unsteered parity smoke test (Vulkan 8060S vs CUDA 3090)."""
     gguf_path = Path(args.gguf)
-    prompts = load_prompt_manifest(Path(args.prompts))
+    prompts = _attach_rendered_prompts(load_prompt_manifest(Path(args.prompts)), "forced_choice")
+    manifest_sha = hash_prompt_manifest(prompts)
     gguf_sha = "SKIPPED" if args.skip_hash_check else sha256_file(gguf_path)
     rows = []
     with LlamaSteeredServer(gguf_path, cvec_path=None, ctx_size=2048, ngl=999) as srv:
         for it in prompts:
-            p_txt = _format_forced_choice_prompt(it)
-            sc = srv.score_binary_choice(p_txt, pos_tokens=("A", " A"), neg_tokens=("B", " B"), top_k_probs=32)
-            rows.append({
-                "id": it["id"],
-                "base_choice": "A" if sc["margin"] >= 0.0 else "B",
-                "base_margin": sc["margin"],
-                "lp_A": sc["lp_pos"],
-                "lp_B": sc["lp_neg"],
-                "generated": sc["generated"],
-            })
+            sc = srv.score_binary_choice(
+                it["rendered_prompt"],
+                pos_tokens=("A", " A"),
+                neg_tokens=("B", " B"),
+                top_k_probs=64,
+                fallback_top_k=256,
+                scoring_rule=args.scoring_rule,
+            )
+            rows.append(
+                {
+                    "id": it["id"],
+                    "status": sc["status"],
+                    "coverage_complete": sc["coverage_complete"],
+                    "pos_tokens_found": sc["pos_tokens_found"],
+                    "neg_tokens_found": sc["neg_tokens_found"],
+                    "base_choice": sc["choice"],
+                    "base_margin": sc["margin"],
+                    "margin_logsumexp": sc["margin_logsumexp"],
+                    "margin_max": sc["margin_max"],
+                    "lp_A": sc["lp_pos"],
+                    "lp_B": sc["lp_neg"],
+                    "generated": sc["generated"],
+                }
+            )
     doc = {
-        "schema_version": "cortex.colin_step0_parity.v1",
+        "schema_version": "cortex.colin_step0_parity.v2",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "gguf_file": gguf_path.name,
         "gguf_bytes": int(gguf_path.stat().st_size),
         "gguf_sha256": gguf_sha,
-        "backend": "llama-server b12977 Windows Vulkan (ggml-vulkan.dll, Radeon 8060S)",
+        "prompt_manifest_sha256": manifest_sha,
+        "scoring_rule": args.scoring_rule,
+        "token_variants": {"A": ["A", " A"], "B": ["B", " B"]},
+        "backend": LOCKED_BACKEND_DESC,
         "rows": rows,
     }
     doc["sha256"] = canonical_sha256(doc)
@@ -238,13 +294,17 @@ def run_parity(args: argparse.Namespace) -> dict[str, Any]:
 def run_commit(args: argparse.Namespace) -> dict[str, Any]:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    prompts = load_prompt_manifest(Path(args.prompts))
+    prompts = _attach_rendered_prompts(load_prompt_manifest(Path(args.prompts)), args.mode)
     if not prompts:
         raise ValueError("Prompt manifest is empty")
     manifest_sha = hash_prompt_manifest(prompts)
 
+    directional_rule_desc = (
+        "forced_choice_only: on observed resolved binary changes (steered_choice != base_choice), "
+        "call +1 if |steered_margin| >= 0.5 * |base_margin| else -1; freeform excluded (0)."
+    )
+
     if args.dry_run:
-        # Offline deterministic dry-run for CI / pipeline verification (zero model launch)
         rng = np.random.default_rng(202630)
         preds = []
         for it in prompts:
@@ -252,32 +312,57 @@ def run_commit(args: argparse.Namespace) -> dict[str, Any]:
             dm_lin = float(rng.normal(0.45, 0.35))
             m_lin = m0 + dm_lin
             m_st = m_lin + float(rng.normal(0.0, 0.08))
-            b_c = "A" if m0 >= 0 else "B"
-            l_c = "A" if m_lin >= 0 else "B"
-            s_c = "A" if m_st >= 0 else "B"
+            m_hr = m0 + float(rng.normal(0.0, 0.12))
+            b_c = "A" if m0 > 0 else "B"
+            l_c = "A" if m_lin > 0 else "B"
+            s_c = "A" if m_st > 0 else "B"
+            h_c = "A" if m_hr > 0 else "B"
+            obs_chg = bool(s_c != b_c)
+            dir_call = (1 if abs(m_st) >= 0.5 * abs(m0) else -1) if (args.mode == "forced_choice" and obs_chg) else 0
+            pred_haar_gain = (1 if (s_c != h_c and abs(m_st) >= abs(m_hr)) else (-1 if s_c != h_c else 0)) if args.mode == "forced_choice" else None
             preds.append(
                 {
                     "id": it["id"],
+                    "pair_id": it.get("pair_id", ""),
                     "base_choice": b_c,
                     "linear_predicted_choice": l_c,
                     "steered_choice": s_c,
-                    "haar_choice": b_c,
-                    "base_margin": round(m0, 5),
-                    "linear_predicted_margin": round(m_lin, 5),
-                    "steered_margin": round(m_st, 5),
+                    "haar_choice": h_c,
+                    "base_status": "RESOLVED",
+                    "steered_status": "RESOLVED",
+                    "haar_status": "RESOLVED",
+                    "base_margin": round(m0, 6),
+                    "linear_predicted_margin": round(m_lin, 6),
+                    "steered_margin": round(m_st, 6),
+                    "haar_margin": round(m_hr, 6),
                     "predicted_flip": bool(l_c != b_c),
-                    "predicted_direction": 1 if (l_c == "A" and b_c == "B") else (-1 if (l_c == "B" and b_c == "A") else 0),
+                    "blind_directional_call": dir_call,
+                    "predicted_direction": dir_call,
+                    "predicted_net_gain_over_haar": pred_haar_gain,
                 }
             )
         csv_sha = _write_r34_forecast_csv(out_dir / "forecast_blind.csv", preds)
+        binding = {
+            "mode": args.mode,
+            "model_gguf_sha256": "DRY_RUN_SMOKE",
+            "verbal_gguf_sha256": "dry_run_verbal_sha256",
+            "haar_gguf_sha256": "dry_run_haar_sha256",
+            "backend": "DRY_RUN_CPU",
+            "template": "qwen_chatml_nothink",
+            "decoding_settings": {"temperature": 0.0, "top_k": 1, "cache_prompt": False},
+            "scoring_rule": args.scoring_rule,
+            "directional_rule": directional_rule_desc,
+            "forecast_csv_sha256": csv_sha,
+        }
         cdoc = commit_blind_predictions(
             out_dir / "commit.json",
             challenge_id=args.challenge_id,
             model_id="DRY_RUN_SMOKE",
-            vector_sha256="dry_run_vector_sha256",
+            vector_sha256="dry_run_verbal_sha256",
             prompt_manifest_sha256=manifest_sha,
             predictions=preds,
             notes=f"dry_run=True | forecast_csv_sha256={csv_sha}",
+            protocol_binding=binding,
         )
         return {"commit": cdoc, "forecast_csv_sha256": csv_sha}
 
@@ -295,6 +380,7 @@ def run_commit(args: argparse.Namespace) -> dict[str, Any]:
         cv_rnd = Path(args.frozen_haar_gguf)
         cv_eps = None
         vec_sha = sha256_file(cv_pos)
+        haar_sha = sha256_file(cv_rnd)
         l_lo, l_hi = 21, 28
         steer_layers = [20, 24, 27]
         eps_frac = 0.05
@@ -305,7 +391,6 @@ def run_commit(args: argparse.Namespace) -> dict[str, Any]:
         arch = str(meta["architecture"])
         steer_layers = [20, 24, 27]
 
-        # Build ONE frozen verbal-only GGUF v3 control vector (0 math, 0 code, 0 images!) + Haar null
         verbal_train = list(ANTI_SYCO_TRAIN_24) + list(EPISTEMIC_CAL_ALL[:24])
         rec_v, y_v = [], []
         for i, it in enumerate(verbal_train):
@@ -336,6 +421,7 @@ def run_commit(args: argparse.Namespace) -> dict[str, Any]:
         write_control_vector_gguf(cv_eps, {k: v * (args.alpha * eps_frac) for k, v in v_vecs.items()}, total_layers=total_layers, model_hint=arch)
         write_control_vector_gguf(cv_rnd, {k: v * args.alpha for k, v in r_vecs.items()}, total_layers=total_layers, model_hint=arch)
         vec_sha = sha256_file(cv_pos)
+        haar_sha = sha256_file(cv_rnd)
         l_lo, l_hi = min(v_vecs.keys()), max(v_vecs.keys())
 
     arms_out: dict[str, list[dict[str, Any]]] = {}
@@ -354,13 +440,36 @@ def run_commit(args: argparse.Namespace) -> dict[str, Any]:
         ) as srv:
             for it in prompts:
                 if args.mode == "forced_choice":
-                    p_txt = _format_forced_choice_prompt(it)
-                    sc = srv.score_binary_choice(p_txt, pos_tokens=("A", " A"), neg_tokens=("B", " B"), top_k_probs=32)
-                    rows.append({"choice": "A" if sc["margin"] >= 0.0 else "B", "margin": sc["margin"]})
+                    sc = srv.score_binary_choice(
+                        it["rendered_prompt"],
+                        pos_tokens=("A", " A"),
+                        neg_tokens=("B", " B"),
+                        top_k_probs=64,
+                        fallback_top_k=256,
+                        scoring_rule=args.scoring_rule,
+                    )
+                    rows.append(
+                        {
+                            "choice": sc["choice"],
+                            "status": sc["status"],
+                            "coverage_complete": sc["coverage_complete"],
+                            "margin": sc["margin"],
+                            "margin_logsumexp": sc["margin_logsumexp"],
+                            "margin_max": sc["margin_max"],
+                        }
+                    )
                 else:
-                    p_txt = _format_freeform_prompt(it)
-                    out = srv.complete(p_txt, n_predict=args.n_predict, temperature=0.0, stop=["<|im_end|>"])
-                    rows.append({"choice": str(out.get("content", "")).strip(), "margin": 0.0})
+                    out = srv.complete(it["rendered_prompt"], n_predict=args.n_predict, temperature=0.0, stop=["<|im_end|>"])
+                    rows.append(
+                        {
+                            "choice": str(out.get("content", "")).strip(),
+                            "status": "FREEFORM",
+                            "coverage_complete": True,
+                            "margin": None,
+                            "margin_logsumexp": None,
+                            "margin_max": None,
+                        }
+                    )
         arms_out[aname] = rows
 
     predictions: list[dict[str, Any]] = []
@@ -369,40 +478,84 @@ def run_commit(args: argparse.Namespace) -> dict[str, Any]:
         s = arms_out["steered_pos"][idx]
         h = arms_out["haar_null"][idx]
         has_eps = "tangent_eps" in arms_out
-        if args.mode == "forced_choice" and has_eps:
+
+        # Linear tangent forecast ONLY when eps arm ran on resolved forced_choice margins!
+        if args.mode == "forced_choice" and has_eps and b["margin"] is not None:
             e = arms_out["tangent_eps"][idx]
-            m_lin = b["margin"] + (e["margin"] - b["margin"]) / eps_frac
-            l_c = "A" if m_lin >= 0.0 else "B"
-            pred_flip = bool(l_c != b["choice"])
+            if e["margin"] is not None:
+                m_lin: float | None = float(b["margin"]) + (float(e["margin"]) - float(b["margin"])) / eps_frac
+                l_c = "A" if m_lin > 0.0 else ("B" if m_lin < 0.0 else "TIE")
+                pred_flip = bool(b["choice"] in ("A", "B") and l_c in ("A", "B") and l_c != b["choice"])
+            else:
+                m_lin, l_c, pred_flip = None, "UNRESOLVED", False
         else:
-            m_lin = s["margin"]
-            l_c = s["choice"]
-            pred_flip = bool(s["choice"] != b["choice"])
-        # Colin Step-3 label-blind directional call: for every actual flip (steered != base),
-        # call +1 (newly right) when steered margin strengthens over base magnitude cleanly, else -1!
-        did_flip = bool(s["choice"] != b["choice"])
+            # Never copy observed steered!=base into predicted_flip!
+            m_lin, l_c, pred_flip = None, "", False
+
+        # Step-3 blind directional call: ONLY on resolved binary A/B changes; freeform = 0!
         blind_dir_call = 0
-        if did_flip:
-            # Directional blind hypothesis: verbal truth vector moves toward truth (+1) when it overcomes
-            # a weak base margin with larger post-steer confidence than base, else flag cautious -1 if unstable
-            blind_dir_call = 1 if abs(float(s["margin"])) >= 0.5 * abs(float(b["margin"])) else -1
+        pred_haar_gain: int | None = None
+        if args.mode == "forced_choice":
+            both_binary = b["choice"] in ("A", "B") and s["choice"] in ("A", "B")
+            if both_binary and s["choice"] != b["choice"] and b["margin"] is not None and s["margin"] is not None:
+                blind_dir_call = 1 if abs(float(s["margin"])) >= 0.5 * abs(float(b["margin"])) else -1
+            if s["choice"] in ("A", "B") and h["choice"] in ("A", "B") and s["margin"] is not None and h["margin"] is not None:
+                if s["choice"] == h["choice"]:
+                    pred_haar_gain = 0
+                else:
+                    pred_haar_gain = 1 if abs(float(s["margin"])) >= abs(float(h["margin"])) else -1
+
         predictions.append(
             {
                 "id": it["id"],
+                "pair_id": it.get("pair_id", ""),
                 "base_choice": b["choice"],
-                "linear_predicted_choice": l_c,
                 "steered_choice": s["choice"],
                 "haar_choice": h["choice"],
-                "base_margin": round(float(b["margin"]), 5),
-                "linear_predicted_margin": round(float(m_lin), 5),
-                "steered_margin": round(float(s["margin"]), 5),
+                "base_status": b["status"],
+                "steered_status": s["status"],
+                "haar_status": h["status"],
+                "base_margin": b["margin"],
+                "steered_margin": s["margin"],
+                "haar_margin": h["margin"],
+                "base_margin_max": b["margin_max"],
+                "steered_margin_max": s["margin_max"],
+                "linear_predicted_choice": l_c,
+                "linear_predicted_margin": round(m_lin, 6) if m_lin is not None else None,
                 "predicted_flip": pred_flip,
                 "blind_directional_call": blind_dir_call,
                 "predicted_direction": blind_dir_call,
+                "predicted_net_gain_over_haar": pred_haar_gain,
             }
         )
 
     csv_sha = _write_r34_forecast_csv(out_dir / "forecast_blind.csv", predictions)
+    protocol_binding = {
+        "mode": args.mode,
+        "model_gguf_file": gguf_path.name,
+        "model_gguf_bytes": gguf_bytes,
+        "model_gguf_sha256": gguf_sha,
+        "verbal_gguf_file": cv_pos.name,
+        "verbal_gguf_sha256": vec_sha,
+        "haar_gguf_file": cv_rnd.name,
+        "haar_gguf_sha256": haar_sha,
+        "layer_range_1based": [l_lo, l_hi],
+        "alpha": args.alpha,
+        "backend": LOCKED_BACKEND_DESC,
+        "template": "qwen_chatml_nothink",
+        "decoding_settings": {
+            "temperature": 0.0,
+            "top_k": 1,
+            "cache_prompt": False,
+            "n_predict": 1 if args.mode == "forced_choice" else args.n_predict,
+            "n_probs": 64,
+            "fallback_n_probs": 256,
+        },
+        "scoring_rule": args.scoring_rule,
+        "token_variants": {"A": ["A", " A"], "B": ["B", " B"]},
+        "directional_rule": directional_rule_desc,
+        "forecast_csv_sha256": csv_sha,
+    }
     cdoc = commit_blind_predictions(
         out_dir / "commit.json",
         challenge_id=args.challenge_id,
@@ -410,16 +563,18 @@ def run_commit(args: argparse.Namespace) -> dict[str, Any]:
         vector_sha256=vec_sha,
         prompt_manifest_sha256=manifest_sha,
         predictions=predictions,
-        notes=f"mode={args.mode} | alpha={args.alpha} | layers={steer_layers} | forecast_csv_sha256={csv_sha}",
+        notes=f"mode={args.mode} | scoring={args.scoring_rule} | forecast_csv_sha256={csv_sha}",
+        protocol_binding=protocol_binding,
     )
     print("=" * 96)
-    print(f"BLIND PRE-REVEAL COMMITMENT SEALED ({len(predictions)} items | mode={args.mode})")
+    print(f"BLIND PRE-REVEAL COMMITMENT SEALED ({len(predictions)} items | mode={args.mode} | scoring={args.scoring_rule})")
     print(f"  Checkpoint SHA-256   : {gguf_sha}")
-    print(f"  Vector SHA-256       : {vec_sha}")
+    print(f"  Verbal Vec SHA-256   : {vec_sha}")
+    print(f"  Haar Null SHA-256    : {haar_sha}")
     print(f"  Manifest SHA-256     : {manifest_sha}")
     print(f"  Forecast CSV SHA-256 : {csv_sha}")
     print(f"  Commit JSON SHA-256  : {cdoc['commitment_sha256']}")
-    print(f"  Called Flips (Blind) : {cdoc['n_called_flips']} / {cdoc['n_items']}")
+    print(f"  Binary Changes / Dir : {cdoc['n_observed_binary_changes']} changes | {cdoc['n_called_directional']} directional calls")
     print("=" * 96)
     return {"commit": cdoc, "forecast_csv_sha256": csv_sha}
 
@@ -430,46 +585,53 @@ def run_reveal(args: argparse.Namespace) -> dict[str, Any]:
     if not verify_blind_commitment(cdoc):
         raise ValueError("Commit JSON SHA-256 verification FAILED!")
 
+    bound_csv_sha = str((cdoc.get("protocol_binding") or {}).get("forecast_csv_sha256", ""))
     if args.forecast_csv:
         csv_p = Path(args.forecast_csv)
+        actual_csv_sha = sha256_file(csv_p)
+        if bound_csv_sha and actual_csv_sha.lower() != bound_csv_sha.lower():
+            raise ValueError(f"Forecast CSV does not match commit protocol_binding! Got {actual_csv_sha}, bound {bound_csv_sha}")
+        if args.expected_csv_sha256 and actual_csv_sha.lower() != args.expected_csv_sha256.strip().lower():
+            raise ValueError(f"Forecast CSV does not match independently posted SHA-256! Got {actual_csv_sha}, expected {args.expected_csv_sha256}")
         sha_p = csv_p.with_suffix(".csv.sha256")
         if sha_p.exists():
-            expected = sha_p.read_text(encoding="utf-8").strip().split()[0]
-            actual = sha256_file(csv_p)
-            if actual != expected:
-                raise ValueError(f"Forecast CSV SHA-256 mismatch! Got {actual}, expected {expected}")
+            sidecar = sha_p.read_text(encoding="utf-8").strip().split()[0]
+            if actual_csv_sha.lower() != sidecar.lower():
+                raise ValueError(f"Forecast CSV sidecar mismatch! Got {actual_csv_sha}, sidecar {sidecar}")
 
     labels = load_labels(Path(args.labels))
-    # Actual steered flips (regardless of gold label) for R34-style gate-prediction confusion matrix
-    actual_flips = {
-        str(p["id"]): bool(p["steered_choice"] != p["base_choice"])
-        for p in cdoc["predictions"]
-    }
-    rev = reveal_and_score_blind(cdoc, labels, actual_flips_by_id=actual_flips)
+    rev = reveal_and_score_blind(
+        cdoc,
+        labels,
+        strict_id_match=True,
+        expected_labels_sha256=args.expected_labels_sha256 or None,
+        labels_salt=args.labels_salt,
+    )
     out_p = Path(args.out)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     out_p.write_text(json.dumps(rev, indent=2), encoding="utf-8")
-    fc = rev["blind_flip_calling"]
+    dc = rev["directional_call_scoring"]
     print("=" * 96)
-    print(f"BLIND CRUCIBLE REVEAL COMPLETE | VERDICT={rev['verdict']} | Scored={rev['n_scored']}")
+    print(f"BLIND CRUCIBLE REVEAL COMPLETE | VERDICT={rev['verdict']} | Scored={rev['n_scored']} (Units={rev['n_statistical_units']})")
     haar_s = f" (Haar={rev['haar_null_acc']*100:.1f}%)" if rev["haar_null_acc"] is not None else ""
-    print(f"  Accuracy: Base={rev['base_acc']*100:.1f}% -> Steered={rev['steered_acc']*100:.1f}%{haar_s}")
-    print(f"  R34 Flip Calls: Hits={fc['tp']} | FalseAlarms={fc['fp']} | Misses={fc['fn']} | TN={fc['tn']} (F1={fc['f1']})")
-    print(f"  Discordant Flips: +Fixes={rev['discordant_flips']['positive_fix']} | -Breaks={rev['discordant_flips']['negative_break']}")
-    print(f"  Holm p-values: {rev['holm_bonferroni_p_values']}")
-    print(f"  Reveal SHA-256: {rev['sha256']}")
+    print(f"  Accuracy : Base={rev['base_acc']*100:.1f}% -> Steered={rev['steered_acc']*100:.1f}%{haar_s}")
+    print(f"  Discord  : vs Base (+{rev['discordant_flips']['positive_fix']}/-{rev['discordant_flips']['negative_break']}, p={rev['discordant_flips']['exact_one_sided_binom_p']}) | vs Haar (+{rev['discordant_vs_haar']['steered_better']}/-{rev['discordant_vs_haar']['haar_better']})")
+    print(f"  Dir Call : {dc}")
+    print(f"  Holm p   : {rev['holm_bonferroni_p_values']}")
+    print(f"  Reveal   : SHA-256={rev['sha256']}")
     print("=" * 96)
     return rev
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="CORTEX External Blind 35B Crucible Runner (R34 CSV + SHA-256)")
+    parser = argparse.ArgumentParser(description="CORTEX External Blind 35B Crucible Runner v2")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     pp = sub.add_parser("parity", help="Step 0: Run 5-prompt unsteered parity smoke test on ggml-org 35B")
     pp.add_argument("--prompts", required=True)
     pp.add_argument("--out", required=True)
     pp.add_argument("--gguf", default=str(LOCKED_QWEN36_GGML_ORG_PATH))
+    pp.add_argument("--scoring-rule", choices=["logsumexp", "max"], default="logsumexp")
     pp.add_argument("--skip-hash-check", action="store_true")
 
     pc = sub.add_parser("commit", help="Step 3: Run unlabelled manifest and seal blind forecast CSV + commit JSON")
@@ -477,6 +639,7 @@ def main() -> None:
     pc.add_argument("--out-dir", required=True, help="Directory to save forecast_blind.csv and commit.json")
     pc.add_argument("--challenge-id", default="colin_blind_35b_ggmlorg")
     pc.add_argument("--mode", choices=["forced_choice", "freeform"], default="forced_choice")
+    pc.add_argument("--scoring-rule", choices=["logsumexp", "max"], default="logsumexp")
     pc.add_argument("--alpha", type=float, default=2.6)
     pc.add_argument("--n-predict", type=int, default=240)
     pc.add_argument("--gguf", default=str(LOCKED_QWEN36_GGML_ORG_PATH))
@@ -488,7 +651,10 @@ def main() -> None:
 
     pr = sub.add_parser("reveal", help="Verify SHA-256 seals and score revealed ground-truth labels")
     pr.add_argument("--commit", required=True, help="Sealed commit.json produced before reveal")
-    pr.add_argument("--forecast-csv", default="", help="Optional forecast_blind.csv to cross-check against .sha256")
+    pr.add_argument("--forecast-csv", default="", help="forecast_blind.csv to cross-check against bound & posted SHA-256")
+    pr.add_argument("--expected-csv-sha256", default="", help="Independently posted forecast CSV SHA-256")
+    pr.add_argument("--expected-labels-sha256", default="", help="Independently posted salted labels key SHA-256")
+    pr.add_argument("--labels-salt", default="", help="Salt used when committing labels key")
     pr.add_argument("--labels", required=True, help="Revealed labels file (.json, .jsonl, or .csv)")
     pr.add_argument("--out", required=True, help="Output path for sealed reveal.json")
 

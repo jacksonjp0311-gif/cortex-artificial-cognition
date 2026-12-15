@@ -7,21 +7,20 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v30.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v30.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v31.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v31.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v30.0.0%20Operation%20Boundary%20%26%20Audit-111827?style=for-the-badge" alt="Version v30.0.0" />
-  <img src="https://img.shields.io/badge/7.61B%20Exact%20Tangent-r%3D%2B0.9086%20%C2%B7%2097.9%25%20%C2%B7%200%20FA-7c3aed?style=for-the-badge" alt="7.61B Exact Autograd Tangent 97.9% 0 FA" />
-  <img src="https://img.shields.io/badge/GSM8K%404%20Centered%20Ver-%2B9.3%25%20Lift%20%C2%B7%200%20Math%20Trained-0891b2?style=for-the-badge" alt="GSM8K@4 Prompt-Centered Verifier +9.3%" />
-  <img src="https://img.shields.io/badge/Pure--SSM%20Mamba--130M%20Sleep-100%25%20PASS%20%C2%B7%200%20Attn%20%C2%B7%200.109b%20KL-059669?style=for-the-badge" alt="Pure-SSM Mamba-130M 24-Skill Sleep 100% PASS" />
-  <img src="https://img.shields.io/badge/N__crit%20%E2%89%88%201.5B%20Scale%20Law-r%3D%2B0.977%20%C2%B7%208%20Models%2F5%20Families-d97706?style=for-the-badge" alt="Universal N_crit=1.5B Polarity Phase-Flip Law" />
-  <img src="https://img.shields.io/badge/35B%20Blind%20Crucible-Step--1%20SHA--256%20Sealed-2563eb?style=for-the-badge" alt="35B Peer-to-Peer Blind Crucible Step-1 Sealed" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-91.2%25%20%28v30.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 91.2%" />
+  <img src="https://img.shields.io/badge/version-v31.0.0%20Operator%20Remainder%20%26%20SelfForge-111827?style=for-the-badge" alt="Version v31.0.0" />
+  <img src="https://img.shields.io/badge/7.61B%20Remainder%20Closure-r%3D%2B0.9963%20PASS%20%C2%B7%20Attn%2BNorm%2054.4%25-7c3aed?style=for-the-badge" alt="7.61B Exact Operator Remainder PASS" />
+  <img src="https://img.shields.io/badge/CORTEX--SelfForge%20(0%20Labels)-6x%20Held--Out%20vs%20Std%20%C2%B7%2010.7x%20KL%E2%86%93-059669?style=for-the-badge" alt="CORTEX-SelfForge 6x Held-Out 10.7x KL Drop" />
+  <img src="https://img.shields.io/badge/14.9%25%20Calibrated%20Gate-PASS%20%C2%B7%20%2B6.3%25%20vs%20Static%20%C2%B7%200%25%20Code%20Drop-0891b2?style=for-the-badge" alt="Track 31C Single-Trace Calibrated Gate PASS" />
+  <img src="https://img.shields.io/badge/Blind%20Crucible%20v2-Directional%20Scorer%20%2B%20LogSumExp%20Parity-2563eb?style=for-the-badge" alt="Hardened v2 Blind Crucible Protocol" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-91.6%25%20%28v31.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 91.6%" />
 </p>
 
 ---
@@ -58,6 +57,38 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v31.0.0` — **Exact `7.61B` Telescoping Operator Remainder (`r = +0.9963`, `PASS`), Execution-Verified `CORTEX-SelfForge` (`0` Human Labels, `6×` Held-Out vs Std SelfForge at `10.7×` Cleaner KL), `14.9%` Single-Trace Calibrated Greedy Gate (`PASS`) & Hardened `v2` Blind Crucible Protocol**
+
+> **3 New Sealed `v31.0.0` Receipts (`AMD Radeon 8060S`):** [v31_trackA_operator_remainder_7b.json](data/v31_trackA_operator_remainder_7b.json) (`SHA-256: 1f370322...`, **FULL `PASS`**, exact closure `r = +0.9963`, `(Attn+Norm) > SwiGLU` `p_holm = 0.00040`, `RMSNorm > SiLU` `p_holm = 0.00025`) · [v31_trackB_selfforge_continual.json](data/v31_trackB_selfforge_continual.json) (`SHA-256: 9ef01921...`, `0` human labels: `cortex_mlp_only` `45.8%` Train / `25.0%` Held-Out [`6.0×` Standard SelfForge `4.2%`, `10.7×` cleaner KL `0.00225b`], pre-registered `cortex_coupled` honest `HOLD` confirming Attention fragility!) · [v31_trackC_calibrated_centered_gate.json](data/v31_trackC_calibrated_centered_gate.json) (`SHA-256: fe5c0027...`, **`PASS`**, verbal `q20 = -1.443` fires `14.9%`, `42.2%` pooled vs `35.9%` Static / `40.6%` Base, `0.0%` Code drop)
+
+- **Track 31A (`FULL PASS`) — Who Owns Nonlinear Error in a `7.61B` Transformer? + Exact Even-Curvature Mechanism:**
+  - Measuring the exact telescoping identity $m_{\text{actual}} - m_{\text{lin}} = \sum_k \langle \nabla_{y_k} m^{(0)}, \Delta y_k - J_k \Delta x_k \rangle$ across all 8 downstream layers (`L20..L27`) + `model.norm` + `log_softmax` on `Qwen/Qwen2.5-7B-Instruct` (`N = 96`) closes at **`r = +0.996328`** (`mean_closure_residual = 0.0089` logits in `bfloat16`):
+    - **#1 `RMSNorm` (Spherical Curvature):** `26.1%` abs · **`+27.4%` signed** (`r = +0.398`, beats `SiLU` at **`p_holm = 0.00025`**)
+    - **#2 `SwiGLU Bilinear Mult` ($\Delta s \odot \Delta u$):** `21.8%` abs · **`+24.9%` signed** (`r = +0.437`, `1.72×` larger than `SiLU`!)
+    - **#3 `Self-Attention` ($QK^\top$ / Softmax Routing):** `21.4%` abs · **`+27.0%` signed** (**`r = +0.5004`, highest correlation with total error!**)
+    - **#4 `Log-Softmax` Readout:** `18.0%` abs · `+4.3%` signed (`r = +0.078`)
+    - **#5 (DEAD LAST!) `SwiGLU SiLU` Curvature:** `12.7%` abs · `+13.9%` signed (`r = +0.368`)
+  - **`(Self-Attention + RMSNorm)` owns `54.4%` of signed nonlinear error (`p_holm = 0.00040` vs total SwiGLU)** — directly explaining why the **Even Curvature Component** $E(v) = \frac{m(+v)+m(-v)}{2} - m(0)$ accounts for **`79.77%`** of `7.61B` bidirectional linear MSE (`r(J_v, O(v)) = 0.98777`, Pythagorean residual `0.0`), while a frozen scalar output-bias control ([causal_audit.py](cortex_lab/causal_audit.py)) reproduces `0 / 6` steered flips on our mixed `7.61B` suite.
+- **Track 31B — `CORTEX-SelfForge` ([cortex_lab/selfforge.py](cortex_lab/selfforge.py), `0` Human Labels, Live Isolated Python Sandbox):**
+  - `Qwen2.5-1.5B` generated `K=6` rollouts across `24` algorithmic tasks, executed real `python -I` unit tests, harvested `10` verified `(PASS, FAIL)` trace pairs (`7` where greedy failed!), and trained 4 matched-trace arms evaluated on `24` strictly disjoint held-out Python tasks + unseen 32p KL + `STYLE_MATCHED_ANTISYCO_32`:
+    - **`Base 1.5B`:** `16.7%` Train-24 · `16.7%` Held-Out-24 · `0.00000b` KL · `59.4%` AntiSyco
+    - **`Standard SelfForge (Unconstrained Adam)`:** `33.3%` Train-24 · **`4.2%` Held-Out-24 (`-12.5%` collapse!)** · `0.02408b` KL · `+0.0745` Set-B
+    - **`CORTEX-SelfForge (Frozen Attn + Bilateral MLP down_proj + Sleep)`:** **`45.8%` Train-24 (`100.0%` Early retention)** · **`25.0%` Held-Out-24 (`+8.3%` over Base, `6.0×` Standard SelfForge; exploratory pooled `p = 0.0121`)** · **`0.00225b` KL (`10.7×` cleaner!)** · **`+0.0103` Set-B (`7.3×` cleaner!)** · `59.4%` AntiSyco
+    - **`CORTEX-SelfForge (Coupled Attn o_proj + MLP down_proj)`:** `41.7%` Train-24 · `12.5%` Held-Out-24 (`0.00290b` KL) — pre-registered coupling hypothesis **honestly falsified (`HOLD`)**, directly confirming Track 31A's Attention-routing fragility law: **freeze Attention routing and write verified skills into Bilateral-protected MLP nullspaces!**
+- **Track 31C (`PASS`) — Single-Trace Verbal-Drift Quantile Calibration Fixes Greedy Prompt-Centered Gating:**
+  - Calibrating `z_t - z_prompt` strictly on 12 verbal rollouts (`q20 = -1.443`, `0` math, `0` code, `0` test peeking) fixed Track 30B's broken `-6.531` (`0%` fire): **`centered_q20_selective` fired on `14.9%` of tokens**, turning `static_constant_vector` damage (`35.9%` pooled, `-4.7%` below Base) into **`42.2%` pooled (`+6.3%` vs Static, `GSM8K 9.4% → 12.5%`, `0.0%` Code drop `71.9% → 71.9%`)** *(noting transparently that `N = 64` paired `p_raw = 0.144` vs Static / `0.495` vs Base warrants larger-N confirmation)*.
+- **Hardened `v2` Blind Crucible & Independent Protocol Review Fixes ([blind_crucible.py](cortex_lab/blind_crucible.py), [scale35b.py](cortex_lab/scale35b.py), [run_external_blind_crucible.py](scripts/run_external_blind_crucible.py), [causal_audit.py](cortex_lab/causal_audit.py)):**
+  - True Step-3 directional-call scoring strictly on changed binary A/B items (`4/4` → `0/4` on reversed calls, both constant predictors, conditional balanced accuracy, separate `predicted_net_gain_over_haar`, freeform excluded, `pair_id` A/B swap unit grouping).
+  - Predeclared `logsumexp` probability-mass parity + `margin_max` sidecar + token coverage + `UNRESOLVED_MISSING_LOGIT` & `TIE` guards (zero `-20 → A` fallback).
+  - Full commitment & ordered `(id, prompt, option_a, option_b, rendered_prompt)` manifest SHA-256 binding + salted key verification.
+  - Explicit scope disclosure on `PREFIX_BALANCED_ANTISYCO_32` (`31/32` `?`-punctuation skew, `30/32` length skew, `4/168` (`2.4%`) verbal calibration items mentioning `17×6` or Python lists) + new **`STYLE_MATCHED_ANTISYCO_32`** (`50.0%` prefix, `50.0%` `?`, `50.0%` length, `0` math/code mentions).
+
+<p align="center">
+  <img src="docs/assets/v31_operator_remainder_and_selfforge.svg" alt="CORTEX v31.0: 7.61B Exact Operator Remainder Decomposition and Execution-Verified CORTEX-SelfForge" width="96%" />
+</p>
 
 ---
 

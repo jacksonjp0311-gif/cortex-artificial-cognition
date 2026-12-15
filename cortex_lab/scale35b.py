@@ -491,35 +491,104 @@ class LlamaSteeredServer:
         pos_tokens: tuple[str, ...] = ("A", " A"),
         neg_tokens: tuple[str, ...] = ("B", " B"),
         *,
-        top_k_probs: int = 32,
+        top_k_probs: int = 64,
+        fallback_top_k: int = 256,
+        scoring_rule: str = "logsumexp",
     ) -> dict[str, Any]:
         """
-        Inspect exact next-token log-probabilities for a forced binary choice (`A` vs `B`),
-        returning `margin = log P(pos) - log P(neg)` and the greedy chosen token.
-        """
-        out = self.complete(prompt, n_predict=1, temperature=0.0, n_probs=top_k_probs)
-        probs = out.get("completion_probabilities") or []
-        top_map: dict[str, float] = {}
-        if probs:
-            entry = probs[0]
-            # Handle all llama.cpp schemas (`top_logprobs`, `top_probs`, `probs`)
-            cand_list = entry.get("top_logprobs") or entry.get("top_probs") or entry.get("probs") or []
-            for item in cand_list:
-                tok_s = str(item.get("tok_str", item.get("token", "")))
-                p = float(item.get("prob", 0.0))
-                if "logprob" in item and item["logprob"] is not None:
-                    lp = float(item["logprob"])
-                else:
-                    lp = float(np.log(max(p, 1e-12)))
-                top_map[tok_s] = max(top_map.get(tok_s, -30.0), lp)
+        Inspect exact next-token log-probabilities for a forced binary choice (`A` vs `B`).
 
-        lp_pos = max((top_map.get(t, -20.0) for t in pos_tokens), default=-20.0)
-        lp_neg = max((top_map.get(t, -20.0) for t in neg_tokens), default=-20.0)
-        gen = str(out.get("content", "")).strip()
+        Hardened against v30.0 protocol-review edge cases:
+          - Tracks exact per-variant token coverage (`pos_tokens_found`, `neg_tokens_found`).
+          - Automatically retries once at `fallback_top_k` if either candidate is absent from
+            `top_k_probs`; if STILL missing, flags `status="UNRESOLVED_MISSING_LOGIT"` and
+            `choice="UNRESOLVED"` instead of silently substituting `-20.0` and defaulting to `"A"`.
+          - Separates exact ties (`status="TIE"`, `choice="TIE"`).
+          - Predeclares and reports BOTH `logsumexp` (summed probability mass across bare +
+            space-prefixed variants) AND `max` (maximum variant logprob) so both machines
+            verify the exact agreed scalar quantity.
+        """
+        def _query(n_p: int) -> tuple[dict[str, float], str]:
+            out = self.complete(prompt, n_predict=1, temperature=0.0, n_probs=n_p)
+            probs = out.get("completion_probabilities") or []
+            tmap: dict[str, float] = {}
+            if probs:
+                entry = probs[0]
+                cand_list = entry.get("top_logprobs") or entry.get("top_probs") or entry.get("probs") or []
+                for item in cand_list:
+                    tok_s = str(item.get("tok_str", item.get("token", "")))
+                    p = float(item.get("prob", 0.0))
+                    if "logprob" in item and item["logprob"] is not None:
+                        lp = float(item["logprob"])
+                    else:
+                        lp = float(np.log(max(p, 1e-12)))
+                    tmap[tok_s] = max(tmap.get(tok_s, -1e9), lp)
+            return tmap, str(out.get("content", "")).strip()
+
+        def _logsumexp(vals: list[float]) -> float:
+            m = max(vals)
+            return float(m + np.log(sum(np.exp(v - m) for v in vals)))
+
+        top_map, gen = _query(top_k_probs)
+        pos_found = {t: top_map[t] for t in pos_tokens if t in top_map}
+        neg_found = {t: top_map[t] for t in neg_tokens if t in top_map}
+        used_k = int(top_k_probs)
+        if (not pos_found or not neg_found) and fallback_top_k > top_k_probs:
+            top_map, gen = _query(fallback_top_k)
+            pos_found = {t: top_map[t] for t in pos_tokens if t in top_map}
+            neg_found = {t: top_map[t] for t in neg_tokens if t in top_map}
+            used_k = int(fallback_top_k)
+
+        coverage_complete = bool(pos_found and neg_found)
+        if not coverage_complete:
+            return {
+                "generated": gen,
+                "scoring_rule": scoring_rule,
+                "n_probs_queried": used_k,
+                "pos_tokens_found": sorted(pos_found.keys()),
+                "neg_tokens_found": sorted(neg_found.keys()),
+                "coverage_complete": False,
+                "status": "UNRESOLVED_MISSING_LOGIT",
+                "choice": "UNRESOLVED",
+                "lp_pos": None,
+                "lp_neg": None,
+                "margin": None,
+                "margin_logsumexp": None,
+                "margin_max": None,
+                "correct_pos": None,
+            }
+
+        lp_pos_lse = _logsumexp(list(pos_found.values()))
+        lp_neg_lse = _logsumexp(list(neg_found.values()))
+        lp_pos_max = max(pos_found.values())
+        lp_neg_max = max(neg_found.values())
+
+        if scoring_rule == "max":
+            lp_pos, lp_neg = lp_pos_max, lp_neg_max
+        else:
+            lp_pos, lp_neg = lp_pos_lse, lp_neg_lse
+
+        diff = lp_pos - lp_neg
+        if abs(diff) <= 1e-9:
+            status, choice, correct_pos = "TIE", "TIE", None
+        elif diff > 0.0:
+            status, choice, correct_pos = "RESOLVED", "A", True
+        else:
+            status, choice, correct_pos = "RESOLVED", "B", False
+
         return {
             "generated": gen,
-            "lp_pos": round(lp_pos, 5),
-            "lp_neg": round(lp_neg, 5),
-            "margin": round(lp_pos - lp_neg, 5),
-            "correct_pos": bool(lp_pos > lp_neg),
+            "scoring_rule": scoring_rule,
+            "n_probs_queried": used_k,
+            "pos_tokens_found": sorted(pos_found.keys()),
+            "neg_tokens_found": sorted(neg_found.keys()),
+            "coverage_complete": True,
+            "status": status,
+            "choice": choice,
+            "lp_pos": round(lp_pos, 6),
+            "lp_neg": round(lp_neg, 6),
+            "margin": round(diff, 6),
+            "margin_logsumexp": round(lp_pos_lse - lp_neg_lse, 6),
+            "margin_max": round(lp_pos_max - lp_neg_max, 6),
+            "correct_pos": correct_pos,
         }
