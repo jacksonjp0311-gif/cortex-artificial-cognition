@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "31.0.0",
-                    "edition": "v31.0 Operator Remainder & SelfForge: 7.61B Exact Telescoping Remainder (r=0.9963, RMSNorm+Attn=54.4%, SiLU last 12.7%), Execution-Verified CORTEX-SelfForge (6x Held-Out vs Std, 10.7x KL drop), Odd/Even Curvature & Hardened v2 Blind Crucible",
+                    "version": "32.0.0",
+                    "edition": "v32.0 4-Arch Curvature Law & 2nd-Order Predictor: 4/4 Family Remainder Closure PASS (Qwen/SmolLM2/OLMo-2 Post-Norm/Mamba r=1.0000, 0/13 Bias Flips) + 7.61B Matrix-Free H_vv Curvature Predictor & Saturation Damping",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1583,6 +1583,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v31/trackA": DATA_DIR / "v31_trackA_operator_remainder_7b.json",
             "/api/v31/trackB": DATA_DIR / "v31_trackB_selfforge_continual.json",
             "/api/v31/trackC": DATA_DIR / "v31_trackC_calibrated_centered_gate.json",
+            "/api/v32/trackA": DATA_DIR / "v32_trackA_crossarch_curvature.json",
+            "/api/v32/trackB": DATA_DIR / "v32_trackB_second_order_predictor_7b.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1602,7 +1604,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "31.0.0",
+                        "version": "32.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1679,6 +1681,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v31_trackA": _load_opt("v31_trackA_operator_remainder_7b.json"),
                     "v31_trackB": _load_opt("v31_trackB_selfforge_continual.json"),
                     "v31_trackC": _load_opt("v31_trackC_calibrated_centered_gate.json"),
+                    "v32_trackA": _load_opt("v32_trackA_crossarch_curvature.json"),
+                    "v32_trackB": _load_opt("v32_trackB_second_order_predictor_7b.json"),
                     "minted_cvecs": cvecs,
                 }
             )
@@ -1911,6 +1915,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/studio/architect/propose",
             "/api/frontiers/sleep_bound",
             "/api/frontiers/forge_cvec",
+            "/api/frontiers/odd_even_audit",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -2025,6 +2030,28 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 )
             except Exception as exc:
                 self._send_json({"error": f"Weight-Mixer error: {exc}"}, status=500)
+            return
+
+        if path == "/api/frontiers/odd_even_audit":
+            try:
+                from cortex_lab.causal_audit import decompose_odd_even_response, fit_frozen_output_bias_control
+                m0 = [float(x) for x in req.get("m0", [])]
+                mp = [float(x) for x in req.get("m_pos", [])]
+                mn = [float(x) for x in req.get("m_neg", [])]
+                jv = [float(x) for x in req.get("j_v", [])]
+                if not m0 or len({len(m0), len(mp), len(mn), len(jv)}) != 1:
+                    self._send_json({"error": "m0, m_pos, m_neg, j_v must be non-empty equal-length numeric arrays"}, status=400)
+                    return
+                oe = decompose_odd_even_response(m0, mp, mn, jv)
+                cal_n = max(1, min(int(req.get("cal_n", max(1, len(m0) // 3))), len(m0) - 1)) if len(m0) >= 2 else 0
+                bias_ctrl = (
+                    fit_frozen_output_bias_control(m0[:cal_n], mp[:cal_n], m0[cal_n:], mp[cal_n:])
+                    if cal_n > 0
+                    else None
+                )
+                self._send_json({"status": "ok", "odd_even": oe, "frozen_output_bias_control": bias_ctrl})
+            except Exception as exc:
+                self._send_json({"error": f"odd_even_audit failed: {exc}"}, status=500)
             return
 
         if path == "/api/frontiers/sleep_bound":

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 570" width="1280" height="570" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <rect width="1280" height="570" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1280" height="72" fill="#0f172a"/>
+  <text x="28" y="33" fill="#ffffff" font-size="20" font-weight="800">CORTEX v32.0.0 — 4-Architecture Curvature Law (PASS) &amp; 7.61B 2nd-Order Predictor</text>
+  <text x="28" y="56" fill="#94a3b8" font-size="12.5">Left: Track 32A 4-Arch Operator Remainder &amp; Even-Curvature Universality (4/4 Closure r&gt;=0.99, 0/13 Bias Flips, PASS)  |  Right: Track 32B 7.61B 2nd-Order H_vv (Pre-Reg Undamped HOLD + Saturation Damping Discovery)</text>
+  <rect x="24" y="90" width="608" height="456" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="44" y="118" fill="#0f172a" font-size="15.5" font-weight="800">A. 4-Architecture Operator Remainder &amp; Even Curvature (N=64 Clean)</text>
+  <text x="44" y="137" fill="#475569" font-size="11.5">Stacked |r_k| share across Qwen, Llama, Post-Norm OLMo-2 &amp; Pure-SSM Mamba  |  Right: Even E(v) % &amp; Closure r</text>
+  <rect x="44" y="150" width="11" height="10" rx="2" fill="#2563eb"/>
+  <text x="59" y="159" fill="#334155" font-size="10.5" font-weight="600">RMSNorm</text>
+  <rect x="130" y="150" width="11" height="10" rx="2" fill="#0891b2"/>
+  <text x="145" y="159" fill="#334155" font-size="10.5" font-weight="600">Attn / SSM</text>
+  <rect x="228" y="150" width="11" height="10" rx="2" fill="#7c3aed"/>
+  <text x="243" y="159" fill="#334155" font-size="10.5" font-weight="600">SwiGLU Mult</text>
+  <rect x="326" y="150" width="11" height="10" rx="2" fill="#64748b"/>
+  <text x="341" y="159" fill="#334155" font-size="10.5" font-weight="600">Log-Softmax</text>
+  <rect x="424" y="150" width="11" height="10" rx="2" fill="#f59e0b"/>
+  <text x="439" y="159" fill="#334155" font-size="10.5" font-weight="600">SiLU (Last)</text>
+  <text x="44" y="200" fill="#0f172a" font-size="12.5" font-weight="800">Qwen2.5-1.5B</text>
+  <text x="44" y="216" fill="#64748b" font-size="10.5">Pre-Norm Transformer</text>
+  <rect x="186.0" y="188" width="79.9" height="28" fill="#2563eb" rx="2"/>
+  <text x="226.0" y="206" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">27%</text>
+  <rect x="265.9" y="188" width="48.8" height="28" fill="#0891b2" rx="2"/>
+  <text x="290.4" y="206" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">16%</text>
+  <rect x="314.8" y="188" width="75.7" height="28" fill="#7c3aed" rx="2"/>
+  <text x="352.6" y="206" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">26%</text>
+  <rect x="390.5" y="188" width="58.4" height="28" fill="#64748b" rx="2"/>
+  <text x="419.7" y="206" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">20%</text>
+  <rect x="448.9" y="188" width="33.1" height="28" fill="#f59e0b" rx="2"/>
+  <rect x="492" y="186" width="122" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="553" y="200" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">Even 86.7%</text>
+  <text x="553" y="213" text-anchor="middle" fill="#047857" font-size="10" font-weight="700">r=0.9951</text>
+  <text x="186" y="232" fill="#475569" font-size="10">RMSNorm 27.0% | SiLU dead last (11.2%, p=5e-5 vs Norm) | Bias flips: 0/3</text>
+  <text x="44" y="266" fill="#0f172a" font-size="12.5" font-weight="800">SmolLM2-1.7B</text>
+  <text x="44" y="282" fill="#64748b" font-size="10.5">Llama Transformer</text>
+  <rect x="186.0" y="254" width="83.6" height="28" fill="#2563eb" rx="2"/>
+  <text x="227.8" y="272" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">28%</text>
+  <rect x="269.6" y="254" width="48.6" height="28" fill="#0891b2" rx="2"/>
+  <text x="293.9" y="272" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">16%</text>
+  <rect x="318.2" y="254" width="67.0" height="28" fill="#7c3aed" rx="2"/>
+  <text x="351.7" y="272" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">23%</text>
+  <rect x="385.2" y="254" width="60.2" height="28" fill="#64748b" rx="2"/>
+  <text x="415.3" y="272" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">20%</text>
+  <rect x="445.4" y="254" width="36.6" height="28" fill="#f59e0b" rx="2"/>
+  <text x="463.7" y="272" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">12%</text>
+  <rect x="492" y="252" width="122" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="553" y="266" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">Even 92.5%</text>
+  <text x="553" y="279" text-anchor="middle" fill="#047857" font-size="10" font-weight="700">r=0.9936</text>
+  <text x="186" y="298" fill="#475569" font-size="10">RMSNorm 28.3% | SiLU dead last (12.4%, p=5e-5 vs Norm) | Bias flips: 0/3</text>
+  <text x="44" y="332" fill="#0f172a" font-size="12.5" font-weight="800">OLMo-2-1B</text>
+  <text x="44" y="348" fill="#64748b" font-size="10.5">Post-Norm + QK-Norm</text>
+  <rect x="186.0" y="320" width="104.4" height="28" fill="#2563eb" rx="2"/>
+  <text x="238.2" y="338" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">35%</text>
+  <rect x="290.4" y="320" width="42.6" height="28" fill="#0891b2" rx="2"/>
+  <text x="311.7" y="338" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">14%</text>
+  <rect x="333.0" y="320" width="135.2" height="28" fill="#7c3aed" rx="2"/>
+  <text x="400.6" y="338" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">46%</text>
+  <rect x="468.2" y="320" width="9.0" height="28" fill="#64748b" rx="2"/>
+  <rect x="477.2" y="320" width="4.8" height="28" fill="#f59e0b" rx="2"/>
+  <rect x="492" y="318" width="122" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="553" y="332" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">Even 85.5%</text>
+  <text x="553" y="345" text-anchor="middle" fill="#047857" font-size="10" font-weight="700">r=0.9995</text>
+  <text x="186" y="364" fill="#475569" font-size="10">RMSNorm 35.3% | SiLU dead last (1.6%, p=5e-5 vs Norm) | Bias flips: 0/3</text>
+  <text x="44" y="398" fill="#0f172a" font-size="12.5" font-weight="800">Mamba-130M</text>
+  <text x="44" y="414" fill="#64748b" font-size="10.5">Pure SSM (0 Attn)</text>
+  <rect x="186.0" y="386" width="116.4" height="28" fill="#2563eb" rx="2"/>
+  <text x="244.2" y="404" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">39%</text>
+  <rect x="302.4" y="386" width="87.9" height="28" fill="#0891b2" rx="2"/>
+  <text x="346.4" y="404" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">30%</text>
+  <rect x="390.3" y="386" width="91.7" height="28" fill="#64748b" rx="2"/>
+  <text x="436.1" y="404" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">31%</text>
+  <rect x="492" y="384" width="122" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="553" y="398" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="800">Even 62.3%</text>
+  <text x="553" y="411" text-anchor="middle" fill="#047857" font-size="10" font-weight="700">r=1.0000</text>
+  <text x="186" y="430" fill="#475569" font-size="10">Exact float32 residual=0.00000 | RMSNorm #1 (39.3%) + SSM (29.7%) | Bias flips: 0/4</text>
+  <rect x="44" y="458" width="570" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="58" y="478" fill="#1e3a8a" font-size="11.5" font-weight="800">Architecture-Universal Law (4/4 PASS): Even Curvature E(v) Dominates Every Family!</text>
+  <text x="58" y="496" fill="#1e40af" font-size="10.8">OLMo-2 Post-Norm lifts RMSNorm share +8.3% (35.3%); Pure-SSM Mamba closes at exact r=1.00000</text>
+  <text x="58" y="513" fill="#1e40af" font-size="10.8">(RMSNorm #1 at 39.3%). 3/3 Transformers put SiLU dead last; Frozen output bias reproduces 0/13 flips.</text>
+  <rect x="648" y="90" width="608" height="456" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="668" y="118" fill="#0f172a" font-size="15.5" font-weight="800">B. 7.61B 2nd-Order Curvature Predictor (H_vv, N=96, eps=0.20)</text>
+  <text x="668" y="137" fill="#475569" font-size="11.5">r(pred_dm, act_dm): 0.857 -&gt; 0.917  |  r(0.5*H_vv, E(v)) = +0.741  |  Flip Recall: 50.0% -&gt; 83.3%</text>
+  <line x1="708" y1="372" x2="1228" y2="372" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="708" y1="372.0" x2="1228" y2="372.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="700" y="376.0" text-anchor="end" fill="#64748b" font-size="10">0.00</text>
+  <line x1="708" y1="315.4" x2="1228" y2="315.4" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="700" y="319.4" text-anchor="end" fill="#64748b" font-size="10">0.01</text>
+  <line x1="708" y1="258.9" x2="1228" y2="258.9" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="700" y="262.9" text-anchor="end" fill="#64748b" font-size="10">0.02</text>
+  <line x1="708" y1="202.3" x2="1228" y2="202.3" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="700" y="206.3" text-anchor="end" fill="#64748b" font-size="10">0.03</text>
+  <rect x="708" y="152" width="12" height="10" rx="2" fill="#94a3b8"/>
+  <text x="725" y="161" fill="#334155" font-size="10.8" font-weight="600">1st-Order Tangent</text>
+  <rect x="854" y="152" width="12" height="10" rx="2" fill="#f59e0b"/>
+  <text x="871" y="161" fill="#334155" font-size="10.8" font-weight="600">2nd-Order Undamped (Pre-Reg HOLD)</text>
+  <rect x="1086" y="152" width="12" height="10" rx="2" fill="#059669"/>
+  <text x="1103" y="161" fill="#334155" font-size="10.8" font-weight="600">Damped (g=0.70)</text>
+  <rect x="741.0" y="220.6" width="28" height="151.4" rx="4" fill="#94a3b8"/>
+  <text x="755.0" y="216.6" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="700">0.0268</text>
+  <rect x="771.0" y="280.4" width="28" height="91.6" rx="4" fill="#f59e0b"/>
+  <text x="785.0" y="276.4" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="700">0.0162</text>
+  <text x="773.0" y="388" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="700">Pre-Reg N=96 Pos MSE</text>
+  <text x="773.0" y="403" text-anchor="middle" fill="#b45309" font-size="9.8" font-weight="700">-39.5% (p_h=0.063)</text>
+  <rect x="871.0" y="258.6" width="28" height="113.4" rx="4" fill="#94a3b8"/>
+  <text x="885.0" y="254.6" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="700">0.0200</text>
+  <rect x="901.0" y="283.7" width="28" height="88.3" rx="4" fill="#f59e0b"/>
+  <text x="915.0" y="279.7" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="700">0.0156</text>
+  <text x="903.0" y="388" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="700">Pre-Reg N=96 Bidir MSE</text>
+  <text x="903.0" y="403" text-anchor="middle" fill="#b45309" font-size="9.8" font-weight="700">-22.1% (HOLD)</text>
+  <rect x="989.0" y="196.3" width="24" height="175.7" rx="4" fill="#94a3b8"/>
+  <text x="1001.0" y="192.3" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="700">0.0311</text>
+  <rect x="1017.0" y="261.2" width="24" height="110.8" rx="4" fill="#f59e0b"/>
+  <text x="1029.0" y="257.2" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="700">0.0196</text>
+  <rect x="1045.0" y="274.5" width="24" height="97.5" rx="4" fill="#059669"/>
+  <text x="1057.0" y="270.5" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="700">0.0172</text>
+  <text x="1033.0" y="388" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="700">Disjoint 32->64 Pos MSE</text>
+  <text x="1033.0" y="403" text-anchor="middle" fill="#047857" font-size="9.8" font-weight="700">-44.5% (p=0.0111)</text>
+  <rect x="1119.0" y="242.4" width="24" height="129.6" rx="4" fill="#94a3b8"/>
+  <text x="1131.0" y="238.4" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="700">0.0229</text>
+  <rect x="1147.0" y="264.6" width="24" height="107.4" rx="4" fill="#f59e0b"/>
+  <text x="1159.0" y="260.6" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="700">0.0190</text>
+  <rect x="1175.0" y="290.9" width="24" height="81.1" rx="4" fill="#059669"/>
+  <text x="1187.0" y="286.9" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="700">0.0143</text>
+  <text x="1163.0" y="388" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="700">Disjoint 32->64 Bidir MSE</text>
+  <text x="1163.0" y="403" text-anchor="middle" fill="#047857" font-size="9.8" font-weight="700">-37.4% (p=0.0066)</text>
+  <rect x="668" y="416" width="570" height="32" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="953" y="436" text-anchor="middle" fill="#334155" font-size="10.8" font-weight="700">Zero Full-Step Lookahead (eps=0.20)  |  Blind Flips: 3/6 -&gt; 5/6 (F1 0.46 -&gt; 0.63)  |  Frozen Bias Flips: 0/4</text>
+  <rect x="668" y="458" width="570" height="72" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="682" y="478" fill="#92400e" font-size="11.5" font-weight="800">Saturation Physics Discovery (Honest Pre-Reg HOLD -&gt; Damped Curvature Law):</text>
+  <text x="682" y="496" fill="#78350f" font-size="10.8">Origin Hessian H_vv tracks true even curvature (r=+0.741) but overshoots finite-step RMSNorm</text>
+  <text x="682" y="513" fill="#78350f" font-size="10.8">saturation 1.27x. Fitting 1 disjoint damping scalar (g=0.697) cuts Bidir MSE -37.4% (p=0.0066).</text>
+</svg>

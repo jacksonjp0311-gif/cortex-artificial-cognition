@@ -117,8 +117,10 @@ def verify_python_solution(
 @dataclass
 class SelfForgeConfig:
     edit_layers: tuple[int, ...] = (14, 16, 18)
-    target_mode: str = "coupled"  # "coupled" (attn.o_proj + mlp.down_proj) | "mlp_only"
+    target_mode: str = "mlp_only"  # "mlp_only" (v31 winner!) | "coupled" | "head_sparse_coupled"
     use_cortex_geometry: bool = True
+    use_fp32_master_delta: bool = True
+    allowed_head_indices: dict[int, list[int]] | None = None
     k_general_shield: int = 48
     k_skill_rank: int = 24
     k_in_cap: int = 320
@@ -138,14 +140,14 @@ class SelfForgeConfig:
 def resolve_selfforge_targets(
     model: nn.Module,
     layers: tuple[int, ...],
-    mode: str = "coupled",
+    mode: str = "mlp_only",
 ) -> dict[str, nn.Linear]:
-    """Resolve trainable linear modules (`o_proj` + `down_proj` when `coupled`, or `down_proj` only)."""
+    """Resolve trainable linear modules (`mlp_only`, `coupled`, or `head_sparse_coupled`)."""
     out: dict[str, nn.Linear] = {}
     if hasattr(model, "model") and hasattr(model.model, "layers"):
         for li in layers:
             layer = model.model.layers[li]
-            if mode == "coupled" and hasattr(layer, "self_attn") and hasattr(layer.self_attn, "o_proj"):
+            if mode in ("coupled", "head_sparse_coupled") and hasattr(layer, "self_attn") and hasattr(layer.self_attn, "o_proj"):
                 out[f"L{li}.attn.o_proj"] = layer.self_attn.o_proj
             out[f"L{li}.mlp.down_proj"] = layer.mlp.down_proj
         return out
@@ -208,11 +210,38 @@ class CortexSelfForgeEngine:
         self.w_initial: dict[str, torch.Tensor] = {
             name: mod.weight.detach().float().cpu().clone() for name, mod in self.targets.items()
         }
+        self.dW_master_fp32: dict[str, torch.Tensor] = {
+            name: torch.zeros_like(w0) for name, w0 in self.w_initial.items()
+        }
+        self.head_col_masks: dict[str, torch.Tensor] = self._build_head_masks()
         self.skill_cov_out: dict[str, list[torch.Tensor]] = {name: [] for name in self.targets}
         self.anchor_bank: list[tuple[str, str]] = []
         self.round_log: list[dict[str, Any]] = []
         self.sleep_log: list[dict[str, Any]] = []
         self._setB_texts: list[str] = []
+
+    def _build_head_masks(self) -> dict[str, torch.Tensor]:
+        masks: dict[str, torch.Tensor] = {}
+        if self.cfg.target_mode != "head_sparse_coupled" or not self.cfg.allowed_head_indices:
+            return masks
+        n_heads = int(getattr(getattr(self.model, "config", None), "num_attention_heads", 0) or 0)
+        if n_heads <= 0:
+            return masks
+        for name, mod in self.targets.items():
+            if not name.endswith(".attn.o_proj"):
+                continue
+            li = int(name.split(".")[0][1:])
+            heads = self.cfg.allowed_head_indices.get(li)
+            if not heads:
+                continue
+            d_in = int(mod.weight.shape[1])
+            head_dim = d_in // n_heads
+            m = torch.zeros(d_in, dtype=torch.float32)
+            for h in heads:
+                if 0 <= int(h) < n_heads:
+                    m[int(h) * head_dim : (int(h) + 1) * head_dim] = 1.0
+            masks[name] = m.unsqueeze(0)  # [1, d_in] broadcasts over [d_out, d_in]
+        return masks
 
     def _capture_act_grad(self, texts: list[str]) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]:
         acts: dict[str, list[torch.Tensor]] = {k: [] for k in self.targets}
@@ -324,8 +353,14 @@ class CortexSelfForgeEngine:
         if self.cfg.use_cortex_geometry:
             Qi_gpu = {k: self.Q_in[k].to(self.device, dtype=torch.float32) for k in self.targets}
             Qo_gpu = {k: self.Q_out[k].to(self.device, dtype=torch.float32) for k in self.targets}
+            Qgi_gpu = {k: self.Q_gen_in[k].to(self.device, dtype=torch.float32) for k in self.targets}
+            Qgo_gpu = {k: self.Q_gen_out[k].to(self.device, dtype=torch.float32) for k in self.targets}
         else:
-            Qi_gpu, Qo_gpu = {}, {}
+            Qi_gpu, Qo_gpu, Qgi_gpu, Qgo_gpu = {}, {}, {}, {}
+        w0_gpu = {k: self.w_initial[k].to(self.device, dtype=torch.float32) for k in self.targets}
+        dw_master_start = {k: self.dW_master_fp32[k].to(self.device, dtype=torch.float32) for k in self.targets}
+        dw_candidate_gpu: dict[str, torch.Tensor] = {k: dw_master_start[k].clone() for k in self.targets}
+        masks_gpu = {k: m.to(self.device) for k, m in self.head_col_masks.items()}
 
         opt = torch.optim.Adam(params, lr=self.cfg.lr)
 
@@ -350,16 +385,27 @@ class CortexSelfForgeEngine:
                         for k, mod in self.targets.items():
                             if mod.weight.grad is not None:
                                 g_p = bilateral_project_grad(mod.weight.grad.float(), Qi_gpu[k], Qo_gpu[k])
+                                if k in masks_gpu:
+                                    g_p = g_p * masks_gpu[k]
                                 mod.weight.grad.copy_(g_p.to(mod.weight.dtype))
                 opt.step()
 
-                # Post-Step Bilateral Subspace Retraction (eliminates Adam Hadamard leak on BOTH o_proj & down_proj!)
+                # Post-Step Float32 Master Delta Retraction (eliminates BOTH Adam leak & bf16 cumulative drift!)
                 if self.cfg.use_cortex_geometry:
                     with torch.no_grad():
                         for k, mod in self.targets.items():
-                            dw = mod.weight.detach().float() - w_snap[k]
-                            dw_p = bilateral_project_grad(dw, Qi_gpu[k], Qo_gpu[k])
-                            mod.weight.copy_((w_snap[k] + dw_p).to(mod.weight.dtype))
+                            dw_step = mod.weight.detach().float() - w_snap[k]
+                            dw_step_p = bilateral_project_grad(dw_step, Qi_gpu[k], Qo_gpu[k])
+                            if k in masks_gpu:
+                                dw_step_p = dw_step_p * masks_gpu[k]
+                            if self.cfg.use_fp32_master_delta:
+                                cand = bilateral_project_grad(dw_master_start[k] + dw_step_p, Qgi_gpu[k], Qgo_gpu[k])
+                                if k in masks_gpu:
+                                    cand = cand * masks_gpu[k]
+                                dw_candidate_gpu[k] = cand
+                                mod.weight.copy_((w0_gpu[k] + cand).to(mod.weight.dtype))
+                            else:
+                                mod.weight.copy_((w_snap[k] + dw_step_p).to(mod.weight.dtype))
 
         if self.cfg.use_cortex_geometry:
             gate_rec = self.gate.evaluate_and_commit(self.model, _apply_step, self._eval_setB_loss, label=task_id)
@@ -374,8 +420,11 @@ class CortexSelfForgeEngine:
                 "delta_loss": round(l_after - l_before, 5),
             }
 
-        # Strict rollback replay isolation: ONLY commit to anchor_bank & Q_in/Q_out if gate accepted!
+        # Strict rollback replay isolation: ONLY commit master delta, anchor_bank & Q_in/Q_out if gate accepted!
         if gate_rec["accepted"]:
+            if self.cfg.use_cortex_geometry and self.cfg.use_fp32_master_delta:
+                for k in self.targets:
+                    self.dW_master_fp32[k] = dw_candidate_gpu[k].detach().float().cpu()
             self.anchor_bank.append((prompt, passed_code))
             if self.cfg.use_cortex_geometry:
                 acts, grads = self._capture_act_grad([prompt + passed_code])
@@ -445,6 +494,10 @@ class CortexSelfForgeEngine:
         Qgi_gpu = {k: self.Q_gen_in[k].to(self.device, dtype=torch.float32) for k in self.targets}
         Qgo_gpu = {k: self.Q_gen_out[k].to(self.device, dtype=torch.float32) for k in self.targets}
         w_snap = {k: mod.weight.detach().float().clone() for k, mod in self.targets.items()}
+        w0_gpu = {k: self.w_initial[k].to(self.device, dtype=torch.float32) for k in self.targets}
+        dw_master_start = {k: self.dW_master_fp32[k].to(self.device, dtype=torch.float32) for k in self.targets}
+        dw_sleep_cand: dict[str, torch.Tensor] = {k: dw_master_start[k].clone() for k in self.targets}
+        masks_gpu = {k: m.to(self.device) for k, m in self.head_col_masks.items()}
         opt = torch.optim.Adam(params, lr=self.cfg.sleep_lr)
 
         def _do_sleep(_m=None):
@@ -459,15 +512,29 @@ class CortexSelfForgeEngine:
                         for k, mod in self.targets.items():
                             if mod.weight.grad is not None:
                                 g_p = bilateral_project_grad(mod.weight.grad.float(), Qgi_gpu[k], Qgo_gpu[k])
+                                if k in masks_gpu:
+                                    g_p = g_p * masks_gpu[k]
                                 mod.weight.grad.copy_(g_p.to(mod.weight.dtype))
                     opt.step()
                     with torch.no_grad():
                         for k, mod in self.targets.items():
                             dw = mod.weight.detach().float() - w_snap[k]
                             dw_p = bilateral_project_grad(dw, Qgi_gpu[k], Qgo_gpu[k])
-                            mod.weight.copy_((w_snap[k] + dw_p).to(mod.weight.dtype))
+                            if k in masks_gpu:
+                                dw_p = dw_p * masks_gpu[k]
+                            if self.cfg.use_fp32_master_delta:
+                                cand = bilateral_project_grad(dw_master_start[k] + dw_p, Qgi_gpu[k], Qgo_gpu[k])
+                                if k in masks_gpu:
+                                    cand = cand * masks_gpu[k]
+                                dw_sleep_cand[k] = cand
+                                mod.weight.copy_((w0_gpu[k] + cand).to(mod.weight.dtype))
+                            else:
+                                mod.weight.copy_((w_snap[k] + dw_p).to(mod.weight.dtype))
 
         gate_rec = self.gate.evaluate_and_commit(self.model, _do_sleep, self._eval_setB_loss, label=f"sleep_{len(self.sleep_log)+1}")
+        if gate_rec["accepted"] and self.cfg.use_fp32_master_delta:
+            for k in self.targets:
+                self.dW_master_fp32[k] = dw_sleep_cand[k].detach().float().cpu()
         info = {
             "cycle": len(self.sleep_log) + 1,
             "n_anchors_rehearsed": len(self.anchor_bank),

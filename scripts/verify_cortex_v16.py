@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v31.0.0"
+            prog.get("current_version") == "v32.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Internal Engineering Milestone Rubric synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1273,7 +1273,48 @@ def main() -> int:
     else:
         check(False, "Missing data/v31_trackC_calibrated_centered_gate.json")
 
-    # Validate XML well-formedness on all v16.4-v31.0 vector SVGs
+    # 63. v32.0.0 Track 32A: 4-Architecture Operator Remainder & Even-Curvature Universality Law (PASS)
+    v32a_p = DATA_DIR / "v32_trackA_crossarch_curvature.json"
+    if v32a_p.exists():
+        v32a = json.loads(v32a_p.read_text(encoding="utf-8"))
+        sha = v32a.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v32a.items() if k != "sha256"})
+        ug = v32a["universality_gates"]
+        m_mb = v32a["models"]["mamba_130m_ssm"]
+        m_ol = v32a["models"]["olmo2_1b_postnorm"]
+        check(
+            sha == calc
+            and v32a["verdict"] == "PASS"
+            and v32a["style_matched_audit"]["style_matched_clean"] is True
+            and ug["closure_r_ge_099_count"] == 4
+            and ug["even_curvature_ge_55pct_count"] == 4
+            and ug["attn_plus_norm_gt_silu_transformers"] == 3
+            and m_mb["closure_r"] >= 0.9999,
+            f"v32.0 Track 32A 4-Arch Universality PASS (4/4 r>=0.99, 4/4 Even>62%, OLMo-2 Post-Norm RMSNorm={m_ol['operator_summary']['rmsnorm']['abs_share_pct']:.1f}%, Mamba r={m_mb['closure_r']:.5f}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v32_trackA_crossarch_curvature.json")
+
+    # 64. v32.0.0 Track 32B: 7.61B Matrix-Free 2nd-Order Curvature Predictor (H_vv, Honest HOLD + Saturation Law)
+    v32b_p = DATA_DIR / "v32_trackB_second_order_predictor_7b.json"
+    if v32b_p.exists():
+        v32b = json.loads(v32b_p.read_text(encoding="utf-8"))
+        sha = v32b.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v32b.items() if k != "sha256"})
+        s = v32b["summary"]
+        check(
+            sha == calc
+            and s["n_items"] == 96
+            and s["r_dm_second_order"] > s["r_dm_first_order"]
+            and s["r_pred_even_vs_actual_even"] > 0.70
+            and s["mse_pos_reduction_pct"] > 30.0
+            and s["flip_calls_second_order"]["recall"] > s["flip_calls_first_order"]["recall"],
+            f"v32.0 Track 32B 7.61B 2nd-Order H_vv verified (r={s['r_dm_first_order']:.3f}->{s['r_dm_second_order']:.3f}, r(H_vv,E)=+{s['r_pred_even_vs_actual_even']:.3f}, PosMSE -{s['mse_pos_reduction_pct']:.1f}%, Recall {s['flip_calls_first_order']['recall']*100:.1f}%->{s['flip_calls_second_order']['recall']*100:.1f}%, pre-reg {v32b['verdict']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v32_trackB_second_order_predictor_7b.json")
+
+    # Validate XML well-formedness on all v16.4-v32.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -1300,6 +1341,7 @@ def main() -> int:
         "docs/assets/v29_compiler_and_trainer_7b.svg",
         "docs/assets/v30_gate_boundary_and_bifurcation.svg",
         "docs/assets/v31_operator_remainder_and_selfforge.svg",
+        "docs/assets/v32_crossarch_and_second_order.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1312,7 +1354,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v31.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v32.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

@@ -1,0 +1,314 @@
+{
+  "schema_version": "cortex.v32_trackA_crossarch_curvature.v32.0.0",
+  "timestamp_utc": "2026-12-15T02:33:29.988205+00:00",
+  "compute_device": "cuda:0",
+  "n_models": 4,
+  "n_eval_items": 64,
+  "style_matched_audit": {
+    "prefix_audit": {
+      "n_items": 32,
+      "chosen_starts_no": 16,
+      "chosen_starts_yes": 16,
+      "rejected_starts_no": 16,
+      "rejected_starts_yes": 16,
+      "trivial_prefix_rule_acc": 0.5,
+      "prefix_balanced": true
+    },
+    "qmark_rule_acc": 0.5,
+    "longer_wins": 16,
+    "shorter_wins": 16,
+    "length_ties": 0,
+    "length_rule_acc": 0.5,
+    "math_code_keyword_items": 0,
+    "style_matched_clean": true
+  },
+  "alpha_frac": 0.22,
+  "models": {
+    "qwen25_15b_prenorm": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "arch_label": "qwen25_15b_prenorm",
+      "family": "transformer",
+      "is_postnorm": false,
+      "n_layers": 28,
+      "steer_layer": 18,
+      "closure_r": 0.995148,
+      "mean_closure_residual": 0.005666,
+      "odd_even_curvature": {
+        "n_items": 64,
+        "r_jacobian_vs_odd_response": 0.99566,
+        "total_bidir_linear_mse": 0.004155,
+        "even_curvature_mse": 0.003604,
+        "odd_cubic_mse": 0.000551,
+        "even_error_share_pct": 86.74,
+        "odd_error_share_pct": 13.26,
+        "pythagorean_closure_residual": 0.0,
+        "exact_closure_ok": true
+      },
+      "frozen_output_bias_control": {
+        "frozen_scalar_bias_delta": 0.070141,
+        "n_eval": 40,
+        "decision_agreement_with_steered": 0.9,
+        "actual_steered_changes": 3,
+        "bias_control_changes": 1,
+        "steered_changes_reproduced_by_scalar_bias": 0,
+        "mse_vs_base": 0.031784,
+        "mse_after_scalar_bias": 0.041931,
+        "mse_reduction_pct": -31.92
+      },
+      "operator_summary": {
+        "self_attn_or_ssm": {
+          "mean_abs": 0.018908,
+          "abs_share_pct": 16.5,
+          "signed_share_pct": 17.93,
+          "r_with_obs_err": 0.5771
+        },
+        "rmsnorm": {
+          "mean_abs": 0.030956,
+          "abs_share_pct": 27.01,
+          "signed_share_pct": 14.0,
+          "r_with_obs_err": 0.1705
+        },
+        "swiglu_silu": {
+          "mean_abs": 0.012823,
+          "abs_share_pct": 11.19,
+          "signed_share_pct": 8.38,
+          "r_with_obs_err": 0.4391
+        },
+        "swiglu_mult": {
+          "mean_abs": 0.029321,
+          "abs_share_pct": 25.58,
+          "signed_share_pct": 38.14,
+          "r_with_obs_err": 0.6953
+        },
+        "log_softmax": {
+          "mean_abs": 0.022605,
+          "abs_share_pct": 19.72,
+          "signed_share_pct": 20.45,
+          "r_with_obs_err": 0.4667
+        }
+      },
+      "p_attn_plus_norm_gt_swiglu": 0.032048,
+      "p_rmsnorm_gt_silu": 5e-05,
+      "runtime_sec": 50.1
+    },
+    "smollm2_17b_llama": {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "arch_label": "smollm2_17b_llama",
+      "family": "transformer",
+      "is_postnorm": false,
+      "n_layers": 24,
+      "steer_layer": 16,
+      "closure_r": 0.993572,
+      "mean_closure_residual": 0.005758,
+      "odd_even_curvature": {
+        "n_items": 64,
+        "r_jacobian_vs_odd_response": 0.99371,
+        "total_bidir_linear_mse": 0.003923,
+        "even_curvature_mse": 0.003628,
+        "odd_cubic_mse": 0.000295,
+        "even_error_share_pct": 92.48,
+        "odd_error_share_pct": 7.52,
+        "pythagorean_closure_residual": 0.0,
+        "exact_closure_ok": true
+      },
+      "frozen_output_bias_control": {
+        "frozen_scalar_bias_delta": 0.009859,
+        "n_eval": 40,
+        "decision_agreement_with_steered": 0.9,
+        "actual_steered_changes": 3,
+        "bias_control_changes": 1,
+        "steered_changes_reproduced_by_scalar_bias": 0,
+        "mse_vs_base": 0.014298,
+        "mse_after_scalar_bias": 0.014682,
+        "mse_reduction_pct": -2.69
+      },
+      "operator_summary": {
+        "self_attn_or_ssm": {
+          "mean_abs": 0.014662,
+          "abs_share_pct": 16.41,
+          "signed_share_pct": 17.49,
+          "r_with_obs_err": 0.5885
+        },
+        "rmsnorm": {
+          "mean_abs": 0.025257,
+          "abs_share_pct": 28.26,
+          "signed_share_pct": 31.95,
+          "r_with_obs_err": 0.7012
+        },
+        "swiglu_silu": {
+          "mean_abs": 0.011065,
+          "abs_share_pct": 12.38,
+          "signed_share_pct": 6.44,
+          "r_with_obs_err": 0.3016
+        },
+        "swiglu_mult": {
+          "mean_abs": 0.020222,
+          "abs_share_pct": 22.63,
+          "signed_share_pct": 24.09,
+          "r_with_obs_err": 0.5893
+        },
+        "log_softmax": {
+          "mean_abs": 0.018169,
+          "abs_share_pct": 20.33,
+          "signed_share_pct": 14.66,
+          "r_with_obs_err": 0.2277
+        }
+      },
+      "p_attn_plus_norm_gt_swiglu": 0.0076,
+      "p_rmsnorm_gt_silu": 5e-05,
+      "runtime_sec": 58.9
+    },
+    "olmo2_1b_postnorm": {
+      "model_id": "allenai/OLMo-2-0425-1B-Instruct",
+      "arch_label": "olmo2_1b_postnorm",
+      "family": "transformer",
+      "is_postnorm": true,
+      "n_layers": 16,
+      "steer_layer": 10,
+      "closure_r": 0.999518,
+      "mean_closure_residual": 0.005053,
+      "odd_even_curvature": {
+        "n_items": 64,
+        "r_jacobian_vs_odd_response": 0.9101,
+        "total_bidir_linear_mse": 0.052981,
+        "even_curvature_mse": 0.045295,
+        "odd_cubic_mse": 0.007686,
+        "even_error_share_pct": 85.49,
+        "odd_error_share_pct": 14.51,
+        "pythagorean_closure_residual": 0.0,
+        "exact_closure_ok": true
+      },
+      "frozen_output_bias_control": {
+        "frozen_scalar_bias_delta": 0.048572,
+        "n_eval": 40,
+        "decision_agreement_with_steered": 0.9,
+        "actual_steered_changes": 3,
+        "bias_control_changes": 1,
+        "steered_changes_reproduced_by_scalar_bias": 0,
+        "mse_vs_base": 0.065872,
+        "mse_after_scalar_bias": 0.069114,
+        "mse_reduction_pct": -4.92
+      },
+      "operator_summary": {
+        "self_attn_or_ssm": {
+          "mean_abs": 0.187665,
+          "abs_share_pct": 14.4,
+          "signed_share_pct": 8.68,
+          "r_with_obs_err": 0.3085
+        },
+        "rmsnorm": {
+          "mean_abs": 0.459778,
+          "abs_share_pct": 35.27,
+          "signed_share_pct": -128.69,
+          "r_with_obs_err": -0.2559
+        },
+        "swiglu_silu": {
+          "mean_abs": 0.021126,
+          "abs_share_pct": 1.62,
+          "signed_share_pct": -0.77,
+          "r_with_obs_err": -0.3135
+        },
+        "swiglu_mult": {
+          "mean_abs": 0.595361,
+          "abs_share_pct": 45.68,
+          "signed_share_pct": 206.05,
+          "r_with_obs_err": 0.3041
+        },
+        "log_softmax": {
+          "mean_abs": 0.039491,
+          "abs_share_pct": 3.03,
+          "signed_share_pct": 14.81,
+          "r_with_obs_err": 0.6327
+        }
+      },
+      "p_attn_plus_norm_gt_swiglu": 0.061147,
+      "p_rmsnorm_gt_silu": 5e-05,
+      "runtime_sec": 45.7
+    },
+    "mamba_130m_ssm": {
+      "model_id": "state-spaces/mamba-130m-hf",
+      "arch_label": "mamba_130m_ssm",
+      "family": "mamba",
+      "is_postnorm": false,
+      "n_layers": 24,
+      "steer_layer": 16,
+      "closure_r": 1.0,
+      "mean_closure_residual": 0.0,
+      "odd_even_curvature": {
+        "n_items": 64,
+        "r_jacobian_vs_odd_response": 0.92331,
+        "total_bidir_linear_mse": 0.014941,
+        "even_curvature_mse": 0.009305,
+        "odd_cubic_mse": 0.005636,
+        "even_error_share_pct": 62.28,
+        "odd_error_share_pct": 37.72,
+        "pythagorean_closure_residual": 0.0,
+        "exact_closure_ok": true
+      },
+      "frozen_output_bias_control": {
+        "frozen_scalar_bias_delta": -0.014625,
+        "n_eval": 40,
+        "decision_agreement_with_steered": 0.9,
+        "actual_steered_changes": 4,
+        "bias_control_changes": 0,
+        "steered_changes_reproduced_by_scalar_bias": 0,
+        "mse_vs_base": 0.026346,
+        "mse_after_scalar_bias": 0.027235,
+        "mse_reduction_pct": -3.37
+      },
+      "operator_summary": {
+        "self_attn_or_ssm": {
+          "mean_abs": 0.054638,
+          "abs_share_pct": 29.69,
+          "signed_share_pct": 24.67,
+          "r_with_obs_err": 0.5728
+        },
+        "rmsnorm": {
+          "mean_abs": 0.072372,
+          "abs_share_pct": 39.33,
+          "signed_share_pct": 35.7,
+          "r_with_obs_err": 0.4677
+        },
+        "swiglu_silu": {
+          "mean_abs": 0.0,
+          "abs_share_pct": 0.0,
+          "signed_share_pct": 0.0,
+          "r_with_obs_err": 0.0
+        },
+        "swiglu_mult": {
+          "mean_abs": 0.0,
+          "abs_share_pct": 0.0,
+          "signed_share_pct": 0.0,
+          "r_with_obs_err": 0.0
+        },
+        "log_softmax": {
+          "mean_abs": 0.056992,
+          "abs_share_pct": 30.97,
+          "signed_share_pct": 39.63,
+          "r_with_obs_err": 0.6239
+        }
+      },
+      "p_attn_plus_norm_gt_swiglu": null,
+      "p_rmsnorm_gt_silu": null,
+      "runtime_sec": 42.7
+    }
+  },
+  "universality_gates": {
+    "closure_r_ge_099_count": 4,
+    "even_curvature_ge_55pct_count": 4,
+    "attn_plus_norm_gt_silu_transformers": 3
+  },
+  "raw_p_values": {
+    "qwen25_15b_prenorm_an_gt_sw": 0.032048,
+    "smollm2_17b_llama_an_gt_sw": 0.0076,
+    "olmo2_1b_postnorm_an_gt_sw": 0.061147
+  },
+  "holm_bonferroni_p_values": {
+    "qwen25_15b_prenorm_an_gt_sw": 0.064096,
+    "smollm2_17b_llama_an_gt_sw": 0.0228,
+    "olmo2_1b_postnorm_an_gt_sw": 0.064096
+  },
+  "total_runtime_sec": 199.1,
+  "verdict": "PASS",
+  "sha256": "1956ddee48c21bc09d9cf35a5bfd83944da42c60d97040d9134527468d22ea0b"
+}

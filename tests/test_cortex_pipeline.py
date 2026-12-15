@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "31.0.0")
+        self.assertEqual(health["version"], "32.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         f2 = self._get_json("/api/v23/scale35b_causal_steering")
@@ -175,7 +175,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "31.0.0")
+        self.assertEqual(studio_st["version"], "32.0.0")
 
         fr_sum = self._get_json("/api/frontiers/summary")
         self.assertIn("progress", fr_sum)
@@ -214,6 +214,27 @@ class TestCortexLocalServer(unittest.TestCase):
         v31c = self._get_json("/api/v31/trackC")
         self.assertEqual(v31c["verdict"], "PASS")
         self.assertTrue(v31c["fire_rate_calibrated_in_5_to_55_pct"])
+        v32a = self._get_json("/api/v32/trackA")
+        self.assertEqual(v32a["verdict"], "PASS")
+        self.assertEqual(v32a["universality_gates"]["closure_r_ge_099_count"], 4)
+        v32b = self._get_json("/api/v32/trackB")
+        self.assertGreater(v32b["summary"]["r_dm_second_order"], v32b["summary"]["r_dm_first_order"])
+
+        req_oe = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/api/frontiers/odd_even_audit",
+            data=json.dumps({
+                "m0": [0.2, -0.3, 0.5, -0.1],
+                "m_pos": [0.7, 0.3, 0.9, 0.6],
+                "m_neg": [-0.1, -0.7, 0.3, -0.6],
+                "j_v": [0.4, 0.5, 0.3, 0.6],
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req_oe, timeout=10) as resp_oe:
+            oe_data = json.loads(resp_oe.read().decode("utf-8"))
+        self.assertEqual(oe_data["status"], "ok")
+        self.assertTrue(oe_data["odd_even"]["exact_closure_ok"])
 
         req_sb = urllib.request.Request(
             f"http://127.0.0.1:{self.port}/api/frontiers/sleep_bound",
@@ -1147,6 +1168,52 @@ class TestCortexStudioV16SDK(unittest.TestCase):
         ob = fit_frozen_output_bias_control([0.1, -0.2], [0.5, 0.2], [-0.1, 0.3, -0.5], [0.3, 0.7, -0.1])
         self.assertAlmostEqual(ob["frozen_scalar_bias_delta"], 0.4, places=5)
         self.assertEqual(ob["decision_agreement_with_steered"], 1.0)
+
+        # 11. v32.0 Second-Order Curvature Predictor + SelfForge v2 (fp32 Master Delta & Head-Sparse Mask!)
+        from cortex_lab.predictor import fit_damped_second_order_gamma, summarize_second_order_accuracy
+        syn_recs = []
+        for idx_i, (m0v, jvv, hv) in enumerate([(0.5, 0.4, -0.6), (-0.4, 0.5, -0.5), (0.2, -0.3, -0.4), (-0.1, 0.3, -0.8), (0.3, -0.4, -0.5), (-0.2, 0.4, -0.7)]):
+            pe = 0.5 * hv
+            ae = 0.7 * pe  # Simulated finite-step RMSNorm saturation damping gamma = 0.7
+            syn_recs.append({
+                "m0": m0v, "j_v": jvv, "h_vv": hv, "pred_even_curvature": pe,
+                "m1_pred_pos": m0v + jvv, "m1_pred_neg": m0v - jvv,
+                "m2_pred_pos": m0v + jvv + pe, "m2_pred_neg": m0v - jvv + pe,
+                "m_actual_pos": m0v + jvv + ae, "m_actual_neg": m0v - jvv + ae,
+            })
+        s2_sum = summarize_second_order_accuracy(syn_recs)
+        self.assertAlmostEqual(s2_sum["r_pred_even_vs_actual_even"], 1.0, places=4)
+        self.assertGreater(s2_sum["mse_bidir_reduction_pct"], 50.0)
+        dmp = fit_damped_second_order_gamma(syn_recs[:3], syn_recs[3:])
+        self.assertAlmostEqual(dmp["fitted_gamma"], 0.7, places=4)
+        self.assertGreater(dmp["mse_bidir_damped_reduction_pct"], 99.0)
+
+        # Verify SelfForge v2 head_sparse_coupled column mask leaves unchosen heads BIT-EXACTLY frozen!
+        class _ToyHeadLM(_ToyCoupledLM):
+            def __init__(self):
+                super().__init__(vocab=32, d=16)
+                self.config = type("Cfg", (), {"num_attention_heads": 4, "hidden_size": 16})()
+
+        hs_model = _ToyHeadLM()
+        w_o_before = hs_model.model.layers[0].self_attn.o_proj.weight.detach().clone()
+        hs_cfg = SelfForgeConfig(
+            edit_layers=(0,), target_mode="head_sparse_coupled", allowed_head_indices={0: [1]},
+            use_cortex_geometry=True, use_fp32_master_delta=True,
+            k_general_shield=2, k_skill_rank=2, k_in_cap=8, k_out_cap=8,
+            sleep_every=2, sleep_schema_rank=3, sleep_epochs=1, steps_per_round=3,
+            lr=1e-2, sleep_lr=5e-3, max_setB_delta_loss=2.0,
+        )
+        hs_eng = CortexSelfForgeEngine(hs_model, _ToyTok(), config=hs_cfg, device="cpu", job_name="unit_test_hs")
+        hs_eng.fit_general_shield(["setA alpha beta", "setA gamma delta"], ["setB omega psi", "setB theta sigma"])
+        hs_eng.train_verified_round("h1", "def f():", " return 1", failed_codes=[" return 0"])
+        w_o_after = hs_model.model.layers[0].self_attn.o_proj.weight.detach()
+        delta_o = (w_o_after - w_o_before).abs()
+        # Head 0 (cols 0..3), Head 2 (cols 8..11), Head 3 (cols 12..15) MUST be identically 0.0!
+        self.assertEqual(float(delta_o[:, 0:4].max().item()), 0.0)
+        self.assertEqual(float(delta_o[:, 8:16].max().item()), 0.0)
+        self.assertGreater(float(delta_o[:, 4:8].max().item()), 0.0)
+        hs_aud = hs_eng.audit_cumulative_stored_leak()
+        self.assertLess(hs_aud["max_out_leak"], 1e-5)
 
 
 if __name__ == "__main__":

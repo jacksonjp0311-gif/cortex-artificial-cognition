@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "31.0.0"
-description = "CORTEX v31.0.0 — Exact 7.61B Operator Remainder Audit (r=0.9963 closure: RMSNorm+Attn=54.4% signed error p_holm=0.00040, SiLU dead last 12.7%), Execution-Verified CORTEX-SelfForge (0 Human Labels: Frozen-Attn MLP Nullspace 45.8% Train / 25.0% Held-Out 6x Std SelfForge at 10.7x cleaner KL), Exact Odd/Even Curvature & Frozen Output-Bias Controls, Style-Matched AntiSyco-32, and Hardened v2 Blind Crucible Directional Scorer."
+version = "32.0.0"
+description = "CORTEX v32.0.0 — 4-Architecture Operator Remainder & Even-Curvature Universality Law PASS (Qwen2.5 Pre-Norm, SmolLM2 Llama, OLMo-2 Post-Norm+QK, Pure-SSM Mamba-130M r=1.00000; 4/4 Closure >=0.99, 4/4 Even E(v)>62%, 3/3 SiLU dead last, 0/13 bias flips), plus Matrix-Free 7.61B Second-Order Curvature Predictor (r=0.857->0.917, Flip Recall 50%->83.3%, Saturation Damping Law)."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

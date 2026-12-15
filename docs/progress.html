@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CORTEX — Map of Current AI Understanding (v31.0.0)</title>
+  <title>CORTEX — Map of Current AI Understanding (v32.0.0)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -83,12 +83,12 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>Map of Current AI Understanding <span class="mono" style="color:var(--accent)">(v31.0.0)</span></h1>
+        <h1>Map of Current AI Understanding <span class="mono" style="color:var(--accent)">(v32.0.0)</span></h1>
         <div class="sub">Living CORTEX research tracker · Click any layer to inspect SHA-256 verified findings &amp; unresolved seams.</div>
       </div>
       <div class="nav">
         <a href="./index.html">Open Letter</a>
-        <a href="./why-networks-forget.html">Paper (v31.0.0)</a>
+        <a href="./why-networks-forget.html">Paper (v32.0.0)</a>
         <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition">GitHub Repo</a>
       </div>
     </div>
@@ -116,8 +116,8 @@
   <script>
     const DATA = {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v31.0.0",
-  "updated_utc": "2026-12-15T01:32:00Z",
+  "current_version": "v32.0.0",
+  "updated_utc": "2026-12-15T02:45:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -314,6 +314,18 @@
         "dynamics": 88,
         "reasoning": 84
       }
+    },
+    {
+      "version": "v32.0",
+      "label": "v32",
+      "milestone": "4-Architecture Operator Remainder & Even-Curvature Universality Law PASS (Qwen2.5/SmolLM2/OLMo-2 Post-Norm/Mamba-130M r=1.0000, 0/13 Bias Flips) + 7.61B Matrix-Free 2nd-Order Curvature Predictor (r=0.857->0.917, Flip Recall 50%->83.3%, Saturation Damping g=0.697)",
+      "scores": {
+        "geom": 95,
+        "control": 97,
+        "circuits": 95,
+        "dynamics": 89,
+        "reasoning": 84
+      }
     }
   ],
   "layers": [
@@ -352,34 +364,34 @@
     {
       "id": "circuits",
       "name": "3. Circuits & Routing",
-      "prev": 93,
-      "pct": 94,
-      "status": "7.61B Remainder PASS (Attn+Norm 54.4%)",
+      "prev": 94,
+      "pct": 95,
+      "status": "4-Arch Curvature Law PASS + 2nd-Order H_vv",
       "tone": "success",
       "color": "#7c3aed",
       "receipts": [
-        "data/v31_trackA_operator_remainder_7b.json",
-        "data/v30_trackA_gate_boundary_jacobian.json",
-        "data/v29_trackA_compiler_and_trainer_7b.json"
+        "data/v32_trackA_crossarch_curvature.json",
+        "data/v32_trackB_second_order_predictor_7b.json",
+        "data/v31_trackA_operator_remainder_7b.json"
       ],
-      "holds": "v31 Track 31A closed the exact telescoping operator remainder identity live on Qwen2.5-7B (N=96, L20..L27 + Norm + Readout) at r=+0.9963 (mean residual 0.0089 logits in bf16, FULL PASS): RMSNorm spherical curvature (+27.4% signed, 26.1% abs) + Self-Attention routing (+27.0% signed, highest r=+0.5004) own 54.4% of nonlinear error (p_holm=0.00040 vs total SwiGLU), SwiGLU bilinear mult (ds*du, +24.9%) beats smooth SiLU curvature (12.7% abs, dead last, p_holm=0.00025 vs RMSNorm), directly explaining why Even curvature E(v) accounts for 79.77% of 7.61B bidirectional linear MSE (r(J_v,O(v))=0.98777, Pythagorean closure 0.0). Track 31B independently confirmed Attention fragility: freezing Attention while editing Bilateral-protected MLP down_proj outperformed coupled Attn+MLP on unseen held-out Python (25.0% vs 12.5%).",
-      "gaps": "Cross-architecture replication of operator remainder & Odd/Even curvature laws (Llama/OLMo/Mamba) and second-order curvature-aware intervention simulators."
+      "holds": "v32 Track 32A proved the Exact Operator Remainder & Even-Curvature Law across 4 independently trained architectures (N=64 clean style-matched panel, 4/4 FULL PASS): Qwen2.5-1.5B Pre-Norm (r=0.9952, Even 86.7%), SmolLM2-1.7B Llama (r=0.9936, Even 92.5%), OLMo-2-1B Post-Norm+QK (r=0.9995, Even 85.5%, RMSNorm jumps +8.3% to 35.3%), and Pure-SSM Mamba-130M (exact float32 r=1.00000 residual 0.0, Even 62.3%, RMSNorm #1 at 39.3%). 3/3 Transformers place SiLU dead last (p=5e-5 vs RMSNorm); frozen scalar output bias reproduces 0/13 flips. Track 32B deployed matrix-free 2nd-order H_vv on 7.61B (r: 0.857->0.917, r(0.5*H_vv, E)=+0.741, Flip Recall 50%->83.3%, Pos MSE -39.5%, honest pre-reg HOLD due to 1.27x RMSNorm finite-step saturation; 1 disjoint damping scalar g=0.697 cuts Bidir MSE -37.4%, p=0.0063).",
+      "gaps": "Head-sparse surgical attention editing vs frozen-attention MLP edits, and pre-registered damped 2nd-order predictors across 35B+ MoE checkpoints."
     },
     {
       "id": "dynamics",
       "name": "4. Training & Architecture Dynamics",
       "prev": 88,
-      "pct": 88,
-      "status": "N_crit=1.5B Law (r=+0.977) + Adam Leak Fix",
+      "pct": 89,
+      "status": "Post-Norm vs Pre-Norm Curvature + N_crit Law",
       "tone": "success",
       "color": "#d97706",
       "receipts": [
+        "data/v32_trackA_crossarch_curvature.json",
         "data/v27_trackC_polarity_scale_ladder.json",
-        "data/v29_trackA_compiler_and_trainer_7b.json",
-        "data/v26_trackC_pythia_pretrain_emergence.json"
+        "data/v29_trackA_compiler_and_trainer_7b.json"
       ],
-      "holds": "v27 Track 27C established the universal N_crit ~ 1.5B polarity phase-flip scaling law across 8 pretrained models & 5 families (r=+0.9768 for cos(Aff,Neg), r=+0.9031 for t_G->Code, 8/8 NC_OK). v29 Track 29A further isolated and solved the Adam Hadamard Preconditioning Nullspace Leak: elementwise 1/sqrt(v_t) scaling rotates orthogonalized gradients back into Q_out (7.15% stored leak on 7.61B), whereas Post-Step Bilateral Subspace Retraction eliminates the leak 22.3x down to 0.00321 (and <1e-5 in CI unit tests).",
-      "gaps": "Analytical first-principles PDE predicting N_crit ~ 1.5B from architecture width/depth and training token budget."
+      "holds": "v32 Track 32A quantified architectural curvature signatures across Pre-Norm, Post-Norm+QK, and Pure-SSM topologies: OLMo-2 Post-Norm shifts RMSNorm spherical remainder up +8.3% (35.3%) and collapses SiLU curvature to 1.6%, while Pure-SSM Mamba-130M reaches exact zero-residual closure (r=1.00000) with RMSNorm #1 (39.3%). Combines with the universal N_crit ~ 1.5B polarity phase-flip scaling law (8 models/5 families r=+0.977) and Post-Step Bilateral Subspace Retraction (22.3x Adam leak fix).",
+      "gaps": "Analytical first-principles PDE predicting N_crit ~ 1.5B and curvature damping gamma(alpha) from architecture width/depth."
     },
     {
       "id": "reasoning",

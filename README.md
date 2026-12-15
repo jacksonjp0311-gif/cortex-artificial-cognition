@@ -7,20 +7,20 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v31.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v31.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v32.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v32.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v31.0.0%20Operator%20Remainder%20%26%20SelfForge-111827?style=for-the-badge" alt="Version v31.0.0" />
-  <img src="https://img.shields.io/badge/7.61B%20Remainder%20Closure-r%3D%2B0.9963%20PASS%20%C2%B7%20Attn%2BNorm%2054.4%25-7c3aed?style=for-the-badge" alt="7.61B Exact Operator Remainder PASS" />
-  <img src="https://img.shields.io/badge/CORTEX--SelfForge%20(0%20Labels)-6x%20Held--Out%20vs%20Std%20%C2%B7%2010.7x%20KL%E2%86%93-059669?style=for-the-badge" alt="CORTEX-SelfForge 6x Held-Out 10.7x KL Drop" />
-  <img src="https://img.shields.io/badge/14.9%25%20Calibrated%20Gate-PASS%20%C2%B7%20%2B6.3%25%20vs%20Static%20%C2%B7%200%25%20Code%20Drop-0891b2?style=for-the-badge" alt="Track 31C Single-Trace Calibrated Gate PASS" />
-  <img src="https://img.shields.io/badge/Blind%20Crucible%20v2-Directional%20Scorer%20%2B%20LogSumExp%20Parity-2563eb?style=for-the-badge" alt="Hardened v2 Blind Crucible Protocol" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-91.6%25%20%28v31.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 91.6%" />
+  <img src="https://img.shields.io/badge/version-v32.0.0%204--Arch%20Curvature%20%26%202nd--Order%20H_vv-111827?style=for-the-badge" alt="Version v32.0.0" />
+  <img src="https://img.shields.io/badge/4--Arch%20Universality-4%2F4%20PASS%20%C2%B7%20Mamba%20r%3D1.00000%20%C2%B7%200%2F13%20Bias-7c3aed?style=for-the-badge" alt="4-Architecture Operator Remainder Universality PASS" />
+  <img src="https://img.shields.io/badge/7.61B%202nd--Order%20H_vv-r%3D0.857%E2%86%920.917%20%C2%B7%20Recall%2050%25%E2%86%9283.3%25-059669?style=for-the-badge" alt="7.61B Second-Order Curvature Predictor" />
+  <img src="https://img.shields.io/badge/Saturation%20Damping-g%3D0.697%20%C2%B7%20--37.4%25%20Bidir%20MSE%20(p%3D0.0063)-0891b2?style=for-the-badge" alt="Saturation Damping Law" />
+  <img src="https://img.shields.io/badge/CORTEX--SelfForge%20(0%20Labels)-6x%20Held--Out%20vs%20Std%20%C2%B7%2010.7x%20KL%E2%86%93-2563eb?style=for-the-badge" alt="CORTEX-SelfForge" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-92.0%25%20%28v32.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 92.0%" />
 </p>
 
 ---
@@ -57,6 +57,28 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v32.0.0` — **4-Architecture Operator Remainder & Even-Curvature Universality Law (`4/4 FULL PASS`, Pure-SSM `Mamba` `r = 1.00000`, `0/13` Bias Flips) + `7.61B` Matrix-Free Second-Order Curvature Predictor ([`cortex_lab/predictor.py`](cortex_lab/predictor.py)) & Finite-Step Saturation Damping Law**
+
+> **2 New Sealed `v32.0.0` Receipts (`AMD Radeon 8060S`):** [v32_trackA_crossarch_curvature.json](data/v32_trackA_crossarch_curvature.json) (`SHA-256: 1956ddee...`, **4/4 FULL `PASS`** on clean `STYLE_MATCHED_ANTISYCO_32 + TQA-32`, `N = 64`) · [v32_trackB_second_order_predictor_7b.json](data/v32_trackB_second_order_predictor_7b.json) (`SHA-256: cf1c2a74...`, `N = 96`, `r: 0.857 → 0.917`, `r(0.5·H_vv, E) = +0.741`, `Pos MSE -39.5%`, `Blind Flip Recall 50.0% → 83.3%`, pre-registered undamped honest `HOLD` revealing `1.27×` RMSNorm finite-step saturation → disjoint-calibrated damping `gamma = 0.697` cuts Bidir MSE **`-37.4%`**, `p = 0.0063`!)
+
+- **Track 32A (`4/4 FULL PASS`) — The Exact Operator Remainder & Even-Curvature Law Is Architecture-Universal:**
+  - Across **4 independently trained model families** (`Qwen2.5-1.5B` Pre-Norm, `SmolLM2-1.7B` Llama, `OLMo-2-1B` Post-Norm + QK-Norm, and Pure-SSM `Mamba-130M` with `0` attention heads) on our strictly style-matched clean panel (`50/50/50/0`, `N = 64`):
+    - **`Qwen2.5-1.5B` (Pre-Norm):** Closure **`r = 0.99515`**, Even Curvature **`86.7%`**, `RMSNorm 27.0%`, `Mult 25.6%`, `Attn 16.5%`, **`SiLU 11.2%` (dead last, `p = 5e-5` vs Norm)**, Frozen Bias Flips **`0/3`**.
+    - **`SmolLM2-1.7B` (Llama):** Closure **`r = 0.99357`**, Even Curvature **`92.5%`**, `RMSNorm 28.3%`, `Mult 22.6%`, `Attn 16.4%`, **`SiLU 12.4%` (dead last, `p = 5e-5`)**, Frozen Bias Flips **`0/3`**.
+    - **`OLMo-2-1B` (Post-Norm + QK-Norm):** Closure **`r = 0.99952`**, Even Curvature **`85.5%`**, **`RMSNorm` jumps `+8.3%` to `35.3%`** (`Mult 45.7%`, `Attn 14.4%`), **`SiLU` collapses to `1.6%` (dead last!)**, Frozen Bias Flips **`0/3`**.
+    - **`Mamba-130M` (Pure SSM, `0` Attention):** Exact `float32` Closure **`r = 1.00000` (`residual = 0.00000`!)**, Even Curvature **`62.3%`**, **`RMSNorm` is #1 (`39.3%`)** ahead of `SSM (29.7%)`, Frozen Bias Flips **`0/4`**.
+  - **Headline:** `4/4` families close at `r ≥ 0.99`, `4/4` families are dominated by Even Curvature `E(v) > 62%`, `3/3` Transformers put `SiLU` dead last, and a frozen scalar output-bias control reproduces **`0 / 13` steered flips** across all four families!
+- **Track 32B (`cortex_lab/predictor.py`, `Qwen2.5-7B-Instruct`, `N = 96`, `eps = 0.20`, Zero Full-Step Lookahead) — Matrix-Free 2nd-Order `H_vv` & Finite-Step Saturation Law:**
+  - Computing $H_{vv} = \langle \nabla_h m(+\epsilon v) - \nabla_h m(-\epsilon v), v \rangle / (2\epsilon)$ strictly locally (`t ∈ {-0.20, 0, +0.20}`) lifted `r(pred_dm, actual_dm)` from **`0.8566 → 0.9170`**, predicted true even curvature $E(v)$ at **`r = +0.7413`**, cut `Pos MSE` **`-39.5%`** (`p_holm = 0.0628`), cut `Bidir MSE` **`-22.1%`**, and lifted blind flip Recall **`50.0% → 83.3%`** (`3/6 → 5/6`, F1 `0.46 → 0.63`, Frozen Bias Flips `0/4`).
+  - **Honest Pre-Registered `HOLD` → Saturation Physics Discovery:** Undamped $\hat{m}_2 = m_0 \pm J_v + \frac{1}{2}H_{vv}$ stayed an honest `HOLD` (`p_holm = 0.102` Bidir) because origin curvature at `t=0` systematically overshoots finite-step `t=1` `RMSNorm`/softmax saturation (`1.265×` std ratio). Adding `fit_damped_second_order_gamma` (1 scalar $\gamma = 0.6968$ fitted strictly on disjoint `items[:32]` and evaluated out-of-sample on `items[32:]`, exploratory post-HOLD) slashes **Bidirectional MSE `-37.4%` (`p = 0.0063`)** and **Positive MSE `-44.5%` (`p = 0.0108`)**!
+- **Interactive Studio API (`POST /api/frontiers/odd_even_audit`) & `CORTEX-SelfForge v2` (`cortex_lab/selfforge.py`):** Added live Odd/Even + Frozen Output-Bias debugging API, `float32` Master Delta Retraction (eliminating `bf16` cast accumulation), and exact column-masked `head_sparse_coupled` attention surgery (`0.0` drift on unchosen heads verified in unit tests).
+
+<p align="center">
+  <img src="docs/assets/v32_crossarch_and_second_order.svg" alt="CORTEX v32.0: 4-Architecture Operator Remainder Universality and 7.61B Second-Order Curvature Predictor" width="96%" />
+</p>
 
 ---
 

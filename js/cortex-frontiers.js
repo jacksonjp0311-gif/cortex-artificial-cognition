@@ -408,6 +408,45 @@
     }
   }
 
+  function renderV32CurvatureDeck(v32a, v32b) {
+    const aEl = $("fl-v32-tracka");
+    const bEl = $("fl-v32-trackb");
+    const vEl = $("fl-v32-verdict");
+    if (vEl && v32a && v32b) {
+      const g = v32a.universality_gates || {};
+      const s = v32b.summary || {};
+      vEl.textContent = `4-Arch ${v32a.verdict} (${g.closure_r_ge_099_count || 0}/4 r≥0.99) · 7.61B H_vv r=${Number(s.r_dm_second_order || 0).toFixed(3)} (${v32b.verdict})`;
+    }
+    if (aEl && v32a && v32a.models) {
+      const m = v32a.models;
+      const q = m.qwen25_15b_prenorm || {};
+      const sm = m.smollm2_17b_llama || {};
+      const ol = m.olmo2_1b_postnorm || {};
+      const mb = m.mamba_130m_ssm || {};
+      aEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">🌐 Track 32A — 4-Architecture Curvature Universality (${esc(v32a.verdict)} · N=64 Clean · 0/13 Bias Flips)</div>
+        <div class="fl-kpi-row">
+          <div><span>QWEN 1.5B (PRE)</span><strong style="color:#38bdf8">r=${Number(q.closure_r || 0).toFixed(4)} · Even ${q.odd_even_curvature?.even_error_share_pct ?? "--"}%</strong></div>
+          <div><span>SMOLLM2 (LLAMA)</span><strong style="color:#34d399">r=${Number(sm.closure_r || 0).toFixed(4)} · Even ${sm.odd_even_curvature?.even_error_share_pct ?? "--"}%</strong></div>
+          <div><span>OLMO-2 (POST)</span><strong style="color:#a78bfa">r=${Number(ol.closure_r || 0).toFixed(4)} · Norm ${ol.operator_summary?.rmsnorm?.abs_share_pct ?? "--"}%</strong></div>
+          <div><span>MAMBA (PURE SSM)</span><strong style="color:#10b981">r=${Number(mb.closure_r || 0).toFixed(4)} · Norm #1 (${mb.operator_summary?.rmsnorm?.abs_share_pct ?? "--"}%)</strong></div>
+        </div>`;
+    }
+    if (bEl && v32b) {
+      const s = v32b.summary || {};
+      const f1 = s.flip_calls_first_order || {};
+      const f2 = s.flip_calls_second_order || {};
+      bEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">📐 Track 32B — 7.61B 2nd-Order Curvature Predictor (H_vv · Pre-Reg ${esc(v32b.verdict)} + Saturation Law)</div>
+        <div class="fl-kpi-row">
+          <div><span>DM CORR r</span><strong style="color:#34d399">${Number(s.r_dm_first_order || 0).toFixed(3)} → ${Number(s.r_dm_second_order || 0).toFixed(3)}</strong></div>
+          <div><span>r(0.5·H_vv, E)</span><strong style="color:#38bdf8">+${Number(s.r_pred_even_vs_actual_even || 0).toFixed(3)} (eps=0.20)</strong></div>
+          <div><span>POS / BIDIR MSE</span><strong style="color:#f59e0b">-${s.mse_pos_reduction_pct ?? "--"}% / -${s.mse_bidir_reduction_pct ?? "--"}%</strong></div>
+          <div><span>BLIND FLIPS</span><strong style="color:#a78bfa">${f1.tp ?? 0}/${f1.actual_flips ?? 0} → ${f2.tp ?? 0}/${f2.actual_flips ?? 0} (${((f2.recall || 0) * 100).toFixed(1)}%)</strong></div>
+        </div>`;
+    }
+  }
+
   async function updateSleepSimulator() {
     const d = Number($("fl-sim-d")?.value || 1536);
     const r = Number($("fl-sim-r")?.value || 32);
@@ -487,6 +526,7 @@
       renderV29CommandDeck(data.v29_trackA);
       renderV30BoundaryDeck(data.v30_trackA, data.v30_trackB, data.colin_step1);
       renderV31CommandDeck(data.v31_trackA, data.v31_trackB, data.v31_trackC);
+      renderV32CurvatureDeck(data.v32_trackA, data.v32_trackB);
       const minted = $("fl-minted-list");
       if (minted && data.minted_cvecs) {
         minted.innerHTML = data.minted_cvecs.length
