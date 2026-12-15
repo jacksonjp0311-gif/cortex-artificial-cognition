@@ -27,7 +27,8 @@ jobs:
           cortex verify
 
       - name: Install lightweight CPU numpy for full SDK & API test suite
-        run: pip install --only-binary=:all: numpy
+        run: |
+          pip install --only-binary=:all: numpy
 
       - name: Run full pipeline & API regression test suite
         run: python -m unittest discover -s tests -v
