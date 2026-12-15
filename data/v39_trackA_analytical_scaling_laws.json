@@ -1,0 +1,675 @@
+{
+  "schema_version": "cortex.v39_trackA_analytical_scaling_laws.v39.0.0",
+  "timestamp_utc": "2026-12-15T14:50:20.876521+00:00",
+  "compute_device": "cuda:0",
+  "law1_spherical_rmsnorm_damping": {
+    "closed_form_formula": "gamma_perp(rho) = (2 / rho^2) * (1 - 1 / sqrt(1 + rho^2))",
+    "n_models_tested": 6,
+    "n_zero_param_beats_undamped": 6,
+    "n_one_param_heldout_beats_undamped": 6,
+    "mean_zero_param_pearson_r": 0.999,
+    "mean_zero_param_mae": 0.059,
+    "mean_one_param_heldout_mae": 0.0101,
+    "mean_undamped_taylor_mae": 0.3078,
+    "models": {
+      "qwen25_7b": {
+        "model_id": "Qwen/Qwen2.5-7B-Instruct",
+        "family": "Qwen2.5",
+        "n_params_b": 7.61,
+        "n_layers": 28,
+        "d_model": 3584,
+        "target_layer": 27,
+        "mean_h_norm": 330.5859,
+        "raw_cos_h_v": -0.1478,
+        "head_parity_max_diff": 0.169025,
+        "sham_max_diff": 0.0,
+        "eval_pr": 3.181,
+        "even_actual_abs_by_rho": [
+          0.35538,
+          1.3321,
+          3.20735,
+          5.67237,
+          7.68163,
+          9.55933
+        ],
+        "even_taylor_abs_by_rho": [
+          0.36264,
+          1.45055,
+          4.0293,
+          9.06592,
+          16.1172,
+          29.37359
+        ],
+        "damping_law_fit": {
+          "n_radii": 6,
+          "radii_rho": [
+            0.15,
+            0.3,
+            0.5,
+            0.75,
+            1.0,
+            1.35
+          ],
+          "empirical_gamma": [
+            0.9809,
+            0.9212,
+            0.8018,
+            0.6338,
+            0.4852,
+            0.3331
+          ],
+          "analytic_zero_param_gamma": [
+            0.9834,
+            0.9372,
+            0.8446,
+            0.7111,
+            0.5858,
+            0.4442
+          ],
+          "analytic_angle_gamma": [
+            0.9834,
+            0.9372,
+            0.8446,
+            0.7111,
+            0.5858,
+            0.4442
+          ],
+          "analytic_1param_eff_gamma": [
+            0.9763,
+            0.9122,
+            0.7917,
+            0.6338,
+            0.4997,
+            0.3618
+          ],
+          "fitted_downstream_gain_c_eff": 1.2,
+          "zero_param_mae": 0.0584,
+          "undamped_taylor_mae": 0.3073,
+          "zero_param_beats_undamped": true,
+          "zero_param_pearson_r": 0.9994,
+          "one_param_heldout_mae": 0.0126,
+          "undamped_heldout_mae": 0.3706,
+          "one_param_beats_undamped_heldout": true
+        },
+        "runtime_sec": 30.0
+      },
+      "qwen25_15b": {
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "family": "Qwen2.5",
+        "n_params_b": 1.54,
+        "n_layers": 28,
+        "d_model": 1536,
+        "target_layer": 27,
+        "mean_h_norm": 156.8192,
+        "raw_cos_h_v": 0.3684,
+        "head_parity_max_diff": 0.192288,
+        "sham_max_diff": 0.0,
+        "eval_pr": 6.393,
+        "even_actual_abs_by_rho": [
+          0.05675,
+          0.21179,
+          0.50546,
+          0.88453,
+          1.19417,
+          1.49017
+        ],
+        "even_taylor_abs_by_rho": [
+          0.05782,
+          0.2313,
+          0.6425,
+          1.44562,
+          2.56999,
+          4.68381
+        ],
+        "damping_law_fit": {
+          "n_radii": 6,
+          "radii_rho": [
+            0.15,
+            0.3,
+            0.5,
+            0.75,
+            1.0,
+            1.35
+          ],
+          "empirical_gamma": [
+            0.9808,
+            0.9156,
+            0.786,
+            0.608,
+            0.4566,
+            0.3082
+          ],
+          "analytic_zero_param_gamma": [
+            0.9834,
+            0.9372,
+            0.8446,
+            0.7111,
+            0.5858,
+            0.4442
+          ],
+          "analytic_angle_gamma": [
+            0.9834,
+            0.9372,
+            0.8446,
+            0.7111,
+            0.5858,
+            0.4442
+          ],
+          "analytic_1param_eff_gamma": [
+            0.9734,
+            0.9021,
+            0.7715,
+            0.6064,
+            0.471,
+            0.3359
+          ],
+          "fitted_downstream_gain_c_eff": 1.275,
+          "zero_param_mae": 0.0752,
+          "undamped_taylor_mae": 0.3241,
+          "zero_param_beats_undamped": true,
+          "zero_param_pearson_r": 0.9985,
+          "one_param_heldout_mae": 0.0143,
+          "undamped_heldout_mae": 0.3894,
+          "one_param_beats_undamped_heldout": true
+        },
+        "runtime_sec": 6.2
+      },
+      "qwen25_05b": {
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "family": "Qwen2.5",
+        "n_params_b": 0.49,
+        "n_layers": 24,
+        "d_model": 896,
+        "target_layer": 23,
+        "mean_h_norm": 52.1517,
+        "raw_cos_h_v": 0.1246,
+        "head_parity_max_diff": 0.109893,
+        "sham_max_diff": 0.0,
+        "eval_pr": 10.176,
+        "even_actual_abs_by_rho": [
+          0.0165,
+          0.06286,
+          0.15723,
+          0.29737,
+          0.43459,
+          0.59902
+        ],
+        "even_taylor_abs_by_rho": [
+          0.01729,
+          0.06914,
+          0.19206,
+          0.43213,
+          0.76823,
+          1.40011
+        ],
+        "damping_law_fit": {
+          "n_radii": 6,
+          "radii_rho": [
+            0.15,
+            0.3,
+            0.5,
+            0.75,
+            1.0,
+            1.35
+          ],
+          "empirical_gamma": [
+            0.9602,
+            0.9147,
+            0.8236,
+            0.6922,
+            0.569,
+            0.4302
+          ],
+          "analytic_zero_param_gamma": [
+            0.9834,
+            0.9372,
+            0.8446,
+            0.7111,
+            0.5858,
+            0.4442
+          ],
+          "analytic_angle_gamma": [
+            0.9834,
+            0.9372,
+            0.8446,
+            0.7111,
+            0.5858,
+            0.4442
+          ],
+          "analytic_1param_eff_gamma": [
+            0.9818,
+            0.9312,
+            0.8316,
+            0.6913,
+            0.563,
+            0.4216
+          ],
+          "fitted_downstream_gain_c_eff": 1.05,
+          "zero_param_mae": 0.0194,
+          "undamped_taylor_mae": 0.2684,
+          "zero_param_beats_undamped": true,
+          "zero_param_pearson_r": 1.0,
+          "one_param_heldout_mae": 0.0087,
+          "undamped_heldout_mae": 0.321,
+          "one_param_beats_undamped_heldout": true
+        },
+        "runtime_sec": 3.4
+      },
+      "smollm2_17b": {
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "family": "Llama",
+        "n_params_b": 1.71,
+        "n_layers": 24,
+        "d_model": 2048,
+        "target_layer": 23,
+        "mean_h_norm": 1992.2612,
+        "raw_cos_h_v": 0.0485,
+        "head_parity_max_diff": 0.126222,
+        "sham_max_diff": 0.0,
+        "eval_pr": 10.483,
+        "even_actual_abs_by_rho": [
+          0.0161,
+          0.05989,
+          0.14253,
+          0.25033,
+          0.34016,
+          0.42925
+        ],
+        "even_taylor_abs_by_rho": [
+          0.0164,
+          0.06559,
+          0.18218,
+          0.40991,
+          0.72873,
+          1.32811
+        ],
+        "damping_law_fit": {
+          "n_radii": 6,
+          "radii_rho": [
+            0.15,
+            0.3,
+            0.5,
+            0.75,
+            1.0,
+            1.35
+          ],
+          "empirical_gamma": [
+            0.9657,
+            0.895,
+            0.7622,
+            0.5899,
+            0.4475,
+            0.3077
+          ],
+          "analytic_zero_param_gamma": [
+            0.9834,
+            0.9372,
+            0.8446,
+            0.7111,
+            0.5858,
+            0.4442
+          ],
+          "analytic_angle_gamma": [
+            0.9834,
+            0.9372,
+            0.8446,
+            0.7111,
+            0.5858,
+            0.4442
+          ],
+          "analytic_1param_eff_gamma": [
+            0.9713,
+            0.8952,
+            0.758,
+            0.5887,
+            0.4529,
+            0.3201
+          ],
+          "fitted_downstream_gain_c_eff": 1.325,
+          "zero_param_mae": 0.0897,
+          "undamped_taylor_mae": 0.3387,
+          "zero_param_beats_undamped": true,
+          "zero_param_pearson_r": 0.9974,
+          "one_param_heldout_mae": 0.0046,
+          "undamped_heldout_mae": 0.4025,
+          "one_param_beats_undamped_heldout": true
+        },
+        "runtime_sec": 7.0
+      },
+      "olmo2_1b": {
+        "model_id": "allenai/OLMo-2-0425-1B-Instruct",
+        "family": "OLMo2-PostNorm",
+        "n_params_b": 1.48,
+        "n_layers": 16,
+        "d_model": 2048,
+        "target_layer": 15,
+        "mean_h_norm": 44.1733,
+        "raw_cos_h_v": 0.0736,
+        "head_parity_max_diff": 0.09959,
+        "sham_max_diff": 0.0,
+        "eval_pr": 9.915,
+        "even_actual_abs_by_rho": [
+          0.02984,
+          0.11088,
+          0.26325,
+          0.46017,
+          0.62862,
+          0.80541
+        ],
+        "even_taylor_abs_by_rho": [
+          0.03028,
+          0.12113,
+          0.33647,
+          0.75706,
+          1.34588,
+          2.45286
+        ],
+        "damping_law_fit": {
+          "n_radii": 6,
+          "radii_rho": [
+            0.15,
+            0.3,
+            0.5,
+            0.75,
+            1.0,
+            1.35
+          ],
+          "empirical_gamma": [
+            0.9858,
+            0.9208,
+            0.796,
+            0.6294,
+            0.4872,
+            0.3432
+          ],
+          "analytic_zero_param_gamma": [
+            0.9834,
+            0.9372,
+            0.8446,
+            0.7111,
+            0.5858,
+            0.4442
+          ],
+          "analytic_angle_gamma": [
+            0.9834,
+            0.9372,
+            0.8446,
+            0.7111,
+            0.5858,
+            0.4442
+          ],
+          "analytic_1param_eff_gamma": [
+            0.9754,
+            0.9089,
+            0.785,
+            0.6246,
+            0.49,
+            0.3529
+          ],
+          "fitted_downstream_gain_c_eff": 1.225,
+          "zero_param_mae": 0.0581,
+          "undamped_taylor_mae": 0.3063,
+          "zero_param_beats_undamped": true,
+          "zero_param_pearson_r": 0.9985,
+          "one_param_heldout_mae": 0.0088,
+          "undamped_heldout_mae": 0.3689,
+          "one_param_beats_undamped_heldout": true
+        },
+        "runtime_sec": 6.3
+      },
+      "mamba_130m": {
+        "model_id": "state-spaces/mamba-130m-hf",
+        "family": "Mamba-SSM",
+        "n_params_b": 0.13,
+        "n_layers": 24,
+        "d_model": 768,
+        "target_layer": 23,
+        "mean_h_norm": 852.4609,
+        "raw_cos_h_v": -0.1609,
+        "head_parity_max_diff": 0.0,
+        "sham_max_diff": 0.0,
+        "eval_pr": 4.333,
+        "even_actual_abs_by_rho": [
+          0.0102,
+          0.03879,
+          0.09611,
+          0.17642,
+          0.24468,
+          0.30477
+        ],
+        "even_taylor_abs_by_rho": [
+          0.01036,
+          0.04145,
+          0.11513,
+          0.25905,
+          0.46053,
+          0.83931
+        ],
+        "damping_law_fit": {
+          "n_radii": 6,
+          "radii_rho": [
+            0.15,
+            0.3,
+            0.5,
+            0.75,
+            1.0,
+            1.35
+          ],
+          "empirical_gamma": [
+            0.9644,
+            0.9116,
+            0.8056,
+            0.6516,
+            0.5072,
+            0.3484
+          ],
+          "analytic_zero_param_gamma": [
+            0.9834,
+            0.9372,
+            0.8446,
+            0.7111,
+            0.5858,
+            0.4442
+          ],
+          "analytic_angle_gamma": [
+            0.9834,
+            0.9372,
+            0.8446,
+            0.7111,
+            0.5858,
+            0.4442
+          ],
+          "analytic_1param_eff_gamma": [
+            0.9773,
+            0.9155,
+            0.7984,
+            0.6432,
+            0.5097,
+            0.371
+          ],
+          "fitted_downstream_gain_c_eff": 1.175,
+          "zero_param_mae": 0.0529,
+          "undamped_taylor_mae": 0.3019,
+          "zero_param_beats_undamped": true,
+          "zero_param_pearson_r": 1.0,
+          "one_param_heldout_mae": 0.0116,
+          "undamped_heldout_mae": 0.3628,
+          "one_param_beats_undamped_heldout": true
+        },
+        "runtime_sec": 5.0
+      }
+    }
+  },
+  "law2_lofo_ncrit_scaling": {
+    "source_v27c_sha256": "0710c8302d52f7c3183bea67068b9be55c11648d1702dafc2f069f715dd71a63",
+    "records": [
+      {
+        "model_id": "mamba_130m",
+        "family": "Pure-SSM (0 Attn)",
+        "n_params_b": 0.13,
+        "d_model": 768,
+        "n_layers": 24,
+        "cos_aff_vs_neg": -0.7737
+      },
+      {
+        "model_id": "pythia_160m",
+        "family": "GPT-NeoX Base",
+        "n_params_b": 0.16,
+        "d_model": 768,
+        "n_layers": 12,
+        "cos_aff_vs_neg": -0.8126
+      },
+      {
+        "model_id": "pythia_410m",
+        "family": "GPT-NeoX Base",
+        "n_params_b": 0.41,
+        "d_model": 1024,
+        "n_layers": 24,
+        "cos_aff_vs_neg": -0.6492
+      },
+      {
+        "model_id": "qwen25_05b",
+        "family": "Qwen2 Pre-Norm",
+        "n_params_b": 0.49,
+        "d_model": 896,
+        "n_layers": 24,
+        "cos_aff_vs_neg": -0.6106
+      },
+      {
+        "model_id": "olmo2_1b",
+        "family": "OLMo-2 Post-Norm",
+        "n_params_b": 1.48,
+        "d_model": 2048,
+        "n_layers": 16,
+        "cos_aff_vs_neg": -0.0282
+      },
+      {
+        "model_id": "qwen25_15b",
+        "family": "Qwen2 Pre-Norm",
+        "n_params_b": 1.54,
+        "d_model": 1536,
+        "n_layers": 28,
+        "cos_aff_vs_neg": 0.0523
+      },
+      {
+        "model_id": "smollm2_17b",
+        "family": "Llama Pre-Norm",
+        "n_params_b": 1.71,
+        "d_model": 2048,
+        "n_layers": 24,
+        "cos_aff_vs_neg": -0.0247
+      },
+      {
+        "model_id": "qwen25_7b",
+        "family": "Qwen2 Pre-Norm",
+        "n_params_b": 7.61,
+        "d_model": 3584,
+        "n_layers": 28,
+        "cos_aff_vs_neg": 0.5876
+      }
+    ],
+    "n_models": 8,
+    "n_families": 5,
+    "estimated_ncrit_billions": 1.6895,
+    "estimated_struct_crit_d_sqrt_L": 9191.09,
+    "param_law_slope": 0.8278,
+    "param_law_intercept": -0.1886,
+    "struct_law_slope": 1.7916,
+    "struct_law_intercept": -7.1007,
+    "lofo_param_pearson_r": 0.9574,
+    "lofo_param_mae": 0.1129,
+    "lofo_param_sign_flip_acc": 0.75,
+    "lofo_struct_pearson_r": 0.9545,
+    "lofo_struct_mae": 0.1308,
+    "lofo_struct_sign_flip_acc": 0.75,
+    "lofo_perm_p_value": 0.001,
+    "folds": [
+      {
+        "held_out_family": "GPT-NeoX Base",
+        "n_held_out": 2,
+        "fold_ncrit_b": 1.6222,
+        "held_out_actual": [
+          -0.8126,
+          -0.6492
+        ],
+        "held_out_pred_param": [
+          -0.8149,
+          -0.4838
+        ],
+        "held_out_pred_struct": [
+          -1.013,
+          -0.4881
+        ]
+      },
+      {
+        "held_out_family": "Llama Pre-Norm",
+        "n_held_out": 1,
+        "fold_ncrit_b": 1.6614,
+        "held_out_actual": [
+          -0.0247
+        ],
+        "held_out_pred_param": [
+          0.0104
+        ],
+        "held_out_pred_struct": [
+          0.0912
+        ]
+      },
+      {
+        "held_out_family": "OLMo-2 Post-Norm",
+        "n_held_out": 1,
+        "fold_ncrit_b": 1.7075,
+        "held_out_actual": [
+          -0.0282
+        ],
+        "held_out_pred_param": [
+          -0.0512
+        ],
+        "held_out_pred_struct": [
+          -0.1001
+        ]
+      },
+      {
+        "held_out_family": "Pure-SSM (0 Attn)",
+        "n_held_out": 1,
+        "fold_ncrit_b": 1.7076,
+        "held_out_actual": [
+          -0.7737
+        ],
+        "held_out_pred_param": [
+          -1.0084
+        ],
+        "held_out_pred_struct": [
+          -0.6718
+        ]
+      },
+      {
+        "held_out_family": "Qwen2 Pre-Norm",
+        "n_held_out": 3,
+        "fold_ncrit_b": 1.9319,
+        "held_out_actual": [
+          -0.6106,
+          0.0523,
+          0.5876
+        ],
+        "held_out_pred_param": [
+          -0.4404,
+          -0.0728,
+          0.4401
+        ],
+        "held_out_pred_struct": [
+          -0.5866,
+          -0.1594,
+          0.4282
+        ]
+      }
+    ]
+  },
+  "gate_summary": {
+    "law1_zero_param_spherical_damping_pass": true,
+    "law2_lofo_ncrit_out_of_family_pass": true
+  },
+  "total_runtime_sec": 59.7,
+  "verdict": "PASS",
+  "sha256": "86906e23bfc6bfcd4fa4f0444b24e657d3b9fecd29aa5b67cc722e966562d74c"
+}

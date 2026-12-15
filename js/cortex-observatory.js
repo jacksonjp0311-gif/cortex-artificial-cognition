@@ -849,7 +849,7 @@
     const sGate = createMatrixSlab(0.10, 4.1, 2.35, PALETTE.violet, null, L * 13 + 4, 0.88);
     sGate.position.set(xGate, 0, 0);
     g.add(sGate);
-    addLabelAnchor("SwiGLU Gate·Up", "SiLU 12.7% Last", new THREE_NS.Vector3(xGate, 3.35, 0), PALETTE.violet);
+    addLabelAnchor("SwiGLU", "SiLU 12.7%", new THREE_NS.Vector3(xGate, 4.15, 0), PALETTE.violet);
 
     const xMult = 3.7;
     const sMult = createMatrixSlab(0.10, 3.85, 2.25, PALETTE.magenta, null, L * 17 + 5, 0.88);
@@ -1491,6 +1491,126 @@
       $("obs-table-btn")?.classList.toggle("active", st.showTable);
       if (st.showTable && !st.compareData) refreshCompareFromServer();
       renderMetricTable();
+    });
+    // P2: Bounded Selective Live Capture Toggle (Start / Cancel)
+    $("obs-rec-btn")?.addEventListener("click", async () => {
+      const btn = $("obs-rec-btn");
+      const box = $("obs-ai-reply");
+      try {
+        if (st.recSessionId) {
+          const r = await fetch("/api/observatory/record/cancel", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ session_id: st.recSessionId }),
+          });
+          const d = await r.json();
+          st.recSessionId = null;
+          btn?.classList.remove("active");
+          if (btn) btn.textContent = "🔴 Rec";
+          if (box) {
+            box.style.display = "block";
+            box.innerHTML = `<strong style="color:#38bdf8">P2 Capture Stopped cleanly:</strong> <code>${esc(d.session_id || "")}</code> · cached=${d.cached_summary_count ?? 0} summaries, ${d.cached_vector_count ?? 0} vectors · dropped=${d.dropped_summary_events ?? 0}/${d.dropped_vector_entries ?? 0} · hooks cleaned=${d.hooks_cleaned ?? 0}.`;
+          }
+        } else {
+          const activeScene = st.sceneId || "qwen4_35b";
+          const capsR = await fetch("/api/observatory/capabilities");
+          const caps = await capsR.json();
+          const layers = activeScene === "qwen25_7b" ? [0, 12, 19, 24, 27] : [0, 16, 22, 36, 39];
+          const r = await fetch("/api/observatory/record/start", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ scene: activeScene, selected_layers: layers, max_summary_events: 128, max_vector_cache_entries: 64 }),
+          });
+          const d = await r.json();
+          if (r.ok && d.session_id) {
+            st.recSessionId = d.session_id;
+            btn?.classList.add("active");
+            if (btn) btn.textContent = "⏹ Stop Rec";
+            if (box) {
+              box.style.display = "block";
+              box.innerHTML = `<strong style="color:#34d399">P2 Bounded Recording Active:</strong> <code>${esc(d.session_id)}</code> on <code>${esc(activeScene)}</code> layers <code>[${layers.join(",")}]</code> · recommended backend: <code>${esc(caps.recommended_live_recorder || "recorded_telemetry")}</code> (summaries first, full vectors on demand).`;
+            }
+          } else {
+            btn?.classList.remove("active");
+            if (box) {
+              box.style.display = "block";
+              box.innerHTML = `<strong style="color:#fb7185">P2 Capture Refused:</strong> ${esc(d.error || "Could not start recording session")}`;
+            }
+          }
+        }
+      } catch (err) {
+        if (box) {
+          box.style.display = "block";
+          box.innerHTML = `<strong style="color:#fb7185">P2 Capture Error:</strong> ${esc(String(err))}`;
+        }
+      }
+    });
+    // P3: Reversible Causal Perturbation Sweep (Pre-Committed Forecast SHA + Fixes/Breaks/Nulls)
+    $("obs-sweep-btn")?.addEventListener("click", async () => {
+      const box = $("obs-ai-reply");
+      const activeScene = st.sceneId || "qwen4_35b";
+      try {
+        const r = await fetch("/api/observatory/sweep", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ scene: activeScene, layer: st.selectedLayer, alpha: 1.0, mode: "orthflat" }),
+        });
+        const d = await r.json();
+        if (box) {
+          box.style.display = "block";
+          if (!r.ok) {
+            box.innerHTML = `<strong style="color:#fb7185">P0/P3 Refused:</strong> ${esc(d.error || "Invalid sweep")}`;
+          } else {
+            const sc = d.scored || {};
+            box.innerHTML = `<strong style="color:#a78bfa">P3 Reversible Sweep (L${String(d.layer).padStart(2, "0")} · α=${d.alpha} · ${esc(d.mode)}):</strong> Fixes=<strong style="color:#34d399">+${sc.wrong_to_right_fixes}</strong> · Breaks=<strong style="color:#fb7185">-${sc.right_to_wrong_breaks}</strong> · Net=${sc.net_gain >= 0 ? "+" : ""}${sc.net_gain} · Acc ${(sc.base_acc * 100).toFixed(1)}%→${(sc.steered_acc * 100).toFixed(1)}% · Flip F1=${sc.flip_f1} · Seal <code>${esc((d.forecast_commitment_sha256 || "").slice(0, 14))}</code> · Restored=clean`;
+          }
+        }
+      } catch (_e) {}
+    });
+    // P3: Scored Feature-to-Error Causal Graph Overlay
+    $("obs-graph-btn")?.addEventListener("click", async () => {
+      const panel = $("obs-causal-graph-panel");
+      const btn = $("obs-graph-btn");
+      if (!panel) return;
+      const open = panel.style.display !== "none";
+      if (open) {
+        panel.style.display = "none";
+        btn?.classList.remove("active");
+        return;
+      }
+      try {
+        const r = await fetch("/api/observatory/causal_graph");
+        const g = await r.json();
+        const nodeMap = {};
+        (g.nodes || []).forEach((n) => { nodeMap[n.id] = n; });
+        const rowsHtml = (g.edges || []).map((ed) => {
+          const src = nodeMap[ed.source] || { label: ed.source, scene: "qwen25_7b", layer: 27, sha: "" };
+          const dst = nodeMap[ed.target] || { label: ed.target };
+          const col = ed.status === "VERIFIED_CAUSAL" ? "#34d399" : (ed.status === "PARTIAL_MARGIN" ? "#38bdf8" : "#f59e0b");
+          return `<tr data-gscene="${esc(src.scene || "qwen25_7b")}" data-glayer="${src.layer ?? 27}">
+            <td style="text-align:left;padding:5px 4px;">
+              <div style="color:#e2e8f0;font-weight:700;">${esc(src.label)} → <span style="color:#fda4af">${esc(dst.label)}</span></div>
+              <div style="color:${col};font-size:9.5px;">${esc(ed.status)} · ${esc(ed.effect)} (p=${ed.p_holm}) · SHA ${esc(src.sha || "")}</div>
+            </td>
+          </tr>`;
+        }).join("");
+        panel.innerHTML = `<div style="color:#a78bfa;font-weight:800;margin-bottom:5px;">P3 Scored Feature→Error Causal Graph (${g.n_edges} verified edges · click to test)</div><table><tbody>${rowsHtml}</tbody></table>`;
+        panel.style.display = "block";
+        btn?.classList.add("active");
+        panel.querySelectorAll("tr[data-gscene]").forEach((tr) => {
+          tr.addEventListener("click", () => {
+            const sc = tr.dataset.gscene;
+            const ly = Number(tr.dataset.glayer || 0);
+            if (sc !== st.sceneId) setModelScene(sc);
+            st.selectedLayer = ly;
+            st.expandedLayer = ly;
+            st.viewMode = "layer";
+            rebuildScene();
+            setCameraPreset("layer");
+            $("obs-sweep-btn")?.click();
+          });
+        });
+      } catch (_e) {}
     });
     document.querySelectorAll(".obs-mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {

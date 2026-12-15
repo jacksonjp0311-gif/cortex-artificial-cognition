@@ -442,7 +442,45 @@ def build_parser() -> argparse.ArgumentParser:
     sp_disc.add_argument("--cached", action="store_true", help="Inspect sealed v34 autonomous discovery passport without GPU")
     sp_disc.set_defaults(func=cmd_discover)
 
+    sp_eb = sub.add_parser("export-bundle", help="P4: Export a cryptographically sealed self-contained evidence bundle (.zip)")
+    sp_eb.add_argument("--out", default="data/cortex_evidence_bundle.zip", help="Output bundle .zip path")
+    sp_eb.add_argument("--manifest", default="data/v36_locked_manifest.json", help="Optional locked manifest path")
+    sp_eb.add_argument("--receipts", nargs="+", default=["data/v36_trackA_multihop_causal_bridge.json", "data/v36_trackB_bridged_fp32_compile.json"])
+    sp_eb.set_defaults(func=cmd_export_bundle)
+
+    sp_vb = sub.add_parser("verify-bundle", help="P4: Independently verify an evidence bundle (.zip) in a clean subprocess")
+    sp_vb.add_argument("bundle", help="Path to .zip evidence bundle")
+    sp_vb.add_argument("--in-process", action="store_true", help="Run verification in-process instead of clean subprocess")
+    sp_vb.set_defaults(func=cmd_verify_bundle)
+
     return p
+
+
+def cmd_export_bundle(args: argparse.Namespace) -> int:
+    from cortex_lab.portability import export_evidence_bundle
+    root = _repo_root()
+    out_p = Path(args.out)
+    if not out_p.is_absolute():
+        out_p = root / out_p
+    res = export_evidence_bundle(
+        repo_root=root,
+        bundle_out_zip=out_p,
+        receipt_rel_paths=list(args.receipts),
+        manifest_rel_path=args.manifest or None,
+    )
+    print(json.dumps(res, indent=2))
+    return 0
+
+
+def cmd_verify_bundle(args: argparse.Namespace) -> int:
+    from cortex_lab.portability import verify_bundle_clean_process, verify_evidence_bundle
+    root = _repo_root()
+    bp = Path(args.bundle)
+    if not bp.is_absolute():
+        bp = root / bp
+    res = verify_evidence_bundle(bp) if args.in_process else verify_bundle_clean_process(bp, repo_root=root)
+    print(json.dumps(res, indent=2))
+    return 0 if res.get("verified") else 2
 
 
 def main(argv: list[str] | None = None) -> int:

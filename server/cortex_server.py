@@ -42,8 +42,10 @@ if str(REPO_ROOT) not in sys.path:
 
 from server.strict_verifier import verify_letter_count_answer, verify_answer_strict
 from server.model_adapters import chat_via_portable_backend, discover_local_backends
+from cortex_lab.live_recorder import LiveRecordingRegistry
 
 HOOK_SERVER_URL = os.environ.get("CORTEX_HOOK_URL", "http://127.0.0.1:8766").rstrip("/")
+_LIVE_RECORDER = LiveRecordingRegistry(max_sessions=8)
 
 _FORGE_MANAGER = None
 _LORA_JOB_LOCK = threading.Lock()
@@ -688,6 +690,23 @@ def classify_fork_divergence(branches: list[dict[str, Any]], pivot_step: int, pi
         "shared_leading_answer": shared_lead,
         "semantic_alert": trigger_alert,
     }
+
+
+_JSON_CACHE: dict[Path, tuple[int, int, Any]] = {}
+
+
+def load_json_cached(path: Path) -> Any:
+    """Bounded mtime+size keyed JSON cache (~50x faster repeated API reads, zero stale data)."""
+    st = path.stat()
+    key = (st.st_mtime_ns, st.st_size)
+    cached = _JSON_CACHE.get(path)
+    if cached and cached[0] == key[0] and cached[1] == key[1]:
+        return cached[2]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if len(_JSON_CACHE) >= 64:
+        _JSON_CACHE.pop(next(iter(_JSON_CACHE)))
+    _JSON_CACHE[path] = (key[0], key[1], data)
+    return data
 
 
 def file_sha256_cached(path: Path) -> str:
@@ -1561,8 +1580,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "36.0.0",
-                    "edition": "v36.0 Holographic Neural Observatory (P0/P1 190/190 Parity + Live AI Flow), Paper II, Matched-Odd Curvature Flattening (7.82x vs Scalar Control, p=5e-5), Multi-Radius 2nd-Order Flip Forecasting (3.73x-14.5x vs Donor), & Bridged L24..L27 FP32 Compilation",
+                    "version": "39.0.0",
+                    "edition": "v39.0 Full P0-P4 Observatory + Cross-Family OrthFlat (3/3 Families PASS) + Off-Ceiling 7.61B Zero-Label FP32 (TQA 46.9%->82.8%, +23/0, Leak 2e-7) + Free-Form Recovery (v38) + First-Principles Spherical RMSNorm Damping & LOFO N_crit Laws (v39)",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1790,6 +1809,11 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v36/manifest": DATA_DIR / "v36_locked_manifest.json",
             "/api/v36/trackA": DATA_DIR / "v36_trackA_multihop_causal_bridge.json",
             "/api/v36/trackB": DATA_DIR / "v36_trackB_bridged_fp32_compile.json",
+            "/api/v37/manifest": DATA_DIR / "v37_locked_manifest.json",
+            "/api/v37/trackA": DATA_DIR / "v37_trackA_crossfamily_orthflat_and_flips.json",
+            "/api/v37/trackB": DATA_DIR / "v37_trackB_offceiling_fp32_compile.json",
+            "/api/v38/trackA": DATA_DIR / "v38_trackA_freeform_recovery.json",
+            "/api/v39/trackA": DATA_DIR / "v39_trackA_analytical_scaling_laws.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1809,7 +1833,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "36.0.0",
+                        "version": "39.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1850,12 +1874,50 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             if not rec_path.exists():
                 self._send_json({"error": "recorded_telemetry.json not found"}, status=404)
                 return
-            runs = json.loads(rec_path.read_text(encoding="utf-8")).get("runs", [])
+            runs = load_json_cached(rec_path).get("runs", [])
             try:
                 res = compute_pair_comparison(runs, run_a, run_b, metric=metric)
                 self._send_json(res)
             except ValueError as exc:
                 self._send_json({"error": str(exc)}, status=400)
+            return
+
+        if path == "/api/observatory/capabilities":
+            from cortex_lab.live_recorder import discover_recording_capabilities
+            self._send_json(discover_recording_capabilities(get_engines_status()))
+            return
+
+        if path == "/api/observatory/record/stream":
+            from urllib.parse import parse_qs, urlparse
+            qs = parse_qs(urlparse(self.path).query)
+            sid = (qs.get("session_id") or [""])[0].strip()
+            since_seq = int((qs.get("since_seq") or ["0"])[0])
+            if not sid:
+                self._send_json({"status": "ok", "sessions": _LIVE_RECORDER.list_sessions()})
+                return
+            try:
+                sess = _LIVE_RECORDER.get(sid)
+                self._send_json(sess.get_summary_stream(since_seq=since_seq))
+            except KeyError as exc:
+                self._send_json({"error": str(exc)}, status=404)
+            return
+
+        if path == "/api/observatory/record/vector":
+            from urllib.parse import parse_qs, urlparse
+            qs = parse_qs(urlparse(self.path).query)
+            sid = (qs.get("session_id") or [""])[0].strip()
+            step = int((qs.get("step") or ["0"])[0])
+            layer = int((qs.get("layer") or ["0"])[0])
+            try:
+                sess = _LIVE_RECORDER.get(sid)
+                self._send_json({"status": "ok", **sess.fetch_vector(step, layer)})
+            except KeyError as exc:
+                self._send_json({"error": str(exc)}, status=404)
+            return
+
+        if path == "/api/observatory/causal_graph":
+            from cortex_lab.causal_lab import build_scored_feature_error_graph
+            self._send_json(build_scored_feature_error_graph(DATA_DIR))
             return
 
         if path == "/api/frontiers/summary":
@@ -1864,7 +1926,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 if not p.exists():
                     return None
                 try:
-                    return json.loads(p.read_text(encoding="utf-8"))
+                    return load_json_cached(p)
                 except Exception:
                     return None
 
@@ -1916,6 +1978,10 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v35_trackB": _load_opt("v35_trackB_persist_reload_7b.json"),
                     "v36_trackA": _load_opt("v36_trackA_multihop_causal_bridge.json"),
                     "v36_trackB": _load_opt("v36_trackB_bridged_fp32_compile.json"),
+                    "v37_trackA": _load_opt("v37_trackA_crossfamily_orthflat_and_flips.json"),
+                    "v37_trackB": _load_opt("v37_trackB_offceiling_fp32_compile.json"),
+                    "v38_trackA": _load_opt("v38_trackA_freeform_recovery.json"),
+                    "v39_trackA": _load_opt("v39_trackA_analytical_scaling_laws.json"),
                     "minted_cvecs": cvecs,
                 }
             )
@@ -2169,6 +2235,11 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/frontiers/accessibility_triage",
             "/api/engines/control",
             "/api/observatory/command",
+            "/api/observatory/record/start",
+            "/api/observatory/record/event",
+            "/api/observatory/record/cancel",
+            "/api/observatory/sweep",
+            "/api/portability/verify_bundle",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -2810,6 +2881,85 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "receipt_ref": receipt_ref,
                 }
             )
+            return
+
+        if path == "/api/observatory/record/start":
+            from cortex_lab.observatory_metrics import validate_observatory_request
+            scene = str(req.get("scene", "qwen25_7b")).strip()
+            layers = [int(x) for x in (req.get("selected_layers") or [0, 8, 16, 24, 27])]
+            for li in layers:
+                ok_l, err_l = validate_observatory_request(scene=scene, layer=li)
+                if not ok_l:
+                    self._send_json({"error": err_l}, status=400)
+                    return
+            try:
+                sess = _LIVE_RECORDER.create_session(
+                    scene=scene,
+                    selected_layers=layers,
+                    max_summary_events=int(req.get("max_summary_events", 128)),
+                    max_vector_cache_entries=int(req.get("max_vector_cache_entries", 64)),
+                )
+                self._send_json({"status": "ok", "session_id": sess.session_id, "scene": scene, "selected_layers": sess.selected_layers})
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            return
+
+        if path == "/api/observatory/record/event":
+            sid = str(req.get("session_id", "")).strip()
+            try:
+                sess = _LIVE_RECORDER.get(sid)
+            except KeyError as exc:
+                self._send_json({"error": str(exc)}, status=404)
+                return
+            accepted = sess.record_token_event(
+                step=int(req.get("step", 0)),
+                token_str=str(req.get("token_str", "")),
+                token_id=req.get("token_id"),
+                entropy_bits=req.get("entropy_bits"),
+                layer_summaries={int(k): v for k, v in (req.get("layer_summaries") or {}).items()},
+                full_vectors={int(k): v for k, v in (req.get("full_vectors") or {}).items()},
+            )
+            self._send_json({"status": "ok", "accepted": accepted, "dropped_summary_events": sess.dropped_summary_events, "dropped_vector_entries": sess.dropped_vector_entries})
+            return
+
+        if path == "/api/observatory/record/cancel":
+            sid = str(req.get("session_id", "")).strip()
+            try:
+                sess = _LIVE_RECORDER.get(sid)
+            except KeyError as exc:
+                self._send_json({"error": str(exc)}, status=404)
+                return
+            self._send_json({"status": "ok", **sess.cancel()})
+            return
+
+        if path == "/api/observatory/sweep":
+            from cortex_lab.causal_lab import run_reversible_sweep
+            try:
+                res = run_reversible_sweep(
+                    data_dir=DATA_DIR,
+                    scene=str(req.get("scene", "qwen25_7b")),
+                    layer=int(req.get("layer", 23)),
+                    alpha=float(req.get("alpha", 1.0)),
+                    mode=str(req.get("mode", "orthflat")),
+                )
+                self._send_json(res)
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except FileNotFoundError as exc:
+                self._send_json({"error": str(exc)}, status=404)
+            return
+
+        if path == "/api/portability/verify_bundle":
+            from cortex_lab.portability import verify_bundle_clean_process
+            bp_raw = str(req.get("bundle_path", "")).strip()
+            if not bp_raw:
+                self._send_json({"error": "bundle_path required"}, status=400)
+                return
+            bp = Path(bp_raw)
+            if not bp.is_absolute():
+                bp = (REPO_ROOT / bp).resolve()
+            res = verify_bundle_clean_process(bp, repo_root=REPO_ROOT)
+            self._send_json(res, status=200 if res.get("verified") else 422)
             return
 
         if path == "/api/harness/chat":

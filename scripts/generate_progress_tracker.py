@@ -146,9 +146,11 @@ def render_svg(doc: dict[str, Any]) -> str:
         lines.append(f'  <text x="{px0 - 6}" y="{gy + 3.5:.1f}" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#64748b">{gval}%</text>')
 
     n_h = max(len(history), 2)
+    label_stride = max(1, (n_h + 6) // 7)
     for hi, hitem in enumerate(history):
-        hx = px0 + pw * (hi / (n_h - 1))
-        lines.append(f'  <text x="{hx:.1f}" y="{py1 + 16}" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600" fill="#475569">{_esc(hitem["label"])}</text>')
+        if hi == 0 or hi == n_h - 1 or (hi % label_stride == 0 and (n_h - 1 - hi) >= max(2, label_stride - 1)):
+            hx = px0 + pw * (hi / (n_h - 1))
+            lines.append(f'  <text x="{hx:.1f}" y="{py1 + 16}" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="600" fill="#475569">{_esc(hitem["label"])}</text>')
 
     # Plot each layer line
     for layer in layers:

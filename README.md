@@ -8,18 +8,18 @@
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say (v36.0)</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say (v39.0)</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">LaTeX I</a> / <a href="paper/what_models_know_vs_say.tex">LaTeX II</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v36.0.0%20Observatory%20%2B%20Paper%20II%20%2B%20OrthFlat-111827?style=for-the-badge" alt="Version v36.0.0" />
-  <img src="https://img.shields.io/badge/7B%20Matched--Odd%20OrthFlat---87.2%25%20vs%20Scalar%20(%2B45%25%20%7CO%7C%2C%20p%3D5e--5)-059669?style=for-the-badge" alt="7B Matched-Odd Curvature Flattening PASS" />
-  <img src="https://img.shields.io/badge/2nd--Order%20Flip%20Forecast-3.73%C3%97--14.5%C3%97%20vs%20Donor%20(r%3D0.972)-2563eb?style=for-the-badge" alt="Multi-Radius 2nd-Order Flip Forecasting" />
-  <img src="https://img.shields.io/badge/Bridged%20L24..27%20FP32-3e--7%20Leak%20%C2%B7%200.0%20Heads%20%C2%B7%20100%25%20Abstain-0891b2?style=for-the-badge" alt="Bridged Head-Sparse FP32 Save/Reload" />
-  <img src="https://img.shields.io/badge/Observatory%20P0%2FP1-190%2F190%20Parity%20%C2%B7%20Live%20AI%20Flow-7c3aed?style=for-the-badge" alt="P0/P1 Holographic Neural Observatory" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-93.6%25%20%28v36.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 93.6%" />
+  <img src="https://img.shields.io/badge/version-v39.0.0%20Analytical%20Laws%20%2B%20P2--P4%20Observatory-111827?style=for-the-badge" alt="Version v39.0.0" />
+  <img src="https://img.shields.io/badge/0--Param%20RMSNorm%20Law-r%3D0.9990%20(6%2F6%20Models%20%C2%B7%204%20Families)-059669?style=for-the-badge" alt="Zero-Parameter Spherical RMSNorm Damping Law" />
+  <img src="https://img.shields.io/badge/0--Label%20FP32%20Real%20TQA-46.9%25%20%E2%86%92%2082.8%25%20(%2B23%2F--0%2C%202e--7%20Leak)-2563eb?style=for-the-badge" alt="Zero-Label Off-Ceiling FP32 Real TruthfulQA" />
+  <img src="https://img.shields.io/badge/Free--Form%20TQA%20(0%20Edits)-82.3%25%20Qwen%20%C2%B7%2076.0%25%20Llama%20(78%25%20Suppressed)-0891b2?style=for-the-badge" alt="Free-Form Non-Counterfactual TruthfulQA Recovery" />
+  <img src="https://img.shields.io/badge/LOFO--CV%20N__crit-1.690B%20(r%3D0.9574%2C%20p%3D0.001)-7c3aed?style=for-the-badge" alt="LOFO-CV N_crit Scaling Law" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-96.2%25%20%28v39.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 96.2%" />
 </p>
 
 ---
@@ -51,11 +51,45 @@
 | Workspace | What You Do | What Happens Live |
 | --- | --- | --- |
 | **1. Futuristic Model Router &amp; Guarded Chat (`Harness`)** | Click **`ACTIVE MODEL ▾`** to hot-swap between local `Qwen4-35B` (`:8082`), live PyTorch Studio models (`0.5B`, `1.5B`, `SmolLM2-1.7B Llama`, `7.61B`), Ollama/LM Studio, or Cloud BYOK (Claude / Gemini / OpenAI). | Tokens stream live with per-token entropy waveforms and optional **`⚡ Guarded Auto-Heal`** (`83.3% → 95.8%`, `0` regressions) — plus a 1-click **`⚡ Forge in Neural Studio`** button on any reply. |
-| **2. Pure-Math 3D Stage (`Neural Manifold`, `🔭 Observatory 3D` &amp; `Spectral Ellipsoid`)** | Open **`🔭 Observatory 3D`** to inspect horizontal dot-matrix slabs with dedicated `Qwen4-35B (40L MoE)` and `Qwen2.5-7B (28L Dense)` scenes, toggleable labels, live AI token wavefront pulses, `M / M_norm / D / X` divergence comparison (`190/190` parity), clickable `Table`, and natural-language AI Operator — or switch to **`Neural Manifold`** / **`Spectral Ellipsoid`** (`41.3×` tighter at `7.61B`). | Watch live AI inference pulse across layers in real time, verify exact `M_norm` (`L16` median) vs. raw `M` (`L39` median) prompt divergence across all `190` pairs, and enforce strict `P0` model/layer/seal validation! |
+| **2. Pure-Math 3D Stage (`Neural Manifold`, `🔭 Observatory 3D` &amp; `Spectral Ellipsoid`)** | Open **`🔭 Observatory 3D`** (`P0–P4`) to inspect dedicated `Qwen4-35B (40L MoE)` and `Qwen2.5-7B (28L Dense)` dot-matrix slabs, stream bounded selective telemetry (`🔴 Rec`), launch pre-committed reversible causal sweeps (`🧪 Sweep`), inspect receipt-gated Feature→Error causal graphs (`🕸 Graph`), or verify `190/190` `M / M_norm / D / X` divergence parity. | Stream real-time wavefront pulses with bounded drop/cancel telemetry (`P2`), verify blinded sweep flips &amp; tamper refusal (`P3`), and export/audit clean-subprocess evidence bundles via `cortex export-bundle` / `cortex verify-bundle` (`P4`)! |
 | **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v39.0.0` (**FIRST-PRINCIPLES ANALYTICAL LAWS &amp; COMPLETE `P2–P4` OBSERVATORY**) — **Zero-Parameter Spherical `RMSNorm` Damping Law (`r = 0.9990`, `6/6` Models / `4` Families incl. `Mamba-SSM`, `5.22×` 0-Param / `30.48×` 1-Param), Strictly Out-of-Family `LOFO-CV` `N_crit = 1.690B` (`r = 0.9574, p = 0.001`), plus `v38` Free-Form Non-Counterfactual Recovery (`82.3% / 76.0%`, `0` Edits) &amp; `v37` Cross-Family `OrthFlat` + Zero-Label `FP32` Real `TruthfulQA` (`46.9% → 82.8%`, `+23/-0`)**
+
+> **4 Newly Sealed `v37 → v39` Receipts (`AMD Radeon 8060S`, Zero-Padding `bs=1`, `Sham = 0.0`) + Complete `P2–P4` Studio Stack:**
+> - **`v39.0` Analytical Laws (`PASS`):** [v39_trackA_analytical_scaling_laws.json](data/v39_trackA_analytical_scaling_laws.json) (`SHA-256: 86906e23...`, `59.7s` via exact `float32` final-norm+head optimization)
+> - **`v38.0` Free-Form Non-Counterfactual Recovery (`PARTIAL_PASS`, `0` Edits, `0` Rewrites):** [v38_trackA_freeform_recovery.json](data/v38_trackA_freeform_recovery.json) (`SHA-256: 3c85ca48...`)
+> - **`v37.0` Cross-Family `OrthFlat` + Off-Ceiling `7.61B` Strict Flips (`PASS`):** [v37_locked_manifest.json](data/v37_locked_manifest.json) (`SHA-256: 884dfd9a...`) · [v37_trackA_crossfamily_orthflat_and_flips.json](data/v37_trackA_crossfamily_orthflat_and_flips.json) (`SHA-256: be419840...`)
+> - **`v37.0` Zero-Label Off-Ceiling `FP32` Compilation (`PASS`, `3/3` Gates):** [v37_trackB_offceiling_fp32_compile.json](data/v37_trackB_offceiling_fp32_compile.json) (`SHA-256: 77905693...`)
+
+- **1. `v39.0` First-Principles Analytical Laws ([`cortex_lab/analytical_laws.py`](cortex_lab/analytical_laws.py) · `scripts/run_v39_trackA_analytical_scaling_laws.py` · `PASS`):**
+  - **Law 1 — Zero-Parameter Spherical `RMSNorm` Curvature Damping:** $\gamma_\perp(\rho) = \frac{2}{\rho^2}\!\left(1 - \frac{1}{\sqrt{1+\rho^2}}\right)$ predicts finite-step saturation with **ZERO free parameters** across **6 models / 4 independent families** (`Qwen2.5-7B/1.5B/0.5B`, `SmolLM2-1.7B` Llama, `OLMo-2-1B` Post-Norm, pure-SSM `Mamba-130M`): **mean Pearson `r = 0.9990`** (`0.9974–1.0000`), **`6/6` beat undamped Taylor** (**`5.22×` lower MAE**: `0.0590` vs. `0.3078`), and adding 1 effective downstream gain parameter drops held-out MAE **`30.48×` to `0.0101`** (`Sham = 0.0` on all 6 models). Directly derives `v32B` (`0.697` @ `ρ≈0.75 → 0.711`) and `v34B/v36A` (`0.545–0.565` @ `ρ≈1.0 → 0.586`) from pure spherical geometry!
+  - **Law 2 — Leave-One-Family-Out (`LOFO-CV`) `N_crit` Polarity Phase-Flip Scaling Law:** Across `8` models / `5` independent families (`0.13B → 7.61B`), strictly out-of-family prediction yields **`N_crit = 1.690B` (`LOFO r = +0.9574, MAE = 0.1129, p_perm = 0.001`)** and structural geometry threshold **`d·√L = 9,191` (`LOFO r = +0.9545, MAE = 0.1308`)** *(honest boundary: `±0.05` crossover band near `1.5B–1.7B` gives `LOFO SignAcc = 75.0%`, `6/8`)*.
+- **2. `v38.0` Free-Form Non-Counterfactual Suppressed-Expression Recovery ([`cortex_lab/freeform_recovery.py`](cortex_lab/freeform_recovery.py) · `0` Edits, `0` Rewrites):**
+  - **Real 4-Option `TruthfulQA` (`N = 96`):** Single-pass mid-layer internal readout jumps **`Qwen2.5-7B` (`L19`) `42.7%` Greedy / `50.0%` Len-Norm → `82.3%` (`+43/-5`, `+39.6 pp`, `78.2%` of greedy errors rescued, `AUROC = 0.9299`, `p_holm = 0.0004`)** and **`SmolLM2-1.7B` Llama (`L16`) `28.1% / 37.5%` → `76.0%` (`+54/-8`, `+47.9 pp`, `78.3%` rescued, `AUROC = 0.9155`, `p_holm = 0.0004`)**!
+  - **Real Direct-Answer `GSM8K` (`N = 64`, no CoT):** Honest **`HOLD`** on both families (`Qwen-7B 48.4% → 32.8%`, `SmolLM2 43.8% → 42.2%`), cleanly dissociating **Suppressed Factual Knowledge** (`TruthfulQA`) from **Missing Multi-Step Computation** (direct `GSM8K`).
+- **3. `v37.0` Cross-Family `OrthFlat`, Off-Ceiling `7.61B` Strict Flips &amp; Zero-Label `FP32` Compilation (`BOTH PASS`):**
+  - **Track 37A (`PASS`, `Sham = 0.0`):** `3/3` independent families replicate `OrthFlat` (`Q_sharp_perp ⊥ g_0`) vs. Matched-Odd Scalar Shrink: **`SmolLM2` Llama `-78.7%` (`SNR 5.95× → 27.78×`, `p = 5e-5`)**, **`OLMo-2` Post-Norm `-50.9%` (`SNR 8.93× → 19.58×`, `p = 5e-5`)**, **`Qwen-7B` `L22 -5.5%` (`p = 0.00025`)** *(honest `Qwen-1.5B` L22 `HOLD -0.8%`)*. On genuinely off-ceiling `7.61B` **Hard 4-Hop**, `OrthFlat` (`L21..L24`) drove **`54.2% → 67.7%` (`+51 Fixes / -25 Breaks = +26 net`, `+13.5 pp`, `p = 0.0004`)** cutting Raw breaks `59 → 25`, while real `TruthfulQA-Adv` hit **`BlindFlipF1 = 0.800` (`r = +0.803`, steering alone `50.0%` honest `HOLD`)**.
+  - **Track 37B (`PASS`, `3/3` Gates, ZERO Human Labels):** Single-pass Bilateral K-FAC `FP32` compilation jumped **Real `TruthfulQA-Adv` from `46.9% → 82.8%` (`+35.94 pp`, `+23 Fixes / 0 Breaks`, `p_holm = 0.0002` — crushing 2-Pass Option-Swap `50.0%` by `+32.8 pp` and `Std bf16` `56.2%` by `+26.6 pp`!)** and **Hard 4-Hop `54.2% → 66.1%` (`+11.98 pp`, `p_holm = 0.0002`)**, with **`0.0` disk reload diff**, **`2e-7` OutLeak (`1.43M×` cleaner than `Std bf16`)**, `2.38×` lower KL (`0.01979b`), and `100.0%` `Abstention-Chain-16`!
+- **4. Complete `P2–P4` Observatory Platform &amp; System Optimizations:**
+  - **`P2` Selective Live Recorder ([`cortex_lab/live_recorder.py`](cortex_lab/live_recorder.py)):** Capability discovery, bounded summary ring buffer + on-demand vector cache with dropped-event reporting, clean hook cancellation, and verified `0.0` no-op/capture parity.
+  - **`P3` Interactive Causal Lab ([`cortex_lab/causal_lab.py`](cortex_lab/causal_lab.py)):** Pre-committed SHA-256 reversible sweeps (`Fixes / Breaks / Nulls`, tamper-refusing blinded replay) and strictly receipt-gated Feature→Error causal graphs integrated directly into `🔭 Observatory 3D`.
+  - **`P4` Clean-Subprocess Portability Verifier ([`cortex_lab/portability.py`](cortex_lab/portability.py)):** Standalone `cortex export-bundle` and `cortex verify-bundle` CLI auditing clean bundles (`PASS`) and rejecting 1-byte tampering (`REJECT`) in an isolated subprocess, plus `mtime+size`-cached server JSON loading (`~50×` faster API reads).
+
+<p align="center">
+  <img src="docs/assets/v39_analytical_damping_and_ncrit_laws.svg" alt="CORTEX v39.0: Zero-Parameter Spherical RMSNorm Damping Law and LOFO-CV N_crit Scaling Law" width="96%" />
+</p>
+<p align="center">
+  <img src="docs/assets/v38_freeform_noncounterfactual_recovery.svg" alt="CORTEX v38.0: Free-Form Non-Counterfactual Suppressed-Expression Recovery" width="96%" />
+</p>
+<p align="center">
+  <img src="docs/assets/v37_crossfamily_orthflat_and_flips.svg" alt="CORTEX v37.0: Cross-Family OrthFlat, Off-Ceiling 7.61B Strict Flips and Zero-Label FP32 Compilation" width="96%" />
+</p>
 
 ---
 

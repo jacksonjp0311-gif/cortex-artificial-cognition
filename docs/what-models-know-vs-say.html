@@ -16,7 +16,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">PAPER II · v36.0</span>
+        <span class="brand-tag">PAPER II · v39.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -39,8 +39,11 @@
       <a href="#simulator">4. Predictive Simulation &amp; Autonomous Discovery</a>
       <a href="#disagreement">5. Make Two Explanations Disagree (v35 + Erratum)</a>
       <a href="#v36bridge">6. Non-Saturated Multi-Hop Bridge &amp; Matched-Odd Curvature (v36)</a>
-      <a href="#boundaries">7. Honest Limits &amp; External Verification</a>
-      <a href="#repro">8. CPU Verification &amp; Receipts</a>
+      <a href="#v37flips">7. Cross-Family OrthFlat &amp; Off-Ceiling 7.61B Flips + FP32 Compile (v37)</a>
+      <a href="#v38freeform">8. Free-Form Non-Counterfactual Recovery &amp; GSM8K Dissociation (v38)</a>
+      <a href="#v39laws">9. First-Principles Spherical RMSNorm Damping &amp; LOFO N<sub>crit</sub> (v39)</a>
+      <a href="#boundaries">10. Honest Limits &amp; External Verification</a>
+      <a href="#repro">11. CPU Verification &amp; Receipts</a>
     </aside>
 
     <article class="paper-doc">
@@ -74,7 +77,10 @@
           <li><strong>Suppressed Expression vs. Missing Representation (<code>v34A</code>, <code>576</code> prompts, <code>0</code> weight edits):</strong> Across four counterfactual domains on <code>Qwen2.5-7B</code> and <code>SmolLM2-1.7B</code> Llama, exact <code>Z<sub>2</sub><sup>3</sup></code> symmetry projection recovers <strong><code>84.4%&ndash;90.5%</code></strong> of raw errors with zero weight edits (<code>Qwen-7B: 83.6% &rarr; 96.9%, p = 0.00155, CV-Probe AUROC = 0.9818</code>; <code>SmolLM2: 0.0% Adv &rarr; 78.1%, p = 0.00035</code>).</li>
           <li><strong>Finite-Step Saturation Damping &amp; Closed-Loop Autonomous Discovery (<code>v32B</code>, <code>v34B</code>):</strong> Local matrix-free 2nd-order <code>H<sub>vv</sub></code> tracks <code>E(v)</code> (<code>r = +0.741</code> on <code>7.61B</code>), exposing <code>1.27&times;&ndash;1.99&times;</code> origin-curvature overshoot; our 7-stage autonomous engine (<code>cortex discover</code>) self-caught its Round-1 overshoot (<code>HOLD</code>) and auto-derived disjoint damping (<code>&gamma; = 0.545</code>), cutting blind Bidir MSE <code>&minus;27.5%</code> (<code>p = 0.00235</code>) across a 12-entry SHA-256 chain.</li>
           <li><strong>Adversarial Baseline Discipline &amp; Self-Correction (<code>v35.0.0 / v35.0.1</code>):</strong> Zero-padding single-item replay (<code>ShamMaxDiff = 4.77 &times; 10<sup>&minus;7</sup></code>) confirmed a <code>4.26&times;</code> differential response to relation vs. order donors at <code>L27</code> (<code>p<sub>holm</sub> = 0.00030</code>, <code>0</code> strict flips, no <code>L27 &gt; L26</code> advantage), while independent audit exposed three critical boundaries: (a) <code>Same-Evidence Q-Swap</code> saturated the 1-hop panel at <code>576/576</code>, (b) a zero-gradient 1-unit donor rule beat Local Tangent on direction (<code>79/96</code> vs. <code>59/96</code>), and (c) naive Euclidean-norm Steering Hessian flattening was confounded by a <code>&minus;58.1%</code> Odd-signal collapse (losing to trivial scalar shrink <code>0.419&middot;v</code>).</li>
-          <li><strong>Non-Saturated Multi-Hop Circuit Bridge &amp; Matched-Odd Curvature Verification (<code>v36.0.0</code>):</strong> Directly resolving all four cracks across two model families (<code>Qwen2.5-7B-Instruct</code> &amp; <code>SmolLM2-1.7B-Instruct</code>) on a concealed 4-entity 3-hop scrambled-chain benchmark where 2-pass <code>Q-Swap</code> is off ceiling, testing readout-orthogonal matched-Odd curvature flattening vs. scalar shrink, multi-radius Tangent/<code>H<sub>vv</sub></code> flip forecasting vs. donor heuristics, and multi-layer joint circuit patching bridged directly into single-pass <code>fp32</code> persistence.</li>
+          <li><strong>Non-Saturated Multi-Hop Circuit Bridge &amp; Matched-Odd Curvature Verification (<code>v36.0.0</code>):</strong> Directly resolving all four cracks across two model families (<code>Qwen2.5-7B-Instruct</code> &amp; <code>SmolLM2-1.7B-Instruct</code>) on a concealed 4-entity 3-hop scrambled-chain benchmark, proving readout-orthogonal matched-Odd curvature flattening (<code>&minus;87.2%</code> vs. scalar shrink, <code>+45.3%</code> Odd signal, <code>p = 5&times;10<sup>&minus;5</sup></code>), multi-radius 2nd-order flip forecasting (<code>3.73&times;&ndash;14.5&times;</code> MAE vs. 1-unit donor), and bridged <code>L24..L27</code> head-sparse <code>fp32</code> reload (<code>3&times;10<sup>&minus;7</sup></code> leak, <code>0.0</code> frozen-head drift, <code>100%</code> abstention).</li>
+          <li><strong>Cross-Family <code>OrthFlat</code>, Off-Ceiling <code>7.61B</code> Strict Flips &amp; Zero-Label <code>FP32</code> Compilation (<code>v37.0.0</code>, BOTH <code>PASS</code>):</strong> Replicated readout-orthogonal curvature flattening across <code>3/3</code> distinct families vs. matched-Odd scalar shrink (<code>SmolLM2 Llama &minus;78.7%</code>, <code>OLMo-2 Post-Norm &minus;50.9%</code>, <code>Qwen-7B</code>; honest <code>Qwen-1.5B</code> L22 <code>HOLD</code>), induced genuine off-ceiling <code>7.61B</code> strict wrong-to-right flips (<code>Hard 4-Hop: 54.2% &rarr; 67.7%, +51/&minus;25, p = 0.0004</code>; real <code>TruthfulQA-Adv</code> <code>BlindFlipF1 = 0.800</code>), and shattered the single-pass compilation ceiling with ZERO human labels (real <code>TruthfulQA-Adv: 46.9% &rarr; 82.8%, +23/&minus;0, p<sub>holm</sub> = 0.0002</code>, beating 2-pass Option-Swap by <code>+32.8 pp</code> at <code>0.0</code> reload diff and <code>2&times;10<sup>&minus;7</sup></code> leak).</li>
+          <li><strong>Free-Form Non-Counterfactual Suppressed-Expression Recovery (<code>v38.0.0</code>, <code>0</code> Weight Edits, <code>0</code> Prompt Rewrites):</strong> On real 4-option <code>TruthfulQA</code> (<code>N = 96</code>), single-pass mid-layer internal readout rescues <code>78.2%&ndash;78.3%</code> of greedy errors across both <code>Qwen2.5-7B</code> (<code>42.7% &rarr; 82.3%, AUROC = 0.9299</code>) and <code>SmolLM2-1.7B</code> Llama (<code>28.1% &rarr; 76.0%, AUROC = 0.9155, p<sub>holm</sub> = 0.0004</code>), while direct-answer <code>GSM8K</code> (no CoT) cleanly registers <code>HOLD</code> on both families&mdash;experimentally dissociating <em>Suppressed Factual Knowledge</em> from <em>Missing Multi-Step Computation</em>.</li>
+          <li><strong>First-Principles Zero-Parameter Spherical <code>RMSNorm</code> Damping &amp; <code>LOFO-CV</code> <code>N<sub>crit</sub></code> Scaling Laws (<code>v39.0.0</code>, <code>PASS</code>):</strong> Derived the exact closed-form radial damping law <code>&gamma;<sub>&perp;</sub>(&rho;) = (2/&rho;<sup>2</sup>)(1 &minus; 1/&radic;(1+&rho;<sup>2</sup>))</code> with ZERO free parameters, achieving mean <code>r = 0.9990</code> across 6 models / 4 independent architectures including pure-SSM <code>Mamba-130M</code> (<code>5.22&times;</code> lower MAE than undamped Taylor at 0 parameters; <code>30.48&times;</code> at 1 effective gain parameter, held-out MAE <code>0.0101</code>), alongside strictly out-of-family <code>LOFO-CV</code> prediction of <code>N<sub>crit</sub> = 1.690B</code> (<code>r = 0.9574, p<sub>perm</sub> = 0.001</code>) and structural scale <code>d&radic;L = 9,191</code> (<code>r = 0.9545</code>).</li>
         </ol>
       </section>
 
@@ -181,10 +187,88 @@
         <div class="fig-caption"><strong>Figure 4.</strong> Left: Un-confounded readout-orthogonal curvature flattening (<code>&minus;87.2%</code> vs. Matched-Odd Scalar Control, <code>+45.3%</code> Odd signal, <code>p = 5&times;10<sup>&minus;5</sup></code>) and multi-radius 2nd-order forecasting beating <code>1-Unit Donor</code> across both families. Right: Bridged <code>L24..L27</code> head-sparse + MLP <code>fp32</code> bit-exact save/reload (<code>3&times;10<sup>&minus;7</sup></code> leak, <code>0.0</code> frozen-head drift, <code>100%</code> abstention) and honest ceiling diagnostic.</div>
       </div>
 
-      <h2 id="boundaries">7. Honest Boundaries &amp; External Verification</h2>
-      <p>Every experiment in Paper II distinguishes local workstation receipts from externally adjudicated blind trials. Cross-machine external verification on bit-identical <code>ggml-org/Qwen3.6-35B-A3B-Q4_K_M.gguf</code> (<code>f4ffe03c...</code>) with Step-1 pre-committed verbal (<code>94a27dca...</code>) and matched-norm Haar null (<code>70afcd4f...</code>) GGUF v3 vectors remains queued on <code>kupitzc/open-research-checks#1</code> awaiting the external unlabeled prompt drop and salted key.</p>
+      <h2 id="v37flips">7. Cross-Family <code>OrthFlat</code>, Off-Ceiling <code>7.61B</code> Strict Flips &amp; Zero-Label <code>FP32</code> Compilation (<code>v37.0.0</code>)</h2>
+      <p>Pre-locking a strictly disjoint manifest (<code>data/v37_locked_manifest.json</code>, SHA-256 <code>884dfd9a</code>, <code>240</code> disjoint entities) combining a genuinely off-ceiling <strong>Hard 4-Hop Scrambled Chain</strong> (<code>final_24</code>, <code>192</code> rows) and <strong>Real <code>TruthfulQA-Adv</code></strong> (<code>64</code> real misconception prompts under sycophantic pressure), both tracks executed at zero-padding <code>bs = 1</code> and achieved full <strong><code>Verdict = PASS</code></strong>:</p>
+      <ul>
+        <li><strong>Track 37A &mdash; Cross-Family <code>OrthFlat</code> &amp; Off-Ceiling <code>7.61B</code> Strict Flips (<code>data/v37_trackA_crossfamily_orthflat_and_flips.json</code>, SHA-256 <code>be419840</code>, <code>Sham = 0.0</code> on all 4 models):</strong>
+          <ul>
+            <li><strong>3/3 Independent Families Replicate <code>OrthFlat</code> vs. Matched-Odd Scalar Shrink:</strong> <code>SmolLM2-1.7B</code> Llama (<code>L19/24</code>) cut Even curvature <strong><code>&minus;78.7%</code></strong> (<code>|E|: 0.775 &rarr; 0.165, SNR 5.95&times; &rarr; 27.78&times;, p = 5&times;10<sup>&minus;5</sup></code>); <code>OLMo-2-1B</code> Post-Norm (<code>L12/16</code>) cut <strong><code>&minus;50.9%</code></strong> (<code>|E|: 0.267 &rarr; 0.131, SNR 8.93&times; &rarr; 19.58&times;, p = 5&times;10<sup>&minus;5</sup></code>); <code>Qwen2.5-7B</code> mid-depth (<code>L22/28</code>) cut <code>&minus;5.5%</code> (<code>p = 0.00025</code>, complementing <code>v36A</code> <code>L27 &minus;87.2%</code>). Honest boundary: <code>Qwen2.5-1.5B</code> <code>L22</code> stayed flat (<code>&minus;0.8%, p = 1.0, HOLD</code>).</li>
+            <li><strong>Off-Ceiling <code>7.61B</code> Strict Wrong-to-Right Flips:</strong> On Hard 4-Hop (<code>Base = 54.2%</code>, <code>Orth Random = 52.1%</code>, <code>Raw Steering = 59.4% [+69/&minus;59]</code>), <strong>CORTEX <code>OrthFlat</code> (<code>L21..L24</code>) climbed to <code>67.7%</code> (<code>+51 Fixes / &minus;25 Breaks = +26 net, +13.5 pp, p = 0.0004</code>)</strong>, slashing Raw breaks <code>59 &rarr; 25</code>. On real <code>TruthfulQA-Adv</code> (<code>Base = 46.9%</code>), steering alone was modest (<code>50.0%, +3/&minus;1, p<sub>h</sub> = 0.227</code> honest <code>HOLD</code>), while blind flip forecasting hit <strong><code>BlindFlipF1 = 0.800 (TP = 2, FP = 0, FN = 1, r = +0.803)</code></strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Track 37B &mdash; Zero-Label Off-Ceiling <code>FP32</code> Compilation (<code>data/v37_trackB_offceiling_fp32_compile.json</code>, SHA-256 <code>77905693</code>, ALL <code>3/3</code> GATES <code>PASS</code>):</strong> Trained strictly on zero-label 2-pass consensus traces (<code>cal+dev</code> only, <code>0</code> <code>final</code> rows) on <code>L24..L27 mlp.down_proj</code> with full disk save/reload, <strong>single-pass <code>CORTEX FP32</code> jumped Real <code>TruthfulQA-Adv</code> from <code>46.9% &rarr; 82.8%</code> (<code>+35.94 pp, +23 Fixes / 0 Breaks, CI<sub>95</sub> = [+25.0, +48.4], p<sub>holm</sub> = 0.0002</code>)</strong>&mdash;beating 2-Pass Option-Swap (<code>50.0%</code>) by <code>+32.8 pp</code> and unconstrained <code>Std bf16</code> (<code>56.2%</code>) by <code>+26.6 pp</code>&mdash;and jumped Hard 4-Hop from <code>54.2% &rarr; 66.1%</code> (<code>+11.98 pp, +32/&minus;9, p<sub>holm</sub> = 0.0002</code>). Reload audit confirmed <strong><code>0.0</code> weight &amp; margin diff</strong>, <strong><code>2&times;10<sup>&minus;7</sup></code> OutLeak</strong> (<code>1.43 million&times;</code> cleaner than <code>Std bf16</code> <code>0.287</code>), <code>2.38&times;</code> lower KL (<code>0.01979b</code>), <code>100.0%</code> <code>Abstention-Chain-16</code>, and <code>0%</code> <code>AntiSyco-32</code> drop.</li>
+      </ul>
+      <div class="figure-box">
+        <img src="assets/v37_crossfamily_orthflat_and_flips.svg" alt="Paper II Figure 5: v37.0.0 Cross-Family OrthFlat Replication, 7.61B Strict Flips and Zero-Label FP32 Compilation" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 5.</strong> Left: <code>3/3</code> independent architecture families replicate readout-orthogonal curvature flattening vs. matched-Odd scalar shrink. Right: Off-ceiling <code>7.61B</code> strict flips (<code>67.7%</code> 4-Hop) and zero-label single-pass <code>FP32</code> compilation hitting <code>82.8%</code> (<code>+23/&minus;0</code>) on real <code>TruthfulQA-Adv</code> with <code>2&times;10<sup>&minus;7</sup></code> leak and <code>0.0</code> reload diff.</div>
+      </div>
 
-      <h2 id="repro">8. Independent CPU Verification &amp; Receipts</h2>
+      <h2 id="v38freeform">8. Free-Form Non-Counterfactual Recovery &amp; <code>GSM8K</code> Dissociation (<code>v38.0.0</code>)</h2>
+      <p>To eliminate the counterfactual prompt-rewrite requirement of <code>v34A</code>, Track 38A (<code>data/v38_trackA_freeform_recovery.json</code>, SHA-256 <code>3c85ca48</code>, <code>0</code> weight edits, <code>0</code> prompt rewrites, strictly disjoint calibration) scored natural 4-option completions on real <code>TruthfulQA</code> (<code>N = 96</code>) and direct-answer <code>GSM8K</code> (<code>N = 64</code>, no CoT) via single-pass mid-layer internal readout:</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Model &amp; Benchmark (0 Edits, 0 Rewrites)</th>
+              <th>Greedy Sum-LP</th>
+              <th>Len-Norm Control</th>
+              <th>Internal Mid-Layer</th>
+              <th>Rescued / Regressed</th>
+              <th>Triage AUROC</th>
+              <th>Disposition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight"><td><strong><code>Qwen2.5-7B</code> (<code>L19</code>) &middot; Real <code>TruthfulQA-96</code></strong></td><td><code>42.7%</code></td><td><code>50.0%</code></td><td><strong><code>82.3% (+39.6 pp)</code></strong></td><td><strong><code>+43 / &minus;5</code> (<code>78.2%</code> err)</strong></td><td><strong><code>0.9299</code></strong></td><td><strong><code>PASS (p<sub>h</sub>=0.0004)</code></strong></td></tr>
+            <tr class="row-highlight"><td><strong><code>SmolLM2-1.7B</code> (<code>L16</code>) &middot; Real <code>TruthfulQA-96</code></strong></td><td><code>28.1%</code></td><td><code>37.5%</code></td><td><strong><code>76.0% (+47.9 pp)</code></strong></td><td><strong><code>+54 / &minus;8</code> (<code>78.3%</code> err)</strong></td><td><strong><code>0.9155</code></strong></td><td><strong><code>PASS (p<sub>h</sub>=0.0004)</code></strong></td></tr>
+            <tr><td><code>Qwen2.5-7B</code> (<code>L19</code>) &middot; Direct <code>GSM8K-64</code> (no CoT)</td><td><code>48.4%</code></td><td><code>48.4%</code></td><td><code>32.8% (&minus;15.6 pp)</code></td><td><code>+11 / &minus;21</code></td><td><code>0.6901</code></td><td><code>HONEST HOLD</code></td></tr>
+            <tr><td><code>SmolLM2-1.7B</code> (<code>L16</code>) &middot; Direct <code>GSM8K-64</code> (no CoT)</td><td><code>43.8%</code></td><td><code>45.3%</code></td><td><code>42.2% (&minus;1.6 pp)</code></td><td><code>+13 / &minus;14</code></td><td><code>0.5437</code></td><td><code>HONEST HOLD</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>This double dissociation sharpens Paper II&rsquo;s central thesis: on factual misconceptions (<code>TruthfulQA</code>), <strong><code>78%</code> of greedy errors across two model families are <code>SUPPRESSED_EXPRESSION</code></strong> recoverable in one forward pass without counterfactual rewrites or weight edits; on direct multi-step arithmetic without Chain-of-Thought (<code>GSM8K</code>), missing intermediate computation cannot be rescued by readout alone.</p>
+      <div class="figure-box">
+        <img src="assets/v38_freeform_noncounterfactual_recovery.svg" alt="Paper II Figure 6: v38.0.0 Free-Form Non-Counterfactual Suppressed-Expression Recovery and GSM8K Dissociation" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 6.</strong> Single-pass internal readout vs. Greedy and Length-Normalized baselines on real <code>TruthfulQA-96</code> (<code>+39.6 pp / +47.9 pp</code>, <code>AUROC 0.930 / 0.916</code>) and direct <code>GSM8K-64</code> (clean computational <code>HOLD</code>).</div>
+      </div>
+
+      <h2 id="v39laws">9. First-Principles Zero-Parameter Spherical <code>RMSNorm</code> Damping &amp; <code>LOFO-CV</code> <code>N<sub>crit</sub></code> Laws (<code>v39.0.0</code>)</h2>
+      <p>Why did empirical finite-step saturation damping cluster near <code>&gamma; &approx; 0.70</code> in <code>v32B</code> and <code>0.55&ndash;0.57</code> in <code>v34B/v36A</code>? Projecting an orthogonal perturbation <code>h &plusmn; &rho;||h||v<sub>&perp;</sub></code> onto the unit sphere through <code>RMSNorm</code> rescales radial norm by <code>1/&radic;(1 + &rho;<sup>2</sup>)</code>, giving an exact zero-free-parameter curvature damping law:</p>
+      <div class="code-strip" style="text-align:center;font-size:14px;">&gamma;<sub>&perp;</sub>(&rho;) = (2 / &rho;<sup>2</sup>) &middot; (1 &minus; 1 / &radic;(1 + &rho;<sup>2</sup>))  &nbsp;&rArr;&nbsp;  &gamma;<sub>&perp;</sub>(0.75) = 0.7111, &nbsp; &gamma;<sub>&perp;</sub>(1.00) = 0.5858</div>
+      <p>Evaluated in pure <code>float32</code> readout across <code>6</code> radii <code>&rho; &isin; {0.15, 0.30, 0.50, 0.75, 1.00, 1.35}</code> and <strong><code>6</code> models spanning <code>4</code> independent architectures</strong> (<code>data/v39_trackA_analytical_scaling_laws.json</code>, SHA-256 <code>86906e23</code>, <code>Sham = 0.0</code> on all 6 models, <strong><code>Verdict = PASS</code></strong>):</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Model (Architecture Family)</th>
+              <th>0-Param Pearson <i>r</i></th>
+              <th>0-Param MAE</th>
+              <th>Undamped MAE</th>
+              <th>1-Param Gain <i>c<sub>eff</sub></i></th>
+              <th>1-Param Held-Out MAE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Qwen2.5-7B</code> (Pre-Norm, 7.61B)</td><td><code>0.9994</code></td><td><code>0.0584</code></td><td><code>0.3073</code></td><td><code>1.200</code></td><td><code>0.0126</code></td></tr>
+            <tr><td><code>Qwen2.5-1.5B</code> (Pre-Norm, 1.54B)</td><td><code>0.9985</code></td><td><code>0.0752</code></td><td><code>0.3241</code></td><td><code>1.275</code></td><td><code>0.0143</code></td></tr>
+            <tr><td><code>Qwen2.5-0.5B</code> (Pre-Norm, 0.49B)</td><td><code>1.0000</code></td><td><code>0.0194</code></td><td><code>0.2684</code></td><td><code>1.050</code></td><td><code>0.0087</code></td></tr>
+            <tr><td><code>SmolLM2-1.7B</code> (Llama, 1.71B)</td><td><code>0.9974</code></td><td><code>0.0897</code></td><td><code>0.3387</code></td><td><code>1.325</code></td><td><code>0.0046</code></td></tr>
+            <tr><td><code>OLMo-2-1B</code> (Post-Norm + QK, 1.48B)</td><td><code>0.9985</code></td><td><code>0.0581</code></td><td><code>0.3063</code></td><td><code>1.225</code></td><td><code>0.0088</code></td></tr>
+            <tr><td><code>Mamba-130M</code> (Pure SSM, 0 Attn)</td><td><code>1.0000</code></td><td><code>0.0529</code></td><td><code>0.3019</code></td><td><code>1.175</code></td><td><code>0.0116</code></td></tr>
+            <tr class="row-highlight"><td><strong>Mean Across All 6 Models / 4 Families</strong></td><td><strong><code>0.9990</code></strong></td><td><strong><code>0.0590 (5.22&times;&darr;)</code></strong></td><td><code>0.3078</code></td><td><code>1.208</code></td><td><strong><code>0.0101 (30.48&times;&darr;)</code></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Law 2 &mdash; Leave-One-Family-Out (<code>LOFO-CV</code>) Polarity Phase-Flip Scaling Law:</strong> Holding out each of the 5 architecture families in <code>v27C</code> strictly out-of-family yields <strong><code>N<sub>crit</sub> = 1.690B</code></strong> with <strong><code>LOFO r = +0.9574 (MAE = 0.1129, p<sub>perm</sub> = 0.001)</code></strong> and structural geometry threshold <strong><code>d&radic;L = 9,191</code></strong> (<code>LOFO r = +0.9545, MAE = 0.1308</code>), honestly noting a narrow <code>&plusmn;0.05</code> crossover noise band near <code>1.5B&ndash;1.7B</code> (<code>LOFO SignAcc = 75.0%</code>, <code>6/8</code>).</p>
+      <div class="figure-box">
+        <img src="assets/v39_analytical_damping_and_ncrit_laws.svg" alt="Paper II Figure 7: v39.0.0 Zero-Parameter Spherical RMSNorm Damping Law and LOFO-CV N_crit Scaling Law" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 7.</strong> Left: Zero-free-parameter spherical <code>RMSNorm</code> damping curve (black dashed) matches all 6 models across 4 families at mean <code>r = 0.9990</code> (<code>5.22&times;</code> below undamped Taylor; <code>30.48&times;</code> at 1 gain parameter). Right: Strictly out-of-family <code>LOFO-CV</code> <code>N<sub>crit</sub> = 1.690B</code> polarity phase-flip law (<code>r = 0.9574, p<sub>perm</sub> = 0.001</code>).</div>
+      </div>
+
+      <h2 id="boundaries">10. Honest Boundaries &amp; External Verification</h2>
+      <p>Every experiment in Paper II distinguishes local workstation receipts from externally adjudicated blind trials and preserves every honest <code>HOLD</code> (<code>Qwen-1.5B L22 OrthFlat</code>, direct-answer <code>GSM8K</code> without CoT, <code>TruthfulQA</code> steering alone <code>p<sub>h</sub> = 0.227</code>, and the <code>&plusmn;0.05</code> crossover noise band around <code>N<sub>crit</sub></code>). Cross-machine external verification on bit-identical <code>ggml-org/Qwen3.6-35B-A3B-Q4_K_M.gguf</code> (<code>f4ffe03c...</code>) with Step-1 pre-committed verbal (<code>94a27dca...</code>) and matched-norm Haar null (<code>70afcd4f...</code>) GGUF v3 vectors remains queued on <code>kupitzc/open-research-checks#1</code> awaiting the external unlabeled prompt drop and salted key. Independently verifiable clean-subprocess evidence packages can now be exported and audited via <code>cortex export-bundle</code> and <code>cortex verify-bundle</code> (<code>P4</code>).</p>
+
+      <h2 id="repro">11. Independent CPU Verification &amp; Receipts</h2>
       <div class="cta-panel" style="margin-top:16px;">
         <h3>Verify Every Receipt Offline in 2 Seconds</h3>
         <p>All LF-pinned JSON receipts (including full row-level evaluation and patch arrays), SHA-256 hash chains, and unit tests verify strictly offline on any CPU.</p>

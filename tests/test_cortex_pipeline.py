@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "36.0.0")
+        self.assertEqual(health["version"], "39.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         f2 = self._get_json("/api/v23/scale35b_causal_steering")
@@ -175,7 +175,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "36.0.0")
+        self.assertEqual(studio_st["version"], "39.0.0")
 
         fr_sum = self._get_json("/api/frontiers/summary")
         self.assertIn("progress", fr_sum)
@@ -278,6 +278,67 @@ class TestCortexLocalServer(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError) as ctx_p0:
                 urllib.request.urlopen(req_p0, timeout=10)
             self.assertEqual(ctx_p0.exception.code, 400)
+
+        # v37-v39 Receipts + P2 Live Recording + P3 Reversible Sweep & Causal Graph HTTP API!
+        v37a = self._get_json("/api/v37/trackA")
+        self.assertEqual(v37a["verdict"], "PASS")
+        self.assertGreaterEqual(v37a["part1_crossfamily_orthflat"]["n_families_genuine_pass_p_holm_lt_001"], 3)
+        v37b = self._get_json("/api/v37/trackB")
+        self.assertEqual(v37b["verdict"], "PASS")
+        self.assertGreater(v37b["arms"]["cortex_mlp_fp32_persist"]["truthfulqa_adv_acc"], 0.75)
+        v38a = self._get_json("/api/v38/trackA")
+        self.assertTrue(v38a["zero_counterfactual_rewrites_verified"])
+        v39a = self._get_json("/api/v39/trackA")
+        self.assertGreaterEqual(v39a["law2_lofo_ncrit_scaling"]["lofo_param_pearson_r"], 0.90)
+
+        # P2 Capabilities, Bounded Capture, On-Demand Vector & Clean Cancel
+        caps = self._get_json("/api/observatory/capabilities")
+        self.assertIn("pytorch_hooks", caps["backends"])
+        req_rs = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/api/observatory/record/start",
+            data=json.dumps({"scene": "qwen25_7b", "selected_layers": [0, 19], "max_summary_events": 2, "max_vector_cache_entries": 2}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req_rs, timeout=10) as r_rs:
+            rec_sid = json.loads(r_rs.read().decode("utf-8"))["session_id"]
+        for st_i in range(3):
+            req_ev = urllib.request.Request(
+                f"http://127.0.0.1:{self.port}/api/observatory/record/event",
+                data=json.dumps({"session_id": rec_sid, "step": st_i, "token_str": f"t{st_i}", "full_vectors": {"0": [0.1, 0.2, 0.3], "19": [0.4, 0.5, 0.6]}}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req_ev, timeout=10) as r_ev:
+                self.assertTrue(json.loads(r_ev.read().decode("utf-8"))["accepted"])
+        rec_stream = self._get_json(f"/api/observatory/record/stream?session_id={rec_sid}")
+        self.assertEqual(rec_stream["dropped_summary_events"], 1)  # 3 pushed into max=2 ring!
+        self.assertGreaterEqual(rec_stream["dropped_vector_entries"], 4)
+        vec_latest = self._get_json(f"/api/observatory/record/vector?session_id={rec_sid}&step=2&layer=19")
+        self.assertEqual(vec_latest["dim"], 3)
+        req_rc = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/api/observatory/record/cancel",
+            data=json.dumps({"session_id": rec_sid}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req_rc, timeout=10) as r_rc:
+            self.assertTrue(json.loads(r_rc.read().decode("utf-8"))["cancelled"])
+
+        # P3 Reversible Sweep + Scored Causal Graph
+        req_sw = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/api/observatory/sweep",
+            data=json.dumps({"scene": "qwen25_7b", "layer": 23, "alpha": 1.0, "mode": "orthflat"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req_sw, timeout=10) as r_sw:
+            sw_res = json.loads(r_sw.read().decode("utf-8"))
+        self.assertTrue(sw_res["restored_clean"])
+        self.assertEqual(len(sw_res["forecast_commitment_sha256"]), 64)
+        cg = self._get_json("/api/observatory/causal_graph")
+        self.assertTrue(cg["only_scored_features_included"])
+        self.assertGreaterEqual(cg["n_edges"], 5)
 
         req_tri = urllib.request.Request(
             f"http://127.0.0.1:{self.port}/api/frontiers/accessibility_triage",
@@ -1426,6 +1487,59 @@ class TestCortexStudioV16SDK(unittest.TestCase):
         )
         self.assertTrue(syn_curv["matched_odd_decision"]["genuine_unconfounded_flattening_pass"])
         self.assertGreater(syn_curv["matched_odd_decision"]["even_reduction_vs_scalar_shrink_pct"], 80.0)
+
+        # 15. v37-v39 & P2/P3/P4 Full System Evolution Unit Tests!
+        # (a) P3 Blinded Replay + Seal Tamper Refusal
+        from cortex_lab.causal_lab import replay_blinded_sweep, run_reversible_sweep
+        sw_p3 = run_reversible_sweep(data_dir=REPO_ROOT / "data", scene="qwen25_7b", layer=23, alpha=1.0, mode="orthflat")
+        steered_map = {it["id"]: it["m_steered"] for it in sw_p3["sample_items"]}
+        # Build synthetic 3-item blinded replay testing Fix, Break, and Null + Tamper Refusal
+        c_pay = {
+            "scene": "qwen25_7b", "layer": 23, "alpha": 1.0, "mode": "orthflat", "source_receipt": "syn",
+            "forecast_rows": [
+                {"id": "i1", "m_base": -1.0, "pred_dm": 2.0, "blind_directional_call": 1},
+                {"id": "i2", "m_base": 1.0, "pred_dm": -2.0, "blind_directional_call": -1},
+                {"id": "i3", "m_base": 2.0, "pred_dm": 0.0, "blind_directional_call": 0},
+            ],
+        }
+        c_sha = canonical_sha256(c_pay)
+        rep_ok = replay_blinded_sweep(c_pay, c_sha, {"i1": 1.0, "i2": -1.0, "i3": 2.0}, {"i1": 1, "i2": 1, "i3": 1})
+        self.assertEqual(rep_ok["wrong_to_right_fixes"], 1)
+        self.assertEqual(rep_ok["right_to_wrong_breaks"], 1)
+        self.assertEqual(rep_ok["directional_accuracy"], 1.0)
+        with self.assertRaises(ValueError):
+            replay_blinded_sweep(c_pay, "0" * 64, {"i1": 1.0, "i2": -1.0, "i3": 2.0}, {"i1": 1, "i2": 1, "i3": 1})
+
+        # (b) P4 Portability Verifier: Clean Subprocess PASS + 1-Byte Tamper REJECT!
+        import zipfile
+        from cortex_lab.portability import export_evidence_bundle, verify_bundle_clean_process
+        with tempfile.TemporaryDirectory() as td_p4:
+            bz = Path(td_p4) / "p4_bundle.zip"
+            export_evidence_bundle(
+                repo_root=REPO_ROOT,
+                bundle_out_zip=bz,
+                receipt_rel_paths=["data/v37_trackA_crossfamily_orthflat_and_flips.json", "data/v37_trackB_offceiling_fp32_compile.json"],
+                manifest_rel_path="data/v37_locked_manifest.json",
+            )
+            v_ok = verify_bundle_clean_process(bz, repo_root=REPO_ROOT)
+            self.assertTrue(v_ok["verified"])
+            self.assertEqual(v_ok["subprocess_exit_code"], 0)
+            bz_bad = Path(td_p4) / "p4_tampered.zip"
+            with zipfile.ZipFile(bz, "r") as zin, zipfile.ZipFile(bz_bad, "w") as zout:
+                for nm in zin.namelist():
+                    raw = zin.read(nm)
+                    if nm.endswith("v37_locked_manifest.json"):
+                        raw = raw.replace(b"v37.0.0", b"v37.9.9", 1)
+                    zout.writestr(nm, raw)
+            v_bad = verify_bundle_clean_process(bz_bad, repo_root=REPO_ROOT)
+            self.assertFalse(v_bad["verified"])
+            self.assertNotEqual(v_bad["subprocess_exit_code"], 0)
+
+        # (c) v39 Analytical Spherical RMSNorm Damping Law exact math checks
+        from cortex_lab.analytical_laws import analytic_rmsnorm_damping_perp
+        self.assertAlmostEqual(analytic_rmsnorm_damping_perp(0.0), 1.0, places=5)
+        self.assertAlmostEqual(analytic_rmsnorm_damping_perp(1.0), 2.0 * (1.0 - 1.0 / (2.0 ** 0.5)), places=6)
+        self.assertAlmostEqual(analytic_rmsnorm_damping_perp(0.75), 0.711111, places=4)
 
 
 if __name__ == "__main__":

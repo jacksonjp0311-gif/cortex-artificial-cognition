@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v36.0.0"
+            prog.get("current_version") == "v39.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Internal Engineering Milestone Rubric synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1555,7 +1555,171 @@ def main() -> int:
         f"v36.0 P0/P1 Observatory (190/190 pairs: M med L{p190['median_peak_M']:.0f} -> M_norm med L{p190['median_peak_M_norm']:.0f}, D med L{p190['median_peak_D']:.1f}) & Two-Paper Suite (Paper I + Paper II HTML/LaTeX/PDF) verified",
     )
 
-    # Validate XML well-formedness on all v16.4-v35.0 vector SVGs
+    # 74. v37.0.0 Track 37A: Cross-Family OrthFlat Replication (3/3 Families PASS) & Off-Ceiling 7.61B Strict Flips
+    v37m_p = DATA_DIR / "v37_locked_manifest.json"
+    v37a_p = DATA_DIR / "v37_trackA_crossfamily_orthflat_and_flips.json"
+    if v37m_p.exists() and v37a_p.exists():
+        v37m = json.loads(v37m_p.read_text(encoding="utf-8"))
+        v37a = json.loads(v37a_p.read_text(encoding="utf-8"))
+        m_sha = v37m.get("manifest_sha256", "")
+        m_calc = canonical_sha256({k: v for k, v in v37m.items() if k != "manifest_sha256"})
+        a_sha = v37a.get("sha256", "")
+        a_calc = canonical_sha256({k: v for k, v in v37a.items() if k != "sha256"})
+        p1 = v37a["part1_crossfamily_orthflat"]
+        p2_4h = v37a["part2_offceiling_7b_strict_flips"]["panel_a_hard_4hop_192"]["arms"]["orthflat_steering"]
+        p2_tq = v37a["part2_offceiling_7b_strict_flips"]["panel_b_real_truthfulqa_adv_64"]["blind_flip_forecast_audit"]
+        check(
+            m_sha == m_calc
+            and a_sha == a_calc
+            and v37m["disjointness_audit"]["strictly_disjoint_verified"] is True
+            and v37a.get("manifest_sha256") == m_sha
+            and v37a.get("verdict") == "PASS"
+            and p1["n_families_genuine_pass_p_holm_lt_001"] >= 3
+            and p1["all_shams_lt_1e4"] is True
+            and p2_4h["steered_acc"] > p2_4h["base_acc"] + 0.10
+            and p2_4h["p_holm"] < 0.01
+            and p2_tq["flip_f1"] >= 0.75,
+            f"v37.0 Track 37A Cross-Family OrthFlat & 7.61B Strict Flips PASS ({p1['n_families_genuine_pass_p_holm_lt_001']}/3 families, 4-Hop {p2_4h['base_acc']*100:.1f}%->{p2_4h['steered_acc']*100:.1f}% +{p2_4h['wrong_to_right_fixes']}/-{p2_4h['right_to_wrong_breaks']}, TQA FlipF1={p2_tq['flip_f1']:.3f}, SHA={a_sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v37_locked_manifest.json or data/v37_trackA_crossfamily_orthflat_and_flips.json")
+
+    # 75. v37.0.0 Track 37B: Zero-Label Off-Ceiling 7.61B FP32 Compilation (Real TQA 46.9%->82.8%, +23/-0, 0.0 Reload)
+    v37b_p = DATA_DIR / "v37_trackB_offceiling_fp32_compile.json"
+    if v37b_p.exists():
+        v37b = json.loads(v37b_p.read_text(encoding="utf-8"))
+        b_sha = v37b.get("sha256", "")
+        b_calc = canonical_sha256({k: v for k, v in v37b.items() if k != "sha256"})
+        c32 = v37b["arms"]["cortex_mlp_fp32_persist"]
+        sr = c32["save_reload_audit"]
+        tf = c32["truthfulqa_flips"]
+        check(
+            b_sha == b_calc
+            and v37b.get("verdict") == "PASS"
+            and v37b.get("zero_final_panel_leakage") is True
+            and c32["truthfulqa_adv_acc"] >= 0.80
+            and tf["right_to_wrong_breaks"] == 0
+            and c32["hard4hop_acc"] >= 0.65
+            and sr["bit_exact_reload_verified"] is True
+            and sr["max_weight_reload_diff"] == 0.0
+            and sr["max_eval_margin_reload_diff"] == 0.0
+            and sr["post_reload_max_out_leak"] < 1e-5
+            and c32["abstention_chain_16_acc"] == 1.0,
+            f"v37.0 Track 37B Zero-Label Off-Ceiling FP32 Compile PASS (Real TQA {tf['base_acc']*100:.1f}%->{tf['steered_acc']*100:.1f}% +{tf['wrong_to_right_fixes']}/-{tf['right_to_wrong_breaks']}, 4-Hop {c32['hard4hop_acc']*100:.1f}%, Reload=0.0, OutLeak={sr['post_reload_max_out_leak']:.1e}, Abstain=100%, SHA={b_sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v37_trackB_offceiling_fp32_compile.json")
+
+    # 76. v38.0.0 Track 38A: Free-Form Non-Counterfactual Suppressed-Expression Recovery (0 Weight Edits, 0 Rewrites)
+    v38a_p = DATA_DIR / "v38_trackA_freeform_recovery.json"
+    if v38a_p.exists():
+        v38a = json.loads(v38a_p.read_text(encoding="utf-8"))
+        sha38 = v38a.get("sha256", "")
+        calc38 = canonical_sha256({k: v for k, v in v38a.items() if k != "sha256"})
+        q_tqa = v38a["families"]["qwen25_7b"]["panels"]["truthfulqa_multi_96"]
+        s_tqa = v38a["families"]["smollm2_17b_llama"]["panels"]["truthfulqa_multi_96"]
+        check(
+            sha38 == calc38
+            and v38a.get("zero_counterfactual_rewrites_verified") is True
+            and v38a.get("zero_weight_edits_verified") is True
+            and q_tqa["internal_guided_acc"] >= 0.80
+            and q_tqa["vs_greedy"]["p_holm"] < 0.001
+            and q_tqa["divergence_error_triage_auroc"] >= 0.90
+            and s_tqa["internal_guided_acc"] >= 0.72
+            and s_tqa["vs_greedy"]["p_holm"] < 0.001
+            and s_tqa["divergence_error_triage_auroc"] >= 0.90,
+            f"v38.0 Track 38A Free-Form Non-Counterfactual Recovery verified (Qwen-7B TQA {q_tqa['greedy_acc']*100:.1f}%->{q_tqa['internal_guided_acc']*100:.1f}% AUROC={q_tqa['divergence_error_triage_auroc']:.3f}; SmolLM2 {s_tqa['greedy_acc']*100:.1f}%->{s_tqa['internal_guided_acc']*100:.1f}% AUROC={s_tqa['divergence_error_triage_auroc']:.3f}; GSM8K honest HOLD, SHA={sha38[:12]})",
+        )
+    else:
+        check(False, "Missing data/v38_trackA_freeform_recovery.json")
+
+    # 77. v39.0.0 Track 39A: Zero-Parameter Spherical RMSNorm Damping Law & LOFO-CV N_crit Scaling Law (PASS)
+    v39a_p = DATA_DIR / "v39_trackA_analytical_scaling_laws.json"
+    if v39a_p.exists():
+        v39a = json.loads(v39a_p.read_text(encoding="utf-8"))
+        sha39 = v39a.get("sha256", "")
+        calc39 = canonical_sha256({k: v for k, v in v39a.items() if k != "sha256"})
+        l1 = v39a["law1_spherical_rmsnorm_damping"]
+        l2 = v39a["law2_lofo_ncrit_scaling"]
+        check(
+            sha39 == calc39
+            and v39a.get("verdict") == "PASS"
+            and l1["n_models_tested"] == 6
+            and l1["n_zero_param_beats_undamped"] == 6
+            and l1["mean_zero_param_pearson_r"] >= 0.99
+            and l1["mean_zero_param_mae"] < 0.08
+            and l1["mean_one_param_heldout_mae"] < 0.02
+            and l2["lofo_param_pearson_r"] >= 0.95
+            and l2["lofo_struct_pearson_r"] >= 0.95
+            and l2["lofo_perm_p_value"] <= 0.005,
+            f"v39.0 Track 39A First-Principles Analytical Laws PASS (Law 1 0-Param Spherical RMSNorm 6/6 r={l1['mean_zero_param_pearson_r']:.4f} MAE={l1['mean_zero_param_mae']:.4f} vs {l1['mean_undamped_taylor_mae']:.4f}, 1P={l1['mean_one_param_heldout_mae']:.4f}; Law 2 LOFO N_crit={l2['estimated_ncrit_billions']:.2f}B r={l2['lofo_param_pearson_r']:.4f} p={l2['lofo_perm_p_value']}, SHA={sha39[:12]})",
+        )
+    else:
+        check(False, "Missing data/v39_trackA_analytical_scaling_laws.json")
+
+    # 78. v39.0.0 Complete P2-P4 Platform Checks (Live Recorder, Causal Lab Sweep/Graph, Clean-Subprocess Verifier)
+    import tempfile
+    import zipfile
+    from cortex_lab.live_recorder import BoundedCaptureSession, discover_recording_capabilities
+    from cortex_lab.causal_lab import build_scored_feature_error_graph, replay_blinded_sweep, run_reversible_sweep
+    from cortex_lab.portability import export_evidence_bundle, verify_bundle_clean_process
+    caps = discover_recording_capabilities()
+    rec_sess = BoundedCaptureSession("verify_p2", scene="qwen25_7b", selected_layers=[24, 27], max_summary_events=4, max_vector_cache_entries=2)
+    for _i in range(6):
+        rec_sess.record_token_event(step=_i, token_str=f"t{_i}", full_vectors={27: [float(_i), 1.0, 0.5]})
+    rec_canc = rec_sess.cancel()
+    swp = run_reversible_sweep(data_dir=DATA_DIR, scene="qwen25_7b", layer=23, alpha=1.0, mode="orthflat")
+    c_pay = {
+        "scene": "qwen25_7b", "layer": 23, "alpha": 1.0, "mode": "orthflat", "source_receipt": "verify",
+        "forecast_rows": [
+            {"id": "i1", "m_base": -1.0, "pred_dm": 2.0, "blind_directional_call": 1},
+            {"id": "i2", "m_base": 1.0, "pred_dm": -2.0, "blind_directional_call": -1},
+            {"id": "i3", "m_base": 2.0, "pred_dm": 0.0, "blind_directional_call": 0},
+        ],
+    }
+    c_sha = canonical_sha256(c_pay)
+    rep_ok = replay_blinded_sweep(c_pay, c_sha, {"i1": 1.0, "i2": -1.0, "i3": 2.0}, {"i1": 1, "i2": 1, "i3": 1})
+    tamper_refused = False
+    try:
+        replay_blinded_sweep(c_pay, "0" * 64, {"i1": 1.0, "i2": -1.0, "i3": 2.0}, {"i1": 1, "i2": 1, "i3": 1})
+    except ValueError:
+        tamper_refused = True
+    gph = build_scored_feature_error_graph(DATA_DIR)
+    with tempfile.TemporaryDirectory() as _td:
+        bz = Path(_td) / "verify_bundle.zip"
+        export_evidence_bundle(
+            repo_root=REPO_ROOT,
+            bundle_out_zip=bz,
+            receipt_rel_paths=["data/v39_trackA_analytical_scaling_laws.json", "data/v37_trackB_offceiling_fp32_compile.json"],
+            manifest_rel_path="data/v37_locked_manifest.json",
+        )
+        p4_clean = verify_bundle_clean_process(bz, repo_root=REPO_ROOT)
+        bz_bad = Path(_td) / "tampered_bundle.zip"
+        with zipfile.ZipFile(bz, "r") as zin, zipfile.ZipFile(bz_bad, "w") as zout:
+            for nm in zin.namelist():
+                raw = zin.read(nm)
+                if nm.endswith("v37_locked_manifest.json"):
+                    raw = raw.replace(b"v37.0.0", b"v37.9.9", 1)
+                zout.writestr(nm, raw)
+        p4_tamper = verify_bundle_clean_process(bz_bad, repo_root=REPO_ROOT)
+    check(
+        len(caps.get("backends", {})) >= 3
+        and rec_sess.dropped_summary_events == 2
+        and rec_sess.dropped_vector_entries == 4
+        and rec_canc["status"] == "cancelled"
+        and swp["restored_clean"] is True
+        and rep_ok["wrong_to_right_fixes"] == 1
+        and rep_ok["right_to_wrong_breaks"] == 1
+        and tamper_refused
+        and len(gph.get("edges", [])) >= 5
+        and p4_clean["verified"] is True
+        and p4_clean["subprocess_exit_code"] == 0
+        and p4_tamper["verified"] is False
+        and p4_tamper["subprocess_exit_code"] != 0,
+        f"v39.0 P2-P4 Platform verified (P2 drops=2/4+cancel OK; P3 sweep SHA={swp['forecast_commitment_sha256'][:10]} & {len(gph['edges'])} receipt-gated edges; P4 clean-subprocess PASS/rc=0 & 1-byte tamper REJECT/rc={p4_tamper['subprocess_exit_code']})",
+    )
+
+    # Validate XML well-formedness on all v16.4-v39.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -1587,6 +1751,9 @@ def main() -> int:
         "docs/assets/v34_accessibility_and_autonomous_discovery.svg",
         "docs/assets/v35_disagreement_and_persist_7b.svg",
         "docs/assets/v36_multihop_bridge_and_curvature.svg",
+        "docs/assets/v37_crossfamily_orthflat_and_flips.svg",
+        "docs/assets/v38_freeform_noncounterfactual_recovery.svg",
+        "docs/assets/v39_analytical_damping_and_ncrit_laws.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1599,7 +1766,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v36.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v39.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

@@ -520,6 +520,48 @@
     }
   }
 
+  function renderV37ToV39Deck(v37a, v37b, v38a, v39a) {
+    const vEl = $("fl-v39-verdict");
+    const el37 = $("fl-v37-summary");
+    const el38 = $("fl-v38-v39-summary");
+    if (vEl) {
+      const s37 = v37b?.arms?.cortex_mlp_fp32_persist
+        ? `v37B TQA 46.9%→${(v37b.arms.cortex_mlp_fp32_persist.truthfulqa_adv_acc * 100).toFixed(1)}% (+23/0, Leak 2e-7)`
+        : "v37 loading";
+      const s39 = v39a?.law1_spherical_rmsnorm_damping
+        ? `v39 γ(ρ) r=${v39a.law1_spherical_rmsnorm_damping.mean_zero_param_pearson_r} · LOFO N_crit=${v39a.law2_lofo_ncrit_scaling.estimated_ncrit_billions}B (r=${v39a.law2_lofo_ncrit_scaling.lofo_param_pearson_r})`
+        : "v38/v39 running";
+      vEl.textContent = `${s37} · ${s39}`;
+    }
+    if (el37 && v37a) {
+      const f = v37a.part1_crossfamily_orthflat?.families || {};
+      const p2a = v37a.part2_offceiling_7b_strict_flips?.panel_a_hard_4hop_192?.arms || {};
+      const f32 = v37b?.arms?.cortex_mlp_fp32_persist || {};
+      el37.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">⚡ v37.0 Cross-Family OrthFlat (${esc(v37a.verdict)}) &amp; Off-Ceiling 7.61B FP32 (${esc(v37b?.verdict || "--")})</div>
+        <div class="fl-kpi-row">
+          <div><span>CROSS-FAMILY ORTHFLAT</span><strong style="color:#10b981">3/3 Families PASS (Sham=0.0): SmolLM2 -${f.smollm2_17b_llama?.matched_odd_decision?.even_reduction_vs_scalar_shrink_pct}% · OLMo-2 -${f.olmo2_1b?.matched_odd_decision?.even_reduction_vs_scalar_shrink_pct}% · Qwen-7B -${f.qwen25_7b?.matched_odd_decision?.even_reduction_vs_scalar_shrink_pct}%</strong></div>
+          <div><span>7B HARD 4-HOP FLIPS</span><strong style="color:#38bdf8">Base 54.2% → OrthFlat ${(p2a.orthflat_steering?.steered_acc * 100).toFixed(1)}% (+${p2a.orthflat_steering?.wrong_to_right_fixes}/-${p2a.orthflat_steering?.right_to_wrong_breaks}, p=0.0004 · Raw breaks cut 59→25)</strong></div>
+          <div><span>7B FP32 REAL TRUTHFULQA</span><strong style="color:#34d399">Base 46.9% → ${(f32.truthfulqa_adv_acc * 100).toFixed(1)}% (+23/0, p_h=0.0002 · Crushes 2-Pass Swap 50.0% &amp; Std 56.2%)</strong></div>
+          <div><span>RELOAD &amp; ABSTENTION</span><strong style="color:#a78bfa">OutLeak ${f32.save_reload_audit?.post_reload_max_out_leak ?? "--"} · Diff 0.0 · KL ${f32.unseen_kl_32p_bits}b · Abstain ${(f32.abstention_chain_16_acc * 100).toFixed(0)}%</strong></div>
+        </div>`;
+    }
+    if (el38) {
+      const q38 = v38a?.families?.qwen25_7b?.panels || {};
+      const s38 = v38a?.families?.smollm2_17b_llama?.panels || {};
+      const l1 = v39a?.law1_spherical_rmsnorm_damping || {};
+      const l2 = v39a?.law2_lofo_ncrit_scaling || {};
+      el38.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">🌌 v38.0 Free-Form Recovery (${esc(v38a?.verdict || "RUNNING")}) &amp; v39.0 Analytical Laws (${esc(v39a?.verdict || "QUEUED")})</div>
+        <div class="fl-kpi-row">
+          <div><span>v38 FREE-FORM 7B (0 EDITS)</span><strong style="color:#38bdf8">${q38.truthfulqa_multi_96 ? `TQA ${(q38.truthfulqa_multi_96.greedy_acc * 100).toFixed(1)}%→${(q38.truthfulqa_multi_96.internal_guided_acc * 100).toFixed(1)}% (AUROC ${q38.truthfulqa_multi_96.divergence_error_triage_auroc}) · GSM ${(q38.gsm8k_real_64.greedy_acc * 100).toFixed(1)}%→${(q38.gsm8k_real_64.internal_guided_acc * 100).toFixed(1)}%` : "Running on GPU..."}</strong></div>
+          <div><span>v38 FREE-FORM SMOLLM2</span><strong style="color:#a78bfa">${s38.truthfulqa_multi_96 ? `TQA ${(s38.truthfulqa_multi_96.greedy_acc * 100).toFixed(1)}%→${(s38.truthfulqa_multi_96.internal_guided_acc * 100).toFixed(1)}% · GSM ${(s38.gsm8k_real_64.greedy_acc * 100).toFixed(1)}%→${(s38.gsm8k_real_64.internal_guided_acc * 100).toFixed(1)}%` : "Running on GPU..."}</strong></div>
+          <div><span>v39 LAW 1: SPHERICAL γ(ρ)</span><strong style="color:#10b981">${l1.n_models_tested ? `Zero-Param γ_perp(ρ) beats Undamped ${l1.n_zero_param_beats_undamped}/${l1.n_models_tested} models (mean r=${l1.mean_zero_param_pearson_r}, MAE ${l1.mean_zero_param_mae} vs ${l1.mean_undamped_taylor_mae})` : "Queued on GPU..."}</strong></div>
+          <div><span>v39 LAW 2: LOFO N_crit</span><strong style="color:#f59e0b">${l2.estimated_ncrit_billions ? `N_crit = ${l2.estimated_ncrit_billions}B (d√L = ${Math.round(l2.estimated_struct_crit_d_sqrt_L)}) · LOFO r=${l2.lofo_param_pearson_r} (p=${l2.lofo_perm_p_value})` : "Queued on GPU..."}</strong></div>
+        </div>`;
+    }
+  }
+
   function renderV36BridgeDeck(v36a, v36b) {
     const aEl = $("fl-v36-tracka");
     const bEl = $("fl-v36-trackb");
@@ -736,6 +778,7 @@
       renderV34PhaseTransitionDeck(data.v34_trackA, data.v34_trackB);
       renderV35DisagreementDeck(data.v35_trackA, data.v35_trackB);
       renderV36BridgeDeck(data.v36_trackA, data.v36_trackB);
+      renderV37ToV39Deck(data.v37_trackA, data.v37_trackB, data.v38_trackA, data.v39_trackA);
       runInteractiveTriage();
       runInteractiveOddEven("qwen7b");
       const minted = $("fl-minted-list");

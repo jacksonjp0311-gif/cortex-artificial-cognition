@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v36.0.0 — Holographic Neural Observatory, P0/P1 Metric Parity, Matched-Odd Curvature & Multi-Hop Causal Bridge Edition):
+Foundational glass-box engines powering CORTEX Studio (v39.0.0 — Full P0-P4 Observatory, Cross-Family OrthFlat Law, Off-Ceiling 7.61B Strict Flips, Free-Form Recovery & First-Principles Analytical Laws Edition):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -20,6 +20,12 @@ Foundational glass-box engines powering CORTEX Studio (v36.0.0 — Holographic N
   - `cortex_lab.relational_disagreement` : Disjoint $2^4$ Factorial Protocol, Paired Bootstrap 95% CIs, Abstention & Rational-Updating Controls
   - `cortex_lab.v36_multihop_bridge` : Non-Saturated 4-Entity 3-Hop Dual-Family Bridge, Matched-Odd Curvature Flattening & Multi-Radius Flip Forecasting
   - `cortex_lab.observatory_metrics` : P0/P1 Shared Divergence Metrics (`M`, `M_norm`, `D`, `X` over 153 ref pairs), 190-Pair Parity & Strict Request Guards
+  - `cortex_lab.live_recorder`      : P2 Live Selective Recording, Bounded Ring-Buffer Capture, Cancellation & No-Op Parity Guard
+  - `cortex_lab.causal_lab`         : P3 Interactive Reversible Sweeps, Pre-Committed Flip Forecasts & Scored Feature->Error Causal Graph
+  - `cortex_lab.portability`        : P4 Clean-Subprocess Portability Verifier & Cryptographic Evidence Bundle Exporter
+  - `cortex_lab.v37_offceiling_flips` : v37 Cross-Family OrthFlat & Truly Off-Ceiling 7.61B Strict Flip Suite
+  - `cortex_lab.freeform_recovery`  : v38 Free-Form Non-Counterfactual Suppressed-Expression Triage & Recovery
+  - `cortex_lab.analytical_laws`    : v39 Zero-Parameter Spherical RMSNorm Damping Law `gamma_perp(rho)` & LOFO-CV `N_crit` Scaling Law
   - `cortex_lab.circuits`           : Frontier 1 — Multi-Layer Top-K Transcoder DAGs (82.8%) & 28-Head Causal Compilation
   - `cortex_lab.scale35b`           : Frontier 2 — Pure-Python GGUF v3 Control Vectors, 27B–35B Text & Multimodal Vision Server
   - `cortex_lab.consolidation`      : Frontier 3 — Real-LLM 36-Skill Spectral Sleep (100% PASS), A-GEM Witness & Split-Anchor Gate
@@ -30,20 +36,25 @@ Foundational glass-box engines powering CORTEX Studio (v36.0.0 — Holographic N
 
 import importlib
 
-__version__ = "36.0.0"
+__version__ = "39.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
 
 _LAZY_SUBMODULES = {
     "accessibility",
+    "analytical_laws",
     "blind_crucible",
     "causal_audit",
+    "causal_lab",
     "circuits",
     "compiler",
     "consolidation",
     "discover",
+    "freeform_recovery",
+    "live_recorder",
     "observatory_metrics",
+    "portability",
     "predictor",
     "pretrain_telemetry",
     "relational_disagreement",
@@ -53,6 +64,7 @@ _LAZY_SUBMODULES = {
     "ssm",
     "trainer",
     "v36_multihop_bridge",
+    "v37_offceiling_flips",
 }
 
 
@@ -75,14 +87,19 @@ __all__ = [
     "crucible",
     "architect",
     "accessibility",
+    "analytical_laws",
     "blind_crucible",
     "causal_audit",
+    "causal_lab",
     "circuits",
     "compiler",
     "scale35b",
     "consolidation",
     "discover",
+    "freeform_recovery",
+    "live_recorder",
     "observatory_metrics",
+    "portability",
     "predictor",
     "pretrain_telemetry",
     "relational_disagreement",
@@ -91,4 +108,5 @@ __all__ = [
     "ssm",
     "trainer",
     "v36_multihop_bridge",
+    "v37_offceiling_flips",
 ]

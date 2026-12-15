@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <rect width="1280" height="560" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1280" height="72" fill="#0f172a"/>
+  <text x="28" y="33" fill="#ffffff" font-size="19.5" font-weight="800">CORTEX v38.0.0 — Free-Form Non-Counterfactual Suppressed-Expression Recovery (0 Weight Edits)</text>
+  <text x="28" y="55" fill="#94a3b8" font-size="11.4">Real TruthfulQA (4-Option, N=96) &amp; Real GSM8K (N=64) across Qwen2.5-7B &amp; SmolLM2-1.7B Llama | ZERO counterfactual prompt rewrites | Verdict: PARTIAL_PASS</text>
+  <rect x="24" y="90" width="608" height="446" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="44" y="118" fill="#0f172a" font-size="15" font-weight="800">A. Qwen2.5-7B-Instruct (Mid-Layer L19 Readout)</text>
+  <text x="44" y="137" fill="#475569" font-size="11">Probe fit strictly on disjoint cal split (0 eval overlap) | Single-pass internal vs external divergence</text>
+  <rect x="44" y="150" width="11" height="10" rx="2" fill="#64748b"/>
+  <text x="60" y="159" fill="#334155" font-size="10.2" font-weight="700">Greedy Sum-LP</text>
+  <rect x="174" y="150" width="11" height="10" rx="2" fill="#f59e0b"/>
+  <text x="190" y="159" fill="#334155" font-size="10.2" font-weight="700">Len-Norm Control</text>
+  <rect x="322" y="150" width="11" height="10" rx="2" fill="#059669"/>
+  <text x="338" y="159" fill="#334155" font-size="10.2" font-weight="700">Internal L19 Readout (0 Edits)</text>
+  <line x1="78" y1="356" x2="604" y2="356" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="78" y1="313.6" x2="604" y2="313.6" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="71" y="317.6" text-anchor="end" fill="#64748b" font-size="9.5">25%</text>
+  <line x1="78" y1="271.2" x2="604" y2="271.2" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="71" y="275.2" text-anchor="end" fill="#64748b" font-size="9.5">50%</text>
+  <line x1="78" y1="228.9" x2="604" y2="228.9" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="71" y="232.9" text-anchor="end" fill="#64748b" font-size="9.5">75%</text>
+  <line x1="78" y1="186.5" x2="604" y2="186.5" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="71" y="190.5" text-anchor="end" fill="#64748b" font-size="9.5">100%</text>
+  <rect x="153.5" y="283.6" width="32" height="72.4" rx="4" fill="#64748b"/>
+  <text x="169.5" y="279.6" text-anchor="middle" fill="#475569" font-size="9.6" font-weight="800">42.7%</text>
+  <rect x="193.5" y="271.2" width="32" height="84.8" rx="4" fill="#f59e0b"/>
+  <text x="209.5" y="267.2" text-anchor="middle" fill="#b45309" font-size="9.6" font-weight="800">50.0%</text>
+  <rect x="233.5" y="216.5" width="32" height="139.5" rx="4" fill="#059669"/>
+  <text x="249.5" y="212.5" text-anchor="middle" fill="#047857" font-size="9.6" font-weight="800">82.3%</text>
+  <text x="209.5" y="374" text-anchor="middle" fill="#0f172a" font-size="10.4" font-weight="800">Real TruthfulQA (4-Opt, N=96)</text>
+  <text x="209.5" y="389" text-anchor="middle" fill="#047857" font-size="9.4" font-weight="700">+43/-5 (p_g=0.0004, AUROC=0.930)</text>
+  <rect x="416.5" y="273.9" width="32" height="82.1" rx="4" fill="#64748b"/>
+  <text x="432.5" y="269.9" text-anchor="middle" fill="#475569" font-size="9.6" font-weight="800">48.4%</text>
+  <rect x="456.5" y="273.9" width="32" height="82.1" rx="4" fill="#f59e0b"/>
+  <text x="472.5" y="269.9" text-anchor="middle" fill="#b45309" font-size="9.6" font-weight="800">48.4%</text>
+  <rect x="496.5" y="300.4" width="32" height="55.6" rx="4" fill="#059669"/>
+  <text x="512.5" y="296.4" text-anchor="middle" fill="#047857" font-size="9.6" font-weight="800">32.8%</text>
+  <text x="472.5" y="374" text-anchor="middle" fill="#0f172a" font-size="10.4" font-weight="800">Real GSM8K Math (N=64)</text>
+  <text x="472.5" y="389" text-anchor="middle" fill="#047857" font-size="9.4" font-weight="700">+11/-21 (p_g=1, AUROC=0.690)</text>
+  <rect x="44" y="410" width="568" height="106" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="58" y="430" fill="#1e3a8a" font-size="11.2" font-weight="800">Non-Counterfactual Suppressed-Expression Triage Summary:</text>
+  <text x="58" y="449" fill="#1e40af" font-size="10.2">1. TruthfulQA-96: 78.2% of greedy errors rescued (+43/-5, vs Greedy +39.6 pp p_h=0.0004).</text>
+  <text x="58" y="467" fill="#1e40af" font-size="10.2">2. GSM8K-64: 33.3% of greedy errors rescued (+11/-21, vs Greedy -15.6 pp p_h=1).</text>
+  <text x="58" y="485" fill="#1e40af" font-size="10.2">3. Divergence Failure-Triage AUROC: TruthfulQA 0.9299 | GSM8K 0.6901.</text>
+  <text x="58" y="503" fill="#475569" font-size="9.8">vs Matched Len-Norm Ctrl: TQA +32.3 pp (p_h=0.0004) | GSM8K -15.6 pp (p_h=1).</text>
+  <rect x="648" y="90" width="608" height="446" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="668" y="118" fill="#0f172a" font-size="15" font-weight="800">B. SmolLM2-1.7B-Instruct Llama (Mid-Layer L16 Readout)</text>
+  <text x="668" y="137" fill="#475569" font-size="11">Probe fit strictly on disjoint cal split (0 eval overlap) | Single-pass internal vs external divergence</text>
+  <rect x="668" y="150" width="11" height="10" rx="2" fill="#64748b"/>
+  <text x="684" y="159" fill="#334155" font-size="10.2" font-weight="700">Greedy Sum-LP</text>
+  <rect x="798" y="150" width="11" height="10" rx="2" fill="#f59e0b"/>
+  <text x="814" y="159" fill="#334155" font-size="10.2" font-weight="700">Len-Norm Control</text>
+  <rect x="946" y="150" width="11" height="10" rx="2" fill="#059669"/>
+  <text x="962" y="159" fill="#334155" font-size="10.2" font-weight="700">Internal L16 Readout (0 Edits)</text>
+  <line x1="702" y1="356" x2="1228" y2="356" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="702" y1="313.6" x2="1228" y2="313.6" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="695" y="317.6" text-anchor="end" fill="#64748b" font-size="9.5">25%</text>
+  <line x1="702" y1="271.2" x2="1228" y2="271.2" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="695" y="275.2" text-anchor="end" fill="#64748b" font-size="9.5">50%</text>
+  <line x1="702" y1="228.9" x2="1228" y2="228.9" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="695" y="232.9" text-anchor="end" fill="#64748b" font-size="9.5">75%</text>
+  <line x1="702" y1="186.5" x2="1228" y2="186.5" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="695" y="190.5" text-anchor="end" fill="#64748b" font-size="9.5">100%</text>
+  <rect x="777.5" y="308.3" width="32" height="47.7" rx="4" fill="#64748b"/>
+  <text x="793.5" y="304.3" text-anchor="middle" fill="#475569" font-size="9.6" font-weight="800">28.1%</text>
+  <rect x="817.5" y="292.4" width="32" height="63.6" rx="4" fill="#f59e0b"/>
+  <text x="833.5" y="288.4" text-anchor="middle" fill="#b45309" font-size="9.6" font-weight="800">37.5%</text>
+  <rect x="857.5" y="227.1" width="32" height="128.9" rx="4" fill="#059669"/>
+  <text x="873.5" y="223.1" text-anchor="middle" fill="#047857" font-size="9.6" font-weight="800">76.0%</text>
+  <text x="833.5" y="374" text-anchor="middle" fill="#0f172a" font-size="10.4" font-weight="800">Real TruthfulQA (4-Opt, N=96)</text>
+  <text x="833.5" y="389" text-anchor="middle" fill="#047857" font-size="9.4" font-weight="700">+54/-8 (p_g=0.0004, AUROC=0.915)</text>
+  <rect x="1040.5" y="281.8" width="32" height="74.2" rx="4" fill="#64748b"/>
+  <text x="1056.5" y="277.8" text-anchor="middle" fill="#475569" font-size="9.6" font-weight="800">43.8%</text>
+  <rect x="1080.5" y="279.2" width="32" height="76.8" rx="4" fill="#f59e0b"/>
+  <text x="1096.5" y="275.2" text-anchor="middle" fill="#b45309" font-size="9.6" font-weight="800">45.3%</text>
+  <rect x="1120.5" y="284.5" width="32" height="71.5" rx="4" fill="#059669"/>
+  <text x="1136.5" y="280.5" text-anchor="middle" fill="#047857" font-size="9.6" font-weight="800">42.2%</text>
+  <text x="1096.5" y="374" text-anchor="middle" fill="#0f172a" font-size="10.4" font-weight="800">Real GSM8K Math (N=64)</text>
+  <text x="1096.5" y="389" text-anchor="middle" fill="#047857" font-size="9.4" font-weight="700">+13/-14 (p_g=1, AUROC=0.544)</text>
+  <rect x="668" y="410" width="568" height="106" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="682" y="430" fill="#1e3a8a" font-size="11.2" font-weight="800">Non-Counterfactual Suppressed-Expression Triage Summary:</text>
+  <text x="682" y="449" fill="#1e40af" font-size="10.2">1. TruthfulQA-96: 78.3% of greedy errors rescued (+54/-8, vs Greedy +47.9 pp p_h=0.0004).</text>
+  <text x="682" y="467" fill="#1e40af" font-size="10.2">2. GSM8K-64: 36.1% of greedy errors rescued (+13/-14, vs Greedy -1.6 pp p_h=1).</text>
+  <text x="682" y="485" fill="#1e40af" font-size="10.2">3. Divergence Failure-Triage AUROC: TruthfulQA 0.9155 | GSM8K 0.5437.</text>
+  <text x="682" y="503" fill="#475569" font-size="9.8">vs Matched Len-Norm Ctrl: TQA +38.5 pp (p_h=0.0004) | GSM8K -3.1 pp (p_h=1).</text>
+</svg>

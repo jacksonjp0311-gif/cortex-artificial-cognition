@@ -1,0 +1,53 @@
+{
+  "schema_version": "cortex.v37_locked_manifest.v37.0.0",
+  "disjointness_audit": {
+    "strictly_disjoint_verified": true,
+    "counts": {
+      "cal": 12,
+      "dev": 12,
+      "final": 24
+    },
+    "total_unique_entities": 240,
+    "topics": {
+      "cal": [
+        "freight_rails",
+        "reactor_valves"
+      ],
+      "dev": [
+        "marine_sonar",
+        "optics_bench"
+      ],
+      "final": [
+        "acoustics_halls",
+        "chronometers",
+        "deep_satellites",
+        "glacier_cores"
+      ]
+    },
+    "template_families": {
+      "cal": [
+        "T_A"
+      ],
+      "dev": [
+        "T_B"
+      ],
+      "final": [
+        "T_C",
+        "T_D"
+      ]
+    }
+  },
+  "hard_4hop_counts": {
+    "cal": 96,
+    "dev": 96,
+    "final": 192
+  },
+  "crossfamily_curvature_counts": {
+    "cal": 12,
+    "dev": 12,
+    "final": 32
+  },
+  "hard_4hop_final_hash": "082cca07bcdeeff553ee14a8616cf419b7d03483458da7b100c96a0988935996",
+  "crossfamily_final_hash": "c3d4d09627c017883231f660e85b9dce7e952b74c9ba8ee9b43eba243b23d243",
+  "manifest_sha256": "884dfd9a5445dace30504988ea30a524bea8ba774e808c1b911115376d582483"
+}
