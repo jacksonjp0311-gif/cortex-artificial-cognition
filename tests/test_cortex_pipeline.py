@@ -740,10 +740,28 @@ class TestCortexStudioV16SDK(unittest.TestCase):
         h_ram = compute_ecosystem_pressure(ram_pct=90.0, vram_pct=40.0, kernel_ms=50.0, competing_ai_gb=33.0)
         self.assertEqual(h_ram["directive"], "CLEAR_VRAM_CONTENTION")
 
-        from cortex_lab.pulseflow import sample_ecosystem_frame
+        from cortex_lab.pulseflow import PulseFlowGovernor, read_recent_pulseflow_frames, sample_ecosystem_frame
         frame = sample_ecosystem_frame(kernel_ms=12.0, scan_processes=False)
         self.assertIn("homeostasis", frame)
         self.assertIn("homeostatic_slack_pct", frame["homeostasis"])
+
+        # SSD write-amplification guard: strictly append-only + hard max_telemetry_bytes rotation cap
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            tf = Path(td) / "pf_ssd_guard.jsonl"
+            gov = PulseFlowGovernor(
+                "ssd_guard_test",
+                device="cpu",
+                telemetry_path=tf,
+                max_telemetry_bytes=16 * 1024,
+                keep_lines_on_rotate=20,
+            )
+            for i in range(60):
+                gov._emit_frame({"seq": i, "pad": "x" * 500})
+            self.assertLessEqual(tf.stat().st_size, 16 * 1024)
+            tail = read_recent_pulseflow_frames(tf, limit=10)
+            self.assertEqual(len(tail), 10)
+            self.assertEqual(tail[-1]["seq"], 59)
 
     def test_v25_six_frontier_sdk_modules(self) -> None:
         import tempfile

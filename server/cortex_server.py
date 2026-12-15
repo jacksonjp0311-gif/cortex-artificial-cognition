@@ -473,8 +473,6 @@ def control_local_engine(engine: str, action: str) -> dict[str, Any]:
             exe, gguf = _discover_llama_assets()
             if not exe or not gguf:
                 raise RuntimeError("llama-server.exe or Qwen 35B GGUF not found on disk.")
-            log_path = DATA_DIR / "llama_server_8082.log"
-            log_fh = log_path.open("wb")
             cmd = [
                 str(exe),
                 "-m", str(gguf),
@@ -483,21 +481,20 @@ def control_local_engine(engine: str, action: str) -> dict[str, Any]:
                 "-ngl", "99",
                 "-c", "4096",
                 "--no-webui",
+                "--log-disable",
             ]
-            proc = subprocess.Popen(cmd, cwd=str(exe.parent), stdout=log_fh, stderr=subprocess.STDOUT, creationflags=cflags)
-            _ENGINE_PROCS[engine] = {"proc": proc, "log_fh": log_fh, "started_utc": datetime.now(timezone.utc).isoformat()}
+            proc = subprocess.Popen(cmd, cwd=str(exe.parent), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=cflags)
+            _ENGINE_PROCS[engine] = {"proc": proc, "log_fh": None, "started_utc": datetime.now(timezone.utc).isoformat()}
             return {"status": "starting", "engine": engine, "pid": proc.pid, "model": gguf.name, "port": 8082}
 
-        # pytorch_hooks (:8766)
+        # pytorch_hooks (:8766) — route verbose HTTP logs to DEVNULL (zero SSD log wear!)
         hook_script = REPO_ROOT / "server" / "realtime_hook_server.py"
         if not hook_script.exists():
             raise RuntimeError("server/realtime_hook_server.py not found.")
         py_exe = _discover_hook_python()
-        log_path = DATA_DIR / "hook_server_8766.log"
-        log_fh = log_path.open("wb")
         cmd = [py_exe, str(hook_script), "--host", "127.0.0.1", "--port", "8766"]
-        proc = subprocess.Popen(cmd, cwd=str(REPO_ROOT), stdout=log_fh, stderr=subprocess.STDOUT, creationflags=cflags)
-        _ENGINE_PROCS[engine] = {"proc": proc, "log_fh": log_fh, "started_utc": datetime.now(timezone.utc).isoformat()}
+        proc = subprocess.Popen(cmd, cwd=str(REPO_ROOT), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=cflags)
+        _ENGINE_PROCS[engine] = {"proc": proc, "log_fh": None, "started_utc": datetime.now(timezone.utc).isoformat()}
         return {"status": "starting", "engine": engine, "pid": proc.pid, "port": 8766}
 
 _STOPWORDS = {

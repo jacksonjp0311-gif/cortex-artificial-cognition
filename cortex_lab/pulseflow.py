@@ -273,15 +273,30 @@ def sample_ecosystem_frame(
     }
 
 
+DEFAULT_TELEMETRY_MAX_BYTES = 2 * 1024 * 1024  # Hard 2 MB SSD-safe ceiling
+DEFAULT_TELEMETRY_KEEP_LINES = 400
+
+
 def read_recent_pulseflow_frames(
     path: Path = DEFAULT_TELEMETRY_PATH,
     limit: int = 120,
 ) -> list[dict[str, Any]]:
-    """Read the most recent `limit` recorded PulseFlow telemetry frames (used by Studio UI & AI agents)."""
+    """
+    Read the most recent `limit` recorded PulseFlow telemetry frames using tail-seek O(1) I/O
+    (ZERO disk writes and never loads full historical files into memory).
+    """
     if not path.exists():
         return []
     try:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        size = path.stat().st_size
+        # Read at most the tail window (~2 KB/frame * limit, min 64 KB) instead of the entire file
+        tail_bytes = max(65536, int(limit) * 2400)
+        with path.open("rb") as f:
+            if size > tail_bytes:
+                f.seek(size - tail_bytes)
+                f.readline()  # discard partial first line after seek
+            raw = f.read().decode("utf-8", errors="replace")
+        lines = raw.splitlines()
         out: list[dict[str, Any]] = []
         for ln in lines[-limit:]:
             ln = ln.strip()
@@ -320,6 +335,8 @@ class PulseFlowGovernor:
         max_dwell_ms: float = 120.0,
         ema_alpha: float = 0.25,
         record_every: int = 1,
+        max_telemetry_bytes: int = DEFAULT_TELEMETRY_MAX_BYTES,
+        keep_lines_on_rotate: int = DEFAULT_TELEMETRY_KEEP_LINES,
     ) -> None:
         self.job_name = job_name
         self.device = str(device)
@@ -329,6 +346,8 @@ class PulseFlowGovernor:
         self.max_dwell_ms = float(max_dwell_ms)
         self.ema_alpha = float(ema_alpha)
         self.record_every = max(1, int(record_every))
+        self.max_telemetry_bytes = max(16 * 1024, int(max_telemetry_bytes))
+        self.keep_lines_on_rotate = max(20, int(keep_lines_on_rotate))
 
         self.filtered_stress: float = 0.0
         self.prev_energy: float = 0.0
@@ -340,9 +359,27 @@ class PulseFlowGovernor:
         self.canary_report: dict[str, Any] = {}
 
     def _emit_frame(self, frame: dict[str, Any]) -> None:
+        """
+        SSD-safe append-only telemetry writer:
+          - Normal writes strictly append O(1) bytes (NEVER rewrites the whole file).
+          - Only when file size exceeds `max_telemetry_bytes` (default 2 MB) does it perform
+            a single bounded rotation keeping the latest `keep_lines_on_rotate` frames (~300 KB),
+            preventing unbounded log growth AND preventing SSD write amplification.
+        """
         self.telemetry_path.parent.mkdir(parents=True, exist_ok=True)
+        line = json.dumps(frame, separators=(",", ":")) + "\n"
         with self.telemetry_path.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(frame) + "\n")
+            f.write(line)
+        try:
+            if self.telemetry_path.stat().st_size > self.max_telemetry_bytes:
+                tail_frames = read_recent_pulseflow_frames(self.telemetry_path, limit=self.keep_lines_on_rotate)
+                tmp = self.telemetry_path.with_suffix(".jsonl.tmp")
+                with tmp.open("w", encoding="utf-8") as tf:
+                    for fr in tail_frames:
+                        tf.write(json.dumps(fr, separators=(",", ":")) + "\n")
+                tmp.replace(self.telemetry_path)
+        except Exception:
+            pass
 
     def preflight(self, required_ram_gb: float = 16.0, strict_canary: bool = True) -> dict[str, Any]:
         """Run pre-flight ecosystem slack + GPU numeric-integrity canary BEFORE touching heavy weights."""
