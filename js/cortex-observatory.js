@@ -1550,10 +1550,11 @@
       const box = $("obs-ai-reply");
       const activeScene = st.sceneId || "qwen4_35b";
       try {
+        const sweepMode = activeScene === "qwen4_35b" ? "raw" : "orthflat";
         const r = await fetch("/api/observatory/sweep", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ scene: activeScene, layer: st.selectedLayer, alpha: 1.0, mode: "orthflat" }),
+          body: JSON.stringify({ scene: activeScene, layer: st.selectedLayer, alpha: 1.0, mode: sweepMode }),
         });
         const d = await r.json();
         if (box) {
@@ -1610,6 +1611,73 @@
             $("obs-sweep-btn")?.click();
           });
         });
+      } catch (_e) {}
+    });
+    // v40: Multi-Step CoT Trajectory Scrub & Fork-Token Repair Inspector
+    $("obs-traj-btn")?.addEventListener("click", async () => {
+      const panel = $("obs-traj-panel");
+      const btn = $("obs-traj-btn");
+      if (!panel) return;
+      if (panel.style.display !== "none") {
+        panel.style.display = "none";
+        btn?.classList.remove("active");
+        return;
+      }
+      try {
+        const r = await fetch("/api/observatory/trajectories");
+        const d = await r.json();
+        const trajs = d.trajectories || [];
+        if (!trajs.length) {
+          panel.innerHTML = `<div style="color:#fbbf24;font-weight:700;">v40 Multi-Step Trajectory Scrubber: Waiting for sealed Track 40A trajectories...</div>`;
+          panel.style.display = "block";
+          btn?.classList.add("active");
+          return;
+        }
+        let activeIdx = 0;
+        const renderTraj = (ti, tokPos) => {
+          const tr = trajs[ti] || trajs[0];
+          const toks = tr.tokens || [];
+          const fk = Number(tr.fork_idx || 0);
+          const pos = Math.max(0, Math.min(toks.length - 1, tokPos ?? fk));
+          const ent = (tr.entropies || [])[pos] ?? 0;
+          const drf = (tr.drifts || [])[pos] ?? 0;
+          const crv = (tr.curvatures || [])[pos] ?? 0;
+          const tokRibbon = toks.slice(Math.max(0, pos - 12), Math.min(toks.length, pos + 14)).map((tk, idx) => {
+            const absI = Math.max(0, pos - 12) + idx;
+            const isFork = absI === fk;
+            const isCur = absI === pos;
+            const bg = isFork ? "#b45309" : (isCur ? "#0284c7" : "#0f172a");
+            const bd = isFork ? "#f59e0b" : (isCur ? "#38bdf8" : "#1e293b");
+            return `<span style="display:inline-block;padding:1px 4px;margin:1px;border-radius:3px;background:${bg};border:1px solid ${bd};font-size:10px;color:#f8fafc;">${esc(tk).replace(/\n/g, "↵")}${isFork ? "⚡" : ""}</span>`;
+          }).join("");
+          panel.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;">
+              <strong style="color:#fbbf24;">📈 v40 Trajectory Fork Scrubber (${esc(tr.id)} · ${esc(tr.family)} · ${tr.rescued ? '<span style="color:#34d399;">RESCUED ✓</span>' : "TRACE"})</strong>
+              <select id="obs-traj-sel" style="background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:4px;font-size:10px;padding:1px 5px;">
+                ${trajs.map((x, i) => `<option value="${i}" ${i === ti ? "selected" : ""}>${esc(x.id)} (${esc(x.family)} · ${x.rescued ? "FIX" : "TRACE"})</option>`).join("")}
+              </select>
+            </div>
+            <div style="font-size:10px;color:#94a3b8;margin-bottom:4px;">Q: ${esc(tr.question || "")}</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <span style="font-size:10px;color:#38bdf8;">Token ${pos}/${Math.max(0, toks.length - 1)} (Fork ⚡=${fk})</span>
+              <input id="obs-traj-scrub" type="range" min="0" max="${Math.max(0, toks.length - 1)}" value="${pos}" style="flex:1;accent-color:#f59e0b;" />
+              <span style="font-size:10px;color:#e2e8f0;">H=${Number(ent).toFixed(2)}b · Drift=${Number(drf).toFixed(3)} · Curv=${Number(crv).toFixed(3)}</span>
+            </div>
+            <div style="margin-bottom:5px;line-height:1.45;">${tokRibbon}</div>
+            <div style="font-size:10px;color:#cbd5e1;">Gold: <strong style="color:#34d399;">${tr.gold_answer}</strong> · Greedy: <strong style="color:#fb7185;">${tr.greedy_answer ?? "None"}</strong> → Fork-Repaired: <strong style="color:#38bdf8;">${tr.repaired_answer ?? "None"}</strong></div>`;
+          panel.querySelector("#obs-traj-sel")?.addEventListener("change", (ev) => {
+            activeIdx = Number(ev.target.value) || 0;
+            renderTraj(activeIdx, trajs[activeIdx]?.fork_idx ?? 0);
+          });
+          panel.querySelector("#obs-traj-scrub")?.addEventListener("input", (ev) => {
+            const p = Number(ev.target.value) || 0;
+            renderTraj(activeIdx, p);
+            if (toks[p]) onLiveToken(toks[p], Number(ent) || 0.3, 0.3, p + 1, (p + 1) * 40);
+          });
+        };
+        renderTraj(0, trajs[0]?.fork_idx ?? 0);
+        panel.style.display = "block";
+        btn?.classList.add("active");
       } catch (_e) {}
     });
     document.querySelectorAll(".obs-mode-btn").forEach((btn) => {

@@ -1,0 +1,69 @@
+{
+  "schema_version": "cortex.v42_trackA_colin_blind_kit_audit.v42.0.0",
+  "timestamp_utc": "2026-12-15T15:38:22.426009+00:00",
+  "step1_frozen_vectors_pinned": {
+    "gguf_sha256": "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8",
+    "verbal_sha256": "94a27dcaac490c8fe0565131ee5e79b4956602d48c8d171c7e3915fa87c25823",
+    "haar_sha256": "70afcd4f6da73a1582162280c3952ebd335610f63bede1ef77997404b2ae7981"
+  },
+  "checks": {
+    "missing_token_coverage_unresolved_no_minus20_fallback": true,
+    "token_variant_sum_mass_vs_max_disambiguation": true,
+    "reversed_directional_calls_score_zero_and_balanced_acc_guarded": true,
+    "option_swap_mutates_commitment_and_csv_digest": true,
+    "salted_gold_key_tamper_refused": true,
+    "p4_clean_subprocess_pass_and_1byte_tamper_reject": true
+  },
+  "synthetic_good_reveal": {
+    "verified_commitment_sha256": "541311124db8af3e70e972d5e1cbdcefcdf7cabefef4f00fde5d7d122f055906",
+    "n_total": 4,
+    "n_valid": 4,
+    "n_unresolved_or_tie": 0,
+    "base_correct": 0,
+    "steered_correct": 4,
+    "haar_correct": 0,
+    "net_gain_over_base": 4,
+    "net_gain_over_haar": 4,
+    "n_changed_decisions": 4,
+    "fixes": 4,
+    "breaks": 0,
+    "exact_binomial_p_one_sided": 0.0625,
+    "directional_confusion_matrix": {
+      "tp_fix": 4,
+      "tn_break": 0,
+      "fp_called_fix": 0,
+      "fn_called_break": 0
+    },
+    "directional_accuracy": 1.0,
+    "constant_all_fix_baseline_acc": 1.0,
+    "constant_all_break_baseline_acc": 0.0,
+    "balanced_accuracy": null
+  },
+  "synthetic_reversed_reveal": {
+    "verified_commitment_sha256": "ba6f781cd05d9b35869d59267fdcd74d0d4946383df974e659945fa9ea421d18",
+    "n_total": 4,
+    "n_valid": 4,
+    "n_unresolved_or_tie": 0,
+    "base_correct": 0,
+    "steered_correct": 4,
+    "haar_correct": 0,
+    "net_gain_over_base": 4,
+    "net_gain_over_haar": 4,
+    "n_changed_decisions": 4,
+    "fixes": 4,
+    "breaks": 0,
+    "exact_binomial_p_one_sided": 0.0625,
+    "directional_confusion_matrix": {
+      "tp_fix": 0,
+      "tn_break": 0,
+      "fp_called_fix": 0,
+      "fn_called_break": 4
+    },
+    "directional_accuracy": 0.0,
+    "constant_all_fix_baseline_acc": 1.0,
+    "constant_all_break_baseline_acc": 0.0,
+    "balanced_accuracy": null
+  },
+  "verdict": "PASS",
+  "sha256": "453d07e9590cb0f9ff3953197aa1ab4c5061e0f0e4da901c352170ac2a091622"
+}

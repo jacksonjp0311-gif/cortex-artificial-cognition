@@ -694,6 +694,63 @@
     } catch (_e) {}
   }
 
+  function renderV40ToV42Deck(v40a, v40b, v41a, v41b, v42a, v42b) {
+    const badge = $("fl-v42-verdict");
+    const left = $("fl-v40-v41-summary");
+    const right = $("fl-v42-summary");
+    if (badge) {
+      badge.textContent = `40A ${v40a?.verdict || "PENDING"} · 40B ${v40b?.verdict || "PENDING"} · 41A ${v41a?.verdict || "PENDING"} · 41B ${v41b?.verdict || "PENDING"} · 42A ${v42a?.verdict || "PENDING"} · 42B ${v42b?.verdict || "PENDING"}`;
+    }
+    if (left) {
+      const q40 = v40a?.families?.qwen25_7b;
+      const s40 = v40a?.families?.smollm2_17b_llama;
+      const p41 = v41a?.spectral_packing_law;
+      const rowsL = [
+        ["v40C Identical-Cand 4-Cell", "7B 15.6% → 68.8% (+17/-0, p=1.5e-5, 0% shortcut) vs SmolLM2 0.0% (scale split)"],
+        ["v40A GSM8K Fork & Audit 08", q40 ? `Honest HOLD: GeoFork ${(q40.exp2_fork_repair_eval.arms.cortex_geometry_fork.acc*100).toFixed(1)}% tied RandFork (Exp 1 32/32 latest-num confound disclosed)` : "Running..."],
+        ["v40B Zero-Label Trajectory FP32", v40b ? `7B Greedy ${(v40b.arms.base_7b.gsm8k_final64_acc*100).toFixed(1)}% → ${(v40b.arms.cortex_traj_fp32_persist.gsm8k_final64_acc*100).toFixed(1)}% · Reload 0.0 · Leak ${v40b.arms.cortex_traj_fp32_persist.save_reload_audit.post_reload_max_out_leak.toExponential(1)}` : "Queued..."],
+        ["v41A 42-Model Genesis Packing", p41 ? `C_geo=(d√L/K) r=${p41.pooled_spectral_packing_fit.pearson_r} vs Raw N r=${p41.pooled_raw_params_fit.pearson_r} · K-Shift=${p41.critical_threshold_shift_ratio_k_hi_over_k_lo}×` : "Queued..."],
+        ["v41B Interior Mid-Layer γ(ρ)", v41b ? `${v41b.n_one_param_heldout_beats_undamped}/${v41b.n_models_tested} Models PASS · r=${v41b.mean_zero_param_pearson_r} · 1P MAE ${v41b.mean_one_param_heldout_mae} vs Undamped ${v41b.mean_undamped_taylor_mae}` : "Queued..."],
+      ];
+      left.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">📈 v40 Multi-Step GSM8K Trajectory &amp; ⚛️ v41 Spectral Packing Theory</div>` +
+        rowsL.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#fbbf24;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+    if (right) {
+      const c42 = v42b?.permanent_fp32_compilation;
+      const sp42 = v42b?.spherical_zero_param_verify;
+      const rc42 = v42b?.residual_cache_audit;
+      const rowsR = [
+        ["v42A Turnkey 35B Blind Kit", v42a ? `6/6 Adversarial Checks ${v42a.verdict} (0/4 Reversed Guard, Unresolved Coverage, P4 Tamper Reject · SHA ${v42a.sha256.slice(0,12)})` : "Pending..."],
+        ["v42B 7.61B Auto-Discovery v2", v42b ? `${v42b.verdict} (${v42b.n_ledger_entries}-Entry Valid SHA Chain · 0 Human Input · 0-Param γ_perp=${sp42?.gamma_0p} r=${sp42?.r_zero_param_spherical})` : "Queued..."],
+        ["v42B Autonomous FP32 Compile", c42 ? `Real TQA-32 ${(c42.base_acc*100).toFixed(1)}% → ${(c42.compiled_acc*100).toFixed(1)}% (+${c42.fixes}/-${c42.breaks}) · Reload 0.0 · OutLeak ${c42.post_reload_max_out_leak.toExponential(1)}` : "Queued..."],
+        ["v42C Bounded Residual Cache", rc42 ? `${rc42.measured_speedup_x}× Faster Repeated Pass · Max Diff ${rc42.max_abs_reconstruction_diff} · Cap 128 MB` : "Queued..."],
+      ];
+      right.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🛡️ v42 Turnkey 35B Blind Kit &amp; Live 7.61B Autonomous Discovery v2</div>` +
+        rowsR.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#38bdf8;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+  }
+
+  async function updatePhaseTelescope() {
+    const out = $("fl-pt-result");
+    if (!out) return;
+    const d_model = Number($("fl-pt-d")?.value || 2048);
+    const n_layers = Number($("fl-pt-l")?.value || 24);
+    const k_concepts = Number($("fl-pt-k")?.value || 64);
+    if ($("fl-pt-d-val")) $("fl-pt-d-val").textContent = String(d_model);
+    if ($("fl-pt-l-val")) $("fl-pt-l-val").textContent = String(n_layers);
+    if ($("fl-pt-k-val")) $("fl-pt-k-val").textContent = String(k_concepts);
+    try {
+      const r = await fetch("/api/frontiers/phase_telescope", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ d_model, n_layers, k_concepts }),
+      });
+      const d = await r.json();
+      const curveStr = (d.spherical_damping_curve || []).map((p) => `ρ=${p.rho}→${p.gamma}`).join(" · ");
+      out.innerHTML = `d·√L = <strong style="color:#38bdf8;">${d.d_sqrt_L}</strong> (N_crit threshold ≈ ${d.ncrit_struct_threshold}) · Spectral Packing C_geo = <strong style="color:#fbbf24;">${d.c_geo_packing}</strong> · Predicted cos(aff,neg) = <strong style="color:${d.predicted_real_cos > 0 ? "#34d399" : "#fb7185"};">${d.predicted_real_cos >= 0 ? "+" : ""}${d.predicted_real_cos}</strong> [${esc(d.regime)}]<br/><span style="color:#94a3b8;">Zero-Param Spherical RMSNorm γ_perp(ρ): ${esc(curveStr)}</span>`;
+    } catch (_e) {}
+  }
+
   async function updateSleepSimulator() {
     const d = Number($("fl-sim-d")?.value || 1536);
     const r = Number($("fl-sim-r")?.value || 32);
@@ -779,6 +836,8 @@
       renderV35DisagreementDeck(data.v35_trackA, data.v35_trackB);
       renderV36BridgeDeck(data.v36_trackA, data.v36_trackB);
       renderV37ToV39Deck(data.v37_trackA, data.v37_trackB, data.v38_trackA, data.v39_trackA);
+      renderV40ToV42Deck(data.v40_trackA, data.v40_trackB, data.v41_trackA, data.v41_trackB, data.v42_trackA, data.v42_trackB);
+      updatePhaseTelescope();
       runInteractiveTriage();
       runInteractiveOddEven("qwen7b");
       const minted = $("fl-minted-list");
@@ -806,6 +865,9 @@
     $("fl-tri-run-btn")?.addEventListener("click", runInteractiveTriage);
     ["fl-tri-alpha", "fl-tri-beta"].forEach((id) => {
       $(id)?.addEventListener("input", runInteractiveTriage);
+    });
+    ["fl-pt-d", "fl-pt-l", "fl-pt-k"].forEach((id) => {
+      $(id)?.addEventListener("input", updatePhaseTelescope);
     });
     document.querySelectorAll(".fl-oe-preset").forEach((btn) => {
       btn.addEventListener("click", () => runInteractiveOddEven(btn.dataset.preset));

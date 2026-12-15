@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v39.0.0",
-  "updated_utc": "2026-12-15T14:52:00Z",
+  "current_version": "v42.0.0",
+  "updated_utc": "2026-12-15T18:45:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -154,96 +154,102 @@
     {
       "version": "v38.0",
       "label": "v38",
-      "milestone": "Free-Form Non-Counterfactual Suppressed-Expression Recovery (0 Weight Edits, 0 Rewrites): Real TruthfulQA-96 Qwen-7B 42.7%->82.3% (AUROC 0.930) & SmolLM2 Llama 28.1%->76.0% (AUROC 0.916, 78% greedy errors suppressed, p_holm=0.0004); Honest GSM8K Direct Computation HOLD cleanly dissociates missing computation from suppressed knowledge",
+      "milestone": "Non-Counterfactual Candidate-Ranking Recovery (0 Weight Edits, 0 Rewrites): Real TruthfulQA-96 Qwen-7B 42.7%->82.3% (AUROC 0.930) & SmolLM2 Llama 28.1%->76.0% (AUROC 0.916, p_holm=0.0004); Honest GSM8K Direct Computation HOLD",
       "scores": { "geom": 97, "control": 99, "circuits": 98, "dynamics": 89, "reasoning": 93 }
     },
     {
       "version": "v39.0",
       "label": "v39",
-      "milestone": "First-Principles Zero-Parameter Spherical RMSNorm Damping Law gamma_perp(rho)=(2/rho^2)(1-1/sqrt(1+rho^2)) PASS across 6 Models/4 Families incl. Mamba-SSM (r=0.9990, 5.2x 0-Param / 30.5x 1-Param HeldOut), LOFO-CV N_crit=1.69B Scaling Law (r=0.9574, p=0.001), & Complete P2-P4 Live Recorder, Causal Sweep Lab & Clean-Subprocess Verifier",
+      "milestone": "First-Principles Zero-Parameter Spherical RMSNorm Damping Law (final-layer 6/6 r=0.9990, 5.2x 0P / 30.5x 1P), Fitted Out-of-Family Crossover N_crit=1.69B (LOFO r=0.9574, 6/8 SignAcc), & Complete P2-P4 Live Recorder, Causal Sweep Lab & Clean-Subprocess Verifier",
       "scores": { "geom": 97, "control": 99, "circuits": 98, "dynamics": 94, "reasoning": 93 }
+    },
+    {
+      "version": "v42.0",
+      "label": "v42",
+      "milestone": "Identical-Candidate 4-Cell Scale Split (7B +53.1pp +17/-0 p=1.5e-5 vs 1.7B 0%), 42-Model Causal Spectral Packing (K96/K32=1.40x), Interior 75% v_raw Damping (6/6 1P PASS), Full v37 Reload + Fresh 80-Q 4-Cell (+8/-0 p=0.0078), Live 7.61B Auto-Discovery v2 (+8/-1, 39.9x cache), Live 35B Step 0/3 Seals, 475 GiB cortex xray & Honest GSM8K/SVD HOLDs",
+      "scores": { "geom": 98, "control": 99, "circuits": 98, "dynamics": 96, "reasoning": 94 }
     }
   ],
   "layers": [
     {
       "id": "geom",
       "name": "1. Representation Geometry",
-      "prev": 96,
-      "pct": 97,
-      "status": "Free-Form Triage (AUROC 0.930/0.916) + Spherical RMSNorm",
+      "prev": 97,
+      "pct": 98,
+      "status": "4-Cell 7B + 475 GiB X-Ray",
       "tone": "success",
       "color": "#2563eb",
       "receipts": [
-        "data/v38_trackA_freeform_recovery.json",
-        "data/v39_trackA_analytical_scaling_laws.json",
-        "data/v34_trackA_accessibility_diagnostics.json"
+        "data/v40_trackC_identical_candidate_control.json",
+        "data/external_audits/deepseek_v41_official_1214/cortex_deepseek_v41_official_1017_to_1214_xray.json",
+        "data/v38_trackA_freeform_recovery.json"
       ],
-      "holds": "v38 Track 38A proved single-pass internal-vs-external representation triage without any counterfactual rewrites on real 4-option TruthfulQA across two families (Qwen2.5-7B L19 AUROC=0.9299, SmolLM2-1.7B Llama L16 AUROC=0.9155, 78% of greedy errors = Suppressed Expression), while v39 Track 39A verified exact spherical RMSNorm residual geometry across 6 models / 4 architectures (Qwen Pre-Norm, Llama, OLMo-2 Post-Norm, Mamba-130M SSM). Builds on v34A Z_2^3 triage (AUROC 0.9818), Quad-Domain 35B Vision steering, and Neural-Collapse guards.",
-      "gaps": "70B-400B+ dense/MoE internal capture, multi-layer feature disentanglement across long trajectories, and video/diffusion world-model geometry."
+      "holds": "v40C verified zero-shortcut (0.0%) question-conditional 4-cell truth ranking on byte-identical candidates in Qwen2.5-7B (15.6%->68.8%, +17/-0, p=1.5e-5; RevRIGHT 87.5%->96.9% zero contrarianism) while honestly exposing a scale split on SmolLM2-1.7B (0.0%->0.0%). Reusable cortex xray extended weight geometry to 475.25 GiB frontier checkpoints (official DeepSeek-V4.1-Flash-1214 L39 2.31x thin-shell contraction PR 3,189->1,378; 2,000x SVD separation between full-rank training and rank-1 surgical edits).",
+      "gaps": "400B+ live activation capture (current 475 GiB xray is weight-only without live 8xB300 inference), open-ended generation of unshown answers, and video/diffusion world-model geometry."
     },
     {
       "id": "control",
       "name": "2. Update & Subspace Control",
-      "prev": 98,
+      "prev": 99,
       "pct": 99,
-      "status": "0-Label FP32 Real TQA 82.8% (+23/-0, 2e-7 Leak, 0.0 Reload)",
+      "status": "Full Reload + 80Q + Auto7B",
       "tone": "success",
       "color": "#059669",
       "receipts": [
-        "data/v37_trackB_offceiling_fp32_compile.json",
-        "data/v36_trackB_bridged_fp32_compile.json",
-        "data/v35_trackB_persist_reload_7b.json"
+        "data/v42_v37_full_reload_and_rotated_audit.json",
+        "data/v42_trackB_autonomous_discovery_7b.json",
+        "data/external_audits/blackfrost_dsv41_derisked/cortex_blackfrost_48shard_complete_audit.json"
       ],
-      "holds": "v37 Track 37B shattered the ceiling limit on genuinely off-ceiling 7.61B benchmarks with ZERO human labels (cal+dev 2-pass consensus only) and full disk save/reload: single-pass Bilateral K-FAC FP32 jumped Real TruthfulQA-Adv from 46.9% -> 82.8% (+35.94 pp, +23 Fixes / 0 Breaks, p_holm=0.0002 — beating 2-Pass Option-Swap 50.0% by +32.8 pp and Std bf16 56.2% by +26.6 pp!) and Hard 4-Hop from 54.2% -> 66.1% (+11.98 pp, p_holm=0.0002), while maintaining 0.0 weight/margin reload diff, 2e-7 OutLeak (1.43M x cleaner than Std bf16 0.287), 2.38x lower KL (0.01979b), 100.0% Abstention-Chain-16, and 0% AntiSyco drop. Verified end-to-end by P4 clean-subprocess evidence bundler.",
-      "gaps": "Scaling bit-exact fp32 low-rank persistence adapters to 70B+ dense/MoE models and proving safe autonomous multi-round compilation without human oversight."
+      "holds": "v42 verified full bit-exact disk reload of BOTH v37 panels (TQA-64 82.8% +23/-0, Option-Swap 50.0%->79.7% +19/-0, Hard4Hop-192 66.15% +32/-9) plus brand-new unseen 80-Q 4-Cell rotated generalization (25.0%->35.0%, +8/-0, p=0.0078, RevRIGHT 90.0%->91.2%, KL=0.0198b, 100% Abstain). Live unattended 7.61B Auto-Discovery v2 compiled TQA-32 50.0%->71.9% (+8/-1, p=0.0078, 0.0 reload, 2e-7 leak, P4 rc=0). Complete 48-shard Blackfrost audit proved 99.16% median FP8 rounding leakage (up to 208x) and designed a 1.32 MiB lossless FP32 side-branch fix. Honest HOLDs: rank-64 SVD truncation caused 2/192 4-Hop mismatches; v40B 23.1% consensus GSM8K compile stayed flat despite 1.28M x cleaner OutLeak.",
+      "gaps": "Serving lossless FP32 side-branches live on 400B+ FP8 models and verified-execution multi-step math distillation (since unverified <50% consensus cannot improve math)."
     },
     {
       "id": "circuits",
       "name": "3. Circuits & Routing",
-      "prev": 97,
+      "prev": 98,
       "pct": 98,
-      "status": "3/3 Family OrthFlat PASS + 7B Strict Flips (+51/-25)",
+      "status": "35B Seals + 80/80 MoE",
       "tone": "success",
       "color": "#7c3aed",
       "receipts": [
-        "data/v37_trackA_crossfamily_orthflat_and_flips.json",
-        "data/v36_trackA_multihop_causal_bridge.json",
-        "data/v32_trackA_crossarch_curvature.json"
+        "data/v42_trackA_colin_blind_kit_audit.json",
+        "data/colin_step3_primary_commitment.json",
+        "data/v37_trackA_crossfamily_orthflat_and_flips.json"
       ],
-      "holds": "v37 Track 37A (Verdict=PASS, Sham=0.0 on all 4 models) replicated Readout-Orthogonal Curvature Flattening (Q_sharp_perp perp g0) across 3/3 independent architecture families vs Matched-Odd Scalar Control: SmolLM2-1.7B Llama (-78.7%, SNR 5.95x->27.78x, p=5e-5), OLMo-2 Post-Norm (-50.9%, SNR 8.93x->19.58x, p=5e-5), and Qwen2.5-7B (L22 -5.5% p=0.00025 + v36A L27 -87.2% p=5e-5; honest Qwen-1.5B L22 HOLD -0.8%). Simultaneously induced genuine off-ceiling 7.61B strict wrong-to-right flips on Hard 4-Hop (+51 Fixes / -25 Breaks = +26 net, 54.2%->67.7%, p=0.0004, cutting Raw breaks 59->25) and achieved BlindFlipF1=0.800 (TP=2, FP=0, r=0.803) on real TruthfulQA-Adv. Backed by P2/P3 live recording, reversible sweeps, and receipt-gated causal graph.",
-      "gaps": "Completing external cross-machine 35B blind flip verification on kupitzc/open-research-checks#1 and multi-token autoregressive circuit flip forecasting."
+      "holds": "Executed live cross-machine 35B blind steering crucible on locked ggml-org Qwen3.6-35B-A3B Q4_K_M: Step 0 achieved 5/5 exact top1_token parity vs RTX 3090 CUDA (max |dlp|=0.0160), and Step 3 sealed N=100 primary + N=32 secondary (240-tok, 0 truncations) commitments posted live to kupitzc/open-research-checks#1, backed by 6/6 hardened blind-protocol guards (v42A) and Audit 08/09 cache/sweep integrity fixes. Official DeepSeek-V4.1 X-Ray revealed 80/80 frozen noaux_tc MoE biases alongside +21.75% DSpark MTP scaling.",
+      "gaps": "Awaiting external Step 4 salted key reveal & RTX 3090 treatment replay on kupitzc/open-research-checks#1, plus live multi-token autoregressive circuit flip forecasting."
     },
     {
       "id": "dynamics",
       "name": "4. Training & Architecture Dynamics",
-      "prev": 89,
-      "pct": 94,
-      "status": "0-Param Spherical RMSNorm Law (r=0.999) + LOFO N_crit",
+      "prev": 94,
+      "pct": 96,
+      "status": "Causal K-Shift + v_raw 6/6",
       "tone": "success",
       "color": "#d97706",
       "receipts": [
-        "data/v39_trackA_analytical_scaling_laws.json",
-        "data/v32_trackA_crossarch_curvature.json",
-        "data/v27_trackC_polarity_scale_ladder.json"
+        "data/v41_trackA_genesis_spectral_packing.json",
+        "data/v41_trackB_interior_spherical_law.json",
+        "data/v39_trackA_analytical_scaling_laws.json"
       ],
-      "holds": "v39 Track 39A (Verdict=PASS, 6/6 models, 4 architecture families including Pre-Norm, Llama, Post-Norm OLMo-2, and Pure-SSM Mamba-130M) derived and validated from first principles the exact Zero-Parameter Spherical RMSNorm Finite-Step Damping Law gamma_perp(rho) = (2/rho^2)(1 - 1/sqrt(1+rho^2)): mean Pearson r=0.9990 (0.9974-1.0000), cutting Undamped Taylor MAE 5.22x with ZERO free parameters (0.3078 -> 0.0590) and 30.5x with 1 effective downstream gain parameter (Held-Out MAE=0.0101), directly explaining v32B/v34B/v36A empirical damping (0.545-0.697). Law 2 proved strictly out-of-family LOFO-CV generalization for N_crit = 1.690B (LOFO r=0.9574, p_perm=0.001) and structural geometry d*sqrt(L)=9,191 (LOFO r=0.9545; honest 75% SignAcc band near 1.5B-1.7B).",
-      "gaps": "First-principles training-dynamics PDE deriving N_crit ~ 1.69B from optimization/loss trajectories and verifying phase transitions at 70B-400B scale."
+      "holds": "v41A trained 42 from-scratch Genesis Transformers confirming causal concept-load shift (K96/K32 shift ratio = 1.4038x, Causal K-Shift = True) and depth beating width at matched d*sqrt(L)=67.9 (deep +0.435 vs wide -0.116). v41B extended spherical RMSNorm damping to interior 75%-depth propagating through 3-6 downstream blocks across 6 models / 4 families with zero-eval-leakage unorthogonalized v_raw (Sham=0.0; 5/6 0P PASS r=0.835; 6/6 1P held-out PASS MAE 0.158 vs 0.696, 7B 17.6x lower). Honest disclosures: v39 1.69B is a fitted crossover (6/8 LOFO sign accuracy), and in v42B at large interior radius rho=0.35 Linear beat 2nd-order finite-difference Taylor.",
+      "gaps": "Closed-form training-dynamics PDE predicting exact critical scale across arbitrary optimizers and testing phase transitions directly on 70B-400B training checkpoints."
     },
     {
       "id": "reasoning",
       "name": "5. Reasoning & Hallucination Control",
-      "prev": 88,
-      "pct": 93,
-      "status": "Free-Form TQA 82.3%/76.0% (0 Edits) + GSM8K Dissociation",
+      "prev": 93,
+      "pct": 94,
+      "status": "7B 4-Cell | GSM8K HOLD",
       "tone": "success",
       "color": "#0891b2",
       "receipts": [
-        "data/v38_trackA_freeform_recovery.json",
-        "data/v37_trackB_offceiling_fp32_compile.json",
-        "data/v34_trackA_accessibility_diagnostics.json"
+        "data/v40_trackC_identical_candidate_control.json",
+        "data/v40_trackA_gsm8k_trajectory_fork.json",
+        "data/v40_trackB_trajectory_fp32_compile.json"
       ],
-      "holds": "v38 Track 38A eliminated the counterfactual-rewrite assumption on real 4-option TruthfulQA (N=96, 0 weight edits, 0 prompt rewrites): single-pass mid-layer internal readout jumped Qwen2.5-7B from 42.7% Greedy / 50.0% Len-Norm -> 82.3% (+43/-5, +39.6 pp, p_holm=0.0004, 78.2% of greedy errors = Suppressed Expression, Triage AUROC=0.9299) and SmolLM2-1.7B Llama from 28.1% / 37.5% -> 76.0% (+54/-8, +47.9 pp, p_holm=0.0004, 78.3% suppressed, AUROC=0.9155). Paired with honest GSM8K Direct-Answer HOLD on both families (Qwen-7B 48.4%->32.8%, SmolLM2 43.8%->42.2%), cleanly dissociating Suppressed Factual Knowledge (TruthfulQA) from Missing Multi-Step Computation (direct GSM8K without CoT). Combined with v37B 82.8% single-pass FP32 compilation on real TruthfulQA-Adv.",
-      "gaps": "Multi-step mathematical/symbolic computation recovery without external CoT (GSM8K direct HOLD), open-ended long-horizon generation verification, and external 35B blind reveal on kupitzc/open-research-checks#1."
+      "holds": "Clean empirical separation between factual truth recovery (v40C 7.61B 4-cell identical-candidate 15.6%->68.8% +17/-0 p=1.5e-5; v42 fresh unseen 80-Q 4-cell rotated reload 25.0%->35.0% +8/-0 p=0.0078; v42B unattended TQA-32 50.0%->71.9% +8/-1) and unverified multi-step math. Honest Audit 08/40A/40B HOLDs explicitly accepted: v38A tested candidate ranking (not free-form generation of unshown answers); v40A Exp 1 Full-CoT AUROC 1.000 is confounded 32/32 by latest-number matching; Exp 2 GeoFork (14/48) tied Random Fork (14/48); and v40B zero-label 23.1% consensus did not lift GSM8K.",
+      "gaps": "Verifier-gated (execution/symbolic) multi-step mathematical distillation, free-form generation recovery without supplied candidates, and external 35B blind reveal efficacy."
     }
   ]
 }

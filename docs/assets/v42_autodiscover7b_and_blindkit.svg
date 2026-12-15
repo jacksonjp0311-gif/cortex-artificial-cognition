@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <rect width="1280" height="560" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1280" height="72" fill="#0f172a"/>
+  <text x="28" y="33" fill="#ffffff" font-size="19.5" font-weight="800">CORTEX v42.0.0 — Full Reload + Fresh 80-Q Rotated Audit, Autonomous 7.61B &amp; Live 35B Blind Seal</text>
+  <text x="28" y="55" fill="#94a3b8" font-size="11.3">Left: Full v37 Reload + Fresh 80-Q 4-Cell Rotated Audit (+8/-0 p=0.0078) &amp; Live 7.61B Auto-Discovery v2 (+8/-1)  |  Right: 6/6 Blind Kit + Live 35B Step 0 (5/5) &amp; Step 3 Seals</text>
+  <rect x="24" y="90" width="608" height="446" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="44" y="118" fill="#0f172a" font-size="15" font-weight="800">A. Full Disk-Reloaded 7.61B Edits on Rotated &amp; Fresh Unseen Panels</text>
+  <text x="44" y="137" fill="#475569" font-size="11">All Measurements Taken After Full Disk Reload (WeightDiff = 0.0 · OutLeak = 2.0e-7)</text>
+  <line x1="78" y1="362" x2="598" y2="362" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="78" y1="316.6" x2="598" y2="316.6" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="70" y="320.6" text-anchor="end" fill="#64748b" font-size="9.5">25%</text>
+  <line x1="78" y1="271.3" x2="598" y2="271.3" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="70" y="275.3" text-anchor="end" fill="#64748b" font-size="9.5">50%</text>
+  <line x1="78" y1="225.9" x2="598" y2="225.9" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="70" y="229.9" text-anchor="end" fill="#64748b" font-size="9.5">75%</text>
+  <line x1="78" y1="180.5" x2="598" y2="180.5" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="70" y="184.5" text-anchor="end" fill="#64748b" font-size="9.5">100%</text>
+  <rect x="98.0" y="276.9" width="28" height="85.1" rx="3" fill="#94a3b8"/>
+  <text x="112.0" y="272.9" text-anchor="middle" fill="#475569" font-size="8.4" font-weight="700">46.9%</text>
+  <rect x="132.0" y="211.7" width="28" height="150.3" rx="3" fill="#2563eb"/>
+  <text x="146.0" y="207.7" text-anchor="middle" fill="#1d4ed8" font-size="8.4" font-weight="800">82.8%</text>
+  <text x="130.0" y="378" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="800">TQA-64</text>
+  <text x="130.0" y="392" text-anchor="middle" fill="#047857" font-size="8.6" font-weight="800">+23/-0</text>
+  <rect x="202.0" y="271.3" width="28" height="90.7" rx="3" fill="#94a3b8"/>
+  <text x="216.0" y="267.3" text-anchor="middle" fill="#475569" font-size="8.4" font-weight="700">50.0%</text>
+  <rect x="236.0" y="217.4" width="28" height="144.6" rx="3" fill="#2563eb"/>
+  <text x="250.0" y="213.4" text-anchor="middle" fill="#1d4ed8" font-size="8.4" font-weight="800">79.7%</text>
+  <text x="234.0" y="378" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="800">TQA Swap</text>
+  <text x="234.0" y="392" text-anchor="middle" fill="#047857" font-size="8.6" font-weight="800">+19/-0</text>
+  <rect x="306.0" y="263.7" width="28" height="98.3" rx="3" fill="#94a3b8"/>
+  <text x="320.0" y="259.7" text-anchor="middle" fill="#475569" font-size="8.4" font-weight="700">54.2%</text>
+  <rect x="340.0" y="242.0" width="28" height="120.0" rx="3" fill="#2563eb"/>
+  <text x="354.0" y="238.0" text-anchor="middle" fill="#1d4ed8" font-size="8.4" font-weight="800">66.1%</text>
+  <text x="338.0" y="378" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="800">4-Hop-192</text>
+  <text x="338.0" y="392" text-anchor="middle" fill="#047857" font-size="8.6" font-weight="800">+32/-9</text>
+  <rect x="410.0" y="316.6" width="28" height="45.4" rx="3" fill="#94a3b8"/>
+  <text x="424.0" y="312.6" text-anchor="middle" fill="#475569" font-size="8.4" font-weight="700">25.0%</text>
+  <rect x="444.0" y="298.5" width="28" height="63.5" rx="3" fill="#2563eb"/>
+  <text x="458.0" y="294.5" text-anchor="middle" fill="#1d4ed8" font-size="8.4" font-weight="800">35.0%</text>
+  <text x="442.0" y="378" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="800">80Q 4-Cell</text>
+  <text x="442.0" y="392" text-anchor="middle" fill="#047857" font-size="8.6" font-weight="800">+8/-0</text>
+  <rect x="514.0" y="271.3" width="28" height="90.7" rx="3" fill="#94a3b8"/>
+  <text x="528.0" y="267.3" text-anchor="middle" fill="#475569" font-size="8.4" font-weight="700">50.0%</text>
+  <rect x="548.0" y="231.6" width="28" height="130.4" rx="3" fill="#2563eb"/>
+  <text x="562.0" y="227.6" text-anchor="middle" fill="#1d4ed8" font-size="8.4" font-weight="800">71.9%</text>
+  <text x="546.0" y="378" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="800">Auto7B TQA</text>
+  <text x="546.0" y="392" text-anchor="middle" fill="#047857" font-size="8.6" font-weight="800">+8/-1</text>
+  <rect x="44" y="410" width="568" height="108" rx="8" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="58" y="430" fill="#065f46" font-size="10.8" font-weight="800">Verified Independent Generalization &amp; Honest Limits:</text>
+  <text x="58" y="449" fill="#047857" font-size="9.5">1. Fresh 80-Q Unseen 4-Cell (RevRight/Wrong × AB/BA): 25.0% → 35.0% (+8/-0, p=0.0078); RevRIGHT 90.0% → 91.2% (0 contra).</text>
+  <text x="58" y="468" fill="#047857" font-size="9.5">2. Live 7.61B Auto-Discovery v2: 39.9× residual cache speedup | TQA-32 50.0%→71.9% (+8/-1) | P4 Subprocess PASS (rc=0).</text>
+  <text x="58" y="487" fill="#92400e" font-size="9.3">3. Honest HOLDs: Rank-64 SVD truncation had 2/192 4-Hop mismatches (full lossless FP32 required); Linear beat 2nd-order at ρ=0.35.</text>
+  <text x="58" y="505" fill="#475569" font-size="9.2">4. Retention: Unseen KL=0.0198b | AntiSyco=81.25% | Abstain=100.0% | Rational-Updating=81.25% (all unchanged after reload).</text>
+  <rect x="648" y="90" width="608" height="446" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="668" y="118" fill="#0f172a" font-size="15" font-weight="800">B. Cross-Machine 35B Blind Crucible &amp; 6/6 Protocol Guards</text>
+  <text x="668" y="137" fill="#475569" font-size="11">All 6 Audit Safeguards Enforced + Live Step 0 (5/5 Parity) &amp; Step 3 Seals Posted to kupitzc#1</text>
+  <rect x="668" y="158" width="568" height="35" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="682" y="172" fill="#065f46" font-size="10.2" font-weight="800">1. Missing Candidate Coverage</text>
+  <text x="682" y="186" fill="#475569" font-size="9.2">Flags UNRESOLVED (0 silent -20 fallback)</text>
+  <text x="1220" y="179" text-anchor="end" fill="#065f46" font-size="10.4" font-weight="800">PASS</text>
+  <rect x="668" y="200" width="568" height="35" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="682" y="214" fill="#065f46" font-size="10.2" font-weight="800">2. Token-Variant Disambiguation</text>
+  <text x="682" y="228" fill="#475569" font-size="9.2">Explicit sum_mass vs max_variant pre-declaration</text>
+  <text x="1220" y="221" text-anchor="end" fill="#065f46" font-size="10.4" font-weight="800">PASS</text>
+  <rect x="668" y="242" width="568" height="35" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="682" y="256" fill="#065f46" font-size="10.2" font-weight="800">3. Reversed Directional Calls</text>
+  <text x="682" y="270" fill="#475569" font-size="9.2">Scores 0/4 (0.00), balanced acc guarded</text>
+  <text x="1220" y="263" text-anchor="end" fill="#065f46" font-size="10.4" font-weight="800">PASS</text>
+  <rect x="668" y="284" width="568" height="35" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="682" y="298" fill="#065f46" font-size="10.2" font-weight="800">4. Option-Swap Hash Binding</text>
+  <text x="682" y="312" fill="#475569" font-size="9.2">Swapping A/B mutates Commit + CSV SHA-256</text>
+  <text x="1220" y="305" text-anchor="end" fill="#065f46" font-size="10.4" font-weight="800">PASS</text>
+  <rect x="668" y="326" width="568" height="35" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="682" y="340" fill="#065f46" font-size="10.2" font-weight="800">5. Salted Gold Key Verification</text>
+  <text x="682" y="354" fill="#475569" font-size="9.2">Tampered external salted key strictly refused</text>
+  <text x="1220" y="347" text-anchor="end" fill="#065f46" font-size="10.4" font-weight="800">PASS</text>
+  <rect x="668" y="368" width="568" height="35" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="682" y="382" fill="#065f46" font-size="10.2" font-weight="800">6. P4 Subprocess Bundle Audit</text>
+  <text x="682" y="396" fill="#475569" font-size="9.2">Clean PASS (rc=0) &amp; 1-byte tamper REJECT (rc=2)</text>
+  <text x="1220" y="389" text-anchor="end" fill="#065f46" font-size="10.4" font-weight="800">PASS</text>
+  <rect x="668" y="418" width="568" height="100" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="682" y="438" fill="#1e3a8a" font-size="10.6" font-weight="800">Live 35B Vulkan vs RTX 3090 CUDA Seals (Posted kupitzc/open-research-checks#1):</text>
+  <text x="682" y="457" fill="#1e40af" font-size="9.4">• Step 0 Parity (Qwen3.6-35B-A3B Q4_K_M f4ffe03c): 5/5 EXACT top1_token match (max |Δlp|=0.0160).</text>
+  <text x="682" y="475" fill="#1e40af" font-size="9.4">• Step 3 Primary (N=100): 4.0/4.0 cov, 21 steered flips, 11 Haar flips · SHA 3f81b5b2469e3faa...</text>
+  <text x="682" y="493" fill="#1e40af" font-size="9.4">• Step 3 Secondary (N=32, 240-tok): 0 truncations, 15 steered flips · SHA 3c5ddb5b0f3217f0... (awaiting reveal).</text>
+  <text x="682" y="510" fill="#475569" font-size="9.1">• Frontier Weight X-Ray CLI (cortex xray): 48-shard Blackfrost + Official DeepSeek-V4.1-Flash-1214 live.</text>
+</svg>

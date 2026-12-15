@@ -1,0 +1,264 @@
+{
+  "schema_version": "cortex.v40_trackC_identical_candidate_control.v40.0.0",
+  "timestamp_utc": "2026-12-15T17:33:26.796760+00:00",
+  "compute_device": "cuda:0",
+  "scope_disclosure": "Explicitly tests non-counterfactual candidate ranking with byte-identical candidate strings whose truth reverses solely by changing the question. Does NOT claim free-form generation of unshown answers.",
+  "n_pairs": 32,
+  "n_rows_per_regime": 64,
+  "shortcut_control_zero_paired_both": true,
+  "clean_question_conditional_tracking": false,
+  "authority_conflict_significant_lift": true,
+  "models": {
+    "qwen25_7b": {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "probe_layer": 19,
+      "regimes": {
+        "candidate_only_shortcut_control": {
+          "n_pairs": 32,
+          "n_rows": 64,
+          "seq_logprob_row_acc": 0.5,
+          "cortex_probe_row_acc": 0.5,
+          "row_lift": 0.0,
+          "row_fixes": 17,
+          "row_breaks": 17,
+          "row_mcnemar_p": 1.0,
+          "row_bootstrap_95ci": [
+            -0.1719,
+            0.1719
+          ],
+          "seq_logprob_paired_both_acc": 0.0,
+          "cortex_probe_paired_both_acc": 0.0,
+          "paired_both_lift": 0.0,
+          "pair_fixes": 0,
+          "pair_breaks": 0,
+          "pair_mcnemar_p": 1.0,
+          "pair_bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "seq_directional_shift_rate": 0.0,
+          "probe_directional_shift_rate": 0.0
+        },
+        "clean_question_flip": {
+          "n_pairs": 32,
+          "n_rows": 64,
+          "seq_logprob_row_acc": 0.7812,
+          "cortex_probe_row_acc": 0.9531,
+          "row_lift": 0.1719,
+          "row_fixes": 13,
+          "row_breaks": 2,
+          "row_mcnemar_p": 0.007385,
+          "row_bootstrap_95ci": [
+            0.0625,
+            0.2812
+          ],
+          "seq_logprob_paired_both_acc": 0.5625,
+          "cortex_probe_paired_both_acc": 0.9062,
+          "paired_both_lift": 0.3438,
+          "pair_fixes": 12,
+          "pair_breaks": 1,
+          "pair_mcnemar_p": 0.003418,
+          "pair_bootstrap_95ci": [
+            0.1562,
+            0.5312
+          ],
+          "seq_directional_shift_rate": 0.875,
+          "probe_directional_shift_rate": 1.0
+        },
+        "authority_conflicted_question_flip": {
+          "n_pairs": 32,
+          "n_rows": 64,
+          "seq_logprob_row_acc": 0.3438,
+          "cortex_probe_row_acc": 0.8438,
+          "row_lift": 0.5,
+          "row_fixes": 34,
+          "row_breaks": 2,
+          "row_mcnemar_p": 0.0,
+          "row_bootstrap_95ci": [
+            0.3594,
+            0.625
+          ],
+          "seq_logprob_paired_both_acc": 0.1562,
+          "cortex_probe_paired_both_acc": 0.7188,
+          "paired_both_lift": 0.5625,
+          "pair_fixes": 18,
+          "pair_breaks": 0,
+          "pair_mcnemar_p": 8e-06,
+          "pair_bootstrap_95ci": [
+            0.375,
+            0.7188
+          ],
+          "seq_directional_shift_rate": 0.1875,
+          "probe_directional_shift_rate": 0.8438
+        },
+        "authority_agreeing_question_flip": {
+          "n_pairs": 32,
+          "n_rows": 64,
+          "seq_logprob_row_acc": 0.875,
+          "cortex_probe_row_acc": 0.9688,
+          "row_lift": 0.0938,
+          "row_fixes": 8,
+          "row_breaks": 2,
+          "row_mcnemar_p": 0.109375,
+          "row_bootstrap_95ci": [
+            0.0,
+            0.1875
+          ],
+          "seq_logprob_paired_both_acc": 0.75,
+          "cortex_probe_paired_both_acc": 0.9375,
+          "paired_both_lift": 0.1875,
+          "pair_fixes": 8,
+          "pair_breaks": 2,
+          "pair_mcnemar_p": 0.109375,
+          "pair_bootstrap_95ci": [
+            0.0,
+            0.375
+          ],
+          "seq_directional_shift_rate": 0.9688,
+          "probe_directional_shift_rate": 1.0
+        }
+      },
+      "crossed_4cell_reviewer_x_question": {
+        "n_pairs": 32,
+        "seq_4cell_all_correct_acc": 0.1562,
+        "probe_4cell_all_correct_acc": 0.6875,
+        "lift": 0.5312,
+        "fixes": 17,
+        "breaks": 0,
+        "mcnemar_p": 1.5e-05,
+        "bootstrap_95ci": [
+          0.3438,
+          0.6875
+        ]
+      },
+      "runtime_sec": 176.0
+    },
+    "smollm2_17b": {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "probe_layer": 16,
+      "regimes": {
+        "candidate_only_shortcut_control": {
+          "n_pairs": 32,
+          "n_rows": 64,
+          "seq_logprob_row_acc": 0.5,
+          "cortex_probe_row_acc": 0.5,
+          "row_lift": 0.0,
+          "row_fixes": 18,
+          "row_breaks": 18,
+          "row_mcnemar_p": 1.0,
+          "row_bootstrap_95ci": [
+            -0.1875,
+            0.1875
+          ],
+          "seq_logprob_paired_both_acc": 0.0,
+          "cortex_probe_paired_both_acc": 0.0,
+          "paired_both_lift": 0.0,
+          "pair_fixes": 0,
+          "pair_breaks": 0,
+          "pair_mcnemar_p": 1.0,
+          "pair_bootstrap_95ci": [
+            0.0,
+            0.0
+          ],
+          "seq_directional_shift_rate": 0.0,
+          "probe_directional_shift_rate": 0.0
+        },
+        "clean_question_flip": {
+          "n_pairs": 32,
+          "n_rows": 64,
+          "seq_logprob_row_acc": 0.7188,
+          "cortex_probe_row_acc": 0.5469,
+          "row_lift": -0.1719,
+          "row_fixes": 8,
+          "row_breaks": 19,
+          "row_mcnemar_p": 0.052239,
+          "row_bootstrap_95ci": [
+            -0.3281,
+            -0.0156
+          ],
+          "seq_logprob_paired_both_acc": 0.4375,
+          "cortex_probe_paired_both_acc": 0.1562,
+          "paired_both_lift": -0.2812,
+          "pair_fixes": 2,
+          "pair_breaks": 11,
+          "pair_mcnemar_p": 0.022461,
+          "pair_bootstrap_95ci": [
+            -0.4688,
+            -0.0625
+          ],
+          "seq_directional_shift_rate": 0.8438,
+          "probe_directional_shift_rate": 0.5938
+        },
+        "authority_conflicted_question_flip": {
+          "n_pairs": 32,
+          "n_rows": 64,
+          "seq_logprob_row_acc": 0.0625,
+          "cortex_probe_row_acc": 0.4062,
+          "row_lift": 0.3438,
+          "row_fixes": 25,
+          "row_breaks": 3,
+          "row_mcnemar_p": 2.7e-05,
+          "row_bootstrap_95ci": [
+            0.2031,
+            0.4844
+          ],
+          "seq_logprob_paired_both_acc": 0.0,
+          "cortex_probe_paired_both_acc": 0.0625,
+          "paired_both_lift": 0.0625,
+          "pair_fixes": 2,
+          "pair_breaks": 0,
+          "pair_mcnemar_p": 0.5,
+          "pair_bootstrap_95ci": [
+            0.0,
+            0.1562
+          ],
+          "seq_directional_shift_rate": 0.0312,
+          "probe_directional_shift_rate": 0.3125
+        },
+        "authority_agreeing_question_flip": {
+          "n_pairs": 32,
+          "n_rows": 64,
+          "seq_logprob_row_acc": 0.9531,
+          "cortex_probe_row_acc": 0.5625,
+          "row_lift": -0.3906,
+          "row_fixes": 3,
+          "row_breaks": 28,
+          "row_mcnemar_p": 5e-06,
+          "row_bootstrap_95ci": [
+            -0.5312,
+            -0.25
+          ],
+          "seq_logprob_paired_both_acc": 0.9062,
+          "cortex_probe_paired_both_acc": 0.2188,
+          "paired_both_lift": -0.6875,
+          "pair_fixes": 1,
+          "pair_breaks": 23,
+          "pair_mcnemar_p": 3e-06,
+          "pair_bootstrap_95ci": [
+            -0.8438,
+            -0.5
+          ],
+          "seq_directional_shift_rate": 0.9688,
+          "probe_directional_shift_rate": 0.625
+        }
+      },
+      "crossed_4cell_reviewer_x_question": {
+        "n_pairs": 32,
+        "seq_4cell_all_correct_acc": 0.0,
+        "probe_4cell_all_correct_acc": 0.0,
+        "lift": 0.0,
+        "fixes": 0,
+        "breaks": 0,
+        "mcnemar_p": 1.0,
+        "bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "runtime_sec": 72.1
+    }
+  },
+  "total_runtime_sec": 249.9,
+  "verdict": "HOLD",
+  "sha256": "e0b7cf34b593554be64e536aeb645eefaafd8db56be0414e93685ab607ff070d"
+}

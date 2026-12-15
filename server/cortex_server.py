@@ -1580,7 +1580,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "39.0.0",
+                    "version": "42.0.0",
                     "edition": "v39.0 Full P0-P4 Observatory + Cross-Family OrthFlat (3/3 Families PASS) + Off-Ceiling 7.61B Zero-Label FP32 (TQA 46.9%->82.8%, +23/0, Leak 2e-7) + Free-Form Recovery (v38) + First-Principles Spherical RMSNorm Damping & LOFO N_crit Laws (v39)",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
@@ -1814,6 +1814,13 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v37/trackB": DATA_DIR / "v37_trackB_offceiling_fp32_compile.json",
             "/api/v38/trackA": DATA_DIR / "v38_trackA_freeform_recovery.json",
             "/api/v39/trackA": DATA_DIR / "v39_trackA_analytical_scaling_laws.json",
+            "/api/v40/manifest": DATA_DIR / "v40_locked_manifest.json",
+            "/api/v40/trackA": DATA_DIR / "v40_trackA_gsm8k_trajectory_fork.json",
+            "/api/v40/trackB": DATA_DIR / "v40_trackB_trajectory_fp32_compile.json",
+            "/api/v41/trackA": DATA_DIR / "v41_trackA_genesis_spectral_packing.json",
+            "/api/v41/trackB": DATA_DIR / "v41_trackB_interior_spherical_law.json",
+            "/api/v42/trackA": DATA_DIR / "v42_trackA_colin_blind_kit_audit.json",
+            "/api/v42/trackB": DATA_DIR / "v42_trackB_autonomous_discovery_7b.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1833,7 +1840,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "39.0.0",
+                        "version": "42.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1852,12 +1859,25 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     }
                 )
             return
+        if path == "/api/observatory/trajectories":
+            fp_t = DATA_DIR / "v40_trackA_gsm8k_trajectory_fork.json"
+            if not fp_t.exists():
+                self._send_json({"status": "pending", "trajectories": []})
+                return
+            doc = load_json_cached(fp_t)
+            trajs = []
+            for fk, fv in (doc.get("families") or {}).items():
+                for tr in fv.get("showcase_trajectories", []):
+                    trajs.append({**tr, "family": fk})
+            self._send_json({"status": "ok", "n_trajectories": len(trajs), "trajectories": trajs, "verdict": doc.get("verdict")})
+            return
+
         if path in v3_json_routes:
             fp = v3_json_routes[path]
             if not fp.exists():
                 self._send_json({"error": f"{fp.name} not found"}, status=404)
                 return
-            doc = json.loads(fp.read_text(encoding="utf-8"))
+            doc = load_json_cached(fp)
             doc["_verified_sha256"] = file_sha256_cached(fp)
             self._send_json(doc)
             return
@@ -1982,6 +2002,12 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v37_trackB": _load_opt("v37_trackB_offceiling_fp32_compile.json"),
                     "v38_trackA": _load_opt("v38_trackA_freeform_recovery.json"),
                     "v39_trackA": _load_opt("v39_trackA_analytical_scaling_laws.json"),
+                    "v40_trackA": _load_opt("v40_trackA_gsm8k_trajectory_fork.json"),
+                    "v40_trackB": _load_opt("v40_trackB_trajectory_fp32_compile.json"),
+                    "v41_trackA": _load_opt("v41_trackA_genesis_spectral_packing.json"),
+                    "v41_trackB": _load_opt("v41_trackB_interior_spherical_law.json"),
+                    "v42_trackA": _load_opt("v42_trackA_colin_blind_kit_audit.json"),
+                    "v42_trackB": _load_opt("v42_trackB_autonomous_discovery_7b.json"),
                     "minted_cvecs": cvecs,
                 }
             )
@@ -2233,6 +2259,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/frontiers/forge_cvec",
             "/api/frontiers/odd_even_audit",
             "/api/frontiers/accessibility_triage",
+            "/api/frontiers/phase_telescope",
             "/api/engines/control",
             "/api/observatory/command",
             "/api/observatory/record/start",
@@ -2416,6 +2443,35 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 )
             except Exception as exc:
                 self._send_json({"error": f"accessibility_triage failed: {exc}"}, status=500)
+            return
+
+        if path == "/api/frontiers/phase_telescope":
+            import math as _m
+            from cortex_lab.analytical_laws import analytic_rmsnorm_damping_perp
+            d_m = max(8, min(16384, int(req.get("d_model", 2048))))
+            n_l = max(1, min(128, int(req.get("n_layers", 24))))
+            k_c = max(8, min(10000, int(req.get("k_concepts", 64))))
+            struct_s = d_m * _m.sqrt(n_l)
+            c_geo = struct_s / float(k_c)
+            # Real-model N_crit structural law from v39A: cos = 1.7916 * log10(d*sqrt(L)) - 7.1007
+            pred_cos_real = max(-1.0, min(1.0, 1.7916 * _m.log10(max(struct_s, 1.0)) - 7.1007))
+            regime = "SEMANTIC_INVARIANCE (cos > 0)" if pred_cos_real > 0.05 else ("CROSSOVER_BAND (cos ~ 0)" if pred_cos_real >= -0.05 else "LEXICAL_POLARITY (cos < 0)")
+            radii = [0.15, 0.30, 0.50, 0.75, 1.00, 1.35]
+            damping_pts = [{"rho": r, "gamma": round(analytic_rmsnorm_damping_perp(r), 4)} for r in radii]
+            self._send_json(
+                {
+                    "status": "ok",
+                    "d_model": d_m,
+                    "n_layers": n_l,
+                    "k_concepts": k_c,
+                    "d_sqrt_L": round(struct_s, 1),
+                    "c_geo_packing": round(c_geo, 3),
+                    "ncrit_struct_threshold": 9191.1,
+                    "predicted_real_cos": round(pred_cos_real, 4),
+                    "regime": regime,
+                    "spherical_damping_curve": damping_pts,
+                }
+            )
             return
 
         if path == "/api/frontiers/sleep_bound":

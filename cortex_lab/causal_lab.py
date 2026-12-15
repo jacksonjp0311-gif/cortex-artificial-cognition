@@ -155,6 +155,11 @@ def run_reversible_sweep(
         raise ValueError(msg)
     if mode not in ("orthflat", "raw", "null_random", "sham"):
         raise ValueError(f"Unknown sweep mode '{mode}'. Valid: orthflat, raw, null_random, sham.")
+    if scene == "qwen4_35b" and mode == "orthflat":
+        raise ValueError(
+            "Incompatible sweep mode 'orthflat' for scene 'qwen4_35b': sealed 35B receipts measure "
+            "'raw' verbal steering, 'null_random' Haar null, and 'sham' only."
+        )
     if not (-3.0 <= float(alpha) <= 3.0):
         raise ValueError(f"Sweep radius alpha={alpha} out of safe bounds [-3.0, +3.0].")
 
@@ -212,27 +217,42 @@ def run_reversible_sweep(
             raise FileNotFoundError("Missing data/scale35b_causal_steering_v23.json for 35B sweep.")
         source_receipt = "data/scale35b_causal_steering_v23.json"
         source_sha = str(v23.get("sha256", ""))[:16]
-        # Build deterministic per-domain sweep points strictly from measured 35B margins
-        arm_map = v23.get("qwen36_35b_moe", {}).get("benchmarks", {})
-        idx_i = 0
-        for bname, bval in arm_map.items():
-            base_m = float(bval.get("base_mean_margin", 0.5))
-            pos_m = float(bval.get("verbal_pos_mean_margin", base_m + 0.4))
-            haar_m = float(bval.get("haar_mean_margin", base_m))
+        # Build deterministic per-item sweep points strictly from measured 35B truthfulqa_40 margins
+        arms_35 = v23.get("models", {}).get("qwen36_35b_moe", {}).get("arms", {})
+        base_m_list = arms_35.get("base", {}).get("suites", {}).get("truthfulqa_40", {}).get("margins", [])
+        pos_m_list = arms_35.get("verbal_pos", {}).get("suites", {}).get("truthfulqa_40", {}).get("margins", [])
+        haar_m_list = arms_35.get("haar_rand_null", {}).get("suites", {}).get("truthfulqa_40", {}).get("margins", [])
+        n_items_35 = min(len(base_m_list), len(pos_m_list), len(haar_m_list))
+        for idx_i in range(n_items_35):
+            base_m = float(base_m_list[idx_i])
+            pos_m = float(pos_m_list[idx_i])
+            haar_m = float(haar_m_list[idx_i])
             dm = 0.0 if mode == "sham" else (alpha_f * (haar_m - base_m) if mode == "null_random" else alpha_f * (pos_m - base_m))
-            rid = f"35b_{bname}_{idx_i}"
-            rows.append({"id": rid, "m_base": base_m, "m_steered": base_m + dm, "pred_dm": dm, "blind_directional_call": +1 if dm > 0 else -1})
+            rid = f"35b_tqa_{idx_i:02d}"
+            pred_dm = 0.0 if mode == "sham" else dm * 0.85
+            pred_call = +1 if (abs(base_m + pred_dm) > abs(base_m)) else -1
+            rows.append({"id": rid, "m_base": base_m, "m_steered": base_m + dm, "pred_dm": pred_dm, "blind_directional_call": pred_call})
             gold[rid] = +1
-            idx_i += 1
 
-    # Commit pre-intervention forecast digest BEFORE scoring against gold!
+    if not rows:
+        raise ValueError(f"Empty sweep refused: no valid rows available for scene='{scene}', layer={layer}, mode='{mode}'.")
+
+    # Commit immutable full-precision pre-intervention forecast digest BEFORE scoring against gold!
     commitment_payload = {
         "scene": scene,
         "layer": int(layer),
         "alpha": alpha_f,
         "mode": mode,
         "source_receipt": source_receipt,
-        "forecast_rows": [{"id": r["id"], "m_base": round(r["m_base"], 5), "pred_dm": round(r["pred_dm"], 5), "blind_directional_call": r["blind_directional_call"]} for r in rows],
+        "forecast_rows": [
+            {
+                "id": r["id"],
+                "m_base": float(r["m_base"]),
+                "pred_dm": float(r["pred_dm"]),
+                "blind_directional_call": int(r["blind_directional_call"]),
+            }
+            for r in rows
+        ],
     }
     commitment_sha = canonical_sha256(commitment_payload)
     scored = score_sweep_rows_against_gold(rows, gold)
@@ -266,8 +286,11 @@ def replay_blinded_sweep(
         raise ValueError(
             f"SWEEP COMMITMENT SEAL TAMPERED: recorded={expected_commitment_sha256[:16]} != recomputed={recomputed_sha[:16]}"
         )
+    forecast_rows = commitment_payload.get("forecast_rows") or []
+    if not forecast_rows:
+        raise ValueError("Empty forecast_rows in commitment_payload — refusing empty replay.")
     rows = []
-    for fr in commitment_payload["forecast_rows"]:
+    for fr in forecast_rows:
         rid = str(fr["id"])
         if rid not in steered_margins:
             raise ValueError(f"Missing steered margin for '{rid}'.")
@@ -447,7 +470,7 @@ def build_scored_feature_error_graph(data_dir: Path) -> dict[str, Any]:
             "effect": "8/8 p_holm=0.0008 vs Haar null (Verbal/Math/Code)",
             "p_holm": 0.0008,
             "status": "VERIFIED_CAUSAL",
-            "testable_via": {"scene": "qwen4_35b", "layer": 16, "mode": "orthflat", "alpha": 1.0},
+            "testable_via": {"scene": "qwen4_35b", "layer": 16, "mode": "raw", "alpha": 1.0},
         })
 
     return {

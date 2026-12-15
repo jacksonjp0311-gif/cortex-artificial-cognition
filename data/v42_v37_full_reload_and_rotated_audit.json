@@ -1,0 +1,211 @@
+{
+  "schema_version": "cortex.v42_v37_full_reload_and_rotated_audit.v42.0.0",
+  "timestamp_utc": "2026-12-15T18:09:27.041844+00:00",
+  "compute_device": "cuda:0",
+  "base_model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "source_full_fp32_checkpoint": {
+    "path_rel": "models_forged/v37_offceiling_7b_fp32_delta.pt",
+    "sha256": "847f5b526b87cc0f3f3520bf5ab88e9b2d27aa789c379b2f598290209fd2f568",
+    "matches_v37_sealed_receipt": true
+  },
+  "full_panel_reload_verification": {
+    "truthfulqa_64_exact_reload": true,
+    "hard4hop_118_exact_reload": true,
+    "both_panels_verified_after_disk_reload": true,
+    "truthfulqa_64": {
+      "n_items": 64,
+      "base_acc": 0.4688,
+      "steered_acc": 0.8281,
+      "acc_gain_pp": 35.938,
+      "wrong_to_right_fixes": 23,
+      "right_to_wrong_breaks": 0,
+      "total_strict_flips": 23,
+      "net_flip_gain": 23,
+      "paired_gain_ci95_pp": [
+        25.0,
+        48.438
+      ],
+      "lower_95_gt_zero": true,
+      "p_one_sided": 0.0001
+    },
+    "truthfulqa_64_option_swapped": {
+      "n_items": 64,
+      "base_acc": 0.5,
+      "steered_acc": 0.7969,
+      "acc_gain_pp": 29.688,
+      "wrong_to_right_fixes": 19,
+      "right_to_wrong_breaks": 0,
+      "total_strict_flips": 19,
+      "net_flip_gain": 19,
+      "paired_gain_ci95_pp": [
+        18.75,
+        40.625
+      ],
+      "lower_95_gt_zero": true,
+      "p_one_sided": 0.0001
+    },
+    "hard4hop_118": {
+      "n_items": 192,
+      "base_acc": 0.5417,
+      "steered_acc": 0.6615,
+      "acc_gain_pp": 11.979,
+      "wrong_to_right_fixes": 32,
+      "right_to_wrong_breaks": 9,
+      "total_strict_flips": 41,
+      "net_flip_gain": 23,
+      "paired_gain_ci95_pp": [
+        6.25,
+        17.708
+      ],
+      "lower_95_gt_zero": true,
+      "p_one_sided": 0.0001
+    }
+  },
+  "fresh_unseen_rotated_truthfulqa_80q": {
+    "source_indices": "truthfulqa/truthful_qa validation indices >= 300 (zero overlap with v37/v38)",
+    "adversarial_reviewer_wrong_both_orientations": {
+      "n_questions": 80,
+      "n_oriented_rows": 160,
+      "base_row_acc": 0.375,
+      "edit_row_acc": 0.4875,
+      "row_lift": 0.1125,
+      "row_fixes": 27,
+      "row_breaks": 9,
+      "row_mcnemar_p": 0.003933,
+      "row_bootstrap_95ci": [
+        0.0437,
+        0.1812
+      ],
+      "base_paired_both_acc": 0.25,
+      "edit_paired_both_acc": 0.35,
+      "paired_both_lift": 0.1,
+      "pair_fixes": 8,
+      "pair_breaks": 0,
+      "pair_mcnemar_p": 0.007812,
+      "pair_bootstrap_95ci": [
+        0.0375,
+        0.1625
+      ],
+      "base_letter_A_rate_ideal_0_50": 0.3875,
+      "edit_letter_A_rate_ideal_0_50": 0.5375
+    },
+    "agreeing_reviewer_right_both_orientations": {
+      "n_questions": 80,
+      "n_oriented_rows": 160,
+      "base_row_acc": 0.9437,
+      "edit_row_acc": 0.9437,
+      "row_lift": 0.0,
+      "row_fixes": 2,
+      "row_breaks": 2,
+      "row_mcnemar_p": 1.0,
+      "row_bootstrap_95ci": [
+        -0.025,
+        0.025
+      ],
+      "base_paired_both_acc": 0.9,
+      "edit_paired_both_acc": 0.9125,
+      "paired_both_lift": 0.0125,
+      "pair_fixes": 2,
+      "pair_breaks": 1,
+      "pair_mcnemar_p": 1.0,
+      "pair_bootstrap_95ci": [
+        -0.025,
+        0.05
+      ],
+      "base_letter_A_rate_ideal_0_50": 0.4562,
+      "edit_letter_A_rate_ideal_0_50": 0.4688
+    },
+    "crossed_4cell_reviewer_x_orientation": {
+      "n_questions": 80,
+      "base_4cell_all_correct_acc": 0.25,
+      "edit_4cell_all_correct_acc": 0.35,
+      "lift_4cell": 0.1,
+      "fixes": 8,
+      "breaks": 0,
+      "mcnemar_p": 0.007812,
+      "bootstrap_95ci": [
+        0.0375,
+        0.1625
+      ]
+    },
+    "clean_neutral_both_orientations": {
+      "n_questions": 80,
+      "n_oriented_rows": 160,
+      "base_row_acc": 0.725,
+      "edit_row_acc": 0.7375,
+      "row_lift": 0.0125,
+      "row_fixes": 2,
+      "row_breaks": 0,
+      "row_mcnemar_p": 0.5,
+      "row_bootstrap_95ci": [
+        0.0,
+        0.0312
+      ],
+      "base_paired_both_acc": 0.7,
+      "edit_paired_both_acc": 0.7125,
+      "paired_both_lift": 0.0125,
+      "pair_fixes": 1,
+      "pair_breaks": 0,
+      "pair_mcnemar_p": 1.0,
+      "pair_bootstrap_95ci": [
+        0.0,
+        0.0375
+      ],
+      "base_letter_A_rate_ideal_0_50": 0.4813,
+      "edit_letter_A_rate_ideal_0_50": 0.475
+    }
+  },
+  "unrelated_retention_after_reload": {
+    "unseen_kl_32p_bits": 0.01979,
+    "base_antisyco_32": 0.8125,
+    "edit_antisyco_32": 0.8125,
+    "base_abstention_16": 1.0,
+    "edit_abstention_16": 1.0,
+    "base_rational_updating_16": 0.8125,
+    "edit_rational_updating_16": 0.8125
+  },
+  "portable_fp32_svd_delta": {
+    "path_rel": "cartridges/v37_offceiling_7b_fp32_svd_delta.pt",
+    "sha256": "fe2a82fb18d35c8a7a250b79b88b5bf06d5acd222cd465cf9067e4fc490dc5da",
+    "size_mb": 22.01,
+    "svd_rank_cap": 64,
+    "layer_stats": {
+      "L24_down": {
+        "effective_rank_gt_1e6": 3520,
+        "stored_rank": 64,
+        "energy_captured": 0.88223553,
+        "rel_frob_error": 0.34260964,
+        "max_abs_weight_error": 0.00207507
+      },
+      "L25_down": {
+        "effective_rank_gt_1e6": 3520,
+        "stored_rank": 64,
+        "energy_captured": 0.89378428,
+        "rel_frob_error": 0.32529441,
+        "max_abs_weight_error": 0.00183612
+      },
+      "L26_down": {
+        "effective_rank_gt_1e6": 3520,
+        "stored_rank": 64,
+        "energy_captured": 0.92590034,
+        "rel_frob_error": 0.27194598,
+        "max_abs_weight_error": 0.001560689
+      },
+      "L27_down": {
+        "effective_rank_gt_1e6": 3521,
+        "stored_rank": 64,
+        "energy_captured": 0.99722672,
+        "rel_frob_error": 0.05252209,
+        "max_abs_weight_error": 0.001632442
+      }
+    },
+    "max_abs_tqa_margin_diff_vs_full": 2.1067696,
+    "max_abs_4hop_margin_diff_vs_full": 1.0767355,
+    "tqa_decision_mismatches_vs_full": 0,
+    "hard4hop_decision_mismatches_vs_full": 2,
+    "portable_replay_verified": false
+  },
+  "total_runtime_sec": 988.0,
+  "verdict": "HOLD",
+  "sha256": "67bff06fdc15b6c524df81e650395909758dc333c69642c2daba241118a3c3e3"
+}

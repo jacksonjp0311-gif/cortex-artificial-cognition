@@ -293,13 +293,16 @@ def render_html(doc: dict[str, Any]) -> str:
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>Map of Current AI Understanding <span class="mono" style="color:var(--accent)">({ver})</span></h1>
-        <div class="sub">Living CORTEX research tracker · Click any layer to inspect SHA-256 verified findings &amp; unresolved seams.</div>
+        <h1>CORTEX Internal Engineering Milestone Rubric <span class="mono" style="color:var(--accent)">({ver})</span></h1>
+        <div class="sub">Self-tracked project milestone rubric · Click any layer to inspect SHA-256 receipts, honest HOLDs &amp; unresolved seams.</div>
       </div>
       <div class="nav">
         <a href="./index.html">Open Letter</a>
-        <a href="./why-networks-forget.html">Paper ({ver})</a>
-        <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition">GitHub Repo</a>
+        <a href="./why-networks-forget.html">Paper I</a>
+        <a href="./what-models-know-vs-say.html">Paper II</a>
+        <a href="./deepseek-v41-official-xray.html">DS-V4.1 Official</a>
+        <a href="./blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
+        <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition">GitHub</a>
       </div>
     </div>
 

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 570" width="1280" height="570" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <rect width="1280" height="570" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1280" height="72" fill="#0f172a"/>
+  <text x="28" y="33" fill="#ffffff" font-size="19.5" font-weight="800">CORTEX v41.0.0 — Causal Spectral Packing (42 Genesis Models) &amp; Interior 75% v_raw Spherical Law</text>
+  <text x="28" y="55" fill="#94a3b8" font-size="11.3">Left: 42 From-Scratch Genesis Models (K96/K32 Shift = 1.4038× · PARTIAL_PASS)  |  Right: Interior 75%-Depth Unorthogonalized v_raw Damping (6 Models / 4 Families · Sham=0.0 · PARTIAL_PASS)</text>
+  <rect x="24" y="90" width="608" height="456" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="44" y="118" fill="#0f172a" font-size="15" font-weight="800">A. Causal Spectral Packing Law: C_geo = d·√L / K_concepts</text>
+  <text x="44" y="137" fill="#475569" font-size="11">42 From-Scratch Genesis Transformers: Tripling Concept Load Shifts Threshold 1.40× (Depth Wins)</text>
+  <rect x="82" y="162" width="514" height="212" fill="#f8fafc" stroke="#e2e8f0"/>
+  <line x1="82" y1="295.3" x2="596" y2="295.3" stroke="#e11d48" stroke-dasharray="5,3" stroke-width="1.3"/>
+  <text x="74" y="359.8" text-anchor="end" fill="#64748b" font-size="9.5">-0.5</text>
+  <text x="74" y="299.3" text-anchor="end" fill="#64748b" font-size="9.5">+0.0</text>
+  <text x="74" y="238.7" text-anchor="end" fill="#64748b" font-size="9.5">+0.5</text>
+  <text x="74" y="178.1" text-anchor="end" fill="#64748b" font-size="9.5">+1.0</text>
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="265.4,370.4 302.1,363.6 379.7,313.5 431.4,266.5 486.5,272.3 523.2,183.9"/>
+  <circle cx="265.4" cy="370.4" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="302.1" cy="363.6" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="379.7" cy="313.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="431.4" cy="266.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="486.5" cy="272.3" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="523.2" cy="183.9" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+  <polyline fill="none" stroke="#d97706" stroke-width="2.4" points="125.3,370.4 162.0,370.4 239.6,370.4 291.3,213.9 346.3,252.5 383.0,283.4"/>
+  <circle cx="125.3" cy="370.4" r="4.8" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="162.0" cy="370.4" r="4.8" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="239.6" cy="370.4" r="4.8" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="291.3" cy="213.9" r="4.8" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="346.3" cy="252.5" r="4.8" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="383.0" cy="283.4" r="4.8" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="140.7" y="390" text-anchor="middle" fill="#64748b" font-size="9.4">C=0.2</text>
+  <text x="258.2" y="390" text-anchor="middle" fill="#64748b" font-size="9.4">C=0.5</text>
+  <text x="346.3" y="390" text-anchor="middle" fill="#64748b" font-size="9.4">C=1.0</text>
+  <text x="434.5" y="390" text-anchor="middle" fill="#64748b" font-size="9.4">C=2.0</text>
+  <text x="522.6" y="390" text-anchor="middle" fill="#64748b" font-size="9.4">C=4.0</text>
+  <rect x="44" y="406" width="12" height="9" rx="2" fill="#2563eb"/>
+  <text x="61" y="414" fill="#334155" font-size="10.0" font-weight="700">K = 32 Concepts (18 Runs)</text>
+  <rect x="242" y="406" width="12" height="9" rx="2" fill="#d97706"/>
+  <text x="259" y="414" fill="#334155" font-size="10.0" font-weight="700">K = 96 Concepts (18 Runs) + 6 Aspect Controls</text>
+  <rect x="44" y="432" width="568" height="98" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="58" y="452" fill="#1e3a8a" font-size="11.0" font-weight="800">Falsifiable Spectral Packing Verification (42 Genesis Models):</text>
+  <text x="58" y="471" fill="#1e40af" font-size="9.7">1. Packing C_geo=(d√L/K) r = 0.6402 vs Raw Params N r = 0.6718 &amp; Raw d√L r = 0.6822.</text>
+  <text x="58" y="489" fill="#1e40af" font-size="9.7">2. Causal Concept-Load Shift (K96/K32): Ratio = 1.4038× (Causal K-Shift = True) | K32=-0.035 vs K96=-0.292.</text>
+  <text x="58" y="508" fill="#475569" font-size="9.5">3. Matched-d√L Aspect Control (K=64): Deep (d=24,L=8) cos=+0.434 beats Wide (d=48,L=2) -0.116.</text>
+  <rect x="648" y="90" width="608" height="456" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="668" y="118" fill="#0f172a" font-size="15" font-weight="800">B. Interior 75%-Depth Unorthogonalized v_raw Damping Law</text>
+  <text x="668" y="137" fill="#475569" font-size="11">Zero Eval Leakage: Raw Direction Propagating Through 3–6 Downstream Blocks (Sham = 0.0)</text>
+  <rect x="706" y="162" width="514" height="212" fill="#f8fafc" stroke="#e2e8f0"/>
+  <line x1="706" y1="348.6" x2="1220" y2="348.6" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="698" y="352.6" text-anchor="end" fill="#64748b" font-size="9.5">0.2</text>
+  <line x1="706" y1="314.6" x2="1220" y2="314.6" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="698" y="318.6" text-anchor="end" fill="#64748b" font-size="9.5">0.4</text>
+  <line x1="706" y1="280.7" x2="1220" y2="280.7" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="698" y="284.7" text-anchor="end" fill="#64748b" font-size="9.5">0.6</text>
+  <line x1="706" y1="246.8" x2="1220" y2="246.8" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="698" y="250.8" text-anchor="end" fill="#64748b" font-size="9.5">0.8</text>
+  <line x1="706" y1="212.9" x2="1220" y2="212.9" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="698" y="216.9" text-anchor="end" fill="#64748b" font-size="9.5">1.0</text>
+  <line x1="706" y1="179.0" x2="1220" y2="179.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="698" y="183.0" text-anchor="end" fill="#64748b" font-size="9.5">1.2</text>
+  <text x="743.2" y="390" text-anchor="middle" fill="#64748b" font-size="9.4">ρ=0.15</text>
+  <text x="799.1" y="390" text-anchor="middle" fill="#64748b" font-size="9.4">ρ=0.30</text>
+  <text x="873.6" y="390" text-anchor="middle" fill="#64748b" font-size="9.4">ρ=0.50</text>
+  <text x="966.7" y="390" text-anchor="middle" fill="#64748b" font-size="9.4">ρ=0.75</text>
+  <text x="1059.8" y="390" text-anchor="middle" fill="#64748b" font-size="9.4">ρ=1.00</text>
+  <text x="1190.2" y="390" text-anchor="middle" fill="#64748b" font-size="9.4">ρ=1.35</text>
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.1" opacity="0.88" points="743.2,261.3 799.1,283.3 873.6,322.9 966.7,350.7 1059.8,362.7 1190.2,368.9"/>
+  <polyline fill="none" stroke="#0891b2" stroke-width="2.1" opacity="0.88" points="743.2,286.7 799.1,327.0 873.6,342.0 966.7,357.0 1059.8,366.1 1190.2,368.9"/>
+  <polyline fill="none" stroke="#60a5fa" stroke-width="2.1" opacity="0.88" points="743.2,338.6 799.1,368.9 873.6,368.9 966.7,368.9 1059.8,368.9 1190.2,368.9"/>
+  <polyline fill="none" stroke="#059669" stroke-width="2.1" opacity="0.88" points="743.2,315.2 799.1,345.3 873.6,351.6 966.7,359.0 1059.8,364.6 1190.2,368.9"/>
+  <polyline fill="none" stroke="#7c3aed" stroke-width="2.1" opacity="0.88" points="743.2,341.7 799.1,360.0 873.6,365.7 966.7,368.9 1059.8,368.9 1190.2,368.9"/>
+  <polyline fill="none" stroke="#d97706" stroke-width="2.1" opacity="0.88" points="743.2,211.1 799.1,205.9 873.6,204.3 966.7,222.7 1059.8,249.2 1190.2,280.6"/>
+  <polyline fill="none" stroke="#0f172a" stroke-width="3.0" stroke-dasharray="7,4" points="743.2,215.7 799.1,223.5 873.6,239.2 966.7,261.9 1059.8,283.1 1190.2,307.1"/>
+  <rect x="670" y="400" width="10" height="8" rx="2" fill="#2563eb"/>
+  <text x="684" y="408" fill="#334155" font-size="9.0" font-weight="700">Qwen-7B (r=.940)</text>
+  <rect x="860" y="400" width="10" height="8" rx="2" fill="#0891b2"/>
+  <text x="874" y="408" fill="#334155" font-size="9.0" font-weight="700">Qwen-1.5B</text>
+  <rect x="1050" y="400" width="10" height="8" rx="2" fill="#60a5fa"/>
+  <text x="1064" y="408" fill="#334155" font-size="9.0" font-weight="700">Qwen-0.5B</text>
+  <rect x="670" y="416" width="10" height="8" rx="2" fill="#059669"/>
+  <text x="684" y="424" fill="#334155" font-size="9.0" font-weight="700">SmolLM2 (r=.866)</text>
+  <rect x="860" y="416" width="10" height="8" rx="2" fill="#7c3aed"/>
+  <text x="874" y="424" fill="#334155" font-size="9.0" font-weight="700">OLMo-2 (r=.829)</text>
+  <rect x="1050" y="416" width="10" height="8" rx="2" fill="#d97706"/>
+  <text x="1064" y="424" fill="#334155" font-size="9.0" font-weight="700">Mamba-SSM (r=.935)</text>
+  <rect x="668" y="438" width="568" height="92" rx="8" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="682" y="458" fill="#065f46" font-size="11.0" font-weight="800">Zero-Eval-Leakage Interior Summary (v_raw Across All 4 Families):</text>
+  <text x="682" y="477" fill="#047857" font-size="9.7">1. v_raw 0-Param Spherical Mean r = 0.8352 (5/6 beat Undamped Taylor; MAE 0.493 vs 0.696).</text>
+  <text x="682" y="495" fill="#047857" font-size="9.7">2. 1-Param Downstream Gain Held-Out MAE = 0.1578 vs Undamped 0.6963 (6/6 PASS; 7B 17.6× lower).</text>
+  <text x="682" y="514" fill="#475569" font-size="9.5">3. Holds identically for v_raw, v_orth_cal, and v_orth_eval — ruling out final-layer orthogonalization artifacts.</text>
+</svg>

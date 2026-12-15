@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "39.0.0")
+        self.assertEqual(health["version"], "42.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         f2 = self._get_json("/api/v23/scale35b_causal_steering")
@@ -175,7 +175,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "39.0.0")
+        self.assertEqual(studio_st["version"], "42.0.0")
 
         fr_sum = self._get_json("/api/frontiers/summary")
         self.assertIn("progress", fr_sum)
@@ -1540,6 +1540,125 @@ class TestCortexStudioV16SDK(unittest.TestCase):
         self.assertAlmostEqual(analytic_rmsnorm_damping_perp(0.0), 1.0, places=5)
         self.assertAlmostEqual(analytic_rmsnorm_damping_perp(1.0), 2.0 * (1.0 - 1.0 / (2.0 ** 0.5)), places=6)
         self.assertAlmostEqual(analytic_rmsnorm_damping_perp(0.75), 0.711111, places=4)
+
+    def test_v40_v42_sdk_and_integrity_guards(self) -> None:
+        """Pure-stdlib v40-v42 tests (always executed in both CI stdlib and Torch envs!)."""
+        import math
+        import tempfile
+        from cortex_lab.activation_cache import BoundedResidualCache
+        from cortex_lab.analytical_laws import analytic_rmsnorm_damping_perp
+        from cortex_lab.causal_lab import replay_blinded_sweep, run_reversible_sweep
+        from cortex_lab.crucible import canonical_sha256
+        from cortex_lab.colin_blind_kit import (
+            build_locked_blind_commitment,
+            score_ab_token_variants,
+            score_blind_reveal,
+        )
+        from cortex_lab.phase_theory import (
+            evaluate_interior_damping_law,
+            evaluate_spectral_packing_phase_law,
+        )
+        from cortex_lab.trajectory_lab import (
+            answers_match,
+            detect_fork_token_index,
+            extract_gsm8k_answer,
+            majority_vote_answer,
+        )
+
+        # 1. Trajectory Lab exact parsing & fork detection
+        self.assertEqual(extract_gsm8k_answer("Step 1: 4*5=20\n#### 42"), 42.0)
+        self.assertTrue(answers_match(extract_gsm8k_answer("The final answer is $1,250."), 1250.0))
+        self.assertEqual(majority_vote_answer([12.0, 15.0, 12.0]), 12.0)
+        fk = detect_fork_token_index([0.2, 0.3, 1.8, 0.4, 0.1], [0.1, 0.1, 0.9, 0.2, 0.1], [0.0, 0.1, 1.4, 0.2, 0.0])
+        self.assertEqual(fk["fork_idx"], 2)
+
+        # 2. Spectral Packing phase law: real schema with exact crossings at 128 and 384 (ratio = 3.0)
+        syn_runs = []
+        for k_val, x_crit in ((32, 128.0), (96, 384.0)):
+            for d_val in (32, 64, 128, 256):
+                n_layers = 4
+                s_val = d_val * math.sqrt(n_layers)
+                cos_val = math.log10(s_val / x_crit)
+                syn_runs.append(
+                    {
+                        "k_concepts": k_val,
+                        "d_model": d_val,
+                        "n_layers": n_layers,
+                        "n_params": d_val * d_val * n_layers * 12,
+                        "cos_aff_neg": cos_val,
+                    }
+                )
+        ph_res = evaluate_spectral_packing_phase_law(syn_runs)
+        self.assertAlmostEqual(ph_res["per_k_fits"]["K_32"]["struct_fit"]["x_crit"], 128.0, places=3)
+        self.assertAlmostEqual(ph_res["per_k_fits"]["K_96"]["struct_fit"]["x_crit"], 384.0, places=3)
+        self.assertAlmostEqual(ph_res["critical_threshold_shift_ratio_k_hi_over_k_lo"], 3.0, places=3)
+        self.assertTrue(ph_res["causal_k_shift_upward_verified"])
+
+        int_fit = evaluate_interior_damping_law(
+            [0.15, 0.30, 0.50, 0.75, 1.00, 1.35],
+            [analytic_rmsnorm_damping_perp(r) for r in (0.15, 0.30, 0.50, 0.75, 1.00, 1.35)],
+        )
+        self.assertGreater(int_fit["zero_param_pearson_r"], 0.999)
+
+        # 3. Bounded Residual Cache: real signature + strict oversized write rejection + LRU eviction
+        with tempfile.TemporaryDirectory() as td_ac:
+            cache = BoundedResidualCache(Path(td_ac), max_bytes=4096)
+            for idx_c in range(12):
+                cache.put("qwen25_7b", 19, f"prompt_{idx_c}", [float(idx_c) + 0.12345] * 100)
+            self.assertLessEqual(cache.total_bytes(), 4096)
+            self.assertGreater(cache.evictions, 0)
+            self.assertIsNotNone(cache.get("qwen25_7b", 19, "prompt_11"))
+            entries_before = cache.stats()["entries"]
+            # Oversized entry (~8KB > 4096B) MUST be rejected before writing & preserve existing entries!
+            with self.assertRaises(ValueError):
+                cache.put("qwen25_7b", 19, "oversized_prompt", [1.23456] * 1000)
+            self.assertLessEqual(cache.total_bytes(), 4096)
+            self.assertEqual(cache.stats()["entries"], entries_before)
+            self.assertIsNotNone(cache.get("qwen25_7b", 19, "prompt_11"))
+
+        # 4. Blind Kit token-variant scoring: BOTH modes + UNRESOLVED missing-coverage check
+        lps = {"A": math.log(0.30), " A": math.log(0.01), "B": math.log(0.24), " B": math.log(0.20)}
+        sc_max = score_ab_token_variants(lps, aggregation="max_variant")
+        sc_sum = score_ab_token_variants(lps, aggregation="sum_mass")
+        self.assertTrue(sc_max["resolved"])
+        self.assertEqual(sc_max["choice"], "A")
+        self.assertTrue(sc_sum["resolved"])
+        self.assertEqual(sc_sum["choice"], "B")
+        sc_miss = score_ab_token_variants({"A": math.log(0.40)}, aggregation="sum_mass")
+        self.assertFalse(sc_miss["resolved"])
+        self.assertEqual(sc_miss["choice"], "UNRESOLVED")
+
+        # 5. Priority-1 Integrity: incompatible/empty sweeps refused & full-precision margins preserved
+        with self.assertRaises(ValueError):
+            run_reversible_sweep(data_dir=REPO_ROOT / "data", scene="qwen4_35b", layer=16, alpha=1.0, mode="orthflat")
+        empty_pay = {"scene": "qwen25_7b", "layer": 23, "alpha": 1.0, "mode": "orthflat", "source_receipt": "s", "forecast_rows": []}
+        with self.assertRaises(ValueError):
+            replay_blinded_sweep(empty_pay, canonical_sha256(empty_pay), {}, {})
+        sw_ok = run_reversible_sweep(data_dir=REPO_ROOT / "data", scene="qwen25_7b", layer=23, alpha=1.0, mode="orthflat")
+        # Commitment preserves full float precision (not truncated) and verifies cleanly
+        self.assertEqual(canonical_sha256(sw_ok["commitment_payload"]), sw_ok["forecast_commitment_sha256"])
+
+        # 6. Reusable Frontier X-Ray Engine: native BF16 & FP8 UE8M0 decoders + exact rank-1 vs full-rank SVD diff
+        import numpy as np
+        from cortex_lab.frontier_xray import compute_tensor_delta_xray, decode_bf16_bytes, decode_fp8_ue8m0_block
+
+        raw_bf16 = np.array([0x3F80, 0xC000], dtype="<u2").tobytes()  # +1.0, -2.0 in IEEE bf16
+        dec_bf16 = decode_bf16_bytes(raw_bf16, (2,))
+        self.assertAlmostEqual(float(dec_bf16[0]), 1.0, places=5)
+        self.assertAlmostEqual(float(dec_bf16[1]), -2.0, places=5)
+        # FP8 E4M3FN code 0x38 = +1.0 (exp=7, mant=0), scale UE8M0 128 = 2^(128-127) = 2.0 -> value = 2.0
+        codes = np.full((32, 32), 0x38, dtype=np.uint8)
+        scales = np.full((1, 1), 128, dtype=np.uint8)
+        dec_fp8 = decode_fp8_ue8m0_block(codes, scales, block_size=32)
+        self.assertAlmostEqual(float(dec_fp8[0, 0]), 2.0, places=5)
+        # Exact rank-1 delta detection via SVD
+        rng_x = np.random.default_rng(7)
+        W0 = rng_x.standard_normal((32, 48)).astype(np.float32)
+        u = rng_x.standard_normal((32, 1)).astype(np.float32)
+        v = rng_x.standard_normal((1, 48)).astype(np.float32)
+        xr_r1 = compute_tensor_delta_xray(W0, W0 + 0.5 * (u @ v), compute_svd=True)
+        self.assertEqual(xr_r1["svd_delta_w"]["k95"], 1)
+        self.assertAlmostEqual(xr_r1["svd_delta_w"]["participation_ratio"], 1.0, places=2)
 
 
 if __name__ == "__main__":

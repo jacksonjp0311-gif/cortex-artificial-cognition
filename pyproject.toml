@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "39.0.0"
-description = "CORTEX v39.0.0 — Full P0-P4 Holographic Observatory (Live Selective Recording, Reversible Sweeps, Scored Causal Graph & Clean-Subprocess Portability Verifier), Cross-Family OrthFlat Law (SmolLM2 -78.7%, OLMo-2 Post-Norm -50.9%, Qwen-7B p=2.5e-4), Off-Ceiling 7.61B Strict Flips (+13.5pp) & Zero-Label FP32 Real TruthfulQA (46.9% -> 82.8%, +23/0, Leak 2e-7), Free-Form Non-Counterfactual Recovery (v38), and First-Principles Spherical RMSNorm Damping gamma_perp(rho) & LOFO-CV N_crit Scaling Laws (v39)."
+version = "42.0.0"
+description = "CORTEX v42.0.0 — Full P0-P4 Observatory + Reusable 475 GiB Frontier X-Ray CLI (cortex xray), Identical-Candidate 4-Cell Scale Split (7B +53.1pp p=1.5e-5 vs 1.7B 0%), 42-Model Causal Spectral Packing (K96/K32=1.40x) & Interior 75% v_raw Spherical Law (6/6 1P PASS), Full v37 Reload + Unseen 80-Q Rotated Pass (+8/-0 p=0.0078), Live 7.61B Auto-Discovery v2 (+8/-1, 39.9x cache), Live 35B Step 0/3 Blind Seals, and Honest GSM8K/SVD HOLDs."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

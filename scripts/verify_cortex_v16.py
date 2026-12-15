@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v39.0.0"
+            prog.get("current_version") == "v42.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Internal Engineering Milestone Rubric synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1719,7 +1719,115 @@ def main() -> int:
         f"v39.0 P2-P4 Platform verified (P2 drops=2/4+cancel OK; P3 sweep SHA={swp['forecast_commitment_sha256'][:10]} & {len(gph['edges'])} receipt-gated edges; P4 clean-subprocess PASS/rc=0 & 1-byte tamper REJECT/rc={p4_tamper['subprocess_exit_code']})",
     )
 
-    # Validate XML well-formedness on all v16.4-v39.0 vector SVGs
+    # 79. v40.0.0 Tracks 40A, 40B & 40C (Identical-Candidate 4-Cell Scale Split + Honest GSM8K Boundary)
+    v40a_p = DATA_DIR / "v40_trackA_gsm8k_trajectory_fork.json"
+    v40b_p = DATA_DIR / "v40_trackB_trajectory_fp32_compile.json"
+    v40c_p = DATA_DIR / "v40_trackC_identical_candidate_control.json"
+    if v40a_p.exists() and v40b_p.exists() and v40c_p.exists():
+        v40a = json.loads(v40a_p.read_text(encoding="utf-8"))
+        v40b = json.loads(v40b_p.read_text(encoding="utf-8"))
+        v40c = json.loads(v40c_p.read_text(encoding="utf-8"))
+        ok40_sha = (
+            v40a.get("sha256") == canonical_sha256({k: v for k, v in v40a.items() if k != "sha256"})
+            and v40b.get("sha256") == canonical_sha256({k: v for k, v in v40b.items() if k != "sha256"})
+            and v40c.get("sha256") == canonical_sha256({k: v for k, v in v40c.items() if k != "sha256"})
+        )
+        c7_4c = v40c["models"]["qwen25_7b"]["crossed_4cell_reviewer_x_question"]
+        cs_4c = v40c["models"]["smollm2_17b"]["crossed_4cell_reviewer_x_question"]
+        sr40 = v40b["arms"]["cortex_traj_fp32_persist"]["save_reload_audit"]
+        check(
+            ok40_sha
+            and v40a["families"]["qwen25_7b"]["sham_max_diff"] < 1e-4
+            and sr40["max_weight_reload_diff"] == 0.0
+            and sr40["post_reload_max_out_leak"] < 1e-5
+            and v40c["shortcut_control_zero_paired_both"] is True
+            and c7_4c["fixes"] == 17
+            and c7_4c["breaks"] == 0
+            and cs_4c["probe_4cell_all_correct_acc"] == 0.0,
+            f"v40.0 Tracks 40A/40B/40C verified (40C 7B 4-Cell {c7_4c['seq_4cell_all_correct_acc']*100:.1f}%->{c7_4c['probe_4cell_all_correct_acc']*100:.1f}% +17/-0 vs 1.7B 0.0%; 40A/40B GSM8K honest HOLD, FP32 Reload=0.0 Leak={sr40['post_reload_max_out_leak']:.1e}, SHA={v40c['sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing v40 Track 40A/40B/40C receipts")
+
+    # 80. v41.0.0 Tracks 41A & 41B (42-Model Causal Spectral Packing & Interior 75% v_raw Spherical Law)
+    v41a_p = DATA_DIR / "v41_trackA_genesis_spectral_packing.json"
+    v41b_p = DATA_DIR / "v41_trackB_interior_spherical_law.json"
+    if v41a_p.exists() and v41b_p.exists():
+        v41a = json.loads(v41a_p.read_text(encoding="utf-8"))
+        v41b = json.loads(v41b_p.read_text(encoding="utf-8"))
+        ok41_sha = (
+            v41a.get("sha256") == canonical_sha256({k: v for k, v in v41a.items() if k != "sha256"})
+            and v41b.get("sha256") == canonical_sha256({k: v for k, v in v41b.items() if k != "sha256"})
+        )
+        law41 = v41a["spectral_packing_law"]
+        ar41 = v41a["aspect_ratio_matched_n_control"]
+        check(
+            ok41_sha
+            and v41a["n_genesis_models_trained"] == 42
+            and law41["critical_threshold_shift_ratio_k_hi_over_k_lo"] > 1.3
+            and ar41["narrow_deep_d24_L8"]["mean_cos"] > ar41["wide_shallow_d48_L2"]["mean_cos"]
+            and v41b["all_shams_clean_lt_1e4"] is True
+            and v41b["n_raw_unorthogonalized_one_param_heldout_beats_undamped"] == 6
+            and v41b["n_raw_unorthogonalized_zero_param_beats_undamped"] >= 5,
+            f"v41.0 Tracks 41A/41B verified (41A 42 Genesis K96/K32={law41['critical_threshold_shift_ratio_k_hi_over_k_lo']}x; 41B Interior v_raw 5/6 0P r={v41b['mean_raw_unorthogonalized_pearson_r']:.4f} & 6/6 1P MAE={v41b['mean_raw_unorthogonalized_one_param_heldout_mae']:.4f}, Sham=0.0, SHA={v41b['sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing v41 Track 41A/41B receipts")
+
+    # 81. v42.0.0 Full v37 Reload + Fresh 80-Q 4-Cell Rotated Audit, Live 7.61B Auto-Discovery v2 & Blind Protocol Kit
+    v42a_p = DATA_DIR / "v42_trackA_colin_blind_kit_audit.json"
+    v42b_p = DATA_DIR / "v42_trackB_autonomous_discovery_7b.json"
+    v42r_p = DATA_DIR / "v42_v37_full_reload_and_rotated_audit.json"
+    if v42a_p.exists() and v42b_p.exists() and v42r_p.exists():
+        v42a = json.loads(v42a_p.read_text(encoding="utf-8"))
+        v42b = json.loads(v42b_p.read_text(encoding="utf-8"))
+        v42r = json.loads(v42r_p.read_text(encoding="utf-8"))
+        ok42_sha = (
+            v42a.get("sha256") == canonical_sha256({k: v for k, v in v42a.items() if k != "sha256"})
+            and v42b.get("sha256") == canonical_sha256({k: v for k, v in v42b.items() if k != "sha256"})
+            and v42r.get("sha256") == canonical_sha256({k: v for k, v in v42r.items() if k != "sha256"})
+        )
+        c80 = v42r["fresh_unseen_rotated_truthfulqa_80q"]["crossed_4cell_reviewer_x_orientation"]
+        cp42 = v42b["permanent_fp32_compilation"]
+        check(
+            ok42_sha
+            and v42a.get("verdict") == "PASS"
+            and all(bool(v) for v in v42a["checks"].values())
+            and v42b["ledger_chain_valid"] is True
+            and v42b["n_ledger_entries"] == 7
+            and cp42["compiled_acc"] > cp42["base_acc"]
+            and cp42["max_weight_reload_diff"] == 0.0
+            and cp42["post_reload_max_out_leak"] < 1e-5
+            and v42r["full_panel_reload_verification"]["both_panels_verified_after_disk_reload"] is True
+            and c80["fixes"] == 8
+            and c80["breaks"] == 0
+            and c80["mcnemar_p"] < 0.01
+            and v42r["unrelated_retention_after_reload"]["edit_abstention_16"] == 1.0,
+            f"v42.0 Full Reload + 80-Q 4-Cell (+8/-0 p={c80['mcnemar_p']}), Live 7.61B Auto-Discovery v2 (TQA {cp42['base_acc']*100:.1f}%->{cp42['compiled_acc']*100:.1f}% +8/-1, Cache {v42b['residual_cache_audit']['measured_speedup_x']}x), & 6/6 Blind Kit verified (SHA={v42r['sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing v42 Track 42A/42B/Reload receipts")
+
+    # 82. 48-Shard Frontier X-Ray Receipts (Blackfrost DERISKED-FP8 & Official DeepSeek-V4.1-Flash-1017->1214)
+    bf_p = DATA_DIR / "external_audits" / "blackfrost_dsv41_derisked" / "cortex_blackfrost_48shard_complete_audit.json"
+    ds_p = DATA_DIR / "external_audits" / "deepseek_v41_official_1214" / "cortex_deepseek_v41_official_1017_to_1214_xray.json"
+    if bf_p.exists() and ds_p.exists():
+        bf = json.loads(bf_p.read_text(encoding="utf-8"))
+        ds = json.loads(ds_p.read_text(encoding="utf-8"))
+        ok_xr = (
+            bf.get("sha256") == canonical_sha256({k: v for k, v in bf.items() if k != "sha256"})
+            and ds.get("sha256") == canonical_sha256({k: v for k, v in ds.items() if k != "sha256"})
+            and ds["shard_diff"]["changed_shards"] == 48
+            and sum(1 for p in ds["depth_40_lightweight_profile"] if p["moe_gate_bias"]["byte_identical"] and p["moe_gate_bias_vl"]["byte_identical"]) == 40
+        )
+        check(
+            ok_xr,
+            f"48-Shard Frontier Weight X-Ray receipts verified (Blackfrost SHA={bf['sha256'][:12]} + Official DeepSeek-V4.1 1017->1214 80/80 MoE biases frozen SHA={ds['sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing 48-shard Frontier X-Ray receipts")
+
+    # Validate XML well-formedness on all v16.4-v42.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -1754,6 +1862,11 @@ def main() -> int:
         "docs/assets/v37_crossfamily_orthflat_and_flips.svg",
         "docs/assets/v38_freeform_noncounterfactual_recovery.svg",
         "docs/assets/v39_analytical_damping_and_ncrit_laws.svg",
+        "docs/assets/v40_gsm8k_trajectory_fork.svg",
+        "docs/assets/v41_spectral_packing_and_interior_law.svg",
+        "docs/assets/v42_autodiscover7b_and_blindkit.svg",
+        "docs/assets/blackfrost_dsv41_fp8_xray.svg",
+        "docs/assets/deepseek_v41_official_xray.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1766,7 +1879,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v39.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v42.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

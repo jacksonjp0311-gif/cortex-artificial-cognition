@@ -8,18 +8,20 @@
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say (v39.0)</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say (v42.0)</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/deepseek-v41-official-xray.html"><strong>🔬 Official DeepSeek-V4.1 X-Ray</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/blackfrost-deepseek-v41-review.html"><strong>🛡️ Blackfrost 48-Shard Audit</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">LaTeX I</a> / <a href="paper/what_models_know_vs_say.tex">LaTeX II</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v39.0.0%20Analytical%20Laws%20%2B%20P2--P4%20Observatory-111827?style=for-the-badge" alt="Version v39.0.0" />
-  <img src="https://img.shields.io/badge/0--Param%20RMSNorm%20Law-r%3D0.9990%20(6%2F6%20Models%20%C2%B7%204%20Families)-059669?style=for-the-badge" alt="Zero-Parameter Spherical RMSNorm Damping Law" />
-  <img src="https://img.shields.io/badge/0--Label%20FP32%20Real%20TQA-46.9%25%20%E2%86%92%2082.8%25%20(%2B23%2F--0%2C%202e--7%20Leak)-2563eb?style=for-the-badge" alt="Zero-Label Off-Ceiling FP32 Real TruthfulQA" />
-  <img src="https://img.shields.io/badge/Free--Form%20TQA%20(0%20Edits)-82.3%25%20Qwen%20%C2%B7%2076.0%25%20Llama%20(78%25%20Suppressed)-0891b2?style=for-the-badge" alt="Free-Form Non-Counterfactual TruthfulQA Recovery" />
-  <img src="https://img.shields.io/badge/LOFO--CV%20N__crit-1.690B%20(r%3D0.9574%2C%20p%3D0.001)-7c3aed?style=for-the-badge" alt="LOFO-CV N_crit Scaling Law" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-96.2%25%20%28v39.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 96.2%" />
+  <img src="https://img.shields.io/badge/version-v42.0.0%204--Cell%20%2B%20Spectral%20Packing%20%2B%20475GiB%20X--Ray-111827?style=for-the-badge" alt="Version v42.0.0" />
+  <img src="https://img.shields.io/badge/7B%204--Cell%20Identical--Cand-15.6%25%20%E2%86%92%2068.8%25%20(%2B17%2F--0%2C%20p%3D1.5e--5)-2563eb?style=for-the-badge" alt="7B 4-Cell Identical Candidate Truth Recovery" />
+  <img src="https://img.shields.io/badge/42--Model%20Spectral%20Packing-K96%2FK32%201.40x%20%C2%B7%20Interior%20v__raw%206%2F6-059669?style=for-the-badge" alt="42-Model Causal Spectral Packing and Interior v_raw Spherical Law" />
+  <img src="https://img.shields.io/badge/Fresh%2080--Q%204--Cell%20Reload-25.0%25%20%E2%86%92%2035.0%25%20(%2B8%2F--0%2C%200%20Contra)-0891b2?style=for-the-badge" alt="Fresh 80-Q Rotated v37 Disk Reload Generalization" />
+  <img src="https://img.shields.io/badge/cortex%20xray-475.25%20GiB%20Zero--Download%20SVD%20Audit-7c3aed?style=for-the-badge" alt="cortex xray 475 GiB Zero Download SVD Audit" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-97.0%25%20%28v42.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 97.0%" />
 </p>
 
 ---
@@ -59,7 +61,32 @@
 
 ---
 
-## `v39.0.0` (**FIRST-PRINCIPLES ANALYTICAL LAWS &amp; COMPLETE `P2–P4` OBSERVATORY**) — **Zero-Parameter Spherical `RMSNorm` Damping Law (`r = 0.9990`, `6/6` Models / `4` Families incl. `Mamba-SSM`, `5.22×` 0-Param / `30.48×` 1-Param), Strictly Out-of-Family `LOFO-CV` `N_crit = 1.690B` (`r = 0.9574, p = 0.001`), plus `v38` Free-Form Non-Counterfactual Recovery (`82.3% / 76.0%`, `0` Edits) &amp; `v37` Cross-Family `OrthFlat` + Zero-Label `FP32` Real `TruthfulQA` (`46.9% → 82.8%`, `+23/-0`)**
+## `v42.0.0` (**IDENTICAL-CANDIDATE 4-CELL SCALE SPLIT, 42-MODEL CAUSAL SPECTRAL PACKING, INTERIOR `v_raw` DAMPING, FULL `v37` RELOAD + UNSEEN 80-Q ROTATED PASS, LIVE 7.61B AUTO-DISCOVERY v2, LIVE 35B BLIND SEALS & REUSABLE 475 GiB `cortex xray`**)
+
+> **Newly Sealed `v40 → v42` Receipts (`AMD Radeon 8060S`, Zero-Padding `bs=1`, `Sham = 0.0`, Audit 08/09 Hardened):**
+> - **`v40C` Identical-Candidate 4-Cell Scale Split:** [v40_trackC_identical_candidate_control.json](data/v40_trackC_identical_candidate_control.json) (`SHA-256: e0b7cf34...`) · **`v40A/40B` Honest GSM8K Boundary:** [v40_trackA_gsm8k_trajectory_fork.json](data/v40_trackA_gsm8k_trajectory_fork.json) (`facc35a6...`), [v40_trackB_trajectory_fp32_compile.json](data/v40_trackB_trajectory_fp32_compile.json) (`3880738a...`)
+> - **`v41A` 42-Model Causal Spectral Packing & `v41B` Interior 75% `v_raw` Spherical Law:** [v41_trackA_genesis_spectral_packing.json](data/v41_trackA_genesis_spectral_packing.json) (`81184f45...`) · [v41_trackB_interior_spherical_law.json](data/v41_trackB_interior_spherical_law.json) (`4c083516...`)
+> - **`v42` Full `v37` Disk Reload + Fresh Unseen 80-Q 4-Cell Rotated Audit & Live 7.61B Auto-Discovery v2:** [v42_v37_full_reload_and_rotated_audit.json](data/v42_v37_full_reload_and_rotated_audit.json) (`67bff06f...`) · [v42_trackB_autonomous_discovery_7b.json](data/v42_trackB_autonomous_discovery_7b.json) (`4053bf3d...`) · [v42_trackA_colin_blind_kit_audit.json](data/v42_trackA_colin_blind_kit_audit.json) (`6/6 PASS`)
+> - **Live 35B Blind Commitments (`kupitzc/open-research-checks#1`):** Step 0 `5/5` exact `top1_token` parity vs RTX 3090 CUDA (`max |Δlp|=0.0160`) + Step 3 sealed `N=100` primary (`3f81b5b2...`) & `N=32` 240-tok secondary (`3c5ddb5b...`, `0` truncations)
+> - **Reusable 475.25 GiB Frontier X-Ray (`cortex xray`):** [Official DeepSeek-V4.1-Flash-1017 → 1214](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/deepseek-v41-official-xray.html) (`8b981135...`) · [Complete 48-Shard Blackfrost DERISKED-FP8 Audit](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/blackfrost-deepseek-v41-review.html) (`425da2be...`)
+
+- **1. `v40C` Byte-Identical Candidate 4-Cell Scale Split (`0.0%` Shortcut) & Honest `v40A/40B` GSM8K `HOLD`:** Holding candidate strings byte-identical while flipping truth strictly via the question + crossed reviewer polarity (`RevRIGHT/RevWRONG`), a disjoint `cal_48` probe lifted **`Qwen2.5-7B` 4-Cell accuracy from `15.6% → 68.8%` (`+17/-0`, `p = 0.000015`, `RevRIGHT 87.5% → 96.9%` zero contrarianism)** while staying **`0.0% → 0.0%` on `SmolLM2-1.7B`** (scale-gated truth geometry). On multi-step GSM8K, we explicitly disclose Audit 08's `32/32` latest-number-matching confound on `40A` Exp 1, Exp 2 `GeoFork` (`14/48`) tying `RandFork` (`14/48`), and `40B` zero-label `23.1%` consensus staying flat (`27.1% → 20.8%`) while FP32 Bilateral K-FAC cut `OutLeak` `1.28M×` (`0.255 → 2.0e-7`, `Reload = 0.0`, `100%` Abstain).
+- **2. `v41A/41B` 42-Model Causal Spectral Packing & Interior `75%` Zero-Eval-Leakage `v_raw` Spherical Law:** `42` from-scratch Genesis Transformers confirmed **causal concept-load shift (`K96/K32 = 1.4038×`, `Causal K-Shift = True`)** with narrow-deep (`d=24, L=8, cos=+0.435`) beating wide-shallow (`d=48, L=2, cos=-0.116`) at matched `d√L = 67.9`. At interior `75%` depth propagating through `3–6` downstream blocks with **unorthogonalized `v_raw`**, spherical damping beat Undamped Taylor on `5/6` models at 0-param (`r = 0.8352`) and **`6/6` models** with 1 held-out downstream gain parameter (`MAE 0.1578 vs 0.6963`, `Qwen-7B 17.6×` lower, `Sham = 0.0`).
+- **3. `v42` Full Disk-Reloaded `v37` Generalization + Live `7.61B` Auto-Discovery v2 + Reusable `cortex xray`:** Reloading the full `v37` FP32 delta reproduced **both** original panels bit-exact (`TQA-64 82.81% +23/-0`; `Hard4Hop-192 66.15% +32/-9`), survived option-swap (`50.0% → 79.7% +19/-0`), and generalized to a **brand-new unseen 80-Q 4-Cell rotated panel (`25.0% → 35.0%`, `+8/-0, p = 0.0078`, `RevRIGHT 90.0% → 91.2%`)** *(honest HOLD: rank-64 SVD truncation caused `2/192` 4-Hop mismatches)*. Unattended `7.61B` Auto-Discovery v2 (`39.9×` bounded residual cache speedup, `7/7` valid SHA ledger links, `P4 rc = 0`) compiled real `TQA-32` from **`50.0% → 71.9%` (`+8/-1, p = 0.0078, Reload = 0.0, OutLeak = 2e-7`)** while honestly logging Linear beating 2nd-order Taylor at `ρ = 0.35`. Run `python -m cortex_lab.cli xray --base <repoA> --target <repoB>` to X-ray any 500 GB Hugging Face model on a single laptop!
+
+<p align="center">
+  <img src="docs/assets/v40_gsm8k_trajectory_fork.svg" alt="CORTEX v40.0: Identical-Candidate 4-Cell Scale Split and Honest GSM8K Boundary" width="96%" />
+</p>
+<p align="center">
+  <img src="docs/assets/v41_spectral_packing_and_interior_law.svg" alt="CORTEX v41.0: 42-Model Causal Spectral Packing and Interior 75% v_raw Spherical Law" width="96%" />
+</p>
+<p align="center">
+  <img src="docs/assets/v42_autodiscover7b_and_blindkit.svg" alt="CORTEX v42.0: Full Reload, Fresh Unseen 80-Q 4-Cell Audit, Auto-Discovery v2 and Live 35B Blind Seals" width="96%" />
+</p>
+
+---
+
+## `v39.0.0` (**FIRST-PRINCIPLES ANALYTICAL LAWS &amp; COMPLETE `P2–P4` OBSERVATORY**) — **Zero-Parameter Spherical `RMSNorm` Damping Law (`r = 0.9990`, `6/6` Models / `4` Families incl. `Mamba-SSM`, `5.22×` 0-Param / `30.48×` 1-Param), Strictly Out-of-Family `LOFO-CV` `N_crit = 1.690B` (`r = 0.9574, p = 0.001`), plus `v38` Non-Counterfactual Candidate Ranking (`82.3% / 76.0%`, `0` Edits) &amp; `v37` Cross-Family `OrthFlat` + Zero-Label `FP32` Real `TruthfulQA` (`46.9% → 82.8%`, `+23/-0`)**
 
 > **4 Newly Sealed `v37 → v39` Receipts (`AMD Radeon 8060S`, Zero-Padding `bs=1`, `Sham = 0.0`) + Complete `P2–P4` Studio Stack:**
 > - **`v39.0` Analytical Laws (`PASS`):** [v39_trackA_analytical_scaling_laws.json](data/v39_trackA_analytical_scaling_laws.json) (`SHA-256: 86906e23...`, `59.7s` via exact `float32` final-norm+head optimization)

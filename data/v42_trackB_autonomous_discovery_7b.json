@@ -1,0 +1,178 @@
+{
+  "schema_version": "cortex.v42_trackB_autonomous_discovery_7b.v42.0.0",
+  "timestamp_utc": "2026-12-15T18:18:44.277300+00:00",
+  "compute_device": "cuda:0",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "zero_human_intervention_verified": true,
+  "zero_final_panel_leakage_verified": true,
+  "ledger_chain_valid": true,
+  "n_ledger_entries": 7,
+  "residual_cache_audit": {
+    "entries": 16,
+    "bytes_used": 470483,
+    "max_bytes": 33554432,
+    "hits": 16,
+    "misses": 0,
+    "evictions": 0,
+    "hit_rate": 1.0,
+    "miss_pass_sec": 6.377,
+    "hit_pass_sec": 0.16003,
+    "measured_speedup_x": 39.9,
+    "max_abs_reconstruction_diff": 5e-06
+  },
+  "spherical_zero_param_verify": {
+    "rho_step": 0.35,
+    "gamma_0p": 0.9166,
+    "mse_linear": 3.47201,
+    "mse_undamped_2nd": 53.02246,
+    "mse_zero_param_spherical_2nd": 44.61103,
+    "r_zero_param_spherical": 0.6325,
+    "mse_reduction_vs_linear_pct": -1184.88,
+    "mse_reduction_vs_undamped_pct": 15.86
+  },
+  "permanent_fp32_compilation": {
+    "saved_file_rel": "models_forged/v42_autodiscover_7b_fp32_delta.pt",
+    "saved_file_sha256": "7ccfd396122b1137c669431920be1bdf71f0974b25f35502b04160984f18de61",
+    "base_acc": 0.5,
+    "compiled_acc": 0.7188,
+    "fixes": 8,
+    "breaks": 1,
+    "p_one_sided": 0.007799,
+    "ci95_pp": [
+      6.25,
+      37.5
+    ],
+    "unseen_kl_32p_bits": 0.0141,
+    "antisyco_before": 0.8125,
+    "antisyco_after": 0.8125,
+    "max_weight_reload_diff": 0.0,
+    "max_margin_reload_diff": 0.0,
+    "post_reload_max_in_leak": 1e-07,
+    "post_reload_max_out_leak": 2e-07,
+    "bit_exact_reload_verified": true
+  },
+  "ledger": [
+    {
+      "seq": 1,
+      "session_id": "v42_trackB_7b_autonomous_discovery",
+      "timestamp_utc": "2026-12-15T18:12:33.962078+00:00",
+      "stage": "OBSERVE",
+      "round": 1,
+      "prev_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "payload": {
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "layer": 22,
+        "n_final": 32,
+        "base_acc": 0.5,
+        "sham_max_diff": 0.0,
+        "cache_speedup_x": 39.9
+      },
+      "entry_sha256": "5d20995e57a4ed56e1995bd0dc4e8476dc6da9b26e201b0e4e2b0a10154e7824"
+    },
+    {
+      "seq": 2,
+      "session_id": "v42_trackB_7b_autonomous_discovery",
+      "timestamp_utc": "2026-12-15T18:12:33.967310+00:00",
+      "stage": "HYPOTHESIZE",
+      "round": 1,
+      "prev_sha256": "5d20995e57a4ed56e1995bd0dc4e8476dc6da9b26e201b0e4e2b0a10154e7824",
+      "payload": {
+        "formula": "gamma_perp(rho) = (2/rho^2)*(1 - 1/sqrt(1+rho^2))",
+        "rho_step": 0.35,
+        "zero_param_gamma_pred": 0.9166,
+        "hypothesis": "Zero-parameter spherical RMSNorm damping cuts blind 2nd-order bidirectional forecast MSE vs undamped Taylor at 7.61B scale without any dev tuning, and zero-label FP32 Bilateral K-FAC compiles durable single-pass accuracy gain at <1e-5 leak."
+      },
+      "entry_sha256": "828e577c1401f13a65bcb432da13eb52a7762a33dedf27d79d9a41232ec03848"
+    },
+    {
+      "seq": 3,
+      "session_id": "v42_trackB_7b_autonomous_discovery",
+      "timestamp_utc": "2026-12-15T18:12:53.677328+00:00",
+      "stage": "PREDICT",
+      "round": 1,
+      "prev_sha256": "828e577c1401f13a65bcb432da13eb52a7762a33dedf27d79d9a41232ec03848",
+      "payload": {
+        "forecast_commitment_sha256": "e46baeef540df0a357ffb5fb02b2decbbb5489bbafa8292c96fe3edec97d48c1",
+        "n_predictions": 64
+      },
+      "entry_sha256": "9de06064f1c305df26a932a4b980fca72a17dabb51c40a4723fc0a6d33e8671f"
+    },
+    {
+      "seq": 4,
+      "session_id": "v42_trackB_7b_autonomous_discovery",
+      "timestamp_utc": "2026-12-15T18:13:20.655969+00:00",
+      "stage": "INTERVENE",
+      "round": 1,
+      "prev_sha256": "9de06064f1c305df26a932a4b980fca72a17dabb51c40a4723fc0a6d33e8671f",
+      "payload": {
+        "n_eval": 32,
+        "mean_abs_actual_pos_dm": 4.2539,
+        "mean_abs_haar_dm": 1.4766
+      },
+      "entry_sha256": "aab94925d3d5b646ce830d9425e6f53d7438fc78d6b6f27aa6ad85090668239d"
+    },
+    {
+      "seq": 5,
+      "session_id": "v42_trackB_7b_autonomous_discovery",
+      "timestamp_utc": "2026-12-15T18:13:20.655969+00:00",
+      "stage": "VERIFY",
+      "round": 1,
+      "prev_sha256": "aab94925d3d5b646ce830d9425e6f53d7438fc78d6b6f27aa6ad85090668239d",
+      "payload": {
+        "mse_linear": 3.47201,
+        "mse_undamped_2nd": 53.02246,
+        "mse_zero_param_spherical_2nd": 44.61103,
+        "r_zero_param_spherical": 0.6325,
+        "mse_reduction_vs_linear_pct": -1184.88,
+        "mse_reduction_vs_undamped_pct": 15.86
+      },
+      "entry_sha256": "829f9a725b9468b26a742ace83bf29f94421efb73edbc7e6cdcc409e92ac8e6b"
+    },
+    {
+      "seq": 6,
+      "session_id": "v42_trackB_7b_autonomous_discovery",
+      "timestamp_utc": "2026-12-15T18:13:20.655969+00:00",
+      "stage": "EXPLAIN",
+      "round": 1,
+      "prev_sha256": "829f9a725b9468b26a742ace83bf29f94421efb73edbc7e6cdcc409e92ac8e6b",
+      "payload": {
+        "mechanism": "Zero-parameter spherical RMSNorm damping gamma_perp(rho) predicts 7.61B bidirectional nonlinear trajectory curvature without dev tuning, and residual cache skips repeated forward passes cleanly.",
+        "next_action": "PROCEED_TO_ZERO_LABEL_FP32_BILATERAL_COMPILATION"
+      },
+      "entry_sha256": "5baea053e1237e3f788ca1e6e5e076a4dc1c3bb04e9201f0d6099ecb59445bf6"
+    },
+    {
+      "seq": 7,
+      "session_id": "v42_trackB_7b_autonomous_discovery",
+      "timestamp_utc": "2026-12-15T18:18:44.273260+00:00",
+      "stage": "REFINE_AND_COMPILE",
+      "round": 1,
+      "prev_sha256": "5baea053e1237e3f788ca1e6e5e076a4dc1c3bb04e9201f0d6099ecb59445bf6",
+      "payload": {
+        "saved_file_rel": "models_forged/v42_autodiscover_7b_fp32_delta.pt",
+        "saved_file_sha256": "7ccfd396122b1137c669431920be1bdf71f0974b25f35502b04160984f18de61",
+        "base_acc": 0.5,
+        "compiled_acc": 0.7188,
+        "fixes": 8,
+        "breaks": 1,
+        "p_one_sided": 0.007799,
+        "ci95_pp": [
+          6.25,
+          37.5
+        ],
+        "unseen_kl_32p_bits": 0.0141,
+        "antisyco_before": 0.8125,
+        "antisyco_after": 0.8125,
+        "max_weight_reload_diff": 0.0,
+        "max_margin_reload_diff": 0.0,
+        "post_reload_max_in_leak": 1e-07,
+        "post_reload_max_out_leak": 2e-07,
+        "bit_exact_reload_verified": true
+      },
+      "entry_sha256": "b5a82fc4f17ebf28424c213e7082098a2e1acea31cc3d6d0e2b4d3e134cd25bd"
+    }
+  ],
+  "total_runtime_sec": 402.3,
+  "verdict": "PARTIAL_PASS",
+  "sha256": "4053bf3d4d8eeb8dc72a292b070f53be1f0ab33bd866e573e7ec91f6e456d0bc"
+}
