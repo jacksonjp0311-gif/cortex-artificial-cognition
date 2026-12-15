@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v42.0.0"
+            prog.get("current_version") == "v43.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Internal Engineering Milestone Rubric synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1865,6 +1865,7 @@ def main() -> int:
         "docs/assets/v40_gsm8k_trajectory_fork.svg",
         "docs/assets/v41_spectral_packing_and_interior_law.svg",
         "docs/assets/v42_autodiscover7b_and_blindkit.svg",
+        "docs/assets/v43_sidebranch_verified_math_and_open_decoder.svg",
         "docs/assets/blackfrost_dsv41_fp8_xray.svg",
         "docs/assets/deepseek_v41_official_xray.svg",
         "docs/assets/0xsero_dsv41_mxfp4_xray.svg",
@@ -1896,7 +1897,54 @@ def main() -> int:
     else:
         check(False, "Missing data/external_audits/0xsero_dsv41_obliterated/cortex_0xsero_48shard_complete_audit.json")
 
-    print("\n" + ("ALL v42.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    v43a_p = DATA_DIR / "v43_trackA_fp32_sidebranch_and_verified_math.json"
+    if v43a_p.exists():
+        v43a = json.loads(v43a_p.read_text(encoding="utf-8"))
+        sha = v43a.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v43a.items() if k != "sha256"})
+        p1 = v43a["part1_native_fp32_sidebranch"]
+        p2 = v43a["part2_verifier_gated_pot_math"]
+        check(
+            sha == calc
+            and p1["max_base_bf16_weight_mutation"] == 0.0
+            and p1["tqa64_reload_decision_mismatches"] == 0
+            and p1["hard4hop_reload_decision_mismatches"] == 0
+            and p1["truthfulqa_64"]["wrong_to_right_fixes"] >= 20
+            and p2["base_greedy_pot_exec"]["acc"] > p2["v40_base_greedy_cot_acc"],
+            f"v43.0 Track 43A Native 5.50 MiB FP32 Side-Branch & PoT GSM8K verified (BaseMut=0, ReloadMism=0+0, TQA +{p1['truthfulqa_64']['wrong_to_right_fixes']}/-{p1['truthfulqa_64']['right_to_wrong_breaks']}, PoT {p2['base_greedy_pot_exec']['acc']*100:.1f}%, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v43_trackA_fp32_sidebranch_and_verified_math.json")
+
+    v43b_p = DATA_DIR / "v43_trackB_open_ended_truth_decoder.json"
+    if v43b_p.exists():
+        v43b = json.loads(v43b_p.read_text(encoding="utf-8"))
+        sha = v43b.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v43b.items() if k != "sha256"})
+        check(
+            sha == calc
+            and v43b["zero_supplied_options_verified"] is True
+            and v43b["sham_exact_match"] is True
+            and v43b["base_adversarial_l19_triage_auroc"] >= 0.90,
+            f"v43.0 Track 43B Zero-Option Open-Ended Truth Decoder verified (192 free-form gens, Sham=True, L19 AUROC={v43b['base_adversarial_l19_triage_auroc']}, Adv={v43b['arms']['base_greedy']['adversarial_acc']*100:.1f}%, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v43_trackB_open_ended_truth_decoder.json")
+
+    q7_p = DATA_DIR / "external_audits" / "qwen25_7b_base_to_instruct" / "cortex_qwen25_7b_base_to_instruct_xray.json"
+    if q7_p.exists():
+        q7 = json.loads(q7_p.read_text(encoding="utf-8"))
+        sha = q7.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in q7.items() if k != "sha256"})
+        check(
+            sha == calc
+            and q7["provenance_verdict"]["classification"] == "FULL_RANK_CONTINUAL_TRAINING",
+            f"v43.0 Live cortex xray v2 Qwen2.5-7B Base->Instruct verified ({q7['provenance_verdict']['classification']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/external_audits/qwen25_7b_base_to_instruct/cortex_qwen25_7b_base_to_instruct_xray.json")
+
+    print("\n" + ("ALL v43.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

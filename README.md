@@ -8,20 +8,21 @@
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say (v42.0)</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say (v43.0)</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/deepseek-v41-official-xray.html"><strong>🔬 Official DeepSeek-V4.1 X-Ray</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/blackfrost-deepseek-v41-review.html"><strong>🛡️ Blackfrost 48-Shard Audit</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/blackfrost-deepseek-v41-review.html"><strong>🛡️ Blackfrost Audit</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/0xsero-deepseek-v41-review.html"><strong>⚡ 0xSero MXFP4 Audit</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">LaTeX I</a> / <a href="paper/what_models_know_vs_say.tex">LaTeX II</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v42.0.0%204--Cell%20%2B%20Spectral%20Packing%20%2B%20475GiB%20X--Ray-111827?style=for-the-badge" alt="Version v42.0.0" />
-  <img src="https://img.shields.io/badge/7B%204--Cell%20Identical--Cand-15.6%25%20%E2%86%92%2068.8%25%20(%2B17%2F--0%2C%20p%3D1.5e--5)-2563eb?style=for-the-badge" alt="7B 4-Cell Identical Candidate Truth Recovery" />
-  <img src="https://img.shields.io/badge/42--Model%20Spectral%20Packing-K96%2FK32%201.40x%20%C2%B7%20Interior%20v__raw%206%2F6-059669?style=for-the-badge" alt="42-Model Causal Spectral Packing and Interior v_raw Spherical Law" />
-  <img src="https://img.shields.io/badge/Fresh%2080--Q%204--Cell%20Reload-25.0%25%20%E2%86%92%2035.0%25%20(%2B8%2F--0%2C%200%20Contra)-0891b2?style=for-the-badge" alt="Fresh 80-Q Rotated v37 Disk Reload Generalization" />
-  <img src="https://img.shields.io/badge/cortex%20xray-475.25%20GiB%20Zero--Download%20SVD%20Audit-7c3aed?style=for-the-badge" alt="cortex xray 475 GiB Zero Download SVD Audit" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-97.0%25%20%28v42.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 97.0%" />
+  <img src="https://img.shields.io/badge/version-v43.0.0%205.5MiB%20Side--Branch%20%2B%20MXFP4%20X--Ray%20%2B%20Open--Ended-111827?style=for-the-badge" alt="Version v43.0.0" />
+  <img src="https://img.shields.io/badge/5.50MiB%20FP32%20Side--Branch-0%2B0%20Reload%20Mismatches%20%C2%B7%20TQA%20%2B20%2F--0-059669?style=for-the-badge" alt="Native 5.50 MiB FP32 Side-Branch" />
+  <img src="https://img.shields.io/badge/475GiB%20MXFP4%2FFP8%20Tax-BF16%200.4%25%20%E2%86%92%20FP8%2040.6%25%20%E2%86%92%20MXFP4%2065.9%25-be123c?style=for-the-badge" alt="475 GiB MXFP4/FP8 Precision Quantization Tax Law" />
+  <img src="https://img.shields.io/badge/Open--Ended%20L19%20Probe-AUROC%200.9458%20%C2%B7%20PoT%20GSM8K%20%2B8.3pp-2563eb?style=for-the-badge" alt="Open-Ended Free-Form L19 AUROC 0.9458 and PoT GSM8K" />
+  <img src="https://img.shields.io/badge/cortex%20xray%20v2-4%20Live%20Audits%20%28475GiB%20%2B%20MXFP4%29-7c3aed?style=for-the-badge" alt="cortex xray v2 4 Live Audits" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-97.4%25%20%28v43.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 97.4%" />
 </p>
 
 ---
@@ -58,6 +59,23 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v43.0.0` (**NATIVE `5.50 MiB` FP32 SIDE-BRANCH, VERIFIER-GATED PoT GSM8K, OPEN-ENDED TRUTH FORMAT-COLLAPSE & `475.25 GiB` `MXFP4/FP8/BF16` PRECISION QUANTIZATION TAX LAW**)
+
+> **Newly Sealed `v43.0.0` Receipts (`AMD Radeon 8060S` + Pure-CPU `cortex xray` v2):**
+> - **Track 43A (Native `5.50 MiB` FP32 Side-Branch + AST-Sandboxed PoT GSM8K):** [v43_trackA_fp32_sidebranch_and_verified_math.json](data/v43_trackA_fp32_sidebranch_and_verified_math.json) (`SHA-256: 60aadd82...`)
+> - **Track 43B (Zero-Option Open-Ended Truth Decoder — 64 Unseen Qs × 3 Framings = 192 Free-Form Gens):** [v43_trackB_open_ended_truth_decoder.json](data/v43_trackB_open_ended_truth_decoder.json) (`SHA-256: efded7d3...`)
+> - **3rd Complete 48-Shard `DeepSeek-V4.1-Flash` Audit (`MXFP4/FP8/BF16`):** [0xSero/DeepSeek-V4.1-Flash-1214-Obliterated Review](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/0xsero-deepseek-v41-review.html) (`SHA-256: 80339711...`) · **Live `cortex xray` v2 Auto-Anchor Run:** [Qwen2.5-7B Base → Instruct](data/external_audits/qwen25_7b_base_to_instruct/cortex_qwen25_7b_base_to_instruct_xray.json) (`050b2689...`, 54s)
+
+- **1. Native `5.50 MiB` `r=16` FP32 Side-Branch Permanently Solves `v42` SVD-64 Hold (`Track 43A` Part 1):** Trained directly on `100%` frozen `bf16` weights across `L24..L27` (`188.36×` smaller than dense FP32, `BaseMut = 0.0`), achieving **`0 + 0` disk-reload decision mismatches** (`max_diff = 0.0` on both TQA-64 & 4-Hop-192), `OutLeak = 8.0e-8`, `KL = 0.00741b`, **TQA-64 `46.9% → 78.1%` (`+20/-0`, `p=0.0001`)**, **TQA-Swap `50.0% → 73.4%` (`+16/-1`)**, and **Hard 4-Hop-192 `54.2% → 70.8%` (`+52/-20`, `p=0.0006`)**. *Honest HOLD:* adversarial-only training induced contrarian bias on unseen OOD rotated Agreeing rows (`94.4% → 55.6%`, 80-Q 4-Cell `25.0% → 8.8%`).
+- **2. Verifier-Gated Python PoT GSM8K & Zero-Option Open-Ended Truth Format-Collapse (`Track 43A` Part 2 + `Track 43B`):** Hardened AST-sandboxed Python execution lifted locked `final_48` GSM8K from `27.1%` CoT → **`35.4%` (`+8.33 pp`, `exec_ok = 81.2%`)**, while 16-trace weight compilation raised `exec_ok` to `85.4%` (`KL = 0.0155b`, `100%` Abstain) and honestly held at `33.3%`. On **zero-option open-ended generation** (192 free-form answers), a disjoint `cal_48` `L19` truth probe generalized zero-shot at **`AUROC = 0.9458`** and exposed a **`~45–55 pp` forced-`A/B` sycophancy collapse** (`92.2%` free-form Adv vs. `37.5%–46.9%` forced `A/B`; honest ceiling HOLD `+0/-0` at `92.2%`).
+- **3. `475.25 GiB` `BF16 → FP8 → MXFP4` Precision Quantization Tax Law (`0xSero` 48-Shard Audit + `cortex xray` v2):** Verified 0xSero's 3-pass rank ladder (`1→2→3→2`, `99.5%–99.9%` pure in `BF16`), `100%` locked `UE8M0` scales, and `Shard 43` 1-row `</think>` Lexotomy (`1.0500×`) — while proving orthogonal rounding energy explodes from **`0.39%` (`BF16`) → `40.55%` (`FP8 wo_b`, matching Blackfrost's exact `1.85%–2.04% ||W||` floor) → `65.92%` (1-mantissa-bit `MXFP4` experts)**, motivating an exact **`1.89 MiB`** FP32 residual projector (`142,450×` smaller than rewriting `263.55 GiB` of shards).
+
+<p align="center">
+  <img src="docs/assets/v43_sidebranch_verified_math_and_open_decoder.svg" alt="CORTEX v43.0.0 Native FP32 Side-Branch, PoT GSM8K and Open-Ended Truth Decoder" width="100%" />
+</p>
 
 ---
 

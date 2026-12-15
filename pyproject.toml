@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "42.0.0"
-description = "CORTEX v42.0.0 — Full P0-P4 Observatory + Reusable 475 GiB Frontier X-Ray CLI (cortex xray), Identical-Candidate 4-Cell Scale Split (7B +53.1pp p=1.5e-5 vs 1.7B 0%), 42-Model Causal Spectral Packing (K96/K32=1.40x) & Interior 75% v_raw Spherical Law (6/6 1P PASS), Full v37 Reload + Unseen 80-Q Rotated Pass (+8/-0 p=0.0078), Live 7.61B Auto-Discovery v2 (+8/-1, 39.9x cache), Live 35B Step 0/3 Blind Seals, and Honest GSM8K/SVD HOLDs."
+version = "43.0.0"
+description = "CORTEX v43.0.0 — Native 5.5 MiB FP32 Side-Branch (0 Reload Mismatches), Verifier-Gated Python PoT Math, Live Open-Ended Truth Decoder (0 Supplied Choices) & 475 GiB MXFP4/FP8 Frontier X-Ray (Official DeepSeek, Blackfrost, 0xSero, Qwen-7B)"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

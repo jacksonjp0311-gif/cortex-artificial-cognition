@@ -1580,7 +1580,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "42.0.0",
+                    "version": "43.0.0",
                     "edition": "v39.0 Full P0-P4 Observatory + Cross-Family OrthFlat (3/3 Families PASS) + Off-Ceiling 7.61B Zero-Label FP32 (TQA 46.9%->82.8%, +23/0, Leak 2e-7) + Free-Form Recovery (v38) + First-Principles Spherical RMSNorm Damping & LOFO N_crit Laws (v39)",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
@@ -1821,6 +1821,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v41/trackB": DATA_DIR / "v41_trackB_interior_spherical_law.json",
             "/api/v42/trackA": DATA_DIR / "v42_trackA_colin_blind_kit_audit.json",
             "/api/v42/trackB": DATA_DIR / "v42_trackB_autonomous_discovery_7b.json",
+            "/api/v43/trackA": DATA_DIR / "v43_trackA_fp32_sidebranch_and_verified_math.json",
+            "/api/v43/trackB": DATA_DIR / "v43_trackB_open_ended_truth_decoder.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1840,7 +1842,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "42.0.0",
+                        "version": "43.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -2008,6 +2010,14 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v41_trackB": _load_opt("v41_trackB_interior_spherical_law.json"),
                     "v42_trackA": _load_opt("v42_trackA_colin_blind_kit_audit.json"),
                     "v42_trackB": _load_opt("v42_trackB_autonomous_discovery_7b.json"),
+                    "v43_trackA": _load_opt("v43_trackA_fp32_sidebranch_and_verified_math.json"),
+                    "v43_trackB": _load_opt("v43_trackB_open_ended_truth_decoder.json"),
+                    "xray_audits": {
+                        "deepseek_v41_official": _load_opt("external_audits/deepseek_v41_official_1214/cortex_deepseek_v41_official_1017_to_1214_xray.json"),
+                        "blackfrost_48shard": _load_opt("external_audits/blackfrost_dsv41_derisked/cortex_blackfrost_48shard_complete_audit.json"),
+                        "0xsero_48shard": _load_opt("external_audits/0xsero_dsv41_obliterated/cortex_0xsero_48shard_complete_audit.json"),
+                        "qwen25_7b_sft": _load_opt("external_audits/qwen25_7b_base_to_instruct/cortex_qwen25_7b_base_to_instruct_xray.json"),
+                    },
                     "minted_cvecs": cvecs,
                 }
             )
@@ -2260,6 +2270,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/frontiers/odd_even_audit",
             "/api/frontiers/accessibility_triage",
             "/api/frontiers/phase_telescope",
+            "/api/frontiers/xray_classify",
             "/api/engines/control",
             "/api/observatory/command",
             "/api/observatory/record/start",
@@ -2443,6 +2454,36 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 )
             except Exception as exc:
                 self._send_json({"error": f"accessibility_triage failed: {exc}"}, status=500)
+            return
+
+        if path == "/api/frontiers/xray_classify":
+            try:
+                from cortex_lab.frontier_xray import classify_delta_provenance
+                tot_s = max(1, int(req.get("total_shards", 48)))
+                chg_s = max(0, min(tot_s, int(req.get("changed_shards", 48))))
+                chg_nw = max(0, int(req.get("n_changed_non_weight", 0)))
+                pr_ratio = max(0.0, min(1.0, float(req.get("pr_over_dim", 0.545))))
+                k95 = max(1, int(req.get("k95", 3667)))
+                top1 = max(0.0, min(1.0, float(req.get("top1_energy_frac", 0.0015))))
+                tensors = []
+                if chg_s > 0:
+                    tensors = [{
+                        "byte_identical": False,
+                        "svd_delta_w": {
+                            "frob_norm": 10.0,
+                            "pr_over_dim": pr_ratio,
+                            "k95": k95,
+                            "top1_energy_frac": top1,
+                        },
+                    }]
+                verdict = classify_delta_provenance(
+                    {"total_shards": tot_s, "changed_shards": chg_s},
+                    {"n_changed": chg_nw},
+                    tensors,
+                )
+                self._send_json({"status": "ok", "verdict": verdict})
+            except Exception as exc:
+                self._send_json({"error": f"xray_classify failed: {exc}"}, status=500)
             return
 
         if path == "/api/frontiers/phase_telescope":

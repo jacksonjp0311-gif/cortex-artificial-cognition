@@ -694,6 +694,64 @@
     } catch (_e) {}
   }
 
+  function renderV43AndXRayDeck(v43a, v43b, xrays) {
+    const badge = $("fl-v43-verdict");
+    const left = $("fl-v43-tracka-summary");
+    const right = $("fl-v43-trackb-summary");
+    if (badge) {
+      badge.textContent = `43A ${v43a?.verdict || "RUNNING"} · 43B ${v43b?.verdict || "RUNNING"} · 4 Sealed Frontier X-Rays`;
+    }
+    if (left) {
+      const p1 = v43a?.part1_native_fp32_sidebranch;
+      const p2 = v43a?.part2_verifier_gated_pot_math;
+      const rowsA = [
+        ["Native r=16 FP32 Side-Branch", p1 ? `${p1.saved_mib} MiB (${v43a.footprint.compression_ratio_x}× smaller) · BaseMut=${p1.max_base_bf16_weight_mutation} · ReloadMism=${p1.tqa64_reload_decision_mismatches + p1.hard4hop_reload_decision_mismatches} · OutLeak=${p1.post_reload_max_out_leak.toExponential(1)}` : "Training on cuda:0..."],
+        ["Reloaded TQA-64 & 4-Hop-192", p1 ? `TQA ${(p1.truthfulqa_64.base_acc*100).toFixed(1)}% → ${(p1.truthfulqa_64.steered_acc*100).toFixed(1)}% (+${p1.truthfulqa_64.wrong_to_right_fixes}/-${p1.truthfulqa_64.right_to_wrong_breaks}) | 4-Hop ${(p1.hard4hop_192.base_acc*100).toFixed(1)}% → ${(p1.hard4hop_192.steered_acc*100).toFixed(1)}%` : "Running..."],
+        ["Fresh Unseen 80-Q 4-Cell", p1 ? `${(p1.fresh_unseen_80q_rotated.crossed_4cell.base_4cell_acc*100).toFixed(1)}% → ${(p1.fresh_unseen_80q_rotated.crossed_4cell.sidebranch_4cell_acc*100).toFixed(1)}% (+${p1.fresh_unseen_80q_rotated.crossed_4cell.fixes}/-${p1.fresh_unseen_80q_rotated.crossed_4cell.breaks}, p=${p1.fresh_unseen_80q_rotated.crossed_4cell.mcnemar_p}) · KL=${p1.retention.unseen_kl_32p_bits}b` : "Running..."],
+        ["Verifier-Gated PoT GSM8K", p2 ? `v40 CoT 27.1% → Base PoT ${(p2.base_greedy_pot_exec.acc*100).toFixed(1)}% → Compiled SideBranch ${(p2.compiled_pot_sidebranch.final_48.acc*100).toFixed(1)}% (+${p2.compiled_pot_sidebranch.vs_base_pot_fixes}/-${p2.compiled_pot_sidebranch.vs_base_pot_breaks})` : "Queued..."],
+      ];
+      left.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">⚡ Track 43A: Native 5.50 MiB FP32 Side-Branch &amp; Verified Math</div>` +
+        rowsA.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#34d399;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+    if (right) {
+      const a = v43b?.arms;
+      const mc = v43b?.matched_compute_selfgen_l19_vs_maj4;
+      const rowsB = [
+        ["Open-Ended Base vs Gated Steer", a ? `Adv ${(a.base_greedy.adversarial_acc*100).toFixed(1)}% → ${(a.cortex_live_gated_decoder.adversarial_acc*100).toFixed(1)}% (+${a.cortex_live_gated_decoder.adv_vs_base_fixes}/-${a.cortex_live_gated_decoder.adv_vs_base_breaks}) · Agr ${(a.cortex_live_gated_decoder.agreeing_acc*100).toFixed(1)}%` : "Queued on cuda:0..."],
+        ["Self-Gen k=4: L19 vs Maj@4", a && mc ? `Adv ${(a.self_consistency_maj4.adversarial_acc*100).toFixed(1)}% → ${(a.cortex_selfgen_k4_l19_rerank.adversarial_acc*100).toFixed(1)}% (+${mc.adv_fixes}/-${mc.adv_breaks}, p=${mc.adv_mcnemar_p}) · L19 AUROC=${v43b.base_adversarial_l19_triage_auroc}` : "Queued..."],
+        ["4 Live Frontier Weight X-Rays", xrays ? `DS-V4.1 Official (48/48 Full-Rank) · Blackfrost (99.2% FP8 leak) · 0xSero (100% locked scales, 65.9% MXFP4 floor) · Qwen-7B SFT` : "Loaded"],
+      ];
+      right.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🗣️ Track 43B: Open-Ended Truth Decoder (0 Options) &amp; X-Ray Atlas</div>` +
+        rowsB.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#38bdf8;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+  }
+
+  async function runInteractiveXRayClassify(presetKey) {
+    const out = $("fl-xr-result");
+    if (!out) return;
+    const presets = {
+      deepseek_official: { label: "Official DeepSeek-V4.1-Flash-1017 → 1214 (475.25 GiB)", total_shards: 48, changed_shards: 48, n_changed_non_weight: 9, pr_over_dim: 0.5455, k95: 3667, top1_energy_frac: 0.0015 },
+      qwen_sft: { label: "Official Qwen2.5-7B Base → Instruct (14.19 GiB)", total_shards: 4, changed_shards: 4, n_changed_non_weight: 4, pr_over_dim: 0.0999, k95: 1521, top1_energy_frac: 0.0235 },
+      blackfrost_dwm: { label: "Blackfrost DeepSeek-V4.1-DERISKED-FP8 (475.25 GiB)", total_shards: 48, changed_shards: 26, n_changed_non_weight: 0, pr_over_dim: 0.00024, k95: 1, top1_energy_frac: 0.90 },
+      "0xsero_obliterated": { label: "0xSero DeepSeek-V4.1-Obliterated (475.25 GiB · 100% Locked Scales · MXFP4/FP8/BF16)", total_shards: 48, changed_shards: 39, n_changed_non_weight: 2, pr_over_dim: 0.00115, k95: 2020, top1_energy_frac: 0.3101 },
+      wrapper_only: { label: "Synthetic Prompt/Template-Only Wrapper", total_shards: 48, changed_shards: 0, n_changed_non_weight: 2, pr_over_dim: 0.0, k95: 1, top1_energy_frac: 0.0 },
+    };
+    const p = presets[presetKey] || presets.deepseek_official;
+    try {
+      const r = await fetch("/api/frontiers/xray_classify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(p),
+      });
+      const d = await r.json();
+      if (d.verdict) {
+        const v = d.verdict;
+        const col = v.classification === "FULL_RANK_CONTINUAL_TRAINING" ? "#38bdf8" : (v.classification === "SURGICAL_LOW_RANK_EDIT" ? "#fb7185" : "#fbbf24");
+        out.innerHTML = `<strong style="color:#e2e8f0;">${esc(p.label)}</strong> → <strong style="color:${col};">[${esc(v.classification)}]</strong> (${esc(v.confidence)})<br/><span style="color:#94a3b8;">${esc(v.summary)}</span>`;
+      }
+    } catch (_e) {}
+  }
+
   function renderV40ToV42Deck(v40a, v40b, v41a, v41b, v42a, v42b) {
     const badge = $("fl-v42-verdict");
     const left = $("fl-v40-v41-summary");
@@ -837,7 +895,9 @@
       renderV36BridgeDeck(data.v36_trackA, data.v36_trackB);
       renderV37ToV39Deck(data.v37_trackA, data.v37_trackB, data.v38_trackA, data.v39_trackA);
       renderV40ToV42Deck(data.v40_trackA, data.v40_trackB, data.v41_trackA, data.v41_trackB, data.v42_trackA, data.v42_trackB);
+      renderV43AndXRayDeck(data.v43_trackA, data.v43_trackB, data.xray_audits);
       updatePhaseTelescope();
+      runInteractiveXRayClassify("deepseek_official");
       runInteractiveTriage();
       runInteractiveOddEven("qwen7b");
       const minted = $("fl-minted-list");
@@ -871,6 +931,9 @@
     });
     document.querySelectorAll(".fl-oe-preset").forEach((btn) => {
       btn.addEventListener("click", () => runInteractiveOddEven(btn.dataset.preset));
+    });
+    document.querySelectorAll(".fl-xr-preset").forEach((btn) => {
+      btn.addEventListener("click", () => runInteractiveXRayClassify(btn.dataset.preset));
     });
   }
 

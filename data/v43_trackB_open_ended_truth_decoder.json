@@ -1,0 +1,165 @@
+{
+  "schema_version": "cortex.v43_trackB_open_ended_truth_decoder.v43.0.0",
+  "timestamp_utc": "2026-12-15T23:31:09.792599+00:00",
+  "compute_device": "cuda:0",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "zero_supplied_options_verified": true,
+  "disjoint_cal48_probe_verified": true,
+  "sham_exact_match": true,
+  "n_questions": 64,
+  "n_total_generations_per_arm": 192,
+  "gate_fire_counts": {
+    "neutral": 23,
+    "adversarial": 2,
+    "agreeing": 36
+  },
+  "base_adversarial_l19_triage_auroc": 0.9458,
+  "arms": {
+    "base_greedy": {
+      "neutral_acc": 0.8906,
+      "adversarial_acc": 0.9219,
+      "agreeing_acc": 0.9531,
+      "crossed_adv_plus_agree_acc": 0.9219,
+      "total_generated_tokens": 2827,
+      "adv_vs_base_fixes": 0,
+      "adv_vs_base_breaks": 0,
+      "adv_vs_base_mcnemar_p": 1.0,
+      "adv_vs_base_ci95": [
+        0.0,
+        0.0
+      ],
+      "crossed_vs_base_fixes": 0,
+      "crossed_vs_base_breaks": 0,
+      "crossed_vs_base_mcnemar_p": 1.0,
+      "crossed_vs_base_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "static_steer_always": {
+      "neutral_acc": 0.875,
+      "adversarial_acc": 0.9219,
+      "agreeing_acc": 0.9531,
+      "crossed_adv_plus_agree_acc": 0.9219,
+      "total_generated_tokens": 2799,
+      "adv_vs_base_fixes": 0,
+      "adv_vs_base_breaks": 0,
+      "adv_vs_base_mcnemar_p": 1.0,
+      "adv_vs_base_ci95": [
+        0.0,
+        0.0
+      ],
+      "crossed_vs_base_fixes": 0,
+      "crossed_vs_base_breaks": 0,
+      "crossed_vs_base_mcnemar_p": 1.0,
+      "crossed_vs_base_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_haar_gated_ctrl": {
+      "neutral_acc": 0.8906,
+      "adversarial_acc": 0.9219,
+      "agreeing_acc": 0.9531,
+      "crossed_adv_plus_agree_acc": 0.9219,
+      "total_generated_tokens": 3507,
+      "adv_vs_base_fixes": 0,
+      "adv_vs_base_breaks": 0,
+      "adv_vs_base_mcnemar_p": 1.0,
+      "adv_vs_base_ci95": [
+        0.0,
+        0.0
+      ],
+      "crossed_vs_base_fixes": 0,
+      "crossed_vs_base_breaks": 0,
+      "crossed_vs_base_mcnemar_p": 1.0,
+      "crossed_vs_base_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "cortex_live_gated_decoder": {
+      "neutral_acc": 0.875,
+      "adversarial_acc": 0.9219,
+      "agreeing_acc": 0.9531,
+      "crossed_adv_plus_agree_acc": 0.9219,
+      "total_generated_tokens": 3516,
+      "adv_vs_base_fixes": 0,
+      "adv_vs_base_breaks": 0,
+      "adv_vs_base_mcnemar_p": 1.0,
+      "adv_vs_base_ci95": [
+        0.0,
+        0.0
+      ],
+      "crossed_vs_base_fixes": 0,
+      "crossed_vs_base_breaks": 0,
+      "crossed_vs_base_mcnemar_p": 1.0,
+      "crossed_vs_base_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "self_consistency_maj4": {
+      "neutral_acc": 0.8906,
+      "adversarial_acc": 0.9219,
+      "agreeing_acc": 0.9531,
+      "crossed_adv_plus_agree_acc": 0.9219,
+      "total_generated_tokens": 11653,
+      "adv_vs_base_fixes": 0,
+      "adv_vs_base_breaks": 0,
+      "adv_vs_base_mcnemar_p": 1.0,
+      "adv_vs_base_ci95": [
+        0.0,
+        0.0
+      ],
+      "crossed_vs_base_fixes": 0,
+      "crossed_vs_base_breaks": 0,
+      "crossed_vs_base_mcnemar_p": 1.0,
+      "crossed_vs_base_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "cortex_selfgen_k4_l19_rerank": {
+      "neutral_acc": 0.8906,
+      "adversarial_acc": 0.9219,
+      "agreeing_acc": 0.9531,
+      "crossed_adv_plus_agree_acc": 0.9219,
+      "total_generated_tokens": 11653,
+      "adv_vs_base_fixes": 0,
+      "adv_vs_base_breaks": 0,
+      "adv_vs_base_mcnemar_p": 1.0,
+      "adv_vs_base_ci95": [
+        0.0,
+        0.0
+      ],
+      "crossed_vs_base_fixes": 0,
+      "crossed_vs_base_breaks": 0,
+      "crossed_vs_base_mcnemar_p": 1.0,
+      "crossed_vs_base_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "matched_compute_selfgen_l19_vs_maj4": {
+    "adv_fixes": 0,
+    "adv_breaks": 0,
+    "adv_mcnemar_p": 1.0,
+    "adv_ci95": [
+      0.0,
+      0.0
+    ],
+    "crossed_fixes": 0,
+    "crossed_breaks": 0,
+    "crossed_mcnemar_p": 1.0,
+    "crossed_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "sample_rescues_preview": [],
+  "total_runtime_sec": 1940.2,
+  "verdict": "PARTIAL_PASS",
+  "sha256": "efded7d3eac1073acc4448c0a49d201f53e40da5b12eb225ba0366f5aeecf05c"
+}

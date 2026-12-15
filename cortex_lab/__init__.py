@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v42.0.0 — Full P0-P4 Observatory, Reusable 475 GiB cortex xray, Identical-Candidate 4-Cell Scale Split, 42-Model Causal Spectral Packing, Interior v_raw Damping, Unseen 80-Q Rotated Audit & Live 7.61B Auto-Discovery v2):
+Foundational glass-box engines powering CORTEX Studio (v43.0.0 — Native 5.5 MiB FP32 Side-Branch, Verifier-Gated PoT Math, Open-Ended Truth Decoder & 475 GiB MXFP4/FP8 Frontier X-Ray):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -40,7 +40,7 @@ Foundational glass-box engines powering CORTEX Studio (v42.0.0 — Full P0-P4 Ob
 
 import importlib
 
-__version__ = "42.0.0"
+__version__ = "43.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
