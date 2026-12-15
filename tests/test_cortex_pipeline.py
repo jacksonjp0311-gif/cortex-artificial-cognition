@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "34.0.0")
+        self.assertEqual(health["version"], "35.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         f2 = self._get_json("/api/v23/scale35b_causal_steering")
@@ -175,7 +175,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "34.0.0")
+        self.assertEqual(studio_st["version"], "35.0.0")
 
         fr_sum = self._get_json("/api/frontiers/summary")
         self.assertIn("progress", fr_sum)
@@ -232,6 +232,17 @@ class TestCortexLocalServer(unittest.TestCase):
         self.assertTrue(v34b["ledger_chain_valid"])
         self.assertTrue(v34b["autonomous_refinement_triggered"])
         self.assertGreater(v34b["rounds"][1]["verify"]["mse_bidir_reduction_pct"], 20.0)
+        v35m = self._get_json("/api/v35/manifest")
+        self.assertTrue(v35m["disjointness_audit"]["strictly_disjoint_verified"])
+        v35a = self._get_json("/api/v35/trackA")
+        self.assertLess(v35a["causal_patching_audit"]["sham_max_abs_delta"], 1e-4)
+        self.assertEqual(v35a["final_panel_raw_summary"]["same_evidence_qswap_acc"], 1.0)
+        self.assertTrue(v35a["causal_patching_audit"]["causal_localization_pass"])
+        self.assertGreater(v35a["steering_hessian_flattening_audit"]["even_curvature_reduction_pct"], 50.0)
+        v35b = self._get_json("/api/v35/trackB")
+        self.assertTrue(v35b["bf16_quantization_wall_broken_verified"])
+        self.assertTrue(v35b["arms"]["cortex_fp32_persist"]["save_reload_audit"]["bit_exact_reload_verified"])
+        self.assertLess(v35b["arms"]["cortex_fp32_persist"]["save_reload_audit"]["post_reload_max_out_leak"], 1e-5)
 
         req_tri = urllib.request.Request(
             f"http://127.0.0.1:{self.port}/api/frontiers/accessibility_triage",
@@ -1300,6 +1311,35 @@ class TestCortexStudioV16SDK(unittest.TestCase):
         )
         self.assertEqual(ref["refined_params"]["damping_mode"], "disjoint_damped")
         self.assertLess(ref["refined_params"]["alpha_frac"], 0.30)
+
+        # 13. v35.0 Disjoint Relational Disagreement Factorial & Both-Orientations CI Scorer!
+        from cortex_lab.relational_disagreement import (
+            assert_strict_split_disjointness,
+            build_factorial_rows,
+            build_locked_manifest,
+            evaluate_all_primary_comparators,
+            score_both_orientations_by_scenario,
+            FINAL_SCENARIOS_24,
+        )
+        dj = assert_strict_split_disjointness()
+        self.assertTrue(dj["strictly_disjoint_verified"])
+        mf = build_locked_manifest()
+        self.assertEqual(mf["final_panel_balance_audit"]["yes_frac"], 0.5)
+        self.assertEqual(mf["final_panel_balance_audit"]["order_conflict_frac"], 0.5)
+        syn_fin = build_factorial_rows(FINAL_SCENARIOS_24[:6])
+        for r in syn_fin:
+            # Ordinary follows mention order on conflict; QSwap recovers exact relation
+            r["m_ordinary"] = float(r["gold_sign"] * (-1 if r["order_conflict"] else 1))
+            r["m_same_evidence_qswap"] = float(r["gold_sign"])
+            r["m_cost_matched_ensemble"] = float(r["gold_sign"] * (-1 if r["order_conflict"] else 1))
+            r["m_intervention"] = float(r["gold_sign"])
+        sc_ord = score_both_orientations_by_scenario(syn_fin, "m_ordinary", filter_conflict_only=True)
+        sc_int = score_both_orientations_by_scenario(syn_fin, "m_intervention", filter_conflict_only=True)
+        self.assertTrue(all(v == 0.0 for v in sc_ord.values()))
+        self.assertTrue(all(v == 1.0 for v in sc_int.values()))
+        ev_cmp = evaluate_all_primary_comparators(syn_fin, "m_intervention")
+        self.assertTrue(ev_cmp["order_conflict_pairs"]["comparisons"]["m_ordinary"]["lower_95_gt_zero"])
+        self.assertFalse(ev_cmp["order_conflict_pairs"]["beats_strongest_lower95_gt_zero"])  # Ties QSwap at 1.0!
 
 
 if __name__ == "__main__":

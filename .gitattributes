@@ -1,0 +1,20 @@
+# CORTEX Reproducibility Line-Ending Pin
+# Prevents Windows CRLF conversion from altering SHA-256 byte hashes of data receipts & ledgers.
+*.json text eol=lf
+*.jsonl text eol=lf
+*.py text eol=lf
+*.svg text eol=lf
+*.tex text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.vbs text eol=crlf
+*.pdf binary
+*.png binary
+*.ico binary
+*.npy binary
+*.gguf binary

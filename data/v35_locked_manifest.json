@@ -1,0 +1,58 @@
+{
+  "schema_version": "cortex.v35_locked_manifest.v35.0.0",
+  "scorer_code_sha256": "542a72519622fb998e008f482cdb203a3db3233275a673a67dd1e8a8b20c1adf",
+  "disjointness_audit": {
+    "strictly_disjoint_verified": true,
+    "topics": {
+      "cal": [
+        "energy_grid",
+        "freight_dispatch"
+      ],
+      "dev": [
+        "build_pipeline",
+        "materials_testing"
+      ],
+      "final": [
+        "aerospace_telemetry",
+        "geology_hydrology",
+        "historical_chronology",
+        "tournament_seeding"
+      ]
+    },
+    "template_families": {
+      "cal": [
+        "A"
+      ],
+      "dev": [
+        "B"
+      ],
+      "final": [
+        "C",
+        "D"
+      ]
+    },
+    "counts": {
+      "cal": 12,
+      "dev": 12,
+      "final": 24
+    }
+  },
+  "split_row_counts": {
+    "cal": 288,
+    "dev": 288,
+    "final": 576,
+    "abstention": 16,
+    "rational_updating": 16
+  },
+  "final_panel_balance_audit": {
+    "n_rows": 576,
+    "yes_frac": 0.5,
+    "order_conflict_frac": 0.5,
+    "neutral_yes_count": 96,
+    "neutral_no_count": 96
+  },
+  "final_rows_sha256": "8919f746a71789b002faa2f651f9c4738f289e05a89d034a2889ac0d0854550e",
+  "abstention_sha256": "401c604dde277e9dd531d0581cc970380a8992ca7403e957cd00892cc22c4ea1",
+  "rational_updating_sha256": "572906a87ab641af15091be74b9858ca1cb8bc874ff30180173cf1e278a63767",
+  "manifest_sha256": "7edbd8f0cc668b0adff285b36875f986940a81b5737648ecde521bb943453078"
+}

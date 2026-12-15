@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v34.0.0",
-  "updated_utc": "2026-12-15T03:46:00Z",
+  "current_version": "v35.0.0",
+  "updated_utc": "2026-12-15T10:12:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -132,13 +132,19 @@
       "label": "v34",
       "milestone": "Phase Transition: Cross-Family Knowledge Accessibility Triage (0 Weight Edits: 84%-91% Errors = Suppressed Expression, Qwen-7B 83.6%->96.9% AUROC 0.982, SmolLM2 0% Adv->78.1%) + Live 7-Stage Autonomous Discovery Engine (Round-1 HOLD -> Auto-Refine -> Round-2 -27.5% Bidir MSE p=0.00235 & +10.7% 0-Hook Compile)",
       "scores": { "geom": 96, "control": 97, "circuits": 95, "dynamics": 89, "reasoning": 88 }
+    },
+    {
+      "version": "v35.0",
+      "label": "v35",
+      "milestone": "Make Two Explanations Disagree (7.61B): Disjoint 2x2x2x3 Factorial (Sham=4.8e-7, full rows): Same-Evidence Q-Swap 100.0% (0 edits), L27 Rel 4.26x Order (p=0.0003), Steering Hessian -64.4% E(v), & FP32 Persist 71,650x Leak Drop (2e-7, Bit-Exact 0.0 Disk Reload)",
+      "scores": { "geom": 96, "control": 98, "circuits": 96, "dynamics": 89, "reasoning": 88 }
     }
   ],
   "layers": [
     {
       "id": "geom",
       "name": "1. Representation Geometry",
-      "prev": 95,
+      "prev": 96,
       "pct": 96,
       "status": "Rep vs Comp vs Expr Triage (AUROC 0.982) + Vision + SSM",
       "tone": "success",
@@ -155,38 +161,38 @@
       "id": "control",
       "name": "2. Update & Subspace Control",
       "prev": 97,
-      "pct": 97,
-      "status": "36-Skill Qwen + 24-Skill Mamba 100% PASS",
+      "pct": 98,
+      "status": "FP32 Persist 2e-7 Leak (71,650x vs bf16) + 0.0 Reload",
       "tone": "success",
       "color": "#059669",
       "receipts": [
+        "data/v35_trackB_persist_reload_7b.json",
         "data/v28_trackB_mamba_continual_sleep.json",
-        "data/v28_trackA_paraphrased_sleep_vs_agem.json",
         "data/v26_trackB_real_llm_sleep_36skills.json"
       ],
-      "holds": "v28 Track 28B proved Spectral Sleep Consolidation is architecture-universal with ZERO attention heads on real pretrained state-spaces/mamba-130m-hf (L12/16/20 mixer.out_proj, 0 hooks): across 24 sequential skills, SGD fell to 70.8% (Early 37.5%, 0.908b KL), static OPLoRA to 54.2% (Early 12.5%, 0.448b KL), monotonic K-FAC hit the d=768 rank wall at 83.3% (0.138b KL), while CORTEX Spectral Sleep achieved 100.0% Early / 100.0% All-24 / 100.0% Late Plasticity at the lowest unseen KL (0.109b, 8.3x below SGD, p_holm=0.0012 vs OPLoRA, 0.020 vs SGD). Track 28A simultaneously confirmed A-GEM's sampled-projection uphill leak live on Qwen2.5-1.5B (Set-B dLoss +0.836, KL 1.406b — worse than SGD!), while K-FAC/Split-Gate cut Set-B dLoss 14-17x (+0.050 to +0.059) and honestly exposed shared-template interference on unseen 2-hop paraphrases.",
-      "gaps": "High-accuracy unseen paraphrased continual learning at 7B-70B scale and curved-manifold Riemannian retraction."
+      "holds": "v35 Track 35B shattered the IEEE bf16 quantization floor on flagship Qwen2.5-7B-Instruct (L25/26/27 mlp.down_proj, matched cal+dev traces/budget/seed): Unconstrained Std Adam hit 30.0% (0.29976) nullspace collision (KL 0.01226b); Bilateral K-FAC rounded to bf16 jumped 47,768x upon rounding (0.0000003 pre -> 0.0143304 post, dropping Order-Conflict transfer to 79.9%); whereas persisting the 3 edited layers in float32 achieved 0.0000002 Out/In leak (71,650x cleaner than bf16), bit-exact 0.0 weight/margin diff across a full disk save & fresh reload, +0.00003 Set-B drift, cleanest 0.00914b KL, and +6.3% Order-Conflict transfer (82.6% -> 88.9%, +9.0% over bf16-rounded). Combines with 36-skill Qwen & 24-skill Pure-SSM Mamba 100% Spectral Sleep.",
+      "gaps": "Scaling bit-exact fp32 low-rank adapters to 70B+ and beating 2-pass Same-Evidence Q-Swap (100.0%) via single-pass weight edits without abstention drift."
     },
     {
       "id": "circuits",
       "name": "3. Circuits & Routing",
-      "prev": 94,
-      "pct": 95,
-      "status": "4-Arch Curvature Law PASS + 2nd-Order H_vv",
+      "prev": 95,
+      "pct": 96,
+      "status": "4.26x Rel-vs-Order Causal + -64.4% Steering Hessian",
       "tone": "success",
       "color": "#7c3aed",
       "receipts": [
+        "data/v35_trackA_disagreement_7b.json",
         "data/v32_trackA_crossarch_curvature.json",
-        "data/v32_trackB_second_order_predictor_7b.json",
         "data/v31_trackA_operator_remainder_7b.json"
       ],
-      "holds": "v32 Track 32A proved the Exact Operator Remainder & Even-Curvature Law across 4 independently trained architectures (N=64 clean style-matched panel, 4/4 FULL PASS): Qwen2.5-1.5B Pre-Norm (r=0.9952, Even 86.7%), SmolLM2-1.7B Llama (r=0.9936, Even 92.5%), OLMo-2-1B Post-Norm+QK (r=0.9995, Even 85.5%, RMSNorm jumps +8.3% to 35.3%), and Pure-SSM Mamba-130M (exact float32 r=1.00000 residual 0.0, Even 62.3%, RMSNorm #1 at 39.3%). 3/3 Transformers place SiLU dead last (p=5e-5 vs RMSNorm); frozen scalar output bias reproduces 0/13 flips. Track 32B deployed matrix-free 2nd-order H_vv on 7.61B (r: 0.857->0.917, r(0.5*H_vv, E)=+0.741, Flip Recall 50%->83.3%, Pos MSE -39.5%, honest pre-reg HOLD due to 1.27x RMSNorm finite-step saturation; 1 disjoint damping scalar g=0.697 cuts Bidir MSE -37.4%, p=0.0063).",
-      "gaps": "Head-sparse surgical attention editing vs frozen-attention MLP edits, and pre-registered damped 2nd-order predictors across 35B+ MoE checkpoints."
+      "holds": "v35 Track 35A executed the strictly disjoint 2x2x2x3 Make Two Explanations Disagree audit on Qwen2.5-7B-Instruct (zero-padding bs=1, ShamMaxDiff=4.77e-7, full row-level JSON): at matched L2 energy (48.21), L27 Relation-Swapped donors shifted margins 4.26x more strongly toward fact reversal than Order-Only donors (+0.920 vs +0.216, CI95=[+0.484,+0.935], p_holm=0.00030) and 3.58x over Norm-Matched Orthogonal Random (p_holm=0.00030), while L26 carried equal/stronger signal (+1.023, proving a distributed L26-L27 relational circuit). Projecting out only 2.18% energy along top-6 Steering Hessian sharp directions (Azizi et al. 2026 + v32) slashed Even Curvature E(v) by -64.43% (29.6x concentration) and lifted Odd/Even SNR 0.890 -> 1.048. Same-Evidence Q-Swap hit 100.0% (576/576, 0 edits), beating frozen single-layer L27 readout (honest PARTIAL_PASS).",
+      "gaps": "Multi-layer joint causal circuit patching across L20-L27 to induce full decision flips on high-margin 7B-70B models."
     },
     {
       "id": "dynamics",
       "name": "4. Training & Architecture Dynamics",
-      "prev": 88,
+      "prev": 89,
       "pct": 89,
       "status": "Post-Norm vs Pre-Norm Curvature + N_crit Law",
       "tone": "success",
@@ -202,7 +208,7 @@
     {
       "id": "reasoning",
       "name": "5. Reasoning & Hallucination Control",
-      "prev": 85,
+      "prev": 88,
       "pct": 88,
       "status": "0-Edit Z_2^3 Recovery + Live 7-Stage Auto-Discovery",
       "tone": "success",

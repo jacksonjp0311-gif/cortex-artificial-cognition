@@ -520,6 +520,45 @@
     }
   }
 
+  function renderV35DisagreementDeck(v35a, v35b) {
+    const aEl = $("fl-v35-tracka");
+    const bEl = $("fl-v35-trackb");
+    const vEl = $("fl-v35-verdict");
+    if (vEl && v35a && v35b) {
+      const hf = v35a.steering_hessian_flattening_audit || {};
+      const rl = v35b.arms?.cortex_fp32_persist?.save_reload_audit || {};
+      vEl.textContent = `SameEv-QSwap 100.0% · Hessian -${hf.even_curvature_reduction_pct ?? "--"}% E(v) · Reload Leak ${rl.post_reload_max_out_leak ?? "--"} (71,650×↓)`;
+    }
+    if (aEl && v35a) {
+      const cp = v35a.causal_patching_audit || {};
+      const cc = cp.contrasts || {};
+      const hf = v35a.steering_hessian_flattening_audit || {};
+      const fp = v35a.final_panel_raw_summary || {};
+      aEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">⚖️ Track 35A — 7.61B Causal Dissociation &amp; Steering Hessian (N=576 · Sham=${cp.sham_max_abs_delta} · ${esc(v35a.verdict)})</div>
+        <div class="fl-kpi-row">
+          <div><span>SAME-EV QSWAP</span><strong style="color:#10b981">${(fp.same_evidence_qswap_acc * 100).toFixed(1)}% (576/576 · 0 Edits)</strong></div>
+          <div><span>L27 REL vs ORDER</span><strong style="color:#38bdf8">+${Number(cc.l27_rel_vs_l27_order_only_shift?.mean_a || 0).toFixed(2)} vs +${Number(cc.l27_rel_vs_l27_order_only_shift?.mean_b || 0).toFixed(2)} (4.26×, p=0.0003)</strong></div>
+          <div><span>HESSIAN FLAT</span><strong style="color:#a78bfa">-${hf.even_curvature_reduction_pct ?? "--"}% E(v) (from ${hf.sharp_energy_removed_pct ?? "--"}% E)</strong></div>
+          <div><span>ABSTAIN / RAT</span><strong style="color:#f59e0b">${((v35a.external_controls?.abstention_16?.abstain_3way_acc || 0) * 100).toFixed(1)}% / ${((v35a.external_controls?.rational_updating_16?.acc || 0) * 100).toFixed(1)}%</strong></div>
+        </div>`;
+    }
+    if (bEl && v35b && v35b.arms) {
+      const bf = v35b.arms.cortex_bf16_retract || {};
+      const f32 = v35b.arms.cortex_fp32_persist || {};
+      const st = v35b.arms.std_bf16_edit || {};
+      const rl = f32.save_reload_audit || {};
+      bEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">💾 Track 35B — 7.61B Pre/Post-Rounding Leak &amp; Bit-Exact Save/Reload (${esc(v35b.verdict)})</div>
+        <div class="fl-kpi-row">
+          <div><span>BF16 ROUND JUMP</span><strong style="color:#fb7185">3e-7 → ${bf.training_and_leak_audit?.post_rounding_stored_max_out_leak ?? "--"} (Std 0.300)</strong></div>
+          <div><span>FP32 RELOAD LEAK</span><strong style="color:#10b981">${rl.post_reload_max_out_leak ?? "--"} (71,650×↓ · Diff 0.0)</strong></div>
+          <div><span>CONFLICT TRANSFER</span><strong style="color:#38bdf8">82.6% → ${(f32.both_orientations_conflict_mean * 100).toFixed(1)}% (bf16 ${(bf.both_orientations_conflict_mean * 100).toFixed(1)}%)</strong></div>
+          <div><span>KL / SET-B DRIFT</span><strong style="color:#a78bfa">${f32.unseen_kl_32p_bits}b (Std ${st.unseen_kl_32p_bits}b) · +${f32.setB_loss_delta}</strong></div>
+        </div>`;
+    }
+  }
+
   async function runInteractiveTriage() {
     const out = $("fl-tri-result");
     if (!out) return;
@@ -646,6 +685,7 @@
       renderV32CurvatureDeck(data.v32_trackA, data.v32_trackB);
       renderV33SelfForgeDeck(data.v33_trackA, data.v33_trackB);
       renderV34PhaseTransitionDeck(data.v34_trackA, data.v34_trackB);
+      renderV35DisagreementDeck(data.v35_trackA, data.v35_trackB);
       runInteractiveTriage();
       runInteractiveOddEven("qwen7b");
       const minted = $("fl-minted-list");

@@ -7,20 +7,20 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v34.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v34.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v35.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v35.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v34.0.0%20Phase%20Transition%20%C2%B7%20Autonomous%20Discovery-111827?style=for-the-badge" alt="Version v34.0.0" />
-  <img src="https://img.shields.io/badge/0--Edit%20Z2%5E3%20Recovery-Qwen%207B%2096.9%25%20%C2%B7%20SmolLM2%200%25%E2%86%9278.1%25-059669?style=for-the-badge" alt="Cross-Family Knowledge Accessibility Triage" />
-  <img src="https://img.shields.io/badge/cortex%20discover-R1%20HOLD%E2%86%92Auto--Refine%E2%86%92R2%20--27.5%25%20MSE%20(p%3D0.0023)-7c3aed?style=for-the-badge" alt="Live 7-Stage Autonomous Scientific Discovery Engine" />
-  <img src="https://img.shields.io/badge/0--Hook%20Auto--Compile-%2B10.7%25%20Eval%20%C2%B7%200.00311b%20KL%20%C2%B7%2012--Step%20SHA--256-0891b2?style=for-the-badge" alt="Zero-Hook Autonomous Weight Compilation" />
-  <img src="https://img.shields.io/badge/4--Arch%20Universality-4%2F4%20PASS%20%C2%B7%20Mamba%20r%3D1.00000-2563eb?style=for-the-badge" alt="4-Architecture Universality PASS" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-93.0%25%20%28v34.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 93.0%" />
+  <img src="https://img.shields.io/badge/version-v35.0.0%20Make%20Two%20Explanations%20Disagree-111827?style=for-the-badge" alt="Version v35.0.0" />
+  <img src="https://img.shields.io/badge/7.61B%20Causal%20Dissociation-L27%20Rel%204.26%C3%97%20Order%20(p%3D0.0003)-2563eb?style=for-the-badge" alt="7.61B Causal Relation vs Order Dissociation" />
+  <img src="https://img.shields.io/badge/Steering%20Hessian-2.18%25%20Energy%E2%86%92--64.4%25%20E(v)%20(29.6%C3%97)-7c3aed?style=for-the-badge" alt="Steering Hessian Flattening" />
+  <img src="https://img.shields.io/badge/0--Edit%20SameEv--QSwap-576%2F576%20(100.0%25)%20%C2%B7%20Sham%3D4.8e--7-059669?style=for-the-badge" alt="Zero-Edit Same-Evidence Q-Swap 100%" />
+  <img src="https://img.shields.io/badge/FP32%20Persist%20Reload-71%2C650%C3%97%20Leak%20Drop%20(2e--7)%20%C2%B7%200.0%20Diff-0891b2?style=for-the-badge" alt="FP32 Persistent Reload Breaks bf16 Wall" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-93.4%25%20%28v35.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 93.4%" />
 </p>
 
 ---
@@ -57,6 +57,36 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v35.0.0` (**MAKE TWO EXPLANATIONS DISAGREE**) — **`7.61B` Disjoint Causal Dissociation (`L27` Relation `4.26×` Order, `p_holm = 0.00030`, `Sham = 4.8e-7`), Steering Hessian Flattening (`2.18%` Energy → `-64.43%` Even Curvature!), `Same-Evidence Q-Swap` (`576/576 = 100.0%`, `0` Edits) & `71,650×` `bf16`-Wall-Breaking `FP32` Disk Save/Reload (`0.0` Diff)**
+
+> **3 New Sealed `v35.0.0` Receipts (`AMD Radeon 8060S`, Full Row-Level Data + `.gitattributes` LF Byte-Hash Lock):** [v35_locked_manifest.json](data/v35_locked_manifest.json) (`SHA-256: 7edbd8f0...`, strictly disjoint topics, template families `A / B / C-D`, and entities across `cal_12 [288]`, `dev_12 [288]`, `final_24 [576]`, `Abstention-16`, `Rational-Updating-16`) · [v35_trackA_disagreement_7b.json](data/v35_trackA_disagreement_7b.json) (`SHA-256: 796ac24c...`, `PARTIAL_PASS`, zero-padding `bs=1`: `ShamMaxDiff = 4.77e-7`, `SameEv-QSwap 100.0% [576/576]`, `L27 Rel +0.920` vs `Order-Only +0.216 [4.26×, p_holm=0.00030]` & `Orth Random +0.257 [3.58×, p_holm=0.00030]`, `L26 Rel +1.023` revealing distributed `L26–L27` circuit, **Steering Hessian Flattening `-64.43%` `|E(v)|` from `2.18%` energy [`29.6×` concentration!]**, `Abstain-16 93.8%`, `RatUpd-16 81.2%`) · [v35_trackB_persist_reload_7b.json](data/v35_trackB_persist_reload_7b.json) (`SHA-256: a2e01ee8...`, `PARTIAL_PASS`, identical `cal+dev` traces, `0` `final_24` leakage, `36` steps, `seed=2026358`: `cortex_bf16_retract` jumps `47,768×` on `bf16` cast [`3e-7 → 0.01433`] dropping `BothConf` to `79.9%`, while **`cortex_fp32_persist`** breaks the IEEE `bf16` `2⁻⁷` wall **`71,650×` to `2e-7` post-reload leak** with **`0.0` weight/margin diff across all 576 rows**, cleanest `KL = 0.00914b`, `+0.00003` Set-B drift, and `+6.3%` `BothConf` [`82.6% → 88.9%`, `p = 0.081`] — transparently publishing `Std Adam 92.0%` at `30%` collision and `Abstain 93.8% → 87.5%`).
+
+- **Track 35A ([`cortex_lab/relational_disagreement.py`](cortex_lab/relational_disagreement.py) · `scripts/run_v35_trackA_disagreement_7b.py`) — Testing Every Single Step (`01 Design → 05 Decide`) of the Independent Technical Review + Steering Hessian Flattening:**
+  - **Zero-Padding Measurement Hygiene (`Sham = 4.77e-7`):** Our sham patch caught a subtle `bs=8` left-padding drift (`3.50` logits) on eager-attention `Qwen2.5-7B-Instruct` when `pad_token == eos_token`; switching strictly to zero-padding `bs=1` collapsed `ShamMaxDiff` **`7.3 million×`** to exact float32 precision (`4.77e-7`).
+  - **Primary Comparators on Locked `final_24` (`576` crossed `2×2×2×3` rows, Both-Orientations Scenario Accuracy):**
+    - **`Same-Evidence Question-Swap` (`0` weight edits, `0` evidence swap):** **`100.0%` (`576/576`!) — `100.0%` Both-All & `100.0%` Both-Conflict**, proving that 100% of `7.61B`'s raw errors (`94.1%` / `88.2%` Both-All / `82.6%` Both-Conflict) are recoverable expression bias!
+    - **`Cost-Matched Ensemble`:** `94.8%` Raw · `89.6%` Both-All · `84.0%` Both-Conflict.
+    - **`Frozen L27 Probe Policy` (`beta=12.0` locked on `dev`):** `93.9%` Raw · `87.8%` Both-All · `79.2%` Both-Conflict — **honest comparator `HOLD`** vs `Same-Evidence Q-Swap` (`p_holm = 1.0`).
+  - **Matched-Energy Causal Patching (`96` Order-Conflict rows across all 24 scenarios, `||Δ||_2 = 48.21`, sealed forecasts `SHA 487ea9cc`, `r = +0.7336`, `causal_localization_pass = True`):**
+    - **`L27` Relation-Swapped Donor (`+0.920`) vs `L27` Order-Only Donor (`+0.216`):** **`4.26×` stronger (`CI95 = [+0.484, +0.935]`, `p_holm = 0.00030`)** — proving late attention genuinely tracks semantic relation, not mention order!
+    - **`L27` Relation-Swapped Donor (`+0.920`) vs `L27` Orthogonal Random (`+0.257`):** **`3.58×` stronger (`CI95 = [+0.488, +0.843]`, `p_holm = 0.00030`)**.
+    - **`L27` (`+0.920`) vs `L26` (`+1.023`) Relation-Swapped:** No `L27 > L26` exclusivity (`p_holm = 1.0`), revealing a **distributed `L26–L27` relational circuit** where single-layer patches nudge margins (`~1` logit) without overturning `~10`-logit base margins (`0–1%` full flips).
+  - **Steering Hessian Flattening (`Azizi et al. 2026` + `v32` Even-Curvature Unification):** Projecting out only **`2.18%`** of sharp steering energy along the top-6 `L27` Steering Hessian singular directions slashed **Even Curvature `|E(v)|` by `-64.43%`** (`0.529 → 0.188` — **`29.6×` curvature concentration!**) and raised Odd/Even SNR from **`0.890 → 1.048`**!
+  - **External Controls:** `Abstention-16` 3-way = **`93.8%`** (`mean_binary_abs_margin = 12.98` when forced binary!) · `Rational-Updating-16` = **`81.2%`**.
+- **Track 35B (`scripts/run_v35_trackB_persist_reload_7b.py`) — Pre- vs. Post-Rounding Leak Audit & Breaking the IEEE `bf16` `2⁻⁷` Wall (`06 Persist`):**
+  - Trained on identical `cal+dev` traces (`384` rows, `0` `final_24`), `36` steps, `lr=6e-5`, `seed=2026358`, `L25/26/27 mlp.down_proj` (Attention frozen):
+    - **`Base 7.61B`:** `88.2%` BothAll · `82.6%` BothConf · `81.2%` AntiSyco · `93.8%` Abstain · `81.2%` RatUpd.
+    - **`Std Adam (bf16)`:** `92.0%` BothAll · `90.3%` BothConf · `0.01226b` KL · **`0.29976` (`30.0%`) Nullspace Collision!** · `-0.1617` Set-B · `84.4%` AntiSyco · `93.8%` Abstain · `81.2%` RatUpd.
+    - **`CORTEX Retract → bf16`:** `88.5%` BothAll · **`79.9%` BothConf (`-2.7%` drop!)** · `0.00919b` KL · **`Pre-Round 0.0000003 → Post-Round 0.0143304` (`47,768×` jump strictly from `bf16` rounding!)** · `100.0%` RatUpd.
+    - **`CORTEX FP32-Delta Persist`:** `89.9%` BothAll (`+1.7%`, `CI95 = [-2.4%, +5.9%]`) · **`88.9%` BothConf (`+6.3%` over Base, `+9.0%` over `bf16`-rounded, `p_raw = 0.081`)** · **cleanest `0.00914b` KL** · **`+0.00003` Set-B drift (exact zero!)** · `81.2%` AntiSyco · `87.5%` Abstain (`-1/16`, published transparently!) · **Full Disk Save & Fresh Reload (`models_forged/v35_persisted_7b_fp32_delta.pt`):** **`0.0` WeightDiff, `0.0` MarginDiff across all 576 rows, `0.0000002` Post-Reload Out/In Leak (`71,650×` cleaner than `bf16` rounding!)**.
+- **Reproducibility & Engineering Hardening:** Added `.gitattributes` pinning `eol=lf` across all byte-hashed JSON/code/SVG assets (fixing Windows CRLF export drift), included full row-level arrays in both `v35` JSON receipts, added top-bar `⚡ Engine ▾` controls + smart auto-routing (`v34.0.1`), and capped PulseFlow logs at `2 MB` append-only with `DEVNULL` engine subprocesses (`v34.0.2`).
+
+<p align="center">
+  <img src="docs/assets/v35_disagreement_and_persist_7b.svg" alt="CORTEX v35.0: 7.61B Make Two Explanations Disagree Causal Audit, Steering Hessian Flattening and FP32 Save/Reload" width="96%" />
+</p>
 
 ---
 

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "34.0.0"
-description = "CORTEX v34.0.0 Phase Transition — Cross-Family Knowledge Accessibility Triage (0 Weight Edits: 84%-91% of decoding failures = Suppressed Expression; Qwen-7B 83.6%->96.9% p=0.00155 AUROC=0.982, SmolLM2-1.7B 0% Adv->78.1% p=0.00035) & Live 7-Stage Autonomous Scientific Discovery Engine (`cortex discover`: Round-1 HOLD -> Auto-Refine -> Round-2 -27.5% Bidir MSE p=0.00235, +10.7% 0-Hook Compile, 12-entry SHA-256 chain)."
+version = "35.0.0"
+description = "CORTEX v35.0.0 — Make Two Explanations Disagree (7.61B): Strictly disjoint 2x2x2x3 factorial manifest (0 template/topic overlap, LF-pinned, full row-level JSON, Sham=4.8e-7): Same-Evidence Q-Swap hits 100.0% (0 edits), L27 Relation-Swapped donor beats Order-Only 4.26x (p_holm=0.00030), Steering Hessian flattening cuts Even Curvature -64.4% from 2.18% energy, and FP32 Persistence shatters the bf16 rounding wall 71,650x (0.01433 -> 0.0000002, bit-exact 0.0 disk save/reload, Set-B +0.00003)."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

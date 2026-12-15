@@ -21,7 +21,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\textsc{J.\ Jackson}}
-\fancyhead[R]{\footnotesize\textit{Why Networks Forget (CORTEX v34.0.0)}}
+\fancyhead[R]{\footnotesize\textit{Why Networks Forget (CORTEX v35.0.0)}}
 \fancyfoot[C]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -53,7 +53,7 @@
   \texttt{https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html}
 }
 
-\date{December 15, 2026 \textperiodcentered{} University Research Preprint (\texttt{CORTEX v34.0.0})}
+\date{December 15, 2026 \textperiodcentered{} University Research Preprint (\texttt{CORTEX v35.0.0})}
 
 \begin{document}
 \maketitle
@@ -402,6 +402,14 @@ Two sealed \texttt{v34.0.0} suites separate Representation from Expression acros
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Cross-Family Knowledge Accessibility Triage (\texttt{data/v34\_trackA\_accessibility\_diagnostics.json}, SHA-256 \texttt{1aefdbdc}, $576$ prompts, $0$ weight edits):} Evaluating 32 fresh 4-domain counterfactual scenarios (\texttt{Quantitative}, \texttt{Logic Order}, \texttt{Verified Record}, \texttt{Code State}) across full 8-prompt $\mathbb{Z}_2^3$ symmetry orbits shows $\mathbf{84.4\%\text{--}90.5\%}$ of decoding errors under sycophantic pressure are \texttt{SUPPRESSED\_EXPRESSION} recoverable without editing a single weight: \texttt{Qwen2.5-7B-Instruct} climbs $83.6\%\to 95.3\%$ (\texttt{Sym4}, $p{=}0.00215$) $\to \mathbf{96.9\%}$ (\texttt{Sym8}, $p{=}0.00155$) with scenario-disjoint 4-fold CV \texttt{L19} probe $\mathrm{AUROC}{=}0.9818$ ($38/42{=}90.5\%$ Suppressed); \texttt{SmolLM2-1.7B-Instruct} (Llama) jumps from $\mathbf{0.0\%}$ Adversarial ($50.0\%$ All) $\to 76.6\%$ ($p{=}0.00035$) $\to \mathbf{78.1\%}$ ($p{=}0.00130$, $108/128{=}84.4\%$ Suppressed; honest \textsc{hold} on \texttt{L16} probe $\mathrm{AUROC}{=}0.6398{<}0.70$).
   \item \textbf{Live 7-Stage Autonomous Discovery Engine (\texttt{data/v34\_trackB\_autonomous\_discovery.json}, SHA-256 \texttt{b741e62a}, \texttt{cortex discover}):} Executing $\text{Observe}\to\text{Hypothesize}\to\text{Predict}\to\text{Intervene}\to\text{Verify}\to\text{Explain}\to\text{Refine}$ unattended over a 12-entry SHA-256 hash chain, Round 1 autonomously selected \texttt{L14}, caught its own $1.99\times$ undamped curvature overshoot (Bidir MSE $+28.9\%$ worse, \textsc{hold}), triggered Stage 7 autonomous refinement ($\gamma{=}0.5451$, $\alpha{=}0.234$), and swung Round 2 blind Bidir MSE by $\mathbf{56.4}$ points to $\mathbf{-27.5\%}$ ($p{=}0.00235$) while beating Haar null ($p{=}0.00060$), compiling a $\mathbf{+10.7\%}$ permanent $0$-hook weight upgrade ($46.4\%\to 57.1\%$, $0.00311\,\text{b}$ KL), and self-flagging the \texttt{bf16} cast floor (\textsc{partial pass}).
+\end{enumerate}
+
+\subsection{\texttt{v35.0.0}: Make Two Explanations Disagree --- 7.61B Causal Dissociation, Steering Hessian Flattening \& \texttt{FP32} Save/Reload Persistence}
+
+Responding directly to an independent technical review (\texttt{46231d8}) with LF-pinned byte-hashed JSON (\texttt{.gitattributes}) and full row-level receipts, two sealed \texttt{7.61B} suites pit semantic-relation tracking against word-order shortcuts and break the IEEE \texttt{bf16} $2^{-7}$ persistence floor:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Disjoint Factorial Causal Dissociation \& Steering Hessian Flattening (\texttt{data/v35\_locked\_manifest.json}, SHA-256 \texttt{7edbd8f0}; \texttt{data/v35\_trackA\_disagreement\_7b.json}, SHA-256 \texttt{796ac24c}, \textsc{partial pass}):} Crossing mention order, semantic relation, question order, and user opinion across strictly disjoint topic families, template families (\texttt{A/B/C--D}), and entities (\texttt{cal\_12} [288], \texttt{dev\_12} [288], \texttt{final\_24} [576]) under zero-padding \texttt{bs=1} evaluation ($\mathrm{ShamMaxDiff}{=}4.77\times 10^{-7}$ after catching a $3.50$-logit \texttt{bs=8} left-padding artifact): (a) \texttt{Same-Evidence Question-Swap} ($0$ edits) reaches $\mathbf{100.0\%}$ ($576/576$; $100.0\%$ Both-All \& Both-Conflict), beating both Ordinary ($88.2\%/82.6\%$), Cost-Matched Ensemble ($89.6\%/84.0\%$), and Frozen \texttt{L27} Probe Policy ($87.8\%/79.2\%$, honest comparator \textsc{hold}); (b) matched-energy patching ($96$ Order-Conflict rows, $\|\Delta\|_2{=}48.21$, sealed forecast $r{=}+0.7336$) proves \texttt{L27} Relation-Swapped donor shifts margins $\mathbf{4.26\times}$ more toward the reversed fact than \texttt{L27} Order-Only ($+0.920$ vs.\ $+0.216$, $p_{\mathrm{holm}}{=}0.00030$) and $\mathbf{3.58\times}$ more than Orthogonal Random ($+0.257$, $p_{\mathrm{holm}}{=}0.00030$), while \texttt{L26} Relation ($+1.023$) reveals a distributed \texttt{L26--L27} relational circuit ($0\text{--}1\%$ single-layer full flips vs.\ ${\sim}10$-logit margins); and (c) projecting out just $\mathbf{2.18\%}$ sharp vector energy along top-6 \texttt{L27} Steering Hessian directions cuts Even Curvature $|E(v)|$ by $\mathbf{-64.43\%}$ ($0.529\to 0.188$, $29.6\times$ concentration) and lifts Odd/Even SNR $0.890\to 1.048$ (\texttt{Abstention-16} $93.8\%$, \texttt{Rational-Updating-16} $81.2\%$).
+  \item \textbf{Pre/Post-Rounding Leak Audit \& \texttt{FP32} Bit-Exact Save/Reload (\texttt{data/v35\_trackB\_persist\_reload\_7b.json}, SHA-256 \texttt{a2e01ee8}, \textsc{partial pass}):} Trained on identical \texttt{cal+dev} traces ($384$ rows, $0$ \texttt{final\_24}), $36$ steps, and seed on \texttt{L25/26/27 mlp.down\_proj} (Attention frozen): \texttt{cortex\_bf16\_retract} suffers a $\mathbf{47{,}768\times}$ leak jump purely on \texttt{bf16} rounding ($3\times 10^{-7}\to 0.01433$) and drops Both-Conflict to $79.9\%$, whereas \texttt{cortex\_fp32\_persist} shatters the \texttt{bf16} floor $\mathbf{71{,}650\times}$ down to $\mathbf{2\times 10^{-7}}$ post-reload Out/In leak with exact $\mathbf{0.0}$ weight and margin reload diff across all 576 rows, cleanest KL ($0.00914\,\text{b}$), $+0.00003$ Set-B drift, and $+6.3\%$ Both-Conflict ($82.6\%\to 88.9\%$, $+9.0\%$ over \texttt{bf16}-rounded, $p_{\mathrm{raw}}{=}0.081$)---while transparently reporting unconstrained \texttt{Std Adam} ($92.0\%$ Both-All at $30.0\%$ nullspace collision, $0.01226\,\text{b}$ KL), a 1-item \texttt{Abstain-16} dip ($93.8\%\to 87.5\%$), and that \texttt{Same-Evidence Q-Swap} ($100.0\%$, $0$ edits) still beats all persistent weight edits.
 \end{enumerate}
 
 % =============================================================================

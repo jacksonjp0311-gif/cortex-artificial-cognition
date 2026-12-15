@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v34.0.0"
+            prog.get("current_version") == "v35.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Internal Engineering Milestone Rubric synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1410,7 +1410,67 @@ def main() -> int:
     else:
         check(False, "Missing data/v34_trackB_autonomous_discovery.json")
 
-    # Validate XML well-formedness on all v16.4-v34.0 vector SVGs
+    # 69. v35.0.0 Track 35A: Make Two Explanations Disagree (Locked Manifest + 7.61B Causal Dissociation + Hessian)
+    v35m_p = DATA_DIR / "v35_locked_manifest.json"
+    v35a_p = DATA_DIR / "v35_trackA_disagreement_7b.json"
+    if v35m_p.exists() and v35a_p.exists():
+        v35m = json.loads(v35m_p.read_text(encoding="utf-8"))
+        v35a = json.loads(v35a_p.read_text(encoding="utf-8"))
+        m_sha = v35m.get("manifest_sha256", "")
+        m_calc = canonical_sha256({k: v for k, v in v35m.items() if k != "manifest_sha256"})
+        a_sha = v35a.get("sha256", "")
+        a_calc = canonical_sha256({k: v for k, v in v35a.items() if k != "sha256"})
+        cp = v35a["causal_patching_audit"]
+        hf = v35a["steering_hessian_flattening_audit"]
+        fp = v35a["final_panel_raw_summary"]
+        rel_ord = cp["contrasts"]["l27_rel_vs_l27_order_only_shift"]
+        rel_rnd = cp["contrasts"]["l27_rel_vs_l27_random_shift"]
+        check(
+            m_sha == m_calc
+            and a_sha == a_calc
+            and v35m["disjointness_audit"]["strictly_disjoint_verified"] is True
+            and v35a.get("manifest_sha256") == m_sha
+            and cp["sham_max_abs_delta"] < 1e-4
+            and fp["same_evidence_qswap_acc"] == 1.0
+            and cp["causal_localization_pass"] is True
+            and rel_ord["p_holm"] < 0.001
+            and rel_rnd["p_holm"] < 0.001
+            and hf["even_curvature_reduction_pct"] > 50.0
+            and v35a.get("full_row_data_included") is True
+            and len(v35a.get("final_rows", [])) == 576
+            and len(v35a.get("patch_rows", [])) == 96,
+            f"v35.0 Track 35A 7.61B Causal Dissociation & Hessian verified (Sham={cp['sham_max_abs_delta']:.1e}, QSwap={fp['same_evidence_qswap_acc']*100:.1f}%, L27 Rel={rel_ord['mean_a']:+.3f} vs Ord={rel_ord['mean_b']:+.3f} p_h={rel_ord['p_holm']}, Hessian -{hf['even_curvature_reduction_pct']:.1f}% E(v), 576+96 rows, SHA={a_sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v35_locked_manifest.json or data/v35_trackA_disagreement_7b.json")
+
+    # 70. v35.0.0 Track 35B: 7.61B Persistent Edit, Pre/Post-Rounding Leak Wall & Bit-Exact Save/Reload
+    v35b_p = DATA_DIR / "v35_trackB_persist_reload_7b.json"
+    if v35b_p.exists():
+        v35b = json.loads(v35b_p.read_text(encoding="utf-8"))
+        sha = v35b.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v35b.items() if k != "sha256"})
+        bf = v35b["arms"]["cortex_bf16_retract"]
+        f32 = v35b["arms"]["cortex_fp32_persist"]
+        sr = f32["save_reload_audit"]
+        check(
+            sha == calc
+            and v35b.get("zero_final_panel_training_leakage") is True
+            and v35b.get("identical_traces_budget_seed_verified") is True
+            and v35b.get("bf16_quantization_wall_broken_verified") is True
+            and v35b.get("full_row_data_included") is True
+            and len(v35b.get("final_rows_all_arms", [])) == 576
+            and sr["bit_exact_reload_verified"] is True
+            and sr["max_weight_reload_diff"] == 0.0
+            and sr["max_eval_margin_reload_diff"] == 0.0
+            and sr["post_reload_max_out_leak"] < 1e-5
+            and bf["training_and_leak_audit"]["post_rounding_stored_max_out_leak"] > 0.01,
+            f"v35.0 Track 35B 7.61B Persist & Reload verified (bf16 Leak={bf['training_and_leak_audit']['post_rounding_stored_max_out_leak']:.5f} -> FP32 Reload={sr['post_reload_max_out_leak']:.1e}, Diff=0.0, BothConf={f32['both_orientations_conflict_mean']*100:.1f}%, 576 rows, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v35_trackB_persist_reload_7b.json")
+
+    # Validate XML well-formedness on all v16.4-v35.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -1440,6 +1500,7 @@ def main() -> int:
         "docs/assets/v32_crossarch_and_second_order.svg",
         "docs/assets/v33_selfforge7b_and_headsparse.svg",
         "docs/assets/v34_accessibility_and_autonomous_discovery.svg",
+        "docs/assets/v35_disagreement_and_persist_7b.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1452,7 +1513,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v34.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v35.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

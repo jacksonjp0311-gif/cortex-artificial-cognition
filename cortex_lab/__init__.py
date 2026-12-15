@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v34.0.0 — Phase Transition: Knowledge Accessibility Triage & Autonomous 7-Stage Discovery Edition):
+Foundational glass-box engines powering CORTEX Studio (v35.0.0 — Make Two Explanations Disagree, Steering Hessian & FP32 Persist Edition):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -17,6 +17,7 @@ Foundational glass-box engines powering CORTEX Studio (v34.0.0 — Phase Transit
   - `cortex_lab.predictor`          : Matrix-Free Second-Order Curvature Predictor (`J_v + 0.5*H_vv` & Saturation Damping `gamma`)
   - `cortex_lab.accessibility`      : Cross-Family Knowledge Accessibility Triager (`Representation` vs `Computation` vs `Expression`, `Z_2^3` Orbit Recovery)
   - `cortex_lab.discover`           : Live 7-Stage Autonomous Scientific Discovery Engine (`Observe -> Hypothesize -> Predict -> Intervene -> Verify -> Explain -> Refine`)
+  - `cortex_lab.relational_disagreement` : Disjoint $2^4$ Factorial Protocol, Paired Bootstrap 95% CIs, Abstention & Rational-Updating Controls
   - `cortex_lab.circuits`           : Frontier 1 — Multi-Layer Top-K Transcoder DAGs (82.8%) & 28-Head Causal Compilation
   - `cortex_lab.scale35b`           : Frontier 2 — Pure-Python GGUF v3 Control Vectors, 27B–35B Text & Multimodal Vision Server
   - `cortex_lab.consolidation`      : Frontier 3 — Real-LLM 36-Skill Spectral Sleep (100% PASS), A-GEM Witness & Split-Anchor Gate
@@ -27,7 +28,7 @@ Foundational glass-box engines powering CORTEX Studio (v34.0.0 — Phase Transit
 
 import importlib
 
-__version__ = "34.0.0"
+__version__ = "35.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
@@ -42,6 +43,7 @@ _LAZY_SUBMODULES = {
     "discover",
     "predictor",
     "pretrain_telemetry",
+    "relational_disagreement",
     "scale35b",
     "selfforge",
     "shift_audit",
@@ -78,6 +80,7 @@ __all__ = [
     "discover",
     "predictor",
     "pretrain_telemetry",
+    "relational_disagreement",
     "selfforge",
     "shift_audit",
     "ssm",

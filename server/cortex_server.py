@@ -1561,8 +1561,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "34.0.0",
-                    "edition": "v34.0 Phase Transition — Knowledge Accessibility Triage (0-Edit Z_2^3 Recovery: 84%-91% Suppressed Expression) & Live 7-Stage Autonomous Scientific Discovery Engine (Round-1 HOLD -> Auto-Refine -> Round-2 -27.5% MSE p=0.00235 & +10.7% 0-Hook Compile)",
+                    "version": "35.0.0",
+                    "edition": "v35.0 Make Two Explanations Disagree (7.61B): Same-Ev QSwap 100%, L27 Rel 4.26x Order (p=0.0003, Sham=5e-7), Steering Hessian -64.4% E(v), & FP32 Persist 71,650x Leak Drop (2e-7, Bit-Exact Reload)",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1784,6 +1784,9 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v33/trackB": DATA_DIR / "v33_trackB_head_sparse_attention.json",
             "/api/v34/trackA": DATA_DIR / "v34_trackA_accessibility_diagnostics.json",
             "/api/v34/trackB": DATA_DIR / "v34_trackB_autonomous_discovery.json",
+            "/api/v35/manifest": DATA_DIR / "v35_locked_manifest.json",
+            "/api/v35/trackA": DATA_DIR / "v35_trackA_disagreement_7b.json",
+            "/api/v35/trackB": DATA_DIR / "v35_trackB_persist_reload_7b.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1803,7 +1806,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "34.0.0",
+                        "version": "35.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1886,6 +1889,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v33_trackB": _load_opt("v33_trackB_head_sparse_attention.json"),
                     "v34_trackA": _load_opt("v34_trackA_accessibility_diagnostics.json"),
                     "v34_trackB": _load_opt("v34_trackB_autonomous_discovery.json"),
+                    "v35_trackA": _load_opt("v35_trackA_disagreement_7b.json"),
+                    "v35_trackB": _load_opt("v35_trackB_persist_reload_7b.json"),
                     "minted_cvecs": cvecs,
                 }
             )
