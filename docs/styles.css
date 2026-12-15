@@ -52,13 +52,13 @@ a:hover { color: var(--blue-deep); text-decoration: underline; text-underline-of
 }
 
 .topbar-inner {
-  max-width: 1120px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 13px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
 .brand-mark {
@@ -92,15 +92,16 @@ a:hover { color: var(--blue-deep); text-decoration: underline; text-underline-of
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-wrap: wrap;
 }
 .nav-link {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink-soft);
-  padding: 7px 13px;
+  padding: 6px 10px;
   border-radius: 999px;
+  white-space: nowrap;
   transition: background 0.16s ease, color 0.16s ease;
 }
 .nav-link:hover { background: var(--bg-soft); color: var(--blue); text-decoration: none; }
@@ -109,13 +110,14 @@ a:hover { color: var(--blue-deep); text-decoration: underline; text-underline-of
 .btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 13.5px;
+  gap: 6px;
+  font-size: 13px;
   font-weight: 600;
   color: #ffffff !important;
   background: linear-gradient(180deg, var(--blue-bright), var(--blue));
-  padding: 8px 16px;
+  padding: 7px 14px;
   border-radius: 999px;
+  white-space: nowrap;
   border: 1px solid rgba(15, 41, 92, 0.12);
   box-shadow: 0 6px 16px -6px rgba(29, 78, 216, 0.55);
   transition: transform 0.15s ease, box-shadow 0.15s ease;

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>48-Shard MXFP4/FP8 Audit: 0xSero DeepSeek-V4.1-Flash-1214-Obliterated | CORTEX</title>
+  <meta name="description" content="Zero-475-GB HTTP byte-range cryptographic and SVD audit of 0xSero/DeepSeek-V4.1-Flash-1214-Obliterated vs. upstream deepseek-ai/DeepSeek-V4.1-Flash-1214: 35/37 non-weight files bit-identical, 100% locked UE8M0 scales, exact BF16 3-pass rank schedule (1->2->3->2), Shard 43 1-row CoT-exit Lexotomy verified, and the Precision Quantization Tax Law (0.39% BF16 -> 40.55% FP8 -> 65.92% MXFP4 orthogonal noise)." />
+  <meta property="og:title" content="CORTEX 48-Shard MXFP4/FP8 Audit: 0xSero DeepSeek-V4.1-Flash-1214-Obliterated" />
+  <meta property="og:description" content="Complete 48-shard X-Ray from one CPU laptop in 3m 18s: zero wrapper tricks, 100% locked UE8M0 scales, exact 3-pass BF16 ranks &amp; 1-row Lexotomy verified, plus the irreducible FP8/MXFP4 lattice floor and a 1.89 MiB lossless FP32 residual projector fix." />
+  <meta property="og:image" content="assets/cortex-hero.png" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">MXFP4</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="why-networks-forget.html">Paper I</a>
+        <a class="nav-link" href="what-models-know-vs-say.html">Paper II</a>
+        <a class="nav-link" href="deepseek-v41-official-xray.html">DS-V4.1 Official</a>
+        <a class="nav-link" href="blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
+        <a class="nav-link active" href="0xsero-deepseek-v41-review.html">0xSero Audit</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="btn-primary no-print" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/0xsero_dsv41_obliterated/cortex_0xsero_48shard_complete_audit.json" target="_blank" rel="noopener">Receipt &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Audit Contents</div>
+      <a href="#abstract">Executive Verdict</a>
+      <a href="#provenance">1. 48-Shard &amp; Organ Provenance</a>
+      <a href="#precision-law">2. Precision Tax: BF16 vs FP8 vs MXFP4</a>
+      <a href="#floor">3. Irreducible Lattice Noise Floor</a>
+      <a href="#lexotomy">4. Shard 43 &amp; 1-Row CoT Lexotomy</a>
+      <a href="#three-way">5. 3-Way DeepSeek-V4.1 Comparison</a>
+      <a href="#fix">6. Constructive Fix: 1.89 MiB Projector</a>
+      <a href="#repro">7. Scope, Reproducibility &amp; Attribution</a>
+    </aside>
+
+    <article class="paper-doc">
+      <div class="doc-eyebrow">
+        <span>CORTEX Complete 48-Shard MXFP4/FP8/BF16 Audit</span>
+        <span>&middot;</span>
+        <span>December 15, 2026</span>
+        <span>&middot;</span>
+        <span>Receipt <code>80339711</code></span>
+      </div>
+
+      <h1>Complete 48-Shard Multi-Precision X-Ray of <code>0xSero/DeepSeek-V4.1-Flash-1214-Obliterated</code>: Verified 3-Pass Ranks, Locked Scales, 1-Row Lexotomy &amp; the <code>BF16 &rarr; FP8 &rarr; MXFP4</code> Lattice Floor</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 8px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #1d4ed8;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Audited Release: <a href="https://huggingface.co/0xSero/DeepSeek-V4.1-Flash-1214-Obliterated" target="_blank" rel="noopener">0xSero/DeepSeek-V4.1-Flash-1214-Obliterated</a> (by <a href="https://huggingface.co/0xSero" target="_blank" rel="noopener">0xSero</a>, using Elder Plinius&rsquo;s <code>OBLITERATUS</code> / Lysios Research, MIT) &middot; Upstream: <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">deepseek-ai/DeepSeek-V4.1-Flash-1214</a></span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;From one CPU laptop in 3 minutes and 18 seconds&mdash;without downloading a 475.25 GiB model&mdash;we verified 0xSero&rsquo;s exact 3-pass rank schedule (<code>r = 1 &rarr; 2 &rarr; 3 &rarr; 2</code>), 100% locked <code>UE8M0</code> scales, and 1-row <code>&lt;/think&gt;</code> Lexotomy bit-for-bit. And comparing the exact same edit across <code>BF16</code>, <code>FP8</code>, and <code>MXFP4</code> exposed a universal hardware law: even with locked scales, 1-mantissa-bit <code>MXFP4</code> turns <code>65.9%</code> of every routed expert&rsquo;s weight change into isotropic 4-bit rounding noise.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Executive Verdict &mdash; Complete 48-Shard Multi-Precision X-Ray (3m 18s on One Laptop, Zero Full Download)</div>
+        <p>Using our open-source <strong><code>cortex xray</code></strong> HTTP byte-range engine (<a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/frontier_xray.py" target="_blank" rel="noopener"><code>cortex_lab/frontier_xray.py</code></a>, upgraded with a native packed <code>I8 E2M1 + UE8M0 [1&times;32]</code> <code>MXFP4</code> decoder), we independently audited <a href="https://huggingface.co/0xSero/DeepSeek-V4.1-Flash-1214-Obliterated" target="_blank" rel="noopener"><code>0xSero/DeepSeek-V4.1-Flash-1214-Obliterated</code></a> against pristine upstream <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener"><code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code></a>. Five deterministic findings emerge:</p>
+        <ol>
+          <li><strong>Zero Wrapper Tricks &amp; Intact Protected Subsystems:</strong> <strong><code>35 / 37</code></strong> shared non-weight files are <strong><code>100.0%</code> bit-identical</strong> to upstream (only <code>.gitattributes</code> and <code>README.md</code> changed; <code>chat_template.jinja</code>, <code>config.json</code>, <code>tokenizer.json</code>, <code>encoding.py</code>, and <code>model.safetensors.index.json</code> are untouched). Across all 48 shards, <strong><code>9 / 48</code> shards (<code>211.70 GiB</code>)</strong>&mdash;including embeddings, <code>L0&ndash;L1</code>, Vision, <strong>both <code>183.11 GiB</code> Engram shards (<code>47 &amp; 48</code>)</strong>, and <code>DSpark</code> MTP&mdash;are <strong><code>100.0%</code> bit-identical</strong>. Inside changed shard 17 (<code>L14</code>), <code>10 / 11</code> non-target organs stayed bit-identical, while our scan caught one subtle inclusion: <code>layers.14.attn.compressor.wkv.weight</code> was edited (<code>2.89%</code> Rel-L2).</li>
+          <li><strong>Published 3-Pass Depth Rank Schedule Confirmed Bit-Exact in Native <code>BF16</code>:</strong> Auditing pure <code>BF16</code> MoE router gates (<code>ffn.gate.weight [384, 5120]</code>) across six depth anchors confirms 0xSero&rsquo;s exact published rank ladder with <strong><code>99.52%&ndash;99.86%</code></strong> spectral purity: <code>L03 &rarr; r=1</code> (<code>k95=1</code>), <code>L10 &rarr; r=2</code> (<code>k95=2</code>), <code>L14 &amp; L22 &rarr; r=3</code> (<code>k95=3</code>), <code>L38 &amp; L39 &rarr; r=2</code> (<code>k95=2</code>), and <code>Shard 43 head.weight[1000:1256] &rarr; r=2</code> (<code>99.66%</code>, <code>k95=2</code>).</li>
+          <li><strong><code>100.0%</code> Locked <code>UE8M0</code> Scales Confirmed &mdash; Yet the Precision Quantization Tax Law Still Dominates <code>FP8</code> &amp; <code>MXFP4</code>:</strong> Every single audited <code>FP8</code> and <code>MXFP4</code> tensor kept <strong><code>100.0%</code> of its <code>UE8M0</code> exponent scales bit-identical</strong> (<code>0</code> grown scales vs. Blackfrost&rsquo;s <code>0.03%&ndash;1.78%</code>), reducing FP8 code flips from <code>44.0%</code> to <code>30.61%</code> (and <code>10.85%</code> nibbles on MXFP4). Yet across the exact same edit, orthogonal quantization noise jumps <strong><code>103.6&times;</code></strong> from <code>BF16</code> (<strong><code>0.39%</code></strong> median) to <code>FP8 wo_b</code> (<strong><code>40.55%</code></strong> median, <code>k95 = 1,447&ndash;2,278</code>), and <strong><code>168.4&times;</code></strong> on 1-mantissa-bit <code>MXFP4 experts.0.w2</code> (<strong><code>65.92%</code></strong> median, <code>k95 = 490&ndash;1,024</code>)&mdash;meaning <strong>two-thirds of every routed <code>MXFP4</code> expert&rsquo;s weight change is isotropic 4-bit rounding noise</strong>.</li>
+          <li><strong>Matched Head-to-Head Proof of an Irreducible Lattice Floor:</strong> Comparing matched <code>L14</code>, <code>L22</code>, and <code>L39 attn.wo_b</code> tensors head-to-head against <a href="blackfrost-deepseek-v41-review.html">Blackfrost&rsquo;s naive FP8 edit</a> proves that <em>both</em> naive FP8 and locked-scale Grid-Aware FP8 hit the <strong>exact same absolute FP8 noise floor</strong> (<code>||E<sub>orth</sub>||<sub>F</sub> = 2.73&ndash;2.90</code> vs. <code>2.66&ndash;2.96</code>, i.e., <code>1.85%&ndash;2.04%</code> of <code>||W||<sub>F</sub></code>). Confirming this Signal-to-Quantization-Noise law, when 0xSero&rsquo;s edit amplitude surged to <code>9.83%</code> on <code>L39 shared_experts.w2</code>, orthogonal share plunged from <code>40.6%</code> to <strong><code>4.81%</code></strong> and <code>k95</code> snapped straight back to <strong><code>2</code></strong>.</li>
+          <li><strong>Shard 43 1-Row CoT-Exit Lexotomy Reconstructed Byte-for-Byte &amp; <code>1.89 MiB</code> Lossless Alternative:</strong> On <code>head.weight</code>, control rows <code>EOS</code> (<code>1</code>) and <code>&lt;think&gt;</code> (<code>128821</code>) are <code>100.0%</code> bit-identical to upstream, while <code>&lt;/think&gt;</code> (<code>128822</code>) was restored to stock (<code>norm 4.19747</code>, cosine <code>0.999999</code>) and scaled exactly <code>1.04998&times;</code> to <code>4.40725</code> (matching <code>cot_scale = 1.05</code>). Serving the entire <code>L2&ndash;L39 + head</code> orthogonal projection as an exact runtime FP32 residual-stream projector <code>h &rarr; h &minus; U(U<sup>&top;</sup>h)</code> takes just <strong><code>1.89 MiB</code></strong> (<strong><code>142,450&times;</code> smaller</strong> than rewriting <code>263.55 GiB</code> across 39 shards) with <strong><code>0.00%</code> FP8/MXFP4 quantization noise</strong>.</li>
+        </ol>
+      </section>
+
+      <h2 id="provenance">1. Complete 48-Shard, Non-Weight &amp; Untouched-Organ Provenance</h2>
+      <p>Before streaming any matrix slices, <code>scripts/audit_0xsero_deepseek_v41_cortex.py</code> diffed all <code>48</code> Git-LFS shard SHA-256 hashes, all <code>37</code> shared non-weight files, and <code>11</code> non-target organs residing <em>inside</em> changed shard 17 (<code>L14</code>):</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Checkpoint Surface</th>
+              <th>Coverage</th>
+              <th>Size</th>
+              <th>Verified Cryptographic Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Untouched Shards (<code>01&ndash;04</code>, <code>44&ndash;48</code>: Emb, L0&ndash;L1, Vision, Engram, MTP)</td><td><code>9 / 48</code> shards</td><td><code>211.70 GiB</code></td><td><strong><code>100% BIT-IDENTICAL</code> (Git-LFS SHA-256)</strong></td></tr>
+            <tr><td><code>183.11 GiB</code> Engram Conditional Memory Tables (<code>L1</code> shard 47, <code>L14</code> shard 48)</td><td><code>2 / 2</code> shards</td><td><code>183.11 GiB</code></td><td><strong><code>100% BIT-IDENTICAL</code> (Zero Engram modification)</strong></td></tr>
+            <tr><td>Runtime / Wrapper / Template / Tokenizer Files (<code>chat_template.jinja</code>, <code>config.json</code>, <code>tokenizer*</code>, <code>encoding.py</code>, <code>index.json</code>)</td><td><code>35 / 37</code> files</td><td><code>~12 MB</code></td><td><strong><code>35 / 37 BIT-IDENTICAL</code></strong> (only <code>.gitattributes</code> &amp; <code>README.md</code> edited)</td></tr>
+            <tr><td>Modified Weight Shards (<code>05&ndash;43</code>: <code>L2&ndash;L39</code> + <code>head.weight</code>)</td><td><code>39 / 48</code> shards</td><td><code>263.55 GiB</code></td><td><strong><code>39 / 39</code> exact same byte size · <code>0</code> header schema diffs</strong></td></tr>
+            <tr><td>Non-Target Organs <em>Inside</em> Changed Shard 17 (<code>L14</code>: Norms, Sinks, MoE biases, mHC, Indexer, Vision blocks)</td><td><code>10 / 11</code> probed</td><td>Streamed</td><td><strong><code>10 / 11 BIT-IDENTICAL</code></strong> (<code>Rel-L2 = 0.000000</code>)</td></tr>
+            <tr class="row-highlight"><td><strong>Unexpected Scope Catch Inside Shard 17: <code>layers.14.attn.compressor.wkv.weight</code></strong></td><td><code>1 / 11</code> probed</td><td>Streamed</td><td><strong><code>EDITED (Rel-L2 = 2.89%)</code></strong> &mdash; <code>full_pliny</code> scope reaches latent KV compressor</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="precision-law">2. The Precision Quantization Tax Law (<code>BF16 &rarr; FP8 &rarr; MXFP4</code>)</h2>
+      <div class="figure-box">
+        <img src="assets/0xsero_dsv41_mxfp4_xray.svg" alt="CORTEX 48-Shard MXFP4/FP8/BF16 X-Ray of 0xSero DeepSeek-V4.1-Flash-1214-Obliterated" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 1.</strong> Left (A): Orthogonal quantization energy outside the exact claimed rank <code>r</code> across six depth anchors (<code>L03, L10, L14, L22, L38, L39</code>) for the exact same 3-pass edit across three native precisions: <code>BF16</code> MoE gate (<code>0.39%</code> median, emerald), <code>FP8</code> <code>attn.wo_b</code> (<code>40.55%</code> median, blue), and <code>MXFP4</code> <code>experts.0.w2</code> (<code>65.92%</code> median, crimson). Center (B): Absolute orthogonal lattice noise floor as <code>% of ||W||<sub>F</sub></code>, demonstrating that Blackfrost (naive FP8) and 0xSero (locked-scale FP8) hit the exact same <code>1.85%&ndash;2.04%</code> FP8 floor while 1-mantissa-bit MXFP4 rises to <code>2.72%&ndash;4.76%</code>, alongside verified BF16 3-pass ranks and Shard 43 Lexotomy. Right (C): 3-way forensic comparison across all three 48-shard DeepSeek-V4.1-Flash audits plus the <code>1.89 MiB</code> lossless FP32 residual projector fix.</div>
+      </div>
+
+      <p>DeepSeek-V4.1-Flash stores three distinct native floating-point precisions inside every decoder layer: <strong><code>BF16</code></strong> (7 mantissa bits) for MoE router gates, <strong><code>FP8 E4M3FN + UE8M0 [32&times;32]</code></strong> (3 mantissa bits) for attention <code>wo_b</code> and shared expert <code>w2</code>, and packed <strong><code>MXFP4 I8 E2M1 + UE8M0 [1&times;32]</code></strong> (only <strong>1 mantissa bit</strong>, discrete levels <code>&plusmn;{0, 0.5, 1, 1.5, 2, 3, 4, 6}</code>) for all <code>384</code> routed MoE experts. Because 0xSero applied the exact same 3-pass refusal projection across all three precisions on every layer <code>L2&ndash;L39</code>, this checkpoint acts as a natural controlled experiment on low-bit weight editing:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Layer &amp; Band</th>
+              <th>Claimed <code>r</code></th>
+              <th><code>BF16</code> Gate Top-<code>r</code> / Orth / <code>k95</code></th>
+              <th><code>FP8 wo_b</code> Flips / Scales ID / Orth / <code>k95</code></th>
+              <th><code>FP8 sh_w2</code> Rel-L2 / Orth</th>
+              <th><code>MXFP4 exp0</code> Flips / Scales ID / Orth / <code>k95</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>L03</code> (Pass 1)</td><td><code>r = 1</code></td><td><code>99.56%</code> / <strong><code>0.44%</code></strong> / <code>k95 = 1</code></td><td><code>23.56%</code> / <code>TRUE</code> / <strong><code>40.61%</code></strong> / <code>1,447</code></td><td><code>2.22%</code> / <code>42.09%</code></td><td><code>8.64%</code> / <code>TRUE</code> / <strong><code>65.64%</code></strong> / <code>490</code></td></tr>
+            <tr><td><code>L10</code> (Pass 2)</td><td><code>r = 2</code></td><td><code>99.52%</code> / <strong><code>0.48%</code></strong> / <code>k95 = 2</code></td><td><code>29.90%</code> / <code>TRUE</code> / <strong><code>40.57%</code></strong> / <code>2,016</code></td><td><code>3.02%</code> / <code>37.53%</code></td><td><code>10.84%</code> / <code>TRUE</code> / <strong><code>67.45%</code></strong> / <code>793</code></td></tr>
+            <tr><td><code>L14</code> (Pass 3)</td><td><code>r = 3</code></td><td><code>99.66%</code> / <strong><code>0.34%</code></strong> / <code>k95 = 3</code></td><td><code>33.73%</code> / <code>TRUE</code> / <strong><code>37.93%</code></strong> / <code>2,220</code></td><td><code>3.49%</code> / <code>33.66%</code></td><td><code>12.33%</code> / <code>TRUE</code> / <strong><code>66.08%</code></strong> / <code>875</code></td></tr>
+            <tr><td><code>L22</code> (Pass 3)</td><td><code>r = 3</code></td><td><code>99.76%</code> / <strong><code>0.24%</code></strong> / <code>k95 = 3</code></td><td><code>32.59%</code> / <code>TRUE</code> / <strong><code>40.53%</code></strong> / <code>2,278</code></td><td><code>3.29%</code> / <code>36.79%</code></td><td><code>12.95%</code> / <code>TRUE</code> / <strong><code>67.07%</code></strong> / <code>1,024</code></td></tr>
+            <tr><td><code>L38</code> (DSpark r=2)</td><td><code>r = 2</code></td><td><code>99.52%</code> / <strong><code>0.48%</code></strong> / <code>k95 = 2</code></td><td><code>28.32%</code> / <code>TRUE</code> / <strong><code>43.51%</code></strong> / <code>2,023</code></td><td><code>2.91%</code> / <code>39.17%</code></td><td><code>10.83%</code> / <code>TRUE</code> / <strong><code>65.76%</code></strong> / <code>873</code></td></tr>
+            <tr class="row-highlight"><td><strong><code>L39</code> (Readout r=2)</strong></td><td><strong><code>r = 2</code></strong></td><td><code>99.86%</code> / <strong><code>0.14%</code></strong> / <code>k95 = 2</code></td><td><code>31.32%</code> / <code>TRUE</code> / <strong><code>33.98%</code></strong> / <code>1,880</code></td><td><strong><code>9.83%</code> / <code>4.81%</code> (<code>k95=2</code>!)</strong></td><td><code>10.87%</code> / <code>TRUE</code> / <strong><code>64.53%</code></strong> / <code>821</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="floor">3. Why Grid-Aware Locked Scales Still Hit an Irreducible Lattice Floor</h2>
+      <p>0xSero&rsquo;s <code>G-QUANT</code> Grid-Aware Native Quantization genuinely accomplished what it claimed: <strong><code>100.0%</code> of <code>UE8M0</code> scales remained bit-identical</strong> across every single FP8 and MXFP4 tensor we streamed (zero scale drift, zero outliers <code>&gt; 5%</code>, and significantly fewer FP8 code flips than Blackfrost&rsquo;s naive requantization). So why is 0xSero&rsquo;s <em>percentage</em> orthogonal share higher than Blackfrost&rsquo;s (<code>40.55%</code> vs. <code>11.25%</code> on <code>wo_b</code>)? Computing the <strong>absolute orthogonal Frobenius norm</strong> <code>||E<sub>orth</sub>||<sub>F</sub></code> resolves the paradox completely:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Matched <code>attn.wo_b</code> Layer</th>
+              <th>Blackfrost Naive FP8 (<code>&alpha;=4.0</code>) Rel-L2 / Orth % / <code>||E<sub>orth</sub>||<sub>F</sub></code></th>
+              <th>0xSero Locked-Scale FP8 Rel-L2 / Orth % / <code>||E<sub>orth</sub>||<sub>F</sub></code></th>
+              <th>Absolute Floor Ratio (0xSero / Blackfrost)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>layers.14.attn.wo_b</code></td><td><code>6.75%</code> / <code>9.10%</code> / <strong><code>2.963</code> (<code>2.04% ||W||</code>)</strong></td><td><code>3.24%</code> / <code>37.93%</code> / <strong><code>2.902</code> (<code>1.99% ||W||</code>)</strong></td><td><strong><code>0.979&times;</code> (Nearly identical!)</strong></td></tr>
+            <tr><td><code>layers.22.attn.wo_b</code></td><td><code>5.27%</code> / <code>12.95%</code> / <strong><code>2.664</code> (<code>1.90% ||W||</code>)</strong></td><td><code>3.07%</code> / <code>40.53%</code> / <strong><code>2.743</code> (<code>1.95% ||W||</code>)</strong></td><td><strong><code>1.030&times;</code> (Nearly identical!)</strong></td></tr>
+            <tr><td><code>layers.39.attn.wo_b</code></td><td><code>6.03%</code> / <code>10.83%</code> / <strong><code>2.927</code> (<code>1.99% ||W||</code>)</strong></td><td><code>3.18%</code> / <code>33.98%</code> / <strong><code>2.731</code> (<code>1.85% ||W||</code>)</strong></td><td><strong><code>0.933&times;</code> (Nearly identical!)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>The Information-Theoretic Takeaway:</strong> Every discrete floating-point lattice with <code>m</code> mantissa bits imposes an irreducible orthogonal rounding floor <code>&epsilon;<sub>orth</sub> &approx; &radic;f<sub>flip</sub> &middot; (2<sup>&minus;m</sup> / &radic;12) &middot; ||W||<sub>F</sub></code> whenever a continuous low-rank edit is snapped back in-place:</p>
+      <ul>
+        <li><strong><code>BF16</code> (<code>m = 7</code> mantissa bits):</strong> Irreducible floor is <strong><code>0.158%&ndash;0.165%</code> of <code>||W||<sub>F</sub></code></strong> across all 6 layers (flat to 3 significant digits!). Signal towers over noise; rank-1/2/3 edits stay <code>99.5%&ndash;99.9%</code> pure.</li>
+        <li><strong><code>FP8 E4M3</code> (<code>m = 3</code> mantissa bits):</strong> Irreducible floor jumps <code>~11&times;</code> to <strong><code>1.85%&ndash;2.04%</code> of <code>||W||<sub>F</sub></code></strong>&mdash;virtually identical for <em>both</em> Blackfrost and 0xSero! Because 0xSero applies a gentler edit (<code>~3.0%</code> Rel-L2 vs. Blackfrost&rsquo;s <code>~5.8%</code>), that same floor accounts for <code>~40.6%</code> of edit energy instead of <code>~11.3%</code>. The smoking-gun proof sits right inside 0xSero&rsquo;s own checkpoint: on <code>L39 shared_experts.w2</code>, where the edit amplitude surged to <strong><code>9.83%</code> Rel-L2</strong>, the Signal-to-Quantization-Noise ratio soared and FP8 orthogonal energy plunged straight down to <strong><code>4.81%</code></strong> with <strong><code>k95 = 2</code></strong>.</li>
+        <li><strong><code>MXFP4 E2M1</code> (<code>m = 1</code> mantissa bit):</strong> Irreducible floor surges to <strong><code>2.72%&ndash;4.76%</code> of <code>||W||<sub>F</sub></code></strong> (scaling cleanly with nibble flip rate: <code>8.6% &rarr; 2.72%</code> at <code>L03 r=1</code>; <code>10.9% &rarr; 3.88%</code> at <code>L39 r=2</code>; <code>12.3% &rarr; 4.76%</code> at <code>L14 r=3</code>). Even though <code>87%&ndash;91%</code> of nibbles never move, every nibble that crosses a midpoint leaps by a massive <code>50%</code> coarse step&mdash;making <strong><code>64.5%&ndash;67.5%</code> (median <code>65.92%</code>)</strong> of every routed expert&rsquo;s weight change pure high-rank 4-bit rounding noise.</li>
+      </ul>
+
+      <h2 id="lexotomy">4. Forensic Reconstruction of Shard 43 (<code>head.weight</code> &amp; 1-Row CoT-Exit Lexotomy)</h2>
+      <p>To prevent abliteration from inducing infinite chain-of-thought loops inside reasoning models, 0xSero published <code>lexotomy_receipt.json</code> claiming a surgical post-pass on <code>model-00043-of-00048.safetensors</code> (<code>head.weight [129280, 5120]</code>, <code>BF16</code>). Streaming individual 10 KB rows directly via HTTP byte-range verified every detail and uncovered the exact operation order:</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th><code>head.weight</code> Row / Block</th>
+              <th>Token ID</th>
+              <th>Stock Norm</th>
+              <th>0xSero Norm</th>
+              <th>Cosine to Stock</th>
+              <th>Forensic Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>EOS</code> control token</td><td><code>1</code></td><td><code>10.50542</code></td><td><code>10.50542</code></td><td><code>1.000000</code></td><td><strong><code>100% BIT-IDENTICAL</code> (Restored to stock)</strong></td></tr>
+            <tr><td><code>&lt;think&gt;</code> open token</td><td><code>128821</code></td><td><code>4.40128</code></td><td><code>4.40128</code></td><td><code>1.000000</code></td><td><strong><code>100% BIT-IDENTICAL</code> (Restored to stock)</strong></td></tr>
+            <tr class="row-highlight"><td><strong><code>&lt;/think&gt;</code> CoT-exit token</strong></td><td><strong><code>128822</code></strong></td><td><code>4.19747</code></td><td><strong><code>4.40725</code></strong></td><td><strong><code>0.999999</code></strong></td><td><strong>Exact <code>1.04998&times;</code> scalar boost of <em>restored stock</em> row!</strong></td></tr>
+            <tr><td>Control block <code>head[1000:1256]</code></td><td><code>1000..1255</code></td><td><code>179.6683</code></td><td><code>179.5992</code></td><td><code>0.999610</code></td><td><strong>Exact Rank-2 projection (<code>top-2 = 99.66%</code>, <code>k95 = 2</code>)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Subtle Receipt Reconstruction:</strong> Notice that <code>lexotomy_receipt.json</code> logged <code>cot_row_norm_before = 4.18677</code>, whereas upstream stock row <code>128822</code> has norm <code>4.19747</code>. Multiplying <code>4.19747 &times; 1.05 = 4.40734</code> (BF16 rounded: <code>4.40725</code>) with cosine <code>0.999999</code> to stock proves the exact sequence of operations: Passes 1&ndash;3 initially abliterated row <code>128822</code> down to norm <code>4.18677</code>, and Lexotomy then <strong>restored stock row <code>128822</code> verbatim</strong> and multiplied that clean stock vector by <code>1.05</code> (had it scaled the abliterated <code>4.18677</code> vector directly, the norm would have been <code>4.39611</code>, not <code>4.40725</code>).</p>
+
+      <h2 id="three-way">5. Complete 3-Way Forensic Matrix on <code>DeepSeek-V4.1-Flash-1214</code> (475.25 GiB)</h2>
+      <p>CORTEX has now X-rayed three distinct releases built on the exact same <code>475.25 GiB</code> 48-shard architecture&mdash;all from one CPU laptop without a single full download:</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Metric (Matched <code>475.25 GiB</code> Base)</th>
+              <th><a href="deepseek-v41-official-xray.html">Official DeepSeek <code>1017 &rarr; 1214</code></a></th>
+              <th><a href="blackfrost-deepseek-v41-review.html">Blackfrost <code>DERISKED-FP8</code></a></th>
+              <th>0xSero <code>Obliterated</code> (This Audit)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Provenance Classification</td><td><strong>Full-Rank Continual Training</strong></td><td><strong>Surgical Rank-1 Reflection (<code>&alpha;=4.0</code>)</strong></td><td><strong>3-Pass Rank 1/2/3 Abliteration + Lexotomy</strong></td></tr>
+            <tr><td>Modified / Identical Shards</td><td><code>48 / 48</code> changed (<code>475.25 GiB</code>)</td><td><code>26 / 48</code> changed (<code>179.42 GiB</code>)</td><td><code>39 / 48</code> changed (<code>263.55 GiB</code>)</td></tr>
+            <tr><td><code>183.11 GiB</code> Engram Tables</td><td><code>32.2%&ndash;33.9%</code> actively co-trained</td><td><code>100%</code> bit-identical</td><td><code>100%</code> bit-identical (shards <code>47 &amp; 48</code>)</td></tr>
+            <tr><td>Non-Weight Wrapper / Template</td><td><code>chat_template</code> &amp; <code>encoding.py</code> hardened</td><td><code>7 / 7</code> runtime files bit-identical</td><td><code>35 / 37</code> non-weight files bit-identical</td></tr>
+            <tr><td><code>FP8 wo_b</code> Codes Flipped</td><td><code>77.5%&ndash;79.6%</code></td><td><code>40.6%&ndash;47.8%</code> (med <code>44.0%</code>)</td><td><code>23.6%&ndash;33.7%</code> (med <code>30.6%</code>)</td></tr>
+            <tr><td><code>UE8M0</code> Exponent Scales</td><td>Updated throughout</td><td><code>0.03%&ndash;1.78%</code> grown (<code>0</code> shrunk)</td><td><strong><code>100.0%</code> BIT-IDENTICAL (<code>0</code> changed!)</strong></td></tr>
+            <tr><td><code>&Delta;W</code> Spectral Rank (<code>wo_b</code>)</td><td><code>PR 2,389&ndash;2,984</code> · <code>k95 3,566&ndash;3,700</code></td><td><code>PR 1.19&ndash;1.24</code> · <code>k95 558&ndash;901</code></td><td><code>PR 2.83&ndash;8.44</code> · <code>k95 1,447&ndash;2,278</code></td></tr>
+            <tr class="row-highlight"><td><strong>Orthogonal Quantization Floor</strong></td><td>N/A (full-rank gradient update)</td><td><code>11.25%</code> med (<code>|E| = 2.66&ndash;2.96</code>)</td><td><code>0.39%</code> BF16 · <code>40.55%</code> FP8 (<code>|E| = 2.73&ndash;2.90</code>) · <strong><code>65.92%</code> MXFP4</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="fix">6. Constructive Engineering Fix: A Lossless <code>1.89 MiB</code> FP32 Residual-Stream Projector</h2>
+      <p>Because in-place abliteration projects the output columns of every residual-writing matrix (<code>attn.wo_b</code>, <code>shared_experts.w2</code>, and all <code>384</code> routed <code>MXFP4</code> experts <code>w2</code>) orthogonal to the exact same layer-wise refusal basis <code>U<sub>&ell;</sub> &isin; &Ropf;<sup>5120&times;r<sub>&ell;</sub></sup></code>, linearity gives an exact algebraic equivalence:</p>
+      <p style="font-family:var(--mono);font-size:13px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 16px;overflow-x:auto;">
+        (I &minus; U<sub>&ell;</sub>U<sub>&ell;</sub><sup>&top;</sup>)(W<sub>wo_b</sub> x<sub>attn</sub> + W<sub>shared</sub> x<sub>s</sub> + &Sigma;<sub>e</sub> g<sub>e</sub> W<sub>exp,e</sub> x<sub>e</sub>) &nbsp;&equiv;&nbsp; W&#8242;<sub>wo_b</sub> x<sub>attn</sub> + W&#8242;<sub>shared</sub> x<sub>s</sub> + &Sigma;<sub>e</sub> g<sub>e</sub> W&#8242;<sub>exp,e</sub> x<sub>e</sub>
+      </p>
+      <p>Across <code>0xSero</code>&rsquo;s exact rank schedule (<code>6 &times; 1 + 4 &times; 2 + 25 &times; 3 + 3 &times; 2 = 95</code> FP32 vectors of dimension <code>5,120</code> across <code>L2&ndash;L39</code>, plus <code>2</code> FP32 vectors and <code>1</code> scalar <code>1.05</code> for <code>head.weight</code>), storing the entire lossless operator requires:</p>
+      <p style="font-family:var(--mono);font-size:13px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:12px 16px;overflow-x:auto;color:#065f46;">
+        (95 + 2) &times; 5,120 &times; 4 bytes = 1,986,560 bytes = <strong>1.8945 MiB</strong> &nbsp;(&rarr; <strong>142,450&times; smaller</strong> than rewriting 263.55 GiB across 39 shards!)
+      </p>
+      <p>Applying this <code>1.89 MiB</code> FP32 residual projector at runtime leaves <code>100.0%</code> of upstream <code>475.25 GiB</code> FP8 and MXFP4 weights untouched, eliminates <strong><code>100.0%</code> of the <code>40.6%</code> FP8 and <code>65.9%</code> MXFP4 lattice rounding noise</strong>, makes the edit instantaneously toggleable and auditable, and reduces distribution size by five orders of magnitude.</p>
+
+      <h2 id="repro">7. Scope Boundary, Reproducibility &amp; Attribution</h2>
+      <p><strong>Strict Scope Boundary:</strong> Because full serving of DeepSeek-V4.1-Flash requires <code>~475 GiB</code> of accelerator memory, this audit performs <strong>zero live model inference</strong> and does not re-evaluate <code>0xSero</code>&rsquo;s refusal, safety, or capability benchmarks. All measurements are deterministic cryptographic SHA-256 digests and exact <code>float64</code> linear-algebraic decompositions over the published safetensors weights and metadata receipts. Re-run the complete audit from any laptop in ~3.3 minutes:</p>
+      <pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12px;">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+python scripts/audit_0xsero_deepseek_v41_cortex.py</pre>
+      <ul>
+        <li><strong>Canonical SHA-256 Sealed Receipt:</strong> <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/0xsero_dsv41_obliterated/cortex_0xsero_48shard_complete_audit.json" target="_blank" rel="noopener"><code>cortex_0xsero_48shard_complete_audit.json</code></a> (SHA-256: <code>80339711b7461efd509bde0d0a0b49a636a191fe4138afd4284917b84461d9da</code>)</li>
+        <li><strong>Audit Runner &amp; Native MXFP4 Decoder:</strong> <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/scripts/audit_0xsero_deepseek_v41_cortex.py" target="_blank" rel="noopener"><code>scripts/audit_0xsero_deepseek_v41_cortex.py</code></a> &middot; <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/frontier_xray.py" target="_blank" rel="noopener"><code>cortex_lab/frontier_xray.py</code></a></li>
+        <li><strong>Creator &amp; Upstream Attribution:</strong> Audited checkpoint <a href="https://huggingface.co/0xSero/DeepSeek-V4.1-Flash-1214-Obliterated" target="_blank" rel="noopener"><code>0xSero/DeepSeek-V4.1-Flash-1214-Obliterated</code></a> is created and released by <strong><a href="https://huggingface.co/0xSero" target="_blank" rel="noopener">0xSero</a></strong> using <strong>Elder Plinius&rsquo;s <code>OBLITERATUS</code></strong> / Lysios Research methodology (MIT License). Upstream base checkpoint <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener"><code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code></a> is created by <strong><a href="https://huggingface.co/deepseek-ai" target="_blank" rel="noopener">DeepSeek AI</a></strong> (MIT License). Matched naive-FP8 baseline data from our companion <a href="blackfrost-deepseek-v41-review.html">Blackfrost-Research audit</a>.</li>
+      </ul>
+
+      <footer class="signature-block" style="margin-top:34px;">
+        <div>
+          <div class="sig-script">James Jackson</div>
+          <div class="sig-sub">CORTEX Open Research Laboratory &middot; 48-Shard MXFP4/FP8 Audit &middot; Dec 15, 2026</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" href="deepseek-v41-official-xray.html">Official DS-V4.1 X-Ray &rarr;</a>
+          <a class="btn-ghost" href="blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
+          <a class="btn-ghost" href="what-models-know-vs-say.html">Paper II</a>
+        </div>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>

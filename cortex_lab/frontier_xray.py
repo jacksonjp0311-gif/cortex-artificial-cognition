@@ -67,6 +67,31 @@ def decode_fp8_ue8m0_block(codes: np.ndarray, scales: np.ndarray, block_size: in
     return vals * sc_exp
 
 
+_E2M1_LUT = np.array(
+    [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, -0.0, -0.5, -1.0, -1.5, -2.0, -3.0, -4.0, -6.0],
+    dtype=np.float32,
+)
+
+
+def decode_mxfp4_ue8m0_block(packed_i8: np.ndarray, scales: np.ndarray, group_size: int = 32) -> tuple[np.ndarray, np.ndarray]:
+    """
+    Decode native packed MXFP4 (`I8`/`U8` storing 2 E2M1 4-bit nibbles per byte along axis=-1)
+    with per-group `[rows, cols // group_size]` UE8M0 power-of-two scales.
+    Returns `(float32_weights, unpacked_u8_nibbles)`.
+    """
+    raw = np.ascontiguousarray(packed_i8).view(np.uint8)
+    lo = raw & 0x0F
+    hi = (raw >> 4) & 0x0F
+    nibbles = np.empty((raw.shape[0], raw.shape[1] * 2), dtype=np.uint8)
+    nibbles[:, 0::2] = lo
+    nibbles[:, 1::2] = hi
+    vals = _E2M1_LUT[nibbles]
+    s = np.ascontiguousarray(scales).view(np.uint8)
+    sc = np.exp2(s.astype(np.float32) - np.float32(127.0))
+    sc_exp = np.repeat(sc, group_size, axis=1)[:, : nibbles.shape[1]]
+    return vals * sc_exp, nibbles
+
+
 def http_get(url: str, byte_range: tuple[int, int] | None = None, timeout: int = 180) -> bytes:
     headers = {"User-Agent": "cortex-frontier-xray/2.0"}
     if byte_range is not None:
@@ -324,3 +349,317 @@ def compute_tensor_delta_xray(
         out["svd_target_weight"] = svd_spectrum_summary(w_target)
         out["svd_delta_w"] = svd_spectrum_summary(dw)
     return out
+
+
+# ---------------------------------------------------------------------------
+# v43.0 Upgrades: Auto-Anchor Discovery, Forensic Provenance Classifier &
+# 1-Command Standalone HTML + SVG Publication Report Generator
+# ---------------------------------------------------------------------------
+
+def auto_select_anchor_tensors(
+    weight_map_base: dict[str, str],
+    weight_map_target: dict[str, str],
+    max_anchors: int = 6,
+) -> list[str]:
+    """
+    Automatically discover depth-spanning attention output, MLP down-projection,
+    and norm anchor tensors shared by both checkpoints (Qwen, Llama, DeepSeek,
+    Mistral, Gemma, OLMo, Phi, etc.).
+    """
+    import re
+
+    shared = sorted(set(weight_map_base.keys()) & set(weight_map_target.keys()))
+    if not shared:
+        return []
+
+    layer_pat = re.compile(r"(?:^|\.)layers\.(\d+)\.(.+)$")
+    layers_seen: set[int] = set()
+    by_suffix: dict[str, dict[int, str]] = {}
+    for name in shared:
+        m = layer_pat.search(name)
+        if not m:
+            continue
+        li = int(m.group(1))
+        suf = m.group(2)
+        if suf.endswith(".scale") or suf.endswith("_scale_inv"):
+            continue
+        layers_seen.add(li)
+        by_suffix.setdefault(suf, {})[li] = name
+
+    if not layers_seen:
+        # Fallback: pick up to max_anchors non-scale 2D-likely tensors
+        return [n for n in shared if n.endswith(".weight")][:max_anchors]
+
+    max_l = max(layers_seen)
+    depths = sorted({0, max_l // 2, max_l})
+    preferred_suffixes = (
+        "self_attn.o_proj.weight",
+        "attn.wo_b.weight",
+        "attn.wo.weight",
+        "self_attn.q_proj.weight",
+        "attn.wq_a.weight",
+        "mlp.down_proj.weight",
+        "ffn.gate.weight",
+        "input_layernorm.weight",
+        "attn_norm.weight",
+    )
+
+    chosen: list[str] = []
+    for suf in preferred_suffixes:
+        lmap = by_suffix.get(suf)
+        if not lmap:
+            continue
+        for d_idx in depths:
+            if d_idx in lmap and lmap[d_idx] not in chosen:
+                chosen.append(lmap[d_idx])
+                if len(chosen) >= max_anchors:
+                    return chosen
+    if len(chosen) < max_anchors:
+        for name in shared:
+            if name.endswith(".weight") and name not in chosen:
+                chosen.append(name)
+                if len(chosen) >= max_anchors:
+                    break
+    return chosen
+
+
+def classify_delta_provenance(
+    shard_diff: dict[str, Any],
+    non_weight_diff: dict[str, Any],
+    tensor_results: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """
+    Deterministic 5-class weight-vs-wrapper forensic provenance classifier:
+      - IDENTICAL_MIRROR
+      - WRAPPER_OR_TEMPLATE_ONLY
+      - SURGICAL_LOW_RANK_EDIT
+      - LORA_OR_ADAPTER_MERGE
+      - FULL_RANK_CONTINUAL_TRAINING
+    """
+    changed_shards = int(shard_diff.get("changed_shards", 0))
+    total_shards = max(int(shard_diff.get("total_shards", 0)), 1)
+    changed_nonw = int(non_weight_diff.get("n_changed", 0))
+
+    if changed_shards == 0:
+        if changed_nonw == 0:
+            return {
+                "classification": "IDENTICAL_MIRROR",
+                "confidence": "CRYPTOGRAPHIC_EXACT",
+                "summary": "All safetensors shards and non-weight files match bit-for-bit.",
+                "metrics": {"changed_shard_frac": 0.0, "n_changed_non_weight": 0},
+            }
+        return {
+            "classification": "WRAPPER_OR_TEMPLATE_ONLY",
+            "confidence": "CRYPTOGRAPHIC_EXACT",
+            "summary": f"Zero weight shards changed (0/{total_shards}); all behavioral diffs live strictly in {changed_nonw} config/template/runtime files.",
+            "metrics": {"changed_shard_frac": 0.0, "n_changed_non_weight": changed_nonw},
+        }
+
+    # Inspect 2D SVD deltas on non-identical tensors
+    svd_rows = [
+        t["svd_delta_w"]
+        for t in tensor_results
+        if (not t.get("byte_identical")) and isinstance(t.get("svd_delta_w"), dict) and t["svd_delta_w"].get("frob_norm", 0) > 0
+    ]
+    if not svd_rows:
+        return {
+            "classification": "WEIGHTS_MODIFIED_NO_2D_SVD",
+            "confidence": "SHARD_LEVEL",
+            "summary": f"{changed_shards}/{total_shards} shards changed; run with 2D attention/MLP tensors to separate rank-1 vs LoRA vs full-rank training.",
+            "metrics": {"changed_shard_frac": round(changed_shards / total_shards, 4)},
+        }
+
+    pr_ratios = [float(s.get("pr_over_dim", 0.0)) for s in svd_rows]
+    top1_fracs = [float(s.get("top1_energy_frac", 0.0)) for s in svd_rows]
+    k95s = [int(s.get("k95", 0)) for s in svd_rows]
+    med_pr_ratio = float(np.median(pr_ratios))
+    med_top1 = float(np.median(top1_fracs))
+    med_k95 = float(np.median(k95s))
+    shard_frac = changed_shards / total_shards
+
+    metrics = {
+        "changed_shard_frac": round(shard_frac, 4),
+        "n_svd_tensors": len(svd_rows),
+        "median_dw_pr_over_dim": round(med_pr_ratio, 5),
+        "median_dw_top1_energy": round(med_top1, 5),
+        "median_dw_k95": round(med_k95, 1),
+    }
+
+    if med_top1 >= 0.45 or med_pr_ratio < 0.015:
+        cls = "SURGICAL_LOW_RANK_EDIT"
+        summary = (
+            f"Rank-1 / ultra-low-rank surgical edit fingerprint (median ΔW top-1 energy {med_top1*100:.1f}%, "
+            f"PR/d={med_pr_ratio:.4f}, {changed_shards}/{total_shards} shards modified)."
+        )
+    elif med_pr_ratio < 0.18 and med_k95 <= 256:
+        cls = "LORA_OR_ADAPTER_MERGE"
+        summary = (
+            f"Low-to-moderate rank adapter / LoRA merge fingerprint (median ΔW PR/d={med_pr_ratio:.3f}, "
+            f"k95={med_k95:.0f}, {changed_shards}/{total_shards} shards modified)."
+        )
+    else:
+        cls = "FULL_RANK_CONTINUAL_TRAINING"
+        summary = (
+            f"Dense full-rank continual training / SFT / RL fingerprint (median ΔW PR/d={med_pr_ratio*100:.1f}%, "
+            f"k95={med_k95:.0f}, top-1 energy only {med_top1*100:.2f}%, {changed_shards}/{total_shards} shards modified)."
+        )
+
+    return {
+        "classification": cls,
+        "confidence": "SPECTRAL_HIGH",
+        "summary": summary,
+        "metrics": metrics,
+    }
+
+
+def generate_xray_svg(doc: dict[str, Any]) -> str:
+    """Render a clean 2-panel standalone SVG chart directly from any `cortex xray` receipt."""
+    import html as _html
+
+    base = _html.escape(str(doc.get("base", "base")))
+    target = _html.escape(str(doc.get("target", "target")))
+    sd = doc.get("shard_diff", {})
+    prov = doc.get("provenance_verdict") or classify_delta_provenance(sd, doc.get("non_weight_diff", {}), doc.get("tensors", []))
+    cls = _html.escape(str(prov.get("classification", "UNKNOWN")))
+    sha = _html.escape(str(doc.get("sha256", ""))[:14])
+    tensors = [t for t in doc.get("tensors", []) if isinstance(t, dict)][:10]
+
+    W, H = 1200, 440
+    badge_col = {
+        "FULL_RANK_CONTINUAL_TRAINING": "#1d4ed8",
+        "SURGICAL_LOW_RANK_EDIT": "#be123c",
+        "LORA_OR_ADAPTER_MERGE": "#7c3aed",
+        "WRAPPER_OR_TEMPLATE_ONLY": "#d97706",
+        "IDENTICAL_MIRROR": "#047857",
+    }.get(prov.get("classification", ""), "#334155")
+
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="Segoe UI,Inter,system-ui,sans-serif">',
+        f'  <rect width="{W}" height="{H}" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
+        f'  <rect x="0" y="0" width="{W}" height="68" rx="12" fill="#0f172a"/>',
+        f'  <rect x="0" y="54" width="{W}" height="14" fill="#0f172a"/>',
+        f'  <text x="24" y="30" fill="#ffffff" font-size="16.5" font-weight="800">CORTEX Frontier X-Ray: {base} → {target}</text>',
+        f'  <text x="24" y="50" fill="#94a3b8" font-size="11">Shards Changed: {sd.get("changed_shards", 0)}/{sd.get("total_shards", 0)} ({sd.get("changed_gib", 0)} GiB) · Non-Weight Diffs: {doc.get("non_weight_diff", {}).get("n_changed", 0)} · Receipt SHA {sha}</text>',
+        f'  <rect x="868" y="16" width="308" height="34" rx="8" fill="{badge_col}"/>',
+        f'  <text x="1022" y="37" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">{cls}</text>',
+        '  <rect x="22" y="84" width="664" height="332" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.3"/>',
+        '  <text x="38" y="109" fill="#0f172a" font-size="13.5" font-weight="800">A. Sampled Tensor Relative L2 Weight Shift (||ΔW|| / ||W_base||)</text>',
+    ]
+
+    max_rel = max([float(t.get("rel_l2_delta", 0.0)) * 100.0 for t in tensors] + [1.0])
+    for i, t in enumerate(tensors):
+        yy = 128 + i * 27.5
+        tname = str(t.get("tensor", f"tensor_{i}"))
+        short_name = tname.replace("model.layers.", "L").replace("layers.", "L").replace(".weight", "")
+        if len(short_name) > 28:
+            short_name = short_name[:27] + "…"
+        rel_pct = float(t.get("rel_l2_delta", 0.0)) * 100.0
+        bw = max(3.0, (rel_pct / max(max_rel * 1.15, 1.0)) * 320.0)
+        lines.append(f'  <text x="250" y="{yy+13:.1f}" text-anchor="end" fill="#334155" font-size="10" font-family="Consolas,monospace">{_html.escape(short_name)}</text>')
+        lines.append(f'  <rect x="258" y="{yy+2:.1f}" width="{bw:.1f}" height="14" rx="3" fill="#2563eb"/>')
+        lines.append(f'  <text x="{264 + bw:.1f}" y="{yy+13:.1f}" fill="#0f172a" font-size="10" font-weight="700" font-family="Consolas,monospace">{rel_pct:.2f}%</text>')
+
+    lines.extend([
+        '  <rect x="704" y="84" width="474" height="332" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.3"/>',
+        '  <text x="720" y="109" fill="#0f172a" font-size="13.5" font-weight="800">B. Spectral SVD &amp; Provenance Fingerprint</text>',
+        '  <rect x="720" y="124" width="442" height="74" rx="8" fill="#eff6ff" stroke="#93c5fd"/>',
+        f'  <text x="732" y="144" fill="#1e3a8a" font-size="11.5" font-weight="800">Automatic Verdict: {cls}</text>',
+        f'  <text x="732" y="163" fill="#1e40af" font-size="9.8">{_html.escape(str(prov.get("summary", ""))[:76])}</text>',
+        f'  <text x="732" y="180" fill="#475569" font-size="9.5">{_html.escape(str(prov.get("summary", ""))[76:154])}</text>',
+    ])
+
+    svd_tensors = [t for t in tensors if isinstance(t.get("svd_delta_w"), dict)][:6]
+    lines.append('  <text x="720" y="222" fill="#0f172a" font-size="10.5" font-weight="800">Tensor | ΔW PR / d | k95 | Top-1 Energy</text>')
+    for i, t in enumerate(svd_tensors):
+        yy = 244 + i * 26
+        sw = t["svd_delta_w"]
+        sn = str(t.get("tensor", "")).replace("model.layers.", "L").replace("layers.", "L").replace(".weight", "")[:22]
+        row_s = f'{sn:22s} | PR {sw.get("participation_ratio", 0):6.1f}/{sw.get("min_dim", 0):4d} | k95={sw.get("k95", 0):4d} | Top1 {sw.get("top1_energy_frac", 0)*100:5.2f}%'
+        lines.append(f'  <text x="720" y="{yy}" fill="#334155" font-size="9.6" font-family="Consolas,monospace">{_html.escape(row_s)}</text>')
+
+    lines.append("</svg>")
+    return "\n".join(lines)
+
+
+def generate_xray_html_report(doc: dict[str, Any], svg_markup: str | None = None) -> str:
+    """Generate a complete self-contained publication-grade HTML audit report from a `cortex xray` receipt."""
+    import html as _html
+
+    base = _html.escape(str(doc.get("base", "base")))
+    target = _html.escape(str(doc.get("target", "target")))
+    sd = doc.get("shard_diff", {})
+    nwd = doc.get("non_weight_diff", {})
+    prov = doc.get("provenance_verdict") or classify_delta_provenance(sd, nwd, doc.get("tensors", []))
+    sha = _html.escape(str(doc.get("sha256", "")))
+    svg = svg_markup or generate_xray_svg(doc)
+
+    t_rows = []
+    for t in doc.get("tensors", []):
+        sw = t.get("svd_delta_w") or {}
+        wt = t.get("svd_target_weight") or {}
+        t_rows.append(
+            "<tr>"
+            f"<td><code>{_html.escape(str(t.get('tensor', '')))}</code></td>"
+            f"<td><code>{_html.escape(str(t.get('dtype', '')))}</code></td>"
+            f"<td><code>{_html.escape(str(t.get('shape', '')))}</code></td>"
+            f"<td><code>{float(t.get('rel_l2_delta', 0.0))*100:.2f}%</code></td>"
+            f"<td><code>{float(t.get('cosine', 0.0)):.5f}</code></td>"
+            f"<td><code>{wt.get('participation_ratio', '—')}</code></td>"
+            f"<td><code>{sw.get('participation_ratio', '—')}</code></td>"
+            f"<td><code>{sw.get('k95', '—')}</code></td>"
+            f"<td><code>{float(sw.get('top1_energy_frac', 0.0))*100:.2f}%</code></td>"
+            "</tr>"
+        )
+
+    changed_nw = ", ".join(nwd.get("changed_files", [])) or "None (100% bit-identical)"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORTEX Frontier X-Ray: {base} &rarr; {target}</title>
+  <style>
+    body {{ margin:0; font-family:Inter,'Segoe UI',system-ui,sans-serif; background:#f8fafc; color:#0f172a; line-height:1.65; }}
+    .wrap {{ max-width:1080px; margin:32px auto; padding:32px 36px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; box-shadow:0 8px 30px rgba(15,23,42,0.06); }}
+    .eyebrow {{ display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:4px 12px; border-radius:999px; }}
+    h1 {{ font-size:26px; line-height:1.25; margin:14px 0 8px; }}
+    .verdict {{ background:#eff6ff; border-left:4px solid #1d4ed8; padding:14px 18px; border-radius:8px; margin:18px 0; }}
+    .fig {{ margin:20px 0; }}
+    .fig svg {{ width:100%; height:auto; display:block; }}
+    table {{ width:100%; border-collapse:collapse; font-size:13px; margin:16px 0; }}
+    th, td {{ text-align:left; padding:8px 10px; border-bottom:1px solid #e2e8f0; }}
+    th {{ background:#f1f5f9; font-weight:700; }}
+    code {{ font-family:'JetBrains Mono',Consolas,monospace; font-size:12px; background:#f1f5f9; padding:1px 5px; border-radius:4px; }}
+    .foot {{ margin-top:26px; padding-top:14px; border-top:1px solid #e2e8f0; font-size:12px; color:#64748b; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">CORTEX Frontier X-Ray &middot; Auto-Generated Forensic Report</div>
+    <h1>Weight &amp; SVD Forensic X-Ray: <code>{base}</code> &rarr; <code>{target}</code></h1>
+    <div class="verdict">
+      <strong>Automatic Provenance Classification: <code>{_html.escape(str(prov.get('classification', '')))}</code></strong><br/>
+      {_html.escape(str(prov.get('summary', '')))}
+    </div>
+    <div class="fig">{svg}</div>
+    <h2>1. Repository &amp; Shard Provenance</h2>
+    <ul>
+      <li><strong>Weight Shards Changed:</strong> <code>{sd.get('changed_shards', 0)} / {sd.get('total_shards', 0)}</code> (<code>{sd.get('changed_gib', 0)} GiB</code> changed; <code>{sd.get('identical_shards', 0)}</code> bit-identical, <code>{sd.get('identical_gib', 0)} GiB</code>)</li>
+      <li><strong>Non-Weight / Template / Config Files Changed:</strong> <code>{nwd.get('n_changed', 0)} / {nwd.get('n_shared_non_weight', 0)}</code> ({_html.escape(changed_nw)})</li>
+      <li><strong>Canonical Receipt SHA-256:</strong> <code>{sha}</code></li>
+    </ul>
+    <h2>2. Streamed Tensor Delta &amp; Exact SVD Table</h2>
+    <table>
+      <thead>
+        <tr><th>Tensor</th><th>Dtype</th><th>Shape</th><th>Rel-L2 &Delta;W</th><th>Cosine</th><th>W_target PR</th><th>&Delta;W PR</th><th>&Delta;W k95</th><th>&Delta;W Top-1</th></tr>
+      </thead>
+      <tbody>
+        {"".join(t_rows) or '<tr><td colspan="9">No 2D tensors streamed in this run.</td></tr>'}
+      </tbody>
+    </table>
+    <div class="foot">Generated automatically by <code>cortex xray --report-html</code> (CORTEX Open Research Laboratory, MIT License). Zero full-checkpoint download required; zero live inference performed.</div>
+  </div>
+</body>
+</html>
+"""
+

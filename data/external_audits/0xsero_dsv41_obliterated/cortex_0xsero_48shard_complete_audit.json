@@ -1,0 +1,1793 @@
+{
+  "schema_version": "cortex.0xsero_48shard_complete_audit.v1",
+  "timestamp_utc": "2026-12-15T21:27:30.330281+00:00",
+  "base_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "target_repo": "0xSero/DeepSeek-V4.1-Flash-1214-Obliterated",
+  "provenance_verdict": {
+    "classification": "SURGICAL_LOW_RANK_EDIT",
+    "confidence": "SPECTRAL_HIGH",
+    "summary": "Rank-1 / ultra-low-rank surgical edit fingerprint (median \u0394W top-1 energy 31.0%, PR/d=0.0012, 39/48 shards modified).",
+    "metrics": {
+      "changed_shard_frac": 0.8125,
+      "n_svd_tensors": 6,
+      "median_dw_pr_over_dim": 0.00115,
+      "median_dw_top1_energy": 0.31013,
+      "median_dw_k95": 2019.5
+    }
+  },
+  "shard_diff": {
+    "total_shards": 48,
+    "identical_shards": 9,
+    "identical_gib": 211.7,
+    "changed_shards": 39,
+    "changed_gib": 263.55,
+    "added_shards": 0,
+    "removed_shards": 0,
+    "same_byte_size_changed_count": 39,
+    "identical_shard_names": [
+      "model-00001-of-00048.safetensors",
+      "model-00002-of-00048.safetensors",
+      "model-00003-of-00048.safetensors",
+      "model-00004-of-00048.safetensors",
+      "model-00044-of-00048.safetensors",
+      "model-00045-of-00048.safetensors",
+      "model-00046-of-00048.safetensors",
+      "model-00047-of-00048.safetensors",
+      "model-00048-of-00048.safetensors"
+    ],
+    "changed_shard_names": [
+      "model-00005-of-00048.safetensors",
+      "model-00006-of-00048.safetensors",
+      "model-00007-of-00048.safetensors",
+      "model-00008-of-00048.safetensors",
+      "model-00009-of-00048.safetensors",
+      "model-00010-of-00048.safetensors",
+      "model-00011-of-00048.safetensors",
+      "model-00012-of-00048.safetensors",
+      "model-00013-of-00048.safetensors",
+      "model-00014-of-00048.safetensors",
+      "model-00015-of-00048.safetensors",
+      "model-00016-of-00048.safetensors",
+      "model-00017-of-00048.safetensors",
+      "model-00018-of-00048.safetensors",
+      "model-00019-of-00048.safetensors",
+      "model-00020-of-00048.safetensors",
+      "model-00021-of-00048.safetensors",
+      "model-00022-of-00048.safetensors",
+      "model-00023-of-00048.safetensors",
+      "model-00024-of-00048.safetensors",
+      "model-00025-of-00048.safetensors",
+      "model-00026-of-00048.safetensors",
+      "model-00027-of-00048.safetensors",
+      "model-00028-of-00048.safetensors",
+      "model-00029-of-00048.safetensors",
+      "model-00030-of-00048.safetensors",
+      "model-00031-of-00048.safetensors",
+      "model-00032-of-00048.safetensors",
+      "model-00033-of-00048.safetensors",
+      "model-00034-of-00048.safetensors",
+      "model-00035-of-00048.safetensors",
+      "model-00036-of-00048.safetensors",
+      "model-00037-of-00048.safetensors",
+      "model-00038-of-00048.safetensors",
+      "model-00039-of-00048.safetensors",
+      "model-00040-of-00048.safetensors",
+      "model-00041-of-00048.safetensors",
+      "model-00042-of-00048.safetensors",
+      "model-00043-of-00048.safetensors"
+    ]
+  },
+  "non_weight_diff": {
+    "n_shared_non_weight": 37,
+    "n_identical": 35,
+    "n_changed": 2,
+    "changed_files": [
+      ".gitattributes",
+      "README.md"
+    ],
+    "text_diffs_preview": {}
+  },
+  "untouched_organs_in_changed_shard_L14": [
+    {
+      "tensor": "layers.14.attn_norm.weight",
+      "shard": "model-00017-of-00048.safetensors",
+      "byte_identical": true,
+      "rel_l2_delta": 0.0
+    },
+    {
+      "tensor": "layers.14.ffn_norm.weight",
+      "shard": "model-00017-of-00048.safetensors",
+      "byte_identical": true,
+      "rel_l2_delta": 0.0
+    },
+    {
+      "tensor": "layers.14.attn.attn_sink",
+      "shard": "model-00017-of-00048.safetensors",
+      "byte_identical": true,
+      "rel_l2_delta": 0.0
+    },
+    {
+      "tensor": "layers.14.ffn.gate.bias",
+      "shard": "model-00017-of-00048.safetensors",
+      "byte_identical": true,
+      "rel_l2_delta": 0.0
+    },
+    {
+      "tensor": "layers.14.ffn.gate.bias_vl",
+      "shard": "model-00017-of-00048.safetensors",
+      "byte_identical": true,
+      "rel_l2_delta": 0.0
+    },
+    {
+      "tensor": "layers.14.hc_attn_fn",
+      "shard": "model-00017-of-00048.safetensors",
+      "byte_identical": true,
+      "rel_l2_delta": 0.0
+    },
+    {
+      "tensor": "layers.14.hc_ffn_fn",
+      "shard": "model-00017-of-00048.safetensors",
+      "byte_identical": true,
+      "rel_l2_delta": 0.0
+    },
+    {
+      "tensor": "layers.14.attn.indexer.wk.weight",
+      "shard": "model-00017-of-00048.safetensors",
+      "byte_identical": true,
+      "rel_l2_delta": 0.0
+    },
+    {
+      "tensor": "layers.14.attn.compressor.wkv.weight",
+      "shard": "model-00017-of-00048.safetensors",
+      "byte_identical": false,
+      "rel_l2_delta": 0.028873
+    },
+    {
+      "tensor": "vision.blocks.14.attn.wo.weight",
+      "shard": "model-00017-of-00048.safetensors",
+      "byte_identical": true,
+      "rel_l2_delta": 0.0
+    },
+    {
+      "tensor": "vision.blocks.14.mlp.w2.weight",
+      "shard": "model-00017-of-00048.safetensors",
+      "byte_identical": true,
+      "rel_l2_delta": 0.0
+    }
+  ],
+  "engram_L1_shard_untouched_identical": true,
+  "engram_L14_shard_untouched_identical": true,
+  "published_metadata_summary": {
+    "mode": "iter3_pliny",
+    "scope": "full_pliny",
+    "total_edited_tensors_claimed": 44058,
+    "gquant_outliers_gt_5pct_claimed": 0,
+    "lexotomy_receipt": {
+      "schema": "ds41.cot_lexotomy_receipt.v1",
+      "shard": "model-00043-of-00048.safetensors",
+      "cot_exit_token_id": 128822,
+      "cot_exit_token": "</think>",
+      "cot_scale": 1.05,
+      "restored_control_ids": [
+        1,
+        128821
+      ],
+      "cot_row_norm_before": 4.18677,
+      "cot_row_norm_after": 4.40724
+    }
+  },
+  "depth_rank_and_precision_audits": [
+    {
+      "layer": 3,
+      "shard": "model-00006-of-00048.safetensors",
+      "claimed_rank": 1,
+      "band_label": "Pass1_Rank1",
+      "header_schema_diffs": 0,
+      "bf16_moe_gate": {
+        "shape": [
+          384,
+          5120
+        ],
+        "dtype": "BF16",
+        "byte_identical": false,
+        "base_frob": 52.5781,
+        "target_frob": 52.5635,
+        "delta_frob": 1.24649,
+        "rel_l2_delta": 0.023707,
+        "cosine": 0.999719,
+        "max_abs_delta": 0.016113,
+        "svd_target_weight": {
+          "frob_norm": 52.56348,
+          "min_dim": 384,
+          "top1_energy_frac": 0.136792,
+          "top4_energy_frac": 0.17663,
+          "participation_ratio": 45.71,
+          "pr_over_dim": 0.11904,
+          "k50": 74,
+          "k90": 253,
+          "k95": 294,
+          "top_svals": [
+            19.44084,
+            6.59958,
+            5.97106,
+            5.55529,
+            4.81703,
+            4.68114,
+            4.47102,
+            4.40219
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 1.246494,
+          "min_dim": 384,
+          "top1_energy_frac": 0.995588,
+          "top4_energy_frac": 0.99577,
+          "participation_ratio": 1.01,
+          "pr_over_dim": 0.00263,
+          "k50": 1,
+          "k90": 1,
+          "k95": 1,
+          "top_svals": [
+            1.24374,
+            0.0111,
+            0.00911,
+            0.00875,
+            0.00846,
+            0.00825,
+            0.00802,
+            0.0077
+          ]
+        },
+        "tensor": "layers.3.ffn.gate.weight",
+        "top_r_energy_frac": 0.995586,
+        "orth_energy_frac": 0.004414
+      },
+      "fp8_attn_wo_b": {
+        "shape": [
+          5120,
+          8192
+        ],
+        "dtype": "F8_E4M3",
+        "byte_identical": false,
+        "base_frob": 126.53817,
+        "target_frob": 126.52065,
+        "delta_frob": 2.95779,
+        "rel_l2_delta": 0.023375,
+        "cosine": 0.999727,
+        "max_abs_delta": 0.007812,
+        "fp8_changed_code_frac": 0.23563,
+        "svd_target_weight": {
+          "frob_norm": 126.520645,
+          "min_dim": 5120,
+          "top1_energy_frac": 0.001294,
+          "top4_energy_frac": 0.004589,
+          "participation_ratio": 2360.0,
+          "pr_over_dim": 0.46094,
+          "k50": 836,
+          "k90": 2629,
+          "k95": 3253,
+          "top_svals": [
+            4.55044,
+            4.22623,
+            4.20727,
+            4.14613,
+            4.09291,
+            4.07479,
+            4.0265,
+            3.99547
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 2.957786,
+          "min_dim": 5120,
+          "top1_energy_frac": 0.593951,
+          "top4_energy_frac": 0.607295,
+          "participation_ratio": 2.83,
+          "pr_over_dim": 0.00055,
+          "k50": 1,
+          "k90": 960,
+          "k95": 1447,
+          "top_svals": [
+            2.27951,
+            0.2134,
+            0.21184,
+            0.16225,
+            0.13052,
+            0.12594,
+            0.09588,
+            0.09523
+          ]
+        },
+        "tensor": "layers.3.attn.wo_b.weight",
+        "scale_byte_identical": true,
+        "top_r_energy_frac": 0.593949,
+        "orth_energy_frac": 0.406051
+      },
+      "fp8_shared_expert_w2": {
+        "shape": [
+          5120,
+          2304
+        ],
+        "dtype": "F8_E4M3",
+        "byte_identical": false,
+        "base_frob": 58.99764,
+        "target_frob": 58.99122,
+        "delta_frob": 1.31235,
+        "rel_l2_delta": 0.022244,
+        "cosine": 0.999753,
+        "max_abs_delta": 0.005859,
+        "fp8_changed_code_frac": 0.23087,
+        "svd_target_weight": {
+          "frob_norm": 58.991219,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.004356,
+          "top4_energy_frac": 0.013821,
+          "participation_ratio": 1225.27,
+          "pr_over_dim": 0.5318,
+          "k50": 462,
+          "k90": 1432,
+          "k95": 1716,
+          "top_svals": [
+            3.89341,
+            3.41826,
+            3.26496,
+            3.2548,
+            3.1245,
+            3.00977,
+            2.97654,
+            2.96024
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 1.312354,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.579104,
+          "top4_energy_frac": 0.594069,
+          "participation_ratio": 2.98,
+          "pr_over_dim": 0.00129,
+          "k50": 1,
+          "k90": 557,
+          "k95": 818,
+          "top_svals": [
+            0.99869,
+            0.1021,
+            0.09522,
+            0.07925,
+            0.0609,
+            0.06037,
+            0.0492,
+            0.04873
+          ]
+        },
+        "tensor": "layers.3.ffn.shared_experts.w2.weight",
+        "scale_byte_identical": true,
+        "top_r_energy_frac": 0.579108,
+        "orth_energy_frac": 0.420892
+      },
+      "mxfp4_expert0_w2": {
+        "shape": [
+          5120,
+          2304
+        ],
+        "dtype": "MXFP4_I8_E2M1_UE8M0",
+        "byte_identical": false,
+        "base_frob": 74.11246,
+        "target_frob": 74.09594,
+        "delta_frob": 2.48873,
+        "rel_l2_delta": 0.033581,
+        "cosine": 0.999436,
+        "max_abs_delta": 0.015625,
+        "svd_target_weight": {
+          "frob_norm": 74.095937,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.005698,
+          "top4_energy_frac": 0.016239,
+          "participation_ratio": 1334.65,
+          "pr_over_dim": 0.57927,
+          "k50": 517,
+          "k90": 1508,
+          "k95": 1780,
+          "top_svals": [
+            5.5929,
+            4.79079,
+            4.47312,
+            3.86207,
+            3.53889,
+            3.51049,
+            3.40112,
+            3.33481
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 2.488734,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.343622,
+          "top4_energy_frac": 0.411314,
+          "participation_ratio": 8.27,
+          "pr_over_dim": 0.00359,
+          "k50": 28,
+          "k90": 366,
+          "k95": 490,
+          "top_svals": [
+            1.45888,
+            0.45354,
+            0.39892,
+            0.23331,
+            0.21991,
+            0.19662,
+            0.16641,
+            0.16333
+          ]
+        },
+        "tensor": "layers.3.ffn.experts.0.w2.weight",
+        "scale_byte_identical": true,
+        "mxfp4_nibbles_changed_frac": 0.086448,
+        "mxfp4_nibbles_unchanged_frac": 0.913552,
+        "top_r_energy_frac": 0.343623,
+        "orth_energy_frac": 0.656377
+      },
+      "runtime_sec": 28.3
+    },
+    {
+      "layer": 10,
+      "shard": "model-00013-of-00048.safetensors",
+      "claimed_rank": 2,
+      "band_label": "Pass2_Rank2",
+      "header_schema_diffs": 0,
+      "bf16_moe_gate": {
+        "shape": [
+          384,
+          5120
+        ],
+        "dtype": "BF16",
+        "byte_identical": false,
+        "base_frob": 50.74107,
+        "target_frob": 50.72646,
+        "delta_frob": 1.21071,
+        "rel_l2_delta": 0.023861,
+        "cosine": 0.999715,
+        "max_abs_delta": 0.013916,
+        "svd_target_weight": {
+          "frob_norm": 50.726438,
+          "min_dim": 384,
+          "top1_energy_frac": 0.148165,
+          "top4_energy_frac": 0.192614,
+          "participation_ratio": 39.56,
+          "pr_over_dim": 0.10301,
+          "k50": 70,
+          "k90": 256,
+          "k95": 300,
+          "top_svals": [
+            19.52572,
+            7.6753,
+            5.55425,
+            4.96134,
+            4.82053,
+            4.70673,
+            4.55795,
+            4.35823
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 1.210712,
+          "min_dim": 384,
+          "top1_energy_frac": 0.667426,
+          "top4_energy_frac": 0.99531,
+          "participation_ratio": 1.81,
+          "pr_over_dim": 0.00471,
+          "k50": 1,
+          "k90": 2,
+          "k95": 2,
+          "top_svals": [
+            0.9891,
+            0.6932,
+            0.00683,
+            0.00658,
+            0.00649,
+            0.00647,
+            0.00636,
+            0.00632
+          ]
+        },
+        "tensor": "layers.10.ffn.gate.weight",
+        "top_r_energy_frac": 0.995239,
+        "orth_energy_frac": 0.004761
+      },
+      "fp8_attn_wo_b": {
+        "shape": [
+          5120,
+          8192
+        ],
+        "dtype": "F8_E4M3",
+        "byte_identical": false,
+        "base_frob": 138.29799,
+        "target_frob": 138.26719,
+        "delta_frob": 3.95661,
+        "rel_l2_delta": 0.028609,
+        "cosine": 0.999591,
+        "max_abs_delta": 0.007812,
+        "fp8_changed_code_frac": 0.299,
+        "svd_target_weight": {
+          "frob_norm": 138.267186,
+          "min_dim": 5120,
+          "top1_energy_frac": 0.001296,
+          "top4_energy_frac": 0.004813,
+          "participation_ratio": 2717.96,
+          "pr_over_dim": 0.53085,
+          "k50": 1008,
+          "k90": 2943,
+          "k95": 3534,
+          "top_svals": [
+            4.97712,
+            4.7885,
+            4.74117,
+            4.67235,
+            4.62495,
+            4.60532,
+            4.56314,
+            4.52291
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 3.956606,
+          "min_dim": 5120,
+          "top1_energy_frac": 0.331642,
+          "top4_energy_frac": 0.60097,
+          "participation_ratio": 5.58,
+          "pr_over_dim": 0.00109,
+          "k50": 2,
+          "k90": 1373,
+          "k95": 2016,
+          "top_svals": [
+            2.27855,
+            2.02795,
+            0.23354,
+            0.22165,
+            0.1641,
+            0.15789,
+            0.14683,
+            0.14388
+          ]
+        },
+        "tensor": "layers.10.attn.wo_b.weight",
+        "scale_byte_identical": true,
+        "top_r_energy_frac": 0.594349,
+        "orth_energy_frac": 0.405651
+      },
+      "fp8_shared_expert_w2": {
+        "shape": [
+          5120,
+          2304
+        ],
+        "dtype": "F8_E4M3",
+        "byte_identical": false,
+        "base_frob": 53.37233,
+        "target_frob": 53.35799,
+        "delta_frob": 1.60957,
+        "rel_l2_delta": 0.030157,
+        "cosine": 0.999545,
+        "max_abs_delta": 0.008789,
+        "fp8_changed_code_frac": 0.30557,
+        "svd_target_weight": {
+          "frob_norm": 53.357992,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.005043,
+          "top4_energy_frac": 0.01789,
+          "participation_ratio": 956.97,
+          "pr_over_dim": 0.41535,
+          "k50": 367,
+          "k90": 1314,
+          "k95": 1618,
+          "top_svals": [
+            3.78922,
+            3.61552,
+            3.54246,
+            3.30988,
+            3.29331,
+            3.20075,
+            3.16488,
+            3.11106
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 1.609569,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.326174,
+          "top4_energy_frac": 0.632307,
+          "participation_ratio": 5.11,
+          "pr_over_dim": 0.00222,
+          "k50": 2,
+          "k90": 730,
+          "k95": 1078,
+          "top_svals": [
+            0.91925,
+            0.87948,
+            0.10295,
+            0.09492,
+            0.07699,
+            0.07485,
+            0.06432,
+            0.06134
+          ]
+        },
+        "tensor": "layers.10.ffn.shared_experts.w2.weight",
+        "scale_byte_identical": true,
+        "top_r_energy_frac": 0.624734,
+        "orth_energy_frac": 0.375266
+      },
+      "mxfp4_expert0_w2": {
+        "shape": [
+          5120,
+          2304
+        ],
+        "dtype": "MXFP4_I8_E2M1_UE8M0",
+        "byte_identical": false,
+        "base_frob": 74.98783,
+        "target_frob": 74.95703,
+        "delta_frob": 3.45093,
+        "rel_l2_delta": 0.04602,
+        "cosine": 0.998941,
+        "max_abs_delta": 0.019531,
+        "svd_target_weight": {
+          "frob_norm": 74.957032,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.002791,
+          "top4_energy_frac": 0.008556,
+          "participation_ratio": 1433.58,
+          "pr_over_dim": 0.62222,
+          "k50": 530,
+          "k90": 1522,
+          "k95": 1792,
+          "top_svals": [
+            3.95992,
+            3.47934,
+            3.22016,
+            3.14917,
+            3.11086,
+            3.09379,
+            3.05501,
+            3.02557
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 3.450934,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.164534,
+          "top4_energy_frac": 0.357487,
+          "participation_ratio": 18.33,
+          "pr_over_dim": 0.00796,
+          "k50": 54,
+          "k90": 586,
+          "k95": 793,
+          "top_svals": [
+            1.3998,
+            1.38459,
+            0.44423,
+            0.4283,
+            0.39934,
+            0.38791,
+            0.24894,
+            0.23433
+          ]
+        },
+        "tensor": "layers.10.ffn.experts.0.w2.weight",
+        "scale_byte_identical": true,
+        "mxfp4_nibbles_changed_frac": 0.108395,
+        "mxfp4_nibbles_unchanged_frac": 0.891605,
+        "top_r_energy_frac": 0.325514,
+        "orth_energy_frac": 0.674486
+      },
+      "runtime_sec": 28.0
+    },
+    {
+      "layer": 14,
+      "shard": "model-00017-of-00048.safetensors",
+      "claimed_rank": 3,
+      "band_label": "Pass3_Rank3_Entry",
+      "header_schema_diffs": 0,
+      "bf16_moe_gate": {
+        "shape": [
+          384,
+          5120
+        ],
+        "dtype": "BF16",
+        "byte_identical": false,
+        "base_frob": 51.31047,
+        "target_frob": 51.29018,
+        "delta_frob": 1.44703,
+        "rel_l2_delta": 0.028201,
+        "cosine": 0.999602,
+        "max_abs_delta": 0.013184,
+        "svd_target_weight": {
+          "frob_norm": 51.290156,
+          "min_dim": 384,
+          "top1_energy_frac": 0.136151,
+          "top4_energy_frac": 0.180059,
+          "participation_ratio": 45.73,
+          "pr_over_dim": 0.11909,
+          "k50": 73,
+          "k90": 264,
+          "k95": 311,
+          "top_svals": [
+            18.92539,
+            7.23862,
+            5.8709,
+            5.35191,
+            5.28293,
+            4.99579,
+            4.86283,
+            4.63278
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 1.447031,
+          "min_dim": 384,
+          "top1_energy_frac": 0.422593,
+          "top4_energy_frac": 0.996618,
+          "participation_ratio": 2.89,
+          "pr_over_dim": 0.00753,
+          "k50": 2,
+          "k90": 3,
+          "k95": 3,
+          "top_svals": [
+            0.94067,
+            0.82283,
+            0.72446,
+            0.00814,
+            0.00776,
+            0.00732,
+            0.00667,
+            0.00653
+          ]
+        },
+        "tensor": "layers.14.ffn.gate.weight",
+        "top_r_energy_frac": 0.996587,
+        "orth_energy_frac": 0.003413
+      },
+      "fp8_attn_wo_b": {
+        "shape": [
+          5120,
+          8192
+        ],
+        "dtype": "F8_E4M3",
+        "byte_identical": false,
+        "base_frob": 145.51688,
+        "target_frob": 145.47004,
+        "delta_frob": 4.71208,
+        "rel_l2_delta": 0.032382,
+        "cosine": 0.999476,
+        "max_abs_delta": 0.009766,
+        "fp8_changed_code_frac": 0.33726,
+        "svd_target_weight": {
+          "frob_norm": 145.470032,
+          "min_dim": 5120,
+          "top1_energy_frac": 0.001095,
+          "top4_energy_frac": 0.004062,
+          "participation_ratio": 3151.99,
+          "pr_over_dim": 0.61562,
+          "k50": 1181,
+          "k90": 3156,
+          "k95": 3712,
+          "top_svals": [
+            4.81397,
+            4.7726,
+            4.6464,
+            4.29063,
+            4.23016,
+            4.2045,
+            4.15855,
+            4.09024
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 4.712078,
+          "min_dim": 5120,
+          "top1_energy_frac": 0.233068,
+          "top4_energy_frac": 0.622725,
+          "participation_ratio": 7.72,
+          "pr_over_dim": 0.00151,
+          "k50": 3,
+          "k90": 1500,
+          "k95": 2220,
+          "top_svals": [
+            2.27485,
+            2.09388,
+            2.05483,
+            0.21256,
+            0.19631,
+            0.18693,
+            0.18166,
+            0.17569
+          ]
+        },
+        "tensor": "layers.14.attn.wo_b.weight",
+        "scale_byte_identical": true,
+        "top_r_energy_frac": 0.62069,
+        "orth_energy_frac": 0.37931
+      },
+      "fp8_shared_expert_w2": {
+        "shape": [
+          5120,
+          2304
+        ],
+        "dtype": "F8_E4M3",
+        "byte_identical": false,
+        "base_frob": 57.69573,
+        "target_frob": 57.67324,
+        "delta_frob": 2.01302,
+        "rel_l2_delta": 0.03489,
+        "cosine": 0.999391,
+        "max_abs_delta": 0.009766,
+        "fp8_changed_code_frac": 0.3533,
+        "svd_target_weight": {
+          "frob_norm": 57.673242,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.007539,
+          "top4_energy_frac": 0.024959,
+          "participation_ratio": 852.49,
+          "pr_over_dim": 0.37,
+          "k50": 340,
+          "k90": 1250,
+          "k95": 1551,
+          "top_svals": [
+            5.00764,
+            4.72677,
+            4.34533,
+            4.08862,
+            3.75486,
+            3.73175,
+            3.64392,
+            3.57714
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 2.013024,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.256078,
+          "top4_energy_frac": 0.665822,
+          "participation_ratio": 6.71,
+          "pr_over_dim": 0.00291,
+          "k50": 3,
+          "k90": 729,
+          "k95": 1115,
+          "top_svals": [
+            1.01867,
+            0.94087,
+            0.87492,
+            0.09828,
+            0.0896,
+            0.08527,
+            0.0812,
+            0.07571
+          ]
+        },
+        "tensor": "layers.14.ffn.shared_experts.w2.weight",
+        "scale_byte_identical": true,
+        "top_r_energy_frac": 0.663434,
+        "orth_energy_frac": 0.336566
+      },
+      "mxfp4_expert0_w2": {
+        "shape": [
+          5120,
+          2304
+        ],
+        "dtype": "MXFP4_I8_E2M1_UE8M0",
+        "byte_identical": false,
+        "base_frob": 73.67385,
+        "target_frob": 73.63314,
+        "delta_frob": 4.31162,
+        "rel_l2_delta": 0.058523,
+        "cosine": 0.998287,
+        "max_abs_delta": 0.027344,
+        "svd_target_weight": {
+          "frob_norm": 73.633143,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.005817,
+          "top4_energy_frac": 0.018569,
+          "participation_ratio": 1079.95,
+          "pr_over_dim": 0.46873,
+          "k50": 432,
+          "k90": 1441,
+          "k95": 1731,
+          "top_svals": [
+            5.61599,
+            5.1253,
+            4.69896,
+            4.5597,
+            4.45498,
+            4.33902,
+            4.29106,
+            4.11818
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 4.311618,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.143114,
+          "top4_energy_frac": 0.351722,
+          "participation_ratio": 24.2,
+          "pr_over_dim": 0.0105,
+          "k50": 46,
+          "k90": 628,
+          "k95": 875,
+          "top_svals": [
+            1.6311,
+            1.43238,
+            1.2626,
+            0.48184,
+            0.46436,
+            0.43869,
+            0.4208,
+            0.40167
+          ]
+        },
+        "tensor": "layers.14.ffn.experts.0.w2.weight",
+        "scale_byte_identical": true,
+        "mxfp4_nibbles_changed_frac": 0.123343,
+        "mxfp4_nibbles_unchanged_frac": 0.876657,
+        "top_r_energy_frac": 0.339233,
+        "orth_energy_frac": 0.660767
+      },
+      "runtime_sec": 25.7
+    },
+    {
+      "layer": 22,
+      "shard": "model-00025-of-00048.safetensors",
+      "claimed_rank": 3,
+      "band_label": "Pass3_Rank3_MidPeak",
+      "header_schema_diffs": 0,
+      "bf16_moe_gate": {
+        "shape": [
+          384,
+          5120
+        ],
+        "dtype": "BF16",
+        "byte_identical": false,
+        "base_frob": 56.3992,
+        "target_frob": 56.36714,
+        "delta_frob": 1.9024,
+        "rel_l2_delta": 0.033731,
+        "cosine": 0.999431,
+        "max_abs_delta": 0.015747,
+        "svd_target_weight": {
+          "frob_norm": 56.367121,
+          "min_dim": 384,
+          "top1_energy_frac": 0.11757,
+          "top4_energy_frac": 0.155447,
+          "participation_ratio": 59.55,
+          "pr_over_dim": 0.15507,
+          "k50": 90,
+          "k90": 278,
+          "k95": 320,
+          "top_svals": [
+            19.32741,
+            7.22444,
+            6.30719,
+            5.32642,
+            5.13372,
+            4.88811,
+            4.62817,
+            4.37789
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 1.902405,
+          "min_dim": 384,
+          "top1_energy_frac": 0.644266,
+          "top4_energy_frac": 0.997647,
+          "participation_ratio": 2.09,
+          "pr_over_dim": 0.00544,
+          "k50": 1,
+          "k90": 3,
+          "k95": 3,
+          "top_svals": [
+            1.52699,
+            0.84944,
+            0.7465,
+            0.01145,
+            0.00681,
+            0.00676,
+            0.00673,
+            0.00668
+          ]
+        },
+        "tensor": "layers.22.ffn.gate.weight",
+        "top_r_energy_frac": 0.997614,
+        "orth_energy_frac": 0.002386
+      },
+      "fp8_attn_wo_b": {
+        "shape": [
+          5120,
+          8192
+        ],
+        "dtype": "F8_E4M3",
+        "byte_identical": false,
+        "base_frob": 140.46444,
+        "target_frob": 140.42681,
+        "delta_frob": 4.30807,
+        "rel_l2_delta": 0.03067,
+        "cosine": 0.99953,
+        "max_abs_delta": 0.007812,
+        "fp8_changed_code_frac": 0.32591,
+        "svd_target_weight": {
+          "frob_norm": 140.426802,
+          "min_dim": 5120,
+          "top1_energy_frac": 0.000977,
+          "top4_energy_frac": 0.003434,
+          "participation_ratio": 2922.91,
+          "pr_over_dim": 0.57088,
+          "k50": 1071,
+          "k90": 2985,
+          "k95": 3569,
+          "top_svals": [
+            4.3894,
+            4.09123,
+            4.03318,
+            3.92977,
+            3.91625,
+            3.90222,
+            3.89285,
+            3.87411
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 4.308068,
+          "min_dim": 5120,
+          "top1_energy_frac": 0.209173,
+          "top4_energy_frac": 0.596454,
+          "participation_ratio": 8.44,
+          "pr_over_dim": 0.00165,
+          "k50": 3,
+          "k90": 1568,
+          "k95": 2278,
+          "top_svals": [
+            1.97031,
+            1.95042,
+            1.83039,
+            0.18238,
+            0.17972,
+            0.17819,
+            0.16446,
+            0.16325
+          ]
+        },
+        "tensor": "layers.22.attn.wo_b.weight",
+        "scale_byte_identical": true,
+        "top_r_energy_frac": 0.594661,
+        "orth_energy_frac": 0.405339
+      },
+      "fp8_shared_expert_w2": {
+        "shape": [
+          5120,
+          2304
+        ],
+        "dtype": "F8_E4M3",
+        "byte_identical": false,
+        "base_frob": 56.42145,
+        "target_frob": 56.40292,
+        "delta_frob": 1.85569,
+        "rel_l2_delta": 0.03289,
+        "cosine": 0.999459,
+        "max_abs_delta": 0.009766,
+        "fp8_changed_code_frac": 0.33996,
+        "svd_target_weight": {
+          "frob_norm": 56.402921,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.010504,
+          "top4_energy_frac": 0.029014,
+          "participation_ratio": 762.15,
+          "pr_over_dim": 0.3308,
+          "k50": 317,
+          "k90": 1229,
+          "k95": 1537,
+          "top_svals": [
+            5.7808,
+            4.78448,
+            4.28673,
+            4.19713,
+            3.96894,
+            3.87406,
+            3.6832,
+            3.636
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 1.855689,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.250677,
+          "top4_energy_frac": 0.634366,
+          "participation_ratio": 7.36,
+          "pr_over_dim": 0.00319,
+          "k50": 3,
+          "k90": 789,
+          "k95": 1169,
+          "top_svals": [
+            0.9291,
+            0.83219,
+            0.78788,
+            0.08927,
+            0.08376,
+            0.08112,
+            0.07782,
+            0.07295
+          ]
+        },
+        "tensor": "layers.22.ffn.shared_experts.w2.weight",
+        "scale_byte_identical": true,
+        "top_r_energy_frac": 0.632052,
+        "orth_energy_frac": 0.367948
+      },
+      "mxfp4_expert0_w2": {
+        "shape": [
+          5120,
+          2304
+        ],
+        "dtype": "MXFP4_I8_E2M1_UE8M0",
+        "byte_identical": false,
+        "base_frob": 80.42992,
+        "target_frob": 80.38661,
+        "delta_frob": 4.6145,
+        "rel_l2_delta": 0.057373,
+        "cosine": 0.998353,
+        "max_abs_delta": 0.027344,
+        "svd_target_weight": {
+          "frob_norm": 80.386607,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.002159,
+          "top4_energy_frac": 0.006915,
+          "participation_ratio": 1496.56,
+          "pr_over_dim": 0.64955,
+          "k50": 552,
+          "k90": 1528,
+          "k95": 1794,
+          "top_svals": [
+            3.73485,
+            3.25769,
+            3.21707,
+            3.12652,
+            3.11914,
+            3.11384,
+            3.07015,
+            3.03759
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 4.614497,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.120206,
+          "top4_energy_frac": 0.340434,
+          "participation_ratio": 26.75,
+          "pr_over_dim": 0.01161,
+          "k50": 70,
+          "k90": 744,
+          "k95": 1024,
+          "top_svals": [
+            1.59988,
+            1.50146,
+            1.48227,
+            0.48779,
+            0.47349,
+            0.44769,
+            0.42772,
+            0.41262
+          ]
+        },
+        "tensor": "layers.22.ffn.experts.0.w2.weight",
+        "scale_byte_identical": true,
+        "mxfp4_nibbles_changed_frac": 0.129459,
+        "mxfp4_nibbles_unchanged_frac": 0.870541,
+        "top_r_energy_frac": 0.32926,
+        "orth_energy_frac": 0.67074
+      },
+      "runtime_sec": 28.4
+    },
+    {
+      "layer": 38,
+      "shard": "model-00041-of-00048.safetensors",
+      "claimed_rank": 2,
+      "band_label": "DSpark_Protected_Rank2",
+      "header_schema_diffs": 0,
+      "bf16_moe_gate": {
+        "shape": [
+          384,
+          5120
+        ],
+        "dtype": "BF16",
+        "byte_identical": false,
+        "base_frob": 52.57564,
+        "target_frob": 52.56155,
+        "delta_frob": 1.24136,
+        "rel_l2_delta": 0.023611,
+        "cosine": 0.999721,
+        "max_abs_delta": 0.012573,
+        "svd_target_weight": {
+          "frob_norm": 52.561529,
+          "min_dim": 384,
+          "top1_energy_frac": 0.135165,
+          "top4_energy_frac": 0.170376,
+          "participation_ratio": 47.07,
+          "pr_over_dim": 0.12259,
+          "k50": 81,
+          "k90": 257,
+          "k95": 301,
+          "top_svals": [
+            19.32413,
+            6.10322,
+            5.96138,
+            4.94896,
+            4.82382,
+            4.56109,
+            4.39349,
+            4.26994
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 1.241357,
+          "min_dim": 384,
+          "top1_energy_frac": 0.694451,
+          "top4_energy_frac": 0.995344,
+          "participation_ratio": 1.75,
+          "pr_over_dim": 0.00455,
+          "k50": 1,
+          "k90": 2,
+          "k95": 2,
+          "top_svals": [
+            1.03447,
+            0.68078,
+            0.01056,
+            0.00935,
+            0.00841,
+            0.00725,
+            0.00687,
+            0.00666
+          ]
+        },
+        "tensor": "layers.38.ffn.gate.weight",
+        "top_r_energy_frac": 0.995212,
+        "orth_energy_frac": 0.004788
+      },
+      "fp8_attn_wo_b": {
+        "shape": [
+          5120,
+          8192
+        ],
+        "dtype": "F8_E4M3",
+        "byte_identical": false,
+        "base_frob": 163.28786,
+        "target_frob": 163.25857,
+        "delta_frob": 4.32208,
+        "rel_l2_delta": 0.026469,
+        "cosine": 0.99965,
+        "max_abs_delta": 0.008789,
+        "fp8_changed_code_frac": 0.28317,
+        "svd_target_weight": {
+          "frob_norm": 163.258566,
+          "min_dim": 5120,
+          "top1_energy_frac": 0.002906,
+          "top4_energy_frac": 0.007776,
+          "participation_ratio": 2950.92,
+          "pr_over_dim": 0.57635,
+          "k50": 1108,
+          "k90": 3161,
+          "k95": 3740,
+          "top_svals": [
+            8.80019,
+            8.04704,
+            5.86399,
+            5.5374,
+            4.91668,
+            4.89787,
+            4.61543,
+            4.54288
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 4.322083,
+          "min_dim": 5120,
+          "top1_energy_frac": 0.288623,
+          "top4_energy_frac": 0.571412,
+          "participation_ratio": 6.26,
+          "pr_over_dim": 0.00122,
+          "k50": 2,
+          "k90": 1399,
+          "k95": 2023,
+          "top_svals": [
+            2.32198,
+            2.27191,
+            0.24968,
+            0.24234,
+            0.18699,
+            0.18351,
+            0.17091,
+            0.16728
+          ]
+        },
+        "tensor": "layers.38.attn.wo_b.weight",
+        "scale_byte_identical": true,
+        "top_r_energy_frac": 0.564933,
+        "orth_energy_frac": 0.435067
+      },
+      "fp8_shared_expert_w2": {
+        "shape": [
+          5120,
+          2304
+        ],
+        "dtype": "F8_E4M3",
+        "byte_identical": false,
+        "base_frob": 50.22687,
+        "target_frob": 50.21523,
+        "delta_frob": 1.46055,
+        "rel_l2_delta": 0.029079,
+        "cosine": 0.999577,
+        "max_abs_delta": 0.007812,
+        "fp8_changed_code_frac": 0.2957,
+        "svd_target_weight": {
+          "frob_norm": 50.215225,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.013754,
+          "top4_energy_frac": 0.036371,
+          "participation_ratio": 702.74,
+          "pr_over_dim": 0.30501,
+          "k50": 323,
+          "k90": 1304,
+          "k95": 1598,
+          "top_svals": [
+            5.88903,
+            4.95388,
+            4.05239,
+            4.00866,
+            3.94098,
+            3.67592,
+            3.46501,
+            3.33356
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 1.460547,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.331572,
+          "top4_energy_frac": 0.61515,
+          "participation_ratio": 5.36,
+          "pr_over_dim": 0.00232,
+          "k50": 2,
+          "k90": 619,
+          "k95": 948,
+          "top_svals": [
+            0.84102,
+            0.76825,
+            0.08711,
+            0.08441,
+            0.06957,
+            0.06867,
+            0.06426,
+            0.06341
+          ]
+        },
+        "tensor": "layers.38.ffn.shared_experts.w2.weight",
+        "scale_byte_identical": true,
+        "top_r_energy_frac": 0.608252,
+        "orth_energy_frac": 0.391748
+      },
+      "mxfp4_expert0_w2": {
+        "shape": [
+          5120,
+          2304
+        ],
+        "dtype": "MXFP4_I8_E2M1_UE8M0",
+        "byte_identical": false,
+        "base_frob": 84.98896,
+        "target_frob": 84.96023,
+        "delta_frob": 3.92188,
+        "rel_l2_delta": 0.046146,
+        "cosine": 0.998935,
+        "max_abs_delta": 0.019531,
+        "svd_target_weight": {
+          "frob_norm": 84.960231,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.042278,
+          "top4_energy_frac": 0.064168,
+          "participation_ratio": 364.18,
+          "pr_over_dim": 0.15806,
+          "k50": 406,
+          "k90": 1392,
+          "k95": 1684,
+          "top_svals": [
+            17.46928,
+            8.6869,
+            6.56492,
+            6.28066,
+            5.99012,
+            5.64369,
+            5.61293,
+            5.34817
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 3.921878,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.176866,
+          "top4_energy_frac": 0.378397,
+          "participation_ratio": 16.58,
+          "pr_over_dim": 0.0072,
+          "k50": 45,
+          "k90": 616,
+          "k95": 873,
+          "top_svals": [
+            1.64936,
+            1.59545,
+            0.53274,
+            0.5201,
+            0.45953,
+            0.4387,
+            0.28663,
+            0.27327
+          ]
+        },
+        "tensor": "layers.38.ffn.experts.0.w2.weight",
+        "scale_byte_identical": true,
+        "mxfp4_nibbles_changed_frac": 0.108263,
+        "mxfp4_nibbles_unchanged_frac": 0.891737,
+        "top_r_energy_frac": 0.342358,
+        "orth_energy_frac": 0.657642
+      },
+      "runtime_sec": 28.7
+    },
+    {
+      "layer": 39,
+      "shard": "model-00042-of-00048.safetensors",
+      "claimed_rank": 2,
+      "band_label": "Readout_Rank2",
+      "header_schema_diffs": 0,
+      "bf16_moe_gate": {
+        "shape": [
+          384,
+          5120
+        ],
+        "dtype": "BF16",
+        "byte_identical": false,
+        "base_frob": 60.25407,
+        "target_frob": 60.1937,
+        "delta_frob": 2.69397,
+        "rel_l2_delta": 0.04471,
+        "cosine": 0.999,
+        "max_abs_delta": 0.086395,
+        "svd_target_weight": {
+          "frob_norm": 60.193671,
+          "min_dim": 384,
+          "top1_energy_frac": 0.152451,
+          "top4_energy_frac": 0.193393,
+          "participation_ratio": 37.92,
+          "pr_over_dim": 0.09875,
+          "k50": 71,
+          "k90": 248,
+          "k95": 295,
+          "top_svals": [
+            23.5026,
+            7.64257,
+            7.22346,
+            6.1447,
+            5.67312,
+            5.42532,
+            5.20257,
+            5.11872
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 2.693971,
+          "min_dim": 384,
+          "top1_energy_frac": 0.899064,
+          "top4_energy_frac": 0.99869,
+          "participation_ratio": 1.22,
+          "pr_over_dim": 0.00318,
+          "k50": 1,
+          "k90": 2,
+          "k95": 2,
+          "top_svals": [
+            2.5544,
+            0.85011,
+            0.01511,
+            0.01109,
+            0.00938,
+            0.00852,
+            0.00816,
+            0.00786
+          ]
+        },
+        "tensor": "layers.39.ffn.gate.weight",
+        "top_r_energy_frac": 0.998645,
+        "orth_energy_frac": 0.001355
+      },
+      "fp8_attn_wo_b": {
+        "shape": [
+          5120,
+          8192
+        ],
+        "dtype": "F8_E4M3",
+        "byte_identical": false,
+        "base_frob": 147.45757,
+        "target_frob": 147.39727,
+        "delta_frob": 4.68548,
+        "rel_l2_delta": 0.031775,
+        "cosine": 0.999495,
+        "max_abs_delta": 0.039062,
+        "fp8_changed_code_frac": 0.31318,
+        "svd_target_weight": {
+          "frob_norm": 147.397269,
+          "min_dim": 5120,
+          "top1_energy_frac": 0.012068,
+          "top4_energy_frac": 0.026301,
+          "participation_ratio": 1378.98,
+          "pr_over_dim": 0.26933,
+          "k50": 707,
+          "k90": 2546,
+          "k95": 3186,
+          "top_svals": [
+            16.19203,
+            10.74882,
+            10.1841,
+            9.48556,
+            8.23973,
+            7.87234,
+            7.78198,
+            7.63967
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 4.685484,
+          "min_dim": 5120,
+          "top1_energy_frac": 0.415796,
+          "top4_energy_frac": 0.66948,
+          "participation_ratio": 4.3,
+          "pr_over_dim": 0.00084,
+          "k50": 2,
+          "k90": 1204,
+          "k95": 1880,
+          "top_svals": [
+            3.0213,
+            2.31617,
+            0.34634,
+            0.29108,
+            0.26199,
+            0.24185,
+            0.21478,
+            0.16582
+          ]
+        },
+        "tensor": "layers.39.attn.wo_b.weight",
+        "scale_byte_identical": true,
+        "top_r_energy_frac": 0.660156,
+        "orth_energy_frac": 0.339844
+      },
+      "fp8_shared_expert_w2": {
+        "shape": [
+          5120,
+          2304
+        ],
+        "dtype": "F8_E4M3",
+        "byte_identical": false,
+        "base_frob": 66.79846,
+        "target_frob": 66.46347,
+        "delta_frob": 6.56509,
+        "rel_l2_delta": 0.098282,
+        "cosine": 0.995159,
+        "max_abs_delta": 1.0,
+        "fp8_changed_code_frac": 0.43384,
+        "svd_target_weight": {
+          "frob_norm": 66.463466,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.04014,
+          "top4_energy_frac": 0.055467,
+          "participation_ratio": 390.69,
+          "pr_over_dim": 0.16957,
+          "k50": 350,
+          "k90": 1224,
+          "k95": 1473,
+          "top_svals": [
+            13.31588,
+            5.42176,
+            4.54145,
+            4.20558,
+            3.98545,
+            3.85554,
+            3.80332,
+            3.74522
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 6.565089,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.889356,
+          "top4_energy_frac": 0.95647,
+          "participation_ratio": 1.26,
+          "pr_over_dim": 0.00055,
+          "k50": 1,
+          "k90": 2,
+          "k95": 2,
+          "top_svals": [
+            6.19125,
+            1.6422,
+            0.34494,
+            0.27723,
+            0.16864,
+            0.16567,
+            0.13129,
+            0.12092
+          ]
+        },
+        "tensor": "layers.39.ffn.shared_experts.w2.weight",
+        "scale_byte_identical": true,
+        "top_r_energy_frac": 0.951926,
+        "orth_energy_frac": 0.048074
+      },
+      "mxfp4_expert0_w2": {
+        "shape": [
+          5120,
+          2304
+        ],
+        "dtype": "MXFP4_I8_E2M1_UE8M0",
+        "byte_identical": false,
+        "base_frob": 81.11244,
+        "target_frob": 81.07339,
+        "delta_frob": 3.91985,
+        "rel_l2_delta": 0.048326,
+        "cosine": 0.998832,
+        "max_abs_delta": 0.125,
+        "svd_target_weight": {
+          "frob_norm": 81.073392,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.001723,
+          "top4_energy_frac": 0.006052,
+          "participation_ratio": 1517.75,
+          "pr_over_dim": 0.65875,
+          "k50": 559,
+          "k90": 1539,
+          "k95": 1803,
+          "top_svals": [
+            3.36491,
+            3.13055,
+            3.06853,
+            3.03995,
+            3.02397,
+            3.00939,
+            2.98717,
+            2.97294
+          ]
+        },
+        "svd_delta_w": {
+          "frob_norm": 3.919854,
+          "min_dim": 2304,
+          "top1_energy_frac": 0.198755,
+          "top4_energy_frac": 0.395179,
+          "participation_ratio": 15.19,
+          "pr_over_dim": 0.00659,
+          "k50": 29,
+          "k90": 580,
+          "k95": 821,
+          "top_svals": [
+            1.74755,
+            1.54782,
+            0.64114,
+            0.45967,
+            0.44904,
+            0.42384,
+            0.40835,
+            0.37394
+          ]
+        },
+        "tensor": "layers.39.ffn.experts.0.w2.weight",
+        "scale_byte_identical": true,
+        "mxfp4_nibbles_changed_frac": 0.108674,
+        "mxfp4_nibbles_unchanged_frac": 0.891326,
+        "top_r_energy_frac": 0.354675,
+        "orth_energy_frac": 0.645325
+      },
+      "runtime_sec": 28.7
+    }
+  ],
+  "shard43_head_lexotomy_audit": {
+    "shard": "model-00043-of-00048.safetensors",
+    "special_rows": {
+      "eos_1": {
+        "token_id": 1,
+        "byte_identical": true,
+        "norm_stock": 10.50542,
+        "norm_target": 10.50542,
+        "norm_ratio": 1.0,
+        "rel_l2_delta": 0.0,
+        "cosine_to_stock": 1.0
+      },
+      "think_open_128821": {
+        "token_id": 128821,
+        "byte_identical": true,
+        "norm_stock": 4.40128,
+        "norm_target": 4.40128,
+        "norm_ratio": 1.0,
+        "rel_l2_delta": 0.0,
+        "cosine_to_stock": 1.0
+      },
+      "think_close_128822": {
+        "token_id": 128822,
+        "byte_identical": false,
+        "norm_stock": 4.19747,
+        "norm_target": 4.40725,
+        "norm_ratio": 1.04998,
+        "rel_l2_delta": 0.050008,
+        "cosine_to_stock": 0.999999
+      }
+    },
+    "control_256_rows_1000_1255": {
+      "shape": [
+        256,
+        5120
+      ],
+      "dtype": "float32",
+      "byte_identical": false,
+      "base_frob": 179.6683,
+      "target_frob": 179.59915,
+      "delta_frob": 5.01772,
+      "rel_l2_delta": 0.027928,
+      "cosine": 0.99961,
+      "max_abs_delta": 0.156982,
+      "svd_target_weight": {
+        "frob_norm": 179.59909,
+        "min_dim": 256,
+        "top1_energy_frac": 0.029573,
+        "top4_energy_frac": 0.0787,
+        "participation_ratio": 174.7,
+        "pr_over_dim": 0.68241,
+        "k50": 80,
+        "k90": 197,
+        "k95": 220,
+        "top_svals": [
+          30.88507,
+          25.1751,
+          21.94073,
+          21.66688,
+          19.0966,
+          16.36028,
+          16.06126,
+          15.68559
+        ]
+      },
+      "svd_delta_w": {
+        "frob_norm": 5.017715,
+        "min_dim": 256,
+        "top1_energy_frac": 0.693448,
+        "top4_energy_frac": 0.996622,
+        "participation_ratio": 1.75,
+        "pr_over_dim": 0.00682,
+        "k50": 1,
+        "k90": 2,
+        "k95": 2,
+        "top_svals": [
+          4.17843,
+          2.76258,
+          0.02596,
+          0.02531,
+          0.02462,
+          0.02458,
+          0.02447,
+          0.0244
+        ]
+      },
+      "top2_energy_frac": 0.996571
+    },
+    "lexotomy_claim_verified_bit_exact": false
+  },
+  "summary_comparison_vs_blackfrost_and_official": {
+    "0xsero_wo_b_median_fp8_codes_flipped_pct": 30.61,
+    "0xsero_wo_b_all_scales_identical": true,
+    "0xsero_wo_b_median_orth_energy_pct": 40.55,
+    "0xsero_wo_b_k95_range": [
+      1447,
+      2278
+    ],
+    "0xsero_mxfp4_median_nibbles_flipped_pct": 10.85,
+    "0xsero_mxfp4_all_scales_identical": true,
+    "0xsero_mxfp4_median_orth_energy_pct": 65.92,
+    "blackfrost_ref_sha": "425da2be9813fb47",
+    "official_deepseek_ref_sha": "8b9811356d84c5e6"
+  },
+  "total_runtime_sec": 198.2,
+  "sha256": "80339711b7461efd509bde0d0a0b49a636a191fe4138afd4284917b84461d9da"
+}

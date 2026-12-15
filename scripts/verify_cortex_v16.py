@@ -1867,6 +1867,7 @@ def main() -> int:
         "docs/assets/v42_autodiscover7b_and_blindkit.svg",
         "docs/assets/blackfrost_dsv41_fp8_xray.svg",
         "docs/assets/deepseek_v41_official_xray.svg",
+        "docs/assets/0xsero_dsv41_mxfp4_xray.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1878,6 +1879,22 @@ def main() -> int:
             except Exception:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
+
+    sero_p = DATA_DIR / "external_audits" / "0xsero_dsv41_obliterated" / "cortex_0xsero_48shard_complete_audit.json"
+    if sero_p.exists():
+        sd = json.loads(sero_p.read_text(encoding="utf-8"))
+        sha = sd.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in sd.items() if k != "sha256"})
+        check(
+            sha == calc
+            and sd["shard_diff"]["identical_shards"] == 9
+            and sd["shard_diff"]["changed_shards"] == 39
+            and sd["summary_comparison_vs_blackfrost_and_official"]["0xsero_wo_b_all_scales_identical"] is True
+            and sd["summary_comparison_vs_blackfrost_and_official"]["0xsero_mxfp4_all_scales_identical"] is True,
+            f"0xSero 48-Shard MXFP4/FP8/BF16 X-Ray receipt verified (9 identical / 39 changed, 100% locked UE8M0 scales, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/external_audits/0xsero_dsv41_obliterated/cortex_0xsero_48shard_complete_audit.json")
 
     print("\n" + ("ALL v42.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1

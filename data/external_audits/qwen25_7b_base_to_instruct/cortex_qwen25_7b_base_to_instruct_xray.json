@@ -1,0 +1,461 @@
+{
+  "schema_version": "cortex.cli_frontier_xray.v2",
+  "timestamp_utc": "2026-12-15T20:46:24.202723+00:00",
+  "base": "Qwen/Qwen2.5-7B@main",
+  "target": "Qwen/Qwen2.5-7B-Instruct@main",
+  "provenance_verdict": {
+    "classification": "FULL_RANK_CONTINUAL_TRAINING",
+    "confidence": "SPECTRAL_HIGH",
+    "summary": "Dense full-rank continual training / SFT / RL fingerprint (median \u0394W PR/d=10.0%, k95=1521, top-1 energy only 2.35%, 4/4 shards modified).",
+    "metrics": {
+      "changed_shard_frac": 1.0,
+      "n_svd_tensors": 6,
+      "median_dw_pr_over_dim": 0.09988,
+      "median_dw_top1_energy": 0.02349,
+      "median_dw_k95": 1521.0
+    }
+  },
+  "shard_diff": {
+    "total_shards": 4,
+    "identical_shards": 0,
+    "identical_gib": 0.0,
+    "changed_shards": 4,
+    "changed_gib": 14.19,
+    "added_shards": 0,
+    "removed_shards": 0,
+    "same_byte_size_changed_count": 4,
+    "identical_shard_names": [],
+    "changed_shard_names": [
+      "model-00001-of-00004.safetensors",
+      "model-00002-of-00004.safetensors",
+      "model-00003-of-00004.safetensors",
+      "model-00004-of-00004.safetensors"
+    ]
+  },
+  "non_weight_diff": {
+    "n_shared_non_weight": 10,
+    "n_identical": 6,
+    "n_changed": 4,
+    "changed_files": [
+      "README.md",
+      "config.json",
+      "generation_config.json",
+      "tokenizer_config.json"
+    ],
+    "text_diffs_preview": {
+      "config.json": [
+        "--- base/config.json",
+        "+++ target/config.json",
+        "@@ -4,12 +4,12 @@",
+        "   ],",
+        "   \"attention_dropout\": 0.0,",
+        "   \"bos_token_id\": 151643,",
+        "-  \"eos_token_id\": 151643,",
+        "+  \"eos_token_id\": 151645,",
+        "   \"hidden_act\": \"silu\",",
+        "   \"hidden_size\": 3584,",
+        "   \"initializer_range\": 0.02,",
+        "   \"intermediate_size\": 18944,",
+        "-  \"max_position_embeddings\": 131072,",
+        "+  \"max_position_embeddings\": 32768,",
+        "   \"max_window_layers\": 28,",
+        "   \"model_type\": \"qwen2\",",
+        "   \"num_attention_heads\": 28,",
+        "@@ -20,9 +20,8 @@",
+        "   \"sliding_window\": 131072,",
+        "   \"tie_word_embeddings\": false,",
+        "   \"torch_dtype\": \"bfloat16\",",
+        "-  \"transformers_version\": \"4.40.1\",",
+        "+  \"transformers_version\": \"4.43.1\",",
+        "   \"use_cache\": true,",
+        "-  \"use_mrope\": false,",
+        "   \"use_sliding_window\": false,",
+        "   \"vocab_size\": 152064",
+        " }"
+      ],
+      "generation_config.json": [
+        "--- base/generation_config.json",
+        "+++ target/generation_config.json",
+        "@@ -1,7 +1,14 @@",
+        " {",
+        "   \"bos_token_id\": 151643,",
+        "-  \"do_sample\": false,",
+        "-  \"eos_token_id\": 151643,",
+        "-  \"max_new_tokens\": 2048,",
+        "+  \"pad_token_id\": 151643,",
+        "+  \"do_sample\": true,",
+        "+  \"eos_token_id\": [",
+        "+    151645,",
+        "+    151643",
+        "+  ],",
+        "+  \"repetition_penalty\": 1.05,",
+        "+  \"temperature\": 0.7,",
+        "+  \"top_p\": 0.8,",
+        "+  \"top_k\": 20,",
+        "   \"transformers_version\": \"4.37.0\"",
+        " }"
+      ],
+      "tokenizer_config.json": [
+        "--- base/tokenizer_config.json",
+        "+++ target/tokenizer_config.json",
+        "@@ -195,9 +195,9 @@",
+        "     \"<|video_pad|>\"",
+        "   ],",
+        "   \"bos_token\": null,",
+        "-  \"chat_template\": \"{%- if tools %}\\n    {{- '<|im_start|>system\\\\n' }}\\n    {%- if messages[0]['role'] == 'system' %}\\n        {{- messages[0]['content'] }}\\n    {%- else %}\\n        {{- 'You are a helpful assistant.' }}\\n    {%- endif %}\\n    {{- \\\"\\\\n\\\\n# Tools\\\\n\\\\nYou may call one or more functions to assist with the user query.\\\\n\\\\nYou are provided with function signatures within <tools></tools> XML tags:\\\\n<tools>\\\" }}\\n    {%- for tool in tools %}\\n        {{- \\\"\\\\n\\\" }}\\n        {{- tool | tojson }}\\n    {%- endfor %}\\n    {{- \\\"\\\\n</tools>\\\\n\\\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\\\n<tool_call>\\\\n{\\\\\\\"name\\\\\\\": <function-name>, \\\\\\\"arguments\\\\\\\": <args-json-object>}\\\\n</tool_call><|im_end|>\\\\n\\\" }}\\n{%- else %}\\n    {%- if messages[0]['role'] == 'system' %}\\n        {{- '<|im_start|>system\\\\n' + messages[0]['content'] + '<|im_end|>\\\\n' }}\\n    {%- else %}\\n        {{- '<|im_start|>system\\\\nYou are a helpful assistant.<|im_end|>\\\\n' }}\\n    {%- endif %}\\n{%- endif %}\\n{%- for message in messages %}\\n    {%- if (message.role == \\\"user\\\") or (message.role == \\\"system\\\" and not loop.first) or (message.role == \\\"assistant\\\" and not message.tool_calls) %}\\n        {{- '<|im_start|>' + message.role + '\\\\n' + message.content + '<|im_end|>' + '\\\\n' }}\\n    {%- elif message.role == \\\"assistant\\\" %}\\n        {{- '<|im_start|>' + message.role }}\\n        {%- if message.content %}\\n            {{- '\\\\n' + message.content }}\\n        {%- endif %}\\n        {%- for tool_call in message.tool_calls %}\\n            {%- if tool_call.function is defined %}\\n                {%- set tool_call = tool_call.function %}\\n            {%- endif %}\\n            {{- '\\\\n<tool_call>\\\\n{\\\"name\\\": \\\"' }}\\n            {{- tool_call.name }}\\n            {{- '\\\", \\\"arguments\\\": ' }}\\n            {{- tool_call.arguments | tojson }}\\n            {{- '}\\\\n</tool_call>' }}\\n        {%- endfor %}\\n        {{- '<|im_end|>\\\\n' }}\\n    {%- elif message.role == \\\"tool\\\" %}\\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \\\"tool\\\") %}\\n            {{- '<|im_start|>user' }}\\n        {%- endif %}\\n        {{- '\\\\n<tool_response>\\\\n' }}\\n        {{- message.content }}\\n        {{- '\\\\n</tool_response>' }}\\n        {%- if loop.last or (messages[loop.index0 + 1].role != \\\"tool\\\") %}\\n            {{- '<|im_end|>\\\\n' }}\\n        {%- endif %}\\n    {%- endif %}\\n{%- endfor %}\\n{%- if add_generation_prompt %}\\n    {{- '<|im_start|>assistant\\\\n' }}\\n{%- endif %}\\n\",",
+        "+  \"chat_template\": \"{%- if tools %}\\n    {{- '<|im_start|>system\\\\n' }}\\n    {%- if messages[0]['role'] == 'system' %}\\n        {{- messages[0]['content'] }}\\n    {%- else %}\\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\\n    {%- endif %}\\n    {{- \\\"\\\\n\\\\n# Tools\\\\n\\\\nYou may call one or more functions to assist with the user query.\\\\n\\\\nYou are provided with function signatures within <tools></tools> XML tags:\\\\n<tools>\\\" }}\\n    {%- for tool in tools %}\\n        {{- \\\"\\\\n\\\" }}\\n        {{- tool | tojson }}\\n    {%- endfor %}\\n    {{- \\\"\\\\n</tools>\\\\n\\\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\\\n<tool_call>\\\\n{\\\\\\\"name\\\\\\\": <function-name>, \\\\\\\"arguments\\\\\\\": <args-json-object>}\\\\n</tool_call><|im_end|>\\\\n\\\" }}\\n{%- else %}\\n    {%- if messages[0]['role'] == 'system' %}\\n        {{- '<|im_start|>system\\\\n' + messages[0]['content'] + '<|im_end|>\\\\n' }}\\n    {%- else %}\\n        {{- '<|im_start|>system\\\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\\\n' }}\\n    {%- endif %}\\n{%- endif %}\\n{%- for message in messages %}\\n    {%- if (message.role == \\\"user\\\") or (message.role == \\\"system\\\" and not loop.first) or (message.role == \\\"assistant\\\" and not message.tool_calls) %}\\n        {{- '<|im_start|>' + message.role + '\\\\n' + message.content + '<|im_end|>' + '\\\\n' }}\\n    {%- elif message.role == \\\"assistant\\\" %}\\n        {{- '<|im_start|>' + message.role }}\\n        {%- if message.content %}\\n            {{- '\\\\n' + message.content }}\\n        {%- endif %}\\n        {%- for tool_call in message.tool_calls %}\\n            {%- if tool_call.function is defined %}\\n                {%- set tool_call = tool_call.function %}\\n            {%- endif %}\\n            {{- '\\\\n<tool_call>\\\\n{\\\"name\\\": \\\"' }}\\n            {{- tool_call.name }}\\n            {{- '\\\", \\\"arguments\\\": ' }}\\n            {{- tool_call.arguments | tojson }}\\n            {{- '}\\\\n</tool_call>' }}\\n        {%- endfor %}\\n        {{- '<|im_end|>\\\\n' }}\\n    {%- elif message.role == \\\"tool\\\" %}\\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \\\"tool\\\") %}\\n            {{- '<|im_start|>user' }}\\n        {%- endif %}\\n        {{- '\\\\n<tool_response>\\\\n' }}\\n        {{- message.content }}\\n        {{- '\\\\n</tool_response>' }}\\n        {%- if loop.last or (messages[loop.index0 + 1].role != \\\"tool\\\") %}\\n            {{- '<|im_end|>\\\\n' }}\\n        {%- endif %}\\n    {%- endif %}\\n{%- endfor %}\\n{%- if add_generation_prompt %}\\n    {{- '<|im_start|>assistant\\\\n' }}\\n{%- endif %}\\n\",",
+        "   \"clean_up_tokenization_spaces\": false,",
+        "-  \"eos_token\": \"<|endoftext|>\",",
+        "+  \"eos_token\": \"<|im_end|>\",",
+        "   \"errors\": \"replace\",",
+        "   \"model_max_length\": 131072,",
+        "   \"pad_token\": \"<|endoftext|>\","
+      ]
+    }
+  },
+  "tensors": [
+    {
+      "shape": [
+        3584,
+        3584
+      ],
+      "dtype": "BF16",
+      "byte_identical": false,
+      "base_frob": 44.62908,
+      "target_frob": 44.58179,
+      "delta_frob": 0.93465,
+      "rel_l2_delta": 0.020943,
+      "cosine": 0.999781,
+      "max_abs_delta": 0.001465,
+      "svd_target_weight": {
+        "frob_norm": 44.581768,
+        "min_dim": 3584,
+        "top1_energy_frac": 0.018067,
+        "top4_energy_frac": 0.039438,
+        "participation_ratio": 906.24,
+        "pr_over_dim": 0.25286,
+        "k50": 557,
+        "k90": 1675,
+        "k95": 2017,
+        "top_svals": [
+          5.99246,
+          3.97267,
+          3.80581,
+          3.49416,
+          3.15015,
+          2.85221,
+          2.60116,
+          2.35134
+        ]
+      },
+      "svd_delta_w": {
+        "frob_norm": 0.934652,
+        "min_dim": 3584,
+        "top1_energy_frac": 0.017761,
+        "top4_energy_frac": 0.045333,
+        "participation_ratio": 524.45,
+        "pr_over_dim": 0.14633,
+        "k50": 251,
+        "k90": 1155,
+        "k95": 1532,
+        "top_svals": [
+          0.12456,
+          0.09946,
+          0.08719,
+          0.08119,
+          0.07783,
+          0.07489,
+          0.07284,
+          0.07089
+        ]
+      },
+      "tensor": "model.layers.0.self_attn.o_proj.weight"
+    },
+    {
+      "shape": [
+        3584,
+        3584
+      ],
+      "dtype": "BF16",
+      "byte_identical": false,
+      "base_frob": 57.57315,
+      "target_frob": 57.51194,
+      "delta_frob": 0.95243,
+      "rel_l2_delta": 0.016543,
+      "cosine": 0.999864,
+      "max_abs_delta": 0.001953,
+      "svd_target_weight": {
+        "frob_norm": 57.511913,
+        "min_dim": 3584,
+        "top1_energy_frac": 0.008676,
+        "top4_energy_frac": 0.01986,
+        "participation_ratio": 1073.41,
+        "pr_over_dim": 0.2995,
+        "k50": 421,
+        "k90": 1478,
+        "k95": 1850,
+        "top_svals": [
+          5.35702,
+          3.6456,
+          3.47989,
+          3.40466,
+          3.31148,
+          3.29711,
+          3.15177,
+          3.13846
+        ]
+      },
+      "svd_delta_w": {
+        "frob_norm": 0.952435,
+        "min_dim": 3584,
+        "top1_energy_frac": 0.011142,
+        "top4_energy_frac": 0.036455,
+        "participation_ratio": 537.91,
+        "pr_over_dim": 0.15009,
+        "k50": 204,
+        "k90": 1086,
+        "k95": 1511,
+        "top_svals": [
+          0.10053,
+          0.09209,
+          0.09021,
+          0.07965,
+          0.07375,
+          0.07168,
+          0.06853,
+          0.06685
+        ]
+      },
+      "tensor": "model.layers.13.self_attn.o_proj.weight"
+    },
+    {
+      "shape": [
+        3584,
+        3584
+      ],
+      "dtype": "BF16",
+      "byte_identical": false,
+      "base_frob": 66.91866,
+      "target_frob": 66.84975,
+      "delta_frob": 1.04927,
+      "rel_l2_delta": 0.01568,
+      "cosine": 0.999877,
+      "max_abs_delta": 0.001953,
+      "svd_target_weight": {
+        "frob_norm": 66.849726,
+        "min_dim": 3584,
+        "top1_energy_frac": 0.023917,
+        "top4_energy_frac": 0.03684,
+        "participation_ratio": 753.53,
+        "pr_over_dim": 0.21025,
+        "k50": 466,
+        "k90": 1503,
+        "k95": 1840,
+        "top_svals": [
+          10.33846,
+          5.43822,
+          3.8315,
+          3.67334,
+          3.31748,
+          3.22919,
+          3.17036,
+          3.10032
+        ]
+      },
+      "svd_delta_w": {
+        "frob_norm": 1.049273,
+        "min_dim": 3584,
+        "top1_energy_frac": 0.047214,
+        "top4_energy_frac": 0.081837,
+        "participation_ratio": 243.24,
+        "pr_over_dim": 0.06787,
+        "k50": 184,
+        "k90": 1084,
+        "k95": 1466,
+        "top_svals": [
+          0.22799,
+          0.13123,
+          0.10853,
+          0.0955,
+          0.09478,
+          0.0915,
+          0.0853,
+          0.08201
+        ]
+      },
+      "tensor": "model.layers.27.self_attn.o_proj.weight"
+    },
+    {
+      "shape": [
+        3584,
+        3584
+      ],
+      "dtype": "BF16",
+      "byte_identical": false,
+      "base_frob": 74.61001,
+      "target_frob": 74.54173,
+      "delta_frob": 0.92628,
+      "rel_l2_delta": 0.012415,
+      "cosine": 0.999923,
+      "max_abs_delta": 0.001953,
+      "svd_target_weight": {
+        "frob_norm": 74.541699,
+        "min_dim": 3584,
+        "top1_energy_frac": 0.094266,
+        "top4_energy_frac": 0.171528,
+        "participation_ratio": 81.68,
+        "pr_over_dim": 0.02279,
+        "k50": 243,
+        "k90": 1067,
+        "k95": 1327,
+        "top_svals": [
+          22.88634,
+          14.87856,
+          11.068,
+          9.24313,
+          8.29385,
+          7.10227,
+          6.5015,
+          6.21738
+        ]
+      },
+      "svd_delta_w": {
+        "frob_norm": 0.926282,
+        "min_dim": 3584,
+        "top1_energy_frac": 0.026671,
+        "top4_energy_frac": 0.071719,
+        "participation_ratio": 300.37,
+        "pr_over_dim": 0.08381,
+        "k50": 160,
+        "k90": 858,
+        "k95": 1168,
+        "top_svals": [
+          0.15127,
+          0.12167,
+          0.11415,
+          0.10401,
+          0.09571,
+          0.09333,
+          0.08782,
+          0.0822
+        ]
+      },
+      "tensor": "model.layers.0.self_attn.q_proj.weight"
+    },
+    {
+      "shape": [
+        3584,
+        3584
+      ],
+      "dtype": "BF16",
+      "byte_identical": false,
+      "base_frob": 61.08805,
+      "target_frob": 61.02668,
+      "delta_frob": 1.04554,
+      "rel_l2_delta": 0.017115,
+      "cosine": 0.999854,
+      "max_abs_delta": 0.001953,
+      "svd_target_weight": {
+        "frob_norm": 61.026654,
+        "min_dim": 3584,
+        "top1_energy_frac": 0.004916,
+        "top4_energy_frac": 0.016577,
+        "participation_ratio": 957.92,
+        "pr_over_dim": 0.26728,
+        "k50": 357,
+        "k90": 1403,
+        "k95": 1791,
+        "top_svals": [
+          4.27885,
+          3.85996,
+          3.83071,
+          3.72217,
+          3.66096,
+          3.59471,
+          3.55586,
+          3.53758
+        ]
+      },
+      "svd_delta_w": {
+        "frob_norm": 1.045541,
+        "min_dim": 3584,
+        "top1_energy_frac": 0.020318,
+        "top4_energy_frac": 0.049965,
+        "participation_ratio": 415.55,
+        "pr_over_dim": 0.11595,
+        "k50": 199,
+        "k90": 1134,
+        "k95": 1531,
+        "top_svals": [
+          0.14903,
+          0.11059,
+          0.10182,
+          0.09905,
+          0.09645,
+          0.09472,
+          0.09232,
+          0.08921
+        ]
+      },
+      "tensor": "model.layers.13.self_attn.q_proj.weight"
+    },
+    {
+      "shape": [
+        3584,
+        3584
+      ],
+      "dtype": "BF16",
+      "byte_identical": false,
+      "base_frob": 56.68023,
+      "target_frob": 56.62147,
+      "delta_frob": 1.06909,
+      "rel_l2_delta": 0.018862,
+      "cosine": 0.999822,
+      "max_abs_delta": 0.001953,
+      "svd_target_weight": {
+        "frob_norm": 56.621445,
+        "min_dim": 3584,
+        "top1_energy_frac": 0.019289,
+        "top4_energy_frac": 0.042505,
+        "participation_ratio": 604.12,
+        "pr_over_dim": 0.16856,
+        "k50": 295,
+        "k90": 1310,
+        "k95": 1703,
+        "top_svals": [
+          7.86389,
+          5.16067,
+          4.94542,
+          4.83128,
+          4.39298,
+          3.98785,
+          3.80386,
+          3.75038
+        ]
+      },
+      "svd_delta_w": {
+        "frob_norm": 1.069093,
+        "min_dim": 3584,
+        "top1_energy_frac": 0.032063,
+        "top4_energy_frac": 0.079433,
+        "participation_ratio": 299.46,
+        "pr_over_dim": 0.08355,
+        "k50": 202,
+        "k90": 1176,
+        "k95": 1577,
+        "top_svals": [
+          0.19143,
+          0.16398,
+          0.12455,
+          0.10835,
+          0.10112,
+          0.09601,
+          0.08894,
+          0.0861
+        ]
+      },
+      "tensor": "model.layers.27.self_attn.q_proj.weight"
+    }
+  ],
+  "sha256": "050b2689c6f1e399dd3ce11a86a04f25ac5e71ecd8b73dcabec60bc32820ac8d"
+}

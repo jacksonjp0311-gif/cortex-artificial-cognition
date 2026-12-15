@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORTEX Frontier X-Ray: Qwen/Qwen2.5-7B@main &rarr; Qwen/Qwen2.5-7B-Instruct@main</title>
+  <style>
+    body { margin:0; font-family:Inter,'Segoe UI',system-ui,sans-serif; background:#f8fafc; color:#0f172a; line-height:1.65; }
+    .wrap { max-width:1080px; margin:32px auto; padding:32px 36px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; box-shadow:0 8px 30px rgba(15,23,42,0.06); }
+    .eyebrow { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:4px 12px; border-radius:999px; }
+    h1 { font-size:26px; line-height:1.25; margin:14px 0 8px; }
+    .verdict { background:#eff6ff; border-left:4px solid #1d4ed8; padding:14px 18px; border-radius:8px; margin:18px 0; }
+    .fig { margin:20px 0; }
+    .fig svg { width:100%; height:auto; display:block; }
+    table { width:100%; border-collapse:collapse; font-size:13px; margin:16px 0; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #e2e8f0; }
+    th { background:#f1f5f9; font-weight:700; }
+    code { font-family:'JetBrains Mono',Consolas,monospace; font-size:12px; background:#f1f5f9; padding:1px 5px; border-radius:4px; }
+    .foot { margin-top:26px; padding-top:14px; border-top:1px solid #e2e8f0; font-size:12px; color:#64748b; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">CORTEX Frontier X-Ray &middot; Auto-Generated Forensic Report</div>
+    <h1>Weight &amp; SVD Forensic X-Ray: <code>Qwen/Qwen2.5-7B@main</code> &rarr; <code>Qwen/Qwen2.5-7B-Instruct@main</code></h1>
+    <div class="verdict">
+      <strong>Automatic Provenance Classification: <code>FULL_RANK_CONTINUAL_TRAINING</code></strong><br/>
+      Dense full-rank continual training / SFT / RL fingerprint (median ΔW PR/d=10.0%, k95=1521, top-1 energy only 2.35%, 4/4 shards modified).
+    </div>
+    <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" font-family="Segoe UI,Inter,system-ui,sans-serif">
+  <rect width="1200" height="440" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1200" height="68" rx="12" fill="#0f172a"/>
+  <rect x="0" y="54" width="1200" height="14" fill="#0f172a"/>
+  <text x="24" y="30" fill="#ffffff" font-size="16.5" font-weight="800">CORTEX Frontier X-Ray: Qwen/Qwen2.5-7B@main → Qwen/Qwen2.5-7B-Instruct@main</text>
+  <text x="24" y="50" fill="#94a3b8" font-size="11">Shards Changed: 4/4 (14.19 GiB) · Non-Weight Diffs: 4 · Receipt SHA 050b2689c6f1e3</text>
+  <rect x="868" y="16" width="308" height="34" rx="8" fill="#1d4ed8"/>
+  <text x="1022" y="37" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">FULL_RANK_CONTINUAL_TRAINING</text>
+  <rect x="22" y="84" width="664" height="332" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.3"/>
+  <text x="38" y="109" fill="#0f172a" font-size="13.5" font-weight="800">A. Sampled Tensor Relative L2 Weight Shift (||ΔW|| / ||W_base||)</text>
+  <text x="250" y="141.0" text-anchor="end" fill="#334155" font-size="10" font-family="Consolas,monospace">L0.self_attn.o_proj</text>
+  <rect x="258" y="130.0" width="278.3" height="14" rx="3" fill="#2563eb"/>
+  <text x="542.3" y="141.0" fill="#0f172a" font-size="10" font-weight="700" font-family="Consolas,monospace">2.09%</text>
+  <text x="250" y="168.5" text-anchor="end" fill="#334155" font-size="10" font-family="Consolas,monospace">L13.self_attn.o_proj</text>
+  <rect x="258" y="157.5" width="219.8" height="14" rx="3" fill="#2563eb"/>
+  <text x="483.8" y="168.5" fill="#0f172a" font-size="10" font-weight="700" font-family="Consolas,monospace">1.65%</text>
+  <text x="250" y="196.0" text-anchor="end" fill="#334155" font-size="10" font-family="Consolas,monospace">L27.self_attn.o_proj</text>
+  <rect x="258" y="185.0" width="208.3" height="14" rx="3" fill="#2563eb"/>
+  <text x="472.3" y="196.0" fill="#0f172a" font-size="10" font-weight="700" font-family="Consolas,monospace">1.57%</text>
+  <text x="250" y="223.5" text-anchor="end" fill="#334155" font-size="10" font-family="Consolas,monospace">L0.self_attn.q_proj</text>
+  <rect x="258" y="212.5" width="165.0" height="14" rx="3" fill="#2563eb"/>
+  <text x="429.0" y="223.5" fill="#0f172a" font-size="10" font-weight="700" font-family="Consolas,monospace">1.24%</text>
+  <text x="250" y="251.0" text-anchor="end" fill="#334155" font-size="10" font-family="Consolas,monospace">L13.self_attn.q_proj</text>
+  <rect x="258" y="240.0" width="227.4" height="14" rx="3" fill="#2563eb"/>
+  <text x="491.4" y="251.0" fill="#0f172a" font-size="10" font-weight="700" font-family="Consolas,monospace">1.71%</text>
+  <text x="250" y="278.5" text-anchor="end" fill="#334155" font-size="10" font-family="Consolas,monospace">L27.self_attn.q_proj</text>
+  <rect x="258" y="267.5" width="250.6" height="14" rx="3" fill="#2563eb"/>
+  <text x="514.6" y="278.5" fill="#0f172a" font-size="10" font-weight="700" font-family="Consolas,monospace">1.89%</text>
+  <rect x="704" y="84" width="474" height="332" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.3"/>
+  <text x="720" y="109" fill="#0f172a" font-size="13.5" font-weight="800">B. Spectral SVD &amp; Provenance Fingerprint</text>
+  <rect x="720" y="124" width="442" height="74" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="732" y="144" fill="#1e3a8a" font-size="11.5" font-weight="800">Automatic Verdict: FULL_RANK_CONTINUAL_TRAINING</text>
+  <text x="732" y="163" fill="#1e40af" font-size="9.8">Dense full-rank continual training / SFT / RL fingerprint (median ΔW PR/d=10</text>
+  <text x="732" y="180" fill="#475569" font-size="9.5">.0%, k95=1521, top-1 energy only 2.35%, 4/4 shards modified).</text>
+  <text x="720" y="222" fill="#0f172a" font-size="10.5" font-weight="800">Tensor | ΔW PR / d | k95 | Top-1 Energy</text>
+  <text x="720" y="244" fill="#334155" font-size="9.6" font-family="Consolas,monospace">L0.self_attn.o_proj    | PR  524.5/3584 | k95=1532 | Top1  1.78%</text>
+  <text x="720" y="270" fill="#334155" font-size="9.6" font-family="Consolas,monospace">L13.self_attn.o_proj   | PR  537.9/3584 | k95=1511 | Top1  1.11%</text>
+  <text x="720" y="296" fill="#334155" font-size="9.6" font-family="Consolas,monospace">L27.self_attn.o_proj   | PR  243.2/3584 | k95=1466 | Top1  4.72%</text>
+  <text x="720" y="322" fill="#334155" font-size="9.6" font-family="Consolas,monospace">L0.self_attn.q_proj    | PR  300.4/3584 | k95=1168 | Top1  2.67%</text>
+  <text x="720" y="348" fill="#334155" font-size="9.6" font-family="Consolas,monospace">L13.self_attn.q_proj   | PR  415.6/3584 | k95=1531 | Top1  2.03%</text>
+  <text x="720" y="374" fill="#334155" font-size="9.6" font-family="Consolas,monospace">L27.self_attn.q_proj   | PR  299.5/3584 | k95=1577 | Top1  3.21%</text>
+</svg></div>
+    <h2>1. Repository &amp; Shard Provenance</h2>
+    <ul>
+      <li><strong>Weight Shards Changed:</strong> <code>4 / 4</code> (<code>14.19 GiB</code> changed; <code>0</code> bit-identical, <code>0.0 GiB</code>)</li>
+      <li><strong>Non-Weight / Template / Config Files Changed:</strong> <code>4 / 10</code> (README.md, config.json, generation_config.json, tokenizer_config.json)</li>
+      <li><strong>Canonical Receipt SHA-256:</strong> <code>050b2689c6f1e399dd3ce11a86a04f25ac5e71ecd8b73dcabec60bc32820ac8d</code></li>
+    </ul>
+    <h2>2. Streamed Tensor Delta &amp; Exact SVD Table</h2>
+    <table>
+      <thead>
+        <tr><th>Tensor</th><th>Dtype</th><th>Shape</th><th>Rel-L2 &Delta;W</th><th>Cosine</th><th>W_target PR</th><th>&Delta;W PR</th><th>&Delta;W k95</th><th>&Delta;W Top-1</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>model.layers.0.self_attn.o_proj.weight</code></td><td><code>BF16</code></td><td><code>[3584, 3584]</code></td><td><code>2.09%</code></td><td><code>0.99978</code></td><td><code>906.24</code></td><td><code>524.45</code></td><td><code>1532</code></td><td><code>1.78%</code></td></tr><tr><td><code>model.layers.13.self_attn.o_proj.weight</code></td><td><code>BF16</code></td><td><code>[3584, 3584]</code></td><td><code>1.65%</code></td><td><code>0.99986</code></td><td><code>1073.41</code></td><td><code>537.91</code></td><td><code>1511</code></td><td><code>1.11%</code></td></tr><tr><td><code>model.layers.27.self_attn.o_proj.weight</code></td><td><code>BF16</code></td><td><code>[3584, 3584]</code></td><td><code>1.57%</code></td><td><code>0.99988</code></td><td><code>753.53</code></td><td><code>243.24</code></td><td><code>1466</code></td><td><code>4.72%</code></td></tr><tr><td><code>model.layers.0.self_attn.q_proj.weight</code></td><td><code>BF16</code></td><td><code>[3584, 3584]</code></td><td><code>1.24%</code></td><td><code>0.99992</code></td><td><code>81.68</code></td><td><code>300.37</code></td><td><code>1168</code></td><td><code>2.67%</code></td></tr><tr><td><code>model.layers.13.self_attn.q_proj.weight</code></td><td><code>BF16</code></td><td><code>[3584, 3584]</code></td><td><code>1.71%</code></td><td><code>0.99985</code></td><td><code>957.92</code></td><td><code>415.55</code></td><td><code>1531</code></td><td><code>2.03%</code></td></tr><tr><td><code>model.layers.27.self_attn.q_proj.weight</code></td><td><code>BF16</code></td><td><code>[3584, 3584]</code></td><td><code>1.89%</code></td><td><code>0.99982</code></td><td><code>604.12</code></td><td><code>299.46</code></td><td><code>1577</code></td><td><code>3.21%</code></td></tr>
+      </tbody>
+    </table>
+    <div class="foot">Generated automatically by <code>cortex xray --report-html</code> (CORTEX Open Research Laboratory, MIT License). Zero full-checkpoint download required; zero live inference performed.</div>
+  </div>
+</body>
+</html>

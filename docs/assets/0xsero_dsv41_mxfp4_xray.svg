@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 540" width="1360" height="540">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="barCrimson" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="barEmerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 17px 'Segoe UI', system-ui, sans-serif; fill: #0f172a; }
+      .sub { font: 500 11.4px 'Segoe UI', system-ui, sans-serif; fill: #475569; }
+      .ptitle { font: 700 13.5px 'Segoe UI', system-ui, sans-serif; fill: #0f172a; }
+      .psub { font: 500 10.3px 'Segoe UI', system-ui, sans-serif; fill: #64748b; }
+      .axis { font: 600 9.8px 'JetBrains Mono', Consolas, monospace; fill: #475569; }
+      .val { font: 700 10px 'JetBrains Mono', Consolas, monospace; fill: #0f172a; }
+      .mini { font: 600 9.1px 'JetBrains Mono', Consolas, monospace; fill: #334155; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1360" height="540" rx="14" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="26" y="34" class="title">CORTEX 48-Shard MXFP4/FP8/BF16 X-Ray: 0xSero/DeepSeek-V4.1-Flash-1214-Obliterated</text>
+  <text x="26" y="53" class="sub">Zero-475-GB HTTP Byte-Range Audit · 35/37 Non-Weight Identical · 100% UE8M0 Scales Locked · Receipt 80339711b7461e · Runtime 3m 18s</text>
+  <rect x="22" y="72" width="444" height="434" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="38" y="97" class="ptitle">A. Precision Tax: Same Edit Across 3 Bit-Widths</text>
+  <text x="38" y="114" class="psub">Orthogonal rounding energy share (%) outside claimed rank r</text>
+  <line x1="68" y1="364.0" x2="446" y2="364.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="61" y="367.5" text-anchor="end" class="axis">0%</text>
+  <line x1="68" y1="308.0" x2="446" y2="308.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="61" y="311.5" text-anchor="end" class="axis">20%</text>
+  <line x1="68" y1="252.0" x2="446" y2="252.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="61" y="255.5" text-anchor="end" class="axis">40%</text>
+  <line x1="68" y1="196.0" x2="446" y2="196.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="61" y="199.5" text-anchor="end" class="axis">60%</text>
+  <line x1="68" y1="140.0" x2="446" y2="140.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="61" y="143.5" text-anchor="end" class="axis">80%</text>
+  <line x1="68" y1="364" x2="446" y2="364" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="77.0" y="361.5" width="14.0" height="2.5" rx="2.5" fill="url(#barEmerald)"/>
+  <rect x="92.5" y="250.3" width="14.0" height="113.7" rx="2.5" fill="url(#barBlue)"/>
+  <text x="99.5" y="245.3" text-anchor="middle" class="mini" fill="#1d4ed8">41%</text>
+  <rect x="108.0" y="180.2" width="14.0" height="183.8" rx="2.5" fill="url(#barCrimson)"/>
+  <text x="115.0" y="175.2" text-anchor="middle" class="mini" fill="#be123c">66%</text>
+  <text x="99.5" y="379" text-anchor="middle" class="val">L03</text>
+  <text x="99.5" y="392" text-anchor="middle" class="mini" fill="#047857">r=1</text>
+  <rect x="140.0" y="361.5" width="14.0" height="2.5" rx="2.5" fill="url(#barEmerald)"/>
+  <rect x="155.5" y="250.4" width="14.0" height="113.6" rx="2.5" fill="url(#barBlue)"/>
+  <text x="162.5" y="245.4" text-anchor="middle" class="mini" fill="#1d4ed8">41%</text>
+  <rect x="171.0" y="175.1" width="14.0" height="188.9" rx="2.5" fill="url(#barCrimson)"/>
+  <text x="178.0" y="170.1" text-anchor="middle" class="mini" fill="#be123c">67%</text>
+  <text x="162.5" y="379" text-anchor="middle" class="val">L10</text>
+  <text x="162.5" y="392" text-anchor="middle" class="mini" fill="#047857">r=2</text>
+  <rect x="203.0" y="361.5" width="14.0" height="2.5" rx="2.5" fill="url(#barEmerald)"/>
+  <rect x="218.5" y="257.8" width="14.0" height="106.2" rx="2.5" fill="url(#barBlue)"/>
+  <text x="225.5" y="252.8" text-anchor="middle" class="mini" fill="#1d4ed8">38%</text>
+  <rect x="234.0" y="179.0" width="14.0" height="185.0" rx="2.5" fill="url(#barCrimson)"/>
+  <text x="241.0" y="174.0" text-anchor="middle" class="mini" fill="#be123c">66%</text>
+  <text x="225.5" y="379" text-anchor="middle" class="val">L14</text>
+  <text x="225.5" y="392" text-anchor="middle" class="mini" fill="#047857">r=3</text>
+  <rect x="266.0" y="361.5" width="14.0" height="2.5" rx="2.5" fill="url(#barEmerald)"/>
+  <rect x="281.5" y="250.5" width="14.0" height="113.5" rx="2.5" fill="url(#barBlue)"/>
+  <text x="288.5" y="245.5" text-anchor="middle" class="mini" fill="#1d4ed8">41%</text>
+  <rect x="297.0" y="176.2" width="14.0" height="187.8" rx="2.5" fill="url(#barCrimson)"/>
+  <text x="304.0" y="171.2" text-anchor="middle" class="mini" fill="#be123c">67%</text>
+  <text x="288.5" y="379" text-anchor="middle" class="val">L22</text>
+  <text x="288.5" y="392" text-anchor="middle" class="mini" fill="#047857">r=3</text>
+  <rect x="329.0" y="361.5" width="14.0" height="2.5" rx="2.5" fill="url(#barEmerald)"/>
+  <rect x="344.5" y="242.2" width="14.0" height="121.8" rx="2.5" fill="url(#barBlue)"/>
+  <text x="351.5" y="237.2" text-anchor="middle" class="mini" fill="#1d4ed8">44%</text>
+  <rect x="360.0" y="179.9" width="14.0" height="184.1" rx="2.5" fill="url(#barCrimson)"/>
+  <text x="367.0" y="174.9" text-anchor="middle" class="mini" fill="#be123c">66%</text>
+  <text x="351.5" y="379" text-anchor="middle" class="val">L38</text>
+  <text x="351.5" y="392" text-anchor="middle" class="mini" fill="#047857">r=2</text>
+  <rect x="392.0" y="361.5" width="14.0" height="2.5" rx="2.5" fill="url(#barEmerald)"/>
+  <rect x="407.5" y="268.8" width="14.0" height="95.2" rx="2.5" fill="url(#barBlue)"/>
+  <text x="414.5" y="263.8" text-anchor="middle" class="mini" fill="#1d4ed8">34%</text>
+  <rect x="423.0" y="183.3" width="14.0" height="180.7" rx="2.5" fill="url(#barCrimson)"/>
+  <text x="430.0" y="178.3" text-anchor="middle" class="mini" fill="#be123c">65%</text>
+  <text x="414.5" y="379" text-anchor="middle" class="val">L39</text>
+  <text x="414.5" y="392" text-anchor="middle" class="mini" fill="#047857">r=2</text>
+  <rect x="38" y="406" width="412" height="86" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="48" y="419" width="10" height="10" rx="2" fill="#059669"/>
+  <text x="63" y="428" class="mini">BF16 Gate (7b mant): 0.39% med orth · k95=1/2/3</text>
+  <rect x="48" y="439" width="10" height="10" rx="2" fill="#2563eb"/>
+  <text x="63" y="448" class="mini">FP8 wo_b (3b mant): 40.55% med orth · 104x BF16</text>
+  <rect x="48" y="459" width="10" height="10" rx="2" fill="#e11d48"/>
+  <text x="63" y="468" class="mini">MXFP4 Exp0 (1b mant): 65.92% med orth · 168x BF16</text>
+  <text x="48" y="485" class="mini" fill="#1d4ed8">SQNR Proof: L39 shared_w2 (9.83% amp) drops to 4.81%, k95=2!</text>
+  <rect x="482" y="72" width="434" height="434" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="498" y="97" class="ptitle">B. Irreducible Lattice Floor (% of ||W||_F)</text>
+  <text x="498" y="114" class="psub">Naive FP8 (Blackfrost) &amp; Locked FP8 (0xSero) hit the SAME floor</text>
+  <text x="636" y="145.0" text-anchor="end" class="mini">0xSero BF16 Gate (7b)</text>
+  <rect x="644" y="134.0" width="4.8" height="14" rx="3" fill="#059669"/>
+  <text x="654.8" y="145.0" class="mini" fill="#059669">0.165% ||W||</text>
+  <text x="636" y="170.5" text-anchor="end" class="mini">0xSero FP8 wo_b L39 (3b)</text>
+  <rect x="644" y="159.5" width="54.1" height="14" rx="3" fill="#2563eb"/>
+  <text x="704.1" y="170.5" class="mini" fill="#2563eb">1.85% (|E|=2.73)</text>
+  <text x="636" y="196.0" text-anchor="end" class="mini">Blackfrost FP8 L39 (3b)</text>
+  <rect x="644" y="185.0" width="58.0" height="14" rx="3" fill="#7c3aed"/>
+  <text x="708.0" y="196.0" class="mini" fill="#7c3aed">1.99% (|E|=2.93)</text>
+  <text x="636" y="221.5" text-anchor="end" class="mini">0xSero FP8 wo_b L14 (3b)</text>
+  <rect x="644" y="210.5" width="58.3" height="14" rx="3" fill="#2563eb"/>
+  <text x="708.3" y="221.5" class="mini" fill="#2563eb">1.99% (|E|=2.90)</text>
+  <text x="636" y="247.0" text-anchor="end" class="mini">Blackfrost FP8 L14 (3b)</text>
+  <rect x="644" y="236.0" width="59.5" height="14" rx="3" fill="#7c3aed"/>
+  <text x="709.5" y="247.0" class="mini" fill="#7c3aed">2.04% (|E|=2.96)</text>
+  <text x="636" y="272.5" text-anchor="end" class="mini">0xSero MXFP4 L03 r=1 (1b)</text>
+  <rect x="644" y="261.5" width="79.5" height="14" rx="3" fill="#e11d48"/>
+  <text x="729.5" y="272.5" class="mini" fill="#e11d48">2.72% (8.6% flip)</text>
+  <text x="636" y="298.0" text-anchor="end" class="mini">0xSero MXFP4 L39 r=2 (1b)</text>
+  <rect x="644" y="287.0" width="113.5" height="14" rx="3" fill="#e11d48"/>
+  <text x="763.5" y="298.0" class="mini" fill="#e11d48">3.88% (10.9% flip)</text>
+  <text x="636" y="323.5" text-anchor="end" class="mini">0xSero MXFP4 L14 r=3 (1b)</text>
+  <rect x="644" y="312.5" width="139.1" height="14" rx="3" fill="#9f1239"/>
+  <text x="789.1" y="323.5" class="mini" fill="#9f1239">4.76% (12.3% flip)</text>
+  <rect x="498" y="338" width="402" height="64" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="508" y="356" class="val" fill="#065f46">3-Pass Depth Rank Schedule Verified Bit-Exact (BF16)</text>
+  <text x="508" y="374" class="mini">L03: r=1 (99.56%, k95=1) · L10: r=2 (99.52%, k95=2)</text>
+  <text x="508" y="391" class="mini">L14/22: r=3 (99.7%, k95=3) · L38/39: r=2 (99.9%, k95=2)</text>
+  <rect x="498" y="412" width="402" height="80" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="508" y="430" class="val" fill="#1e3a8a">Shard 43 head.weight &amp; 1-Row CoT Lexotomy Verified</text>
+  <text x="508" y="448" class="mini">EOS(1) &amp; &lt;think&gt;(128821): 100% BIT-IDENTICAL to stock</text>
+  <text x="508" y="465" class="mini">&lt;/think&gt;(128822): 4.1975→4.4073 (1.0500x, cos=0.999999)</text>
+  <text x="508" y="482" class="mini" fill="#1d4ed8">head[1000:1256]: Rank-2 exact (top2=99.66%, k95=2)</text>
+  <rect x="932" y="72" width="406" height="434" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="948" y="97" class="ptitle">C. 3-Way DeepSeek-V4.1-Flash Provenance</text>
+  <text x="948" y="114" class="psub">Same 475.25 GiB model · 3 completely different weight signatures</text>
+  <rect x="948" y="128" width="374" height="82" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="958" y="146" class="val" fill="#1e3a8a">1. Official DeepSeek 1017 → 1214 (Continual Train)</text>
+  <text x="958" y="164" class="mini">48/48 shards (475.25 GiB) · 77.5–79.6% FP8 flips</text>
+  <text x="958" y="180" class="mini">ΔW PR = 2,389–2,984 · k95 = 3,566–3,700 (Full Rank)</text>
+  <text x="958" y="196" class="mini">183 GiB Engram updated (33%) · 80/80 MoE biases locked</text>
+  <rect x="948" y="220" width="374" height="82" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="958" y="238" class="val" fill="#5b21b6">2. Blackfrost DERISKED-FP8 (Naive FP8, α=4.0)</text>
+  <text x="958" y="256" class="mini">26/48 shards (179.42 GiB, L14–39 wo_b only) · 0 wrapper</text>
+  <text x="958" y="272" class="mini">44.0% FP8 flips · 0.03–1.78% scales grown · k95=558–901</text>
+  <text x="958" y="288" class="mini">11.25% med orth (abs floor |E| = 2.66–2.96, 1.9–2.0%W)</text>
+  <rect x="948" y="312" width="374" height="88" rx="7" fill="#fff1f2" stroke="#fda4af" stroke-width="1.3"/>
+  <text x="958" y="330" class="val" fill="#9f1239">3. 0xSero Obliterated (Grid-Aware Locked Scales)</text>
+  <text x="958" y="348" class="mini">39/48 shards (263.55 GiB, L2–39 + head) · 35/37 non-wt ID</text>
+  <text x="958" y="364" class="mini">100% UE8M0 scales locked · 30.6% FP8 / 10.9% MXFP4 flips</text>
+  <text x="958" y="380" class="mini">40.6% FP8 / 65.9% MXFP4 orth · Both Engram shards untouched</text>
+  <text x="958" y="394" class="mini" fill="#be123c">Surprise: L14 attn.compressor.wkv edited (2.89% Rel-L2)</text>
+  <rect x="948" y="410" width="374" height="82" rx="7" fill="#ecfdf5" stroke="#34d399" stroke-width="1.4"/>
+  <text x="958" y="428" class="val" fill="#065f46">CORTEX Fix: 1.89 MiB FP32 Residual Projector</text>
+  <text x="958" y="446" class="mini">h → h − U(Uᵀh) across L2–L39 (95 vecs) + head (2 vecs)</text>
+  <text x="958" y="462" class="mini" fill="#047857">142,450x smaller than rewriting 263.55 GiB of shards!</text>
+  <text x="958" y="478" class="mini">0.00% FP8/MXFP4 lattice noise · 0 modified base bytes</text>
+  <text x="26" y="528" class="axis">Independent Audit by James Jackson (@unifiedenergy11) · CORTEX Open Research Lab · Audited: 0xSero/DeepSeek-V4.1-Flash-1214-Obliterated (OBLITERATUS / MIT)</text>
+</svg>
