@@ -7,8 +7,8 @@
   <title>CORTEX Studio v34.0.0 — Autonomous Scientific Discovery Engine &amp; Knowledge Accessibility Debugger</title>
   <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=34.0.0" />
   <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=34.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=34.0.0" />
-  <link rel="stylesheet" href="css/cortex-studio.css?v=34.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=34.0.1" />
+  <link rel="stylesheet" href="css/cortex-studio.css?v=34.0.1" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
@@ -29,6 +29,40 @@
     </nav>
 
     <div class="header-right">
+      <div class="engine-selector-wrap" id="engine-selector-wrap">
+        <button class="engine-trigger" id="engine-trigger-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Enable, stop, or switch local AI engines (PyTorch :8766 &amp; llama.cpp 35B :8082)">
+          <span class="engine-dot" id="engine-topbar-dot"></span>
+          <span id="engine-topbar-text">⚡ Engine</span>
+          <span class="engine-caret">▾</span>
+        </button>
+        <div class="engine-popover" id="engine-popover" role="dialog" aria-label="Local AI Engine Controls">
+          <div class="engine-pop-head">
+            <span>⚡ LOCAL AI ENGINES</span>
+            <button class="engine-refresh-btn" id="engine-refresh-btn" type="button" title="Refresh engine status">↻</button>
+          </div>
+          <div class="engine-row" id="eng-row-pytorch">
+            <div class="engine-info">
+              <div class="engine-name"><span class="engine-dot" id="eng-dot-pytorch"></span><strong>PyTorch Studio</strong> <span class="engine-port">:8766</span></div>
+              <div class="engine-sub" id="eng-sub-pytorch">Checking status...</div>
+            </div>
+            <div class="engine-actions">
+              <button class="engine-btn use" id="eng-use-pytorch" type="button">Use</button>
+              <button class="engine-btn power" id="eng-toggle-pytorch" type="button">Start</button>
+            </div>
+          </div>
+          <div class="engine-row" id="eng-row-llama">
+            <div class="engine-info">
+              <div class="engine-name"><span class="engine-dot" id="eng-dot-llama"></span><strong>llama.cpp 35B</strong> <span class="engine-port">:8082</span></div>
+              <div class="engine-sub" id="eng-sub-llama">Checking status...</div>
+            </div>
+            <div class="engine-actions">
+              <button class="engine-btn use" id="eng-use-llama" type="button">Use</button>
+              <button class="engine-btn power" id="eng-toggle-llama" type="button">Enable</button>
+            </div>
+          </div>
+          <div class="engine-pop-tip" id="engine-pop-tip">Keep 35B OFF during GPU training to free ~22 GB VRAM; re-enable here in 1 click anytime.</div>
+        </div>
+      </div>
       <div class="process-pill" id="process-pill" title="Live engine status">
         <span class="process-dot"></span>
         <span id="process-pill-text">READY</span>
@@ -1933,10 +1967,10 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-math3d.js?v=34.0.0"></script>
-  <script src="js/cortex-ac.js?v=34.0.0"></script>
-  <script src="js/cortex-studio.js?v=34.0.0"></script>
-  <script src="js/cortex-pulseflow.js?v=34.0.0"></script>
-  <script src="js/cortex-frontiers.js?v=34.0.0"></script>
+  <script src="js/cortex-math3d.js?v=34.0.1"></script>
+  <script src="js/cortex-ac.js?v=34.0.1"></script>
+  <script src="js/cortex-studio.js?v=34.0.1"></script>
+  <script src="js/cortex-pulseflow.js?v=34.0.1"></script>
+  <script src="js/cortex-frontiers.js?v=34.0.1"></script>
 </body>
 </html>

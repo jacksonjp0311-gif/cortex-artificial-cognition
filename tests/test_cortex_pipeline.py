@@ -245,6 +245,21 @@ class TestCortexLocalServer(unittest.TestCase):
         self.assertEqual(tri_data["raw_adversarial_acc"], 0.0)
         self.assertEqual(tri_data["sym8_scenario_acc"], 1.0)
 
+        eng_st = self._get_json("/api/engines/status")
+        self.assertEqual(eng_st["status"], "ok")
+        self.assertIn("pytorch_hooks", eng_st["engines"])
+        self.assertIn("llama_35b", eng_st["engines"])
+        self.assertIn("recommended_provider", eng_st)
+        req_bad_eng = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/api/engines/control",
+            data=json.dumps({"engine": "invalid_engine", "action": "start"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx_eng:
+            urllib.request.urlopen(req_bad_eng, timeout=5)
+        self.assertEqual(ctx_eng.exception.code, 400)
+
         req_oe = urllib.request.Request(
             f"http://127.0.0.1:{self.port}/api/frontiers/odd_even_audit",
             data=json.dumps({

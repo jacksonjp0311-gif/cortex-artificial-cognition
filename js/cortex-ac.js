@@ -4169,12 +4169,168 @@
       initCompareSelectors();
       selectRun(0);
       renderLedger();
+      initTopbarEngineSelector();
       logEvent('BOOT', `Loaded 20 verified Qwen4 runs (SHA-256 ${(telemetry._verified_sha256 || '').slice(0, 12)})`);
     } catch (err) {
       $('provenance-text').textContent = 'DATA LOAD ERROR';
       showToast(`LOAD ERROR: ${err.message}`);
       console.error(err);
     }
+  }
+
+  let _enginePollTimer = null;
+
+  async function refreshEngineStatus(opts = {}) {
+    const autoRoute = Boolean(opts.autoRoute);
+    try {
+      const resp = await fetch('/api/engines/status');
+      if (!resp.ok) return null;
+      const data = await resp.json();
+      const eng = data.engines || {};
+      const py = eng.pytorch_hooks || {};
+      const ll = eng.llama_35b || {};
+
+      // Top-bar pill summary
+      const topDot = $('engine-topbar-dot');
+      const topTxt = $('engine-topbar-text');
+      const anyStarting = Boolean(py.starting || ll.starting);
+      const bothOn = Boolean(py.online && ll.online);
+      const anyOn = Boolean(py.online || ll.online);
+      if (topDot) {
+        topDot.className = 'engine-dot ' + (anyStarting ? 'starting' : (anyOn ? 'online' : 'offline'));
+      }
+      if (topTxt) {
+        if (anyStarting) topTxt.textContent = '⚡ Booting...';
+        else if (bothOn) topTxt.textContent = '⚡ 35B + PyTorch';
+        else if (ll.online) topTxt.textContent = '⚡ 35B :8082';
+        else if (py.online) topTxt.textContent = '⚡ PyTorch :8766';
+        else topTxt.textContent = '⚡ Engines OFF';
+      }
+
+      // Row 1: PyTorch Studio (:8766)
+      const pyDot = $('eng-dot-pytorch');
+      const pySub = $('eng-sub-pytorch');
+      const pyBtn = $('eng-toggle-pytorch');
+      const pyUse = $('eng-use-pytorch');
+      if (pyDot) pyDot.className = 'engine-dot ' + (py.starting ? 'starting' : (py.online ? 'online' : 'offline'));
+      if (pySub) {
+        pySub.textContent = py.starting
+          ? 'Starting on GPU (:8766)...'
+          : (py.online ? `ONLINE · ${(py.active_model || '').split('/').pop()} (${py.device || 'gpu'})` : 'OFFLINE · Click Start to enable');
+      }
+      if (pyBtn) {
+        pyBtn.disabled = Boolean(py.starting);
+        pyBtn.textContent = py.starting ? 'Booting' : (py.online ? 'Stop' : 'Start');
+        pyBtn.className = 'engine-btn power ' + (py.online ? 'stop' : 'start');
+        pyBtn.dataset.action = py.online ? 'stop' : 'start';
+      }
+      if (pyUse) pyUse.disabled = !py.online;
+
+      // Row 2: llama.cpp 35B (:8082)
+      const llDot = $('eng-dot-llama');
+      const llSub = $('eng-sub-llama');
+      const llBtn = $('eng-toggle-llama');
+      const llUse = $('eng-use-llama');
+      if (llDot) llDot.className = 'engine-dot ' + (ll.starting ? 'starting' : (ll.online ? 'online' : 'offline'));
+      if (llSub) {
+        llSub.textContent = ll.starting
+          ? 'Loading 35B GGUF on :8082 (~10s)...'
+          : (ll.online ? `ONLINE · ${ll.model_name || 'Qwen 35B'}` : (ll.available_on_disk ? `OFFLINE · ${ll.model_name}` : 'OFFLINE · GGUF not found'));
+      }
+      if (llBtn) {
+        llBtn.disabled = Boolean(ll.starting || (!ll.online && !ll.available_on_disk));
+        llBtn.textContent = ll.starting ? 'Booting' : (ll.online ? 'Stop' : 'Enable');
+        llBtn.className = 'engine-btn power ' + (ll.online ? 'stop' : 'start');
+        llBtn.dataset.action = ll.online ? 'stop' : 'start';
+      }
+      if (llUse) llUse.disabled = !ll.online;
+
+      // Smart Auto-Route on Boot: never leave Harness pointed at an offline engine when another local engine is LIVE!
+      if (autoRoute) {
+        if (state.providerConfig.provider === 'local_qwen4' && !ll.online && py.online) {
+          const liveModel = py.active_model || 'Qwen/Qwen2.5-0.5B-Instruct';
+          state.providerConfig.provider = 'pytorch_hooks';
+          state.providerConfig.model = liveModel;
+          syncProviderUI();
+          showToast(`35B (:8082) OFF → Auto-routed to live PyTorch (${liveModel.split('/').pop()}). Use ⚡ Engine at top to enable 35B.`);
+        } else if (state.providerConfig.provider === 'pytorch_hooks' && !py.online && ll.online) {
+          state.providerConfig.provider = 'local_qwen4';
+          state.providerConfig.model = 'Qwen4-35B-A3B';
+          syncProviderUI();
+          showToast('PyTorch (:8766) OFF → Auto-routed to live 35B (:8082).');
+        }
+      }
+
+      if (anyStarting) {
+        clearTimeout(_enginePollTimer);
+        _enginePollTimer = setTimeout(() => refreshEngineStatus({ autoRoute: false }), 2500);
+      }
+      return data;
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  async function triggerEngineControl(engine, action) {
+    const tip = $('engine-pop-tip');
+    if (tip) tip.textContent = `${action === 'start' ? 'Starting' : 'Stopping'} ${engine === 'llama_35b' ? '35B (:8082)' : 'PyTorch (:8766)'}...`;
+    try {
+      const resp = await fetch('/api/engines/control', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ engine, action }),
+      });
+      const res = await resp.json();
+      if (!resp.ok) {
+        showToast(`ENGINE ERROR: ${res.error || resp.status}`);
+      } else {
+        showToast(`${engine === 'llama_35b' ? '35B (:8082)' : 'PYTORCH (:8766)'} → ${String(res.status || action).toUpperCase()}`);
+      }
+    } catch (err) {
+      showToast(`ENGINE ERROR: ${err.message}`);
+    }
+    await refreshEngineStatus({ autoRoute: false });
+    if (action === 'start') {
+      clearTimeout(_enginePollTimer);
+      _enginePollTimer = setTimeout(() => refreshEngineStatus({ autoRoute: false }), 2500);
+    }
+  }
+
+  function initTopbarEngineSelector() {
+    const trig = $('engine-trigger-btn');
+    const pop = $('engine-popover');
+    if (!trig || !pop) return;
+    trig.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !pop.classList.contains('open');
+      pop.classList.toggle('open', willOpen);
+      trig.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (willOpen) refreshEngineStatus({ autoRoute: false });
+    });
+    document.addEventListener('click', (e) => {
+      if (!pop.contains(e.target) && !trig.contains(e.target)) {
+        pop.classList.remove('open');
+        trig.setAttribute('aria-expanded', 'false');
+      }
+    });
+    $('engine-refresh-btn')?.addEventListener('click', () => refreshEngineStatus({ autoRoute: false }));
+    $('eng-toggle-pytorch')?.addEventListener('click', (e) => {
+      triggerEngineControl('pytorch_hooks', e.currentTarget.dataset.action || 'start');
+    });
+    $('eng-toggle-llama')?.addEventListener('click', (e) => {
+      triggerEngineControl('llama_35b', e.currentTarget.dataset.action || 'start');
+    });
+    $('eng-use-pytorch')?.addEventListener('click', async () => {
+      const st = await refreshEngineStatus({ autoRoute: false });
+      const m = st?.engines?.pytorch_hooks?.active_model || 'Qwen/Qwen2.5-0.5B-Instruct';
+      window.cortexSetHarnessProvider('pytorch_hooks', m);
+      pop.classList.remove('open');
+    });
+    $('eng-use-llama')?.addEventListener('click', () => {
+      window.cortexSetHarnessProvider('local_qwen4', 'Qwen4-35B-A3B');
+      pop.classList.remove('open');
+    });
+    refreshEngineStatus({ autoRoute: true });
   }
 
   window.cortexSetHarnessProvider = function (provider, model = '') {

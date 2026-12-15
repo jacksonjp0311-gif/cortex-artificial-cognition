@@ -303,8 +303,202 @@ QWEN4_SHARD1 = Path(
     )
 )
 _CAPTURE_LOCK = threading.Lock()
+_ENGINE_LOCK = threading.Lock()
+_ENGINE_PROCS: dict[str, dict[str, Any]] = {}
 _SHA_CACHE: dict[Path, tuple[int, int, str]] = {}
 _LIVE_CAPTURE_CACHE: dict[str, dict[str, Any]] = {}
+
+
+def _discover_llama_assets() -> tuple[Path | None, Path | None]:
+    exe_cands = [
+        Path(os.environ.get("CORTEX_LLAMA_SERVER_EXE", r"<LOCAL_HOME>\PEGASUS\runtime\llama-qwen4-b12977\llama-server.exe")),
+        Path(r"<LOCAL_HOME>\PEGASUS\runtime\llama-qwen4-b12977\llama-server.exe"),
+    ]
+    gguf_cands = [
+        Path(os.environ.get("CORTEX_QWEN36_35B_GGUF", r"<LOCAL_HOME>\PEGASUS\models\Qwen3.6-35B-A3B-Q4_K_M.gguf")),
+        QWEN4_SHARD1,
+        Path(os.environ.get("CORTEX_QWEN38_27B_GGUF", r"<LOCAL_HOME>\PEGASUS\models\Qwen3.8-27B-Q4_K_M.gguf")),
+    ]
+    exe = next((p for p in exe_cands if p.exists()), None)
+    gguf = next((p for p in gguf_cands if p.exists()), None)
+    return exe, gguf
+
+
+def _discover_hook_python() -> str:
+    cands = [
+        Path(r"<LOCAL_HOME>\cx-gpu\Scripts\python.exe"),
+        REPO_ROOT / ".venv" / "Scripts" / "python.exe",
+        Path(sys.executable),
+    ]
+    for p in cands:
+        if p.exists():
+            return str(p)
+    return sys.executable
+
+
+def _probe_port_json(url: str, timeout: float = 0.45) -> tuple[bool, dict[str, Any]]:
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as resp:
+            if resp.status == 200:
+                raw = resp.read().decode("utf-8", errors="replace")
+                try:
+                    return True, json.loads(raw)
+                except Exception:
+                    return True, {"raw": raw[:120]}
+    except Exception:
+        pass
+    return False, {}
+
+
+def _kill_listener_on_port(port: int) -> list[int]:
+    """Terminate local process(es) listening strictly on `127.0.0.1:<port>` (never touches :8765)."""
+    if port == 8765:
+        return []
+    killed: list[int] = []
+    if platform.system().lower() == "windows":
+        try:
+            out = subprocess.check_output(["netstat", "-ano", "-p", "TCP"], text=True, timeout=4)
+            pids: set[int] = set()
+            for line in out.splitlines():
+                parts = line.split()
+                if len(parts) >= 5 and parts[3].upper() == "LISTENING" and parts[1].endswith(f":{port}"):
+                    try:
+                        pid = int(parts[4])
+                        if pid > 0 and pid != os.getpid():
+                            pids.add(pid)
+                    except ValueError:
+                        pass
+            for pid in pids:
+                subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True, timeout=6)
+                killed.append(pid)
+        except Exception:
+            pass
+    return killed
+
+
+def get_engines_status() -> dict[str, Any]:
+    """Fast live status of local inference engines (:8082 llama.cpp 35B & :8766 PyTorch Studio)."""
+    llama_ok, llama_body = _probe_port_json(f"{LLAMA_SERVER_URL}/health", timeout=0.35)
+    hook_ok, hook_body = _probe_port_json(f"{HOOK_SERVER_URL}/studio/status", timeout=0.45)
+    exe, gguf = _discover_llama_assets()
+    hook_script = REPO_ROOT / "server" / "realtime_hook_server.py"
+
+    with _ENGINE_LOCK:
+        llama_proc_info = _ENGINE_PROCS.get("llama_35b")
+        hook_proc_info = _ENGINE_PROCS.get("pytorch_hooks")
+        llama_starting = bool(llama_proc_info and llama_proc_info["proc"].poll() is None and not llama_ok)
+        hook_starting = bool(hook_proc_info and hook_proc_info["proc"].poll() is None and not hook_ok)
+
+    if llama_ok:
+        rec_prov = "local_qwen4"
+        rec_model = "Qwen4-35B-A3B"
+    elif hook_ok:
+        rec_prov = "pytorch_hooks"
+        rec_model = str(hook_body.get("active_model", "Qwen/Qwen2.5-0.5B-Instruct"))
+    else:
+        rec_prov = "none"
+        rec_model = ""
+
+    return {
+        "status": "ok",
+        "recommended_provider": rec_prov,
+        "recommended_model": rec_model,
+        "engines": {
+            "pytorch_hooks": {
+                "id": "pytorch_hooks",
+                "label": "Neural Studio PyTorch",
+                "port": 8766,
+                "url": HOOK_SERVER_URL,
+                "online": hook_ok,
+                "starting": hook_starting,
+                "available_on_disk": hook_script.exists(),
+                "active_model": hook_body.get("active_model", "Offline") if hook_ok else "Offline",
+                "device": hook_body.get("device", "--") if hook_ok else "--",
+            },
+            "llama_35b": {
+                "id": "llama_35b",
+                "label": "llama.cpp 35B MoE",
+                "port": 8082,
+                "url": LLAMA_SERVER_URL,
+                "online": llama_ok,
+                "starting": llama_starting,
+                "available_on_disk": bool(exe and gguf),
+                "model_name": gguf.name if gguf else "GGUF not found",
+                "health": llama_body.get("status", "ok") if llama_ok else ("starting" if llama_starting else "offline"),
+            },
+        },
+    }
+
+
+def control_local_engine(engine: str, action: str) -> dict[str, Any]:
+    """Start or stop a local CORTEX inference engine cleanly via allowlisted subprocesses."""
+    if engine not in ("llama_35b", "pytorch_hooks"):
+        raise ValueError(f"Unsupported engine: {engine}")
+    if action not in ("start", "stop"):
+        raise ValueError(f"Unsupported action: {action}")
+
+    with _ENGINE_LOCK:
+        if action == "stop":
+            info = _ENGINE_PROCS.pop(engine, None)
+            if info and info.get("proc") and info["proc"].poll() is None:
+                try:
+                    info["proc"].terminate()
+                    info["proc"].wait(timeout=3)
+                except Exception:
+                    try:
+                        info["proc"].kill()
+                    except Exception:
+                        pass
+            if info and info.get("log_fh"):
+                try:
+                    info["log_fh"].close()
+                except Exception:
+                    pass
+            port = 8082 if engine == "llama_35b" else 8766
+            killed = _kill_listener_on_port(port)
+            return {"status": "stopped", "engine": engine, "port": port, "killed_pids": killed, "engines": get_engines_status()["engines"]}
+
+        # action == "start"
+        cur = get_engines_status()["engines"][engine]
+        if cur["online"]:
+            return {"status": "already_online", "engine": engine, "engines": get_engines_status()["engines"]}
+        if cur["starting"]:
+            return {"status": "starting", "engine": engine, "engines": get_engines_status()["engines"]}
+
+        cflags = 0
+        if platform.system().lower() == "windows":
+            cflags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000) | getattr(subprocess, "DETACHED_PROCESS", 0x00000008)
+
+        if engine == "llama_35b":
+            exe, gguf = _discover_llama_assets()
+            if not exe or not gguf:
+                raise RuntimeError("llama-server.exe or Qwen 35B GGUF not found on disk.")
+            log_path = DATA_DIR / "llama_server_8082.log"
+            log_fh = log_path.open("wb")
+            cmd = [
+                str(exe),
+                "-m", str(gguf),
+                "--host", "127.0.0.1",
+                "--port", "8082",
+                "-ngl", "99",
+                "-c", "4096",
+                "--no-webui",
+            ]
+            proc = subprocess.Popen(cmd, cwd=str(exe.parent), stdout=log_fh, stderr=subprocess.STDOUT, creationflags=cflags)
+            _ENGINE_PROCS[engine] = {"proc": proc, "log_fh": log_fh, "started_utc": datetime.now(timezone.utc).isoformat()}
+            return {"status": "starting", "engine": engine, "pid": proc.pid, "model": gguf.name, "port": 8082}
+
+        # pytorch_hooks (:8766)
+        hook_script = REPO_ROOT / "server" / "realtime_hook_server.py"
+        if not hook_script.exists():
+            raise RuntimeError("server/realtime_hook_server.py not found.")
+        py_exe = _discover_hook_python()
+        log_path = DATA_DIR / "hook_server_8766.log"
+        log_fh = log_path.open("wb")
+        cmd = [py_exe, str(hook_script), "--host", "127.0.0.1", "--port", "8766"]
+        proc = subprocess.Popen(cmd, cwd=str(REPO_ROOT), stdout=log_fh, stderr=subprocess.STDOUT, creationflags=cflags)
+        _ENGINE_PROCS[engine] = {"proc": proc, "log_fh": log_fh, "started_utc": datetime.now(timezone.utc).isoformat()}
+        return {"status": "starting", "engine": engine, "pid": proc.pid, "port": 8766}
 
 _STOPWORDS = {
     "the", "a", "an", "is", "are", "was", "were", "be", "to", "of", "in", "on", "at",
@@ -1382,6 +1576,10 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             )
             return
 
+        if path == "/api/engines/status":
+            self._send_json(get_engines_status())
+            return
+
         if path == "/api/replay":
             tel_path = DATA_DIR / "recorded_telemetry.json"
             if not tel_path.exists():
@@ -1881,6 +2079,23 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                         "output_sha256": result["output_sha256"],
                     },
                 )
+        except urllib.error.URLError as exc:
+            if provider == "local_qwen4":
+                msg = (
+                    "35B llama-server (:8082) is currently OFF. "
+                    "Click '⚡ Engine' in the top bar to re-enable 35B, or switch to live PyTorch Studio (:8766)."
+                )
+            elif provider == "pytorch_hooks":
+                msg = (
+                    "PyTorch Neural Studio (:8766) is currently OFF. "
+                    "Click '⚡ Engine' in the top bar to start PyTorch Studio (:8766)."
+                )
+            else:
+                msg = f"Provider unreachable ({provider}): {exc.reason}"
+            try:
+                self._send_sse("error", {"error": msg})
+            except Exception:
+                pass
         except Exception as exc:
             try:
                 self._send_sse("error", {"error": str(exc)})
@@ -1925,6 +2140,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/frontiers/forge_cvec",
             "/api/frontiers/odd_even_audit",
             "/api/frontiers/accessibility_triage",
+            "/api/engines/control",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -1939,6 +2155,17 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             req = json.loads(text)
         except Exception as exc:
             self._send_json({"error": f"Invalid JSON payload: {exc}"}, status=400)
+            return
+
+        if path == "/api/engines/control":
+            try:
+                engine = str(req.get("engine", "")).strip()
+                action = str(req.get("action", "")).strip().lower()
+                self._send_json(control_local_engine(engine, action))
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except Exception as exc:
+                self._send_json({"error": str(exc)}, status=500)
             return
 
         if path == "/api/forge/reset":
