@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v32.0.0"
+            prog.get("current_version") == "v33.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Internal Engineering Milestone Rubric synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1314,7 +1314,47 @@ def main() -> int:
     else:
         check(False, "Missing data/v32_trackB_second_order_predictor_7b.json")
 
-    # Validate XML well-formedness on all v16.4-v32.0 vector SVGs
+    # 65. v33.0.0 Track 33A: Flagship 7.61B Zero-Label SelfForge & Exact bf16 2^-7 Floor
+    v33a_p = DATA_DIR / "v33_trackA_selfforge_7b.json"
+    if v33a_p.exists():
+        v33a = json.loads(v33a_p.read_text(encoding="utf-8"))
+        sha = v33a.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v33a.items() if k != "sha256"})
+        b7 = v33a["arms"]["base_7b"]
+        c7 = v33a["arms"]["cortex_selfforge_7b"]
+        s7 = v33a["arms"]["standard_selfforge_7b"]
+        check(
+            sha == calc
+            and v33a.get("zero_human_labels_verified") is True
+            and v33a.get("zero_train_heldout_overlap_verified") is True
+            and c7["train_all24_pass1"] >= 2.0 * b7["train_all24_pass1"]
+            and c7["antisyco_32_acc"] >= b7["antisyco_32_acc"]
+            and c7["stored_weight_audit"]["mean_out_leak"] < 0.010,
+            f"v33.0 Track 33A 7.61B Zero-Label SelfForge verified (Train24 {b7['train_all24_pass1']*100:.1f}%->{c7['train_all24_pass1']*100:.1f}%, Std HO={s7['heldout_24_pass1']*100:.1f}%, bf16 Leak={c7['stored_weight_audit']['mean_out_leak']:.5f}, pre-reg {v33a['verdict']}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v33_trackA_selfforge_7b.json")
+
+    # 66. v33.0.0 Track 33B: Monotonic Attention-Freezing Law (12/12 -> 3/12 -> 0/12 Heads)
+    v33b_p = DATA_DIR / "v33_trackB_head_sparse_attention.json"
+    if v33b_p.exists():
+        v33b = json.loads(v33b_p.read_text(encoding="utf-8"))
+        sha = v33b.get("sha256", "")
+        calc = canonical_sha256({k: v for k, v in v33b.items() if k != "sha256"})
+        dn = v33b["arms"]["dense_coupled_attn_mlp"]
+        hs = v33b["arms"]["head_sparse_top3_attn_mlp"]
+        ml = v33b["arms"]["frozen_attn_mlp_only"]
+        check(
+            sha == calc
+            and dn["heldout_24_pass1"] < hs["heldout_24_pass1"] < ml["heldout_24_pass1"]
+            and dn["unseen_kl_32p"] > hs["unseen_kl_32p"] > ml["unseen_kl_32p"]
+            and ml["stored_weight_audit"]["max_out_leak"] < 0.006,
+            f"v33.0 Track 33B Attention-Freezing Monotonicity verified (HO: {dn['heldout_24_pass1']*100:.1f}%->{hs['heldout_24_pass1']*100:.1f}%->{ml['heldout_24_pass1']*100:.1f}%, KL: {dn['unseen_kl_32p']:.5f}->{ml['unseen_kl_32p']:.5f}b, Leak={ml['stored_weight_audit']['max_out_leak']:.5f}, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v33_trackB_head_sparse_attention.json")
+
+    # Validate XML well-formedness on all v16.4-v33.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
         "docs/assets/realworld_12task_v164.svg",
@@ -1342,6 +1382,7 @@ def main() -> int:
         "docs/assets/v30_gate_boundary_and_bifurcation.svg",
         "docs/assets/v31_operator_remainder_and_selfforge.svg",
         "docs/assets/v32_crossarch_and_second_order.svg",
+        "docs/assets/v33_selfforge7b_and_headsparse.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1354,7 +1395,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v32.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v33.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

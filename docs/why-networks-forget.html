@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why Networks Forget — 4-Arch Curvature Universality Law &amp; 7.61B 2nd-Order Predictor | CORTEX v32.0.0</title>
-  <meta name="description" content="Why Networks Forget (CORTEX v32.0.0): 4-Architecture Operator Remainder & Even-Curvature Universality Law PASS (Qwen2.5, SmolLM2 Llama, OLMo-2 Post-Norm, Pure-SSM Mamba-130M r=1.00000; 0/13 Bias Flips) and 7.61B Matrix-Free 2nd-Order Curvature Predictor & Saturation Damping Law." />
-  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v32.0.0)" />
+  <title>Why Networks Forget — 7.61B SelfForge &amp; Monotonic Attention-Freezing Law | CORTEX v33.0.0</title>
+  <meta name="description" content="Why Networks Forget (CORTEX v33.0.0): Flagship 7.61B Zero-Label Execution SelfForge (Train-24 29.2%->62.5%, exact bf16 2^-7 cast floor) and Monotonic Attention-Freezing Law (12/12->3/12->0/12 heads: Held-Out 12.5%->16.7%->29.2%, 3.24x cleaner stored leak)." />
+  <meta property="og:title" content="Why Networks Forget — James Jackson (CORTEX v33.0.0)" />
   <meta property="og:description" content="Extreme spectral concentration, 211x subspace collisions, and Asymmetric/Dual-Lock Bilateral K-FAC audited on 32 zero-overlap unseen held-out probes across Qwen2 &amp; Llama." />
   <meta property="og:image" content="assets/CORTEX_Why_Networks_Forget_FrontPage.png" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
@@ -17,7 +17,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v32.0.0</span>
+        <span class="brand-tag">v33.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -51,6 +51,7 @@
       <a href="#v30boundary">5.11 v30.0 Operation Boundary &amp; Audit</a>
       <a href="#v31remainder">5.12 v31.0 Remainder &amp; SelfForge</a>
       <a href="#v32curvature">5.13 v32.0 4-Arch Law &amp; 2nd-Order</a>
+      <a href="#v33selfforge">5.14 v33.0 7.61B SelfForge &amp; Attn Law</a>
       <a href="#scaling">6. 0.5B &rarr; 35B Scale &amp; Cliffs</a>
       <a href="#boundaries">7. Honest Boundaries</a>
       <a href="#repro">8. CPU Audit &amp; Receipts</a>
@@ -61,7 +62,7 @@
       <div class="doc-eyebrow">
         <span>University Research Paper &amp; Web Edition</span>
         <span>&middot;</span>
-        <span>CORTEX v32.0.0</span>
+        <span>CORTEX v33.0.0</span>
         <span>&middot;</span>
         <span>December 14, 2026</span>
         <span>&middot;</span>
@@ -373,6 +374,14 @@
       <div class="figure-box">
         <img src="assets/v32_crossarch_and_second_order.svg" alt="CORTEX v32.0: 4-Architecture Operator Remainder Universality and 7.61B Second-Order Curvature Predictor" style="width:100%;border-radius:8px;" />
         <div class="fig-caption"><strong>Figure 4z (<code>v32.0.0</code>).</strong> Left: 4-architecture exact operator remainder &amp; Even-Curvature universality (<code>4/4 PASS</code>, <code>Mamba-130M</code> exact <code>r = 1.00000</code>, <code>0/13</code> bias flips). Right: Live <code>7.61B</code> matrix-free 2nd-order curvature predictor (<code>r: 0.857 &rarr; 0.917</code>, Recall <code>50% &rarr; 83.3%</code>, honest undamped <code>HOLD</code> + disjoint saturation-damped <code>&gamma; = 0.697</code> cutting Bidir MSE <code>&minus;37.4%</code>, <code>p = 0.0063</code>).</div>
+      </div>
+
+      <h2 id="v33selfforge">5.14 Flagship <code>7.61B</code> Zero-Label SelfForge &amp; Monotonic Attention-Freezing Law (<code>v33.0.0</code>)</h2>
+      <p><strong>1. Flagship <code>7.61B</code> Execution-Verified SelfForge (<code>v33_trackA_selfforge_7b.json</code>, SHA-256 <code>1ee68a41</code>, honest <code>HOLD</code>):</strong> Scaling zero-human-label sandbox self-training onto <code>Qwen2.5-7B-Instruct</code> (<code>L16/19/22 mlp.down_proj</code>, all 28 Attention layers frozen) more than doubled <code>Train-24 Pass@1</code> from <code>29.2% &rarr; 62.5%</code> (<code>100%</code> harvested &amp; early retention, <code>0.0%</code> AntiSyco drop at <code>81.2%</code>, <code>dSetB = &minus;0.00566</code>), while freezing Attention kept even plain <code>mlp_only</code> <code>7.61B</code> clean (<code>37.5%</code> Held-Out, <code>0.00804b</code> KL) and exposed the exact IEEE <code>bfloat16</code> 1-ULP single-cast quantization floor (<code>0.00797</code> measured vs. <code>2<sup>&minus;7</sup> = 0.0078125</code>, <code>2.36&times;</code> cleaner than <code>v31</code>).</p>
+      <p><strong>2. Monotonic Attention-Freezing Law (<code>v33_trackB_head_sparse_attention.json</code>, SHA-256 <code>1007049c</code>, honest <code>HOLD</code> on <code>&lt;0.005</code> <code>bf16</code> floor):</strong> Auto-localizing Top-3 Python-causal heads per layer (<code>L14 [2,10,8]</code>, <code>L16 [1,6,3]</code>, <code>L18 [7,1,10]</code>) on <code>Qwen2.5-1.5B</code> with <code>FP32 Master Delta Retraction</code> proved strict monotonicity across <code>12/12 &rarr; 3/12 &rarr; 0/12</code> edited heads: Held-Out Python climbed <strong><code>12.5% &rarr; 16.7% &rarr; 29.2%</code> (<code>+12.5%</code> over Base <code>16.7%</code>!)</strong> and unseen KL fell <strong><code>0.00273b &rarr; 0.00252b &rarr; 0.00235b</code></strong>, while <code>Top-3 Heads</code> peaked <code>Train-24</code> at <strong><code>50.0%</code> (<code>3&times;</code> Base!)</strong> and <code>FP32 Master Delta</code> slashed stored leak <code>3.24&times;</code> vs. <code>v31</code> (<code>0.0188 &rarr; 0.00579</code>).</p>
+      <div class="figure-box">
+        <img src="assets/v33_selfforge7b_and_headsparse.svg" alt="CORTEX v33.0: Flagship 7.61B Zero-Label SelfForge and Monotonic Attention-Freezing Law" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4aa (<code>v33.0.0</code>).</strong> Left: Flagship <code>7.61B</code> zero-label sandbox SelfForge (<code>Train-24: 29.2% &rarr; 62.5%</code>, <code>bf16</code> 1-ULP cast floor <code>0.0080</code>). Right: Strict <code>12/12 &rarr; 3/12 &rarr; 0/12</code> Attention-freezing monotonicity on <code>1.5B</code> (Held-Out <code>12.5% &rarr; 16.7% &rarr; 29.2%</code>, <code>3.24&times;</code> cleaner leak via <code>FP32 Master Delta</code>).</div>
       </div>
 
       <h2 id="scaling">6. Monotonic Scaling (<code>0.5B &rarr; 7.61B</code>) &amp; Global Nonlinear Cliffs</h2>

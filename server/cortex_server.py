@@ -1370,8 +1370,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "32.0.0",
-                    "edition": "v32.0 4-Arch Curvature Law & 2nd-Order Predictor: 4/4 Family Remainder Closure PASS (Qwen/SmolLM2/OLMo-2 Post-Norm/Mamba r=1.0000, 0/13 Bias Flips) + 7.61B Matrix-Free H_vv Curvature Predictor & Saturation Damping",
+                    "version": "33.0.0",
+                    "edition": "v33.0 7.61B SelfForge & Monotonic Attention-Freezing Law: 7.61B Zero-Label Train24 29.2%->62.5% + 12/12->3/12->0/12 Head Monotonicity (Held-Out 12.5%->16.7%->29.2%, 3.24x Leak Drop via FP32 Master Delta)",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1585,6 +1585,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v31/trackC": DATA_DIR / "v31_trackC_calibrated_centered_gate.json",
             "/api/v32/trackA": DATA_DIR / "v32_trackA_crossarch_curvature.json",
             "/api/v32/trackB": DATA_DIR / "v32_trackB_second_order_predictor_7b.json",
+            "/api/v33/trackA": DATA_DIR / "v33_trackA_selfforge_7b.json",
+            "/api/v33/trackB": DATA_DIR / "v33_trackB_head_sparse_attention.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1604,7 +1606,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "32.0.0",
+                        "version": "33.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1683,6 +1685,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v31_trackC": _load_opt("v31_trackC_calibrated_centered_gate.json"),
                     "v32_trackA": _load_opt("v32_trackA_crossarch_curvature.json"),
                     "v32_trackB": _load_opt("v32_trackB_second_order_predictor_7b.json"),
+                    "v33_trackA": _load_opt("v33_trackA_selfforge_7b.json"),
+                    "v33_trackB": _load_opt("v33_trackB_head_sparse_attention.json"),
                     "minted_cvecs": cvecs,
                 }
             )

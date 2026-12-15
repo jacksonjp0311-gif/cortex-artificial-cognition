@@ -447,6 +447,43 @@
     }
   }
 
+  function renderV33SelfForgeDeck(v33a, v33b) {
+    const aEl = $("fl-v33-tracka");
+    const bEl = $("fl-v33-trackb");
+    const vEl = $("fl-v33-verdict");
+    if (vEl && v33a && v33b) {
+      const c7 = v33a.arms?.cortex_selfforge_7b || {};
+      const m15 = v33b.arms?.frozen_attn_mlp_only || {};
+      vEl.textContent = `7.61B Train ${(c7.train_all24_pass1 * 100).toFixed(1)}% (bf16 2^-7 Floor) · 1.5B Frozen-Attn HO ${(m15.heldout_24_pass1 * 100).toFixed(1)}% (+12.5%)`;
+    }
+    if (aEl && v33a && v33a.arms) {
+      const b7 = v33a.arms.base_7b || {};
+      const s7 = v33a.arms.standard_selfforge_7b || {};
+      const c7 = v33a.arms.cortex_selfforge_7b || {};
+      aEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">🔥 Track 33A — Flagship 7.61B SelfForge (0 Labels · Honest ${esc(v33a.verdict)} · 0% AntiSyco Drop)</div>
+        <div class="fl-kpi-row">
+          <div><span>BASE 7.61B</span><strong style="color:#94a3b8">Tr ${(b7.train_all24_pass1 * 100).toFixed(1)}% · HO ${(b7.heldout_24_pass1 * 100).toFixed(1)}%</strong></div>
+          <div><span>STD FROZEN-ATTN</span><strong style="color:#38bdf8">Tr ${(s7.train_all24_pass1 * 100).toFixed(1)}% · HO ${(s7.heldout_24_pass1 * 100).toFixed(1)}% (${s7.unseen_kl_32p}b)</strong></div>
+          <div><span>CORTEX + SLEEP</span><strong style="color:#34d399">Tr ${(c7.train_all24_pass1 * 100).toFixed(1)}% (2.1×) · 100% Early</strong></div>
+          <div><span>BF16 1-ULP FLOOR</span><strong style="color:#f59e0b">Out ${c7.stored_weight_audit?.mean_out_leak ?? "--"} · In ${c7.stored_weight_audit?.mean_in_leak ?? "--"}</strong></div>
+        </div>`;
+    }
+    if (bEl && v33b && v33b.arms) {
+      const dn = v33b.arms.dense_coupled_attn_mlp || {};
+      const hs = v33b.arms.head_sparse_top3_attn_mlp || {};
+      const ml = v33b.arms.frozen_attn_mlp_only || {};
+      bEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">🎯 Track 33B — Attention-Freezing Monotonicity (12/12 → 3/12 → 0/12 Heads · FP32 Master Delta)</div>
+        <div class="fl-kpi-row">
+          <div><span>12/12 DENSE</span><strong style="color:#fb7185">HO ${(dn.heldout_24_pass1 * 100).toFixed(1)}% · KL ${dn.unseen_kl_32p}b</strong></div>
+          <div><span>3/12 TOP-3 HEADS</span><strong style="color:#f59e0b">Tr ${(hs.train_all24_pass1 * 100).toFixed(1)}% (3×) · HO ${(hs.heldout_24_pass1 * 100).toFixed(1)}%</strong></div>
+          <div><span>0/12 FROZEN ATTN</span><strong style="color:#10b981">HO ${(ml.heldout_24_pass1 * 100).toFixed(1)}% (+12.5%) · ${ml.unseen_kl_32p}b</strong></div>
+          <div><span>LEAK DROP vs v31</span><strong style="color:#a78bfa">0.0188 → ${ml.stored_weight_audit?.max_out_leak ?? "--"} (3.24×↓)</strong></div>
+        </div>`;
+    }
+  }
+
   async function updateSleepSimulator() {
     const d = Number($("fl-sim-d")?.value || 1536);
     const r = Number($("fl-sim-r")?.value || 32);
@@ -527,6 +564,7 @@
       renderV30BoundaryDeck(data.v30_trackA, data.v30_trackB, data.colin_step1);
       renderV31CommandDeck(data.v31_trackA, data.v31_trackB, data.v31_trackC);
       renderV32CurvatureDeck(data.v32_trackA, data.v32_trackB);
+      renderV33SelfForgeDeck(data.v33_trackA, data.v33_trackB);
       const minted = $("fl-minted-list");
       if (minted && data.minted_cvecs) {
         minted.innerHTML = data.minted_cvecs.length

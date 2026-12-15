@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "32.0.0")
+        self.assertEqual(health["version"], "33.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         f2 = self._get_json("/api/v23/scale35b_causal_steering")
@@ -175,7 +175,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "32.0.0")
+        self.assertEqual(studio_st["version"], "33.0.0")
 
         fr_sum = self._get_json("/api/frontiers/summary")
         self.assertIn("progress", fr_sum)
@@ -219,6 +219,12 @@ class TestCortexLocalServer(unittest.TestCase):
         self.assertEqual(v32a["universality_gates"]["closure_r_ge_099_count"], 4)
         v32b = self._get_json("/api/v32/trackB")
         self.assertGreater(v32b["summary"]["r_dm_second_order"], v32b["summary"]["r_dm_first_order"])
+        v33a = self._get_json("/api/v33/trackA")
+        self.assertTrue(v33a["zero_human_labels_verified"])
+        self.assertGreaterEqual(v33a["arms"]["cortex_selfforge_7b"]["train_all24_pass1"], 0.60)
+        v33b = self._get_json("/api/v33/trackB")
+        self.assertGreater(v33b["arms"]["frozen_attn_mlp_only"]["heldout_24_pass1"], v33b["arms"]["head_sparse_top3_attn_mlp"]["heldout_24_pass1"])
+        self.assertGreater(v33b["arms"]["head_sparse_top3_attn_mlp"]["heldout_24_pass1"], v33b["arms"]["dense_coupled_attn_mlp"]["heldout_24_pass1"])
 
         req_oe = urllib.request.Request(
             f"http://127.0.0.1:{self.port}/api/frontiers/odd_even_audit",

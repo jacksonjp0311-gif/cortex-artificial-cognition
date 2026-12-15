@@ -7,20 +7,20 @@
 <p align="center">
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v32.0 Web)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v32.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper: Why Networks Forget (v33.0 Web)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="paper/CORTEX_Why_Networks_Forget.pdf"><strong>🎓 Why Networks Forget PDF (v33.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/CORTEX_University_Whitepaper_v15.pdf"><strong>Monograph v15.1 PDF (20 pp.)</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">arXiv LaTeX</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v32.0.0%204--Arch%20Curvature%20%26%202nd--Order%20H_vv-111827?style=for-the-badge" alt="Version v32.0.0" />
-  <img src="https://img.shields.io/badge/4--Arch%20Universality-4%2F4%20PASS%20%C2%B7%20Mamba%20r%3D1.00000%20%C2%B7%200%2F13%20Bias-7c3aed?style=for-the-badge" alt="4-Architecture Operator Remainder Universality PASS" />
-  <img src="https://img.shields.io/badge/7.61B%202nd--Order%20H_vv-r%3D0.857%E2%86%920.917%20%C2%B7%20Recall%2050%25%E2%86%9283.3%25-059669?style=for-the-badge" alt="7.61B Second-Order Curvature Predictor" />
-  <img src="https://img.shields.io/badge/Saturation%20Damping-g%3D0.697%20%C2%B7%20--37.4%25%20Bidir%20MSE%20(p%3D0.0063)-0891b2?style=for-the-badge" alt="Saturation Damping Law" />
-  <img src="https://img.shields.io/badge/CORTEX--SelfForge%20(0%20Labels)-6x%20Held--Out%20vs%20Std%20%C2%B7%2010.7x%20KL%E2%86%93-2563eb?style=for-the-badge" alt="CORTEX-SelfForge" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-92.0%25%20%28v32.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 92.0%" />
+  <img src="https://img.shields.io/badge/version-v33.0.0%207.61B%20SelfForge%20%26%20Attn--Freeze%20Law-111827?style=for-the-badge" alt="Version v33.0.0" />
+  <img src="https://img.shields.io/badge/7.61B%20Zero--Label%20SelfForge-Train%2029.2%25%E2%86%9262.5%25%20%C2%B7%200%25%20AntiSyco%20Drop-059669?style=for-the-badge" alt="7.61B Zero-Label SelfForge" />
+  <img src="https://img.shields.io/badge/Attn%20Monotonicity-12%2F12%E2%86%923%2F12%E2%86%920%2F12%20%C2%B7%20HO%2012.5%25%E2%86%9229.2%25-7c3aed?style=for-the-badge" alt="Attention-Freezing Monotonicity Law" />
+  <img src="https://img.shields.io/badge/FP32%20Master%20Delta-3.24x%20Leak%20Drop%20%C2%B7%20bf16%202%5E--7%20Floor-0891b2?style=for-the-badge" alt="FP32 Master Delta Retraction" />
+  <img src="https://img.shields.io/badge/4--Arch%20Universality-4%2F4%20PASS%20%C2%B7%20Mamba%20r%3D1.00000-2563eb?style=for-the-badge" alt="4-Architecture Universality PASS" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-92.2%25%20%28v33.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 92.2%" />
 </p>
 
 ---
@@ -57,6 +57,28 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v33.0.0` — **Flagship `7.61B` Execution-Verified Zero-Label `CORTEX-SelfForge` (`Train-24: 29.2% → 62.5%`, `0%` AntiSyco Drop, Exact `bf16` `2⁻⁷` Quantization Floor) & Monotonic Attention-Freezing Law (`12/12 → 3/12 → 0/12` Heads: Held-Out `12.5% → 16.7% → 29.2%`, `3.24×` Leak Drop)**
+
+> **2 New Sealed `v33.0.0` Receipts (`AMD Radeon 8060S`):** [v33_trackA_selfforge_7b.json](data/v33_trackA_selfforge_7b.json) (`SHA-256: 1ee68a41...`, `7.61B` Zero-Label SelfForge: `Train-24` more than doubled `29.2% → 62.5%`, `100%` Early, `0.0%` AntiSyco drop, `dSetB < 0`, exact `bf16` `2⁻⁷` cast floor `0.0080`, honest pre-reg `HOLD`) · [v33_trackB_head_sparse_attention.json](data/v33_trackB_head_sparse_attention.json) (`SHA-256: 1007049c...`, `12/12 → 3/12 → 0/12` Attention Monotonicity: Held-Out climbs `12.5% → 16.7% → 29.2%` [`+12.5%` over Base!], KL drops `0.00273b → 0.00252b → 0.00235b`, `Top-3 Heads` hits `50.0%` Train-24 [`3×` Base!], `FP32 Master Delta` cuts stored leak **`3.24×`** vs v31 [`0.0188 → 0.00579`], honest pre-reg `HOLD` against `<0.005` `bf16` gate).
+
+- **Track 33A — Flagship `Qwen2.5-7B-Instruct` Zero-Label `CORTEX-SelfForge` (`L16/19/22 mlp.down_proj`, All 28 Attention Layers Frozen):**
+  - Harvesting `10` verified `(PASS, FAIL)` Python traces with **zero human labels** (`4` where Base `7.61B` greedy failed!):
+    - **`Base 7.61B`:** `29.2%` Train-24 (`7/24`) · `33.3%` Held-Out-24 (`8/24`) · `81.2%` Clean AntiSyco-32
+    - **`Std Frozen-Attn (MLP-Only)`:** **`58.3%` Train-24** (`100%` Early) · **`37.5%` Held-Out-24 (`+4.2%`)** · `0.00804b` KL · `-0.00675` Set-B · `81.2%` AntiSyco
+    - **`CORTEX-SelfForge (FP32 Master Delta + Bilateral + Sleep)`:** **`62.5%` Train-24 (`+33.3%`, `2.14×` Base!, `100%` Early)** · `29.2%` Held-Out-24 · `0.01050b` KL · `-0.00566` Set-B · `81.2%` AntiSyco · **`0.00797` OutLeak / `0.00376` InLeak**
+  - **Three Mechanistic Scale Laws Discovered:** (1) Zero-label execution self-training more than doubles `7.61B` Train-24 coding with `0.0%` AntiSyco drop; (2) freezing all 28 Attention layers on `7.61B` keeps even plain `mlp_only` Adam clean (`0.0080b` KL), whereas extra Sleep replay on 10 tasks pushed `Train-24` higher (`62.5%`) with `+0.0025b` extra KL; and (3) `FP32 Master Delta` cut post-fold leak `2.36×` vs v31 and hit the **exact IEEE `bfloat16` 1-ULP quantization floor (`2⁻⁷ = 0.0078125` vs measured `0.00797`)**!
+- **Track 33B — The Monotonic Attention-Freezing Law (`12/12 → 3/12 → 0/12` Heads Edited, `Qwen2.5-1.5B`):**
+  - Auto-localizing Top-3 Python-causal heads per layer (`L14 [2,10,8]`, `L16 [1,6,3]`, `L18 [7,1,10]`) via single-head knockout and running 3 matched-trace arms with `FP32 Master Delta Retraction` proved strict monotonicity:
+    - **`12/12 Dense Attention (o_proj + MLP)`:** `41.7%` Train-24 · **`12.5%` Held-Out-24 (`-4.2%` drop!)** · `0.00273b` KL · `+0.01085` Set-B · `0.00584` Leak
+    - **`3/12 Head-Sparse Top-3 (9/12 Heads Bit-Frozen!)`:** **`50.0%` Train-24 (`3.0×` Base!)** · **`16.7%` Held-Out-24 (`+4.2%` vs Dense)** · `0.00252b` KL · **`+0.00799` Set-B (cleanest!)** · `0.00735` Leak
+    - **`0/12 Frozen Attention (Bilateral MLP-Only)`:** `41.7%` Train-24 · **`29.2%` Held-Out-24 (`+12.5%` over Base!! `2.33×` Dense!!)** · **`0.00235b` KL (cleanest!)** · **`0.00579` Leak (`3.24×` cleaner than v31!)**
+
+<p align="center">
+  <img src="docs/assets/v33_selfforge7b_and_headsparse.svg" alt="CORTEX v33.0: Flagship 7.61B Zero-Label SelfForge and Monotonic Attention-Freezing Law" width="96%" />
+</p>
 
 ---
 

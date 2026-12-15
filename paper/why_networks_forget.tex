@@ -21,7 +21,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\textsc{J.\ Jackson}}
-\fancyhead[R]{\footnotesize\textit{Why Networks Forget (CORTEX v32.0.0)}}
+\fancyhead[R]{\footnotesize\textit{Why Networks Forget (CORTEX v33.0.0)}}
 \fancyfoot[C]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -53,7 +53,7 @@
   \texttt{https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html}
 }
 
-\date{December 15, 2026 \textperiodcentered{} University Research Preprint (\texttt{CORTEX v32.0.0})}
+\date{December 15, 2026 \textperiodcentered{} University Research Preprint (\texttt{CORTEX v33.0.0})}
 
 \begin{document}
 \maketitle
@@ -386,6 +386,14 @@ Two sealed \texttt{v32.0.0} suites establish architecture universality of the op
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{4-Architecture Operator Remainder \& Even-Curvature Universality (\texttt{data/v32\_trackA\_crossarch\_curvature.json}, SHA-256 \texttt{1956ddee}, $4/4$ \textsc{pass}):} Evaluated on clean \texttt{STYLE\_MATCHED\_ANTISYCO\_32 + TQA-32} ($N{=}64$, $50/50/50/0$) across four independent families: \texttt{Qwen2.5-1.5B} Pre-Norm (closure $r{=}0.9952$, Even $86.7\%$, \texttt{RMSNorm} $27.0\%$, \texttt{SiLU} $11.2\%$ last), \texttt{SmolLM2-1.7B} Llama ($r{=}0.9936$, Even $92.5\%$, \texttt{RMSNorm} $28.3\%$, \texttt{SiLU} $12.4\%$ last), \texttt{OLMo-2-1B} Post-Norm+QK ($r{=}0.9995$, Even $85.5\%$, \texttt{RMSNorm} jumps $+8.3\%$ to $35.3\%$, \texttt{SiLU} $1.6\%$ dead last), and Pure-SSM \texttt{Mamba-130M} ($0$ attention heads, exact \texttt{float32} closure $\mathbf{r=1.00000}$ with residual $0.00000$, Even $62.3\%$, \texttt{RMSNorm} \#1 at $39.3\%$). Frozen scalar output-bias controls reproduce $0/13$ steered flips across all four architectures.
   \item \textbf{7.61B Matrix-Free Second-Order Curvature Predictor \& Saturation Damping Law (\texttt{data/v32\_trackB\_second\_order\_predictor\_7b.json}, SHA-256 \texttt{cf1c2a74}, pre-reg undamped \textsc{hold}):} Probing $H_{vv} = \langle \nabla_h m(+\epsilon v)-\nabla_h m(-\epsilon v), v\rangle / (2\epsilon)$ strictly locally ($\epsilon{=}0.20$, zero full-step lookahead, $N{=}96$) on \texttt{Qwen2.5-7B-Instruct} lifts $r(\hat{\Delta m}, \Delta m)$ from $0.8566\to 0.9170$, tracks true even curvature $E(v)$ at $r{=}+0.7413$, cuts Positive MSE $-39.5\%$ ($p_{\mathrm{holm}}{=}0.0628$), and raises blind flip Recall $50.0\%\to 83.3\%$ ($3/6\to 5/6$, $0/4$ bias flips). Undamped $\gamma{=}1.0$ stays an honest pre-registered \textsc{hold} ($p_{\mathrm{holm}}{=}0.102$ Bidir) because origin curvature overshoots finite-step \texttt{RMSNorm}/softmax saturation by $1.27\times$; fitting one disjoint damping scalar ($\gamma{=}0.6968$ on \texttt{items[:32]} $\to$ out-of-sample \texttt{items[32:]}, exploratory) slashes Bidirectional MSE $-37.4\%$ ($p{=}0.0063$) and Positive MSE $-44.5\%$ ($p{=}0.0108$).
+\end{enumerate}
+
+\subsection{\texttt{v33.0.0}: Flagship 7.61B Zero-Label SelfForge \& Monotonic Attention-Freezing Law}
+
+Two sealed \texttt{v33.0.0} suites characterize execution-verified self-training at 7.61B scale and establish a monotonic attention-freezing law:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Flagship 7.61B Zero-Label SelfForge \& \texttt{bf16} Quantization Floor (\texttt{data/v33\_trackA\_selfforge\_7b.json}, SHA-256 \texttt{1ee68a41}, honest \textsc{hold}):} Scaling sandbox-verified Python SelfForge ($0$ human labels, 10 harvested rounds) onto \texttt{Qwen2.5-7B-Instruct} (\texttt{L16/19/22 mlp.down\_proj}, all 28 attention layers frozen) more than doubled Train-24 Pass@1 from $29.2\%\to \mathbf{62.5\%}$ ($100\%$ Early, $0\%$ AntiSyco drop at $81.2\%$, $\Delta\mathcal{L}_{\mathrm{SetB}}{=}-0.00566$), while freezing attention kept even plain \texttt{mlp\_only} 7.61B clean ($37.5\%$ Held-Out, $0.00804\,\text{b}$ KL). Float32 master delta retraction cut stored leak $2.36\times$ vs.\ \texttt{v31} and hit the exact IEEE \texttt{bfloat16} 1-ULP cast floor ($0.00797$ vs.\ $2^{-7}{=}0.0078125$).
+  \item \textbf{Monotonic Attention-Freezing Law (\texttt{data/v33\_trackB\_head\_sparse\_attention.json}, SHA-256 \texttt{1007049c}, honest \textsc{hold}):} Auto-localizing Top-3 Python-causal heads per layer (\texttt{L14 [2,10,8]}, \texttt{L16 [1,6,3]}, \texttt{L18 [7,1,10]}) on \texttt{Qwen2.5-1.5B} under \texttt{FP32} master delta retraction proved strict monotonicity across $12/12\to 3/12\to 0/12$ edited heads: Held-Out Python climbed $\mathbf{12.5\%\to 16.7\%\to 29.2\%}$ ($+12.5\%$ over Base $16.7\%$), unseen KL fell $0.00273\text{b}\to 0.00252\text{b}\to 0.00235\text{b}$, Top-3 Heads peaked Train-24 at $\mathbf{50.0\%}$ ($3\times$ Base), and \texttt{FP32} master delta cut stored leak $3.24\times$ vs.\ \texttt{v31} ($0.0188\to 0.00579$).
 \end{enumerate}
 
 % =============================================================================

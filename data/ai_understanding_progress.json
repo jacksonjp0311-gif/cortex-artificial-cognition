@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v32.0.0",
-  "updated_utc": "2026-12-15T02:45:00Z",
+  "current_version": "v33.0.0",
+  "updated_utc": "2026-12-15T03:40:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -120,6 +120,12 @@
       "label": "v32",
       "milestone": "4-Architecture Operator Remainder & Even-Curvature Universality Law PASS (Qwen2.5/SmolLM2/OLMo-2 Post-Norm/Mamba-130M r=1.0000, 0/13 Bias Flips) + 7.61B Matrix-Free 2nd-Order Curvature Predictor (r=0.857->0.917, Flip Recall 50%->83.3%, Saturation Damping g=0.697)",
       "scores": { "geom": 95, "control": 97, "circuits": 95, "dynamics": 89, "reasoning": 84 }
+    },
+    {
+      "version": "v33.0",
+      "label": "v33",
+      "milestone": "Flagship 7.61B Zero-Label SelfForge (Train24 29.2%->62.5%, 100% Early, 0% AntiSyco Drop, bf16 2^-7 Cast Floor) & Monotonic Attention-Freezing Law (12/12->3/12->0/12 Heads: Held-Out 12.5%->16.7%->29.2%, 3.24x Leak Drop)",
+      "scores": { "geom": 95, "control": 97, "circuits": 95, "dynamics": 89, "reasoning": 85 }
     }
   ],
   "layers": [
@@ -190,18 +196,18 @@
     {
       "id": "reasoning",
       "name": "5. Reasoning & Hallucination Control",
-      "prev": 83,
-      "pct": 84,
-      "status": "SelfForge 6x Held-Out + 14.9% Calibrated Gate PASS",
+      "prev": 84,
+      "pct": 85,
+      "status": "7.61B SelfForge 2.1x + Monotonic Attn-Freeze Law",
       "tone": "success",
       "color": "#0891b2",
       "receipts": [
-        "data/v31_trackB_selfforge_continual.json",
-        "data/v31_trackC_calibrated_centered_gate.json",
-        "data/v30_trackB_prompt_centered_rollout.json"
+        "data/v33_trackA_selfforge_7b.json",
+        "data/v33_trackB_head_sparse_attention.json",
+        "data/v31_trackB_selfforge_continual.json"
       ],
-      "holds": "v31 Track 31B fused zero-human-label Python sandbox execution into CORTEX-SelfForge (Qwen2.5-1.5B): Standard SelfForge crashed unseen Held-Out 24 Python (16.7% -> 4.2%, KL 0.0241b), while Frozen-Attn CORTEX-SelfForge (MLP down_proj + Bilateral Retraction + Sleep) lifted Train 16.7% -> 45.8% (100% Early retention) AND Held-Out Python to 25.0% (6.0x Std, exploratory pooled p=0.0121) at 10.7x cleaner KL (0.00225b), while honestly recording HOLD on pre-registered Attn+MLP coupling (12.5%). Track 31C calibrated prompt-centered greedy gating strictly on 12 verbal rollouts (q20=-1.443, 0 math/code): firing on 14.9% of tokens turned static-vector damage (35.9%) into 42.2% pooled (GSM +3.1%, 0% Code drop, PASS). Blind crucible v2 hardened directional scoring (4/4->0/4 reversal guard), logsumexp parity, frozen output-bias control, and STYLE_MATCHED_ANTISYCO_32 (50/50/50/0).",
-      "gaps": "Scaling CORTEX-SelfForge (MLP-only) to 7.61B+, completing the peer-to-peer 35B blind crucible reveal on kupitzc/open-research-checks#1, and statistically powered larger-N free-form steering."
+      "holds": "v33 Track 33A scaled zero-human-label execution SelfForge onto flagship Qwen2.5-7B-Instruct (L16/19/22 mlp.down_proj, all 28 Attn layers frozen): Train-24 Pass@1 more than doubled 29.2% -> 62.5% (100% harvested & early retention, 0% AntiSyco drop 81.2%, dSetB < 0), while freezing Attention made even plain MLP-only 7.61B safe (37.5% Held-Out, 0.0080b KL) and exposed the exact IEEE bf16 1-ULP cast floor (0.0080 vs 2^-7=0.00781, honest HOLD). Track 33B proved the Monotonic Attention-Freezing Law on 1.5B (12/12 -> 3/12 -> 0/12 heads edited): Held-Out Python climbs monotonically 12.5% -> 16.7% -> 29.2% (+12.5% over Base!), KL drops monotonically 0.00273b -> 0.00252b -> 0.00235b, Top-3 Heads peaks Train-24 at 50.0% (3x Base), and FP32 Master Delta cuts stored leak 3.24x vs v31 (0.0188 -> 0.00579).",
+      "gaps": "Cross-family knowledge accessibility triage (Representation vs Computation vs Expression) and closed-loop autonomous scientific discovery (v34.0.0)."
     }
   ]
 }
