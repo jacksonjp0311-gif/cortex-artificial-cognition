@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v35.0.0",
-  "updated_utc": "2026-12-15T10:12:00Z",
+  "current_version": "v36.0.0",
+  "updated_utc": "2026-12-15T12:18:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -138,6 +138,12 @@
       "label": "v35",
       "milestone": "Make Two Explanations Disagree (7.61B): Disjoint 2x2x2x3 Factorial (Sham=4.8e-7, full rows): Same-Evidence Q-Swap 100.0% (0 edits), L27 Rel 4.26x Order (p=0.0003), Steering Hessian -64.4% E(v), & FP32 Persist 71,650x Leak Drop (2e-7, Bit-Exact 0.0 Disk Reload)",
       "scores": { "geom": 96, "control": 98, "circuits": 96, "dynamics": 89, "reasoning": 88 }
+    },
+    {
+      "version": "v36.0",
+      "label": "v36",
+      "milestone": "Holographic Neural Observatory (P0/P1 190/190 Parity + Live AI Flow), Paper II, Readout-Orthogonal Matched-Odd Curvature Flattening (7.82x vs Scalar Control, +45.3% |O|, p=5e-5), Multi-Radius 2nd-Order Flip Forecast (3.73x-14.5x vs Donor), & Bridged L24..L27 Head-Sparse FP32 Reload (3e-7 Leak, 0.0 Frozen Heads, 100% Abstain)",
+      "scores": { "geom": 96, "control": 98, "circuits": 97, "dynamics": 89, "reasoning": 88 }
     }
   ],
   "layers": [
@@ -160,34 +166,34 @@
     {
       "id": "control",
       "name": "2. Update & Subspace Control",
-      "prev": 97,
+      "prev": 98,
       "pct": 98,
-      "status": "FP32 Persist 2e-7 Leak (71,650x vs bf16) + 0.0 Reload",
+      "status": "Bridged FP32 (3e-7 Leak, 0.0 Heads, 100% Abstain)",
       "tone": "success",
       "color": "#059669",
       "receipts": [
+        "data/v36_trackB_bridged_fp32_compile.json",
         "data/v35_trackB_persist_reload_7b.json",
-        "data/v28_trackB_mamba_continual_sleep.json",
         "data/v26_trackB_real_llm_sleep_36skills.json"
       ],
-      "holds": "v35 Track 35B shattered the IEEE bf16 quantization floor on flagship Qwen2.5-7B-Instruct (L25/26/27 mlp.down_proj, matched cal+dev traces/budget/seed): Unconstrained Std Adam hit 30.0% (0.29976) nullspace collision (KL 0.01226b); Bilateral K-FAC rounded to bf16 jumped 47,768x upon rounding (0.0000003 pre -> 0.0143304 post, dropping Order-Conflict transfer to 79.9%); whereas persisting the 3 edited layers in float32 achieved 0.0000002 Out/In leak (71,650x cleaner than bf16), bit-exact 0.0 weight/margin diff across a full disk save & fresh reload, +0.00003 Set-B drift, cleanest 0.00914b KL, and +6.3% Order-Conflict transfer (82.6% -> 88.9%, +9.0% over bf16-rounded). Combines with 36-skill Qwen & 24-skill Pure-SSM Mamba 100% Spectral Sleep.",
-      "gaps": "Scaling bit-exact fp32 low-rank adapters to 70B+ and beating 2-pass Same-Evidence Q-Swap (100.0%) via single-pass weight edits without abstention drift."
+      "holds": "v36 Track 36B extended fp32 bit-exact persistence to a closed-form sub-block bilateral head-sparse attention (Top-4/28 heads per layer) + bilateral MLP bridge across L24..L27 on Qwen2.5-7B-Instruct trained strictly on zero-label Q-Swap consensus traces (cal+dev only) + disjoint CAL_ABSTENTION_ANCHORS_8: achieved 0.0 weight/margin reload diff across 480 rows, 0.0 drift across all 24/28 frozen heads per layer, 3e-7 OutLeak / 4e-7 InLeak (1.2M x cleaner than std_bf16_bridged 0.361), and 100.0% Abstention-Chain-16 preservation (cutting forced-binary overconfidence 3.69->1.33). Frozen-attention MLP fp32 matched bridged accuracy at lower KL (0.00912b vs 0.01230b). Combines with v35B 71,650x bf16 wall break and 36-skill Qwen / 24-skill Mamba 100% Spectral Sleep.",
+      "gaps": "Beating 2-pass Same-Evidence Q-Swap (99.2%-100.0%) via single-pass weight edits on genuinely off-ceiling 7B/35B reasoning tasks, and scaling fp32 low-rank adapters to 70B+."
     },
     {
       "id": "circuits",
       "name": "3. Circuits & Routing",
-      "prev": 95,
-      "pct": 96,
-      "status": "4.26x Rel-vs-Order Causal + -64.4% Steering Hessian",
+      "prev": 96,
+      "pct": 97,
+      "status": "OrthFlat -87.2% (p=5e-5) + 2nd-Ord 3.73x-14.5x",
       "tone": "success",
       "color": "#7c3aed",
       "receipts": [
+        "data/v36_trackA_multihop_causal_bridge.json",
         "data/v35_trackA_disagreement_7b.json",
-        "data/v32_trackA_crossarch_curvature.json",
-        "data/v31_trackA_operator_remainder_7b.json"
+        "data/v32_trackA_crossarch_curvature.json"
       ],
-      "holds": "v35 Track 35A executed the strictly disjoint 2x2x2x3 Make Two Explanations Disagree audit on Qwen2.5-7B-Instruct (zero-padding bs=1, ShamMaxDiff=4.77e-7, full row-level JSON): at matched L2 energy (48.21), L27 Relation-Swapped donors shifted margins 4.26x more strongly toward fact reversal than Order-Only donors (+0.920 vs +0.216, CI95=[+0.484,+0.935], p_holm=0.00030) and 3.58x over Norm-Matched Orthogonal Random (p_holm=0.00030), while L26 carried equal/stronger signal (+1.023, proving a distributed L26-L27 relational circuit). Projecting out only 2.18% energy along top-6 Steering Hessian sharp directions (Azizi et al. 2026 + v32) slashed Even Curvature E(v) by -64.43% (29.6x concentration) and lifted Odd/Even SNR 0.890 -> 1.048. Same-Evidence Q-Swap hit 100.0% (576/576, 0 edits), beating frozen single-layer L27 readout (honest PARTIAL_PASS).",
-      "gaps": "Multi-layer joint causal circuit patching across L20-L27 to induce full decision flips on high-margin 7B-70B models."
+      "holds": "v36 Track 36A resolved the v35.0.1 Hessian confound & 1-unit donor challenge across two families (Qwen2.5-7B + SmolLM2-1.7B Llama, Sham=5e-7, full rows): constraining sharp-curvature removal orthogonal to the readout gradient (Q_sharp_perp perp g0, 3.29% energy cut) BOOSTED Odd signal +45.3% (0.482->0.701), cut Even curvature -75.5% vs raw (0.678->0.166, SNR 4.224x), and beat Matched-Odd Scalar Shrink by 7.82x (-87.22%, p=5e-5; honest scale boundary HOLD on SmolLM2 |O|=0.039). Multi-radius 2nd-Order damped forecasting beat 1-Unit Donor by 3.73x MAE on 7.61B (0.439 vs 1.639, r=0.972, p_holm=0.0001) and beat 1-Unit Donor on BOTH MAE (14.5x) and Direction (70/80 vs 60/80, FP 18->1) on off-ceiling SmolLM2. Joint L24..L27 relation patching hit +3.641 (1.83x Single L27, 14.86x Order-Only, p_holm=0.00025; 0 strict flips). Also shipped P0/P1 190/190 Observatory metric parity (Qwen4-35B M_norm median L16 vs raw L39).",
+      "gaps": "Replicating OrthFlat on a second capable 7B-35B family and inducing strict wrong-to-right reasoning flips on high-margin 7B-70B models."
     },
     {
       "id": "dynamics",

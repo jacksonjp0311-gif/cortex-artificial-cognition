@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "35.0.0"
-description = "CORTEX v35.0.0 — Make Two Explanations Disagree (7.61B): Strictly disjoint 2x2x2x3 factorial manifest (0 template/topic overlap, LF-pinned, full row-level JSON, Sham=4.8e-7): Same-Evidence Q-Swap hits 100.0% (0 edits), L27 Relation-Swapped donor beats Order-Only 4.26x (p_holm=0.00030), Steering Hessian flattening cuts Even Curvature -64.4% from 2.18% energy, and FP32 Persistence shatters the bf16 rounding wall 71,650x (0.01433 -> 0.0000002, bit-exact 0.0 disk save/reload, Set-B +0.00003)."
+version = "36.0.0"
+description = "CORTEX v36.0.0 — Holographic Neural Observatory (P0/P1 190/190 Parity + Live AI Token Flow), Paper II (What Models Know vs. What They Say), Un-Confounded Readout-Orthogonal Matched-Odd Curvature Flattening (7.82x / -87.2% vs Matched-Odd Scalar Control, +45.3% Odd signal, p=5e-5), Multi-Radius 2nd-Order Flip Forecasting (3.73x-14.5x better MAE than 1-Unit Donor across Qwen-7B & SmolLM2), and Bridged L24..L27 Head-Sparse FP32 Compilation."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

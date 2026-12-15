@@ -159,6 +159,7 @@
         if (target === 'view-graph') {
           if (renderer) resize3D();
           if (state.stageMode === 'spectral3d' && window.CortexMath3D) window.CortexMath3D.resize();
+          if (state.stageMode === 'observatory' && window.CortexObservatory) window.CortexObservatory.resize();
         }
         if (target === 'view-forge') renderForgeStudio();
         if (target === 'view-compare') renderCompare();
@@ -1089,6 +1090,9 @@
         else if (sIdx === idx) el.classList.add('active');
       }
     });
+    if (window.CortexObservatory?.onLiveStage) {
+      window.CortexObservatory.onLiveStage(stage || 'idle');
+    }
   }
 
   function setProcessingVisual(active, label = 'SYSTEM READY') {
@@ -1616,6 +1620,20 @@
     input.value = '';
     state.chatMessages.push({ role: 'user', content: text });
     appendChatBubble('user', text, new Date().toLocaleTimeString([], { hour12: false }));
+
+    // AI-Guided 3D Neural Observatory Operator Bridge (zero interference with normal chat!)
+    const obsIntentRe = /\b(observatory|diverge|expand\s+layer|fly\s+token|token\s+flight|recoverable|crystallization\s+cliff|overlay\s+35b|steering\s+direction|knockout\s+c[0-3]|channel\s+c[0-3])\b/i;
+    if (obsIntentRe.test(text) && window.CortexObservatory) {
+      setStageMode('observatory');
+      const obsRes = await window.CortexObservatory.executeCommand(text);
+      if (obsRes && obsRes.status === 'ok') {
+        const replyTxt = `🔭 **Neural Observatory Action Executed**\n${obsRes.explanation}\n\n*Receipt:* \`${obsRes.receipt_ref || 'verified'}\``;
+        state.chatMessages.push({ role: 'assistant', content: replyTxt });
+        appendChatBubble('assistant', replyTxt, new Date().toLocaleTimeString([], { hour12: false }));
+        return;
+      }
+    }
+
     if (state.guardedMode && cfg.provider === 'local_qwen4') {
       await runGuardedChatReply(text);
     } else {
@@ -1789,6 +1807,15 @@
               : (isFiniteNum(payload.entropy_top10_bits) ? payload.entropy_top10_bits : 0.35);
             spawnWavePacket(pulseH);
             if (window.CortexMath3D?.pulse) window.CortexMath3D.pulse(pulseH);
+            if (window.CortexObservatory?.onLiveToken) {
+              window.CortexObservatory.onLiveToken(
+                payload.token || '',
+                pulseH,
+                payload.surprisal_bits ?? pulseH,
+                streamedSteps.length,
+                payload.elapsed_ms || 0
+              );
+            }
           } else if (ev === 'done') {
             donePayload = payload;
           } else if (ev === 'error') {
@@ -2794,11 +2821,16 @@
     if (!grid) return;
     if (mode === 'dual' || mode === 'brain') mode = 'spectral3d';
     state.stageMode = mode;
-    grid.classList.remove('dual', 'graph-only', 'brain-only', 'spectral3d-only', 'predictor-only');
-    if (hero) hero.classList.toggle('predictor-active', mode === 'predictor');
+    grid.classList.remove('dual', 'graph-only', 'brain-only', 'spectral3d-only', 'observatory-only', 'predictor-only');
+    if (hero) {
+      hero.classList.toggle('predictor-active', mode === 'predictor');
+      hero.classList.toggle('observatory-active', mode === 'observatory');
+    }
 
     if (mode === 'graph') {
       grid.classList.add('graph-only');
+    } else if (mode === 'observatory') {
+      grid.classList.add('observatory-only');
     } else if (mode === 'spectral3d') {
       grid.classList.add('spectral3d-only');
     } else if (mode === 'predictor') {
@@ -2811,6 +2843,10 @@
 
     requestAnimationFrame(() => {
       if (mode === 'graph') resize3D();
+      if (mode === 'observatory' && window.CortexObservatory) {
+        window.CortexObservatory.init();
+        window.CortexObservatory.resize();
+      }
       if (mode === 'spectral3d' && window.CortexMath3D) {
         window.CortexMath3D.init();
         window.CortexMath3D.resize();

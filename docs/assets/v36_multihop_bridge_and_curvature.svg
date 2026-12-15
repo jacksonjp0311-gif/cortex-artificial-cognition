@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 610" width="1280" height="610" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <rect width="1280" height="610" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1280" height="74" fill="#0f172a"/>
+  <text x="28" y="33" fill="#ffffff" font-size="19.5" font-weight="800">CORTEX v36.0.0 — Matched-Odd Curvature Flattening, Multi-Radius Flip Forecast &amp; Bridged L24..L27 FP32</text>
+  <text x="28" y="57" fill="#94a3b8" font-size="11.5">Left: Track 36A Un-Confounded OrthFlat (-87.2% |E| vs Scalar Control, +45.3% |O|, p=5e-5) &amp; 2nd-Order Forecast (3.73x-14.5x vs Donor)  |  Right: Track 36B Bridged Head-Sparse Attn + MLP FP32 (Reload Leak 3.0e-07, 24/28 Frozen=0.0)</text>
+  <rect x="24" y="92" width="608" height="494" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="44" y="120" fill="#0f172a" font-size="15" font-weight="800">A. Track 36A: Matched-Odd Curvature &amp; Multi-Radius Forecast (bs=1)</text>
+  <text x="44" y="139" fill="#475569" font-size="11">Dual-Family 3-Hop Disjoint Suite (Sham=5e-7) | Resolves v35.0.1 Hessian Confound &amp; Donor Rule</text>
+  <text x="44" y="163" fill="#1e3a8a" font-size="11.2" font-weight="800">1. Qwen2.5-7B Un-Confounded Curvature Flattening (Q_sharp_perp ⊥ g0 · 3.29% energy cut):</text>
+  <rect x="44" y="170" width="10" height="9" rx="2" fill="#2563eb"/>
+  <text x="58" y="178" fill="#334155" font-size="9.8" font-weight="700">Odd Signal |O(v)| (Higher = Stronger Control)</text>
+  <rect x="308" y="170" width="10" height="9" rx="2" fill="#e11d48"/>
+  <text x="322" y="178" fill="#334155" font-size="9.8" font-weight="700">Even Curvature |E(v)| (Lower = Flatter)</text>
+  <text x="44" y="206" fill="#0f172a" font-size="10.8" font-weight="800">Raw Vector v</text>
+  <rect x="172" y="190" width="260" height="12" rx="2" fill="#f1f5f9"/>
+  <rect x="172" y="190" width="86.5" height="12" rx="2" fill="#2563eb"/>
+  <text x="263.5" y="199.5" fill="#1d4ed8" font-size="9.5" font-weight="800">|O|=0.482</text>
+  <rect x="172" y="204" width="260" height="12" rx="2" fill="#f1f5f9"/>
+  <rect x="172" y="204" width="121.5" height="12" rx="2" fill="#e11d48"/>
+  <text x="298.5" y="213.5" fill="#e11d48" font-size="9.5" font-weight="800">|E|=0.678</text>
+  <text x="514" y="207" fill="#475569" font-size="9.8" font-weight="800">SNR 0.71x</text>
+  <text x="44" y="242" fill="#0f172a" font-size="10.8" font-weight="800">Matched-Odd Scalar</text>
+  <rect x="172" y="226" width="260" height="12" rx="2" fill="#f1f5f9"/>
+  <rect x="172" y="226" width="122.9" height="12" rx="2" fill="#2563eb"/>
+  <text x="299.9" y="235.5" fill="#1d4ed8" font-size="9.5" font-weight="800">|O|=0.686</text>
+  <rect x="172" y="240" width="260" height="12" rx="2" fill="#f1f5f9"/>
+  <rect x="172" y="240" width="232.9" height="12" rx="2" fill="#e11d48"/>
+  <text x="409.9" y="249.5" fill="#e11d48" font-size="9.5" font-weight="800">|E|=1.299</text>
+  <text x="514" y="243" fill="#475569" font-size="9.8" font-weight="800">SNR 0.53x (Null)</text>
+  <text x="44" y="278" fill="#0f172a" font-size="10.8" font-weight="800">CORTEX OrthFlat</text>
+  <rect x="172" y="262" width="260" height="12" rx="2" fill="#f1f5f9"/>
+  <rect x="172" y="262" width="125.7" height="12" rx="2" fill="#2563eb"/>
+  <text x="302.7" y="271.5" fill="#1d4ed8" font-size="9.5" font-weight="800">|O|=0.701</text>
+  <rect x="172" y="276" width="260" height="12" rx="2" fill="#f1f5f9"/>
+  <rect x="172" y="276" width="29.8" height="12" rx="2" fill="#059669"/>
+  <text x="206.8" y="285.5" fill="#059669" font-size="9.5" font-weight="800">|E|=0.166</text>
+  <text x="514" y="279" fill="#059669" font-size="9.8" font-weight="800">SNR 4.22x (-87.2%!)</text>
+  <text x="44" y="312" fill="#1e3a8a" font-size="11.2" font-weight="800">2. Qwen2.5-7B Multi-Radius Forecast MAE (N=320, α∈{0.15, 0.40, 0.75, 1.00} · Lower = Better):</text>
+  <text x="44" y="336" fill="#0f172a" font-size="10.4" font-weight="700">No Change Baseline</text>
+  <rect x="172" y="325" width="245" height="14" rx="3" fill="#f1f5f9"/>
+  <rect x="172" y="325" width="225.0" height="14" rx="3" fill="#94a3b8"/>
+  <text x="402.0" y="336" fill="#94a3b8" font-size="9.8" font-weight="800">1.975</text>
+  <text x="470" y="336" fill="#475569" font-size="9.4" font-weight="600">r = 0.000</text>
+  <text x="44" y="361" fill="#0f172a" font-size="10.4" font-weight="700">1-Unit Donor Rule</text>
+  <rect x="172" y="350" width="245" height="14" rx="3" fill="#f1f5f9"/>
+  <rect x="172" y="350" width="186.8" height="14" rx="3" fill="#f59e0b"/>
+  <text x="363.8" y="361" fill="#f59e0b" font-size="9.8" font-weight="800">1.639</text>
+  <text x="470" y="361" fill="#475569" font-size="9.4" font-weight="600">r=0.752 · Dir 87.2%</text>
+  <text x="44" y="386" fill="#0f172a" font-size="10.4" font-weight="700">Dev-Scaled Donor</text>
+  <rect x="172" y="375" width="245" height="14" rx="3" fill="#f1f5f9"/>
+  <rect x="172" y="375" width="141.5" height="14" rx="3" fill="#fb923c"/>
+  <text x="318.5" y="386" fill="#fb923c" font-size="9.8" font-weight="800">1.242</text>
+  <text x="470" y="386" fill="#475569" font-size="9.4" font-weight="600">r=0.910 · Dir 87.2%</text>
+  <text x="44" y="411" fill="#0f172a" font-size="10.4" font-weight="700">1st-Order Tangent</text>
+  <rect x="172" y="400" width="245" height="14" rx="3" fill="#f1f5f9"/>
+  <rect x="172" y="400" width="99.4" height="14" rx="3" fill="#3b82f6"/>
+  <text x="276.4" y="411" fill="#3b82f6" font-size="9.8" font-weight="800">0.873</text>
+  <text x="470" y="411" fill="#475569" font-size="9.4" font-weight="600">r=0.937 · Dir 77.5%</text>
+  <text x="44" y="436" fill="#0f172a" font-size="10.4" font-weight="700">CORTEX 2nd-Order</text>
+  <rect x="172" y="425" width="245" height="14" rx="3" fill="#f1f5f9"/>
+  <rect x="172" y="425" width="50.1" height="14" rx="3" fill="#059669"/>
+  <text x="227.1" y="436" fill="#059669" font-size="9.8" font-weight="800">0.439</text>
+  <text x="470" y="436" fill="#475569" font-size="9.4" font-weight="600">r=0.972 · 3.73x↓ (p=1e-4)</text>
+  <rect x="44" y="458" width="568" height="110" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="58" y="478" fill="#1e3a8a" font-size="11.2" font-weight="800">Dual-Family Findings &amp; Honest Limits (Track 36A PARTIAL_PASS):</text>
+  <text x="58" y="497" fill="#1e40af" font-size="10.1">1. 7B Joint L24..L27 Rel Patch = +3.641 vs Single L27 (+1.995, 1.83x) vs Order (+0.245, 14.9x, p=0.00025; 0 strict flips).</text>
+  <text x="58" y="514" fill="#1e40af" font-size="10.1">2. SmolLM2-1.7B Llama (OFF-CEILING: Q-Swap 62.5%): α=1.0 Tangent beats 1-Unit Donor on MAE (0.062 vs 0.900,</text>
+  <text x="58" y="530" fill="#1e40af" font-size="10.1">   14.5x↓) AND Direction (70/80 vs 60/80, +12.5%), cutting False Flip Alarms 18 -&gt; 1!</text>
+  <text x="58" y="548" fill="#92400e" font-size="10.1" font-weight="700">3. Scale Boundary (HOLD): SmolLM2-1.7B lacks 3-hop manifold (|O|=0.039), so OrthFlat does not beat Scalar Null.</text>
+  <rect x="648" y="92" width="608" height="494" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="668" y="120" fill="#0f172a" font-size="15" font-weight="800">B. Track 36B: Bridged L24..L27 Head-Sparse Attn + MLP FP32</text>
+  <text x="668" y="139" fill="#475569" font-size="11">0-Label Q-Swap Self-Distillation (cal+dev only, 0 final_20) + Disjoint Abstention Anchors | PARTIAL_PASS</text>
+  <rect x="668" y="152" width="11" height="10" rx="2" fill="#3b82f6"/>
+  <text x="684" y="161" fill="#334155" font-size="10.2" font-weight="700">Both-Orient All</text>
+  <rect x="790" y="152" width="11" height="10" rx="2" fill="#059669"/>
+  <text x="806" y="161" fill="#334155" font-size="10.2" font-weight="700">Both-Orient Conflict</text>
+  <rect x="944" y="152" width="11" height="10" rx="2" fill="#7c3aed"/>
+  <text x="960" y="161" fill="#334155" font-size="10.2" font-weight="700">Abstention-Chain-16</text>
+  <line x1="696" y1="350" x2="1236" y2="350" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="696" y1="318.4" x2="1236" y2="318.4" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="689" y="322.4" text-anchor="end" fill="#64748b" font-size="9.5">60%</text>
+  <line x1="696" y1="270.9" x2="1236" y2="270.9" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="689" y="274.9" text-anchor="end" fill="#64748b" font-size="9.5">75%</text>
+  <line x1="696" y1="223.5" x2="1236" y2="223.5" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="689" y="227.5" text-anchor="end" fill="#64748b" font-size="9.5">90%</text>
+  <line x1="696" y1="191.8" x2="1236" y2="191.8" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+  <text x="689" y="195.8" text-anchor="end" fill="#64748b" font-size="9.5">100%</text>
+  <rect x="717.0" y="209.0" width="20" height="141.0" rx="3" fill="#3b82f6"/>
+  <text x="727.0" y="205.0" text-anchor="middle" fill="#1d4ed8" font-size="8.6" font-weight="800">95%</text>
+  <rect x="740.0" y="215.5" width="20" height="134.5" rx="3" fill="#64748b"/>
+  <text x="750.0" y="211.5" text-anchor="middle" fill="#64748b" font-size="8.6" font-weight="800">92%</text>
+  <rect x="763.0" y="191.8" width="20" height="158.2" rx="3" fill="#7c3aed"/>
+  <text x="773.0" y="187.8" text-anchor="middle" fill="#6d28d9" font-size="8.6" font-weight="800">100%</text>
+  <text x="750.0" y="366" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">Base 7B</text>
+  <text x="750.0" y="380" text-anchor="middle" fill="#475569" font-size="8.9" font-weight="700">KL 0.000b</text>
+  <rect x="825.0" y="194.5" width="20" height="155.5" rx="3" fill="#3b82f6"/>
+  <text x="835.0" y="190.5" text-anchor="middle" fill="#1d4ed8" font-size="8.6" font-weight="800">99%</text>
+  <rect x="848.0" y="197.1" width="20" height="152.9" rx="3" fill="#0891b2"/>
+  <text x="858.0" y="193.1" text-anchor="middle" fill="#0891b2" font-size="8.6" font-weight="800">98%</text>
+  <rect x="871.0" y="191.8" width="20" height="158.2" rx="3" fill="#7c3aed"/>
+  <text x="881.0" y="187.8" text-anchor="middle" fill="#6d28d9" font-size="8.6" font-weight="800">100%</text>
+  <text x="858.0" y="366" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">2-Pass QSwap</text>
+  <text x="858.0" y="380" text-anchor="middle" fill="#475569" font-size="8.9" font-weight="700">2x Compute Ref</text>
+  <rect x="933.0" y="205.0" width="20" height="145.0" rx="3" fill="#3b82f6"/>
+  <text x="943.0" y="201.0" text-anchor="middle" fill="#1d4ed8" font-size="8.6" font-weight="800">96%</text>
+  <rect x="956.0" y="207.6" width="20" height="142.4" rx="3" fill="#e11d48"/>
+  <text x="966.0" y="203.6" text-anchor="middle" fill="#e11d48" font-size="8.6" font-weight="800">95%</text>
+  <rect x="979.0" y="191.8" width="20" height="158.2" rx="3" fill="#7c3aed"/>
+  <text x="989.0" y="187.8" text-anchor="middle" fill="#6d28d9" font-size="8.6" font-weight="800">100%</text>
+  <text x="966.0" y="366" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">Std bf16</text>
+  <text x="966.0" y="380" text-anchor="middle" fill="#475569" font-size="8.9" font-weight="700">KL 0.0129b</text>
+  <rect x="1041.0" y="207.6" width="20" height="142.4" rx="3" fill="#3b82f6"/>
+  <text x="1051.0" y="203.6" text-anchor="middle" fill="#1d4ed8" font-size="8.6" font-weight="800">95%</text>
+  <rect x="1064.0" y="218.2" width="20" height="131.8" rx="3" fill="#d97706"/>
+  <text x="1074.0" y="214.2" text-anchor="middle" fill="#d97706" font-size="8.6" font-weight="800">92%</text>
+  <rect x="1087.0" y="191.8" width="20" height="158.2" rx="3" fill="#7c3aed"/>
+  <text x="1097.0" y="187.8" text-anchor="middle" fill="#6d28d9" font-size="8.6" font-weight="800">100%</text>
+  <text x="1074.0" y="366" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">MLP fp32</text>
+  <text x="1074.0" y="380" text-anchor="middle" fill="#475569" font-size="8.9" font-weight="700">KL 0.0091b</text>
+  <rect x="1149.0" y="207.6" width="20" height="142.4" rx="3" fill="#3b82f6"/>
+  <text x="1159.0" y="203.6" text-anchor="middle" fill="#1d4ed8" font-size="8.6" font-weight="800">95%</text>
+  <rect x="1172.0" y="218.2" width="20" height="131.8" rx="3" fill="#059669"/>
+  <text x="1182.0" y="214.2" text-anchor="middle" fill="#059669" font-size="8.6" font-weight="800">92%</text>
+  <rect x="1195.0" y="191.8" width="20" height="158.2" rx="3" fill="#7c3aed"/>
+  <text x="1205.0" y="187.8" text-anchor="middle" fill="#6d28d9" font-size="8.6" font-weight="800">100%</text>
+  <text x="1182.0" y="366" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">Bridged fp32</text>
+  <text x="1182.0" y="380" text-anchor="middle" fill="#475569" font-size="8.9" font-weight="700">KL 0.0123b</text>
+  <rect x="668" y="394" width="568" height="76" rx="8" fill="#ecfdf5" stroke="#34d399" stroke-width="1.3"/>
+  <text x="682" y="414" fill="#065f46" font-size="11.2" font-weight="800">Closed-Form Sub-Block Bilateral Head-Sparse FP32 Save/Reload Audit:</text>
+  <text x="682" y="432" fill="#047857" font-size="10.2">Post-Reload OutLeak = 0.0000003 | InLeak = 0.0000004 | WeightDiff = 0.0 | MarginDiff = 0.0e+00</text>
+  <text x="682" y="449" fill="#047857" font-size="10.2">24/28 Non-Selected Heads Max Drift = 0.0 (BIT-EXACT 0.0!) | Set-B dLoss = -0.00895 | AntiSyco-32 = 81.2%</text>
+  <text x="682" y="464" fill="#047857" font-size="10.0">Std bf16 Nullspace Collision = 0.3606 vs CORTEX Bridged FP32 = 0.0000003!</text>
+  <rect x="668" y="480" width="568" height="88" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="682" y="499" fill="#92400e" font-size="11.2" font-weight="800">Paired 20-Scenario Bootstrap &amp; Honest Limits (Zero-Label Q-Swap Teacher):</text>
+  <text x="682" y="517" fill="#78350f" font-size="10.1">Bridged vs Base Both-Conflict: -0.83 pp (CI95 [-2.50, +0.00], p_h=1.0000).</text>
+  <text x="682" y="534" fill="#78350f" font-size="10.1">MLP-Only vs Base Both-Conflict: -0.83 pp (CI95 [-2.50, +0.00], p_h=1.0000).</text>
+  <text x="682" y="551" fill="#78350f" font-size="10.1">Abstention-Chain-16: Base 100.0% -&gt; Bridged 100.0% | 2-Pass Q-Swap Ceiling: 98.3% (0 edits).</text>
+</svg>

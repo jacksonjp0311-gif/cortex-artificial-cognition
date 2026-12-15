@@ -33,11 +33,11 @@ def main() -> None:
 
     # Header band
     parts.append('  <rect x="0" y="0" width="1280" height="72" fill="#0f172a"/>')
-    parts.append('  <text x="28" y="33" fill="#ffffff" font-size="20" font-weight="800">CORTEX v35.0.0 — Make Two Explanations Disagree (7.61B Causal &amp; Persist Audit)</text>')
+    parts.append('  <text x="28" y="33" fill="#ffffff" font-size="20" font-weight="800">CORTEX v35.0.1 — Make Two Explanations Disagree (7.61B Dual-Replay &amp; Persist Audit)</text>')
     parts.append(
-        '  <text x="28" y="56" fill="#94a3b8" font-size="11.8">'
-        'Left: Track 35A 7.61B Disjoint Factorial (SameEv-QSwap 100%, L27 Rel 4.26x Order p=0.0003, Hessian -64.4% E(v), Sham=5e-7)  |  '
-        'Right: Track 35B Pre/Post-Rounding Wall (71,650x Leak Drop to 2e-7, 0.0 Reload)</text>'
+        '  <text x="28" y="56" fill="#94a3b8" font-size="11.6">'
+        'Left: Track 35A Differential L27 Response (+0.704 p=0.0003, 0 flips), Saturated Q-Swap 100%, Naive Hessian CONFOUNDED  |  '
+        'Right: Track 35B Separate Precision Study (71,650x Leak Drop to 2e-7, 0.0 Reload)</text>'
     )
 
     # =========================================================================
@@ -77,25 +77,25 @@ def main() -> None:
         'Ordinary Base: 88.2% / 82.6%  |  Frozen L27 Probe Policy: 87.8% / 79.2% (Honest Comparator HOLD)</text>'
     )
 
-    parts.append('  <rect x="44" y="376" width="568" height="62" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>')
+    parts.append('  <rect x="44" y="376" width="568" height="62" rx="8" fill="#fffbeb" stroke="#fbbf24"/>')
     parts.append(
-        f'  <text x="58" y="396" fill="#065f46" font-size="11.3" font-weight="800">'
-        f'3. Steering Hessian Flattening (Azizi et al. 2026 + v32): -{hf["even_curvature_reduction_pct"]:.1f}% Even Curvature!</text>'
+        '  <text x="58" y="396" fill="#92400e" font-size="11.2" font-weight="800">'
+        '3. Erratum (v35.0.1) — Naive Steering Hessian CONFOUNDED / HOLD &amp; 1-Unit Donor Baseline:</text>'
     )
     parts.append(
-        f'  <text x="58" y="414" fill="#047857" font-size="10.5">'
-        f'Removing only {hf["sharp_energy_removed_pct"]:.2f}% sharp vector energy cuts |E(v)| from {hf["raw_mean_abs_even_curvature"]:.3f} -&gt; {hf["flat_mean_abs_even_curvature"]:.3f} (29.6x concentration!)</text>'
+        '  <text x="58" y="414" fill="#78350f" font-size="10.3">'
+        '|E(v)| fell -64.4%, but Odd |O(v)| fell -58.1% (0.471-&gt;0.197): trivial 0.419*v shrink gives |E|=0.093, SNR=2.125!</text>'
     )
     parts.append(
-        f'  <text x="58" y="430" fill="#047857" font-size="10.4">'
-        f'and lifts Odd/Even SNR from {hf["raw_odd_even_snr"]:.3f} -&gt; {hf["flat_odd_even_snr"]:.3f}.  Abstain-16: 93.8% | Rational-Upd-16: 81.2%.</text>'
+        '  <text x="58" y="430" fill="#78350f" font-size="10.3">'
+        '1-Unit Donor rule tied Tangent RMSE (0.937 vs 0.947) &amp; beat direction 79/96 vs 59/96. Resolved in v36.0!</text>'
     )
 
     parts.append('  <rect x="44" y="448" width="568" height="92" rx="8" fill="#eff6ff" stroke="#93c5fd"/>')
-    parts.append('  <text x="58" y="468" fill="#1e3a8a" font-size="11.3" font-weight="800">Track 35A Mechanistic Verdict (PARTIAL_PASS · Full Row-Level JSON):</text>')
-    parts.append('  <text x="58" y="486" fill="#1e40af" font-size="10.4">1. L27/L26 Attention genuinely tracks semantic relation 4.26x over mention order (p_h=0.0003).</text>')
-    parts.append('  <text x="58" y="503" fill="#1e40af" font-size="10.4">2. Relational computation is distributed across L26-L27 (not L27 alone: L26 +1.023 vs L27 +0.920).</text>')
-    parts.append('  <text x="58" y="520" fill="#1e40af" font-size="10.4">3. Same-Evidence Q-Swap hits 100.0% (0 edits), proving 100% of 7B errors were expression bias.</text>')
+    parts.append('  <text x="58" y="468" fill="#1e3a8a" font-size="11.3" font-weight="800">Track 35A Tightened Disposition (PARTIAL_PASS · Full Row-Level JSON):</text>')
+    parts.append('  <text x="58" y="486" fill="#1e40af" font-size="10.3">1. Differential response to relation donor at L27 (+0.704 vs Order p=0.0003; 79/96 shifts, 0 strict flips).</text>')
+    parts.append('  <text x="58" y="503" fill="#1e40af" font-size="10.3">2. No L27 &gt; L26 advantage (L27-L26 = -0.103); Q-Swap saturates panel (576/576), requiring harder v36 panel.</text>')
+    parts.append('  <text x="58" y="520" fill="#1e40af" font-size="10.3">3. Track 35B is a separate precision/transfer study until attention/circuit diagnosis is bridged in v36.0.</text>')
 
     # =========================================================================
     # RIGHT PANEL: Track 35B Persist, Pre/Post-Rounding Leak & Reload Audit

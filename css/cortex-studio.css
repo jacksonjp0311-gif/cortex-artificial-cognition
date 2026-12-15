@@ -777,15 +777,326 @@
 /* ==========================================================================
    PURE MATHEMATICAL 3D SPECTRAL ELLIPSOID & MANIFOLD HUD
    ========================================================================== */
-#stage-grid.graph-only .spectral3d-pane { display: none; }
-#stage-grid.predictor-only .spectral3d-pane { display: none; }
+#stage-grid.graph-only .spectral3d-pane,
+#stage-grid.graph-only .observatory-pane { display: none; }
+#stage-grid.predictor-only .spectral3d-pane,
+#stage-grid.predictor-only .observatory-pane { display: none; }
 #stage-grid.spectral3d-only {
   grid-template-columns: 1fr !important;
 }
 #stage-grid.spectral3d-only .graph-pane,
-#stage-grid.spectral3d-only .predictor-pane {
+#stage-grid.spectral3d-only .predictor-pane,
+#stage-grid.spectral3d-only .observatory-pane {
   display: none !important;
 }
+#stage-grid.observatory-only {
+  grid-template-columns: 1fr !important;
+}
+#stage-grid.observatory-only .graph-pane,
+#stage-grid.observatory-only .predictor-pane,
+#stage-grid.observatory-only .spectral3d-pane {
+  display: none !important;
+}
+#stage-grid.observatory-only .observatory-pane {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  background: #040711;
+  overflow: hidden;
+}
+.visual-hero.observatory-active .stage-bottom-dock,
+.visual-hero.observatory-active #toggle-math-hud-btn,
+.visual-hero.observatory-active #toggle-logit-callout-btn,
+.visual-hero.observatory-active #stage-run-chip {
+  display: none !important;
+}
+.obs-toolbar {
+  position: relative;
+  z-index: 6;
+  padding: 58px 12px 7px;
+  background: linear-gradient(180deg, rgba(4, 7, 17, 0.96) 75%, rgba(4, 7, 17, 0.72) 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.obs-ctrl-row, .obs-ai-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.obs-lbl {
+  font-size: 10.5px;
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+.obs-select {
+  background: rgba(15, 23, 42, 0.92);
+  color: #e2e8f0;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 10.5px;
+  max-width: 170px;
+}
+.obs-ai-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+.obs-ai-input {
+  flex: 1 1 200px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  outline: none;
+}
+.obs-ai-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+}
+.obs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.obs-quick-cmd {
+  background: rgba(30, 41, 59, 0.85);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 99px;
+  padding: 2px 8px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.obs-quick-cmd:hover {
+  background: rgba(14, 165, 233, 0.25);
+  color: #ffffff;
+}
+.obs-ai-reply, .obs-interv-note {
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  color: #e2e8f0;
+}
+.obs-interv-note {
+  border-color: rgba(167, 139, 250, 0.35);
+  color: #ddd6fe;
+}
+.obs-canvas {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  cursor: grab;
+  overflow: hidden;
+}
+.obs-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+.obs-stage-wrap {
+  flex: 1 1 auto;
+  min-height: 300px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 48%, rgba(20, 62, 108, 0.22), #05080d 72%);
+}
+.obs-3d-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+.obs-float-lbl {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(6, 11, 20, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+.obs-lbl-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.obs-lbl-main {
+  font-size: 10px;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: 0.02em;
+}
+.obs-lbl-sub {
+  font-size: 9px;
+  color: #94a3b8;
+  font-family: var(--mono, monospace);
+}
+.obs-hint-pill {
+  position: absolute;
+  left: 12px;
+  bottom: 8px;
+  z-index: 5;
+  font-size: 10px;
+  color: rgba(148, 163, 184, 0.72);
+  pointer-events: none;
+}
+.obs-live-badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(6, 13, 24, 0.86);
+  border: 1px solid rgba(45, 212, 191, 0.42);
+  backdrop-filter: blur(6px);
+  font-size: 10.5px;
+  color: #e2e8f0;
+  pointer-events: none;
+}
+.obs-live-badge.active {
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.25);
+}
+.obs-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 8px #2dd4bf;
+  animation: obsPulseDot 0.9s infinite alternate;
+}
+@keyframes obsPulseDot {
+  from { opacity: 0.45; transform: scale(0.85); }
+  to { opacity: 1.0; transform: scale(1.25); }
+}
+.obs-tok-chip {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+}
+.obs-metric-table {
+  position: absolute;
+  top: 44px;
+  right: 12px;
+  bottom: 28px;
+  width: 285px;
+  z-index: 8;
+  overflow-y: auto;
+  background: rgba(6, 11, 22, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+  color: #cbd5e1;
+  backdrop-filter: blur(8px);
+}
+.obs-metric-table table { width: 100%; border-collapse: collapse; }
+.obs-metric-table th { text-align: right; color: #38bdf8; border-bottom: 1px solid rgba(56,189,248,0.22); padding: 3px 4px; position: sticky; top: 0; background: #070d1a; }
+.obs-metric-table th:first-child, .obs-metric-table td:first-child { text-align: left; }
+.obs-metric-table td { text-align: right; padding: 2px 4px; border-bottom: 1px solid rgba(148,163,184,0.08); cursor: pointer; }
+.obs-metric-table tr.active-row { background: rgba(45, 212, 191, 0.2); color: #ffffff; font-weight: 700; }
+.obs-metric-table tr.peak-row td:first-child { color: #fb7185; font-weight: 800; }
+.obs-mode-tabs {
+  display: inline-flex;
+  background: rgba(10, 16, 28, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.obs-mode-btn {
+  background: transparent;
+  color: #94a3b8;
+  border: none;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.obs-mode-btn:hover {
+  color: #f8fafc;
+}
+.obs-mode-btn.active {
+  background: rgba(45, 212, 191, 0.16);
+  color: #2dd4bf;
+  box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.45);
+}
+.obs-bottom-hud {
+  position: relative;
+  z-index: 6;
+  padding: 7px 12px 9px;
+  background: rgba(7, 11, 22, 0.94);
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.obs-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.obs-layer-hud {
+  font-size: 10.8px;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.obs-hud-title {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  color: #38bdf8;
+  font-size: 10.5px;
+}
+.obs-hud-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--mono, monospace);
+  font-size: 10.2px;
+  color: #94a3b8;
+}
+.obs-hud-kpis strong { color: #f8fafc; }
 #stage-grid.spectral3d-only .spectral3d-pane {
   display: block;
   position: relative;

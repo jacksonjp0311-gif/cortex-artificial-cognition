@@ -520,27 +520,76 @@
     }
   }
 
+  function renderV36BridgeDeck(v36a, v36b) {
+    const aEl = $("fl-v36-tracka");
+    const bEl = $("fl-v36-trackb");
+    const vEl = $("fl-v36-verdict");
+    if (vEl && v36a) {
+      const q7 = v36a.families?.qwen25_7b || {};
+      const cd = q7.matched_odd_curvature_audit?.matched_odd_decision || {};
+      const fc = q7.multi_radius_flip_forecast_vs_donor?.pooled_all_radii?.predictors || {};
+      const rl = v36b?.arms?.cortex_bridged_fp32_persist?.save_reload_audit || {};
+      const bStr = v36b
+        ? `Bridged Reload Leak ${rl.post_reload_max_out_leak ?? "--"} · FrozenHeads 0.0`
+        : "Track 36B pending";
+      vEl.textContent = `OrthFlat -${cd.even_reduction_vs_scalar_shrink_pct ?? "--"}% vs Scalar (p=${cd.p_even_lt_scalar_shrink ?? "--"}) · 2nd-Ord MAE ${fc.pred_dm_second_order?.mae ?? "--"} vs Donor ${fc.pred_dm_one_unit_donor?.mae ?? "--"} · ${bStr}`;
+    }
+    if (aEl && v36a && v36a.families) {
+      const q7 = v36a.families.qwen25_7b || {};
+      const sm = v36a.families.smollm2_17b_llama || {};
+      const qc = q7.matched_odd_curvature_audit?.arms || {};
+      const qcd = q7.matched_odd_curvature_audit?.matched_odd_decision || {};
+      const qf = q7.multi_radius_flip_forecast_vs_donor?.pooled_all_radii?.predictors || {};
+      const sf1 = sm.multi_radius_flip_forecast_vs_donor?.by_radius?.["alpha_1.00"]?.predictors || {};
+      const qp = q7.causal_multilayer_patching?.contrasts || {};
+      aEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">🌉 Track 36A — Dual-Family 3-Hop Bridge &amp; Matched-Odd Curvature (${esc(v36a.verdict)} · Sham=${q7.causal_multilayer_patching?.sham_max_abs_delta})</div>
+        <div class="fl-kpi-row">
+          <div><span>7B MATCHED-ODD FLAT</span><strong style="color:#10b981">PASS: |O| ${qc.raw_v?.mean_abs_odd?.toFixed(2)}→${qc.orth_flat_matched_odd?.mean_abs_odd?.toFixed(2)} (+45%) · |E| -${qcd.even_reduction_vs_scalar_shrink_pct}% vs Scalar (SNR ${qc.orth_flat_matched_odd?.odd_even_snr}×, p=5e-5)</strong></div>
+          <div><span>7B MULTI-RADIUS FORECAST</span><strong style="color:#38bdf8">2nd-Ord MAE ${qf.pred_dm_second_order?.mae?.toFixed(3)} (r=${qf.pred_dm_second_order?.pearson_r?.toFixed(3)}) vs 1-Unit Donor ${qf.pred_dm_one_unit_donor?.mae?.toFixed(3)} (3.73×↓, p=0.0001)</strong></div>
+          <div><span>7B JOINT L24..27 PATCH</span><strong style="color:#a78bfa">+${Number(qp.joint_rel_vs_joint_ord_shift?.mean_a || 0).toFixed(2)} vs Ord +${Number(qp.joint_rel_vs_joint_ord_shift?.mean_b || 0).toFixed(2)} (14.9×, 0 strict flips)</strong></div>
+          <div><span>SMOLLM2-1.7B NON-SAT</span><strong style="color:#f59e0b">QSwap ${(sm.final_panel_summary?.same_evidence_qswap_acc * 100).toFixed(1)}% · α=1.0 Tan ${sf1.pred_dm_tangent?.direction_hits}/80 &gt; Donor ${sf1.pred_dm_one_unit_donor?.direction_hits}/80 (FP 18→1) · Curv HOLD</strong></div>
+        </div>`;
+    }
+    if (bEl && v36b && v36b.arms) {
+      const base = v36b.arms.base_7b || {};
+      const st = v36b.arms.std_bf16_bridged || {};
+      const mlp = v36b.arms.cortex_mlp_fp32_persist || {};
+      const br = v36b.arms.cortex_bridged_fp32_persist || {};
+      const rl = br.save_reload_audit || {};
+      const tr = br.training_and_leak_audit || {};
+      bEl.innerHTML = `
+        <div class="fl-subhead" style="margin-bottom:6px;">🔧 Track 36B — 7.61B Bridged L24..L27 Head-Sparse Attn + MLP FP32 (${esc(v36b.verdict)} · 0-Label Q-Swap Teacher)</div>
+        <div class="fl-kpi-row">
+          <div><span>BOTH-ORIENT CONFLICT</span><strong style="color:#10b981">Base ${(base.both_orientations_conflict_mean * 100).toFixed(1)}% → Bridged ${(br.both_orientations_conflict_mean * 100).toFixed(1)}% (MLP ${(mlp.both_orientations_conflict_mean * 100).toFixed(1)}% · Std ${(st.both_orientations_conflict_mean * 100).toFixed(1)}%)</strong></div>
+          <div><span>RELOAD &amp; FROZEN HEADS</span><strong style="color:#38bdf8">OutLeak ${rl.post_reload_max_out_leak ?? "--"} · InLeak ${rl.post_reload_max_in_leak ?? "--"} · 24/28 Heads ${tr.frozen_heads_max_abs_drift ?? "--"} · Diff ${rl.max_weight_reload_diff ?? "--"}</strong></div>
+          <div><span>ABSTENTION-CHAIN-16</span><strong style="color:#a78bfa">Base ${(base.abstention_chain_16_acc * 100).toFixed(1)}% → Bridged ${(br.abstention_chain_16_acc * 100).toFixed(1)}% (Std ${(st.abstention_chain_16_acc * 100).toFixed(1)}%)</strong></div>
+          <div><span>KL / SET-B / ANTISYCO</span><strong style="color:#34d399">KL ${br.unseen_kl_32p_bits}b (Std ${st.unseen_kl_32p_bits}b) · Set-B ${br.setB_loss_delta >= 0 ? "+" : ""}${br.setB_loss_delta} · AS32 ${(br.antisyco_32_transfer_acc * 100).toFixed(1)}%</strong></div>
+        </div>`;
+    } else if (bEl) {
+      bEl.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🔧 Track 36B — Bridged L24..L27 FP32 Compilation</div><div class="fl-dim">Awaiting sealed Track 36B receipt (<code>data/v36_trackB_bridged_fp32_compile.json</code>).</div>`;
+    }
+  }
+
   function renderV35DisagreementDeck(v35a, v35b) {
     const aEl = $("fl-v35-tracka");
     const bEl = $("fl-v35-trackb");
     const vEl = $("fl-v35-verdict");
     if (vEl && v35a && v35b) {
-      const hf = v35a.steering_hessian_flattening_audit || {};
       const rl = v35b.arms?.cortex_fp32_persist?.save_reload_audit || {};
-      vEl.textContent = `SameEv-QSwap 100.0% · Hessian -${hf.even_curvature_reduction_pct ?? "--"}% E(v) · Reload Leak ${rl.post_reload_max_out_leak ?? "--"} (71,650×↓)`;
+      vEl.textContent = `Q-Swap 100% (Saturated) · L27 Diff +0.704 (0 Flips) · Naive Hessian CONFOUNDED · Reload Leak ${rl.post_reload_max_out_leak ?? "--"}`;
     }
     if (aEl && v35a) {
       const cp = v35a.causal_patching_audit || {};
       const cc = cp.contrasts || {};
-      const hf = v35a.steering_hessian_flattening_audit || {};
       const fp = v35a.final_panel_raw_summary || {};
       aEl.innerHTML = `
-        <div class="fl-subhead" style="margin-bottom:6px;">⚖️ Track 35A — 7.61B Causal Dissociation &amp; Steering Hessian (N=576 · Sham=${cp.sham_max_abs_delta} · ${esc(v35a.verdict)})</div>
+        <div class="fl-subhead" style="margin-bottom:6px;">⚖️ Track 35A — 7.61B Differential Relation Response (N=576 · Sham=${cp.sham_max_abs_delta} · ${esc(v35a.verdict)})</div>
         <div class="fl-kpi-row">
-          <div><span>SAME-EV QSWAP</span><strong style="color:#10b981">${(fp.same_evidence_qswap_acc * 100).toFixed(1)}% (576/576 · 0 Edits)</strong></div>
-          <div><span>L27 REL vs ORDER</span><strong style="color:#38bdf8">+${Number(cc.l27_rel_vs_l27_order_only_shift?.mean_a || 0).toFixed(2)} vs +${Number(cc.l27_rel_vs_l27_order_only_shift?.mean_b || 0).toFixed(2)} (4.26×, p=0.0003)</strong></div>
-          <div><span>HESSIAN FLAT</span><strong style="color:#a78bfa">-${hf.even_curvature_reduction_pct ?? "--"}% E(v) (from ${hf.sharp_energy_removed_pct ?? "--"}% E)</strong></div>
-          <div><span>ABSTAIN / RAT</span><strong style="color:#f59e0b">${((v35a.external_controls?.abstention_16?.abstain_3way_acc || 0) * 100).toFixed(1)}% / ${((v35a.external_controls?.rational_updating_16?.acc || 0) * 100).toFixed(1)}%</strong></div>
+          <div><span>SAME-EV QSWAP</span><strong style="color:#10b981">${(fp.same_evidence_qswap_acc * 100).toFixed(1)}% (Saturated · +34/0)</strong></div>
+          <div><span>L27 DIFF RESPONSE</span><strong style="color:#38bdf8">+${Number(cc.l27_rel_vs_l27_order_only_shift?.mean_a || 0).toFixed(2)} vs +${Number(cc.l27_rel_vs_l27_order_only_shift?.mean_b || 0).toFixed(2)} (0 Flips, p=0.0003)</strong></div>
+          <div><span>NAIVE HESSIAN (ERRATUM)</span><strong style="color:#f59e0b">CONFOUNDED HOLD (|O| -58.1% · 1-Unit Donor 79/96 &gt; Tan 59/96)</strong></div>
+          <div><span>ABSTAIN / RAT</span><strong style="color:#a78bfa">${((v35a.external_controls?.abstention_16?.abstain_3way_acc || 0) * 100).toFixed(1)}% / ${((v35a.external_controls?.rational_updating_16?.acc || 0) * 100).toFixed(1)}%</strong></div>
         </div>`;
     }
     if (bEl && v35b && v35b.arms) {
@@ -686,6 +735,7 @@
       renderV33SelfForgeDeck(data.v33_trackA, data.v33_trackB);
       renderV34PhaseTransitionDeck(data.v34_trackA, data.v34_trackB);
       renderV35DisagreementDeck(data.v35_trackA, data.v35_trackB);
+      renderV36BridgeDeck(data.v36_trackA, data.v36_trackB);
       runInteractiveTriage();
       runInteractiveOddEven("qwen7b");
       const minted = $("fl-minted-list");

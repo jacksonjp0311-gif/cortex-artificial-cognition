@@ -4,18 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#03050a" />
-  <title>CORTEX Studio v35.0.0 — Make Two Explanations Disagree, Steering Hessian &amp; FP32 Persist</title>
-  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=35.0.0" />
-  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=35.0.0" />
-  <link rel="stylesheet" href="css/cortex-ac.css?v=35.0.0" />
-  <link rel="stylesheet" href="css/cortex-studio.css?v=35.0.0" />
+  <title>CORTEX Studio v36.0.0 — Holographic Neural Observatory, Matched-Odd Curvature &amp; Multi-Hop Causal Bridge</title>
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png?v=36.0.0" />
+  <link rel="shortcut icon" href="assets/cortex-studio-v16.ico?v=36.0.0" />
+  <link rel="stylesheet" href="css/cortex-ac.css?v=36.0.5" />
+  <link rel="stylesheet" href="css/cortex-studio.css?v=36.0.5" />
 </head>
 <body>
   <!-- SINGLE-ROW COMPACT 48PX COMMAND BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon-wrap"><img src="assets/cortex-icon.png" alt="CORTEX" class="brand-icon" /></div>
-      <div class="brand-title">CORTEX<span class="brand-ver">v35.0 STUDIO</span></div>
+      <div class="brand-title">CORTEX<span class="brand-ver">v36.0 STUDIO</span></div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
@@ -169,7 +169,8 @@
       <div class="stage-top-bar">
         <div class="segmented" role="tablist" aria-label="Right Stage Mode">
           <button class="seg-btn active" data-stage="graph" type="button">Neural Manifold</button>
-          <button class="seg-btn" data-stage="spectral3d" type="button">Spectral Ellipsoid (Math 3D)</button>
+          <button class="seg-btn" data-stage="observatory" type="button">🔭 Observatory 3D</button>
+          <button class="seg-btn" data-stage="spectral3d" type="button">Spectral Ellipsoid</button>
           <button class="seg-btn" data-stage="predictor" type="button">Word Predictor</button>
         </div>
 
@@ -201,6 +202,72 @@
             <div class="m3d-hud-eq" id="manifold-math-eq2">Bilateral K-FAC Constraint: A<sub>⊥</sub>U<sub>in</sub> = 0, V<sub>out</sub><sup>T</sup>B<sub>⊥</sub> = 0 · Vault Glow ∝ Curvature Stress</div>
           </div>
           <div id="graph-3d" aria-label="Interactive 3D mathematical neural manifold"></div>
+        </div>
+
+        <!-- CLEAN-ROOM 3D INTERACTIVE HOLOGRAPHIC NEURAL OBSERVATORY + AI OPERATOR (CORTEX v36.0) -->
+        <div class="stage-pane observatory-pane" id="observatory-pane">
+          <div class="obs-toolbar">
+            <div class="obs-ctrl-row">
+              <select id="obs-scene-select" class="obs-select" title="P1 Strict Model Scene Isolation (zero cross-model overlays!)">
+                <option value="qwen4_35b">🧬 Qwen4-35B (40L MoE)</option>
+                <option value="qwen25_7b">🧬 Qwen2.5-7B (28L Dense)</option>
+              </select>
+              <div class="obs-mode-tabs" role="tablist" aria-label="Observatory View Mode">
+                <button class="obs-mode-btn" data-obsmode="model" type="button">Model view</button>
+                <button class="obs-mode-btn active" data-obsmode="layer" type="button">Layer view</button>
+                <button class="obs-mode-btn" data-obsmode="flight" type="button">Token flight</button>
+                <button class="obs-mode-btn" data-obsmode="diff" type="button">Causal diff</button>
+              </div>
+              <label class="obs-lbl" id="obs-run-a-wrap">A:<select id="obs-run-a" class="obs-select" title="Recorded Qwen4-35B Run A"></select></label>
+              <label class="obs-lbl" id="obs-run-b-wrap">B:<select id="obs-run-b" class="obs-select" title="Recorded Qwen4-35B Run B"></select></label>
+              <select id="obs-metric-select" class="obs-select" title="P1 Shared Python/JS Divergence Metric (M, M_norm, D, X)">
+                <option value="M_norm">Δ M_norm (L16 med)</option>
+                <option value="M">Δ M (raw, L39 med)</option>
+                <option value="D">Δ D (1 - cos)</option>
+                <option value="X">Δ X (excess / 153)</option>
+              </select>
+              <select id="obs-interv-select" class="obs-select" title="Model-strict verified intervention overlay">
+                <option value="none">⚡ Baseline</option>
+                <option value="steer_35b">⚡ 35B Verbal Steer</option>
+                <option value="knockout_c3">⚡ C3 Knockout (N=120)</option>
+              </select>
+              <button class="m3d-btn" id="obs-table-btn" type="button" title="Toggle shared-cursor numerical layer comparison table">Table</button>
+              <button class="m3d-btn" id="obs-fly-btn" type="button">▶ Flight</button>
+              <button class="m3d-btn" id="obs-pulse-btn" type="button" title="Preview a live AI token signal wave across the 3D pipeline">⚡ Pulse</button>
+              <button class="m3d-btn active" id="obs-labels-btn" type="button" title="Toggle 3D architecture labels on/off">Labels</button>
+              <button class="m3d-btn" id="obs-reset-btn" type="button">Fit</button>
+            </div>
+            <div id="obs-ai-reply" class="obs-ai-reply" style="display:none;"></div>
+            <div id="obs-interv-note" class="obs-interv-note" style="display:none;"></div>
+          </div>
+
+          <div class="obs-stage-wrap">
+            <div id="obs-live-badge" class="obs-live-badge" style="display:none;"></div>
+            <div id="obs-metric-table" class="obs-metric-table" style="display:none;"></div>
+            <div id="observatory-3d-canvas" class="obs-canvas" aria-label="CORTEX Interactive Horizontal Holographic Neural Observatory"></div>
+            <div id="obs-3d-labels" class="obs-3d-labels" aria-hidden="true"></div>
+            <div class="obs-hint-pill">Drag to orbit · Scroll to zoom · Click any layer slab to open · Esc to fold</div>
+          </div>
+
+          <div class="obs-bottom-hud">
+            <div class="obs-ai-row">
+              <span class="obs-ai-badge">🤖 AI OPERATOR</span>
+              <input id="obs-ai-input" class="obs-ai-input" type="text" placeholder="Ask AI: 'Show where p01 and p09 diverge most' · 'Find where answer becomes recoverable' · 'Overlay 35B steering'..." />
+              <button id="obs-ai-send" class="m3d-btn active" type="button">Run</button>
+              <div class="obs-chips">
+                <button class="obs-quick-cmd" data-cmd="Show me where p01 and p09 diverge most" type="button">Peak Divergence</button>
+                <button class="obs-quick-cmd" data-cmd="Find where the answer becomes recoverable" type="button">Recoverability</button>
+                <button class="obs-quick-cmd" data-cmd="Expand layer 36 crystallization cliff" type="button">L36 Cliff</button>
+                <button class="obs-quick-cmd" data-cmd="Overlay 35B verbal steering" type="button">35B Steer</button>
+              </div>
+            </div>
+            <div class="obs-slider-row">
+              <span class="mono" style="font-size:10.5px;color:#2dd4bf;font-weight:700;">LAYER</span>
+              <input id="obs-layer-slider" type="range" min="0" max="39" value="22" style="flex:1;accent-color:#2dd4bf;" />
+              <span id="obs-layer-val" class="mono" style="font-size:11px;color:#e2e8f0;font-weight:700;min-width:28px;">L22</span>
+            </div>
+            <div id="obs-layer-hud" class="obs-layer-hud">Loading verified 40-layer Qwen4-35B-A3B telemetry...</div>
+          </div>
         </div>
 
         <!-- PURE MATHEMATICAL 3D SPECTRAL ELLIPSOID, BILATERAL K-FAC & FIX B PROCRUSTES STAGE -->
@@ -1959,6 +2026,15 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
         </div>
       </div>
 
+      <!-- v36.0 DUAL-FAMILY MULTI-HOP CAUSAL BRIDGE, MATCHED-ODD CURVATURE & BRIDGED L24..L27 FP32 COMPILATION -->
+      <div class="fl-card" style="border-color:rgba(56,189,248,0.6);box-shadow:0 0 28px rgba(56,189,248,0.16);">
+        <div class="fl-card-head"><span>🌉 CORTEX v36.0 DUAL-FAMILY MULTI-HOP BRIDGE — MATCHED-ODD CURVATURE, 2ND-ORDER FORECAST &amp; BRIDGED L24..L27 FP32</span><span id="fl-v36-verdict" class="mono fl-dim">Loading v36.0 sealed receipts...</span></div>
+        <div id="fl-v36-deck" class="fl-grid-2" style="margin-top:8px;">
+          <div class="fl-mamba-box" id="fl-v36-tracka">Loading v36 Track 36A Qwen-7B &amp; SmolLM2-1.7B multi-hop causal bridge, matched-Odd flattening &amp; multi-radius flip forecasting...</div>
+          <div class="fl-mamba-box" id="fl-v36-trackb">Loading v36 Track 36B bridged L24..L27 head-sparse attention + bilateral MLP FP32 compilation &amp; bit-exact reload...</div>
+        </div>
+      </div>
+
       <!-- v35.0 MAKE TWO EXPLANATIONS DISAGREE (7.61B CAUSAL DISSOCIATION, STEERING HESSIAN & FP32 PERSIST) -->
       <div class="fl-card" style="border-color:rgba(16,185,129,0.5);box-shadow:0 0 24px rgba(16,185,129,0.12);">
         <div class="fl-card-head"><span>⚖️ CORTEX v35.0 MAKE TWO EXPLANATIONS DISAGREE (7.61B) — CAUSAL PATCHING, STEERING HESSIAN &amp; FP32 SAVE/RELOAD</span><span id="fl-v35-verdict" class="mono fl-dim">SameEv-QSwap 100% · L27 Rel 4.26× Order · Reload Leak 2e-7</span></div>
@@ -1976,10 +2052,11 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/DRACOLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="js/cortex-math3d.js?v=35.0.0"></script>
-  <script src="js/cortex-ac.js?v=35.0.0"></script>
-  <script src="js/cortex-studio.js?v=35.0.0"></script>
-  <script src="js/cortex-pulseflow.js?v=35.0.0"></script>
-  <script src="js/cortex-frontiers.js?v=35.0.0"></script>
+  <script src="js/cortex-math3d.js?v=36.0.5"></script>
+  <script src="js/cortex-observatory.js?v=36.0.5"></script>
+  <script src="js/cortex-ac.js?v=36.0.5"></script>
+  <script src="js/cortex-studio.js?v=36.0.5"></script>
+  <script src="js/cortex-pulseflow.js?v=36.0.5"></script>
+  <script src="js/cortex-frontiers.js?v=36.0.5"></script>
 </body>
 </html>

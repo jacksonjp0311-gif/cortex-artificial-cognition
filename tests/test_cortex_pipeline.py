@@ -141,7 +141,7 @@ class TestCortexLocalServer(unittest.TestCase):
     def test_api_endpoints(self) -> None:
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "35.0.0")
+        self.assertEqual(health["version"], "36.0.0")
         self.assertTrue(health["ledger_chain_valid"])
 
         f2 = self._get_json("/api/v23/scale35b_causal_steering")
@@ -175,7 +175,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "35.0.0")
+        self.assertEqual(studio_st["version"], "36.0.0")
 
         fr_sum = self._get_json("/api/frontiers/summary")
         self.assertIn("progress", fr_sum)
@@ -243,6 +243,41 @@ class TestCortexLocalServer(unittest.TestCase):
         self.assertTrue(v35b["bf16_quantization_wall_broken_verified"])
         self.assertTrue(v35b["arms"]["cortex_fp32_persist"]["save_reload_audit"]["bit_exact_reload_verified"])
         self.assertLess(v35b["arms"]["cortex_fp32_persist"]["save_reload_audit"]["post_reload_max_out_leak"], 1e-5)
+
+        # v36.0.0 Multi-Hop Causal Bridge & P0/P1 Observatory HTTP Endpoints
+        v36m = self._get_json("/api/v36/manifest")
+        self.assertTrue(v36m["disjointness_audit"]["strictly_disjoint_verified"])
+        v36a = self._get_json("/api/v36/trackA")
+        self.assertTrue(v36a["gate_summary"]["all_shams_clean_lt_1e4"])
+        self.assertTrue(v36a["gate_summary"]["qwen7b_unconfounded_matched_odd_flattening_pass"])
+        self.assertTrue(v36a["gate_summary"]["qwen7b_2nd_order_beats_1unit_donor_mae"])
+        v36b = self._get_json("/api/v36/trackB")
+        self.assertTrue(v36b["gate_summary"]["bit_exact_reload_and_zero_frozen_head_drift"])
+
+        # P1 Observatory Compare API (exact 153 reference pairs for X + shared M/M_norm/D/X)
+        obs_cmp = self._get_json("/api/observatory/compare?run_a=p01&run_b=p09&metric=M_norm")
+        self.assertEqual(obs_cmp["status"], "ok")
+        self.assertEqual(obs_cmp["n_reference_pairs_for_X"], 153)
+        self.assertEqual(obs_cmp["peaks"]["M"], 39)
+        self.assertEqual(obs_cmp["peaks"]["D"], 36)
+        self.assertEqual(obs_cmp["peaks"]["X"], 37)
+
+        # P0 Strict Validation Guards: unknown prompt, out-of-range layer, & cross-model intervention MUST return HTTP 400!
+        for bad_payload in (
+            {"command": "compare p01 vs p99", "scene": "qwen4_35b"},
+            {"command": "open layer L45", "scene": "qwen4_35b"},
+            {"command": "open layer L35", "scene": "qwen25_7b"},
+            {"command": "show kfac fp32 reload", "scene": "qwen4_35b", "intervention": "kfac_fp32"},
+        ):
+            req_p0 = urllib.request.Request(
+                f"http://127.0.0.1:{self.port}/api/observatory/command",
+                data=json.dumps(bad_payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with self.assertRaises(urllib.error.HTTPError) as ctx_p0:
+                urllib.request.urlopen(req_p0, timeout=10)
+            self.assertEqual(ctx_p0.exception.code, 400)
 
         req_tri = urllib.request.Request(
             f"http://127.0.0.1:{self.port}/api/frontiers/accessibility_triage",
@@ -1340,6 +1375,57 @@ class TestCortexStudioV16SDK(unittest.TestCase):
         ev_cmp = evaluate_all_primary_comparators(syn_fin, "m_intervention")
         self.assertTrue(ev_cmp["order_conflict_pairs"]["comparisons"]["m_ordinary"]["lower_95_gt_zero"])
         self.assertFalse(ev_cmp["order_conflict_pairs"]["beats_strongest_lower95_gt_zero"])  # Ties QSwap at 1.0!
+
+        # 14. v36.0 P0/P1 Observatory Metrics (190/190 Pairs + Seal Tamper Guard) & Multi-Hop Bridge Suite!
+        from cortex_lab.observatory_metrics import (
+            compute_all_190_pair_peaks,
+            compute_pair_comparison,
+            validate_observatory_request,
+            verify_locked_manifest_seal,
+        )
+        tel_runs = json.loads((REPO_ROOT / "data" / "recorded_telemetry.json").read_text(encoding="utf-8"))["runs"]
+        p190 = compute_all_190_pair_peaks(tel_runs)
+        self.assertEqual(p190["n_pairs"], 190)
+        self.assertEqual(p190["median_peak_M"], 39.0)
+        self.assertEqual(p190["median_peak_M_norm"], 16.0)
+        self.assertEqual(p190["median_peak_D"], 16.5)
+        with self.assertRaises(ValueError):
+            compute_pair_comparison(tel_runs, "p01", "p99", "M_norm")
+        ok_35, _ = validate_observatory_request(scene="qwen4_35b", layer=39, intervention="steer_35b")
+        self.assertTrue(ok_35)
+        ok_bad, msg_bad = validate_observatory_request(scene="qwen4_35b", layer=27, intervention="kfac_fp32")
+        self.assertFalse(ok_bad)
+        self.assertIn("Model mismatch", msg_bad)
+
+        # P0 Manifest Seal Tamper Refusal
+        with tempfile.TemporaryDirectory() as td_m:
+            m_src = json.loads((REPO_ROOT / "data" / "v36_locked_manifest.json").read_text(encoding="utf-8"))
+            m_ok = Path(td_m) / "ok.json"
+            m_ok.write_text(json.dumps(m_src), encoding="utf-8")
+            self.assertEqual(verify_locked_manifest_seal(m_ok)["manifest_sha256"], m_src["manifest_sha256"])
+            m_bad_doc = dict(m_src, version="TAMPERED")
+            m_bad = Path(td_m) / "bad.json"
+            m_bad.write_text(json.dumps(m_bad_doc), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                verify_locked_manifest_seal(m_bad)
+
+        # v36 Multi-Hop Disjointness & Matched-Odd Curvature Synthetic Verifier
+        from cortex_lab.v36_multihop_bridge import (
+            assert_v36_strict_disjointness,
+            evaluate_matched_odd_curvature,
+        )
+        dj36 = assert_v36_strict_disjointness()
+        self.assertTrue(dj36["strictly_disjoint_verified"])
+        self.assertEqual(sum(dj36["unique_entities"].values()), 220)
+        syn_curv = evaluate_matched_odd_curvature(
+            {
+                "raw_v": {"odd": [0.5] * 16, "even": [0.8] * 16},
+                "orth_flat_matched_odd": {"odd": [0.7] * 16, "even": [0.15] * 16},
+                "scalar_shrink_matched_odd": {"odd": [0.7] * 16, "even": [1.2] * 16},
+            }
+        )
+        self.assertTrue(syn_curv["matched_odd_decision"]["genuine_unconfounded_flattening_pass"])
+        self.assertGreater(syn_curv["matched_odd_decision"]["even_reduction_vs_scalar_shrink_pct"], 80.0)
 
 
 if __name__ == "__main__":

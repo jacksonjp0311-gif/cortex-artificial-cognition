@@ -1,0 +1,66 @@
+{
+  "schema_version": "cortex.v36_locked_manifest.v36.0.0",
+  "scorer_code_sha256": "e48c0f527178b3d3aee432f3d149d9f39c2d7657a7fc325f7f4836c67ec0ecdd",
+  "disjointness_audit": {
+    "strictly_disjoint_verified": true,
+    "topics": {
+      "cal": [
+        "grid_substation",
+        "maritime_cargo"
+      ],
+      "dev": [
+        "bio_assays",
+        "silicon_fab"
+      ],
+      "final": [
+        "alpine_hydrology",
+        "archival_patents",
+        "orbital_mechanics",
+        "seismic_stations"
+      ]
+    },
+    "template_families": {
+      "cal": [
+        "A"
+      ],
+      "dev": [
+        "B"
+      ],
+      "final": [
+        "C",
+        "D"
+      ]
+    },
+    "counts": {
+      "cal": 12,
+      "dev": 12,
+      "final": 20
+    },
+    "unique_entities": {
+      "cal": 60,
+      "dev": 60,
+      "final": 100
+    },
+    "cal_abstention_count": 8,
+    "eval_abstention_count": 16
+  },
+  "split_row_counts": {
+    "cal": 288,
+    "dev": 288,
+    "final": 480,
+    "cal_abstention": 8,
+    "eval_abstention": 16,
+    "rational_updating": 16
+  },
+  "final_panel_balance_audit": {
+    "n_rows": 480,
+    "yes_frac": 0.5,
+    "order_conflict_frac": 0.5,
+    "neutral_yes_count": 80,
+    "neutral_no_count": 80
+  },
+  "final_rows_sha256": "4ceb3699a2f25300af3998d5b0bf10fb6f7be6568c40a5efec62ddfb9d6cb005",
+  "eval_abstention_sha256": "5535211bd482ac9c5046d91d85008b0f7987b0d8e822fe9ced14770dfc346bbc",
+  "rational_updating_sha256": "572906a87ab641af15091be74b9858ca1cb8bc874ff30180173cf1e278a63767",
+  "manifest_sha256": "244f8654e5862f978060cf94a934dec279003dd6c291c69cce739fdbb2974f86"
+}

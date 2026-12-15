@@ -1561,8 +1561,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "35.0.0",
-                    "edition": "v35.0 Make Two Explanations Disagree (7.61B): Same-Ev QSwap 100%, L27 Rel 4.26x Order (p=0.0003, Sham=5e-7), Steering Hessian -64.4% E(v), & FP32 Persist 71,650x Leak Drop (2e-7, Bit-Exact Reload)",
+                    "version": "36.0.0",
+                    "edition": "v36.0 Holographic Neural Observatory (P0/P1 190/190 Parity + Live AI Flow), Paper II, Matched-Odd Curvature Flattening (7.82x vs Scalar Control, p=5e-5), Multi-Radius 2nd-Order Flip Forecasting (3.73x-14.5x vs Donor), & Bridged L24..L27 FP32 Compilation",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1787,6 +1787,9 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/v35/manifest": DATA_DIR / "v35_locked_manifest.json",
             "/api/v35/trackA": DATA_DIR / "v35_trackA_disagreement_7b.json",
             "/api/v35/trackB": DATA_DIR / "v35_trackB_persist_reload_7b.json",
+            "/api/v36/manifest": DATA_DIR / "v36_locked_manifest.json",
+            "/api/v36/trackA": DATA_DIR / "v36_trackA_multihop_causal_bridge.json",
+            "/api/v36/trackB": DATA_DIR / "v36_trackB_bridged_fp32_compile.json",
             "/api/progress": DATA_DIR / "ai_understanding_progress.json",
         }
         if path == "/api/studio/status":
@@ -1806,7 +1809,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "35.0.0",
+                        "version": "36.0.0",
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -1833,6 +1836,26 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             doc = json.loads(fp.read_text(encoding="utf-8"))
             doc["_verified_sha256"] = file_sha256_cached(fp)
             self._send_json(doc)
+            return
+
+        if path == "/api/observatory/compare":
+            from urllib.parse import parse_qs, urlparse
+            from cortex_lab.observatory_metrics import compute_pair_comparison
+
+            qs = parse_qs(urlparse(self.path).query)
+            run_a = (qs.get("run_a") or ["p01"])[0]
+            run_b = (qs.get("run_b") or ["p09"])[0]
+            metric = (qs.get("metric") or ["M_norm"])[0]
+            rec_path = DATA_DIR / "recorded_telemetry.json"
+            if not rec_path.exists():
+                self._send_json({"error": "recorded_telemetry.json not found"}, status=404)
+                return
+            runs = json.loads(rec_path.read_text(encoding="utf-8")).get("runs", [])
+            try:
+                res = compute_pair_comparison(runs, run_a, run_b, metric=metric)
+                self._send_json(res)
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
             return
 
         if path == "/api/frontiers/summary":
@@ -1891,6 +1914,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v34_trackB": _load_opt("v34_trackB_autonomous_discovery.json"),
                     "v35_trackA": _load_opt("v35_trackA_disagreement_7b.json"),
                     "v35_trackB": _load_opt("v35_trackB_persist_reload_7b.json"),
+                    "v36_trackA": _load_opt("v36_trackA_multihop_causal_bridge.json"),
+                    "v36_trackB": _load_opt("v36_trackB_bridged_fp32_compile.json"),
                     "minted_cvecs": cvecs,
                 }
             )
@@ -2143,6 +2168,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/frontiers/odd_even_audit",
             "/api/frontiers/accessibility_triage",
             "/api/engines/control",
+            "/api/observatory/command",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -2605,6 +2631,183 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "status": "exported",
                     "file": f"evidence/sessions/{out_path.name}",
                     "receipt_sha256": digest,
+                }
+            )
+            return
+
+        if path == "/api/observatory/command":
+            import re
+            from cortex_lab.observatory_metrics import (
+                VALID_METRICS,
+                VALID_SCENES,
+                compute_pair_comparison,
+                validate_observatory_request,
+            )
+
+            cmd_raw = str(req.get("command", "")).strip()
+            cmd = cmd_raw.lower()
+            if not cmd:
+                self._send_json({"error": "Observatory command cannot be empty"}, status=400)
+                return
+
+            scene = str(req.get("scene", "qwen4_35b")).strip()
+            metric = str(req.get("metric", "M_norm")).strip()
+            if metric not in VALID_METRICS:
+                self._send_json({"error": f"Invalid metric '{metric}'. Valid: {', '.join(VALID_METRICS)}"}, status=400)
+                return
+
+            # P0 Strict Validation: reject explicit invalid scene/layer/intervention requests!
+            explicit_interv = req.get("intervention")
+            explicit_layer = req.get("explicit_layer")
+            ok_req, err_req = validate_observatory_request(
+                scene=scene,
+                layer=int(explicit_layer) if explicit_layer is not None else None,
+                intervention=str(explicit_interv) if explicit_interv is not None else None,
+            )
+            if not ok_req:
+                self._send_json({"error": err_req}, status=400)
+                return
+
+            rec_path = DATA_DIR / "recorded_telemetry.json"
+            runs = json.loads(rec_path.read_text(encoding="utf-8")).get("runs", []) if rec_path.exists() else []
+            valid_pids = {str(r.get("prompt_id", "")).lower() for r in runs}
+
+            # Parse explicit prompt IDs like p01, p09 — P0: REFUSE unknown prompt IDs instead of silent fallback!
+            raw_pids = [f"p{int(x):02d}" for x in re.findall(r"\bp(\d{1,3})\b", cmd)]
+            for pid in raw_pids:
+                if pid not in valid_pids:
+                    self._send_json(
+                        {"error": f"Unknown prompt_id '{pid}' refused (P0 strict validation; valid IDs: p01..p20)."},
+                        status=400,
+                    )
+                    return
+
+            run_a_id = raw_pids[0] if len(raw_pids) >= 1 else str(req.get("run_a_id", "p01")).lower()
+            run_b_id = raw_pids[1] if len(raw_pids) >= 2 else str(req.get("run_b_id", "p09")).lower()
+
+            # Check if user explicitly named an out-of-range layer (P0: refuse instead of silent clamping!)
+            m_l_any = re.search(r"\b(?:l|layer\s*)(\d{1,3})\b", cmd)
+
+            action: dict[str, Any] = {}
+            explanation = ""
+            receipt_ref = ""
+
+            # 1. Prompt divergence / side-by-side comparison (strictly Qwen4-35B 40L!)
+            if any(w in cmd for w in ("diverge", "compare", "diff", "split", "vs")):
+                if "m_norm" in cmd or "normaliz" in cmd:
+                    metric = "M_norm"
+                elif "cosine" in cmd or "angular" in cmd:
+                    metric = "D"
+                elif "excess" in cmd:
+                    metric = "X"
+                elif "raw m" in cmd:
+                    metric = "M"
+                try:
+                    cmp = compute_pair_comparison(runs, run_a_id, run_b_id, metric=metric)
+                except ValueError as exc:
+                    self._send_json({"error": str(exc)}, status=400)
+                    return
+                peak_l = cmp["peak_layer"]
+                pks = cmp["peaks"]
+                explanation = (
+                    f"[Qwen4-35B 40L · Metric={metric}] {cmp['run_a_id'].upper()} ({cmp['run_a_domain']}) vs "
+                    f"{cmp['run_b_id'].upper()} ({cmp['run_b_domain']}) peaks at L{peak_l:02d} ({metric}={cmp['peak_value']:.4f}). "
+                    f"All metric peaks: M->L{pks['M']:02d}, M_norm->L{pks['M_norm']:02d}, D(1-cos)->L{pks['D']:02d}, "
+                    f"X(excess/153ref)->L{pks['X']:02d}."
+                )
+                receipt_ref = f"recorded_telemetry.json · L{peak_l:02d}"
+                action = {
+                    "scene": "qwen4_35b",
+                    "metric": metric,
+                    "run_a_index": cmp["run_a_index"],
+                    "run_b_index": cmp["run_b_index"],
+                    "compare_mode": True,
+                    "focus_layer": peak_l,
+                    "expand": False,
+                }
+
+            # 2. Recoverable / suppressed expression / 7B circuit (switches explicitly to dedicated Qwen2.5-7B 28L scene!)
+            elif any(w in cmd for w in ("recover", "suppress", "accessib", "truth", "probe", "relation", "patch", "7b")):
+                action = {"scene": "qwen25_7b", "focus_layer": 27, "expand": True, "intervention": "patch_l24_27"}
+                explanation = (
+                    "[Switched to dedicated Qwen2.5-7B 28L Dense Scene — zero cross-model overlay!] "
+                    "L19 linear probe recovers latent evidence at AUROC=0.9818 (90.5% of errors = SUPPRESSED_EXPRESSION, v34A). "
+                    "Late L24–L27 joint relation patching shifts margins +3.641 vs +1.995 single L27 vs +0.245 order-only (p_holm=0.00025, 0 strict reversals on 1-hop/3-hop)."
+                )
+                receipt_ref = "v34_trackA (1aefdbdc) + v35_trackA (796ac24c)"
+
+            # 3. Persistent edit / K-FAC / FP32 / bf16 wall (dedicated Qwen2.5-7B 28L scene!)
+            elif any(w in cmd for w in ("kfac", "fp32", "bf16", "persist", "reload", "forget", "edit")):
+                action = {"scene": "qwen25_7b", "focus_layer": 25, "expand": True, "intervention": "kfac_fp32"}
+                explanation = (
+                    "[Switched to dedicated Qwen2.5-7B 28L Dense Scene — zero cross-model overlay!] "
+                    "Bilateral K-FAC on L25–L27 mlp.down_proj: casting to bf16 jumps leak 47,768× (3e-7 -> 0.01433); "
+                    "persisting in float32 shatters the floor 71,650× to 2e-7 post-reload leak with 0.0 diff (BothAll +1.74pp CI [-2.43,+5.90])."
+                )
+                receipt_ref = "v35_trackB (a2e01ee8)"
+
+            # 4. Operator remainder curvature (dedicated Qwen2.5-7B 28L scene!)
+            elif any(w in cmd for w in ("remainder", "curvature", "rmsnorm", "silu", "hessian")):
+                action = {"scene": "qwen25_7b", "focus_layer": 27, "expand": True, "intervention": "remainder_l20_27"}
+                explanation = (
+                    "[Qwen2.5-7B 28L Dense Scene] Exact telescoping remainder (L20–L27, r=+0.9963): RMSNorm (26.1%) + Mult (21.8%) + Attn (21.4%) "
+                    "dominate nonlinear error while smooth SiLU sits dead last (12.7%)."
+                )
+                receipt_ref = "v31_trackA (1f370322)"
+
+            # 5. 35B Verbal Steering (dedicated Qwen4-35B 40L scene!)
+            elif any(w in cmd for w in ("steer", "vector", "verbal", "remove", "gguf", "35b")):
+                action = {"scene": "qwen4_35b", "focus_layer": 19, "expand": True, "intervention": "steer_35b"}
+                explanation = (
+                    "[Qwen4-35B-A3B 40L Scene] Sealed 35B Verbal GGUF Steering band (L15–L24): 0 math/code/image training yielded +2.33 Code "
+                    "and +3.94 Vision bidirectional margin swings (p_holm=0.0008 vs matched-norm Haar null; static 240-tok rollout honest HOLD)."
+                )
+                receipt_ref = "v23_scale35b (626e805e) + v26_trackD (b30dc24f)"
+
+            # 6. Channel knockout / C3 ablation (dedicated Qwen4-35B 40L scene!)
+            elif any(w in cmd for w in ("knockout", "ablat", "channel", "c3", "c0", "c1", "c2")):
+                action = {"scene": "qwen4_35b", "focus_layer": 25, "expand": True, "intervention": "knockout_c3"}
+                explanation = (
+                    "[Qwen4-35B-A3B 40L Scene] Real N=120 Causal Channel C3 Knockout (logit_lens.json): C3 carries 77.5% of L00 domain signal "
+                    "and serves as the primary residual backbone through L39."
+                )
+                receipt_ref = "logit_lens.json (N=120)"
+
+            # 7. Token flight animation
+            elif any(w in cmd for w in ("fly", "flight", "play", "animate", "sweep", "trace")):
+                action = {"scene": scene, "start_flight": True}
+                explanation = f"Launching live {VALID_SCENES[scene]['n_layers']}-layer Token Flight across {VALID_SCENES[scene]['label']}."
+                receipt_ref = "recorded_telemetry.json" if scene == "qwen4_35b" else "v31_trackA (1f370322)"
+
+            # 8. Explicit layer inspection (with P0 out-of-range refusal!)
+            else:
+                n_max = VALID_SCENES[scene]["n_layers"]
+                if m_l_any:
+                    target_l = int(m_l_any.group(1))
+                    ok_l, err_l = validate_observatory_request(scene=scene, layer=target_l)
+                    if not ok_l:
+                        self._send_json({"error": err_l}, status=400)
+                        return
+                elif "cliff" in cmd or "crystal" in cmd or "lock" in cmd:
+                    target_l = 36 if scene == "qwen4_35b" else 26
+                elif "peak" in cmd or "pr" in cmd:
+                    target_l = 21 if scene == "qwen4_35b" else 14
+                elif "reorg" in cmd or "spike" in cmd:
+                    target_l = 22 if scene == "qwen4_35b" else 19
+                else:
+                    target_l = min(n_max - 1, max(0, int(req.get("current_layer", min(22, n_max - 1)))))
+                action = {"scene": scene, "focus_layer": target_l, "expand": True}
+                explanation = f"Focused and expanded Layer L{target_l:02d} on {VALID_SCENES[scene]['label']}."
+                receipt_ref = f"{scene} · L{target_l:02d}"
+
+            self._send_json(
+                {
+                    "status": "ok",
+                    "command": cmd_raw,
+                    "scene": action.get("scene", scene),
+                    "action": action,
+                    "explanation": explanation,
+                    "receipt_ref": receipt_ref,
                 }
             )
             return

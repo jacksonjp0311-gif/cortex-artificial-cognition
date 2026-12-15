@@ -822,7 +822,7 @@ def main() -> int:
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v35.0.0"
+            prog.get("current_version") == "v36.0.0"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Internal Engineering Milestone Rubric synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1470,6 +1470,91 @@ def main() -> int:
     else:
         check(False, "Missing data/v35_trackB_persist_reload_7b.json")
 
+    # 71. v36.0.0 Track 36A: Dual-Family Multi-Hop Causal Bridge, Matched-Odd Curvature & Multi-Radius Forecast
+    v36m_p = DATA_DIR / "v36_locked_manifest.json"
+    v36a_p = DATA_DIR / "v36_trackA_multihop_causal_bridge.json"
+    if v36m_p.exists() and v36a_p.exists():
+        v36m = json.loads(v36m_p.read_text(encoding="utf-8"))
+        v36a = json.loads(v36a_p.read_text(encoding="utf-8"))
+        m_sha = v36m.get("manifest_sha256", "")
+        m_calc = canonical_sha256({k: v for k, v in v36m.items() if k != "manifest_sha256"})
+        a_sha = v36a.get("sha256", "")
+        a_calc = canonical_sha256({k: v for k, v in v36a.items() if k != "sha256"})
+        q7 = v36a["families"]["qwen25_7b"]
+        sm = v36a["families"]["smollm2_17b_llama"]
+        qcd = q7["matched_odd_curvature_audit"]["matched_odd_decision"]
+        qfc = q7["multi_radius_flip_forecast_vs_donor"]["pooled_all_radii"]
+        sfc1 = sm["multi_radius_flip_forecast_vs_donor"]["by_radius"]["alpha_1.00"]["predictors"]
+        check(
+            m_sha == m_calc
+            and a_sha == a_calc
+            and v36m["disjointness_audit"]["strictly_disjoint_verified"] is True
+            and v36a.get("manifest_sha256") == m_sha
+            and v36a["gate_summary"]["all_shams_clean_lt_1e4"] is True
+            and qcd["genuine_unconfounded_flattening_pass"] is True
+            and qcd["even_reduction_vs_scalar_shrink_pct"] > 80.0
+            and qcd["p_even_lt_scalar_shrink"] < 0.001
+            and qfc["vs_one_unit_donor_rule"]["pred_dm_second_order"]["p_holm_mae"] < 0.001
+            and sm["final_panel_summary"]["qswap_non_saturated_off_ceiling"] is True
+            and sfc1["pred_dm_tangent"]["direction_hits"] > sfc1["pred_dm_one_unit_donor"]["direction_hits"]
+            and v36a.get("full_row_data_included") is True
+            and len(q7.get("final_rows", [])) == 480
+            and len(sm.get("final_rows", [])) == 480,
+            f"v36.0 Track 36A Dual-Family Multi-Hop & Matched-Odd Curvature verified (OrthFlat -{qcd['even_reduction_vs_scalar_shrink_pct']:.1f}% vs Scalar p={qcd['p_even_lt_scalar_shrink']}, 2nd-Ord MAE={qfc['predictors']['pred_dm_second_order']['mae']:.3f} vs Donor {qfc['predictors']['pred_dm_one_unit_donor']['mae']:.3f}, SmolLM2 Off-Ceiling Dir {sfc1['pred_dm_tangent']['direction_hits']}>{sfc1['pred_dm_one_unit_donor']['direction_hits']}, SHA={a_sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v36_locked_manifest.json or data/v36_trackA_multihop_causal_bridge.json")
+
+    # 72. v36.0.0 Track 36B: Bridged L24..L27 Head-Sparse Attention + Bilateral MLP FP32 Compilation & Reload
+    v36b_p = DATA_DIR / "v36_trackB_bridged_fp32_compile.json"
+    if v36b_p.exists():
+        v36b = json.loads(v36b_p.read_text(encoding="utf-8"))
+        b_sha = v36b.get("sha256", "")
+        b_calc = canonical_sha256({k: v for k, v in v36b.items() if k != "sha256"})
+        br = v36b["arms"]["cortex_bridged_fp32_persist"]
+        sr = br["save_reload_audit"]
+        tr = br["training_and_leak_audit"]
+        check(
+            b_sha == b_calc
+            and v36b.get("zero_final_panel_training_leakage") is True
+            and v36b.get("full_row_data_included") is True
+            and len(v36b.get("final_rows_all_arms", [])) == 480
+            and sr["bit_exact_reload_verified"] is True
+            and sr["max_weight_reload_diff"] == 0.0
+            and sr["post_reload_max_out_leak"] < 1e-4
+            and sr["post_reload_max_in_leak"] < 1e-4
+            and tr["frozen_heads_max_abs_drift"] == 0.0,
+            f"v36.0 Track 36B Bridged L24..L27 Head-Sparse FP32 verified (Reload OutLeak={sr['post_reload_max_out_leak']:.1e}, InLeak={sr['post_reload_max_in_leak']:.1e}, 24/28 FrozenHeads=0.0, BothConf={br['both_orientations_conflict_mean']*100:.1f}%, Abstain={br['abstention_chain_16_acc']*100:.1f}%, SHA={b_sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v36_trackB_bridged_fp32_compile.json")
+
+    # 73. v36.0.0 P0/P1 Observatory Metrics (190/190 Pairs, M_norm L16 Shift) & Two-Paper Publishing Suite
+    from cortex_lab.observatory_metrics import compute_all_190_pair_peaks, verify_locked_manifest_seal
+    tel_doc = json.loads((DATA_DIR / "recorded_telemetry.json").read_text(encoding="utf-8"))
+    p190 = compute_all_190_pair_peaks(tel_doc["runs"])
+    seal_ok = True
+    try:
+        verify_locked_manifest_seal(DATA_DIR / "v36_locked_manifest.json")
+    except Exception:
+        seal_ok = False
+    p2_html = REPO_ROOT / "docs" / "what-models-know-vs-say.html"
+    p2_tex = REPO_ROOT / "paper" / "what_models_know_vs_say.tex"
+    p2_pdf = REPO_ROOT / "docs" / "assets" / "CORTEX_What_Models_Know_vs_Say.pdf"
+    p1_pdf = REPO_ROOT / "docs" / "assets" / "CORTEX_Why_Networks_Forget.pdf"
+    check(
+        seal_ok
+        and p190["n_pairs"] == 190
+        and p190["median_peak_M"] == 39.0
+        and p190["median_peak_M_norm"] == 16.0
+        and p190["median_peak_D"] == 16.5
+        and p2_html.exists()
+        and p2_tex.exists()
+        and p2_pdf.exists() and p2_pdf.stat().st_size > 20000
+        and p1_pdf.exists() and p1_pdf.stat().st_size > 20000,
+        f"v36.0 P0/P1 Observatory (190/190 pairs: M med L{p190['median_peak_M']:.0f} -> M_norm med L{p190['median_peak_M_norm']:.0f}, D med L{p190['median_peak_D']:.1f}) & Two-Paper Suite (Paper I + Paper II HTML/LaTeX/PDF) verified",
+    )
+
     # Validate XML well-formedness on all v16.4-v35.0 vector SVGs
     import xml.etree.ElementTree as ET
     for svg_rel in [
@@ -1501,6 +1586,7 @@ def main() -> int:
         "docs/assets/v33_selfforge7b_and_headsparse.svg",
         "docs/assets/v34_accessibility_and_autonomous_discovery.svg",
         "docs/assets/v35_disagreement_and_persist_7b.svg",
+        "docs/assets/v36_multihop_bridge_and_curvature.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1513,7 +1599,7 @@ def main() -> int:
                 ok_xml = False
         check(ok_xml, f"Valid XML vector SVG present: {svg_rel}")
 
-    print("\n" + ("ALL v35.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    print("\n" + ("ALL v36.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

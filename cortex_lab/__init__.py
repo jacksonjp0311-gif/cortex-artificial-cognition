@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v35.0.0 — Make Two Explanations Disagree, Steering Hessian & FP32 Persist Edition):
+Foundational glass-box engines powering CORTEX Studio (v36.0.0 — Holographic Neural Observatory, P0/P1 Metric Parity, Matched-Odd Curvature & Multi-Hop Causal Bridge Edition):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -18,6 +18,8 @@ Foundational glass-box engines powering CORTEX Studio (v35.0.0 — Make Two Expl
   - `cortex_lab.accessibility`      : Cross-Family Knowledge Accessibility Triager (`Representation` vs `Computation` vs `Expression`, `Z_2^3` Orbit Recovery)
   - `cortex_lab.discover`           : Live 7-Stage Autonomous Scientific Discovery Engine (`Observe -> Hypothesize -> Predict -> Intervene -> Verify -> Explain -> Refine`)
   - `cortex_lab.relational_disagreement` : Disjoint $2^4$ Factorial Protocol, Paired Bootstrap 95% CIs, Abstention & Rational-Updating Controls
+  - `cortex_lab.v36_multihop_bridge` : Non-Saturated 4-Entity 3-Hop Dual-Family Bridge, Matched-Odd Curvature Flattening & Multi-Radius Flip Forecasting
+  - `cortex_lab.observatory_metrics` : P0/P1 Shared Divergence Metrics (`M`, `M_norm`, `D`, `X` over 153 ref pairs), 190-Pair Parity & Strict Request Guards
   - `cortex_lab.circuits`           : Frontier 1 — Multi-Layer Top-K Transcoder DAGs (82.8%) & 28-Head Causal Compilation
   - `cortex_lab.scale35b`           : Frontier 2 — Pure-Python GGUF v3 Control Vectors, 27B–35B Text & Multimodal Vision Server
   - `cortex_lab.consolidation`      : Frontier 3 — Real-LLM 36-Skill Spectral Sleep (100% PASS), A-GEM Witness & Split-Anchor Gate
@@ -28,7 +30,7 @@ Foundational glass-box engines powering CORTEX Studio (v35.0.0 — Make Two Expl
 
 import importlib
 
-__version__ = "35.0.0"
+__version__ = "36.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
@@ -41,6 +43,7 @@ _LAZY_SUBMODULES = {
     "compiler",
     "consolidation",
     "discover",
+    "observatory_metrics",
     "predictor",
     "pretrain_telemetry",
     "relational_disagreement",
@@ -49,6 +52,7 @@ _LAZY_SUBMODULES = {
     "shift_audit",
     "ssm",
     "trainer",
+    "v36_multihop_bridge",
 }
 
 
@@ -78,6 +82,7 @@ __all__ = [
     "scale35b",
     "consolidation",
     "discover",
+    "observatory_metrics",
     "predictor",
     "pretrain_telemetry",
     "relational_disagreement",
@@ -85,4 +90,5 @@ __all__ = [
     "shift_audit",
     "ssm",
     "trainer",
+    "v36_multihop_bridge",
 ]

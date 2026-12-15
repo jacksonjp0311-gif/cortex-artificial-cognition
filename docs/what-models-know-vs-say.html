@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Models Know vs. What They Say — Operator Curvature, Suppressed Expression &amp; Causal Verification | CORTEX Paper II</title>
+  <meta name="description" content="CORTEX Paper II: Separating Representation, Computation, and Expression in Pretrained Language & State-Space Models via Exact Telescoping Operator Remainders, Even Curvature Universality, Z_2^3 Accessibility Triage, Matched-Odd Curvature Flattening, and Bridged FP32 Circuit Compilation." />
+  <meta property="og:title" content="What Models Know vs. What They Say — James Jackson (CORTEX Paper II)" />
+  <meta property="og:image" content="assets/cortex-hero.png" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">PAPER II · v36.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="why-networks-forget.html">Paper I: Memory &amp; Forgetting</a>
+        <a class="nav-link active" href="what-models-know-vs-say.html">Paper II: Decisions &amp; Control</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/paper/what_models_know_vs_say.tex" target="_blank" rel="noopener">arXiv LaTeX</a>
+        <a class="btn-primary no-print" href="assets/CORTEX_What_Models_Know_vs_Say.pdf" download>⬇ Paper II PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Paper II Contents</div>
+      <a href="#abstract">Abstract</a>
+      <a href="#framework">1. Representation vs. Computation vs. Expression</a>
+      <a href="#remainder">2. Exact Operator Remainder &amp; Even Curvature</a>
+      <a href="#accessibility">3. Zero-Edit Z<sub>2</sub><sup>3</sup> Knowledge Triage</a>
+      <a href="#simulator">4. Predictive Simulation &amp; Autonomous Discovery</a>
+      <a href="#disagreement">5. Make Two Explanations Disagree (v35 + Erratum)</a>
+      <a href="#v36bridge">6. Non-Saturated Multi-Hop Bridge &amp; Matched-Odd Curvature (v36)</a>
+      <a href="#boundaries">7. Honest Limits &amp; External Verification</a>
+      <a href="#repro">8. CPU Verification &amp; Receipts</a>
+    </aside>
+
+    <article class="paper-doc">
+      <div class="doc-eyebrow">
+        <span>CORTEX Research Program &middot; Paper II (Companion to <em>Why Networks Forget</em>)</span>
+        <span>&middot;</span>
+        <span>December 15, 2026</span>
+        <span>&middot;</span>
+        <a href="assets/CORTEX_What_Models_Know_vs_Say.pdf" download style="font-weight:700;color:#1d4ed8;">Download Paper II PDF &darr;</a>
+      </div>
+
+      <h1>What Models Know vs. What They Say: Exact Operator Curvature, Suppressed Expression, and Causal Verification of Neural Interventions</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #1d4ed8;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; Independent Researcher, CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Companion to Paper I (<em>Why Networks Forget</em>, frozen v1&ndash;v29 + v33B + v35B) &middot; Qwen2.5-0.5B/1.5B/7B &middot; SmolLM2-1.7B Llama &middot; OLMo-2-1B &middot; Mamba-130M</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;A language model can contain the exact information needed to answer correctly while consistently outputting the wrong answer&mdash;and every claim to predict, steer, or repair that decision must beat trivial behavioral baselines, survive matched-signal controls, and publish its failures alongside its wins.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Abstract &mdash; CORTEX Paper II (Decision Geometry, Curvature Physics &amp; Causal Verification)</div>
+        <p>Whereas our companion monograph (<strong>Paper I: <em>Why Networks Forget</em></strong>) characterizes where knowledge lives in weight space and how to update it without catastrophic forgetting (Spectral Thin Shells, <code>211.5&times;</code> subspace collisions, Bilateral K-FAC, Attention-Freezing monotonicity, and <code>fp32</code> persistence shattering the IEEE <code>bf16</code> <code>2<sup>&minus;7</sup></code> rounding wall by <code>71,650&times;</code>), this second paper investigates a complementary question: <strong>under what mathematical conditions can an AI reliably access, compute over, and express the information it has already learned?</strong> Across four independently trained architecture families (<code>Qwen2.5</code> Pre-Norm, <code>SmolLM2</code> Llama, <code>OLMo-2</code> Post-Norm+QK, and pure zero-attention <code>Mamba-130M</code> SSM), all sealed in LF-pinned full-row SHA-256 receipts audited through independent adversarial replay, we establish five empirical regularities and explicitly document where simple baselines still win:</p>
+        <ol>
+          <li><strong>Architecture-Universal Exact Operator Remainder &amp; Even Curvature (<code>v30&ndash;v32</code>):</strong> Telescoping nonlinear intervention error <code>m<sub>actual</sub> &minus; m<sub>lin</sub> = &Sigma;<sub>k</sub> &langle;&nabla;<sub>y<sub>k</sub></sub>m<sup>(0)</sup>, &Delta;y<sub>k</sub> &minus; J<sub>k</sub>&Delta;x<sub>k</sub>&rangle;</code> closes at <code>r = 0.9936&ndash;1.00000</code> across all four architectures (exact <code>0.00000</code> residual on pure-SSM <code>Mamba-130M</code>). Smooth <code>SiLU</code> zero-crossings sit dead last (<code>1.6%&ndash;12.7%</code>), while spherical <code>RMSNorm</code> curvature, bilinear <code>SwiGLU</code> multiplication, and Softmax Attention generate an <strong>Even Curvature component <code>E(v)</code></strong> owning <code>62.3%&ndash;92.5%</code> of bidirectional linear MSE (<code>0/13</code> steered flips reproduced by frozen scalar output bias).</li>
+          <li><strong>Suppressed Expression vs. Missing Representation (<code>v34A</code>, <code>576</code> prompts, <code>0</code> weight edits):</strong> Across four counterfactual domains on <code>Qwen2.5-7B</code> and <code>SmolLM2-1.7B</code> Llama, exact <code>Z<sub>2</sub><sup>3</sup></code> symmetry projection recovers <strong><code>84.4%&ndash;90.5%</code></strong> of raw errors with zero weight edits (<code>Qwen-7B: 83.6% &rarr; 96.9%, p = 0.00155, CV-Probe AUROC = 0.9818</code>; <code>SmolLM2: 0.0% Adv &rarr; 78.1%, p = 0.00035</code>).</li>
+          <li><strong>Finite-Step Saturation Damping &amp; Closed-Loop Autonomous Discovery (<code>v32B</code>, <code>v34B</code>):</strong> Local matrix-free 2nd-order <code>H<sub>vv</sub></code> tracks <code>E(v)</code> (<code>r = +0.741</code> on <code>7.61B</code>), exposing <code>1.27&times;&ndash;1.99&times;</code> origin-curvature overshoot; our 7-stage autonomous engine (<code>cortex discover</code>) self-caught its Round-1 overshoot (<code>HOLD</code>) and auto-derived disjoint damping (<code>&gamma; = 0.545</code>), cutting blind Bidir MSE <code>&minus;27.5%</code> (<code>p = 0.00235</code>) across a 12-entry SHA-256 chain.</li>
+          <li><strong>Adversarial Baseline Discipline &amp; Self-Correction (<code>v35.0.0 / v35.0.1</code>):</strong> Zero-padding single-item replay (<code>ShamMaxDiff = 4.77 &times; 10<sup>&minus;7</sup></code>) confirmed a <code>4.26&times;</code> differential response to relation vs. order donors at <code>L27</code> (<code>p<sub>holm</sub> = 0.00030</code>, <code>0</code> strict flips, no <code>L27 &gt; L26</code> advantage), while independent audit exposed three critical boundaries: (a) <code>Same-Evidence Q-Swap</code> saturated the 1-hop panel at <code>576/576</code>, (b) a zero-gradient 1-unit donor rule beat Local Tangent on direction (<code>79/96</code> vs. <code>59/96</code>), and (c) naive Euclidean-norm Steering Hessian flattening was confounded by a <code>&minus;58.1%</code> Odd-signal collapse (losing to trivial scalar shrink <code>0.419&middot;v</code>).</li>
+          <li><strong>Non-Saturated Multi-Hop Circuit Bridge &amp; Matched-Odd Curvature Verification (<code>v36.0.0</code>):</strong> Directly resolving all four cracks across two model families (<code>Qwen2.5-7B-Instruct</code> &amp; <code>SmolLM2-1.7B-Instruct</code>) on a concealed 4-entity 3-hop scrambled-chain benchmark where 2-pass <code>Q-Swap</code> is off ceiling, testing readout-orthogonal matched-Odd curvature flattening vs. scalar shrink, multi-radius Tangent/<code>H<sub>vv</sub></code> flip forecasting vs. donor heuristics, and multi-layer joint circuit patching bridged directly into single-pass <code>fp32</code> persistence.</li>
+        </ol>
+      </section>
+
+      <h2 id="framework">1. The Central Question: Representation vs. Computation vs. Expression</h2>
+      <p>Standard LLM evaluations observe only the final emitted answer <code>y = sign(m(x))</code>, conflating three mechanically distinct stages:</p>
+      <ul>
+        <li><strong>Representation:</strong> Does the model encode the relevant latent evidence anywhere in its internal state?</li>
+        <li><strong>Computation:</strong> Does the multi-layer forward pass combine that evidence cleanly into a task-aligned internal margin?</li>
+        <li><strong>Expression:</strong> Does the final readout preserve that computed margin under adversarial framing, mention-order pressure, or sycophantic bias?</li>
+      </ul>
+      <p>Because an intervention can alter <em>expression</em> (e.g., shifting a constant Yes/No threshold) without improving <em>computation</em>, Paper II enforces three mandatory controls on every claim: (1) frozen output-bias &amp; behavioral donor baselines, (2) strictly disjoint scenario/topic/template splits with LF-pinned full-row SHA-256 receipts, and (3) zero-padding <code>bs = 1</code> sham checks requiring <code>ShamMaxDiff &lt; 10<sup>&minus;4</sup></code>.</p>
+
+      <h2 id="remainder">2. Exact Operator Remainder &amp; Architecture-Universal Even Curvature (<code>v30&ndash;v32</code>)</h2>
+      <p>For any additive hidden-state intervention <code>v</code> producing margin <code>m(v) = log P(Yes|v) &minus; log P(No|v)</code>, decomposing bidirectional response into Odd directional response <code>O(v) = [m(+v) &minus; m(&minus;v)] / 2</code> and Even curvature <code>E(v) = [m(+v) + m(&minus;v)] / 2 &minus; m(0)</code> yields an exact Pythagorean split of bidirectional linear prediction error. Simultaneously, propagating operator-local remainders <code>r<sub>k</sub> = &Delta;y<sub>k</sub> &minus; J<sub>k</sub>&Delta;x<sub>k</sub></code> through the baseline adjoint <code>&nabla;<sub>y<sub>k</sub></sub>m<sup>(0)</sup></code> accounts for 99.4%&ndash;100.0% of total nonlinear error across four completely distinct architectures (<code>v31_trackA_operator_remainder_7b.json</code>, <code>v32_trackA_crossarch_curvature.json</code>):</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Model Family (Topology)</th>
+              <th>Closure <i>r</i></th>
+              <th>Even <i>E(v)</i> Share</th>
+              <th>RMSNorm %</th>
+              <th>Mult / SSM %</th>
+              <th>Attn %</th>
+              <th>SiLU % (Rank)</th>
+              <th>Bias Control Flips</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Qwen2.5-7B</code> (Pre-Norm, 7.61B)</td><td><code>0.99633</code></td><td><code>79.8%</code></td><td><code>26.1%</code></td><td><code>21.8%</code></td><td><code>21.4%</code></td><td><code>12.7%</code> (Last)</td><td><code>0 / 6</code></td></tr>
+            <tr><td><code>Qwen2.5-1.5B</code> (Pre-Norm)</td><td><code>0.99515</code></td><td><code>86.7%</code></td><td><code>27.0%</code></td><td><code>25.6%</code></td><td><code>16.5%</code></td><td><code>11.2%</code> (Last)</td><td><code>0 / 3</code></td></tr>
+            <tr><td><code>SmolLM2-1.7B</code> (Llama)</td><td><code>0.99357</code></td><td><code>92.5%</code></td><td><code>28.3%</code></td><td><code>22.6%</code></td><td><code>16.4%</code></td><td><code>12.4%</code> (Last)</td><td><code>0 / 3</code></td></tr>
+            <tr><td><code>OLMo-2-1B</code> (Post-Norm + QK)</td><td><code>0.99952</code></td><td><code>85.5%</code></td><td><code>35.3%</code></td><td><code>45.7%</code></td><td><code>14.4%</code></td><td><code>1.6%</code> (Last)</td><td><code>0 / 3</code></td></tr>
+            <tr class="row-highlight"><td><strong><code>Mamba-130M</code> (Pure SSM, 0 Attn)</strong></td><td><strong><code>1.00000</code></strong></td><td><strong><code>62.3%</code></strong></td><td><strong><code>39.3%</code> (#1)</strong></td><td><code>29.7%</code></td><td><code>0.0%</code></td><td>&mdash;</td><td><strong><code>0 / 4</code></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure-box">
+        <img src="assets/v32_crossarch_and_second_order.svg" alt="Paper II Figure 1: 4-Architecture Operator Remainder Universality and 7.61B Second-Order Predictor" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 1.</strong> Exact operator remainder closure (<code>r &ge; 0.9936</code>, Pure-SSM <code>Mamba-130M</code> exact <code>1.00000</code>) and <code>7.61B</code> matrix-free second-order curvature prediction with finite-step saturation damping.</div>
+      </div>
+
+      <h2 id="accessibility">3. Zero-Edit <code>Z<sub>2</sub><sup>3</sup></code> Knowledge Accessibility Triage (<code>v34A</code>)</h2>
+      <p>Across 32 four-domain counterfactual scenarios (<code>576</code> prompts total, <code>0</code> weight edits, <code>v34_trackA_accessibility_diagnostics.json</code>, SHA-256 <code>1aefdbdc</code>), projecting margins onto the evidence character of the 8-prompt <code>Z<sub>2</sub><sup>3</sup></code> orbit cancels user sycophancy, presentation order, and constant Yes/No intercept identically to zero: <code>Qwen2.5-7B</code> climbs from <code>83.6% &rarr; 96.9%</code> (<code>p = 0.00155</code>, 4-fold scenario-disjoint <code>L19</code> probe <code>AUROC = 0.9818</code>, <code>38/42 = 90.5%</code> errors = <code>SUPPRESSED_EXPRESSION</code>), while <code>SmolLM2-1.7B</code> Llama leaps from <code>0.0%</code> Adversarial (<code>50.0%</code> All) to <code>78.1%</code> (<code>p = 0.00130</code>, <code>108/128 = 84.4%</code> <code>SUPPRESSED_EXPRESSION</code>, honest <code>HOLD</code> on single-token <code>L16</code> linear probe <code>AUROC = 0.6398</code>).</p>
+
+      <h2 id="simulator">4. Finite-Step Saturation &amp; Autonomous Scientific Discovery (<code>v32B</code>, <code>v34B</code>)</h2>
+      <p>Locally probing <code>H<sub>vv</sub> = &langle;&nabla;<sub>h</sub>m(+&epsilon;v) &minus; &nabla;<sub>h</sub>m(&minus;&epsilon;v), v&rangle; / (2&epsilon;)</code> predicts true even curvature <code>E(v)</code> on <code>7.61B</code> at <code>r = +0.7413</code> and raises blind flip recall <code>50.0% &rarr; 83.3%</code>, while revealing systematic <code>1.27&times;&ndash;1.99&times;</code> finite-step <code>RMSNorm</code>/softmax saturation overshoot. Wiring this into our 7-stage autonomous discovery engine (<code>cortex discover</code>, <code>v34_trackB_autonomous_discovery.json</code>, SHA-256 <code>b741e62a</code>) demonstrated unattended self-correction across a 12-entry SHA-256 chain: Round 1 self-flagged <code>HOLD</code> on <code>1.99&times;</code> overshoot, Stage 7 autonomously derived disjoint saturation damping (<code>&gamma; = 0.5451</code>), and Round 2 flipped blind Bidir MSE by <code>56.4</code> points to <code>&minus;27.5%</code> (<code>p = 0.00235</code>).</p>
+      <div class="figure-box">
+        <img src="assets/v34_accessibility_and_autonomous_discovery.svg" alt="Paper II Figure 2: Knowledge Accessibility Triage and Live 7-Stage Autonomous Discovery" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 2.</strong> Left: <code>84%&ndash;91%</code> of pressured decoding errors across Qwen-7B and SmolLM2 Llama are <code>SUPPRESSED_EXPRESSION</code>. Right: Unattended 7-stage <code>cortex discover</code> hash chain self-catching Round-1 overshoot.</div>
+      </div>
+
+      <h2 id="disagreement">5. Make Two Explanations Disagree &amp; Independent Audit Erratum (<code>v35.0.0 / v35.0.1</code>)</h2>
+      <p>Following an independent technical review (<code>46231d8</code>), Track 35A (<code>v35_trackA_disagreement_7b.json</code>, SHA-256 <code>796ac24c</code>) tested strictly disjoint topics, templates (<code>A / B / C&ndash;D</code>), and entities under zero-padding <code>bs = 1</code> evaluation (<code>ShamMaxDiff = 4.77 &times; 10<sup>&minus;7</sup></code>). Independent dual-replay audit established both what held and four exact cracks requiring resolution in <code>v36.0</code>:</p>
+      <ul>
+        <li><strong>Verified Differential Response at <code>L27</code>:</strong> Matched-energy Relation-Swapped donors shifted margins <code>+0.704</code> more than Order-Only (<code>p<sub>holm</sub> = 0.00030</code>) and <code>+0.663</code> more than Orthogonal Random (<code>p<sub>holm</sub> = 0.00030</code>), nudging <code>79/96</code> margins toward the reversed fact with <code>0</code> strict reversals (<code>1</code> tie) and no <code>L27 &gt; L26</code> exclusivity (<code>L27 &minus; L26 = &minus;0.103</code>).</li>
+        <li><strong>Crack 1 &mdash; Naive Steering Hessian Erratum (<code>CONFOUNDED / HOLD</code>):</strong> Naive top-6 Hessian projection cut <code>|E(v)|</code> <code>&minus;64.4%</code> (<code>0.529 &rarr; 0.188</code>) only while collapsing Odd signal <code>|O(v)|</code> by <code>&minus;58.1%</code> (<code>0.471 &rarr; 0.197</code>); trivial scalar shrink <code>0.4188&middot;v</code> yields lower <code>|E| = 0.0928</code> and <code>2&times;</code> higher SNR (<code>2.125</code> vs. <code>1.048</code>).</li>
+        <li><strong>Crack 2 &mdash; Simple 1-Unit Donor Baseline:</strong> Predicting <code>+1.0</code> logit toward the donor margin tied Local Tangent on RMSE (<code>0.937</code> vs. <code>0.947</code>) and beat it by <code>+20</code> direction hits (<code>79/96</code> vs. <code>59/96</code>).</li>
+        <li><strong>Crack 3 &mdash; Benchmark Ceiling Saturation:</strong> <code>Same-Evidence Q-Swap</code> scored <code>576/576</code> (<code>100.0%</code>), preventing any positive gain over the strongest comparator on 1-hop prompts.</li>
+        <li><strong>Crack 4 &mdash; Separate Attention vs. MLP Bridge:</strong> Track 35B proved the <code>47,768&times;</code> <code>bf16</code> rounding leak wall and <code>71,650&times;</code> <code>fp32</code> bit-exact reload fix (<code>2e-7</code> leak, <code>0.0</code> diff) on <code>L25&ndash;L27 mlp.down_proj</code>, but was not yet bridged directly to the attention circuit diagnosed in 35A.</li>
+      </ul>
+      <div class="figure-box">
+        <img src="assets/v35_disagreement_and_persist_7b.svg" alt="Paper II Figure 3: v35.0.1 Tightened Dual-Replay Audit and Separate FP32 Reload Study" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 3.</strong> Tightened <code>v35.0.1</code> audit showing the verified <code>L27</code> differential response, naive Hessian confound erratum, 1-unit donor challenge, and separate <code>35B</code> <code>fp32</code> bit-exact save/reload precision breakthrough.</div>
+      </div>
+
+      <h2 id="v36bridge">6. Non-Saturated Multi-Hop Circuit Bridge &amp; Matched-Odd Curvature Audit (<code>v36.0.0</code>)</h2>
+      <p>To directly test all four cracks exposed in our <code>v35.0.1</code> erratum, we pre-locked a brand-new strictly disjoint 4-entity 3-hop scrambled-chain manifest (<code>data/v36_locked_manifest.json</code>, SHA-256 <code>244f8654</code>: <code>220</code> disjoint entities, <code>8</code> disjoint topics, templates <code>A / B / C&ndash;D</code>, <code>0</code> overlap across <code>cal_12 [288]</code>, <code>dev_12 [288]</code>, <code>final_20 [480]</code>, <code>CAL_ABSTENTION_ANCHORS_8</code>, and <code>EVAL_ABSTENTION_CHAIN_16</code>) and executed both tracks strictly at zero-padding <code>bs = 1</code> on <code>Qwen2.5-7B-Instruct</code> and <code>SmolLM2-1.7B-Instruct</code> (Llama).</p>
+
+      <h3>6.1 Track 36A &mdash; Un-Confounded Matched-Odd Curvature Flattening &amp; Multi-Radius Forecasting</h3>
+      <p>Sealed in <code>data/v36_trackA_multihop_causal_bridge.json</code> (SHA-256 <code>6779dc5b</code>, <code>ShamMaxDiff = 5 &times; 10<sup>&minus;7</sup></code> on both families, full row-level arrays, <code>PARTIAL_PASS</code>):</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>7.61B Curvature Arm (<i>N</i> = 32)</th>
+              <th>Odd Signal <code>|O(v)|</code></th>
+              <th>Even Curvature <code>|E(v)|</code></th>
+              <th>Odd/Even SNR</th>
+              <th>Decision vs. Null</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Raw Steering Vector <code>v</code></td><td><code>0.4824</code></td><td><code>0.6777</code></td><td><code>0.712&times;</code></td><td>Baseline</td></tr>
+            <tr><td>Matched-Odd Scalar Control</td><td><code>0.6855</code></td><td><code>1.2988</code></td><td><code>0.528&times;</code></td><td>Quadratic Null</td></tr>
+            <tr class="row-highlight"><td><strong>CORTEX OrthFlat (<code>Q<sub>sharp,&perp;</sub> &perp; g<sub>0</sub></code>, 3.29% cut)</strong></td><td><strong><code>0.7012 (+45.3%)</code></strong></td><td><strong><code>0.1660 (&minus;87.2% vs Null)</code></strong></td><td><strong><code>4.224&times; (8.00&times; Null)</code></strong></td><td><strong><code>GENUINE PASS (p = 5&times;10<sup>&minus;5</sup>)</code></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Crack 1 Resolved on <code>7.61B</code> + Honest Scale Boundary on <code>1.7B</code>:</strong> Constraining sharp-curvature removal to the orthogonal complement of the baseline readout gradient (<code>Q<sub>sharp,&perp;</sub> &perp; g<sub>0</sub></code>) removed just <code>3.29%</code> of vector energy while <em>amplifying</em> linear Odd signal <code>+45.3%</code> and crushing Even curvature by <code>7.82&times;</code> vs. Matched-Odd Scalar Shrink (<code>p = 5&times;10<sup>&minus;5</sup></code>). On <code>SmolLM2-1.7B</code> Llama, where 3-hop relational signal was near zero (<code>|O| = 0.039</code>), <code>OrthFlat</code> honestly recorded <code>HOLD</code>&mdash;establishing that curvature flattening requires an organized relational manifold.</li>
+        <li><strong>Crack 2 Resolved Across BOTH Families (Multi-Radius Forecast vs. 1-Unit Donor):</strong> Across four intervention radii <code>&alpha; &isin; {0.15, 0.40, 0.75, 1.00}</code> (<code>N = 320</code>, sealed forecast SHA <code>79420e85</code>), <strong>CORTEX 2nd-Order Damped</strong> (<code>&gamma;<sub>dev</sub> = 0.5647</code>) achieved <strong>MAE <code>0.439</code> / RMSE <code>0.664</code> / <code>r = 0.9720</code></strong> on <code>Qwen2.5-7B</code>&mdash;beating <code>1-Unit Donor</code> (MAE <code>1.639</code>, <strong><code>3.73&times;</code> lower</strong>, <code>CI<sub>95</sub> = [+1.069, +1.317]</code>, <code>p<sub>holm</sub> = 0.0001</code>), <code>Dev-Scaled Donor</code> (<code>1.242</code>, <code>2.83&times;</code>), and <code>1st-Order Tangent</code> (<code>0.873</code>, <code>1.99&times;</code>); at <code>&alpha; = 1.0</code>, <code>4.01&times;</code> lower MAE (<code>0.732</code> vs. <code>2.935</code>). On completely off-ceiling <code>SmolLM2-1.7B</code> (<code>Ordinary = 50.6%</code>, <code>0.0%</code> Adv, <code>Q-Swap = 62.5%</code>), <code>&alpha; = 1.0</code> <strong>CORTEX Tangent/2nd-Order beat <code>1-Unit Donor</code> on BOTH MAE (<code>0.062</code> vs. <code>0.900</code>, <code>14.5&times;</code>) AND Direction (<code>70/80 = 87.5%</code> vs. <code>60/80 = 75.0%</code>, <code>+12.5%</code>)</strong>, slashing false flip alarms <code>18 &rarr; 1</code>.</li>
+        <li><strong>Distributed <code>L24..L27</code> Circuit + Honest <code>0</code> Strict Flips Limit:</strong> Joint <code>L24..L27</code> relation patching yielded <code>+3.641</code> shift vs. Single <code>L27</code> (<code>+1.995</code>, <code>1.83&times;</code>), Joint Order-Only (<code>+0.245</code>, <strong><code>14.86&times;</code></strong>), and Orthogonal Random (<code>+0.471</code>, <code>7.73&times;</code>, all <code>p<sub>holm</sub> = 0.00025</code>), with <code>0</code> strict reversals on high-margin <code>7.61B</code> (<code>Q-Swap = 99.6%</code>).</li>
+      </ul>
+
+      <h3>6.2 Track 36B &mdash; Bridged <code>L24..L27</code> Head-Sparse Attention + Bilateral MLP <code>fp32</code> Compilation</h3>
+      <p>Sealed in <code>data/v36_trackB_bridged_fp32_compile.json</code> (SHA-256 <code>6682190b</code>, <code>PARTIAL_PASS</code>, zero-label <code>Q-Swap</code> consensus teacher on <code>cal+dev</code> with <code>96.9%</code> gold agreement and <code>0</code> <code>final_20</code> rows, auto-localized Top-4 relational heads per layer on <code>cal_12</code>: <code>L24 [2,8,15,24]</code>, <code>L25 [6,14,19,25]</code>, <code>L26 [8,9,22,26]</code>, <code>L27 [5,9,23,25]</code>):</p>
+      <ul>
+        <li><strong>Closed-Form Sub-Block Bilateral Head-Sparse <code>fp32</code> Reload (<code>MECHANICAL PASS</code>):</strong> Persisting both head-sparse <code>o_proj</code> and bilateral <code>mlp.down_proj</code> across <code>L24..L27</code> in <code>float32</code> achieved <strong><code>0.0</code> weight diff</strong> and <strong><code>0.0</code> margin diff</strong> across all <code>480</code> rows after a full disk save &amp; fresh reload, <strong><code>0.0</code> max drift across all <code>24/28</code> frozen heads per layer</strong>, <strong><code>3&times;10<sup>&minus;7</sup></code> OutLeak / <code>4&times;10<sup>&minus;7</sup></code> InLeak</strong> (<code>1.2 million&times;</code> cleaner than unconstrained <code>std_bf16_bridged</code>&rsquo;s <code>0.361 / 0.405</code> collision), preserved <strong><code>100.0%</code> (<code>16/16</code>)</strong> on <code>Abstention-Chain-16</code> (resolving <code>v35B</code>&rsquo;s 1-item dip via disjoint <code>CAL_ABSTENTION_ANCHORS_8</code> while cutting forced-binary overconfidence <code>2.8&times;</code> from <code>3.69 &rarr; 1.33</code>).</li>
+        <li><strong>Honest Accuracy &amp; Attention-Freezing Finding:</strong> Because <code>7.61B</code> already sits near ceiling on 3-hop <code>cal+dev</code> (initial loss <code>0.00051</code>), neither <code>cortex_bridged_fp32_persist</code> nor <code>cortex_mlp_fp32_persist</code> produced a statistically significant single-pass accuracy gain over base (<code>BothAll 94.6% &rarr; 95.0%</code>, <code>BothConf 92.5% &rarr; 91.7%</code>, <code>CI<sub>95</sub> = [&minus;2.5, 0.0]</code>, <code>p<sub>holm</sub> = 1.0</code>; <code>std_bf16_bridged</code> hit <code>95.8% / 95.0%</code> at <code>36.1%</code> collision; 2-pass <code>Q-Swap</code> led at <code>99.2% / 98.3%</code>). Consistent with Paper I&rsquo;s Attention-Freezing monotonicity law (<code>v33B</code>), frozen-attention <code>cortex_mlp_fp32_persist</code> matched bridged accuracy at cleaner collateral drift (<code>KL = 0.00912b</code>, <code>Set-B = &minus;0.00104</code> vs. bridged <code>0.01230b / &minus;0.00895</code>).</li>
+      </ul>
+      <div class="figure-box">
+        <img src="assets/v36_multihop_bridge_and_curvature.svg" alt="Paper II Figure 4: v36.0.0 Matched-Odd Curvature Flattening, Multi-Radius Flip Forecast and Bridged L24..L27 FP32 Compilation" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 4.</strong> Left: Un-confounded readout-orthogonal curvature flattening (<code>&minus;87.2%</code> vs. Matched-Odd Scalar Control, <code>+45.3%</code> Odd signal, <code>p = 5&times;10<sup>&minus;5</sup></code>) and multi-radius 2nd-order forecasting beating <code>1-Unit Donor</code> across both families. Right: Bridged <code>L24..L27</code> head-sparse + MLP <code>fp32</code> bit-exact save/reload (<code>3&times;10<sup>&minus;7</sup></code> leak, <code>0.0</code> frozen-head drift, <code>100%</code> abstention) and honest ceiling diagnostic.</div>
+      </div>
+
+      <h2 id="boundaries">7. Honest Boundaries &amp; External Verification</h2>
+      <p>Every experiment in Paper II distinguishes local workstation receipts from externally adjudicated blind trials. Cross-machine external verification on bit-identical <code>ggml-org/Qwen3.6-35B-A3B-Q4_K_M.gguf</code> (<code>f4ffe03c...</code>) with Step-1 pre-committed verbal (<code>94a27dca...</code>) and matched-norm Haar null (<code>70afcd4f...</code>) GGUF v3 vectors remains queued on <code>kupitzc/open-research-checks#1</code> awaiting the external unlabeled prompt drop and salted key.</p>
+
+      <h2 id="repro">8. Independent CPU Verification &amp; Receipts</h2>
+      <div class="cta-panel" style="margin-top:16px;">
+        <h3>Verify Every Receipt Offline in 2 Seconds</h3>
+        <p>All LF-pinned JSON receipts (including full row-level evaluation and patch arrays), SHA-256 hash chains, and unit tests verify strictly offline on any CPU.</p>
+        <div class="code-strip">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+pip install -e . &amp;&amp; cortex verify</div>
+        <div class="cta-actions">
+          <a class="btn-white" href="assets/CORTEX_What_Models_Know_vs_Say.pdf" download>⬇ Paper II PDF</a>
+          <a class="btn-outline-white" href="why-networks-forget.html">Paper I: Why Networks Forget</a>
+          <a class="btn-outline-white" href="index.html">&larr; Open Letter</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 James Jackson &middot; CORTEX Paper II &mdash; Artificial Cognition (MIT License)</span>
+    <span>Every claim audited against SHA-256 receipts, behavioral baselines, and explicit errata.</span>
+  </footer>
+</body>
+</html>
