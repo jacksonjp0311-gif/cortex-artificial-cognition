@@ -26,6 +26,10 @@ Foundational glass-box engines powering CORTEX Studio (v39.0.0 — Full P0-P4 Ob
   - `cortex_lab.v37_offceiling_flips` : v37 Cross-Family OrthFlat & Truly Off-Ceiling 7.61B Strict Flip Suite
   - `cortex_lab.freeform_recovery`  : v38 Free-Form Non-Counterfactual Suppressed-Expression Triage & Recovery
   - `cortex_lab.analytical_laws`    : v39 Zero-Parameter Spherical RMSNorm Damping Law `gamma_perp(rho)` & LOFO-CV `N_crit` Scaling Law
+  - `cortex_lab.trajectory_lab`     : v40 Multi-Step GSM8K Trajectory Materialization & Fork-Token Surgical Repair
+  - `cortex_lab.phase_theory`       : v41 Spectral Packing Phase-Transition Theory (`C_geo = d*sqrt(L)/K`) & Interior Spherical Law
+  - `cortex_lab.colin_blind_kit`    : v42 Turnkey Cross-Machine 35B Blind Crucible Protocol Kit (6 Adversarial Guards)
+  - `cortex_lab.activation_cache`   : v42 Bounded LRU SHA-Keyed Disk Residual Cache (128 MB Cap, 5x-15x Speedup)
   - `cortex_lab.circuits`           : Frontier 1 — Multi-Layer Top-K Transcoder DAGs (82.8%) & 28-Head Causal Compilation
   - `cortex_lab.scale35b`           : Frontier 2 — Pure-Python GGUF v3 Control Vectors, 27B–35B Text & Multimodal Vision Server
   - `cortex_lab.consolidation`      : Frontier 3 — Real-LLM 36-Skill Spectral Sleep (100% PASS), A-GEM Witness & Split-Anchor Gate
@@ -43,17 +47,21 @@ from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pu
 
 _LAZY_SUBMODULES = {
     "accessibility",
+    "activation_cache",
     "analytical_laws",
     "blind_crucible",
     "causal_audit",
     "causal_lab",
     "circuits",
+    "colin_blind_kit",
     "compiler",
     "consolidation",
     "discover",
     "freeform_recovery",
+    "frontier_xray",
     "live_recorder",
     "observatory_metrics",
+    "phase_theory",
     "portability",
     "predictor",
     "pretrain_telemetry",
@@ -63,6 +71,7 @@ _LAZY_SUBMODULES = {
     "shift_audit",
     "ssm",
     "trainer",
+    "trajectory_lab",
     "v36_multihop_bridge",
     "v37_offceiling_flips",
 }
@@ -87,18 +96,22 @@ __all__ = [
     "crucible",
     "architect",
     "accessibility",
+    "activation_cache",
     "analytical_laws",
     "blind_crucible",
     "causal_audit",
     "causal_lab",
     "circuits",
+    "colin_blind_kit",
     "compiler",
     "scale35b",
     "consolidation",
     "discover",
     "freeform_recovery",
+    "frontier_xray",
     "live_recorder",
     "observatory_metrics",
+    "phase_theory",
     "portability",
     "predictor",
     "pretrain_telemetry",
@@ -107,6 +120,7 @@ __all__ = [
     "shift_audit",
     "ssm",
     "trainer",
+    "trajectory_lab",
     "v36_multihop_bridge",
     "v37_offceiling_flips",
 ]

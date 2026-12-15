@@ -453,7 +453,120 @@ def build_parser() -> argparse.ArgumentParser:
     sp_vb.add_argument("--in-process", action="store_true", help="Run verification in-process instead of clean subprocess")
     sp_vb.set_defaults(func=cmd_verify_bundle)
 
+    sp_br = sub.add_parser("blind-run", help="v42: Run turnkey 35B blind crucible adversarial self-audit")
+    sp_br.add_argument("--out", default="data/v42_trackA_colin_blind_kit_audit.json")
+    sp_br.set_defaults(func=cmd_blind_run)
+
+    sp_doc = sub.add_parser("doctor", help="v42: Single-command workstation, GPU, NEXUS GATE & repo health audit")
+    sp_doc.set_defaults(func=cmd_doctor)
+
+    sp_xr = sub.add_parser(
+        "xray",
+        help="Zero-download HTTP byte-range cryptographic & SVD weight diff between any two HF Safetensors repos",
+    )
+    sp_xr.add_argument("--base", required=True, help="Base Hugging Face repo (e.g. deepseek-ai/DeepSeek-V4.1-Flash-1017)")
+    sp_xr.add_argument("--base-rev", default="main", help="Base git revision / commit SHA")
+    sp_xr.add_argument("--target", required=True, help="Target Hugging Face repo (e.g. deepseek-ai/DeepSeek-V4.1-Flash-1214)")
+    sp_xr.add_argument("--target-rev", default="main", help="Target git revision / commit SHA")
+    sp_xr.add_argument("--tensors", nargs="*", default=[], help="Optional exact tensor names to byte-range stream & SVD diff")
+    sp_xr.add_argument("--no-svd", action="store_true", help="Skip full SVD on streamed tensors for ultra-fast scan")
+    sp_xr.add_argument("--out", default="", help="Optional JSON receipt path to save")
+    sp_xr.set_defaults(func=cmd_xray)
+
     return p
+
+
+def cmd_blind_run(args: argparse.Namespace) -> int:
+    root = _repo_root()
+    script = root / "scripts" / "run_colin_blind_drop.py"
+    res = subprocess.run([sys.executable, str(script), "--out", args.out], cwd=str(root))
+    return int(res.returncode)
+
+
+def cmd_xray(args: argparse.Namespace) -> int:
+    from cortex_lab.crucible import canonical_sha256
+    from cortex_lab.frontier_xray import (
+        compute_tensor_delta_xray,
+        decode_safetensors_tensor,
+        diff_non_weight_files,
+        diff_repo_shards,
+        fetch_safetensors_header,
+        hf_repo_tree,
+        http_get,
+    )
+    from datetime import datetime, timezone
+
+    b_tree = hf_repo_tree(args.base, args.base_rev)
+    t_tree = hf_repo_tree(args.target, args.target_rev)
+    shard_diff = diff_repo_shards(b_tree, t_tree)
+    non_w = diff_non_weight_files(args.base, args.base_rev, args.target, args.target_rev, b_tree, t_tree)
+    tensor_results: list[dict[str, Any]] = []
+    if args.tensors:
+        idx_b = json.loads(http_get(f"https://huggingface.co/{args.base}/resolve/{args.base_rev}/model.safetensors.index.json").decode())["weight_map"]
+        idx_t = json.loads(http_get(f"https://huggingface.co/{args.target}/resolve/{args.target_rev}/model.safetensors.index.json").decode())["weight_map"]
+        hdr_cache: dict[tuple[str, str, str], tuple[int, dict[str, Any]]] = {}
+        for tname in args.tensors:
+            sb, st = idx_b[tname], idx_t[tname]
+            for repo, rev, sh in ((args.base, args.base_rev, sb), (args.target, args.target_rev, st)):
+                if (repo, rev, sh) not in hdr_cache:
+                    hdr_cache[(repo, rev, sh)] = fetch_safetensors_header(repo, rev, sh)
+            bs, bh = hdr_cache[(args.base, args.base_rev, sb)]
+            ts, th = hdr_cache[(args.target, args.target_rev, st)]
+            wb, bm = decode_safetensors_tensor(args.base, args.base_rev, sb, bs, bh, tname)
+            wt, tm = decode_safetensors_tensor(args.target, args.target_rev, st, ts, th, tname)
+            r = compute_tensor_delta_xray(wb, wt, base_meta=bm, target_meta=tm, compute_svd=not args.no_svd)
+            r["tensor"] = tname
+            tensor_results.append(r)
+    doc: dict[str, Any] = {
+        "schema_version": "cortex.cli_frontier_xray.v1",
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "base": f"{args.base}@{args.base_rev}",
+        "target": f"{args.target}@{args.target_rev}",
+        "shard_diff": shard_diff,
+        "non_weight_diff": {k: v for k, v in non_w.items() if k != "records"},
+        "tensors": tensor_results,
+    }
+    doc["sha256"] = canonical_sha256(doc)
+    if args.out:
+        out_p = Path(args.out)
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+        print(f"Saved sealed X-Ray receipt -> {out_p} (SHA={doc['sha256'][:16]}...)")
+    else:
+        print(json.dumps(doc, indent=2))
+    return 0
+
+
+def cmd_doctor(_args: argparse.Namespace) -> int:
+    import os
+    root = _repo_root()
+    pulse_log = root / "data" / "pulseflow_live.jsonl"
+    nexus_ledger = Path(os.environ.get("LOCALAPPDATA", "")) / "NexusGate" / "gate-ledger.jsonl"
+    report: dict[str, Any] = {
+        "cortex_version": __version__,
+        "python": sys.version.split()[0],
+        "repo_root": str(root),
+        "pulseflow_log_bytes": pulse_log.stat().st_size if pulse_log.exists() else 0,
+        "pulseflow_within_2mb_cap": (pulse_log.stat().st_size <= 2 * 1024 * 1024) if pulse_log.exists() else True,
+        "nexus_gate_ledger_present": nexus_ledger.exists(),
+        "step1_35b_lock_present": (root / "data" / "colin_step1_frozen_vectors.json").exists(),
+        "v39_analytical_laws_present": (root / "data" / "v39_trackA_analytical_scaling_laws.json").exists(),
+        "v40_trajectory_present": (root / "data" / "v40_trackA_gsm8k_trajectory_fork.json").exists(),
+        "v41_spectral_packing_present": (root / "data" / "v41_trackA_genesis_spectral_packing.json").exists(),
+        "v42_blind_kit_present": (root / "data" / "v42_trackA_colin_blind_kit_audit.json").exists(),
+        "v42_autodiscover_7b_present": (root / "data" / "v42_trackB_autonomous_discovery_7b.json").exists(),
+    }
+    try:
+        import torch
+        report["torch_version"] = torch.__version__
+        report["cuda_rocm_available"] = bool(torch.cuda.is_available())
+        if torch.cuda.is_available():
+            report["gpu_name"] = torch.cuda.get_device_name(0)
+    except Exception:
+        report["torch_version"] = "not_installed_in_this_env"
+        report["cuda_rocm_available"] = False
+    print(json.dumps(report, indent=2))
+    return 0
 
 
 def cmd_export_bundle(args: argparse.Namespace) -> int:

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 515" width="1360" height="515">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <linearGradient id="barBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="barViolet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <linearGradient id="barTeal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 17px 'Segoe UI', system-ui, sans-serif; fill: #0f172a; }
+      .sub { font: 500 11.5px 'Segoe UI', system-ui, sans-serif; fill: #475569; }
+      .ptitle { font: 700 13.5px 'Segoe UI', system-ui, sans-serif; fill: #0f172a; }
+      .psub { font: 500 10.5px 'Segoe UI', system-ui, sans-serif; fill: #64748b; }
+      .axis { font: 600 9.8px 'JetBrains Mono', Consolas, monospace; fill: #475569; }
+      .val { font: 700 10.2px 'JetBrains Mono', Consolas, monospace; fill: #0f172a; }
+      .tag { font: 700 10px 'JetBrains Mono', Consolas, monospace; fill: #1d4ed8; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1360" height="515" rx="14" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="26" y="34" class="title">CORTEX Official Frontier X-Ray: DeepSeek-V4.1-Flash-1017 → 1214 (475.25 GiB, Zero Full Download)</text>
+  <text x="26" y="53" class="sub">Organ-by-Organ Weight Delta &amp; Full 5,120×5,120 SVD Audit via cortex xray · All 48 Shards Diffed · Receipt 8b9811356d84c5 · Runtime 6m 26s</text>
+  <rect x="22" y="72" width="444" height="410" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="38" y="97" class="ptitle">A. Organ-by-Organ Weight Shift (Rel-L2 ΔW)</text>
+  <text x="38" y="114" class="psub">DSpark MTP leads (+18.9%); 80/80 MoE biases frozen (0.00%)</text>
+  <text x="158" y="148.0" text-anchor="end" class="axis">DSpark MTP2 Gate</text>
+  <rect x="166" y="137.0" width="213.8" height="15" rx="3" fill="url(#barViolet)"/>
+  <text x="385.8" y="148.0" class="val" fill="#0f172a">21.75%</text>
+  <text x="158" y="175.5" text-anchor="end" class="axis">DSpark MTP0 wo_b</text>
+  <rect x="166" y="164.5" width="172.5" height="15" rx="3" fill="url(#barViolet)"/>
+  <text x="344.5" y="175.5" class="val" fill="#0f172a">17.55%</text>
+  <text x="158" y="203.0" text-anchor="end" class="axis">Attn wo_b (5L mean)</text>
+  <rect x="166" y="192.0" width="115.0" height="15" rx="3" fill="url(#barBlue)"/>
+  <text x="287.0" y="203.0" class="val" fill="#0f172a">11.70%</text>
+  <text x="158" y="230.5" text-anchor="end" class="axis">Attn wq_a (8L)</text>
+  <rect x="166" y="219.5" width="109.4" height="15" rx="3" fill="url(#barBlue)"/>
+  <text x="281.4" y="230.5" class="val" fill="#0f172a">11.12%</text>
+  <text x="158" y="258.0" text-anchor="end" class="axis">mHC Dynamic fn</text>
+  <rect x="166" y="247.0" width="84.3" height="15" rx="3" fill="url(#barTeal)"/>
+  <text x="256.3" y="258.0" class="val" fill="#0f172a">8.57%</text>
+  <text x="158" y="285.5" text-anchor="end" class="axis">Vision Tower (3L)</text>
+  <rect x="166" y="274.5" width="77.3" height="15" rx="3" fill="url(#barTeal)"/>
+  <text x="249.3" y="285.5" class="val" fill="#0f172a">7.86%</text>
+  <text x="158" y="313.0" text-anchor="end" class="axis">MoE Router Gate</text>
+  <rect x="166" y="302.0" width="76.5" height="15" rx="3" fill="url(#barBlue)"/>
+  <text x="248.5" y="313.0" class="val" fill="#0f172a">7.78%</text>
+  <text x="158" y="340.5" text-anchor="end" class="axis">Engram L14 Q/K</text>
+  <rect x="166" y="329.5" width="66.8" height="15" rx="3" fill="url(#barTeal)"/>
+  <text x="238.8" y="340.5" class="val" fill="#0f172a">6.79%</text>
+  <text x="158" y="368.0" text-anchor="end" class="axis">Early Norms L0–13</text>
+  <rect x="166" y="357.0" width="43.3" height="15" rx="3" fill="#64748b"/>
+  <text x="215.3" y="368.0" class="val" fill="#0f172a">4.41%</text>
+  <text x="158" y="395.5" text-anchor="end" class="axis">Late Norms L14–39</text>
+  <rect x="166" y="384.5" width="13.7" height="15" rx="3" fill="#94a3b8"/>
+  <text x="185.7" y="395.5" class="val" fill="#0f172a">1.39%</text>
+  <text x="158" y="423.0" text-anchor="end" class="axis">Attn Sinks (40L)</text>
+  <rect x="166" y="412.0" width="5.7" height="15" rx="3" fill="#cbd5e1"/>
+  <text x="177.7" y="423.0" class="val" fill="#0f172a">0.58%</text>
+  <text x="158" y="450.5" text-anchor="end" class="axis">MoE Biases (80/80)</text>
+  <rect x="166" y="439.5" width="2.0" height="15" rx="3" fill="#10b981"/>
+  <text x="174.0" y="450.5" class="val" fill="#047857">0.00% (LOCKED)</text>
+  <rect x="482" y="72" width="434" height="410" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="498" y="97" class="ptitle">B. 40-Layer Depth Profile (L0–L39)</text>
+  <text x="498" y="114" class="psub">Early norms shift 3.16x more than late; static bases stay tight</text>
+  <line x1="530" y1="374.0" x2="896" y2="374.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="523" y="377.5" text-anchor="end" class="axis">0%</text>
+  <line x1="530" y1="307.1" x2="896" y2="307.1" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="523" y="310.6" text-anchor="end" class="axis">2%</text>
+  <line x1="530" y1="240.3" x2="896" y2="240.3" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="523" y="243.8" text-anchor="end" class="axis">4%</text>
+  <line x1="530" y1="173.4" x2="896" y2="173.4" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="523" y="176.9" text-anchor="end" class="axis">6%</text>
+  <line x1="530" y1="374" x2="896" y2="374" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="530" y="140" width="126.7" height="234" fill="#eff6ff" opacity="0.65"/>
+  <line x1="656.7" y1="140" x2="656.7" y2="374" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="593.3" y="155" text-anchor="middle" class="axis" fill="#1d4ed8">L0–13: 4.41%</text>
+  <text x="776.3" y="155" text-anchor="middle" class="axis" fill="#475569">L14–39: 1.39% (3.16x quieter)</text>
+  <polyline points="530.0,171.3 539.4,181.4 548.8,222.5 558.2,163.5 567.5,183.3 576.9,190.3 586.3,202.1 595.7,223.7 605.1,258.9 614.5,248.1 623.8,265.0 633.2,278.0 642.6,283.6 652.0,302.4 661.4,293.4 670.8,326.5 680.2,341.4 689.5,339.8 698.9,346.0 708.3,347.0 717.7,273.1 727.1,341.7 736.5,287.0 745.8,347.3 755.2,317.8 764.6,327.5 774.0,344.6 783.4,342.6 792.8,320.9 802.2,322.6 811.5,342.3 820.9,328.4 830.3,323.2 839.7,335.2 849.1,328.5 858.5,333.7 867.8,334.0 877.2,338.6 886.6,311.3 896.0,317.6" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+  <polyline points="530.0,287.9 539.4,270.0 548.8,265.8 558.2,281.7 567.5,288.0 576.9,294.1 586.3,298.4 595.7,302.1 605.1,319.3 614.5,337.3 623.8,348.7 633.2,356.0 642.6,354.0 652.0,356.1 661.4,355.6 670.8,289.8 680.2,357.4 689.5,349.9 698.9,344.5 708.3,330.4 717.7,349.5 727.1,342.6 736.5,340.6 745.8,347.0 755.2,356.1 764.6,350.0 774.0,339.3 783.4,347.5 792.8,337.3 802.2,339.8 811.5,339.9 820.9,340.5 830.3,332.4 839.7,332.2 849.1,335.5 858.5,332.1 867.8,337.7 877.2,358.3 886.6,325.1 896.0,249.6" fill="none" stroke="#0d9488" stroke-width="2.0" stroke-dasharray="5 3"/>
+  <polyline points="530.0,369.6 539.4,370.3 548.8,364.9 558.2,369.5 567.5,365.1 576.9,368.6 586.3,364.3 595.7,362.0 605.1,366.8 614.5,366.0 623.8,365.3 633.2,358.4 642.6,360.0 652.0,357.8 661.4,358.8 670.8,344.5 680.2,342.1 689.5,348.7 698.9,342.5 708.3,337.8 717.7,364.7 727.1,346.7 736.5,361.6 745.8,339.3 755.2,343.7 764.6,340.9 774.0,325.9 783.4,330.3 792.8,358.2 802.2,362.0 811.5,359.9 820.9,357.2 830.3,356.2 839.7,360.5 849.1,353.6 858.5,362.9 867.8,349.4 877.2,352.7 886.6,333.3 896.0,345.6" fill="none" stroke="#e11d48" stroke-width="1.9"/>
+  <polyline points="530.0,372.6 539.4,364.3 548.8,373.5 558.2,371.6 567.5,373.3 576.9,367.1 586.3,369.1 595.7,370.7 605.1,369.9 614.5,360.1 623.8,359.9 633.2,372.0 642.6,372.1 652.0,373.1 661.4,370.1 670.8,370.3 680.2,361.2 689.5,368.8 698.9,370.3 708.3,373.1 717.7,373.1 727.1,372.1 736.5,373.4 745.8,371.5 755.2,371.5 764.6,372.6 774.0,370.0 783.4,371.0 792.8,371.5 802.2,345.4 811.5,372.3 820.9,372.5 830.3,372.7 839.7,373.0 849.1,373.2 858.5,372.6 867.8,372.9 877.2,373.0 886.6,372.0 896.0,361.2" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="530.0" y="389" text-anchor="middle" class="axis">L0</text>
+  <text x="623.8" y="389" text-anchor="middle" class="axis">L10</text>
+  <text x="661.4" y="389" text-anchor="middle" class="axis">L14</text>
+  <text x="717.7" y="389" text-anchor="middle" class="axis">L20</text>
+  <text x="811.5" y="389" text-anchor="middle" class="axis">L30</text>
+  <text x="896.0" y="389" text-anchor="middle" class="axis">L39</text>
+  <rect x="498" y="402" width="402" height="64" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="508" y1="420" x2="526" y2="420" stroke="#1d4ed8" stroke-width="2.4"/>
+  <text x="532" y="424" class="axis">attn_norm (peak L3=6.30%)</text>
+  <line x1="704" y1="420" x2="722" y2="420" stroke="#0d9488" stroke-width="2.0" stroke-dasharray="4 3"/>
+  <text x="728" y="424" class="axis">ffn_norm</text>
+  <line x1="508" y1="444" x2="526" y2="444" stroke="#e11d48" stroke-width="2.0"/>
+  <text x="532" y="448" class="axis">attn_sink (0.58% mean)</text>
+  <line x1="704" y1="444" x2="722" y2="444" stroke="#f59e0b" stroke-width="2.0"/>
+  <text x="728" y="448" class="axis">mHC static base (&lt;1%)</text>
+  <rect x="932" y="72" width="406" height="410" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="948" y="97" class="ptitle">C. SVD Forensic Fingerprint (5,120×5,120)</text>
+  <text x="948" y="114" class="psub">Instantly separates full continual training vs surgical edits</text>
+  <rect x="948" y="130" width="374" height="128" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="960" y="151" class="ptitle" fill="#1e3a8a">Official DeepSeek 1017 → 1214 (Full-Rank)</text>
+  <text x="960" y="172" class="val" fill="#1d4ed8">ΔW PR = 2,389–2,984 / 5,120 (47%–58% rank!)</text>
+  <text x="960" y="191" class="axis">ΔW k95 = 3,566–3,700 · k50 = 939–1,090</text>
+  <text x="960" y="209" class="axis">FP8 Codes Flipped: 77.4%–79.6% (Rel-L2 11.7%)</text>
+  <text x="960" y="227" class="axis">Engram 183.1 GiB Tables: 32.2%–33.9% updated</text>
+  <text x="960" y="245" class="axis">W_1214 L39 Thin-Shell: PR drops 3,189 → 1,378</text>
+  <rect x="948" y="272" width="374" height="96" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.2"/>
+  <text x="960" y="292" class="val" fill="#9f1239">Contrast: Surgical Post-Hoc Edit (DWM α=4.0)</text>
+  <text x="960" y="312" class="axis">ΔW PR = 1.00 (FP32) / 1.19–1.24 (FP8)</text>
+  <text x="960" y="330" class="axis">ΔW k95 = 1 (FP32) / 558–901 (FP8 rounding)</text>
+  <text x="960" y="348" class="axis">22/22 untouched shards · 7/7 template bit-exact</text>
+  <rect x="948" y="382" width="374" height="84" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+  <text x="960" y="402" class="val" fill="#065f46">Official 1214 Chat Template &amp; Architecture</text>
+  <text x="960" y="421" class="axis">config.json &amp; tokenizer.json: 100% BIT-IDENTICAL</text>
+  <text x="960" y="438" class="axis">chat_template + encoding.py: tool/prompt fix</text>
+  <text x="960" y="455" class="axis" fill="#047857">Reproducible via: cortex xray (1 laptop, 6m 26s)</text>
+  <text x="26" y="503" class="axis">Independent Audit by James Jackson (@unifiedenergy11) · CORTEX Open Research Laboratory · Upstream Models: deepseek-ai/DeepSeek-V4.1-Flash-1017 &amp; -1214 (MIT)</text>
+</svg>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Frontier X-Ray: DeepSeek-V4.1-Flash-1017 &rarr; 1214 | CORTEX</title>
+  <meta name="description" content="Zero-download organ-by-organ and full 5,120x5,120 SVD forensic X-Ray of official deepseek-ai/DeepSeek-V4.1-Flash-1017 to DeepSeek-V4.1-Flash-1214 (475.25 GiB, 48 shards) via reusable cortex xray CLI: full-rank continual training (PR=2,389-2,984, k95=3,566-3,700), DSpark MTP dominance (+21.75%), 80/80 frozen noaux_tc MoE biases (0.00%), active 183.11 GiB Engram & Vision co-training, and L39 2.31x thin-shell contraction." />
+  <meta property="og:title" content="CORTEX Official Frontier X-Ray: DeepSeek-V4.1-Flash-1017 -> 1214" />
+  <meta property="og:description" content="Organ-by-organ and 5,120x5,120 SVD forensic X-Ray of the official 475.25 GiB DeepSeek-V4.1-Flash update from one laptop in 6m 26s via reusable cortex xray." />
+  <meta property="og:image" content="assets/cortex-hero.png" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">X-RAY</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="why-networks-forget.html">Paper I</a>
+        <a class="nav-link" href="what-models-know-vs-say.html">Paper II</a>
+        <a class="nav-link active" href="deepseek-v41-official-xray.html">DS-V4.1 Official</a>
+        <a class="nav-link" href="blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="btn-primary no-print" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/deepseek_v41_official_1214/cortex_deepseek_v41_official_1017_to_1214_xray.json" target="_blank" rel="noopener">Receipt &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">X-Ray Contents</div>
+      <a href="#abstract">Executive Summary</a>
+      <a href="#surface">1. 48-Shard &amp; Runtime Surface Diff</a>
+      <a href="#organs">2. Organ-by-Organ Weight Shift Map</a>
+      <a href="#svd">3. Full 5,120&times;5,120 SVD Fingerprint</a>
+      <a href="#surprises">4. Three Architectural Surprises</a>
+      <a href="#tool">5. Reusable <code>cortex xray</code> Tool</a>
+      <a href="#repro">6. Scope, Reproducibility &amp; Attribution</a>
+    </aside>
+
+    <article class="paper-doc">
+      <div class="doc-eyebrow">
+        <span>CORTEX Official Frontier X-Ray</span>
+        <span>&middot;</span>
+        <span>December 15, 2026</span>
+        <span>&middot;</span>
+        <span>Receipt <code>8b981135</code></span>
+      </div>
+
+      <h1>Official <code>DeepSeek-V4.1-Flash-1017 &rarr; 1214</code> Frontier X-Ray (475.25 GiB): Full-Rank Training, <code>DSpark</code> MTP Scaling, Frozen 80/80 MoE Biases &amp; the Reusable <code>cortex xray</code> Tool</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 8px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #1d4ed8;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Audited Official Releases: <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener">deepseek-ai/DeepSeek-V4.1-Flash-1017</a> &rarr; <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">deepseek-ai/DeepSeek-V4.1-Flash-1214</a> (by <a href="https://huggingface.co/deepseek-ai" target="_blank" rel="noopener">DeepSeek AI</a>, MIT License)</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;From a single laptop in 6 minutes and 26 seconds&mdash;without downloading a 475.25 GiB checkpoint&mdash;<code>cortex xray</code> exposes the exact internal anatomy of an official frontier release. Official <code>DeepSeek-V4.1-Flash-1214</code> is a massive, full-rank continual training update across all 48 shards (<code>&Delta;W PR = 2,389&ndash;2,984 / 5,120</code>, <code>k95 = 3,566&ndash;3,700</code>), led by <code>DSpark</code> speculative multi-token prediction (+21.75%)&mdash;while all <code>80/80</code> <code>noaux_tc</code> MoE load-balancing biases stayed 100.0% bit-identical.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Executive Summary &mdash; Official 48-Shard Frontier X-Ray (6m 26s on One Laptop, Zero Full Download)</div>
+        <p>Using our newly built, reusable <strong><code>cortex xray</code></strong> HTTP byte-range forensic SDK (<a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/frontier_xray.py" target="_blank" rel="noopener"><code>cortex_lab/frontier_xray.py</code></a>), we performed a direct weight-level, organ-by-organ, and full-SVD comparison between DeepSeek AI&rsquo;s two official open-weight <code>475.25 GiB</code> checkpoints: <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener"><code>deepseek-ai/DeepSeek-V4.1-Flash-1017</code></a> and <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener"><code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code></a> (MIT License). Five deterministic findings emerge:</p>
+        <ol>
+          <li><strong>Genuine Full-Rank Foundation Update Across All <code>48 / 48</code> Shards:</strong> Every safetensors shard changed (<code>0 / 48</code> identical). Across five full <code>5,120&times;8,192</code> attention output matrices (<code>L0, L14, L20, L30, L39</code>), <strong><code>77.45%&ndash;79.62%</code></strong> of FP8 weight codes flipped (<code>11.08%&ndash;12.56%</code> Rel-L2), with update spectrum Participation Ratio <strong><code>PR = 2,389&ndash;2,984 / 5,120</code> (<code>46.7%&ndash;58.3%</code> full rank)</strong> and <strong><code>k95 = 3,566&ndash;3,700</code></strong>. This cleanly distinguishes full-rank continual training from surgical rank-1 post-hoc edits (<code>PR = 1.00</code>, <code>k95 = 1</code> in FP32; see our <a href="blackfrost-deepseek-v41-review.html">companion Blackfrost 48-shard audit</a>).</li>
+          <li><strong><code>DSpark</code> Speculative MTP Modules Changed Most &mdash; Scaling Monotonically With Lookahead Horizon:</strong> Multi-Token Prediction gates recorded the single largest weight shift in the entire model (mean <code>+18.93%</code> Rel-L2), rising strictly with prediction step: <code>mtp.0 = 15.82% &rarr; mtp.1 = 19.24% &rarr; mtp.2 = 21.75%</code>, while <code>mtp.0.attn.wo_b</code> shifted <code>17.55%</code> (<code>87.43%</code> FP8 codes flipped, <code>PR = 3,067.7</code>).</li>
+          <li><strong>All <code>80 / 80</code> <code>noaux_tc</code> MoE Load-Balancing Biases Stayed <code>100.0%</code> Bit-Identical:</strong> Even as the <code>384&times;5,120</code> MoE router gate weights moved <code>6.52%&ndash;9.69%</code> (peak <code>L14</code>), every single <code>ffn.gate.bias</code> (<code>40/40</code>) and <code>ffn.gate.bias_vl</code> (<code>40/40</code>) across all 40 layers had <strong><code>max Rel-L2 = 0.000000</code></strong>.</li>
+          <li><strong>Active Co-Training of the <code>183.11 GiB</code> Engram Memory Tables, Deep Vision Tower, and Dynamic <code>mHC</code> Routers:</strong> 8 MiB byte-range head slices prove <strong><code>32.20%</code></strong> (<code>L1</code>) and <strong><code>33.89%</code></strong> (<code>L14</code>) of FP8 Engram memory codes updated (with <code>L14</code> Engram Q/K shifting <code>2.06&times;</code> more than <code>L1</code>: <code>6.79%</code> vs. <code>3.29%</code>). Vision tower updates doubled from input to top (<code>L0 = 4.65% &rarr; L31 = 9.64%</code>, <code>2.07&times;</code>). Dynamic 4-lane <code>mHC</code> routers moved <code>8.33%&ndash;8.57%</code> while static <code>mHC</code> bases stayed locked below <code>0.98%</code>, and early <code>L0&ndash;L13</code> attention norms moved <strong><code>3.16&times;</code></strong> more than late <code>L14&ndash;L39</code> norms (<code>4.41%</code> vs. <code>1.39%</code>).</li>
+          <li><strong>Intrinsic Final-Layer Spectral Thin-Shell Contraction in <code>W<sub>1214</sub></code>:</strong> Inspecting the native singular value spectrum of <code>DeepSeek-V4.1-Flash-1214</code> itself reveals a sharp <strong><code>2.31&times;</code></strong> effective-rank contraction at final readout layer <code>L39</code> (<code>PR</code> drops from <code>3,189.3</code> at <code>L20</code> and <code>3,084.4</code> at <code>L30</code> down to <code>1,377.7</code> at <code>L39</code>), directly mirroring the low-dimensional readout thin-shell geometry documented in <a href="why-networks-forget.html">Paper I</a> and <a href="what-models-know-vs-say.html">Paper II</a>.</li>
+        </ol>
+      </section>
+
+      <h2 id="surface">1. Complete 48-Shard &amp; Runtime Surface Diff (<code>1017 &rarr; 1214</code>)</h2>
+      <p>Before streaming a single tensor byte, <code>cortex xray</code> compares every file in the Hugging Face Git-LFS repository trees and computes exact SHA-256 digests across all <code>36</code> shared non-weight files:</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Repository Surface</th>
+              <th>Coverage</th>
+              <th>Status</th>
+              <th>Verified Byte / Diff Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight"><td><strong>Safetensors Weight Shards (<code>01&ndash;48</code>)</strong></td><td><code>48 / 48</code> shards</td><td><strong><code>48 CHANGED</code></strong></td><td><code>475.25 GiB</code> total; <code>0</code> identical shards; <code>15</code> changed with identical byte size</td></tr>
+            <tr><td>Architecture &amp; Tokenizer Core (<code>config.json</code>, <code>tokenizer.json</code>, <code>tokenizer_config.json</code>)</td><td><code>3 / 3</code> files</td><td><strong><code>100% BIT-IDENTICAL</code></strong></td><td>Exact SHA-256 match (<code>config = 8be45ce0</code>, <code>tokenizer = c90dfa01</code>)</td></tr>
+            <tr><td>Inference Architecture &amp; Kernels (<code>model.py</code>, <code>engram.py</code>, <code>kernel.py</code>, <code>vision.py</code>, <code>convert.py</code>)</td><td><code>5 / 5</code> files</td><td><strong><code>100% BIT-IDENTICAL</code></strong></td><td>Zero architectural code changes between <code>1017</code> and <code>1214</code></td></tr>
+            <tr><td>Multimodal Prompt &amp; Tool Runtime (<code>chat_template.jinja</code>, <code>encoding.py</code>, <code>generate.py</code>, <code>image_processor.py</code>)</td><td><code>4 / 4</code> files</td><td><code>UPDATED</code></td><td><code>chat_template.jinja</code> (<code>+355 B</code>: preserves structured multimodal <code>tool_result</code> blocks &amp; raises on stray image placeholders); <code>encoding.py</code> (<code>+5,896 B</code>: adds <code>_Prompt</code> special-span boundary tracker + <code>tokenize_prompt</code>); <code>generate.py</code> &amp; <code>image_processor.py</code> wired to <code>tokenize_prompt</code></td></tr>
+            <tr><td>Metadata, Docs &amp; Tests (<code>README.md</code>, <code>encoding/README.md</code>, <code>test_encoding.py</code>, <code>.gitattributes</code>, <code>index.json</code>)</td><td><code>5 / 5</code> files</td><td><code>UPDATED</code></td><td>Updated benchmark tables, test coverage (incl. <code>xhigh</code> reasoning-effort rejection), and tensor shard map</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Key Governance Takeaway:</strong> <code>config.json</code>, <code>tokenizer.json</code>, and all core model execution modules (<code>model.py</code>, <code>engram.py</code>, <code>kernel.py</code>, <code>vision.py</code>) are 100% bit-identical. All behavioral capability gains from <code>1017</code> to <code>1214</code> come from genuine full-checkpoint weight training paired with clean multimodal prompt-tokenization hardening in <code>chat_template.jinja</code> and <code>encoding/encoding.py</code>.</p>
+
+      <h2 id="organs">2. Organ-by-Organ Weight Shift Hierarchy (Figure 1 &amp; Full Table)</h2>
+      <div class="figure-box">
+        <img src="assets/deepseek_v41_official_xray.svg" alt="CORTEX Official Frontier X-Ray of DeepSeek-V4.1-Flash-1017 to 1214" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 1.</strong> Left (A): Organ-by-organ relative L2 weight shift (<code>||&Delta;W||<sub>F</sub> / ||W<sub>1017</sub>||<sub>F</sub></code>) across 12 DeepSeek-V4.1 architectural subsystems, led by <code>DSpark</code> speculative MTP (up to <code>21.75%</code>) and bottoming at <code>0.00%</code> across all <code>80/80</code> locked <code>noaux_tc</code> MoE biases. Center (B): Complete 40-layer depth profile showing <code>3.16&times;</code> heavier early-layer RMSNorm shift (<code>L0&ndash;L13: 4.41%</code>, peak <code>L3 = 6.30%</code>) vs. late layers (<code>L14&ndash;L39: 1.39%</code>), while attention sinks (<code>0.58%</code>) and static <code>mHC</code> bases (<code>&lt;0.98%</code>) stay tightly anchored. Right (C): Exact <code>5,120&times;5,120</code> SVD forensic fingerprint contrasting official full-rank training (<code>PR = 2,389&ndash;2,984</code>, <code>k95 = 3,566&ndash;3,700</code>) against surgical post-hoc editing (<code>PR = 1.00</code>, <code>k95 = 1</code> in FP32).</div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Architectural Organ</th>
+              <th>Sampled Tensors &amp; Shape</th>
+              <th>Dtype</th>
+              <th>Mean Rel-L2 &Delta;W</th>
+              <th>Peak Layer / Range</th>
+              <th>&Delta;W SVD Rank (PR / k95)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight"><td><strong>1. <code>DSpark</code> MTP Gates (<code>mtp.0..2</code>)</strong></td><td><code>3</code> gates <code>[128, 5120]</code></td><td><code>BF16</code></td><td><strong><code>18.93%</code></strong></td><td><strong><code>15.82% &rarr; 19.24% &rarr; 21.75%</code></strong> (monotonic!)</td><td><code>PR 75.7&ndash;88.2 / 128</code> (<code>k95 = 106&ndash;108</code>)</td></tr>
+            <tr class="row-highlight"><td><strong>2. <code>DSpark</code> MTP0 Attention <code>wo_b</code></strong></td><td><code>mtp.0.attn.wo_b</code> <code>[5120, 8192]</code></td><td><code>F8_E4M3</code></td><td><strong><code>17.55%</code></strong></td><td><code>87.43%</code> FP8 codes flipped</td><td><code>PR 3,067.7 / 5,120</code> (<code>k95 = 3,733</code>)</td></tr>
+            <tr><td>3. Attention Output <code>attn.wo_b</code></td><td><code>5</code> anchors (<code>L0,14,20,30,39</code>) <code>[5120, 8192]</code></td><td><code>F8_E4M3</code></td><td><code>11.70%</code></td><td><code>11.08%&ndash;12.56%</code> (peak <code>L39</code>)</td><td><code>PR 2,389&ndash;2,984 / 5,120</code> (<code>k95 = 3,566&ndash;3,700</code>)</td></tr>
+            <tr><td>4. MLA Query Compression <code>attn.wq_a</code></td><td><code>8</code> layers <code>[1280, 5120]</code></td><td><code>F8_E4M3</code></td><td><code>11.12%</code></td><td><code>10.38%&ndash;11.77%</code> (peak <code>L39</code>)</td><td><code>PR 886.5&ndash;989.2 / 1,280</code> (<code>k95 = 1,065&ndash;1,092</code>)</td></tr>
+            <tr><td>5. <code>mHC</code> Dynamic FFN Routers <code>hc_ffn_fn</code></td><td><code>8</code> layers <code>[24, 20480]</code></td><td><code>F32</code></td><td><code>8.57%</code></td><td><code>7.09%&ndash;9.83%</code> (peak <code>L14</code>)</td><td><code>PR 11.4&ndash;19.4 / 24</code> (<code>k95 = 20&ndash;22</code>)</td></tr>
+            <tr><td>6. <code>mHC</code> Dynamic Attn Routers <code>hc_attn_fn</code></td><td><code>8</code> layers <code>[24, 20480]</code></td><td><code>F32</code></td><td><code>8.33%</code></td><td><code>6.93%&ndash;9.55%</code> (peak <code>L39</code>)</td><td><code>PR 5.2&ndash;20.6 / 24</code> (<code>k95 = 9&ndash;22</code>)</td></tr>
+            <tr><td>7. Vision Tower (<code>L0, L15, L31</code>)</td><td><code>3</code> blocks <code>[1024..5632, 1024]</code></td><td><code>BF16</code></td><td><code>7.86%</code></td><td><code>L0 4.65% &rarr; L15 9.29% &rarr; L31 9.64%</code> (<code>2.07&times;</code>)</td><td><code>PR 208.9 / 814.4 / 422.7</code> (of <code>1,024</code>)</td></tr>
+            <tr><td>8. MoE Router Gate Weights</td><td><code>8</code> layers <code>[384, 5120]</code></td><td><code>BF16</code></td><td><code>7.78%</code></td><td><code>6.52%&ndash;9.69%</code> (peak <code>L14</code>)</td><td><code>PR 125.0&ndash;193.0 / 384</code> (<code>k95 = 326&ndash;340</code>)</td></tr>
+            <tr><td>9. Engram Memory Q/K &amp; <code>183.11 GiB</code> Tables</td><td><code>L1, L14</code> Q/K <code>[4, 5120]</code> + 8 MiB slices</td><td><code>BF16 / FP8</code></td><td><code>5.04%</code> (Q/K)</td><td><code>L1 = 3.29%</code> vs. <code>L14 = 6.79%</code> (<code>2.06&times;</code>)</td><td>Table codes flipped: <code>32.20%</code> (L1) / <code>33.89%</code> (L14)</td></tr>
+            <tr><td>10. Early Attention Norms (<code>L0&ndash;L13</code>)</td><td><code>14</code> layers <code>[5120]</code></td><td><code>F32</code></td><td><code>4.41%</code></td><td>Peak <code>L3 = 6.30%</code> (<code>3.16&times;</code> late norms)</td><td>1D vector</td></tr>
+            <tr><td>11. Late Attention Norms (<code>L14&ndash;L39</code>) &amp; Final Norm</td><td><code>26</code> layers + <code>norm.weight</code></td><td><code>F32 / BF16</code></td><td><code>1.39%</code></td><td><code>0.80%&ndash;3.02%</code> (final norm <code>3.04%</code>)</td><td>1D vector</td></tr>
+            <tr><td>12. Attention Sinks &amp; <code>mHC</code> Static Bases</td><td><code>40</code> layers each</td><td><code>F32</code></td><td><code>0.58%</code> / <code>0.13%</code></td><td>Max sink <code>1.44%</code>; max static base <code>0.98%</code></td><td>1D / small matrix</td></tr>
+            <tr class="row-highlight"><td><strong>13. <code>noaux_tc</code> MoE Load-Balancing Biases</strong></td><td><strong><code>80 / 80</code></strong> (<code>bias</code> + <code>bias_vl</code>, <code>L0&ndash;L39</code>)</td><td><code>F32</code></td><td><strong><code>0.00%</code></strong></td><td><strong><code>max Rel-L2 = 0.000000</code></strong></td><td><strong><code>80 / 80 BIT-IDENTICAL</code> (FROZEN)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="svd">3. Full <code>5,120&times;5,120</code> SVD Forensic Fingerprint: Continual Training vs. Surgical Edit</h2>
+      <p>Computing exact <code>float64</code> Gram eigendecompositions on all five depth-spanning <code>attn.wo_b</code> weight matrices (<code>[5120, 8192]</code>, <code>40.0 MB</code> each) plus <code>mtp.0.attn.wo_b</code> reveals two simultaneous geometric truths: (1) how <code>&Delta;W = W<sub>1214</sub> &minus; W<sub>1017</sub></code> distributes energy across singular modes, and (2) how the native checkpoint <code>W<sub>1214</sub></code> itself compresses near the final readout layer.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Matrix (<code>[5120, 8192]</code> FP8)</th>
+              <th>Rel-L2 &Delta;W</th>
+              <th>Cosine</th>
+              <th>FP8 Flipped</th>
+              <th><code>W<sub>1214</sub></code> PR (k95)</th>
+              <th><code>&Delta;W</code> PR (% of 5120)</th>
+              <th><code>&Delta;W</code> Top-1 Energy</th>
+              <th><code>&Delta;W</code> k50 / k95</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>layers.0.attn.wo_b</code></td><td><code>11.51%</code></td><td><code>0.9939</code></td><td><code>79.30%</code></td><td><code>2,214.4</code> (<code>3,102</code>)</td><td><code>2,790.6</code> (<code>54.5%</code>)</td><td><code>0.113%</code></td><td><code>1,007 / 3,566</code></td></tr>
+            <tr><td><code>layers.14.attn.wo_b</code></td><td><code>11.08%</code></td><td><code>0.9946</code></td><td><code>77.45%</code></td><td><code>3,153.1</code> (<code>3,713</code>)</td><td><code>2,941.7</code> (<code>57.5%</code>)</td><td><code>0.163%</code></td><td><code>1,085 / 3,699</code></td></tr>
+            <tr><td><code>layers.20.attn.wo_b</code></td><td><code>11.74%</code></td><td><code>0.9938</code></td><td><code>78.26%</code></td><td><code>3,189.3</code> (<code>3,717</code>)</td><td><code>2,857.6</code> (<code>55.8%</code>)</td><td><code>0.150%</code></td><td><code>1,052 / 3,667</code></td></tr>
+            <tr><td><code>layers.30.attn.wo_b</code></td><td><code>11.59%</code></td><td><code>0.9939</code></td><td><code>78.08%</code></td><td><code>3,084.4</code> (<code>3,688</code>)</td><td><code>2,984.5</code> (<code>58.3%</code>)</td><td><code>0.115%</code></td><td><code>1,090 / 3,700</code></td></tr>
+            <tr class="row-highlight"><td><strong><code>layers.39.attn.wo_b</code> (Readout)</strong></td><td><strong><code>12.56%</code></strong></td><td><code>0.9927</code></td><td><strong><code>79.62%</code></strong></td><td><strong><code>1,377.7</code> (<code>3,186</code>) &larr; <code>2.31&times;</code> thin shell!</strong></td><td><code>2,389.4</code> (<code>46.7%</code>)</td><td><code>0.248%</code></td><td><code>939 / 3,586</code></td></tr>
+            <tr><td><code>mtp.0.attn.wo_b</code> (DSpark)</td><td><code>17.55%</code></td><td><code>0.9852</code></td><td><code>87.43%</code></td><td><code>4,183.4</code> (<code>4,460</code>)</td><td><code>3,067.7</code> (<code>59.9%</code>)</td><td><code>0.081%</code></td><td><code>1,118 / 3,733</code></td></tr>
+            <tr style="background:#fff1f2;"><td><strong>Contrast: Post-Hoc DWM Edit (L14&ndash;39)</strong></td><td><code>5.27%&ndash;6.98%</code></td><td><code>&sim;0.998</code></td><td><code>40.6%&ndash;47.8%</code></td><td><code>1,378&ndash;3,189</code></td><td><strong><code>1.00</code> (FP32) / <code>1.19&ndash;1.24</code> (FP8)</strong></td><td><strong><code>87.0%&ndash;91.3%</code> (FP8) / <code>99.9%</code> (FP32)</strong></td><td><strong><code>1 / 1</code> (FP32) &middot; <code>1 / 558&ndash;901</code> (FP8)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Forensic Diagnostic Power:</strong> Look at the <strong><code>2,000&times;</code> separation</strong> in <code>&Delta;W</code> Participation Ratio between an official full-rank foundation release (<code>PR = 2,389&ndash;3,068</code>, top-1 singular mode carrying only <code>0.08%&ndash;0.25%</code> of update energy) versus a post-hoc surgical weight edit (<code>PR = 1.00</code> in FP32, <code>1.19&ndash;1.24</code> after FP8 rounding, top-1 singular mode carrying <code>87.0%&ndash;99.9%</code> of energy). Anyone evaluating model provenance under open-weight audit standards can immediately distinguish full continual training, LoRA fine-tuning, surgical alignment edits, and prompt-only wrappers from a single laptop.</p>
+
+      <h2 id="surprises">4. Three Architectural Surprises Inside Official <code>DeepSeek-V4.1-Flash-1214</code></h2>
+      <ol>
+        <li><strong>Surprise #1 &mdash; <code>80 / 80</code> <code>noaux_tc</code> MoE Load-Balancing Biases Were Completely Frozen:</strong> DeepSeek&rsquo;s auxiliary-loss-free routing adjusts per-expert biases dynamically during pretraining to keep expert utilization balanced without distorting task gradients. Yet between <code>1017</code> and <code>1214</code>, all <code>40</code> text bias vectors (<code>ffn.gate.bias</code>) and all <code>40</code> vision-language bias vectors (<code>ffn.gate.bias_vl</code>) are <strong><code>100.0%</code> bit-identical (<code>max Rel-L2 = 0.0</code>)</strong> even while the MoE gate projection matrices themselves shifted <code>6.52%&ndash;9.69%</code>. This directly confirms from the weights alone that the <code>1017 &rarr; 1214</code> stage froze load-balancing bias updates (e.g., setting bias update speed <code>&gamma; = 0</code> during late post-training / RL / annealing to prevent routing drift).</li>
+        <li><strong>Surprise #2 &mdash; Monotonic <code>DSpark</code> Horizon Scaling &amp; <code>3.16&times;</code> Early-Norm Plasticity:</strong> Not only did <code>DSpark</code> speculative Multi-Token Prediction shift more than every backbone organ, its shift grew strictly with lookahead horizon (<code>mtp.0 = 15.82% &rarr; mtp.1 = 19.24% &rarr; mtp.2 = 21.75%</code>), consistent with heavy multi-step coding, mathematical planning, and parallel tool-use optimization. Meanwhile, inside the 40-layer backbone, early attention RMSNorm scales (<code>L0&ndash;L13</code>, mean <code>4.41%</code>, peak <code>L3 = 6.30%</code>) adapted <strong><code>3.16&times;</code></strong> more than deep layers (<code>L14&ndash;L39</code>, mean <code>1.39%</code>), while the static 4-lane hyper-connection bases (<code>hc_attn_base</code>, <code>hc_ffn_base</code>) stayed locked under <code>0.98%</code>&mdash;meaning the model reweighted <em>dynamic</em> residual lane routing (<code>hc_*_fn: 8.33%&ndash;8.57%</code>) without destabilizing its static residual backbone.</li>
+        <li><strong>Surprise #3 &mdash; Both <code>183.11 GiB</code> Engram Conditional Memory and Deep Vision Were Co-Trained:</strong> Rather than treating DeepSeek&rsquo;s massive static N-gram Engram tables (<code>91.55 GiB</code> at <code>L1</code> + <code>91.56 GiB</code> at <code>L14</code>) or its Vision Tower as frozen feature extractors, DeepSeek actively updated both: 8 MiB head slices show <code>32.20%</code> (<code>L1</code>) and <code>33.89%</code> (<code>L14</code>) of FP8 Engram memory entries changed, with semantic mid-depth <code>L14</code> Engram Q/K gates shifting <code>2.06&times;</code> more than lexical <code>L1</code> (<code>6.79%</code> vs. <code>3.29%</code>). Likewise, deep vision-language alignment blocks (<code>vision.blocks.31 = 9.64%</code>, <code>blocks.15 = 9.29%</code>) shifted more than twice as much as low-level patch intake (<code>blocks.0 = 4.65%</code>).</li>
+      </ol>
+
+      <h2 id="tool">5. Reusable Open-Source Instrument: <code>cortex xray</code> CLI &amp; SDK</h2>
+      <p>We packaged this zero-download HTTP byte-range Safetensors forensics pipeline into a permanent, reusable CORTEX SDK module (<a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/frontier_xray.py" target="_blank" rel="noopener"><code>cortex_lab/frontier_xray.py</code></a>) and CLI subcommand (<code>cortex xray</code>). It runs on pure Python + NumPy (no GPU, no PyTorch, no multi-hundred-GB disk clone), supports native <code>F32</code>, <code>F16</code>, <code>BF16</code>, and <code>FP8 E4M3FN + UE8M0 [32&times;32]</code> block-scaled weights, diffs all Git-LFS shards and non-weight runtime files, computes exact <code>float64</code> Gram SVDs on selected matrices, and writes a canonically SHA-256-sealed receipt:</p>
+      <pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12px;">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+
+# 1. X-Ray ANY two Hugging Face Safetensors models (475 GB+ on a single laptop):
+python -m cortex_lab.cli xray \
+  --base deepseek-ai/DeepSeek-V4.1-Flash-1017 \
+  --target deepseek-ai/DeepSeek-V4.1-Flash-1214 \
+  --tensors layers.0.attn.wo_b.weight layers.39.attn.wo_b.weight mtp.0.attn.wo_b.weight \
+  --out my_xray_receipt.json
+
+# 2. Reproduce the exact full official DeepSeek-V4.1-Flash-1017 -&gt; 1214 organ audit (~6.5 min):
+python scripts/run_deepseek_v41_official_xray.py</pre>
+
+      <h2 id="repro">6. Scope Boundary, Independent Verification &amp; Attribution</h2>
+      <p><strong>Strict Scope Boundary:</strong> This audit performs <strong>zero live model inference</strong> and does not re-evaluate DeepSeek&rsquo;s published benchmark suites (<code>Terminal-Bench</code>, <code>OSWorld</code>, <code>Science</code>, <code>THU-ResearchMath</code>). All findings are deterministic cryptographic hashes and linear-algebraic weight measurements over the published Hugging Face repositories. The two Engram embedding table flip rates (<code>32.20%</code> and <code>33.89%</code>) are measured on <code>8 MiB</code> byte-range head slices of each <code>91.55 / 91.56 GiB</code> tensor (not full scans of all <code>183.11 GiB</code>).</p>
+      <ul>
+        <li><strong>Official Sealed JSON Receipt:</strong> <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/deepseek_v41_official_1214/cortex_deepseek_v41_official_1017_to_1214_xray.json" target="_blank" rel="noopener"><code>cortex_deepseek_v41_official_1017_to_1214_xray.json</code></a> (SHA-256: <code>8b9811356d84c5e6d79556e877fc5ed22cd6caf2cdd7be22848e45ce17e7da8b</code>)</li>
+        <li><strong>Reusable SDK &amp; CLI Source:</strong> <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/frontier_xray.py" target="_blank" rel="noopener"><code>cortex_lab/frontier_xray.py</code></a> &middot; <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/scripts/run_deepseek_v41_official_xray.py" target="_blank" rel="noopener"><code>scripts/run_deepseek_v41_official_xray.py</code></a></li>
+        <li><strong>Companion Post-Hoc Audit:</strong> <a href="blackfrost-deepseek-v41-review.html">Complete 48-Shard Audit of Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8</a></li>
+        <li><strong>Upstream Model Attribution:</strong> Both audited checkpoints (<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener"><code>DeepSeek-V4.1-Flash-1017</code></a> and <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener"><code>DeepSeek-V4.1-Flash-1214</code></a>) are created and released by <strong><a href="https://huggingface.co/deepseek-ai" target="_blank" rel="noopener">DeepSeek AI</a></strong> under the MIT License.</li>
+      </ul>
+
+      <footer class="signature-block" style="margin-top:34px;">
+        <div>
+          <div class="sig-script">James Jackson</div>
+          <div class="sig-sub">CORTEX Open Research Laboratory &middot; Official Frontier X-Ray &middot; Dec 15, 2026</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" href="blackfrost-deepseek-v41-review.html">Blackfrost 48-Shard Audit &rarr;</a>
+          <a class="btn-ghost" href="what-models-know-vs-say.html">Read Paper II</a>
+          <a class="btn-ghost" href="index.html">Open Letter</a>
+        </div>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
