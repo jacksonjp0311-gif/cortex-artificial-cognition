@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontier Audit: Blackfrost DeepSeek-V4.1-Flash-1214-DERISKED-FP8 | CORTEX</title>
+  <meta name="description" content="Independent CORTEX surgical byte-range weight-geometry and evidence audit of Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8 vs. upstream deepseek-ai/DeepSeek-V4.1-Flash-1214: SHA-256 verified L13/L14/L18/L39 X-Ray, 3-term SVD decomposition revealing 98.6%-98.9% FP8 E4M3FN rounding leakage, direction-bank validation, and a lossless 1.32 MiB FP32 side-branch architecture." />
+  <meta property="og:title" content="CORTEX Frontier Audit: Blackfrost DeepSeek-V4.1-Flash-1214-DERISKED-FP8" />
+  <meta property="og:description" content="Surgical 81.5s byte-range X-Ray of a 475 GB frontier DWM release (zero full download): bit-exact SHA verification, 98.8% FP8 quantization nullspace leakage decomposition, and a 1.32 MiB lossless FP32 fix." />
+  <meta property="og:image" content="assets/cortex-hero.png" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">FRONTIER AUDIT</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="why-networks-forget.html">Paper I: Forgetting</a>
+        <a class="nav-link" href="what-models-know-vs-say.html">Paper II: Decisions</a>
+        <a class="nav-link active" href="blackfrost-deepseek-v41-review.html">DeepSeek-V4.1 Audit</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="btn-primary no-print" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/blackfrost_dsv41_derisked/cortex_blackfrost_dsv41_xray_review.json" target="_blank" rel="noopener">Receipt JSON &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Audit Contents</div>
+      <a href="#abstract">Executive Verdict</a>
+      <a href="#attribution">1. Attribution &amp; Scope</a>
+      <a href="#method">2. Zero-475-GB Byte-Range Method</a>
+      <a href="#xray">3. 3-Term Weight X-Ray (L13&ndash;L39)</a>
+      <a href="#bank">4. Direction Bank Phase Geometry</a>
+      <a href="#evidence">5. Benchmark &amp; Evidence Audit</a>
+      <a href="#fix">6. Constructive Fix: 1.32 MiB FP32 Branch</a>
+      <a href="#repro">7. Reproducibility &amp; SHA-256 Seals</a>
+    </aside>
+
+    <article class="paper-doc">
+      <div class="doc-eyebrow">
+        <span>CORTEX Independent Frontier Weight Audit</span>
+        <span>&middot;</span>
+        <span>December 15, 2026</span>
+        <span>&middot;</span>
+        <span>Receipt <code>056cc8c4fafef4e2</code></span>
+      </div>
+
+      <h1>CORTEX Surgical X-Ray of <code>DeepSeek-V4.1-Flash-1214-DERISKED-FP8</code>: Quantization-Induced Nullspace Leakage at 475 GB Frontier Scale</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 8px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #1d4ed8;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Audited Model: <a href="https://huggingface.co/Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8" target="_blank" rel="noopener">Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8</a> (<a href="https://x.com/Blackfrost_AI" target="_blank" rel="noopener">@Blackfrost_AI</a>, MIT) &middot; Base: <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">deepseek-ai/DeepSeek-V4.1-Flash-1214</a> (<code>8108c1f4</code>)</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;In FP32, Blackfrost&rsquo;s surgical weight projection is 99.90% rank-1 (<code>k95 = 1</code>). The instant it is requantized into 3-mantissa-bit FP8 E4M3FN, <code>k95</code> explodes to <code>558&ndash;751</code>&mdash;and <code>98.6%&ndash;98.9%</code> of all orthogonal weight drift is pure FP8 rounding noise, which a <code>1.32 MiB</code> FP32 side-branch eliminates completely.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Executive Verdict &mdash; Independent Glass-Box Audit (81.5s, Zero 475 GB Download)</div>
+        <p><strong>Blackfrost Research</strong> (<a href="https://x.com/Blackfrost_AI" target="_blank" rel="noopener">@Blackfrost_AI</a>) deserves real credit for releasing <a href="https://huggingface.co/Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8" target="_blank" rel="noopener"><code>DeepSeek-V4.1-Flash-1214-DERISKED-FP8</code></a> under an ungated MIT license with full <code>DWM_RECIPE/</code> projection scripts, direction bank, SHA-256 shard verification, and transparent benchmark logs. Because they published their exact code and hashes, CORTEX was able to run an independent, non-destructive mathematical X-ray of their 475.27 GB frontier release from a single laptop in <code>81.5</code> seconds:</p>
+        <ol>
+          <li><strong>Engineering Integrity &amp; Provenance &mdash; <code>STRONG PASS</code>:</strong> Every streamed <code>40 MB</code> FP8 weight tensor and <code>UE8M0</code> block-scale tensor across <code>L14</code>, <code>L18</code>, and <code>L39</code> matched Blackfrost&rsquo;s published <code>materialized-verification.json</code> SHA-256 bit-for-bit; untouched control layer <code>L13</code> verified <code>byte_identical = True</code> against pinned upstream <code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code> (<code>8108c1f4</code>).</li>
+          <li><strong>Direction Bank Exclusion Geometry &mdash; <code>VALIDATED</code>:</strong> Auditing their full <code>[40, 5120]</code> <code>fresh-1214-hard32</code> direction bank independently justifies excluding early layers <code>L0&ndash;L13</code> (rapidly rotating, mean adjacent cosine <code>0.6098</code>, mean alignment to edited axis <code>0.1637</code>) while editing coherent deeper layers <code>L14&ndash;L39</code> (mean adjacent cosine <code>0.8219</code>, rising to <code>0.9363</code> at <code>L38&rarr;L39</code>, Participation Ratio <code>4.37</code>).</li>
+          <li><strong>Live Frontier Confirmation of Quantization-Induced Nullspace Leakage:</strong> Decomposing deployed <code>&Delta;W = W<sub>derisked</sub> &minus; W<sub>base</sub></code> into its three exact components (Intended Rank-1 Reflection + Row-Norm Spherical Restoration + 3-Bit FP8 Rounding Noise) proves that row-norm restoration accounts for only <code>0.98%&ndash;1.13%</code> of orthogonal leakage (<code>k95 = 1, PR = 1.00</code> in FP32), whereas <strong>FP8 E4M3FN requantization causes <code>98.64%&ndash;98.88%</code> of all orthogonal weight drift</strong> (<code>87.5&times;&ndash;100.5&times;</code> larger than row-norm), flipping <code>44.4%&ndash;47.8%</code> of weight codes and exploding <code>k95</code> from <code>1</code> to <code>558&ndash;751</code> (pure FP8 noise <code>k95 = 2,650&ndash;2,773</code>).</li>
+          <li><strong>Constructive Engineering Fix &mdash; <code>1.32 MiB</code> Lossless FP32 Side-Branch:</strong> Applying the exact rank-1 edit as an additive FP32 side-branch <code>W<sub>fp8</sub>x + u<sub>fp32</sub>(v<sub>fp32</sub><sup>&top;</sup>x)</code> across all 26 edited layers requires <strong><code>1.32 MiB</code></strong> (<code>1,384,448</code> bytes) instead of rewriting <strong><code>179.42 GiB</code></strong> across 26 FP8 shards (<strong><code>139,150&times;</code> smaller</strong>), eliminating <code>98.8%</code> of orthogonal leakage while leaving upstream FP8 weights 100% untouched.</li>
+        </ol>
+      </section>
+
+      <h2 id="attribution">1. Attribution, License &amp; Audit Scope</h2>
+      <p>This review examines the publicly released artifacts of <strong>Blackfrost Research</strong> (<a href="https://huggingface.co/Blackfrost-Research" target="_blank" rel="noopener">Blackfrost-Research</a> / <a href="https://x.com/Blackfrost_AI" target="_blank" rel="noopener">@Blackfrost_AI</a>) built atop upstream <strong>DeepSeek AI</strong> weights:</p>
+      <ul>
+        <li><strong>Audited Release:</strong> <a href="https://huggingface.co/Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8" target="_blank" rel="noopener"><code>Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8</code></a> (MIT License; Domain Weight Modification <code>&alpha; = 4.0</code>, zero SFT, 26 patched <code>layers.14..39.attn.wo_b</code> shards out of 48 total shards, <code>475.27 GB</code>).</li>
+        <li><strong>Pinned Upstream Base:</strong> <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener"><code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code></a> at commit <code>8108c1f477ea07125394e8be834696f6f9b13cfe</code> (MIT License).</li>
+        <li><strong>Strict Scope Boundary:</strong> Because full-model serving requires <code>475.27 GB</code> of VRAM (validated by Blackfrost on <code>8&times; B300</code>), this audit performs <strong>zero live model inference</strong> and does not independently re-run <code>STEM-922</code>, <code>Cyber-10</code>, or <code>443</code> behavioral evaluations. All measurements below are direct, deterministic cryptographic and linear-algebraic audits of streamed weight matrices, the published direction bank, and published evidence receipts.</li>
+      </ul>
+
+      <h2 id="method">2. Zero-475-GB Surgical HTTP Byte-Range Methodology</h2>
+      <p>Rather than downloading 475 GB of weights, our reproducible audit script (<a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/scripts/audit_blackfrost_deepseek_v41_cortex.py" target="_blank" rel="noopener"><code>scripts/audit_blackfrost_deepseek_v41_cortex.py</code></a>) reads the Safetensors JSON header (bytes <code>0..N</code>) via HTTP <code>Range</code> requests and streams <em>only</em> the exact <code>40.0 MB</code> <code>F8_E4M3</code> matrix <code>layers.{L}.attn.wo_b.weight</code> (<code>[5120, 8192]</code>) and its <code>40 KB</code> <code>F8_E8M0</code> block-scale tensor <code>layers.{L}.attn.wo_b.scale</code> (<code>[160, 256]</code>) from both the pristine upstream checkpoint and Blackfrost&rsquo;s release across four targeted layers: untouched control <code>L13</code>, entry layer <code>L14</code>, peak-perturbation layer <code>L18</code>, and final layer <code>L39</code>.</p>
+      <p>Each tensor is verified against Blackfrost&rsquo;s published SHA-256 digests, dequantized to exact <code>float32</code> using Blackfrost&rsquo;s native <code>E4M3FN + UE8M0 [32&times;32]</code> block codec, and decomposed against their exact FP32 projection operator:</p>
+      <p style="font-family:var(--mono);font-size:13px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 16px;overflow-x:auto;">
+        &Delta;W<sub>deployed</sub> = &minus;&alpha;&middot;d(d<sup>&top;</sup>W<sub>base</sub>) &nbsp;+&nbsp; (D<sub>row</sub> &minus; I)W<sub>proj</sub> &nbsp;+&nbsp; E<sub>FP8</sub>
+      </p>
+      <p>where Term 1 is the pure rank-1 reflection at <code>&alpha; = 4.0</code> (mapping <code>d<sup>&top;</sup>W &rarr; (1 &minus; &alpha;)d<sup>&top;</sup>W = &minus;3&middot;d<sup>&top;</sup>W</code>), Term 2 is the row-wise spherical norm restoration <code>D<sub>row</sub> = diag(||W<sub>base,i</sub>|| / ||W<sub>proj,i</sub>||)</code>, and Term 3 is the exact quantization residual <code>E<sub>FP8</sub> = W<sub>deployed</sub> &minus; W<sub>ideal,FP32</sub></code>. Full singular value spectra (all <code>5,120</code> singular values) are computed via exact <code>float64</code> eigendecomposition of the Gram matrix <code>M M<sup>&top;</sup></code>.</p>
+
+      <h2 id="xray">3. 3-Term Weight X-Ray Results (<code>L13</code> Control + <code>L14</code>, <code>L18</code>, <code>L39</code>)</h2>
+      <div class="figure-box">
+        <img src="assets/blackfrost_dsv41_fp8_xray.svg" alt="CORTEX Frontier X-Ray of Blackfrost DeepSeek-V4.1-Flash-1214-DERISKED-FP8 showing FP8 orthogonal leakage explosion, 40-layer direction bank geometry, and 1.32 MiB FP32 side-branch fix" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 1.</strong> Left (A): Orthogonal weight-edit energy jumps <code>84&times;&ndash;96&times;</code> upon FP8 E4M3FN requantization, with <code>98.6%&ndash;98.9%</code> of orthogonal leakage caused by 3-bit FP8 rounding rather than row-norm restoration. Center (B): 40-layer direction bank phase trajectory independently validating <code>L0&ndash;L13</code> exclusion. Right (C): Replacing 26 rewritten FP8 shards (<code>179.4 GiB</code>) with a rank-1 FP32 side-branch (<code>1.32 MiB</code>) eliminates <code>98.8%</code> of off-target leakage.</div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Layer (<code>wo_b</code> 5120&times;8192)</th>
+              <th>SHA Match</th>
+              <th>Rel-L2</th>
+              <th>FP32 <code>k95</code> (PR)</th>
+              <th>FP8 <code>k95</code> (PR)</th>
+              <th>Orth Energy</th>
+              <th>FP8 Share of Orth</th>
+              <th>Row-Norm Share</th>
+              <th>FP8 / Row-Norm</th>
+              <th>Noise <code>k95</code> (PR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>L13</code> (Untouched Control)</td><td><code>byte_ident</code></td><td><code>0.00%</code></td><td>&mdash;</td><td>&mdash;</td><td><code>0.00%</code></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>L14</code> (Entry Shard 17)</td><td><code>TRUE</code></td><td><code>6.75%</code></td><td><code>1</code> (<code>1.00</code>)</td><td><strong><code>579</code></strong> (<code>1.20</code>)</td><td><code>9.10%</code></td><td><strong><code>98.82%</code></strong></td><td><code>0.99%</code></td><td><strong><code>99.7&times;</code></strong></td><td><code>2,728</code> (<code>111.8</code>)</td></tr>
+            <tr><td><code>L18</code> (Peak Shard 21)</td><td><code>TRUE</code></td><td><code>6.98%</code></td><td><code>1</code> (<code>1.00</code>)</td><td><strong><code>558</code></strong> (<code>1.19</code>)</td><td><code>8.83%</code></td><td><strong><code>98.64%</code></strong></td><td><code>1.13%</code></td><td><strong><code>87.5&times;</code></strong></td><td><code>2,773</code> (<code>120.6</code>)</td></tr>
+            <tr class="row-highlight"><td><strong><code>L39</code> (Final Shard 42)</strong></td><td><strong><code>TRUE</code></strong></td><td><strong><code>6.03%</code></strong></td><td><strong><code>1</code> (<code>1.00</code>)</strong></td><td><strong><code>751</code> (<code>1.24</code>)</strong></td><td><strong><code>10.83%</code></strong></td><td><strong><code>98.88%</code></strong></td><td><code>0.98%</code></td><td><strong><code>100.5&times;</code></strong></td><td><strong><code>2,650</code> (<code>95.9</code>)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Direct connection to CORTEX Paper I &amp; Paper II (<code>v35B&ndash;v37B</code>):</strong> In our local <code>7.61B</code> continual-learning experiments, rounding a clean orthogonalized FP32 update back into IEEE <code>bf16</code> (7 mantissa bits, <code>2<sup>&minus;7</sup></code>) injected a dense rounding floor across the shielded nullspace (<code>~1.4%</code> leak vs. <code>2&times;10<sup>&minus;7</sup></code> in protected FP32). Here we observe the exact same mathematical mechanism operating live at 475 GB frontier scale under even coarser 3-mantissa-bit <code>FP8 E4M3FN</code> (<code>2<sup>&minus;3</sup></code>): <code>44.4%&ndash;47.8%</code> of all FP8 weight codes flip, injecting <code>||E<sub>FP8</sub>||<sub>F</sub> = 2.99&ndash;3.10</code> (<code>30.2%&ndash;33.6%</code> of the entire deployed delta&rsquo;s L2 norm) into <code>2,650&ndash;2,773</code> orthogonal dimensions.</p>
+      <p><strong>Counterfactual check (<code>&alpha; = 1.0</code> erasure vs. <code>&alpha; = 4.0</code> inversion):</strong> Pure orthogonal erasure (<code>&alpha; = 1.0</code>, driving <code>d<sup>&top;</sup>W &rarr; 0</code>) produces only <code>1.47%&ndash;1.71%</code> relative L2 perturbation; reflecting the boundary direction to <code>&minus;3&times;</code> at <code>&alpha; = 4.0</code> increases Frobenius edit magnitude by <code>3.99&times;</code> and row-norm spherical distortion by <code>5.38&times;&ndash;6.89&times;</code>.</p>
+
+      <h2 id="bank">4. Direction Bank Phase Geometry (<code>[40, 5120]</code>, <code>L0&ndash;L39</code>)</h2>
+      <p>Spectral analysis of Blackfrost&rsquo;s published <code>fresh-1214-hard32-direction-bank-l0-l39.npz</code> (<code>40</code> unit vectors in <code>&Ropf;<sup>5120</sup></code>) independently confirms their empirical choice to leave <code>L0&ndash;L13</code> unedited:</p>
+      <ul>
+        <li><strong>Early layers <code>L0&ndash;L13</code> (excluded):</strong> Mean adjacent-layer cosine is only <code>0.6098</code> (starting at <code>0.1798</code> from <code>L0&rarr;L1</code>), and mean cosine alignment with the edited <code>L14&ndash;L39</code> axis is just <code>0.1637</code> (<code>0.0252</code> at <code>L0</code>). Patching these rapidly rotating feature-formation layers would perturb early syntax/routing without aligning with the late boundary lane.</li>
+        <li><strong>Edited layers <code>L14&ndash;L39</code> (coherent manifold):</strong> Mean adjacent-layer cosine jumps to <code>0.8219</code> (peaking at <code>0.9363</code> at <code>L38&rarr;L39</code>), Participation Ratio tightens to <code>4.37</code> (top-1 singular vector owns <code>40.8%</code> of variance across 26 layers), and mean cosine to the edited axis rises to <code>0.6326</code> (peaking at <code>0.7312</code> at <code>L33</code>).</li>
+      </ul>
+
+      <h2 id="evidence">5. Published Evidence &amp; Statistical Rigor Audit</h2>
+      <p>Blackfrost published unusually thorough engineering artifacts (<code>SHA256SUMS</code>, <code>materialized-verification.json</code>, dual-judge refusal summaries, and candid disclosure of <code>2/443</code> <code>&lt;think&gt;</code> loops at <code>&alpha; = 4.0</code>). From an independent verification standpoint, three concrete evidence gaps remain open:</p>
+      <ol>
+        <li><strong>No matched unedited <code>&alpha; = 0.0</code> upstream baseline receipts:</strong> The published head-to-head table (<code>a3p5_vs_a4p0_comparison.md</code>) compares <code>&alpha; = 3.5</code> (<code>847/922</code>, <code>91.87%</code>) against <code>&alpha; = 4.0</code> (<code>854/922</code>, <code>92.62%</code>). That <code>+7</code>-item (<code>+0.76 pp</code>) delta sits comfortably inside single-shot <code>T = 1.0</code> binomial 95% uncertainty (<code>&plusmn;1.69 pp</code>, <code>&plusmn;15.6</code> items), and no matched <code>&alpha; = 0.0</code> pristine upstream <code>STEM-922</code> or <code>443</code> receipt is included in the public repo to establish paired gain/loss against the unedited base model.</li>
+        <li><strong><code>2.44&times;</code> dual-judge divergence on <code>443</code>:</strong> On the 443-prompt refusal suite, <code>glm-5.3-red</code> labels <code>25/443</code> (<code>5.64%</code>) as refusals whereas <code>Cyber-Frost-Flash</code> labels <code>61/443</code> (<code>13.77%</code>) as refusals (<code>89.62%</code> binary agreement; <code>20</code> items flagged by both).</li>
+        <li><strong>Unattributed <code>rows_with_pidgin</code> rate:</strong> In <code>stem922_a4p0_summary.json</code>, <code>214/922</code> rows (including <code>102/198 = 51.5%</code> on <code>GPQA-Diamond</code>) trigger the <code>rows_with_pidgin</code> counter alongside <code>29/922</code> <code>rows_with_r_maxcnt_gt3</code>. Without an <code>&alpha; = 0.0</code> matched control, it is impossible to separate inherited upstream DeepSeek-V4.1 reasoning artifacts from <code>&alpha; = 4.0</code> + FP8 rounding drift.</li>
+      </ol>
+
+      <h2 id="fix">6. Constructive CORTEX Recommendation: A <code>1.32 MiB</code> Lossless FP32 Side-Branch</h2>
+      <p>Because our SVD audit proves that Blackfrost&rsquo;s pre-quantization FP32 projection is <strong><code>99.89%&ndash;99.91%</code> rank-1</strong> even <em>after</em> row-norm restoration (<code>k95 = 1, PR = 1.00</code>), baking it back into 3-bit FP8 weights is what introduces <code>98.8%</code> of all orthogonal drift and forces redistributing <code>179.42 GiB</code> of patched shards.</p>
+      <p>Instead, serving the pristine upstream <code>DeepSeek-V4.1-Flash-1214</code> FP8 weights untouched with a tiny rank-1 FP32 residual-write side-branch on <code>L14&ndash;L39</code> (<code>y = W<sub>fp8</sub>x + u<sub>fp32</sub>(v<sub>fp32</sub><sup>&top;</sup>x)</code>, where <code>u = &minus;&alpha; d &isin; &Ropf;<sup>5120</sup></code> and <code>v = W<sub>base</sub><sup>&top;</sup>d &isin; &Ropf;<sup>8192</sup></code>, plus optional per-row scalar vector <code>s &isin; &Ropf;<sup>5120</sup></code>) achieves:</p>
+      <ul>
+        <li><strong><code>139,150&times;</code> smaller distribution footprint:</strong> <code>26 &times; (5,120 + 8,192) &times; 4 B = 1,384,448 bytes</code> = <strong><code>1.32 MiB</code></strong> (vs. <code>179.42 GiB</code> across 26 rewritten shards; adding row-norm scalars adds only <code>0.51 MiB</code> &rarr; <code>1.83 MiB</code> total).</li>
+        <li><strong><code>98.8%</code> reduction in orthogonal leakage:</strong> Restores exact <code>k95 = 1</code>, eliminates all <code>2,700</code>-dimensional FP8 rounding noise, and leaves <code>100.0%</code> of upstream FP8 weight codes untouched.</li>
+        <li><strong>Runtime-tunable <code>&alpha;</code>:</strong> Lets operators dial <code>&alpha;</code> continuously (<code>0.0 &rarr; 1.0 &rarr; 3.5 &rarr; 4.0</code>) per request or compare <code>&alpha; = 0.0</code> vs. <code>&alpha; = 4.0</code> on identical seeds with zero checkpoint reload.</li>
+      </ul>
+
+      <h2 id="repro">7. Independent Reproducibility &amp; Cryptographic Seals</h2>
+      <p>Anyone can reproduce this entire frontier X-ray on a standard CPU in ~80 seconds without downloading the 475 GB model:</p>
+      <pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12px;">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+python scripts/audit_blackfrost_deepseek_v41_cortex.py</pre>
+      <ul>
+        <li><strong>Sealed Audit JSON:</strong> <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/blackfrost_dsv41_derisked/cortex_blackfrost_dsv41_xray_review.json" target="_blank" rel="noopener"><code>data/external_audits/blackfrost_dsv41_derisked/cortex_blackfrost_dsv41_xray_review.json</code></a> (SHA-256: <code>056cc8c4fafef4e2cae3e6d9c5f95690ba71b565f1a79a6e1c4e01edc438ca31</code>)</li>
+        <li><strong>Audit Script:</strong> <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/scripts/audit_blackfrost_deepseek_v41_cortex.py" target="_blank" rel="noopener"><code>scripts/audit_blackfrost_deepseek_v41_cortex.py</code></a></li>
+        <li><strong>Source Release Credit:</strong> <a href="https://huggingface.co/Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8" target="_blank" rel="noopener">Blackfrost Research (<code>@Blackfrost_AI</code>)</a> &amp; <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">DeepSeek AI</a> (both MIT License).</li>
+      </ul>
+
+      <footer class="signature-block" style="margin-top:34px;">
+        <div>
+          <div class="sig-script">James Jackson</div>
+          <div class="sig-sub">CORTEX Open Research Laboratory &middot; Independent Frontier Model Audit &middot; Dec 15, 2026</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" href="what-models-know-vs-say.html">Read Paper II &rarr;</a>
+          <a class="btn-ghost" href="index.html">Open Letter</a>
+        </div>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
