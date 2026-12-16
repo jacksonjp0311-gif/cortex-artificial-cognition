@@ -39,8 +39,8 @@
   "checkpoints/untied_qk_ablation-seed103.pt": "9cf8b132bc1684e6b9278ece52dd1228f6e01eeeb49c56c9deae809093033b63",
   "checkpoints/untied_qk_ablation-seed104.pt": "957986b58db3e403b756d19156b0f107dd8e22a8037c2923e89c7b214631b678",
   "checkpoints/untied_qk_ablation-seed105.pt": "88c8b3426988232ef4e25fd108c3cb5e8e4613b0cf9eefc065fa8de5c980b3a4",
-  "failure_witnesses.json": "89b0c1b053b61d72c85882b7ae622a2cf6599b92d9f12d5aab3e6c10464364db",
-  "protocol_freeze.json": "805bf35daf1cfaceaaf97414a8cc79a4498c40a9478a028b83663e30405823c7",
+  "failure_witnesses.json": "6aeb2d552f25cfeb10e402c99f9a195878bbc0b7da8d764576a076bdb9f57fce",
+  "protocol_freeze.json": "8bb6b7acbe832acd397d8ce7f82e9fb7964d281a516bdef2c9c845a7a8ce22f2",
   "raw_group_hits.json": "213ab5cad60f1ed07664bd13506125d5720fd359774d8f844456b3864339bd20",
-  "results.json": "cfad5fd92f9980801f1a1af6feaae8110c62a18e6f030e5cf6543374e28abb08"
+  "results.json": "717ee731696fcd13166b108843919ac0160b68655c0106db1fde5c8fa08c7f72"
 }

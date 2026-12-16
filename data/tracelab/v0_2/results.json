@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.tracelab.v0_2.results.v1",
   "timestamp_utc": "2026-12-16T00:41:33.949708+00:00",
-  "protocol_freeze_sha256": "805bf35daf1cfaceaaf97414a8cc79a4498c40a9478a028b83663e30405823c7",
+  "protocol_freeze_sha256": "8bb6b7acbe832acd397d8ce7f82e9fb7964d281a516bdef2c9c845a7a8ce22f2",
   "device": "cpu",
   "threads": 1,
   "peak_python_ram_mib": 209.03,
