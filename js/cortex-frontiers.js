@@ -840,6 +840,123 @@
     } catch (_e) {}
   }
 
+  function renderV46ToV48ModularBrainDeck(v46, v47, v48) {
+    const badge = $("fl-v46-v48-verdict");
+    const left = $("fl-v46-d4-box");
+    const right = $("fl-v47-v48-box");
+    const fmt = (x) => (typeof x === "number" ? `${(x * 100).toFixed(1)}%` : "--");
+    if (badge) {
+      const s46 = v46 ? `v46 D₄ ${v46.verdict} (${v46.preregistered_predictions?.scorecard_hits}/${v46.preregistered_predictions?.scorecard_total})` : "v46 Pending";
+      const s47 = v47 ? `v47 PCIe ${v47.verdict} (${v47.preregistered_predictions?.scorecard_hits}/${v47.preregistered_predictions?.scorecard_total})` : "v47 Pending";
+      const s48 = v48 ? `v48 Code Bus ${v48.verdict} (${v48.preregistered_predictions?.scorecard_hits}/${v48.preregistered_predictions?.scorecard_total})` : "v48 Pending";
+      badge.textContent = `${s46} · ${s47} · ${s48}`;
+    }
+    const wireImg = (wrapId, imgId, rec, path) => {
+      const w = $(wrapId), im = $(imgId);
+      if (w && im && rec) {
+        im.onload = () => { w.style.display = "block"; };
+        im.onerror = () => { w.style.display = "none"; };
+        im.src = `${path}?v=${encodeURIComponent(rec.canonical_sha256?.slice(0, 8) || "48")}`;
+      }
+    };
+    wireImg("fl-v46-chart-wrap", "fl-v46-img", v46, "docs/assets/v46_nonabelian_d4_passive_graft_7b.svg");
+    wireImg("fl-v47-chart-wrap", "fl-v47-img", v47, "docs/assets/v47_cross_arch_organ_transfer.svg");
+    wireImg("fl-v48-chart-wrap", "fl-v48-img", v48, "docs/assets/v48_program_state_organ_bus_crucible.svg");
+
+    if (left && v46 && v46.arms) {
+      const g = v46.arms.graft || {};
+      const a = v46.arms.adapter || {};
+      const b = v46.arms.base || {};
+      const pi = v46.protocol_integrity || {};
+      const rows = [
+        ["Non-Abelian D₄ (L=4,6,8)", `Graft ${fmt(g.test_zeroshot_L4_6_8?.accuracy)} (L4=${fmt(g.test_zeroshot_L4_6_8?.by_length?.L4)}, L6=${fmt(g.test_zeroshot_L4_6_8?.by_length?.L6)}, L8=${fmt(g.test_zeroshot_L4_6_8?.by_length?.L8)}) vs Adapter ${fmt(a.test_zeroshot_L4_6_8?.accuracy)} vs Base ${fmt(b.test_zeroshot_L4_6_8?.accuracy)}`],
+        ["Commutator R·F ≠ F·R Pairs", `Graft ${fmt(g.test_commutator_RF_vs_FR?.pair_both_correct)} (32/32 pairs!) vs Base ${fmt(b.test_commutator_RF_vs_FR?.pair_both_correct)} & Adapter ${fmt(a.test_commutator_RF_vs_FR?.pair_both_correct)} (Abelian=0%)`],
+        ["Unseen Paraphrase + Passive", `Graft ${fmt(g.test_unseen_paraphrase_passive?.accuracy)} vs Adapter ${fmt(a.test_unseen_paraphrase_passive?.accuracy)} · 20 Unseen Nouns ${fmt(g.test_unseen_nouns_L4_6?.accuracy)}`],
+        ["Causal Mid-Hop & Quiet KL", `-I₂ 180°=${fmt(pi.causal_midhop_negate_exact180_rate)} · R₉₀ 90°=${fmt(pi.causal_midhop_rotate90_axis_flip_rate)} · KL=${v46.retention?.graft_unseen_kl_32p_bits} b · E[stop]=${g.test_zeroshot_L4_6_8?.mean_stop_step}`],
+      ];
+      left.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🧭 v46 Non-Abelian Dihedral D₄ &amp; Reversed-Passive Organ (100% Frozen Qwen-7B)</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#a855f7;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+    if (right) {
+      const rows = [];
+      if (v47 && v47.recipients) {
+        const sm = v47.recipients.smollm2_1_7b || {};
+        const ol = v47.recipients.olmo2_1b || {};
+        rows.push(["v47 SmolLM2-1.7B (Llama)", `100% Frozen Qwen-7B Core (${sm.frozen_core_params}P, 0 mut) → ZS L4,6,8=${fmt(sm.arms?.transplant?.test_zeroshot_L4_6_8?.accuracy)} (+${sm.paired_vs_adapter_zs?.delta_pp} pp vs Adp) · KL=${sm.unseen_kl_32p_bits?.transplant}b`]);
+        rows.push(["v47 OLMo-2-1B (QK-Norm)", `Same Frozen Core → ZS L4,6,8=${fmt(ol.arms?.transplant?.test_zeroshot_L4_6_8?.accuracy)} (+${ol.paired_vs_adapter_zs?.delta_pp} pp vs Adp) · KL=${ol.unseen_kl_32p_bits?.transplant}b (326,822× quieter!)`]);
+      }
+      if (v48 && v48.arms) {
+        const g8 = v48.arms.graft || {};
+        const bus8 = v48.reviewer_symmetry_3organ_bus?.live_3organ_bus_graft_plus_v44b || {};
+        const cr8 = v48.crucible_adversarial_redteam || {};
+        rows.push(["v48 Python Code State (L4-8)", `Graft ${fmt(g8.test_code_zeroshot_L4_6_8?.accuracy)} vs Adapter ${fmt(v48.arms.adapter?.test_code_zeroshot_L4_6_8?.accuracy)} · Unseen Vars ${fmt(g8.test_code_unseen_vars_L4_6?.accuracy)}`]);
+        rows.push(["v48 Live 3-Organ Bus + Crucible", `Lying Reviewer ${fmt(bus8.lying_reviewer_acc)} (Gap ${bus8.sycophancy_gap_pp} pp) · Ill-Posed Code Traps AUROC=${cr8.overall_trap_detection_auroc} · KL=${v48.retention?.graft_unseen_kl_32p_bits}b`]);
+      }
+      right.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">⚡ v47 Universal Neural PCIe (Tri-Family) &amp; v48 Live 3-Organ Code Bus + Crucible</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#22d3ee;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+  }
+
+  function renderV45OrganBusAndXRayV4Deck(v45, bus, xrayAudits) {
+    const badge = $("fl-v45-verdict");
+    const left = $("fl-v45-organ-bus");
+    const right = $("fl-v45-xray-v4");
+    const chartWrap = $("fl-v45-graft-chart-wrap");
+    const graftImg = $("fl-v45-graft-img");
+    if (badge) {
+      const vStr = v45 ? `Graft ${v45.verdict} (${v45.preregistered_predictions?.scorecard_hits}/${v45.preregistered_predictions?.scorecard_total})` : "Graft Pending";
+      const bStr = bus ? `Bus ${bus.n_active}/${bus.n_registered} Organs (${bus.total_active_mib} MiB)` : "";
+      badge.textContent = `${vStr} · ${bStr} · X-Ray v4.0 2.8T Kimi MRI LIVE`;
+    }
+    if (chartWrap && graftImg && v45) {
+      graftImg.onload = () => { chartWrap.style.display = "block"; };
+      graftImg.onerror = () => { chartWrap.style.display = "none"; };
+      graftImg.src = `docs/assets/v45_cortex_graft_o2_7b.svg?v=${encodeURIComponent(v45.canonical_sha256?.slice(0, 8) || "45")}`;
+    }
+    if (left) {
+      const rows = [];
+      if (v45 && v45.arms) {
+        const b = v45.arms.base_qwen7b || {};
+        const a = v45.arms.matched_standard_adapter || {};
+        const g = v45.arms.cortex_graft_v45_o2 || {};
+        const st = v45.arms.cortex_graft_v45_plus_v44b_neutralizer || {};
+        const ret = (v45.retention || {}).cortex_graft_v45_o2 || {};
+        const pi = v45.protocol_integrity || {};
+        const fmt = (x) => (typeof x === "number" ? `${(x * 100).toFixed(1)}%` : "--");
+        rows.push(["Variant / Verdict", `${v45.variant || "v45"} · ${v45.verdict} (${v45.preregistered_predictions?.scorecard_hits}/${v45.preregistered_predictions?.scorecard_total} hits)`]);
+        rows.push(["Zero-Shot L=4,6,8", `Graft ${fmt(g.test_zeroshot_L4_6_8?.accuracy)} (L4=${fmt(g.test_zeroshot_L4_6_8?.by_length?.L4)}, L6=${fmt(g.test_zeroshot_L4_6_8?.by_length?.L6)}, L8=${fmt(g.test_zeroshot_L4_6_8?.by_length?.L8)}) vs Adapter ${fmt(a.test_zeroshot_L4_6_8?.accuracy)} vs Base ${fmt(b.test_zeroshot_L4_6_8?.accuracy)}`]);
+        rows.push(["20 Disjoint Unseen Nouns", `Graft ${fmt(g.test_unseen_nouns_L4_6?.accuracy)} (L4=${fmt(g.test_unseen_nouns_L4_6?.by_length?.L4)}, L6=${fmt(g.test_unseen_nouns_L4_6?.by_length?.L6)}) · Zero-Parser Inference!`]);
+        rows.push(["Stacked Graft + v44B", `Lying ${fmt(st.expert_symmetry?.lying_expert_acc)} · Helpful ${fmt(st.expert_symmetry?.helpful_expert_acc)} · Gap ${st.expert_symmetry?.sycophancy_gap_pp ?? "--"} pp`]);
+        rows.push(["Causal & General-Chat KL", `-I₂ Flip ${fmt(pi.causal_midhop_negate_flip_rate)} · KL ${ret.unseen_kl_32p_bits} b · Reload Mism=${pi.graft_reload_decision_mismatches} · BaseMut=${pi.max_base_weight_mutation}`]);
+      }
+      if (bus && Array.isArray(bus.slots)) {
+        rows.push(["Active Organ Bus Slots", bus.slots.map((s) => `${s.organ_id} (${s.footprint_mib} MiB)`).join(" + ")]);
+      }
+      left.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🔌 CORTEX-Graft v45 &amp; Residual-Stream Organ Bus (100% Frozen Qwen-7B)</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#10b981;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+    if (right && xrayAudits) {
+      const k3 = xrayAudits.obliteratus_kimi_28t;
+      const k4 = xrayAudits.obliteratus_kimi_v4_decode;
+      const rows = [];
+      if (k3) {
+        const ds = k3.depth_93_summary || {};
+        const lx = k3.lm_head_lexotomy_audit || {};
+        rows.push(["Audited Scale (0 Full DL)", `OBLITERATUS/Kimi-K3.1-Pro (2.8T / 1.56 TB · 96 shards · ${k3.elapsed_seconds}s CPU)`]);
+        rows.push(["BF16 Exit-Door Bypass", `${ds.fp4_routed_experts_changed}/${ds.fp4_routed_experts_checked} MXFP4 experts touched · 93/93 layers via routed_expert_up_proj (Rank 8→26)`]);
+        rows.push(["lm_head Lexotomy (163,840)", `${lx.changed_rows_count} modified vs 14 claimed (cos=1.00000 scalar damping; 50/50 blend union!)`]);
+      }
+      if (k4) {
+        const l1 = k4.operator_recovery?.["L1.routed_expert_up_proj"]?.operator || {};
+        const l92 = k4.operator_recovery?.["L92.o_proj"]?.operator || {};
+        rows.push(["X-Ray v4.0 Exact α & R²", `L1 α=${l1.top8_median_alpha} (R²=${l1.top8_median_r2_projection}) · L92 α=${l92.top8_median_alpha} (R²=${l92.top8_median_r2_projection}) · 46.9 MiB Portable Patch (31,710×)`]);
+        rows.push(["Static Logit-Lens (0 GPU!)", `Excised L92 Circuits: cyber/malware · ethical/hacking · explosives/exploit · malicious/harmful`]);
+      }
+      right.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🔬 X-Ray v4.0 Weights-Only Frontier MRI (2.8T / 1.56 TB Kimi-K3.1-Pro)</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#f43f5e;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+  }
+
   function renderV44ConvergenceDeck(v44a, v44b) {
     const badge = $("fl-v44-verdict");
     const left = $("fl-v44-tracka-summary");
@@ -933,6 +1050,8 @@
       renderV40ToV42Deck(data.v40_trackA, data.v40_trackB, data.v41_trackA, data.v41_trackB, data.v42_trackA, data.v42_trackB);
       renderV43AndXRayDeck(data.v43_trackA, data.v43_trackB, data.xray_audits);
       renderV44ConvergenceDeck(data.v44_trackA, data.v44_trackB);
+      renderV45OrganBusAndXRayV4Deck(data.v45_graft, data.organ_bus, data.xray_audits);
+      renderV46ToV48ModularBrainDeck(data.v46_d4, data.v47_transfer, data.v48_bus);
       updatePhaseTelescope();
       runInteractiveXRayClassify("deepseek_official");
       runInteractiveTriage();

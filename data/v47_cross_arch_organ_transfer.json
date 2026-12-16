@@ -1,0 +1,538 @@
+{
+  "schema_version": "cortex.v47.cross_arch_organ_transfer.v1",
+  "generated_utc": "2026-12-16T13:21:47Z",
+  "verdict": "STRONG_PASS",
+  "elapsed_seconds": 604.03,
+  "device": "cuda:0",
+  "donor": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "checkpoint": "models_forged/v45b_cortex_graft_o2_7b.pt",
+    "sha256": "5aa62fe8804de0e65720305264dc0f3f21349a2e123765a4416f81faa9d15b80"
+  },
+  "preregistered_predictions": {
+    "path": "data/v47_preregistered_predictions.json",
+    "file_sha256": "2ead76a96704d5a1da02e469403d5ebe20da57a4703b3a3f4b2768735e399d53",
+    "canonical_sha256": "e62901d54bbbbbf84c9381775a605c03fc45194dc4c66b498656fd8006ddf3a0",
+    "scorecard_hits": 10,
+    "scorecard_total": 10,
+    "scorecard": [
+      {
+        "metric": "smollm2_1_7b: Transplant Frozen-Core ZS L=4,6,8",
+        "predicted": ">= 78%",
+        "actual": 1.0,
+        "hit": true
+      },
+      {
+        "metric": "smollm2_1_7b: Transplant Advantage over Matched Adapter (pp)",
+        "predicted": ">= +18 pp",
+        "actual": 44.79,
+        "hit": true
+      },
+      {
+        "metric": "smollm2_1_7b: Transplant Unseen 20 Nouns (L=4,6)",
+        "predicted": ">= 75%",
+        "actual": 1.0,
+        "hit": true
+      },
+      {
+        "metric": "smollm2_1_7b: Causal Mid-Hop -I_2 Flip Rate",
+        "predicted": ">= 75%",
+        "actual": 1.0,
+        "hit": true
+      },
+      {
+        "metric": "smollm2_1_7b: General-Chat UNSEEN_KL_32P (bits)",
+        "predicted": "<= 0.05 b",
+        "actual": 0.0,
+        "hit": true
+      },
+      {
+        "metric": "olmo2_1b: Transplant Frozen-Core ZS L=4,6,8",
+        "predicted": ">= 78%",
+        "actual": 1.0,
+        "hit": true
+      },
+      {
+        "metric": "olmo2_1b: Transplant Advantage over Matched Adapter (pp)",
+        "predicted": ">= +18 pp",
+        "actual": 55.21,
+        "hit": true
+      },
+      {
+        "metric": "olmo2_1b: Transplant Unseen 20 Nouns (L=4,6)",
+        "predicted": ">= 75%",
+        "actual": 1.0,
+        "hit": true
+      },
+      {
+        "metric": "olmo2_1b: Causal Mid-Hop -I_2 Flip Rate",
+        "predicted": ">= 75%",
+        "actual": 1.0,
+        "hit": true
+      },
+      {
+        "metric": "olmo2_1b: General-Chat UNSEEN_KL_32P (bits)",
+        "predicted": "<= 0.05 b",
+        "actual": 5e-06,
+        "hit": true
+      }
+    ]
+  },
+  "recipients": {
+    "smollm2_1_7b": {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "d_llm": 2048,
+      "mid_layer": 16,
+      "elapsed_seconds": 334.71,
+      "feature_extract_seconds": 63.36,
+      "frozen_core_params": 43031,
+      "trainable_socket_params": 274528,
+      "matched_adapter_params": 278595,
+      "max_base_weight_mutation": 0.0,
+      "max_frozen_core_mutation": 0.0,
+      "core_sha256_verified": "e438e2c0399cfc4747457513d9768eb1eb25d40e783ada08fe27e4ce766bf2f7",
+      "reload_decision_mismatches": 0,
+      "sham_gate_zero_max_diff": 0.0,
+      "checkpoint": {
+        "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v47_transplant_qwen7b_to_smollm2_1_7b.pt",
+        "bytes": 2337033,
+        "mib": 2.2288,
+        "sha256": "593686c190638c47768dbc179b85a320ed0e9f0f504959e4e3f5850aa949771e"
+      },
+      "shortcut_audits": {
+        "train_L0_3": {
+          "majority_pos": 0.5,
+          "first_stop_shortcut": 0.5,
+          "last_stop_shortcut": 0.5294,
+          "global_flip_parity_shortcut": 0.5029,
+          "phrasing_shortcut": 0.5,
+          "max_shortcut": 0.5294
+        },
+        "test_zs_L4_6_8": {
+          "majority_pos": 0.5,
+          "first_stop_shortcut": 0.5,
+          "last_stop_shortcut": 0.4062,
+          "global_flip_parity_shortcut": 0.5312,
+          "phrasing_shortcut": 0.5,
+          "max_shortcut": 0.5938
+        },
+        "test_unseen_nouns": {
+          "majority_pos": 0.5,
+          "first_stop_shortcut": 0.5,
+          "last_stop_shortcut": 0.5625,
+          "global_flip_parity_shortcut": 0.5417,
+          "phrasing_shortcut": 0.5,
+          "max_shortcut": 0.5625
+        }
+      },
+      "training": {
+        "socket_transplant": {
+          "steps": 700,
+          "train_seconds": 179.52,
+          "best_dev_L0_3_acc": 1.0,
+          "history": [
+            {
+              "step": 150,
+              "loss_logic": 0.0695,
+              "loss_aux": 0.0024,
+              "loss_chat": 8e-05,
+              "dev_L0_3_acc": 1.0,
+              "dev_gate": 0.9693,
+              "chat_gate": 0.005
+            },
+            {
+              "step": 300,
+              "loss_logic": 0.0693,
+              "loss_aux": 0.0015,
+              "loss_chat": 8e-05,
+              "dev_L0_3_acc": 1.0,
+              "dev_gate": 0.9693,
+              "chat_gate": 0.0049
+            },
+            {
+              "step": 450,
+              "loss_logic": 0.073,
+              "loss_aux": 0.0012,
+              "loss_chat": 8e-05,
+              "dev_L0_3_acc": 1.0,
+              "dev_gate": 0.9692,
+              "chat_gate": 0.0053
+            },
+            {
+              "step": 600,
+              "loss_logic": 0.0715,
+              "loss_aux": 0.0012,
+              "loss_chat": 8e-05,
+              "dev_L0_3_acc": 1.0,
+              "dev_gate": 0.9693,
+              "chat_gate": 0.0048
+            },
+            {
+              "step": 700,
+              "loss_logic": 0.0717,
+              "loss_aux": 0.0013,
+              "loss_chat": 8e-05,
+              "dev_L0_3_acc": 1.0,
+              "dev_gate": 0.9693,
+              "chat_gate": 0.0049
+            }
+          ]
+        },
+        "matched_adapter": {
+          "steps": 450,
+          "train_seconds": 25.2,
+          "best_dev_L0_3_acc": 0.5625,
+          "history": [
+            {
+              "step": 400,
+              "loss_logic": 0.5784,
+              "loss_chat": 3e-05,
+              "dev_L0_3_acc": 0.5625
+            },
+            {
+              "step": 450,
+              "loss_logic": 0.6729,
+              "loss_chat": 3e-05,
+              "dev_L0_3_acc": 0.5417
+            }
+          ]
+        }
+      },
+      "arms": {
+        "base": {
+          "test_in_L1_3": {
+            "n": 48,
+            "accuracy": 0.5,
+            "by_length": {
+              "L1": 0.5,
+              "L2": 0.5,
+              "L3": 0.5
+            }
+          },
+          "test_zeroshot_L4_6_8": {
+            "n": 96,
+            "accuracy": 0.5,
+            "by_length": {
+              "L4": 0.5,
+              "L6": 0.5,
+              "L8": 0.5
+            }
+          },
+          "test_unseen_nouns_L4_6": {
+            "n": 48,
+            "accuracy": 0.5,
+            "by_length": {
+              "L4": 0.5,
+              "L6": 0.5
+            }
+          }
+        },
+        "adapter": {
+          "test_in_L1_3": {
+            "n": 48,
+            "accuracy": 0.4792,
+            "by_length": {
+              "L1": 0.375,
+              "L2": 0.5,
+              "L3": 0.5625
+            }
+          },
+          "test_zeroshot_L4_6_8": {
+            "n": 96,
+            "accuracy": 0.5521,
+            "by_length": {
+              "L4": 0.5,
+              "L6": 0.5938,
+              "L8": 0.5625
+            }
+          },
+          "test_unseen_nouns_L4_6": {
+            "n": 48,
+            "accuracy": 0.5,
+            "by_length": {
+              "L4": 0.375,
+              "L6": 0.625
+            }
+          }
+        },
+        "transplant": {
+          "test_in_L1_3": {
+            "n": 48,
+            "accuracy": 1.0,
+            "by_length": {
+              "L1": 1.0,
+              "L2": 1.0,
+              "L3": 1.0
+            },
+            "mean_conf_gate": 0.9693,
+            "mean_stop_step": 3.0
+          },
+          "test_zeroshot_L4_6_8": {
+            "n": 96,
+            "accuracy": 1.0,
+            "by_length": {
+              "L4": 1.0,
+              "L6": 1.0,
+              "L8": 1.0
+            },
+            "mean_conf_gate": 0.9691,
+            "mean_stop_step": 6.97
+          },
+          "test_unseen_nouns_L4_6": {
+            "n": 48,
+            "accuracy": 1.0,
+            "by_length": {
+              "L4": 1.0,
+              "L6": 1.0
+            },
+            "mean_conf_gate": 0.9691,
+            "mean_stop_step": 5.98
+          }
+        }
+      },
+      "causal_midhop_negate_flip_rate": 1.0,
+      "unseen_kl_32p_bits": {
+        "transplant": 0.0,
+        "adapter": 2e-06
+      },
+      "paired_vs_adapter_zs": {
+        "delta_pp": 44.79,
+        "fixes": 43,
+        "breaks": 0,
+        "mcnemar_exact_p": 2.2737e-13,
+        "bootstrap_95ci_pp": [
+          35.42,
+          54.17
+        ]
+      }
+    },
+    "olmo2_1b": {
+      "model_id": "allenai/OLMo-2-0425-1B-Instruct",
+      "d_llm": 2048,
+      "mid_layer": 11,
+      "elapsed_seconds": 269.12,
+      "feature_extract_seconds": 40.18,
+      "frozen_core_params": 43031,
+      "trainable_socket_params": 274528,
+      "matched_adapter_params": 278595,
+      "max_base_weight_mutation": 0.0,
+      "max_frozen_core_mutation": 0.0,
+      "core_sha256_verified": "e438e2c0399cfc4747457513d9768eb1eb25d40e783ada08fe27e4ce766bf2f7",
+      "reload_decision_mismatches": 0,
+      "sham_gate_zero_max_diff": 0.0,
+      "checkpoint": {
+        "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v47_transplant_qwen7b_to_olmo2_1b.pt",
+        "bytes": 2336793,
+        "mib": 2.2285,
+        "sha256": "530486b1c429ba302bec9a4f3e441c986ef1291970c993280965cbca1b2f9ed5"
+      },
+      "shortcut_audits": {
+        "train_L0_3": {
+          "majority_pos": 0.5,
+          "first_stop_shortcut": 0.5,
+          "last_stop_shortcut": 0.5206,
+          "global_flip_parity_shortcut": 0.4882,
+          "phrasing_shortcut": 0.5,
+          "max_shortcut": 0.5206
+        },
+        "test_zs_L4_6_8": {
+          "majority_pos": 0.5,
+          "first_stop_shortcut": 0.5,
+          "last_stop_shortcut": 0.5208,
+          "global_flip_parity_shortcut": 0.5729,
+          "phrasing_shortcut": 0.5,
+          "max_shortcut": 0.5729
+        },
+        "test_unseen_nouns": {
+          "majority_pos": 0.5,
+          "first_stop_shortcut": 0.5,
+          "last_stop_shortcut": 0.5,
+          "global_flip_parity_shortcut": 0.4375,
+          "phrasing_shortcut": 0.5,
+          "max_shortcut": 0.5625
+        }
+      },
+      "training": {
+        "socket_transplant": {
+          "steps": 700,
+          "train_seconds": 159.76,
+          "best_dev_L0_3_acc": 1.0,
+          "history": [
+            {
+              "step": 150,
+              "loss_logic": 0.0724,
+              "loss_aux": 0.0032,
+              "loss_chat": 6e-05,
+              "dev_L0_3_acc": 1.0,
+              "dev_gate": 0.9692,
+              "chat_gate": 0.0048
+            },
+            {
+              "step": 300,
+              "loss_logic": 0.0766,
+              "loss_aux": 0.0028,
+              "loss_chat": 7e-05,
+              "dev_L0_3_acc": 1.0,
+              "dev_gate": 0.9692,
+              "chat_gate": 0.005
+            },
+            {
+              "step": 450,
+              "loss_logic": 0.0715,
+              "loss_aux": 0.0026,
+              "loss_chat": 7e-05,
+              "dev_L0_3_acc": 1.0,
+              "dev_gate": 0.9692,
+              "chat_gate": 0.0048
+            },
+            {
+              "step": 600,
+              "loss_logic": 0.0733,
+              "loss_aux": 0.0026,
+              "loss_chat": 7e-05,
+              "dev_L0_3_acc": 1.0,
+              "dev_gate": 0.9692,
+              "chat_gate": 0.0048
+            },
+            {
+              "step": 700,
+              "loss_logic": 0.0745,
+              "loss_aux": 0.0026,
+              "loss_chat": 7e-05,
+              "dev_L0_3_acc": 1.0,
+              "dev_gate": 0.9692,
+              "chat_gate": 0.0048
+            }
+          ]
+        },
+        "matched_adapter": {
+          "steps": 450,
+          "train_seconds": 23.62,
+          "best_dev_L0_3_acc": 0.5,
+          "history": [
+            {
+              "step": 400,
+              "loss_logic": 0.5042,
+              "loss_chat": 7e-05,
+              "dev_L0_3_acc": 0.4792
+            },
+            {
+              "step": 450,
+              "loss_logic": 0.512,
+              "loss_chat": 4e-05,
+              "dev_L0_3_acc": 0.5
+            }
+          ]
+        }
+      },
+      "arms": {
+        "base": {
+          "test_in_L1_3": {
+            "n": 48,
+            "accuracy": 0.5,
+            "by_length": {
+              "L1": 0.5,
+              "L2": 0.5,
+              "L3": 0.5
+            }
+          },
+          "test_zeroshot_L4_6_8": {
+            "n": 96,
+            "accuracy": 0.5,
+            "by_length": {
+              "L4": 0.5,
+              "L6": 0.5,
+              "L8": 0.5
+            }
+          },
+          "test_unseen_nouns_L4_6": {
+            "n": 48,
+            "accuracy": 0.4167,
+            "by_length": {
+              "L4": 0.4167,
+              "L6": 0.4167
+            }
+          }
+        },
+        "adapter": {
+          "test_in_L1_3": {
+            "n": 48,
+            "accuracy": 0.4375,
+            "by_length": {
+              "L1": 0.375,
+              "L2": 0.375,
+              "L3": 0.5625
+            }
+          },
+          "test_zeroshot_L4_6_8": {
+            "n": 96,
+            "accuracy": 0.4479,
+            "by_length": {
+              "L4": 0.5,
+              "L6": 0.4688,
+              "L8": 0.375
+            }
+          },
+          "test_unseen_nouns_L4_6": {
+            "n": 48,
+            "accuracy": 0.5208,
+            "by_length": {
+              "L4": 0.5417,
+              "L6": 0.5
+            }
+          }
+        },
+        "transplant": {
+          "test_in_L1_3": {
+            "n": 48,
+            "accuracy": 1.0,
+            "by_length": {
+              "L1": 1.0,
+              "L2": 1.0,
+              "L3": 1.0
+            },
+            "mean_conf_gate": 0.9692,
+            "mean_stop_step": 3.0
+          },
+          "test_zeroshot_L4_6_8": {
+            "n": 96,
+            "accuracy": 1.0,
+            "by_length": {
+              "L4": 1.0,
+              "L6": 1.0,
+              "L8": 1.0
+            },
+            "mean_conf_gate": 0.9691,
+            "mean_stop_step": 6.97
+          },
+          "test_unseen_nouns_L4_6": {
+            "n": 48,
+            "accuracy": 1.0,
+            "by_length": {
+              "L4": 1.0,
+              "L6": 1.0
+            },
+            "mean_conf_gate": 0.9691,
+            "mean_stop_step": 5.98
+          }
+        }
+      },
+      "causal_midhop_negate_flip_rate": 1.0,
+      "unseen_kl_32p_bits": {
+        "transplant": 5e-06,
+        "adapter": 1.634111
+      },
+      "paired_vs_adapter_zs": {
+        "delta_pp": 55.21,
+        "fixes": 53,
+        "breaks": 0,
+        "mcnemar_exact_p": 2.2204e-16,
+        "bootstrap_95ci_pp": [
+          44.79,
+          64.58
+        ]
+      }
+    }
+  },
+  "canonical_sha256": "1920b314727c281b96608701ea278895c808cc6503e479cce05a99e7d1c6ba80"
+}

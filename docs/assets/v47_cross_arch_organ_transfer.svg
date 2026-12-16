@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 740" width="1480" height="740">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070c17"/><stop offset="100%" stop-color="#091a24"/></linearGradient>
+  <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+  <linearGradient id="barMint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+</defs>
+<rect width="1480" height="740" fill="url(#bg)"/>
+<rect x="14" y="14" width="1452" height="712" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+<text x="36" y="54" fill="#f8fafc" font-family="Segoe UI, Inter, sans-serif" font-size="21.5" font-weight="800">CORTEX v47: Universal Neural PCIe — Frozen-Core Organ Transplant (Qwen-7B → SmolLM2 &amp; OLMo-2)</text>
+<text x="36" y="80" fill="#94a3b8" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">Exact 43,031-param Qwen2.5-7B geometric core frozen 100.0% (0.0 core mutation, 0.0 LLM mutation) · Socket-only adaptation · Receipt SHA: 1920b314727c281b</text>
+<rect x="1220" y="30" width="224" height="36" rx="18" fill="#083344" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="1332" y="53" fill="#a5f3fc" font-family="Consolas, monospace" font-size="13.5" font-weight="700" text-anchor="middle">STRONG PASS · 10/10 HITS</text>
+<rect x="36" y="108" width="694" height="355" rx="10" fill="#0b1222" stroke="#1e293b"/>
+<text x="54" y="138" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="700">1. Recipient Family #2: SmolLM2-1.7B-Instruct (Llama Arch, d=2048, 24L)</text>
+<text x="54" y="158" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.8">49K vocab · 43,031 frozen Qwen-7B core params + 274K socket · Converged to 100.0% dev in 150 steps!</text>
+<rect x="54" y="172" width="12" height="12" rx="2" fill="#64748b"/>
+<text x="71" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.2">Frozen Base LLM</text>
+<rect x="219" y="172" width="12" height="12" rx="2" fill="#f59e0b"/>
+<text x="236" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.2">Matched Adapter (279K, NO O(2))</text>
+<rect x="464" y="172" width="12" height="12" rx="2" fill="#22d3ee"/>
+<text x="481" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.2">Frozen Qwen-7B Core Transplant ★</text>
+<line x1="90" y1="404.0" x2="708" y2="404.0" stroke="#1e293b" stroke-width="1"/>
+<text x="82" y="408.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">0%</text>
+<line x1="90" y1="354.5" x2="708" y2="354.5" stroke="#1e293b" stroke-width="1"/>
+<text x="82" y="358.5" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">25%</text>
+<line x1="90" y1="305.0" x2="708" y2="305.0" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="82" y="309.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">50%</text>
+<line x1="90" y1="255.5" x2="708" y2="255.5" stroke="#1e293b" stroke-width="1"/>
+<text x="82" y="259.5" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">75%</text>
+<line x1="90" y1="206.0" x2="708" y2="206.0" stroke="#1e293b" stroke-width="1"/>
+<text x="82" y="210.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">100%</text>
+<rect x="109.8" y="305.0" width="26" height="99.0" rx="3" fill="#64748b"/>
+<rect x="138.8" y="305.0" width="26" height="99.0" rx="3" fill="#f59e0b"/>
+<rect x="167.8" y="206.0" width="26" height="198.0" rx="3" fill="url(#barCyan)"/>
+<text x="180.8" y="200.0" fill="#22d3ee" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="151.8" y="422" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">ZS L=4</text>
+<rect x="233.4" y="305.0" width="26" height="99.0" rx="3" fill="#64748b"/>
+<rect x="262.4" y="286.4" width="26" height="117.6" rx="3" fill="#f59e0b"/>
+<rect x="291.4" y="206.0" width="26" height="198.0" rx="3" fill="url(#barCyan)"/>
+<text x="304.4" y="200.0" fill="#22d3ee" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="275.4" y="422" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">ZS L=6</text>
+<rect x="357.0" y="305.0" width="26" height="99.0" rx="3" fill="#64748b"/>
+<rect x="386.0" y="292.6" width="26" height="111.4" rx="3" fill="#f59e0b"/>
+<rect x="415.0" y="206.0" width="26" height="198.0" rx="3" fill="url(#barCyan)"/>
+<text x="428.0" y="200.0" fill="#22d3ee" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="399.0" y="422" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">ZS L=8</text>
+<rect x="480.6" y="305.0" width="26" height="99.0" rx="3" fill="#64748b"/>
+<rect x="509.6" y="305.0" width="26" height="99.0" rx="3" fill="#f59e0b"/>
+<rect x="538.6" y="206.0" width="26" height="198.0" rx="3" fill="url(#barCyan)"/>
+<text x="551.6" y="200.0" fill="#22d3ee" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="522.6" y="422" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Unseen Nouns</text>
+<rect x="628.2" y="206.0" width="36" height="198.0" rx="3" fill="url(#barCyan)"/>
+<text x="646.2" y="200.0" fill="#22d3ee" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="646.2" y="422" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Causal -I₂</text>
+<text x="54" y="451" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">vs Adapter: +44.79 pp (+43/-0, p=2.2737e-13) · KL=0.0b (Adapter=2e-06b) · E[stop]=6.97</text>
+<rect x="750" y="108" width="694" height="355" rx="10" fill="#0b1222" stroke="#1e293b"/>
+<text x="768" y="138" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="700">2. Recipient Family #3: OLMo-2-1B-Instruct (Post-Norm QK-Norm, d=2048, 16L)</text>
+<text x="768" y="158" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.8">100K vocab · Same 43,031 frozen Qwen-7B core params + 274K socket · 326,822× quieter KL than Adapter!</text>
+<rect x="768" y="172" width="12" height="12" rx="2" fill="#64748b"/>
+<text x="785" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.2">Frozen Base LLM</text>
+<rect x="933" y="172" width="12" height="12" rx="2" fill="#f59e0b"/>
+<text x="950" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.2">Matched Adapter (279K, NO O(2))</text>
+<rect x="1178" y="172" width="12" height="12" rx="2" fill="#34d399"/>
+<text x="1195" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.2">Frozen Qwen-7B Core Transplant ★</text>
+<line x1="804" y1="404.0" x2="1422" y2="404.0" stroke="#1e293b" stroke-width="1"/>
+<text x="796" y="408.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">0%</text>
+<line x1="804" y1="354.5" x2="1422" y2="354.5" stroke="#1e293b" stroke-width="1"/>
+<text x="796" y="358.5" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">25%</text>
+<line x1="804" y1="305.0" x2="1422" y2="305.0" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="796" y="309.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">50%</text>
+<line x1="804" y1="255.5" x2="1422" y2="255.5" stroke="#1e293b" stroke-width="1"/>
+<text x="796" y="259.5" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">75%</text>
+<line x1="804" y1="206.0" x2="1422" y2="206.0" stroke="#1e293b" stroke-width="1"/>
+<text x="796" y="210.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">100%</text>
+<rect x="823.8" y="305.0" width="26" height="99.0" rx="3" fill="#64748b"/>
+<rect x="852.8" y="305.0" width="26" height="99.0" rx="3" fill="#f59e0b"/>
+<rect x="881.8" y="206.0" width="26" height="198.0" rx="3" fill="url(#barMint)"/>
+<text x="894.8" y="200.0" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="865.8" y="422" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">ZS L=4</text>
+<rect x="947.4" y="305.0" width="26" height="99.0" rx="3" fill="#64748b"/>
+<rect x="976.4" y="311.2" width="26" height="92.8" rx="3" fill="#f59e0b"/>
+<rect x="1005.4" y="206.0" width="26" height="198.0" rx="3" fill="url(#barMint)"/>
+<text x="1018.4" y="200.0" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="989.4" y="422" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">ZS L=6</text>
+<rect x="1071.0" y="305.0" width="26" height="99.0" rx="3" fill="#64748b"/>
+<rect x="1100.0" y="329.8" width="26" height="74.2" rx="3" fill="#f59e0b"/>
+<rect x="1129.0" y="206.0" width="26" height="198.0" rx="3" fill="url(#barMint)"/>
+<text x="1142.0" y="200.0" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="1113.0" y="422" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">ZS L=8</text>
+<rect x="1194.6" y="321.5" width="26" height="82.5" rx="3" fill="#64748b"/>
+<rect x="1223.6" y="300.9" width="26" height="103.1" rx="3" fill="#f59e0b"/>
+<rect x="1252.6" y="206.0" width="26" height="198.0" rx="3" fill="url(#barMint)"/>
+<text x="1265.6" y="200.0" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="1236.6" y="422" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Unseen Nouns</text>
+<rect x="1342.2" y="206.0" width="36" height="198.0" rx="3" fill="url(#barMint)"/>
+<text x="1360.2" y="200.0" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="1360.2" y="422" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Causal -I₂</text>
+<text x="768" y="451" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">vs Adapter: +55.21 pp (+53/-0, p=2.2204e-16) · KL=5e-06b (Adapter=1.634111b) · E[stop]=6.97</text>
+<rect x="36" y="482" width="1408" height="224" rx="10" fill="#0b1222" stroke="#1e293b"/>
+<text x="54" y="510" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="700">3. Universal Neural PCIe Architecture — One Frozen Geometric Organ Across Three Transformer Families</text>
+<rect x="54" y="528" width="330" height="156" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.5"/>
+<text x="70" y="554" fill="#a78bfa" font-family="Consolas, monospace" font-size="11.5" font-weight="700">DONOR CORE (FROZEN 100%)</text>
+<text x="70" y="596" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="30" font-weight="800">Qwen2.5-7B</text>
+<text x="70" y="624" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600">43,031 frozen core weights</text>
+<text x="70" y="650" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">Qwen2 arch (d=3584, 28L) · SHA-256 verified</text>
+<text x="70" y="667" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">0.0 core mutation</text>
+<rect x="402" y="528" width="330" height="156" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.5"/>
+<text x="418" y="554" fill="#22d3ee" font-family="Consolas, monospace" font-size="11.5" font-weight="700">RECIPIENT #1: LLAMA</text>
+<text x="418" y="596" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="30" font-weight="800">SmolLM2-1.7B</text>
+<text x="418" y="624" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600">100% L=4,6,8 · 100% Unseen</text>
+<text x="418" y="650" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">+44.8 pp vs Adapter (+43/-0, p=2.3e-13) · KL</text>
+<text x="418" y="667" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">= 0.000000 bits</text>
+<rect x="750" y="528" width="330" height="156" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.5"/>
+<text x="766" y="554" fill="#10b981" font-family="Consolas, monospace" font-size="11.5" font-weight="700">RECIPIENT #2: OLMO-2</text>
+<text x="766" y="596" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="30" font-weight="800">OLMo-2-1B</text>
+<text x="766" y="624" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600">100% L=4,6,8 · 100% Unseen</text>
+<text x="766" y="650" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">+55.2 pp vs Adapter (+53/-0, p=2.2e-16) ·</text>
+<text x="766" y="667" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">326,822× lower KL!</text>
+<rect x="1098" y="528" width="330" height="156" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.5"/>
+<text x="1114" y="554" fill="#f59e0b" font-family="Consolas, monospace" font-size="11.5" font-weight="700">ARCHITECTURAL LAW</text>
+<text x="1114" y="596" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="30" font-weight="800">3 / 3 = 100%</text>
+<text x="1114" y="624" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600">Zero Core Edit · Zero LLM Edit</text>
+<text x="1114" y="650" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">Geometric cognition is</text>
+<text x="1114" y="667" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">architecture-independent — only the socket changes</text>
+</svg>

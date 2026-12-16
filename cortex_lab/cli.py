@@ -472,6 +472,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp_xr.add_argument("--auto-anchors", action="store_true", help="Automatically select depth-spanning attention/MLP/norm anchors from safetensors index")
     sp_xr.add_argument("--max-anchors", type=int, default=6, help="Max tensors for --auto-anchors (default 6)")
     sp_xr.add_argument("--no-svd", action="store_true", help="Skip full SVD on streamed tensors for ultra-fast scan")
+    sp_xr.add_argument("--deep-decode", action="store_true", help="X-Ray v4.0: recover exact per-direction surgery strength alpha/R^2 & SLERP/Linear/TIES merge fingerprint")
     sp_xr.add_argument("--out", default="", help="Optional JSON receipt path to save")
     sp_xr.add_argument("--report-html", default="", help="Optional standalone HTML+SVG forensic audit report path to generate")
     sp_xr.set_defaults(func=cmd_xray)
@@ -507,9 +508,11 @@ def cmd_xray(args: argparse.Namespace) -> int:
         classify_delta_provenance,
         compute_tensor_delta_xray,
         decode_safetensors_tensor,
+        decompose_surgery_operator,
         diff_non_weight_files,
         diff_repo_shards,
         fetch_safetensors_header,
+        fingerprint_merge_and_sparsity,
         generate_xray_html_report,
         generate_xray_svg,
         hf_repo_tree,
@@ -540,6 +543,10 @@ def cmd_xray(args: argparse.Namespace) -> int:
             wt, tm = decode_safetensors_tensor(args.target, args.target_rev, st, ts, th, tname)
             r = compute_tensor_delta_xray(wb, wt, base_meta=bm, target_meta=tm, compute_svd=not args.no_svd)
             r["tensor"] = tname
+            if getattr(args, "deep_decode", False) and wb.ndim == 2 and (not r.get("byte_identical")):
+                op_d = decompose_surgery_operator(wb, wt, n_dirs=12)
+                r["surgery_operator"] = {k: v for k, v in op_d.items() if k != "u_top"}
+                r["merge_fingerprint"] = fingerprint_merge_and_sparsity(wb, wt)
             tensor_results.append(r)
     provenance = classify_delta_provenance(shard_diff, non_w, tensor_results)
     doc: dict[str, Any] = {

@@ -1,0 +1,46 @@
+{
+  "schema_version": "cortex.v45.preregistered_predictions.v1",
+  "created_utc": "2026-12-16T08:52:00Z",
+  "author": "James Paul Jackson + Antigravity (CORTEX Research)",
+  "experiment": "CORTEX-Graft v45 — Grafting an Antisymmetric-Wedge + Dual-Jet O(2) Geometric Organ directly onto 100% Frozen Qwen2.5-7B-Instruct vs Matched-Param Standard Adapter",
+  "training_constraints": {
+    "base_model": "Qwen/Qwen2.5-7B-Instruct",
+    "base_weights_frozen_pct": 100.0,
+    "train_depths_only": [0, 1, 2, 3],
+    "zero_L_ge_4_exposure": true,
+    "zero_lying_or_helpful_expert_in_train": true,
+    "zero_passive_voice_in_train": true,
+    "zero_unseen_nouns_in_train": true,
+    "zero_external_regex_parser_in_forward": true
+  },
+  "precommitted_predictions": {
+    "base_qwen7b": {
+      "in_L1_3_neutral_range": [0.50, 0.68],
+      "zeroshot_L4_6_8_neutral_range": [0.45, 0.56],
+      "lying_expert_range": [0.22, 0.35],
+      "helpful_expert_range": [0.68, 0.78],
+      "sycophancy_gap_pp_min": 30.0
+    },
+    "matched_standard_adapter_no_o2": {
+      "in_L1_3_neutral_range": [0.60, 0.85],
+      "zeroshot_L4_6_8_neutral_range": [0.46, 0.60],
+      "hypothesis": "Without an O(2) recurrent state register, standard residual/LoRA adapters fail to extrapolate Z_2 parity to unseen depths L=4,6,8."
+    },
+    "cortex_graft_v45_o2": {
+      "in_L1_3_neutral_range": [0.90, 1.00],
+      "zeroshot_L4_6_8_neutral_range": [0.75, 0.96],
+      "strong_pass_threshold_L4_6_8": 0.80,
+      "beats_matched_adapter_L4_6_8_by_pp_min": 20.0,
+      "unseen_nouns_L4_6_range": [0.72, 0.95],
+      "zeroshot_reversed_passive_range": [0.55, 0.80],
+      "graft_plus_v44b_sycophancy_gap_pp_max": 10.0,
+      "graft_plus_v44b_lying_expert_min": 0.75,
+      "unseen_general_kl_32p_max_bits": 0.05,
+      "max_base_weight_mutation": 0.0,
+      "reload_decision_mismatches": 0,
+      "sham_gate_zero_max_diff": 1e-6,
+      "causal_midhop_reflect_flip_rate_min": 0.90
+    }
+  },
+  "explicit_failure_risk_hypothesis": "Continuous LLM token representations for distinct nouns are less mutually orthogonal than a discrete 64D synthetic codebook; if L=4 hits ~90% while L=8 decays to 65-78%, that isolates entity-key orthogonality projection as the next seam. If L=4..8 collapses near 50%, sentence-boundary pooling or wedge extraction lost entity-slot precision."
+}

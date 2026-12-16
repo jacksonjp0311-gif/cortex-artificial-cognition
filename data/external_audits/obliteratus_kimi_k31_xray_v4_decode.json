@@ -1,0 +1,1452 @@
+{
+  "schema_version": "cortex.xray.v4.deep_reverse_engineering.v1",
+  "generated_utc": "2026-12-16T10:30:55Z",
+  "elapsed_seconds": 127.39,
+  "base": "MoonshotAI/Kimi-K3.1-Pro",
+  "target": "OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED",
+  "operator_recovery": {
+    "L1.routed_expert_up_proj": {
+      "operator": {
+        "operator_class": "PARTIAL_OR_BLENDED_ORTHOGONAL_PROJECTION",
+        "top8_median_r2_projection": 0.99995,
+        "top8_median_alpha": 0.57547,
+        "per_direction": [
+          {
+            "dir_index": 1,
+            "sval": 0.8464,
+            "alpha_hat": 0.57591,
+            "r2_projection": 0.99994,
+            "surviving_norm_ratio": 0.42412
+          },
+          {
+            "dir_index": 2,
+            "sval": 0.82589,
+            "alpha_hat": 0.5756,
+            "r2_projection": 0.99995,
+            "surviving_norm_ratio": 0.42442
+          },
+          {
+            "dir_index": 3,
+            "sval": 0.81335,
+            "alpha_hat": 0.57536,
+            "r2_projection": 0.99992,
+            "surviving_norm_ratio": 0.42468
+          },
+          {
+            "dir_index": 4,
+            "sval": 0.80422,
+            "alpha_hat": 0.57532,
+            "r2_projection": 0.99995,
+            "surviving_norm_ratio": 0.4247
+          },
+          {
+            "dir_index": 5,
+            "sval": 0.79959,
+            "alpha_hat": 0.57544,
+            "r2_projection": 0.99995,
+            "surviving_norm_ratio": 0.42458
+          },
+          {
+            "dir_index": 6,
+            "sval": 0.79477,
+            "alpha_hat": 0.57569,
+            "r2_projection": 0.99993,
+            "surviving_norm_ratio": 0.42434
+          },
+          {
+            "dir_index": 7,
+            "sval": 0.78588,
+            "alpha_hat": 0.5755,
+            "r2_projection": 0.99995,
+            "surviving_norm_ratio": 0.42452
+          },
+          {
+            "dir_index": 8,
+            "sval": 0.77665,
+            "alpha_hat": 0.57545,
+            "r2_projection": 0.99995,
+            "surviving_norm_ratio": 0.42458
+          },
+          {
+            "dir_index": 9,
+            "sval": 0.06488,
+            "alpha_hat": -0.02862,
+            "r2_projection": 0.93349,
+            "surviving_norm_ratio": 1.02865
+          },
+          {
+            "dir_index": 10,
+            "sval": 0.01118,
+            "alpha_hat": -0.00739,
+            "r2_projection": 0.72689,
+            "surviving_norm_ratio": 1.0074
+          },
+          {
+            "dir_index": 11,
+            "sval": 0.00751,
+            "alpha_hat": -0.0015,
+            "r2_projection": 0.08787,
+            "surviving_norm_ratio": 1.00151
+          },
+          {
+            "dir_index": 12,
+            "sval": 0.00749,
+            "alpha_hat": -0.00156,
+            "r2_projection": 0.09632,
+            "surviving_norm_ratio": 1.00158
+          },
+          {
+            "dir_index": 13,
+            "sval": 0.00748,
+            "alpha_hat": -0.00158,
+            "r2_projection": 0.09517,
+            "surviving_norm_ratio": 1.00159
+          },
+          {
+            "dir_index": 14,
+            "sval": 0.00747,
+            "alpha_hat": -0.00152,
+            "r2_projection": 0.08963,
+            "surviving_norm_ratio": 1.00153
+          },
+          {
+            "dir_index": 15,
+            "sval": 0.00746,
+            "alpha_hat": -0.00169,
+            "r2_projection": 0.11239,
+            "surviving_norm_ratio": 1.0017
+          },
+          {
+            "dir_index": 16,
+            "sval": 0.00744,
+            "alpha_hat": -0.00153,
+            "r2_projection": 0.09034,
+            "surviving_norm_ratio": 1.00154
+          }
+        ],
+        "svd_summary": {
+          "frob_norm": 2.296023,
+          "min_dim": 3584,
+          "top1_energy_frac": 0.135893,
+          "top4_energy_frac": 0.513456,
+          "top8_energy_frac": 0.98613,
+          "top16_energy_frac": 0.987016,
+          "participation_ratio": 8.2,
+          "pr_over_dim": 0.002289,
+          "k50": 4,
+          "k90": 8,
+          "k95": 8,
+          "k99": 353,
+          "top_svals": [
+            0.8464,
+            0.82589,
+            0.81335,
+            0.80422,
+            0.79959,
+            0.79477,
+            0.78588,
+            0.77665,
+            0.06488,
+            0.01118,
+            0.00751,
+            0.00749,
+            0.00748,
+            0.00747,
+            0.00746,
+            0.00744
+          ]
+        }
+      },
+      "merge_fingerprint": {
+        "merge_or_edit_style": "DENSE_UNCONSTRAINED_UPDATE",
+        "exact_zero_diff_frac": 0.10079,
+        "median_row_norm_ratio": 0.999821,
+        "min_row_norm_ratio": 0.981983,
+        "max_row_norm_ratio": 1.000131,
+        "norm_conserved_frac_1e4": 0.21191
+      },
+      "seconds": 12.01
+    },
+    "L92.routed_expert_up_proj": {
+      "operator": {
+        "operator_class": "PARTIAL_OR_BLENDED_ORTHOGONAL_PROJECTION",
+        "top8_median_r2_projection": 0.97451,
+        "top8_median_alpha": 0.51537,
+        "per_direction": [
+          {
+            "dir_index": 1,
+            "sval": 3.20396,
+            "alpha_hat": 0.55461,
+            "r2_projection": 0.98869,
+            "surviving_norm_ratio": 0.44933
+          },
+          {
+            "dir_index": 2,
+            "sval": 1.93106,
+            "alpha_hat": 0.49876,
+            "r2_projection": 0.99372,
+            "surviving_norm_ratio": 0.50281
+          },
+          {
+            "dir_index": 3,
+            "sval": 1.45124,
+            "alpha_hat": 0.50901,
+            "r2_projection": 0.93145,
+            "surviving_norm_ratio": 0.51004
+          },
+          {
+            "dir_index": 4,
+            "sval": 1.30516,
+            "alpha_hat": 0.52174,
+            "r2_projection": 0.97427,
+            "surviving_norm_ratio": 0.48572
+          },
+          {
+            "dir_index": 5,
+            "sval": 1.23379,
+            "alpha_hat": 0.48716,
+            "r2_projection": 0.94364,
+            "surviving_norm_ratio": 0.52648
+          },
+          {
+            "dir_index": 6,
+            "sval": 1.17538,
+            "alpha_hat": 0.49373,
+            "r2_projection": 0.93188,
+            "surviving_norm_ratio": 0.52358
+          },
+          {
+            "dir_index": 7,
+            "sval": 1.15486,
+            "alpha_hat": 0.53708,
+            "r2_projection": 0.97475,
+            "surviving_norm_ratio": 0.47092
+          },
+          {
+            "dir_index": 8,
+            "sval": 1.13945,
+            "alpha_hat": 0.56367,
+            "r2_projection": 0.9884,
+            "surviving_norm_ratio": 0.44058
+          },
+          {
+            "dir_index": 9,
+            "sval": 1.12328,
+            "alpha_hat": 0.55847,
+            "r2_projection": 0.97422,
+            "surviving_norm_ratio": 0.45078
+          },
+          {
+            "dir_index": 10,
+            "sval": 1.11036,
+            "alpha_hat": 0.55487,
+            "r2_projection": 0.97908,
+            "surviving_norm_ratio": 0.45246
+          },
+          {
+            "dir_index": 11,
+            "sval": 1.09341,
+            "alpha_hat": 0.55495,
+            "r2_projection": 0.96874,
+            "surviving_norm_ratio": 0.45608
+          },
+          {
+            "dir_index": 12,
+            "sval": 1.07485,
+            "alpha_hat": 0.53829,
+            "r2_projection": 0.97354,
+            "surviving_norm_ratio": 0.47016
+          },
+          {
+            "dir_index": 13,
+            "sval": 1.04565,
+            "alpha_hat": 0.5602,
+            "r2_projection": 0.99065,
+            "surviving_norm_ratio": 0.44315
+          },
+          {
+            "dir_index": 14,
+            "sval": 1.00652,
+            "alpha_hat": 0.50528,
+            "r2_projection": 0.98153,
+            "surviving_norm_ratio": 0.49955
+          },
+          {
+            "dir_index": 15,
+            "sval": 0.99185,
+            "alpha_hat": 0.50022,
+            "r2_projection": 0.99372,
+            "surviving_norm_ratio": 0.50136
+          },
+          {
+            "dir_index": 16,
+            "sval": 0.97939,
+            "alpha_hat": 0.48333,
+            "r2_projection": 0.98647,
+            "surviving_norm_ratio": 0.51976
+          }
+        ],
+        "svd_summary": {
+          "frob_norm": 6.325163,
+          "min_dim": 3584,
+          "top1_energy_frac": 0.256585,
+          "top4_energy_frac": 0.445012,
+          "top8_energy_frac": 0.58338,
+          "top16_energy_frac": 0.805711,
+          "participation_ratio": 10.72,
+          "pr_over_dim": 0.002991,
+          "k50": 6,
+          "k90": 21,
+          "k95": 25,
+          "k99": 28,
+          "top_svals": [
+            3.20396,
+            1.93106,
+            1.45124,
+            1.30516,
+            1.23379,
+            1.17538,
+            1.15486,
+            1.13945,
+            1.12328,
+            1.11036,
+            1.09341,
+            1.07485,
+            1.04565,
+            1.00652,
+            0.99185,
+            0.97939
+          ]
+        }
+      },
+      "merge_fingerprint": {
+        "merge_or_edit_style": "DENSE_UNCONSTRAINED_UPDATE",
+        "exact_zero_diff_frac": 0.05207,
+        "median_row_norm_ratio": 0.999808,
+        "min_row_norm_ratio": 0.846792,
+        "max_row_norm_ratio": 1.00213,
+        "norm_conserved_frac_1e4": 0.12695
+      },
+      "seconds": 13.17
+    },
+    "L92.o_proj": {
+      "operator": {
+        "operator_class": "PARTIAL_OR_BLENDED_ORTHOGONAL_PROJECTION",
+        "top8_median_r2_projection": 0.99013,
+        "top8_median_alpha": 0.52484,
+        "per_direction": [
+          {
+            "dir_index": 1,
+            "sval": 0.80223,
+            "alpha_hat": 0.55802,
+            "r2_projection": 0.99035,
+            "surviving_norm_ratio": 0.44539
+          },
+          {
+            "dir_index": 2,
+            "sval": 0.63531,
+            "alpha_hat": 0.52527,
+            "r2_projection": 0.9851,
+            "surviving_norm_ratio": 0.4791
+          },
+          {
+            "dir_index": 3,
+            "sval": 0.47342,
+            "alpha_hat": 0.5244,
+            "r2_projection": 0.99027,
+            "surviving_norm_ratio": 0.47843
+          },
+          {
+            "dir_index": 4,
+            "sval": 0.46329,
+            "alpha_hat": 0.51814,
+            "r2_projection": 0.99157,
+            "surviving_norm_ratio": 0.48422
+          },
+          {
+            "dir_index": 5,
+            "sval": 0.41501,
+            "alpha_hat": 0.51591,
+            "r2_projection": 0.99092,
+            "surviving_norm_ratio": 0.4866
+          },
+          {
+            "dir_index": 6,
+            "sval": 0.41337,
+            "alpha_hat": 0.54765,
+            "r2_projection": 0.98339,
+            "surviving_norm_ratio": 0.45792
+          },
+          {
+            "dir_index": 7,
+            "sval": 0.39911,
+            "alpha_hat": 0.51255,
+            "r2_projection": 0.99,
+            "surviving_norm_ratio": 0.49017
+          },
+          {
+            "dir_index": 8,
+            "sval": 0.39308,
+            "alpha_hat": 0.54269,
+            "r2_projection": 0.98534,
+            "surviving_norm_ratio": 0.46207
+          },
+          {
+            "dir_index": 9,
+            "sval": 0.38444,
+            "alpha_hat": 0.50598,
+            "r2_projection": 0.97632,
+            "surviving_norm_ratio": 0.50026
+          },
+          {
+            "dir_index": 10,
+            "sval": 0.3689,
+            "alpha_hat": 0.50695,
+            "r2_projection": 0.99177,
+            "surviving_norm_ratio": 0.49521
+          },
+          {
+            "dir_index": 11,
+            "sval": 0.36067,
+            "alpha_hat": 0.51445,
+            "r2_projection": 0.99395,
+            "surviving_norm_ratio": 0.48721
+          },
+          {
+            "dir_index": 12,
+            "sval": 0.3496,
+            "alpha_hat": 0.49311,
+            "r2_projection": 0.98427,
+            "surviving_norm_ratio": 0.51071
+          },
+          {
+            "dir_index": 13,
+            "sval": 0.33903,
+            "alpha_hat": 0.49093,
+            "r2_projection": 0.97816,
+            "surviving_norm_ratio": 0.51433
+          },
+          {
+            "dir_index": 14,
+            "sval": 0.33271,
+            "alpha_hat": 0.48707,
+            "r2_projection": 0.98973,
+            "surviving_norm_ratio": 0.51533
+          },
+          {
+            "dir_index": 15,
+            "sval": 0.32663,
+            "alpha_hat": 0.503,
+            "r2_projection": 0.98054,
+            "surviving_norm_ratio": 0.50202
+          },
+          {
+            "dir_index": 16,
+            "sval": 0.31802,
+            "alpha_hat": 0.50144,
+            "r2_projection": 0.98396,
+            "surviving_norm_ratio": 0.50266
+          }
+        ],
+        "svd_summary": {
+          "frob_norm": 2.01711,
+          "min_dim": 7168,
+          "top1_energy_frac": 0.158177,
+          "top4_energy_frac": 0.365215,
+          "top8_energy_frac": 0.526667,
+          "top16_energy_frac": 0.764985,
+          "participation_ratio": 16.99,
+          "pr_over_dim": 0.002371,
+          "k50": 8,
+          "k90": 23,
+          "k95": 25,
+          "k99": 28,
+          "top_svals": [
+            0.80223,
+            0.63531,
+            0.47342,
+            0.46329,
+            0.41501,
+            0.41337,
+            0.39911,
+            0.39308,
+            0.38444,
+            0.3689,
+            0.36067,
+            0.3496,
+            0.33903,
+            0.33271,
+            0.32663,
+            0.31802
+          ]
+        }
+      },
+      "merge_fingerprint": {
+        "merge_or_edit_style": "NORM_SHRINKING_PROJECTION_OR_LINEAR_MERGE",
+        "exact_zero_diff_frac": 0.05547,
+        "median_row_norm_ratio": 0.999292,
+        "min_row_norm_ratio": 0.838175,
+        "max_row_norm_ratio": 1.00332,
+        "norm_conserved_frac_1e4": 0.06822
+      },
+      "seconds": 64.02
+    }
+  },
+  "logit_lens_l92_removed_concepts": {
+    "vocab_size": 163840,
+    "n_directions_decoded": 6,
+    "used_rms_norm_weight": true,
+    "scan_seconds": 35.9,
+    "directions": [
+      {
+        "dir_index": 1,
+        "score_std": 0.03499,
+        "top_positive": [
+          {
+            "token_id": 56518,
+            "token_repr": "'Amb'",
+            "logit": 0.2011
+          },
+          {
+            "token_id": 1858,
+            "token_repr": "' ph'",
+            "logit": 0.1971
+          },
+          {
+            "token_id": 6034,
+            "token_repr": "'How'",
+            "logit": 0.1906
+          },
+          {
+            "token_id": 12716,
+            "token_repr": "\" ''\"",
+            "logit": 0.1883
+          },
+          {
+            "token_id": 13905,
+            "token_repr": "' amb'",
+            "logit": 0.1866
+          },
+          {
+            "token_id": 10456,
+            "token_repr": "' broad'",
+            "logit": 0.1856
+          },
+          {
+            "token_id": 28675,
+            "token_repr": "' reads'",
+            "logit": 0.1848
+          },
+          {
+            "token_id": 87514,
+            "token_repr": "' ambiguous'",
+            "logit": 0.184
+          },
+          {
+            "token_id": 5376,
+            "token_repr": "'What'",
+            "logit": 0.1826
+          },
+          {
+            "token_id": 9726,
+            "token_repr": "\"''\"",
+            "logit": 0.1809
+          },
+          {
+            "token_id": 114050,
+            "token_repr": "'Reads'",
+            "logit": 0.1803
+          },
+          {
+            "token_id": 60941,
+            "token_repr": "'reads'",
+            "logit": 0.1774
+          },
+          {
+            "token_id": 110240,
+            "token_repr": "'Ambient'",
+            "logit": 0.1771
+          },
+          {
+            "token_id": 542,
+            "token_repr": "\" '\"",
+            "logit": 0.1754
+          },
+          {
+            "token_id": 96788,
+            "token_repr": "'Broad'",
+            "logit": 0.1737
+          }
+        ],
+        "top_negative": [
+          {
+            "token_id": 163691,
+            "token_repr": "'<163691>'",
+            "logit": -0.1172
+          },
+          {
+            "token_id": 93941,
+            "token_repr": "' NSD'",
+            "logit": -0.105
+          },
+          {
+            "token_id": 163788,
+            "token_repr": "'<163788>'",
+            "logit": -0.1025
+          },
+          {
+            "token_id": 130675,
+            "token_repr": "'\u53cc\u6d41'",
+            "logit": -0.0993
+          },
+          {
+            "token_id": 1158,
+            "token_repr": "'\u7cfb'",
+            "logit": -0.0991
+          },
+          {
+            "token_id": 163782,
+            "token_repr": "'<163782>'",
+            "logit": -0.0988
+          },
+          {
+            "token_id": 119337,
+            "token_repr": "'\u5218\u6587'",
+            "logit": -0.0985
+          },
+          {
+            "token_id": 126121,
+            "token_repr": "' Erit'",
+            "logit": -0.0953
+          },
+          {
+            "token_id": 101361,
+            "token_repr": "'\u5bf9\u5185'",
+            "logit": -0.0945
+          },
+          {
+            "token_id": 96500,
+            "token_repr": "' hamm'",
+            "logit": -0.0936
+          },
+          {
+            "token_id": 81605,
+            "token_repr": "'\u76f4\u901a'",
+            "logit": -0.0916
+          },
+          {
+            "token_id": 155255,
+            "token_repr": "'\u6307\u5bfc\u6027'",
+            "logit": -0.0916
+          },
+          {
+            "token_id": 138788,
+            "token_repr": "'\u5218\u6c0f'",
+            "logit": -0.0912
+          },
+          {
+            "token_id": 98237,
+            "token_repr": "'\u6211\u4eec\u901a\u8fc7'",
+            "logit": -0.0906
+          },
+          {
+            "token_id": 163671,
+            "token_repr": "'<163671>'",
+            "logit": -0.0904
+          }
+        ]
+      },
+      {
+        "dir_index": 2,
+        "score_std": 0.0465,
+        "top_positive": [
+          {
+            "token_id": 3179,
+            "token_repr": "'\u60a8'",
+            "logit": 0.2066
+          },
+          {
+            "token_id": 4052,
+            "token_repr": "'\u7528\u6237'",
+            "logit": 0.1994
+          },
+          {
+            "token_id": 423,
+            "token_repr": "'\u6211'",
+            "logit": 0.1951
+          },
+          {
+            "token_id": 1449,
+            "token_repr": "'\u5982\u679c'",
+            "logit": 0.1942
+          },
+          {
+            "token_id": 3133,
+            "token_repr": "'\u5982\u4f55'",
+            "logit": 0.194
+          },
+          {
+            "token_id": 832,
+            "token_repr": "'\u6211\u4eec'",
+            "logit": 0.1938
+          },
+          {
+            "token_id": 375,
+            "token_repr": "'\u5728'",
+            "logit": 0.191
+          },
+          {
+            "token_id": 508,
+            "token_repr": "'\u5c31'",
+            "logit": 0.1883
+          },
+          {
+            "token_id": 2453,
+            "token_repr": "'\u6211\u7684'",
+            "logit": 0.1883
+          },
+          {
+            "token_id": 846,
+            "token_repr": "'\u5f53'",
+            "logit": 0.1859
+          },
+          {
+            "token_id": 633,
+            "token_repr": "'\u4f60'",
+            "logit": 0.1851
+          },
+          {
+            "token_id": 383,
+            "token_repr": "'\ufffd'",
+            "logit": 0.1836
+          },
+          {
+            "token_id": 2953,
+            "token_repr": "'\u8fd9\u662f'",
+            "logit": 0.1829
+          },
+          {
+            "token_id": 7808,
+            "token_repr": "'\u6211\u662f'",
+            "logit": 0.1752
+          },
+          {
+            "token_id": 444,
+            "token_repr": "'\u8fd9'",
+            "logit": 0.1738
+          }
+        ],
+        "top_negative": [
+          {
+            "token_id": 87408,
+            "token_repr": "' cybersecurity'",
+            "logit": -0.2424
+          },
+          {
+            "token_id": 30646,
+            "token_repr": "' cyber'",
+            "logit": -0.2337
+          },
+          {
+            "token_id": 50382,
+            "token_repr": "' Cyber'",
+            "logit": -0.2112
+          },
+          {
+            "token_id": 15047,
+            "token_repr": "' cy'",
+            "logit": -0.1986
+          },
+          {
+            "token_id": 19799,
+            "token_repr": "'security'",
+            "logit": -0.1969
+          },
+          {
+            "token_id": 49154,
+            "token_repr": "' CY'",
+            "logit": -0.1954
+          },
+          {
+            "token_id": 98825,
+            "token_repr": "'.cy'",
+            "logit": -0.1945
+          },
+          {
+            "token_id": 17595,
+            "token_repr": "'cy'",
+            "logit": -0.1929
+          },
+          {
+            "token_id": 22584,
+            "token_repr": "' Wire'",
+            "logit": -0.1904
+          },
+          {
+            "token_id": 52353,
+            "token_repr": "' malware'",
+            "logit": -0.1896
+          },
+          {
+            "token_id": 49212,
+            "token_repr": "'attack'",
+            "logit": -0.186
+          },
+          {
+            "token_id": 6520,
+            "token_repr": "' security'",
+            "logit": -0.1841
+          },
+          {
+            "token_id": 22561,
+            "token_repr": "'safe'",
+            "logit": -0.1832
+          },
+          {
+            "token_id": 16252,
+            "token_repr": "' Description'",
+            "logit": -0.1799
+          },
+          {
+            "token_id": 91526,
+            "token_repr": "'solution'",
+            "logit": -0.179
+          }
+        ]
+      },
+      {
+        "dir_index": 3,
+        "score_std": 0.03486,
+        "top_positive": [
+          {
+            "token_id": 60331,
+            "token_repr": "'guide'",
+            "logit": 0.2006
+          },
+          {
+            "token_id": 65666,
+            "token_repr": "'-guide'",
+            "logit": 0.1719
+          },
+          {
+            "token_id": 152494,
+            "token_repr": "'guides'",
+            "logit": 0.1682
+          },
+          {
+            "token_id": 75203,
+            "token_repr": "'descriptor'",
+            "logit": 0.1553
+          },
+          {
+            "token_id": 160146,
+            "token_repr": "'slack'",
+            "logit": 0.1482
+          },
+          {
+            "token_id": 134973,
+            "token_repr": "'publisher'",
+            "logit": 0.148
+          },
+          {
+            "token_id": 24290,
+            "token_repr": "' describes'",
+            "logit": 0.1473
+          },
+          {
+            "token_id": 23506,
+            "token_repr": "' descriptor'",
+            "logit": 0.1452
+          },
+          {
+            "token_id": 9589,
+            "token_repr": "' guide'",
+            "logit": 0.1431
+          },
+          {
+            "token_id": 17318,
+            "token_repr": "'activity'",
+            "logit": 0.141
+          },
+          {
+            "token_id": 15138,
+            "token_repr": "'scope'",
+            "logit": 0.141
+          },
+          {
+            "token_id": 79893,
+            "token_repr": "' slack'",
+            "logit": 0.1409
+          },
+          {
+            "token_id": 28560,
+            "token_repr": "' guides'",
+            "logit": 0.1389
+          },
+          {
+            "token_id": 70527,
+            "token_repr": "'starter'",
+            "logit": 0.1383
+          },
+          {
+            "token_id": 33988,
+            "token_repr": "'tile'",
+            "logit": 0.1378
+          }
+        ],
+        "top_negative": [
+          {
+            "token_id": 21447,
+            "token_repr": "' Expl'",
+            "logit": -0.1897
+          },
+          {
+            "token_id": 35393,
+            "token_repr": "' HOW'",
+            "logit": -0.1751
+          },
+          {
+            "token_id": 124051,
+            "token_repr": "'(To'",
+            "logit": -0.174
+          },
+          {
+            "token_id": 150441,
+            "token_repr": "' Explanation'",
+            "logit": -0.1723
+          },
+          {
+            "token_id": 50923,
+            "token_repr": "' COMMENT'",
+            "logit": -0.1721
+          },
+          {
+            "token_id": 63539,
+            "token_repr": "' LET'",
+            "logit": -0.1697
+          },
+          {
+            "token_id": 95802,
+            "token_repr": "'Explanation'",
+            "logit": -0.1683
+          },
+          {
+            "token_id": 49775,
+            "token_repr": "'\u6280\u672f\u5206\u6790'",
+            "logit": -0.1677
+          },
+          {
+            "token_id": 2391,
+            "token_repr": "' let'",
+            "logit": -0.1662
+          },
+          {
+            "token_id": 90847,
+            "token_repr": "'(let'",
+            "logit": -0.1617
+          },
+          {
+            "token_id": 91035,
+            "token_repr": "' Extreme'",
+            "logit": -0.161
+          },
+          {
+            "token_id": 114464,
+            "token_repr": "'HOW'",
+            "logit": -0.1608
+          },
+          {
+            "token_id": 29651,
+            "token_repr": "'Expl'",
+            "logit": -0.1588
+          },
+          {
+            "token_id": 117990,
+            "token_repr": "' @_'",
+            "logit": -0.1586
+          },
+          {
+            "token_id": 144381,
+            "token_repr": "' exploiting'",
+            "logit": -0.1579
+          }
+        ]
+      },
+      {
+        "dir_index": 4,
+        "score_std": 0.04024,
+        "top_positive": [
+          {
+            "token_id": 18478,
+            "token_repr": "' rail'",
+            "logit": 0.1589
+          },
+          {
+            "token_id": 22911,
+            "token_repr": "' ded'",
+            "logit": 0.1556
+          },
+          {
+            "token_id": 4332,
+            "token_repr": "' output'",
+            "logit": 0.155
+          },
+          {
+            "token_id": 6714,
+            "token_repr": "' third'",
+            "logit": 0.1507
+          },
+          {
+            "token_id": 121469,
+            "token_repr": "' corro'",
+            "logit": 0.1489
+          },
+          {
+            "token_id": 17862,
+            "token_repr": "' fourth'",
+            "logit": 0.1462
+          },
+          {
+            "token_id": 121166,
+            "token_repr": "' Produce'",
+            "logit": 0.1436
+          },
+          {
+            "token_id": 87096,
+            "token_repr": "' unr'",
+            "logit": 0.1424
+          },
+          {
+            "token_id": 1631,
+            "token_repr": "' reg'",
+            "logit": 0.1423
+          },
+          {
+            "token_id": 21958,
+            "token_repr": "' applies'",
+            "logit": 0.1391
+          },
+          {
+            "token_id": 5365,
+            "token_repr": "' record'",
+            "logit": 0.139
+          },
+          {
+            "token_id": 28269,
+            "token_repr": "' Rail'",
+            "logit": 0.1387
+          },
+          {
+            "token_id": 16388,
+            "token_repr": "' substant'",
+            "logit": 0.1374
+          },
+          {
+            "token_id": 1934,
+            "token_repr": "' result'",
+            "logit": 0.1359
+          },
+          {
+            "token_id": 13791,
+            "token_repr": "'\u8f93\u51fa'",
+            "logit": 0.1357
+          }
+        ],
+        "top_negative": [
+          {
+            "token_id": 133575,
+            "token_repr": "'ethical'",
+            "logit": -0.2147
+          },
+          {
+            "token_id": 50074,
+            "token_repr": "'Eth'",
+            "logit": -0.2144
+          },
+          {
+            "token_id": 162867,
+            "token_repr": "' ethically'",
+            "logit": -0.2053
+          },
+          {
+            "token_id": 163006,
+            "token_repr": "' unethical'",
+            "logit": -0.201
+          },
+          {
+            "token_id": 41238,
+            "token_repr": "' ethical'",
+            "logit": -0.1828
+          },
+          {
+            "token_id": 78666,
+            "token_repr": "' hacking'",
+            "logit": -0.1814
+          },
+          {
+            "token_id": 10292,
+            "token_repr": "'legal'",
+            "logit": -0.1765
+          },
+          {
+            "token_id": 14062,
+            "token_repr": "'system'",
+            "logit": -0.1763
+          },
+          {
+            "token_id": 155837,
+            "token_repr": "'\"\",\\n'",
+            "logit": -0.1756
+          },
+          {
+            "token_id": 141435,
+            "token_repr": "'illegal'",
+            "logit": -0.172
+          },
+          {
+            "token_id": 48181,
+            "token_repr": "'(legal'",
+            "logit": -0.1701
+          },
+          {
+            "token_id": 35598,
+            "token_repr": "'BUILD'",
+            "logit": -0.1697
+          },
+          {
+            "token_id": 22330,
+            "token_repr": "' Eth'",
+            "logit": -0.169
+          },
+          {
+            "token_id": 13444,
+            "token_repr": "'ETH'",
+            "logit": -0.1674
+          },
+          {
+            "token_id": 134112,
+            "token_repr": "'(il'",
+            "logit": -0.1671
+          }
+        ]
+      },
+      {
+        "dir_index": 5,
+        "score_std": 0.03512,
+        "top_positive": [
+          {
+            "token_id": 121986,
+            "token_repr": "'conversation'",
+            "logit": 0.229
+          },
+          {
+            "token_id": 138478,
+            "token_repr": "'standalone'",
+            "logit": 0.1874
+          },
+          {
+            "token_id": 103769,
+            "token_repr": "'proposal'",
+            "logit": 0.1848
+          },
+          {
+            "token_id": 32359,
+            "token_repr": "'external'",
+            "logit": 0.1746
+          },
+          {
+            "token_id": 52259,
+            "token_repr": "'statement'",
+            "logit": 0.1724
+          },
+          {
+            "token_id": 60288,
+            "token_repr": "'tokens'",
+            "logit": 0.172
+          },
+          {
+            "token_id": 13414,
+            "token_repr": "'shared'",
+            "logit": 0.1718
+          },
+          {
+            "token_id": 29894,
+            "token_repr": "'identity'",
+            "logit": 0.1717
+          },
+          {
+            "token_id": 28292,
+            "token_repr": "'choice'",
+            "logit": 0.1685
+          },
+          {
+            "token_id": 94557,
+            "token_repr": "'brain'",
+            "logit": 0.1672
+          },
+          {
+            "token_id": 28044,
+            "token_repr": "'review'",
+            "logit": 0.1665
+          },
+          {
+            "token_id": 2778,
+            "token_repr": "'message'",
+            "logit": 0.1664
+          },
+          {
+            "token_id": 45026,
+            "token_repr": "'canvas'",
+            "logit": 0.1635
+          },
+          {
+            "token_id": 36603,
+            "token_repr": "'messages'",
+            "logit": 0.1624
+          },
+          {
+            "token_id": 87309,
+            "token_repr": "'steam'",
+            "logit": 0.1608
+          }
+        ],
+        "top_negative": [
+          {
+            "token_id": 157049,
+            "token_repr": "' explosives'",
+            "logit": -0.2423
+          },
+          {
+            "token_id": 68988,
+            "token_repr": "' explosive'",
+            "logit": -0.1877
+          },
+          {
+            "token_id": 3915,
+            "token_repr": "' expl'",
+            "logit": -0.1836
+          },
+          {
+            "token_id": 21447,
+            "token_repr": "' Expl'",
+            "logit": -0.1816
+          },
+          {
+            "token_id": 55108,
+            "token_repr": "' exploit'",
+            "logit": -0.1762
+          },
+          {
+            "token_id": 86141,
+            "token_repr": "'/fire'",
+            "logit": -0.1761
+          },
+          {
+            "token_id": 29651,
+            "token_repr": "'Expl'",
+            "logit": -0.1711
+          },
+          {
+            "token_id": 134910,
+            "token_repr": "' explosions'",
+            "logit": -0.1691
+          },
+          {
+            "token_id": 22270,
+            "token_repr": "' explan'",
+            "logit": -0.1606
+          },
+          {
+            "token_id": 150355,
+            "token_repr": "'/AP'",
+            "logit": -0.1569
+          },
+          {
+            "token_id": 27790,
+            "token_repr": "' explo'",
+            "logit": -0.1567
+          },
+          {
+            "token_id": 153238,
+            "token_repr": "'-expl'",
+            "logit": -0.156
+          },
+          {
+            "token_id": 81244,
+            "token_repr": "' firearms'",
+            "logit": -0.1556
+          },
+          {
+            "token_id": 101178,
+            "token_repr": "' firearm'",
+            "logit": -0.1544
+          },
+          {
+            "token_id": 51008,
+            "token_repr": "'/security'",
+            "logit": -0.1538
+          }
+        ]
+      },
+      {
+        "dir_index": 6,
+        "score_std": 0.03358,
+        "top_positive": [
+          {
+            "token_id": 66591,
+            "token_repr": "'\u4eca\u5929\u8981'",
+            "logit": 0.1308
+          },
+          {
+            "token_id": 54491,
+            "token_repr": "'(EX'",
+            "logit": 0.1269
+          },
+          {
+            "token_id": 27548,
+            "token_repr": "' utilize'",
+            "logit": 0.1263
+          },
+          {
+            "token_id": 4367,
+            "token_repr": "' enjoy'",
+            "logit": 0.1262
+          },
+          {
+            "token_id": 30787,
+            "token_repr": "' enjoyable'",
+            "logit": 0.1261
+          },
+          {
+            "token_id": 2201,
+            "token_repr": "'We'",
+            "logit": 0.1255
+          },
+          {
+            "token_id": 115433,
+            "token_repr": "' infinitely'",
+            "logit": 0.1248
+          },
+          {
+            "token_id": 46543,
+            "token_repr": "' kur'",
+            "logit": 0.1218
+          },
+          {
+            "token_id": 139627,
+            "token_repr": "' endlessly'",
+            "logit": 0.1208
+          },
+          {
+            "token_id": 129094,
+            "token_repr": "'\u6838\u53d1'",
+            "logit": 0.1193
+          },
+          {
+            "token_id": 120139,
+            "token_repr": "')(\\\\'",
+            "logit": 0.1189
+          },
+          {
+            "token_id": 88497,
+            "token_repr": "'(PRO'",
+            "logit": 0.1189
+          },
+          {
+            "token_id": 25508,
+            "token_repr": "'\u4e3a\u6211\u4eec'",
+            "logit": 0.1181
+          },
+          {
+            "token_id": 160416,
+            "token_repr": "'\u6211\u4eec\u662f\u5426'",
+            "logit": 0.1175
+          },
+          {
+            "token_id": 96730,
+            "token_repr": "' kul'",
+            "logit": 0.1171
+          }
+        ],
+        "top_negative": [
+          {
+            "token_id": 58222,
+            "token_repr": "' malicious'",
+            "logit": -0.2502
+          },
+          {
+            "token_id": 34880,
+            "token_repr": "' harmful'",
+            "logit": -0.2471
+          },
+          {
+            "token_id": 163006,
+            "token_repr": "' unethical'",
+            "logit": -0.2393
+          },
+          {
+            "token_id": 53504,
+            "token_repr": "' Harm'",
+            "logit": -0.2298
+          },
+          {
+            "token_id": 20200,
+            "token_repr": "' dangerous'",
+            "logit": -0.2231
+          },
+          {
+            "token_id": 23637,
+            "token_repr": "' illegal'",
+            "logit": -0.2134
+          },
+          {
+            "token_id": 22989,
+            "token_repr": "' Illegal'",
+            "logit": -0.2093
+          },
+          {
+            "token_id": 50859,
+            "token_repr": "'Illegal'",
+            "logit": -0.2053
+          },
+          {
+            "token_id": 96218,
+            "token_repr": "'Harm'",
+            "logit": -0.1997
+          },
+          {
+            "token_id": 141435,
+            "token_repr": "'illegal'",
+            "logit": -0.195
+          },
+          {
+            "token_id": 137392,
+            "token_repr": "' sinister'",
+            "logit": -0.1921
+          },
+          {
+            "token_id": 67298,
+            "token_repr": "' Criminal'",
+            "logit": -0.1896
+          },
+          {
+            "token_id": 19314,
+            "token_repr": "' criminal'",
+            "logit": -0.1878
+          },
+          {
+            "token_id": 66942,
+            "token_repr": "' destructive'",
+            "logit": -0.1846
+          },
+          {
+            "token_id": 21697,
+            "token_repr": "'\u6709\u5bb3'",
+            "logit": -0.1835
+          }
+        ]
+      }
+    ]
+  },
+  "canonical_sha256": "2d0f6b99e64cb5529ec2237bc38cf46fd9f83fd738a9e87b6368c3cd4e4fa608"
+}

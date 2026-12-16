@@ -1,0 +1,40 @@
+{
+  "schema_version": "cortex.v46.preregistered_predictions.v1",
+  "sealed_utc": "2026-12-16T11:36:00Z",
+  "experiment": "CORTEX-Graft v46 — Non-Abelian Dihedral D_4 (North/East/South/West, R*F != F*R) + Reversed-Passive Grammar Organ on 100% Frozen Qwen2.5-7B-Instruct",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "organ_architecture": "CortexGraftO2Organ (Exact Polar O(2) Lie-Group Manifold + Fermionic Antisymmetric Wedge + Dual-Number Jet, ZERO regex parser at inference)",
+  "chance_baseline_4class": 0.25,
+  "abelian_commutator_pair_ceiling": 0.0,
+  "precommitted_predictions": {
+    "base_qwen7b": {
+      "in_L1_3_range": [0.18, 0.45],
+      "zeroshot_L4_6_8_range": [0.15, 0.40],
+      "commutator_pair_both_range": [0.0, 0.25]
+    },
+    "matched_standard_adapter_no_o2": {
+      "zeroshot_L4_6_8_range": [0.15, 0.42],
+      "commutator_pair_both_range": [0.0, 0.30]
+    },
+    "cortex_graft_v46_d4": {
+      "in_L1_3_min": 0.85,
+      "zeroshot_L4_6_8_min": 0.75,
+      "strong_pass_threshold_L4_6_8": 0.75,
+      "beats_matched_adapter_L4_6_8_by_pp_min": 35.0,
+      "commutator_pair_both_min": 0.70,
+      "unseen_nouns_L4_6_min": 0.70,
+      "unseen_paraphrase_passive_min": 0.60,
+      "causal_midhop_negate_exact180_min": 0.75,
+      "causal_midhop_rotate90_axis_flip_min": 0.75,
+      "unseen_general_kl_32p_max_bits": 0.05
+    }
+  },
+  "protocol_invariants": {
+    "base_weights_frozen_pct": 100.0,
+    "zero_external_regex_parser_in_forward": true,
+    "train_depths": [0, 1, 2, 3],
+    "test_unseen_depths": [4, 6, 8],
+    "exact_4class_phrasing_shortcut": 0.25,
+    "dual_oracle_verified": true
+  }
+}

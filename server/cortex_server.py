@@ -349,6 +349,16 @@ def _get_tracelab_v5_engine():
         return eng
 
 
+def _load_organ_bus_summary() -> dict[str, Any]:
+    try:
+        from cortex_lab.organ_bus import build_default_cortex_organ_bus
+        res = build_default_cortex_organ_bus(REPO_ROOT).summary()
+        res["status"] = "ok"
+        return res
+    except Exception as exc:
+        return {"status": "error", "error": str(exc), "slots": []}
+
+
 def build_tracelab_summary() -> dict[str, Any]:
     """Read sealed TraceLab v0.1..v0.5 & CORTEX v44 convergence receipts cleanly without PyTorch."""
     tl_root = DATA_DIR / "tracelab"
@@ -2168,15 +2178,26 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v43_trackB": _load_opt("v43_trackB_open_ended_truth_decoder.json"),
                     "v44_trackA": _load_opt("v44_trackA_convergence_15k_vs_7b.json"),
                     "v44_trackB": _load_opt("v44_trackB_marine_control.json"),
+                    "v45_graft": _load_opt("v45_cortex_graft_o2_7b.json"),
+                    "v46_d4": _load_opt("v46_nonabelian_d4_passive_graft_7b.json"),
+                    "v47_transfer": _load_opt("v47_cross_arch_organ_transfer.json"),
+                    "v48_bus": _load_opt("v48_program_state_organ_bus_crucible.json"),
+                    "organ_bus": _load_organ_bus_summary(),
                     "xray_audits": {
                         "deepseek_v41_official": _load_opt("external_audits/deepseek_v41_official_1214/cortex_deepseek_v41_official_1017_to_1214_xray.json"),
                         "blackfrost_48shard": _load_opt("external_audits/blackfrost_dsv41_derisked/cortex_blackfrost_48shard_complete_audit.json"),
                         "0xsero_48shard": _load_opt("external_audits/0xsero_dsv41_obliterated/cortex_0xsero_48shard_complete_audit.json"),
                         "qwen25_7b_sft": _load_opt("external_audits/qwen25_7b_base_to_instruct/cortex_qwen25_7b_base_to_instruct_xray.json"),
+                        "obliteratus_kimi_28t": _load_opt("external_audits/obliteratus_kimi_k31_pro_xray.json"),
+                        "obliteratus_kimi_v4_decode": _load_opt("external_audits/obliteratus_kimi_k31_xray_v4_decode.json"),
                     },
                     "minted_cvecs": cvecs,
                 }
             )
+            return
+
+        if path == "/api/organ_bus/status":
+            self._send_json(_load_organ_bus_summary())
             return
 
         if path == "/api/tracelab/summary":

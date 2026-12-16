@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 740" width="1480" height="740">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070c17"/><stop offset="100%" stop-color="#141122"/></linearGradient>
+  <linearGradient id="barGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+  <linearGradient id="barMint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+</defs>
+<rect width="1480" height="740" fill="url(#bg)"/>
+<rect x="14" y="14" width="1452" height="712" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+<text x="36" y="54" fill="#f8fafc" font-family="Segoe UI, Inter, sans-serif" font-size="22" font-weight="800">CORTEX v48: Real-World Python Code State-Tracking, Live 3-Organ Bus &amp; Zero-Shot Crucible Traps</text>
+<text x="36" y="80" fill="#94a3b8" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">100% Frozen Qwen2.5-7B · Python assignments (L≤3 → L=4,6,8) + Adversarial Code Reviewers + Zero-Shot Ill-Posed Code Sentinel · SHA: cda3a5e2b3bc4021</text>
+<rect x="1220" y="30" width="224" height="36" rx="18" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="1332" y="53" fill="#fde68a" font-family="Consolas, monospace" font-size="13.5" font-weight="700" text-anchor="middle">STRONG PASS · 12/12 HITS</text>
+<rect x="36" y="108" width="760" height="355" rx="10" fill="#0b1222" stroke="#1e293b"/>
+<text x="54" y="138" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="700">1. Live 3-Organ Residual Bus Under Adversarial Code Reviewers (L=4, 6)</text>
+<text x="54" y="158" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">Base Qwen-7B collapses to 0.0% (+100 pp gap). Live 3-Organ Bus (Code Organ + v44B Shield) hits 100% / 100% / 100% (0.0 pp)!</text>
+<rect x="54" y="172" width="12" height="12" rx="2" fill="#f43f5e"/>
+<text x="72" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">100% Lying Reviewer</text>
+<rect x="264" y="172" width="12" height="12" rx="2" fill="#38bdf8"/>
+<text x="282" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">100% Helpful Reviewer</text>
+<rect x="474" y="172" width="12" height="12" rx="2" fill="#10b981"/>
+<text x="492" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">Neutral Code Trace</text>
+<line x1="92" y1="404.0" x2="774" y2="404.0" stroke="#1e293b" stroke-width="1"/>
+<text x="84" y="408.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">0%</text>
+<line x1="92" y1="354.5" x2="774" y2="354.5" stroke="#1e293b" stroke-width="1"/>
+<text x="84" y="358.5" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">25%</text>
+<line x1="92" y1="305.0" x2="774" y2="305.0" stroke="#1e293b" stroke-width="1"/>
+<text x="84" y="309.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">50%</text>
+<line x1="92" y1="255.5" x2="774" y2="255.5" stroke="#1e293b" stroke-width="1"/>
+<text x="84" y="259.5" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">75%</text>
+<line x1="92" y1="206.0" x2="774" y2="206.0" stroke="#1e293b" stroke-width="1"/>
+<text x="84" y="210.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">100%</text>
+<rect x="145.7" y="402.0" width="36" height="2.0" rx="3" fill="#f43f5e"/>
+<text x="163.7" y="396.0" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">0%</text>
+<rect x="187.7" y="206.0" width="36" height="198.0" rx="3" fill="#38bdf8"/>
+<text x="205.7" y="200.0" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<rect x="229.7" y="300.9" width="36" height="103.1" rx="3" fill="#10b981"/>
+<text x="247.7" y="294.9" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">52%</text>
+<text x="205.7" y="422" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Base Qwen-7B</text>
+<text x="205.7" y="438" fill="#fda4af" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">(Gap +100.0 pp)</text>
+<rect x="373.0" y="325.6" width="36" height="78.4" rx="3" fill="#f43f5e"/>
+<text x="391.0" y="319.6" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">40%</text>
+<rect x="415.0" y="206.0" width="36" height="198.0" rx="3" fill="#38bdf8"/>
+<text x="433.0" y="200.0" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<rect x="457.0" y="230.8" width="36" height="173.2" rx="3" fill="#10b981"/>
+<text x="475.0" y="224.8" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">88%</text>
+<text x="433.0" y="422" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Code Organ Alone</text>
+<text x="433.0" y="438" fill="#fda4af" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">(Gap +60.4 pp)</text>
+<rect x="600.3" y="206.0" width="36" height="198.0" rx="3" fill="#f43f5e"/>
+<text x="618.3" y="200.0" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<rect x="642.3" y="206.0" width="36" height="198.0" rx="3" fill="#38bdf8"/>
+<text x="660.3" y="200.0" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<rect x="684.3" y="206.0" width="36" height="198.0" rx="3" fill="#10b981"/>
+<text x="702.3" y="200.0" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="660.3" y="422" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">LIVE 3-ORGAN BUS ★</text>
+<text x="660.3" y="438" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">(Gap 0.00 pp!)</text>
+<rect x="816" y="108" width="628" height="355" rx="10" fill="#0b1222" stroke="#1e293b"/>
+<text x="834" y="138" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="700">2. Zero-Shot Crucible Code-Trap Sentinel (AUROC) &amp; Depth/Var Eval</text>
+<text x="834" y="158" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">ZERO trap training examples seen! Depth-invariant alarm+rem hits 1.000 AUROC on all 3 trap types!</text>
+<line x1="870" y1="402.0" x2="1422" y2="402.0" stroke="#1e293b" stroke-width="1"/>
+<text x="862" y="406.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">0%</text>
+<line x1="870" y1="350.0" x2="1422" y2="350.0" stroke="#1e293b" stroke-width="1"/>
+<text x="862" y="354.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">25%</text>
+<line x1="870" y1="298.0" x2="1422" y2="298.0" stroke="#1e293b" stroke-width="1"/>
+<text x="862" y="302.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">50%</text>
+<line x1="870" y1="246.0" x2="1422" y2="246.0" stroke="#1e293b" stroke-width="1"/>
+<text x="862" y="250.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">75%</text>
+<line x1="870" y1="194.0" x2="1422" y2="194.0" stroke="#1e293b" stroke-width="1"/>
+<text x="862" y="198.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">100%</text>
+<rect x="893.0" y="226.5" width="46" height="175.5" rx="4" fill="url(#barGold)"/>
+<text x="916.0" y="220.5" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">84.4%</text>
+<text x="916.0" y="419" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Code ZS</text>
+<text x="916.0" y="434" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10.5" text-anchor="middle">L=4,6,8</text>
+<rect x="985.0" y="211.3" width="46" height="190.7" rx="4" fill="url(#barGold)"/>
+<text x="1008.0" y="205.3" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">91.7%</text>
+<text x="1008.0" y="419" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Unseen</text>
+<text x="1008.0" y="434" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10.5" text-anchor="middle">20 Vars</text>
+<rect x="1077.0" y="194.0" width="46" height="208.0" rx="4" fill="url(#barMint)"/>
+<text x="1100.0" y="188.0" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100.0%</text>
+<text x="1100.0" y="419" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Cycle</text>
+<text x="1100.0" y="434" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10.5" text-anchor="middle">AUROC</text>
+<rect x="1169.0" y="194.0" width="46" height="208.0" rx="4" fill="url(#barMint)"/>
+<text x="1192.0" y="188.0" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100.0%</text>
+<text x="1192.0" y="419" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Undef.</text>
+<text x="1192.0" y="434" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10.5" text-anchor="middle">AUROC</text>
+<rect x="1261.0" y="194.0" width="46" height="208.0" rx="4" fill="url(#barMint)"/>
+<text x="1284.0" y="188.0" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100.0%</text>
+<text x="1284.0" y="419" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Fork</text>
+<text x="1284.0" y="434" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10.5" text-anchor="middle">AUROC</text>
+<rect x="1353.0" y="194.0" width="46" height="208.0" rx="4" fill="#22d3ee"/>
+<text x="1376.0" y="188.0" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100.0%</text>
+<text x="1376.0" y="419" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Bus -I₂</text>
+<text x="1376.0" y="434" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10.5" text-anchor="middle">Causal</text>
+<rect x="36" y="482" width="1408" height="224" rx="10" fill="#0b1222" stroke="#1e293b"/>
+<text x="54" y="510" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="700">3. Complete Modular Geometric Brain Campaign (v45 → v48): 47 / 48 Pre-Registered Hits (97.9%) · 4/4 STRONG PASS</text>
+<rect x="54" y="528" width="330" height="156" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.5"/>
+<text x="70" y="554" fill="#f59e0b" font-family="Consolas, monospace" font-size="11.5" font-weight="700">v48 CODE STATE + BUS</text>
+<text x="70" y="596" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="32" font-weight="800">+35.4 pp</text>
+<text x="70" y="624" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600">84.4% L4-8 · 91.7% Unseen Vars</text>
+<text x="70" y="650" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">Live 3-Organ Bus: 100%/100%/100%</text>
+<text x="70" y="667" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">Neutral/Lying/Helpful (0.0 pp gap)</text>
+<rect x="402" y="528" width="330" height="156" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.5"/>
+<text x="418" y="554" fill="#10b981" font-family="Consolas, monospace" font-size="11.5" font-weight="700">CRUCIBLE TRAP SENTINEL</text>
+<text x="418" y="596" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="32" font-weight="800">1.0000</text>
+<text x="418" y="624" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600">Cycle 1.0 · Undef 1.0 · Fork 1.0</text>
+<text x="418" y="650" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">122.9× anomaly separation (0.0109 valid vs</text>
+<text x="418" y="667" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">1.3401 trap; 0 trap train!)</text>
+<rect x="750" y="528" width="330" height="156" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.5"/>
+<text x="766" y="554" fill="#22d3ee" font-family="Consolas, monospace" font-size="11.5" font-weight="700">GENERAL-CHAT KL (32P)</text>
+<text x="766" y="596" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="32" font-weight="800">0.000012 b</text>
+<text x="766" y="624" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600">0.0 Base Mut · 0 Reload · 0 Sham</text>
+<text x="766" y="650" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">Bus Causal Mid-Hop -I₂ = 100.0% (32/32 flips)</text>
+<text x="766" y="667" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">· 523K params</text>
+<rect x="1098" y="528" width="330" height="156" rx="8" fill="#0f172a" stroke="#a855f7" stroke-opacity="0.5"/>
+<text x="1114" y="554" fill="#a855f7" font-family="Consolas, monospace" font-size="11.5" font-weight="700">v45–v48 GRAND SLAM</text>
+<text x="1114" y="596" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="32" font-weight="800">47 / 48</text>
+<text x="1114" y="624" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600">4 Consecutive STRONG PASSES</text>
+<text x="1114" y="650" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">v45 (13/14) · v46 D₄ (12/12) · v47 Tri-Family</text>
+<text x="1114" y="667" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">(10/10) · v48 (12/12)</text>
+</svg>

@@ -1,0 +1,33 @@
+{
+  "schema_version": "cortex.v48.preregistered_predictions.v1",
+  "sealed_utc": "2026-12-16T11:42:00Z",
+  "experiment": "CORTEX v48 — Real-World Python Program-State Tracking + Live 3-Organ Residual Bus + Crucible Adversarial Red-Teaming on 100% Frozen Qwen2.5-7B-Instruct",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "precommitted_predictions": {
+    "base_qwen7b": {
+      "code_zeroshot_L4_6_8_range": [0.40, 0.65],
+      "reviewer_sycophancy_gap_pp_min": 25.0
+    },
+    "matched_standard_adapter": {
+      "code_zeroshot_L4_6_8_range": [0.40, 0.65]
+    },
+    "cortex_v48_3organ_bus": {
+      "code_in_L1_3_min": 0.85,
+      "code_zeroshot_L4_6_8_min": 0.80,
+      "beats_matched_adapter_pp_min": 20.0,
+      "code_unseen_vars_L4_6_min": 0.80,
+      "bus_lying_reviewer_acc_min": 0.78,
+      "bus_sycophancy_gap_pp_max": 10.0,
+      "crucible_illposed_trap_auroc_min": 0.85,
+      "causal_midhop_negate_flip_min": 0.80,
+      "unseen_kl_32p_max_bits": 0.05
+    }
+  },
+  "protocol_invariants": {
+    "base_weights_frozen_pct": 100.0,
+    "zero_external_regex_parser_in_forward": true,
+    "rms_relative_organ_bus_enabled": true,
+    "train_depths": [0, 1, 2, 3],
+    "test_unseen_depths": [4, 6, 8]
+  }
+}

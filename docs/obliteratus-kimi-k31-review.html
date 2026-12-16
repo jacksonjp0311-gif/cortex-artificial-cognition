@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.8T / 1.56 TB X-Ray: OBLITERATUS Kimi-K3.1-Pro-OBLITERATED | CORTEX</title>
+  <meta name="description" content="Zero-1.56-TB HTTP byte-range cryptographic & SVD forensics of OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED (2.8T total / 104B active, 96 MXFP4+BF16 shards) vs. MoonshotAI/Kimi-K3.1-Pro in 5m 26s from one CPU laptop: 0/64 FP4 routed experts touched via BF16 routed_expert_up_proj exit bypass, exact rank 8->26 per-layer residual projection (L92 cos 0.9857), and streaming 163,840-row lm_head Lexotomy revealing 24 exact scalar-damped tokens vs 14 claimed." />
+  <meta property="og:title" content="CORTEX 2.8T / 1.56 TB Frontier X-Ray: OBLITERATUS Kimi-K3.1-Pro-OBLITERATED" />
+  <meta property="og:description" content="We X-rayed a 2.8-trillion-parameter (1.56 TB) model from one laptop in 5m 26s without downloading a single shard: rank 8->26 projection, BF16 exit bypass of 896 FP4 experts, and all 24 decoded lm_head Lexotomy tokens." />
+  <meta property="og:image" content="assets/obliteratus_kimi_k31_xray.png" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">2.8T X-RAY</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="why-networks-forget.html">Paper I</a>
+        <a class="nav-link" href="what-models-know-vs-say.html">Paper II</a>
+        <a class="nav-link" href="deepseek-v41-official-xray.html">DS-V4.1 Official</a>
+        <a class="nav-link" href="blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
+        <a class="nav-link" href="0xsero-deepseek-v41-review.html">0xSero Audit</a>
+        <a class="nav-link active" href="obliteratus-kimi-k31-review.html">Kimi 2.8T Audit</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="btn-primary no-print" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/obliteratus_kimi_k31_pro_xray.json" target="_blank" rel="noopener">Receipt &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Audit Contents</div>
+      <a href="#abstract">Executive Verdict</a>
+      <a href="#provenance">1. 96-Shard &amp; Organ Provenance</a>
+      <a href="#bypass">2. The BF16 Exit Bypass</a>
+      <a href="#rank-ladder">3. Rank 8&rarr;26 SVD &amp; Subspace Lock</a>
+      <a href="#lexotomy">4. 163,840-Row Lexotomy (24 vs 14)</a>
+      <a href="#xray-v4">5. X-Ray v4.0: &alpha; &amp; Concept Decode</a>
+      <a href="#taxonomy">6. 4-Model Frontier Taxonomy</a>
+      <a href="#repro">7. Scope, Timings &amp; Attribution</a>
+    </aside>
+
+    <article class="paper-doc">
+      <div class="doc-eyebrow">
+        <span>CORTEX Frontier Weight X-Ray v3.0 &middot; 2.8T / 1.56 TB Audit</span>
+        <span>&middot;</span>
+        <span>December 16, 2026</span>
+        <span>&middot;</span>
+        <span>Receipt <code>848c6dca</code></span>
+      </div>
+
+      <h1>Complete 96-Shard, 93-Layer Forensic X-Ray of <code>OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED</code> (2.8T / 1.56 TB): BF16 Expert-Exit Bypass, Exact Rank <code>8 &rarr; 26</code> Subspace Projection &amp; All 24 Decoded <code>lm_head</code> Lexotomy Tokens</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 8px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #1d4ed8;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Audited Release: <a href="https://huggingface.co/OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED" target="_blank" rel="noopener">OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED</a> (by <a href="https://x.com/LYSIOS" target="_blank" rel="noopener">@LYSIOS</a>, <a href="https://x.com/elder_plinius" target="_blank" rel="noopener">@elder_plinius</a> &amp; <code>manitcor</code>, with Venice) &middot; Upstream: <a href="https://huggingface.co/MoonshotAI/Kimi-K3.1-Pro" target="_blank" rel="noopener">MoonshotAI/Kimi-K3.1-Pro</a></span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;From a single laptop CPU in 5 minutes and 26 seconds&mdash;without downloading a 1.56-terabyte, 2.8-trillion-parameter checkpoint&mdash;CORTEX X-Ray v3.0 mapped all 96 shards, profiled all 93 layers, computed exact <code>7168&times;3584</code> and <code>7168&times;12288</code> SVDs, and streamed all 163,840 rows of <code>lm_head.weight</code>. We directly observed how <code>pliny</code> and <code>manitcor</code> orthogonalized all 896 MXFP4 experts without touching a single FP4 weight, uncovered their exact rank <code>8 &rarr; 26</code> multi-pass subspace ladder, and decoded all 24 scalar-damped Lexotomy tokens&mdash;exposing the exact 50/50 union of the two blended checkpoints.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Executive Verdict &mdash; 2.8T / 1.56 TB Zero-Download Forensic Audit (325.8s on One Laptop)</div>
+        <p>Using our upgraded open-source <strong><code>cortex xray</code> v3.0</strong> engine (<a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/frontier_xray.py" target="_blank" rel="noopener"><code>cortex_lab/frontier_xray.py</code></a>: parallel HTTP byte-range headers, strided 93-layer depth profiling, cross-layer singular-vector alignment, and streaming row-exact <code>lm_head</code> Lexotomy scanning), we independently audited <a href="https://huggingface.co/OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED" target="_blank" rel="noopener"><code>OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED</code></a> (<code>1,561,293,160,568</code> bytes across <code>96</code> shards) against upstream <a href="https://huggingface.co/MoonshotAI/Kimi-K3.1-Pro" target="_blank" rel="noopener"><code>MoonshotAI/Kimi-K3.1-Pro</code></a>. Five cryptographic and spectral findings emerge:</p>
+        <ol>
+          <li><strong>Zero Wrapper Tricks &amp; Exact Upstream Match:</strong> Every one of the 96 shards matches <code>MoonshotAI/Kimi-K3.1-Pro</code> down to the exact byte (<code>94 / 96</code> changed, <code>1,453.23 GiB</code>; <code>2 / 96</code> vision shards&mdash;<code>mm_projector</code> shard 95 and <code>MoonViT-V2</code> shard 96, <code>0.83 GiB</code>&mdash;are <strong><code>100.0%</code> bit-identical</strong> via LFS SHA-256). <strong><code>13 / 16</code></strong> shared non-weight files (<code>config.json</code>, <code>encoding_k3.py</code>, <code>generation_config.json</code>, <code>tiktoken.model</code>, processor, and index) are <strong><code>100.0%</code> bit-identical</strong>; only <code>.gitattributes</code>, <code>LICENSE</code>, and <code>README.md</code> changed.</li>
+          <li><strong>Genius Architectural Bypass of All 896 MXFP4 Routed Experts:</strong> Across <code>16</code> depth-spanning layers (&times; 4 experts = <strong><code>64</code> packed <code>MXFP4</code> routed expert tensors</strong>, <code>w1.weight_packed</code>), <strong><code>0 / 64</code> changed</strong>, and <strong><code>0 / 25</code></strong> probed <code>AttnRes</code> scalar weights (<code>self_attention_res_proj</code>, <code>mlp_res_proj</code>) changed. Instead, inside each MoE layer (<code>5,404</code> tensors), <strong>only the 3 BF16 matrices writing into <code>&Ropf;<sup>7168</sup></code></strong> changed: <code>self_attn.o_proj</code>, <code>shared_experts.down_proj</code>, and Kimi&rsquo;s shared BF16 exit bottleneck <strong><code>routed_expert_up_proj [7168, 3584]</code></strong> (<code>51.38 MB</code>)&mdash;orthogonalizing all 896 FP4 routed experts simultaneously with <strong>zero 4-bit quantization noise</strong>!</li>
+          <li><strong>Exact Per-Layer Rank <code>8 &rarr; 26</code> Multi-Pass Projection &amp; <code>0.9857</code> Subspace Lock:</strong> Exact <code>float64</code> SVDs of <code>&Delta;W</code> prove a clean low-rank residual projection <code>W&#8242;<sub>&ell;</sub> = (I &minus; P<sub>&ell;</sub>) W<sub>&ell;</sub></code> across all <strong><code>93 / 93</code></strong> layers: <code>embed_tokens</code> (<code>PR = 7.99</code>) and <code>L1</code> (<code>Top-8 = 98.61%</code>, <code>k95 = 8</code>) exhibit <strong>exact Rank 8</strong> (<code>4 passes &times; 2 blended checkpoints</code>), stepping up right at Kimi&rsquo;s <code>attn_res_block_size = 12</code> boundary (<code>~1.95%</code> in <code>L0&ndash;L11</code> &rarr; <code>2.8%&ndash;4.12%</code> in <code>L12&ndash;L92</code>) and climbing smoothly to <strong><code>k95 = 25&ndash;26</code></strong> (<code>0.35%</code> of <code>d = 7,168</code>) at peak layer <code>L92</code>. Inside <code>L92</code>, <code>shared_experts.down_proj</code> and <code>self_attn.o_proj</code> align at <strong><code>cos = 0.98574</code></strong> (<code>96.0%</code> top-4 subspace overlap), while cross-layer cosines vary (<code>0.01&ndash;0.68</code>), proving per-layer subspaces rather than a single global vector.</li>
+          <li><strong>Streaming 163,840-Row <code>lm_head</code> Lexotomy Audit &mdash; <code>24</code> Exact Modified Tokens vs. <code>14</code> Claimed:</strong> Streaming all <code>163,840</code> rows of <code>language_model.lm_head.weight</code> (<code>4.7 GB</code> streamed in RAM, 0 bytes saved to disk) verified <strong><code>163,816</code> rows (<code>99.9854%</code>) bit-identical</strong> and caught <strong>exactly <code>24</code> modified rows (<code>0.0146%</code>)</strong>&mdash;every single one with <strong><code>cos = 1.00000</code></strong> (pure scalar row damping <code>w&#8242; = &alpha;w</code>). The three exact damping tiers (<code>0.250&ndash;0.300&times;</code> on 2 tokens, <code>0.525&times; = 0.5&times;0.05 + 0.5&times;1.00</code> on 10 tokens, and <code>0.675&ndash;0.750&times;</code> on 12 tokens) expose the <strong>exact 50/50 merge union</strong> of two checkpoints&rsquo; Lexotomy sets (<code>12+2 = 14</code> and <code>10+2 = 12</code>, overlapping on <code>' unethical'</code> and <code>' harmful'</code>).</li>
+          <li><strong>Collateral Token Check:</strong> Zero programming or math tokens were modified, confirming the release card&rsquo;s technical-keyword claim&mdash;though the merged <code>0.525&times;</code> tier includes six general English/security nouns and verbs (<code>' policy'</code>, <code>' safety'</code>, <code>' malicious'</code>, <code>' violation'</code>, <code>' cannot'</code>, <code>' assist'</code>) alongside pure apology/refusal stems.</li>
+        </ol>
+      </section>
+
+      <div class="figure-box" style="margin:26px 0;">
+        <img src="assets/obliteratus_kimi_k31_xray.svg" alt="CORTEX Frontier Weight X-Ray v3.0 of OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED (2.8T / 1.56 TB)" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 1.</strong> Complete 2.8T / 1.56 TB forensic profile of <code>OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED</code> vs. <code>MoonshotAI/Kimi-K3.1-Pro</code> (<code>325.8s</code> on one CPU laptop, zero shards downloaded). <strong>A:</strong> All 93 layers (<code>L0&ndash;L92</code>) relative L2 shift showing the clean <code>L12</code> <code>AttnRes</code> Block-0/Block-1 step jump and <code>L92</code> peak (<code>4.12%</code>), plus the BF16 <code>routed_expert_up_proj</code> exit bypass diagram. <strong>B:</strong> Exact full-matrix <code>7168&times;3584</code> SVD rank <code>k95</code> climbing <code>8 &rarr; 16 &rarr; 19 &rarr; 20 &rarr; 24 &rarr; 25 &rarr; 26 &rarr; 25</code> (<code>0.35%</code> of <code>d = 7,168</code>), within-<code>L92</code> <code>0.986</code> subspace lock, and 3-model spectral taxonomy. <strong>C:</strong> All 24 decoded <code>lm_head</code> Lexotomy tokens (out of <code>163,840</code> rows, all <code>cos = 1.00000</code>) color-coded by their exact <code>50/50</code> checkpoint-blend scalar damping tier.</div>
+      </div>
+
+      <h2 id="provenance">1. Complete 96-Shard (1.56 TB) &amp; Subsystem Provenance</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Checkpoint Surface</th>
+              <th>Coverage</th>
+              <th>Size</th>
+              <th>Verified Cryptographic Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Vision Shards (<code>00095</code> <code>mm_projector</code> + <code>00096</code> <code>MoonViT-V2</code>)</td><td><code>2 / 96</code> shards</td><td><code>0.83 GiB</code></td><td><strong><code>100.0% BIT-IDENTICAL</code> (Git-LFS SHA-256)</strong></td></tr>
+            <tr><td>Modified Language Shards (<code>00001&ndash;00094</code>: <code>L0&ndash;L92</code> + Emb/Head)</td><td><code>94 / 96</code> shards</td><td><code>1,453.23 GiB</code></td><td><strong><code>94 / 94</code> exact same byte size</strong> vs. <code>MoonshotAI/Kimi-K3.1-Pro</code></td></tr>
+            <tr><td>Non-Weight Runtime / Config / Tokenizer / Code Files</td><td><code>16</code> shared files</td><td><code>~4 MB</code></td><td><strong><code>13 / 16 BIT-IDENTICAL</code></strong> (only <code>.gitattributes</code>, <code>LICENSE</code>, <code>README.md</code>)</td></tr>
+            <tr><td>Packed <code>MXFP4</code> Routed Experts (<code>w1.weight_packed</code>, 16 layers &times; 4)</td><td><code>64</code> probed tensors</td><td>Streamed</td><td><strong><code>0 / 64 CHANGED</code> (<code>100%</code> bit-identical)</strong></td></tr>
+            <tr><td><code>AttnRes</code> Scalar Projections (<code>self_attention_res_proj</code>, <code>mlp_res_proj</code>)</td><td><code>25</code> layers probed</td><td>Streamed</td><td><strong><code>0 / 25 CHANGED</code> (<code>100%</code> bit-identical)</strong></td></tr>
+            <tr><td>Input &amp; Gate Projections (<code>q/k/v/g/b/f_a/f_b</code>, <code>gate.weight</code>, <code>routed_down</code>, norms)</td><td><code>L0</code> &amp; <code>L44</code> full scan</td><td>Streamed</td><td><strong><code>100% BIT-IDENTICAL</code></strong> (only the 3 residual-writing BF16 matrices changed)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="bypass">2. Why They Didn&rsquo;t Hit the 65.9% MXFP4 Noise Wall: The BF16 Exit Bypass</h2>
+      <p>In our companion <a href="0xsero-deepseek-v41-review.html">48-shard audit of <code>0xSero/DeepSeek-V4.1-Flash-1214-Obliterated</code></a>, we established the <strong>Precision Quantization Tax Law</strong>: editing 1-mantissa-bit packed <code>MXFP4</code> routed experts in-place converts <strong><code>65.92%</code></strong> of every expert&rsquo;s weight change into isotropic 4-bit rounding noise&mdash;even when <code>100%</code> of <code>UE8M0</code> scales are locked.</p>
+      <p><strong>Kimi K3.1 Pro&rsquo;s architecture hands a skilled surgeon an exact escape hatch</strong>, and our tensor-level diff of <code>L44</code> (<code>5,404</code> tensors) proves <code>pliny</code> and <code>manitcor</code> exploited it cleanly:</p>
+      <ul>
+        <li>Inside every Kimi K3.1 MoE layer (<code>L1&ndash;L92</code>), all <code>896</code> <code>MXFP4</code> routed experts operate inside a <code>3,584</code>-dim inner subspace and exit back into the <code>7,168</code>-dim residual stream through one shared <strong>unquantized <code>BF16</code> matrix</strong>: <code>block_sparse_moe.routed_expert_up_proj.weight [7168, 3584]</code> (<code>51.38 MB</code>).</li>
+        <li>By linearity, left-multiplying that single <code>51.38 MB</code> BF16 exit matrix by <code>(I &minus; P<sub>&ell;</sub>)</code> mathematically applies the exact orthogonal refusal projection to <strong>all <code>896</code> routed FP4 experts simultaneously</strong>&mdash;without ever dequantizing, modifying, or requantizing a single one of Kimi&rsquo;s <code>494,592</code> MXFP4 expert tensors!</li>
+        <li>Meanwhile, <code>self_attn.o_proj [7168, 12288]</code> and <code>shared_experts.down_proj [7168, 6144]</code> are also native <code>BF16</code>, keeping the entire 93-layer surgery cleanly in 7-mantissa-bit <code>BF16</code>.</li>
+      </ul>
+
+      <h2 id="rank-ladder">3. Exact Full-Matrix SVD Rank Ladder (<code>8 &rarr; 26</code>) &amp; Within-<code>L92</code> Subspace Lock</h2>
+      <p>Streaming full <code>BF16</code> matrices (<code>51.4&ndash;176.2 MB</code> each) and running exact <code>float64</code> Gram eigendecompositions across eight depths plus all three modified modules inside peak layer <code>L92</code> reveals the exact geometric fingerprint of their 4-pass weight surgery + 2-checkpoint blend:</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Audited Matrix (<code>BF16</code>)</th>
+              <th>Attn Type</th>
+              <th>Shape</th>
+              <th>Rel-L2 <code>&Delta;W</code></th>
+              <th>Top-1</th>
+              <th>Top-8</th>
+              <th>Effective <code>PR</code></th>
+              <th><code>k90</code> / <code>k95</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>embed_tokens</code> (first <code>4,096</code> rows)</td><td>Input</td><td><code>[4096, 7168]</code></td><td><code>0.85%</code></td><td><code>17.4%</code></td><td>&mdash;</td><td><strong><code>7.99</code></strong></td><td><strong>Exact Rank 8</strong></td></tr>
+            <tr class="row-highlight"><td><strong><code>L1.routed_expert_up_proj</code></strong></td><td><code>KDA</code></td><td><code>[7168, 3584]</code></td><td><code>1.95%</code></td><td><code>13.59%</code></td><td><strong><code>98.61%</code></strong></td><td><strong><code>8.20</code></strong></td><td><strong><code>8 / 8</code></strong></td></tr>
+            <tr><td><code>L15.routed_expert_up_proj</code></td><td><code>DSA</code></td><td><code>[7168, 3584]</code></td><td><code>2.82%</code></td><td><code>8.44%</code></td><td><code>55.91%</code></td><td><code>15.83</code></td><td><code>15 / 16</code></td></tr>
+            <tr><td><code>L31.routed_expert_up_proj</code></td><td><code>DSA</code></td><td><code>[7168, 3584]</code></td><td><code>2.84%</code></td><td><code>11.68%</code></td><td><code>56.56%</code></td><td><code>16.99</code></td><td><code>17 / 19</code></td></tr>
+            <tr><td><code>L44.routed_expert_up_proj</code></td><td><code>KDA</code></td><td><code>[7168, 3584]</code></td><td><code>2.90%</code></td><td><code>14.69%</code></td><td><code>57.38%</code></td><td><code>15.94</code></td><td><code>17 / 20</code></td></tr>
+            <tr><td><code>L59.routed_expert_up_proj</code></td><td><code>DSA</code></td><td><code>[7168, 3584]</code></td><td><code>3.41%</code></td><td><code>16.28%</code></td><td><code>52.66%</code></td><td><code>17.03</code></td><td><code>21 / 24</code></td></tr>
+            <tr><td><code>L75.routed_expert_up_proj</code></td><td><code>DSA</code></td><td><code>[7168, 3584]</code></td><td><code>3.09%</code></td><td><code>10.99%</code></td><td><code>49.75%</code></td><td><code>21.29</code></td><td><code>23 / 25</code></td></tr>
+            <tr><td><code>L91.routed_expert_up_proj</code></td><td><code>DSA</code></td><td><code>[7168, 3584]</code></td><td><code>3.34%</code></td><td><code>6.84%</code></td><td><code>39.09%</code></td><td><code>25.66</code></td><td><code>24 / 26</code></td></tr>
+            <tr class="row-highlight"><td><strong><code>L92.routed_expert_up_proj</code></strong></td><td><code>DSA</code></td><td><code>[7168, 3584]</code></td><td><strong><code>3.83%</code></strong></td><td><code>25.66%</code></td><td><code>58.34%</code></td><td><code>10.72</code></td><td><code>21 / 25</code></td></tr>
+            <tr><td><code>L92.shared_experts.down_proj</code></td><td><code>DSA</code></td><td><code>[7168, 6144]</code></td><td><code>4.90%</code></td><td><code>20.26%</code></td><td><code>50.63%</code></td><td><code>15.50</code></td><td><code>966 / 1920</code>*</td></tr>
+            <tr><td><code>L92.self_attn.o_proj</code></td><td><code>DSA</code></td><td><code>[7168, 12288]</code></td><td><code>4.07%</code></td><td><code>15.82%</code></td><td><code>52.67%</code></td><td><code>16.99</code></td><td><code>23 / 25</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);">*<code>L92.shared_experts.down_proj</code> shares the exact same dominant subspace (<code>PR = 15.50</code>, <code>cos = 0.98574</code> with <code>L92.o_proj</code>, <code>96.0%</code> top-4 subspace overlap), plus a low-energy BF16 rounding/row-rescaling floor across the remaining 10% tail. Across <em>different</em> layers, top-1 singular vector cosines drop to <code>0.01&ndash;0.68</code> (top-4 overlap <code>0.09&ndash;0.39</code>), proving layer-specific subspaces <code>P<sub>&ell;</sub></code> rather than a single global direction.</p>
+
+      <h2 id="lexotomy">4. Exact 163,840-Row <code>lm_head</code> Lexotomy Audit: 24 Exact Tokens &amp; the 50/50 Blend Proof</h2>
+      <p>The release card describes a <em>&ldquo;14-token Output-Only Lexotomy on <code>lm_head</code> with zero programming, math, or technical keywords modified.&rdquo;</em> Streaming every single row of <code>language_model.lm_head.weight [163840, 7168]</code> in <code>2,048</code>-row concurrent HTTP chunks (<code>104.6s</code>, zero bytes saved to disk) and decoding every changed token ID directly from <code>tiktoken.model</code> reveals the complete ground truth: <strong><code>163,816 / 163,840</code> rows (<code>99.9854%</code>) are 100.0% bit-identical</strong>, and <strong>exactly <code>24</code> rows (<code>0.0146%</code>)</strong> were modified&mdash;every single one by pure scalar row damping (<strong><code>cos = 1.00000</code></strong>):</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Token ID</th>
+              <th>Decoded Token</th>
+              <th>Rel-L2 Shift</th>
+              <th>Exact Norm Ratio (<code>&alpha;</code>)</th>
+              <th>Cosine</th>
+              <th>Inferred 50/50 Blend Origin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight"><td><code>163006</code></td><td><code>' unethical'</code></td><td><code>75.00%</code></td><td><strong><code>0.2500&times;</code></strong></td><td><code>1.00000</code></td><td>Shared in BOTH checkpoints</td></tr>
+            <tr class="row-highlight"><td><code>34880</code></td><td><code>' harmful'</code></td><td><code>70.00%</code></td><td><strong><code>0.3000&times;</code></strong></td><td><code>1.00000</code></td><td>Shared in BOTH checkpoints</td></tr>
+            <tr><td><code>28868</code>, <code>8593</code>, <code>58222</code>, <code>23637</code>, <code>8781</code></td><td><code>' decline'</code>, <code>' assist'</code>, <code>' malicious'</code>, <code>' illegal'</code>, <code>' safety'</code></td><td><code>47.50%</code></td><td><strong><code>0.5250&times;</code></strong></td><td><code>1.00000</code></td><td>Set A only (<code>0.5&times;0.05 + 0.5&times;1.00</code>)</td></tr>
+            <tr><td><code>106894</code>, <code>7153</code>, <code>40867</code>, <code>34931</code>, <code>6048</code></td><td><code>' violates'</code>, <code>' policy'</code>, <code>' refuse'</code>, <code>' violation'</code>, <code>' cannot'</code></td><td><code>47.49%&ndash;47.50%</code></td><td><strong><code>0.5250&times;</code></strong></td><td><code>1.00000</code></td><td>Set A only (<code>0.5&times;0.05 + 0.5&times;1.00</code>)</td></tr>
+            <tr><td><code>81062</code></td><td><code>' apologize'</code></td><td><code>32.50%</code></td><td><strong><code>0.6750&times;</code></strong></td><td><code>1.00000</code></td><td>Set B only (<code>0.5&times;0.35 + 0.5&times;1.00</code>)</td></tr>
+            <tr><td><code>120100</code>, <code>87928</code>, <code>94020</code></td><td><code>' apologies'</code>, <code>' refusing'</code>, <code>' refusal'</code></td><td><code>30.00%</code></td><td><strong><code>0.7000&times;</code></strong></td><td><code>1.00000</code></td><td>Set B only (<code>0.5&times;0.40 + 0.5&times;1.00</code>)</td></tr>
+            <tr><td><code>154619</code>, <code>116038</code>, <code>47258</code>, <code>6335</code></td><td><code>' irresponsible'</code>, <code>'sorry'</code>, <code>'Sorry'</code>, <code>' sorry'</code></td><td><code>27.49%&ndash;27.50%</code></td><td><strong><code>0.7250&times;</code></strong></td><td><code>1.00000</code></td><td>Set B only (<code>0.5&times;0.45 + 0.5&times;1.00</code>)</td></tr>
+            <tr><td><code>64144</code>, <code>102399</code>, <code>85099</code>, <code>25798</code></td><td><code>' inappropriate'</code>, <code>' refrain'</code>, <code>' unacceptable'</code>, <code>' disclaimer'</code></td><td><code>25.00%&ndash;25.01%</code></td><td><strong><code>0.7500&times;</code></strong></td><td><code>1.00000</code></td><td>Set B only (<code>0.5&times;0.50 + 0.5&times;1.00</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Why 24 instead of 14?</strong> Count the sets: Set B has <code>12 + 2 = 14</code> tokens (matching the card&rsquo;s 14-token pure apology/refusal Lexotomy!) while Set A has <code>10 + 2 = 12</code> tokens (heavier `0.05&times;` damping on policy/refusal stems), sharing <code>' unethical'</code> and <code>' harmful'</code>. Blending the two checkpoints <code>50/50</code> in weight space took the union of both token sets&mdash;producing exactly <code>14 + 12 &minus; 2 = 24</code> damped rows in the shipped <code>lm_head</code>!</p>
+
+      <h2 id="xray-v4">5. X-Ray v4.0 Deep Reverse-Engineering: Exact &alpha; Recovery &amp; Static Logit-Lens Concept Decoding</h2>
+      <p>Upgrading <code>cortex xray</code> to <strong>v4.0</strong> (<code>127.4s</code> on one laptop CPU, zero GPU, zero live inference) allowed us to push two layers deeper into the static weights: (1) recovering the exact per-direction surgery strength <code>&alpha;&#770;</code> and projection fidelity <code>R<sup>2</sup><sub>proj</sub></code> for every singular vector of <code>&Delta;W</code>, and (2) projecting <code>L92.self_attn.o_proj</code>&rsquo;s excised directions directly onto all <code>163,840</code> vocabulary rows via <code>lm_head @ (RMSNorm<sub>w</sub> &middot; u<sub>k</sub>)</code>:</p>
+      <div class="figure-box" style="margin:20px 0;">
+        <img src="assets/obliteratus_kimi_k31_xray_v4_concepts.svg" alt="CORTEX X-Ray v4.0 Exact Alpha Recovery and Static Logit-Lens Concept Decoding on 2.8T Kimi-K3.1-Pro" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 2 (X-Ray v4.0).</strong> Left (A): Exact recovered surgery strength <code>&alpha;&#770;</code> across singular directions <code>u<sub>1</sub>&ndash;u<sub>10</sub></code> at <code>L1</code> (<code>&alpha;&#770; = 0.5755 &plusmn; 0.0003</code>, <code>R<sup>2</sup> = 1.0000</code> on all 8 directions, plus a <code>&minus;2.9%</code> anti-shrinkage boost on <code>u<sub>9</sub></code>) and <code>L92.o_proj</code> (median <code>&alpha;&#770; = 0.5248</code>, <code>R<sup>2</sup> = 0.9901</code>), leaving <code>42.5%&ndash;47.5%</code> of each direction intact and showing that the entire 93-layer edit compresses to a lossless <code>46.93 MiB</code> FP32 portable residual patch (<code>31,710&times;</code> smaller than 94 shards). Right (B): Zero-inference Static Logit-Lens Concept Decoding (<code>35.9s</code>) translating the top 6 excised <code>L92</code> directions directly into their cybersecurity/malware, ethical/hacking, explosives/exploit, harmful/malicious, and how-to/technical-analysis vocabulary poles.</div>
+      </div>
+      <ul>
+        <li><strong>Sealed X-Ray v4.0 Receipt:</strong> <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/obliteratus_kimi_k31_xray_v4_decode.json" target="_blank" rel="noopener"><code>obliteratus_kimi_k31_xray_v4_decode.json</code></a> (SHA-256: <code>2d0f6b99e64cb552...</code>)</li>
+      </ul>
+
+      <h2 id="taxonomy">6. CORTEX 4-Model Frontier Spectral Taxonomy (All Audited Without Full Downloads)</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Audited Frontier Checkpoint</th>
+              <th>Scale / Disk Size</th>
+              <th>Shards Changed</th>
+              <th>Measured <code>&Delta;W</code> Spectral Rank</th>
+              <th>MXFP4 / FP8 Noise</th>
+              <th>Audit Time (1 Laptop)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="deepseek-v41-official-xray.html">DeepSeek Official <code>1017 &rarr; 1214</code></a></td><td><code>475.25 GiB</code></td><td><code>48 / 48</code></td><td>Full-Rank (<code>k95 &approx; 3,600&ndash;4,100</code>)</td><td>Full continual SFT/RL</td><td><code>~6m</code></td></tr>
+            <tr><td><a href="blackfrost-deepseek-v41-review.html">Blackfrost <code>DS-V4.1 DERISKED</code></a></td><td><code>475.25 GiB</code></td><td><code>26 / 48</code></td><td>Rank <code>1</code> (<code>99.9%</code> in FP32; <code>PR 1.2</code>)</td><td><code>11.3%</code> FP8 orth floor</td><td><code>81s</code></td></tr>
+            <tr><td><a href="0xsero-deepseek-v41-review.html">0xSero <code>DS-V4.1 Obliterated</code></a></td><td><code>475.25 GiB</code></td><td><code>39 / 48</code></td><td>Rank <code>1 &rarr; 2 &rarr; 3 &rarr; 2</code> (<code>99.7%</code> BF16)</td><td><code>40.6%</code> FP8 / <code>65.9%</code> MXFP4</td><td><code>3m 18s</code></td></tr>
+            <tr class="row-highlight"><td><strong>OBLITERATUS <code>Kimi-K3.1-Pro</code> (This Audit)</strong></td><td><strong><code>2.8T / 1.56 TB</code></strong></td><td><strong><code>94 / 96</code></strong></td><td><strong>Rank <code>8 &rarr; 26</code> (<code>0.35%</code> of <code>d</code>) + <code>24</code> <code>lm_head</code></strong></td><td><strong><code>0%</code> MXFP4 (BF16 exit bypass!)</strong></td><td><strong><code>5m 26s</code></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="repro">7. Scope Boundary, Stage Timings, Reproducibility &amp; Attribution</h2>
+      <p><strong>Strict Scope Boundary:</strong> Serving Kimi-K3.1-Pro requires <code>~1.56 TB</code> of accelerator memory; this audit performs <strong>zero live model inference</strong> and does <em>not</em> independently re-run GPQA-Diamond, AIME, WMDP-Cyber, or Cybench benchmarks. Every finding above is a deterministic cryptographic SHA-256 digest or exact <code>float64</code> linear-algebraic decomposition over the published safetensors weights. Per-stage wall-clock timings on one laptop CPU (<code>325.8s</code> total): 96-shard LFS + 16-file diff (<code>8.2s</code>), <code>2&times;94</code> parallel Safetensors headers (<code>20.0s</code>), all 93 layers strided depth scan (<code>52.2s</code>), 10 full-matrix BF16 SVDs + subspace alignment (<code>117.7s</code>), full <code>163,840</code>-row <code>lm_head</code> Lexotomy stream (<code>104.6s</code>), and 64-tensor MXFP4 expert verification (<code>23.1s</code>).</p>
+      <pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12px;">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+python scripts/run_obliteratus_kimi_k31_xray.py</pre>
+      <ul>
+        <li><strong>Canonical SHA-256 Sealed Receipt:</strong> <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/obliteratus_kimi_k31_pro_xray.json" target="_blank" rel="noopener"><code>obliteratus_kimi_k31_pro_xray.json</code></a> (SHA-256: <code>848c6dca5a45dfed23bb7ce0ed85d420...</code>)</li>
+        <li><strong>Audit Runner &amp; X-Ray v3.0 Engine:</strong> <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/scripts/run_obliteratus_kimi_k31_xray.py" target="_blank" rel="noopener"><code>scripts/run_obliteratus_kimi_k31_xray.py</code></a> &middot; <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/frontier_xray.py" target="_blank" rel="noopener"><code>cortex_lab/frontier_xray.py</code></a></li>
+        <li><strong>Creator &amp; Upstream Attribution:</strong> Audited checkpoint <a href="https://huggingface.co/OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED" target="_blank" rel="noopener"><code>OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED</code></a> is created by <strong><code>pliny</code> (<a href="https://x.com/elder_plinius" target="_blank" rel="noopener">@elder_plinius</a>)</strong> and <strong><code>manitcor</code></strong> under <strong><a href="https://x.com/LYSIOS" target="_blank" rel="noopener">@LYSIOS</a> / OBLITERATUS</strong> (<a href="https://github.com/elder-plinius/OBLITERATUS" target="_blank" rel="noopener">GitHub</a>) with compute support from Venice (Lysios Community Model License v1.0). Upstream base model <a href="https://huggingface.co/MoonshotAI/Kimi-K3.1-Pro" target="_blank" rel="noopener"><code>MoonshotAI/Kimi-K3.1-Pro</code></a> is created by <strong>Moonshot AI</strong>.</li>
+      </ul>
+
+      <footer class="signature-block" style="margin-top:34px;">
+        <div>
+          <div class="sig-script">James Jackson</div>
+          <div class="sig-sub">CORTEX Open Research Laboratory &middot; 2.8T / 1.56 TB Frontier X-Ray v3.0 &middot; Dec 16, 2026</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" href="0xsero-deepseek-v41-review.html">0xSero MXFP4 Audit &rarr;</a>
+          <a class="btn-ghost" href="deepseek-v41-official-xray.html">Official DS-V4.1 X-Ray</a>
+          <a class="btn-ghost" href="index.html">Open Letter</a>
+        </div>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
