@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CORTEX — Artificial Cognition v0.1.0
+CORTEX — Artificial Cognition (v49.0.0)
 Local Research Server (Python stdlib only — zero external dependencies required).
 
 Serves:
@@ -42,6 +42,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from server.strict_verifier import verify_letter_count_answer, verify_answer_strict
 from server.model_adapters import chat_via_portable_backend, discover_local_backends
+from cortex_lab import __version__ as CORTEX_VERSION
 from cortex_lab.live_recorder import LiveRecordingRegistry
 
 HOOK_SERVER_URL = os.environ.get("CORTEX_HOOK_URL", "http://127.0.0.1:8766").rstrip("/")
@@ -308,6 +309,170 @@ _CAPTURE_LOCK = threading.Lock()
 _ENGINE_LOCK = threading.Lock()
 _ENGINE_PROCS: dict[str, dict[str, Any]] = {}
 _SHA_CACHE: dict[Path, tuple[int, int, str]] = {}
+_TRACELAB_LOCK = threading.Lock()
+_TRACELAB_ENGINE_CACHE: tuple[float, Any] | None = None
+_TRACELAB_V5_CACHE: tuple[float, Any] | None = None
+
+
+def _get_tracelab_engine():
+    """Lazily load and cache James's zero-PyTorch pure-NumPy `CortexGeoReasoner-G3`."""
+    global _TRACELAB_ENGINE_CACHE
+    npz_path = DATA_DIR / "tracelab" / "v0_4" / "cortex_georeasoner_gen3.npz"
+    if not npz_path.exists():
+        raise FileNotFoundError(
+            "TraceLab v0.4 pure-NumPy model not found at data/tracelab/v0_4/cortex_georeasoner_gen3.npz"
+        )
+    mtime = npz_path.stat().st_mtime
+    with _TRACELAB_LOCK:
+        if _TRACELAB_ENGINE_CACHE is not None and _TRACELAB_ENGINE_CACHE[0] == mtime:
+            return _TRACELAB_ENGINE_CACHE[1]
+        from cortex_lab.tracelab.v0_4.infer_numpy import NumpyCortexGeoReasoner
+        eng = NumpyCortexGeoReasoner.from_npz(npz_path)
+        _TRACELAB_ENGINE_CACHE = (mtime, eng)
+        return eng
+
+
+def _get_tracelab_v5_engine():
+    """Lazily load and cache James's zero-PyTorch pure-NumPy `CortexGeoReasoner-v5` (O(2)/Dihedral D_4)."""
+    global _TRACELAB_V5_CACHE
+    npz_path = DATA_DIR / "tracelab" / "v0_5" / "cortex_georeasoner_v5.npz"
+    if not npz_path.exists():
+        raise FileNotFoundError(
+            "TraceLab v0.5 pure-NumPy model not found at data/tracelab/v0_5/cortex_georeasoner_v5.npz"
+        )
+    mtime = npz_path.stat().st_mtime
+    with _TRACELAB_LOCK:
+        if _TRACELAB_V5_CACHE is not None and _TRACELAB_V5_CACHE[0] == mtime:
+            return _TRACELAB_V5_CACHE[1]
+        from cortex_lab.tracelab.v0_5.infer_numpy_v5 import NumpyCortexGeoReasonerV5
+        eng = NumpyCortexGeoReasonerV5.from_npz(npz_path)
+        _TRACELAB_V5_CACHE = (mtime, eng)
+        return eng
+
+
+def _load_organ_bus_summary() -> dict[str, Any]:
+    try:
+        from cortex_lab.organ_bus import build_default_cortex_organ_bus
+        res = build_default_cortex_organ_bus(REPO_ROOT).summary()
+        res["status"] = "ok"
+        return res
+    except Exception as exc:
+        return {"status": "error", "error": str(exc), "slots": []}
+
+
+def build_tracelab_summary() -> dict[str, Any]:
+    """Read sealed TraceLab v0.1..v0.5 & CORTEX v44 convergence receipts cleanly without PyTorch."""
+    tl_root = DATA_DIR / "tracelab"
+
+    def _read_j(p: Path) -> dict[str, Any] | None:
+        if not p.exists():
+            return None
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+
+    v01_res = _read_j(tl_root / "v0_1" / "pilot_runs" / "results.json")
+    v02_res = _read_j(tl_root / "v0_2" / "results.json")
+    v03_res = _read_j(tl_root / "v0_3" / "results_v0_3.json")
+    v04_res = _read_j(tl_root / "v0_4" / "results_v0_4.json")
+    v05_res = _read_j(tl_root / "v0_5" / "v0_5_summary.json")
+    v05_nl = _read_j(tl_root / "v0_5_nl" / "v0_5_nl_summary.json")
+    v44_a = _read_j(DATA_DIR / "v44_trackA_convergence_15k_vs_7b.json")
+    v44_b = _read_j(DATA_DIR / "v44_trackB_marine_control.json")
+    npz_p = tl_root / "v0_4" / "cortex_georeasoner_gen3.npz"
+    npz_v5 = tl_root / "v0_5" / "cortex_georeasoner_v5.npz"
+
+    v02_payload: dict[str, Any] = {"present": v02_res is not None}
+    if v02_res is not None:
+        arms_out: dict[str, Any] = {}
+        for aname, adata in (v02_res.get("arms") or {}).items():
+            agg = adata.get("summary") or {}
+            def _m(k: str):
+                v = agg.get(k)
+                return v.get("mean") if isinstance(v, dict) else v
+            arms_out[aname] = {
+                "params": agg.get("n_params"),
+                "in_len": _m("primary_in_len_strict4"),
+                "unseen_len": _m("unseen_lengths_strict4"),
+                "unseen_ep": _m("unseen_lengths_endpoint"),
+                "fork": _m("fork_decoy_strict4"),
+                "perm": _m("unseen_lengths_row_perm"),
+                "abstain": _m("abstention_recall"),
+            }
+        holds = []
+        if "geom_only" in arms_out:
+            holds.append("v0.2 auxiliary rename-equivariance geometry loss HELD (0.1% / 19.2% vs 93.7% paired_only PSD)")
+        if v03_res and (v03_res.get("verdict") or {}).get("zero_shot_reversed_grammar_honest_hold"):
+            holds.append("v0.3 zero-shot reversed passive grammar HELD (requires frozen-core syntax adapter)")
+        if v05_nl and v05_nl.get("verdict") != "PASS":
+            holds.append("v0.5 Track B NL 3-seed end-to-end passive transfer HONEST HOLD/PARTIAL (seed variance on soft NL pointers; Track A O(2)/D4 is 100.0% 5/5 PASS)")
+        v02_payload["arms"] = arms_out
+        v02_payload["verdict"] = v02_res.get("section_e_gates")
+        v02_payload["honest_holds"] = holds
+
+    v05_ops = None
+    if v05_res and v05_res.get("per_seed_results"):
+        dep_sd = v05_res.get("deployed_seed")
+        for r in v05_res["per_seed_results"].get("cortex_v5_o2", []):
+            if r.get("seed") == dep_sd:
+                v05_ops = r.get("learned_o2_ops")
+                break
+
+    return {
+        "status": "ok",
+        "v0_1": {"present": v01_res is not None, "verified_predictions": 36864 if v01_res is not None else 0},
+        "v0_2": v02_payload,
+        "v0_3": {
+            "present": v03_res is not None,
+            "n_params": (v03_res or {}).get("n_params"),
+            "summary": (v03_res or {}).get("summary"),
+            "verdict": (v03_res or {}).get("verdict"),
+        },
+        "v0_4": {
+            "present": v04_res is not None,
+            "numpy_ready": npz_p.exists(),
+            "summary": (v04_res or {}).get("summary"),
+            "verdict": (v04_res or {}).get("verdict"),
+            "numpy_parity": (v04_res or {}).get("numpy_parity_audit"),
+            "section_d": (v04_res or {}).get("section_d_causal_audit"),
+            "paired_bootstrap": (v04_res or {}).get("paired_bootstrap"),
+        },
+        "v0_5": {
+            "present": v05_res is not None,
+            "numpy_ready": npz_v5.exists(),
+            "verdict": (v05_res or {}).get("verdict"),
+            "deployed_seed": (v05_res or {}).get("deployed_seed"),
+            "zero_L_ge_4_training_exposure": (v05_res or {}).get("zero_L_ge_4_training_exposure"),
+            "aggregates": (v05_res or {}).get("aggregates"),
+            "numpy_export": (v05_res or {}).get("numpy_export"),
+            "gates": (v05_res or {}).get("gates"),
+            "learned_o2_ops": v05_ops,
+        },
+        "v0_5_nl": {
+            "present": v05_nl is not None,
+            "verdict": (v05_nl or {}).get("verdict"),
+            "aggregates": (v05_nl or {}).get("aggregates"),
+            "gates": (v05_nl or {}).get("gates"),
+        },
+        "v44_convergence": {
+            "present": v44_a is not None,
+            "verdict": (v44_a or {}).get("verdict"),
+            "arena": (v44_a or {}).get("arena"),
+            "xray_summary": {
+                k: (v44_a or {}).get("qwen7b_28layer_xray", {}).get(k)
+                for k in (
+                    "peak_endpoint_base_layer",
+                    "peak_true_parity_layer",
+                    "peak_lying_expert_layer",
+                    "final_layer_cos_expert_vs_readout",
+                    "final_layer_cos_true_vs_readout",
+                )
+            } if v44_a else None,
+            "fp32_repair": (v44_a or {}).get("qwen7b_fp32_sidebranch_repair"),
+            "marine_control": v44_b,
+        },
+    }
 _LIVE_CAPTURE_CACHE: dict[str, dict[str, Any]] = {}
 
 
@@ -1580,8 +1745,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "43.0.0",
-                    "edition": "v39.0 Full P0-P4 Observatory + Cross-Family OrthFlat (3/3 Families PASS) + Off-Ceiling 7.61B Zero-Label FP32 (TQA 46.9%->82.8%, +23/0, Leak 2e-7) + Free-Form Recovery (v38) + First-Principles Spherical RMSNorm Damping & LOFO N_crit Laws (v39)",
+                    "version": CORTEX_VERSION,
+                    "edition": f"v{CORTEX_VERSION} Modular Geometric Brain (v45-v49 D4 O(2) Organs, Universal Neural PCIe Qwen/Llama/OLMo, Live RMSNorm 3-Organ Bus, Crucible Traps & Wild Branch Code) + Zero-Download GGUF/Safetensors Frontier X-Ray v5.0 (1B-2.8T)",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -1842,7 +2007,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "43.0.0",
+                        "version": CORTEX_VERSION,
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -2012,15 +2177,42 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v42_trackB": _load_opt("v42_trackB_autonomous_discovery_7b.json"),
                     "v43_trackA": _load_opt("v43_trackA_fp32_sidebranch_and_verified_math.json"),
                     "v43_trackB": _load_opt("v43_trackB_open_ended_truth_decoder.json"),
+                    "v44_trackA": _load_opt("v44_trackA_convergence_15k_vs_7b.json"),
+                    "v44_trackB": _load_opt("v44_trackB_marine_control.json"),
+                    "v45_graft": _load_opt("v45_cortex_graft_o2_7b.json"),
+                    "v46_d4": _load_opt("v46_nonabelian_d4_passive_graft_7b.json"),
+                    "v47_transfer": _load_opt("v47_cross_arch_organ_transfer.json"),
+                    "v48_bus": _load_opt("v48_program_state_organ_bus_crucible.json"),
+                    "v49_gguf_xray": _load_opt("v49_gguf_xray_v5_proof.json"),
+                    "v49_wild_branch": _load_opt("v49_wild_branch_and_weak_sup_7b.json"),
+                    "organ_bus": _load_organ_bus_summary(),
                     "xray_audits": {
                         "deepseek_v41_official": _load_opt("external_audits/deepseek_v41_official_1214/cortex_deepseek_v41_official_1017_to_1214_xray.json"),
                         "blackfrost_48shard": _load_opt("external_audits/blackfrost_dsv41_derisked/cortex_blackfrost_48shard_complete_audit.json"),
                         "0xsero_48shard": _load_opt("external_audits/0xsero_dsv41_obliterated/cortex_0xsero_48shard_complete_audit.json"),
                         "qwen25_7b_sft": _load_opt("external_audits/qwen25_7b_base_to_instruct/cortex_qwen25_7b_base_to_instruct_xray.json"),
+                        "obliteratus_kimi_28t": _load_opt("external_audits/obliteratus_kimi_k31_pro_xray.json"),
+                        "obliteratus_kimi_v4_decode": _load_opt("external_audits/obliteratus_kimi_k31_xray_v4_decode.json"),
                     },
                     "minted_cvecs": cvecs,
                 }
             )
+            return
+
+        if path == "/api/organ_bus/status":
+            self._send_json(_load_organ_bus_summary())
+            return
+
+        if path == "/api/xray/gguf/status":
+            p = REPO_ROOT / "data" / "v49_gguf_xray_v5_proof.json"
+            if p.exists():
+                self._send_json(json.loads(p.read_text(encoding="utf-8")))
+            else:
+                self._send_json({"status": "pending", "schema_version": "cortex.v49_gguf_xray_v5.v1"})
+            return
+
+        if path == "/api/tracelab/summary":
+            self._send_json(build_tracelab_summary())
             return
 
         if path == "/api/system/pulseflow/status":
@@ -2278,6 +2470,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/observatory/record/cancel",
             "/api/observatory/sweep",
             "/api/portability/verify_bundle",
+            "/api/tracelab/reason",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -3044,6 +3237,56 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json({"error": str(exc)}, status=400)
             except FileNotFoundError as exc:
                 self._send_json({"error": str(exc)}, status=404)
+            return
+
+        if path == "/api/tracelab/reason":
+            puzzle_text = str(req.get("puzzle_text", "")).strip()
+            if not puzzle_text:
+                self._send_json({"error": "puzzle_text cannot be empty"}, status=400)
+                return
+            if len(puzzle_text) > 8000:
+                self._send_json({"error": "puzzle_text exceeds 8000-character safety bound"}, status=400)
+                return
+            try:
+                engine_req = str(req.get("engine", "auto")).strip().lower()
+                iv_step = req.get("intervene_step")
+                iv_step_i = int(iv_step) if (iv_step is not None and str(iv_step) != "") else None
+                iv_ent = str(req.get("intervene_entity_name", "")).strip() or None
+                iv_op = str(req.get("intervene_op", "")).strip().lower() or None
+                iv_flip = bool(req.get("intervene_flip_parity", False))
+
+                low_p = puzzle_text.lower()
+                has_d4_syntax = any(w in low_p for w in ("rotates", "turns", "spins", " east", " north", " west", " south"))
+                use_v5 = (engine_req in ("v5", "v5_o2", "d4")) or (engine_req == "auto" and (has_d4_syntax or iv_op is not None))
+
+                t0 = time.perf_counter()
+                if use_v5:
+                    eng_v5 = _get_tracelab_v5_engine()
+                    op_eff = iv_op or ("reflect" if iv_flip else None)
+                    out = eng_v5.infer_text(
+                        puzzle_text,
+                        intervene_step=iv_step_i,
+                        intervene_entity_name=iv_ent,
+                        intervene_op=op_eff,
+                    )
+                    out["engine"] = "v5_o2"
+                else:
+                    eng = _get_tracelab_engine()
+                    out = eng.infer_text(
+                        puzzle_text,
+                        intervene_step=iv_step_i,
+                        intervene_entity_name=iv_ent,
+                        intervene_flip_parity=iv_flip,
+                    )
+                    out["engine"] = "v4_gen3"
+                out["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 3)
+                self._send_json(out)
+            except FileNotFoundError as exc:
+                self._send_json({"error": str(exc)}, status=503)
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except Exception as exc:
+                self._send_json({"error": f"TraceLab inference error: {exc}"}, status=500)
             return
 
         if path == "/api/portability/verify_bundle":

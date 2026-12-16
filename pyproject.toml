@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "43.0.0"
-description = "CORTEX v43.0.0 — Native 5.5 MiB FP32 Side-Branch (0 Reload Mismatches), Verifier-Gated Python PoT Math, Live Open-Ended Truth Decoder (0 Supplied Choices) & 475 GiB MXFP4/FP8 Frontier X-Ray (Official DeepSeek, Blackfrost, 0xSero, Qwen-7B)"
+version = "49.0.0"
+description = "CORTEX v49.0.0 — Modular Geometric Brain (D4 O(2) Organs, Universal Neural PCIe Across Qwen/Llama/OLMo, Live RMSNorm 3-Organ Bus, Crucible Traps) & Zero-Download GGUF/Safetensors Frontier X-Ray v5.0 (1B to 2.8T)"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -20,6 +20,9 @@ keywords = [
   "lrcp",
   "catastrophic-forgetting",
   "llm-evaluation",
+  "gguf-xray",
+  "modular-geometric-brain",
+  "neural-pcie",
 ]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
@@ -33,6 +36,9 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
+xray = [
+  "numpy>=1.26.0",
+]
 forge = [
   "torch>=2.3.0",
   "transformers>=4.45.0",
@@ -45,7 +51,7 @@ forge = [
 [project.urls]
 Homepage = "https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"
 Repository = "https://github.com/jacksonjp0311-gif/cortex-artificial-cognition"
-Whitepaper = "https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/whitepaper.html"
+Whitepaper = "https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-geometric-brain.html"
 
 [project.scripts]
 cortex = "cortex_lab.cli:main"

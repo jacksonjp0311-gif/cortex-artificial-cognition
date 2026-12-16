@@ -68,6 +68,18 @@ def cmd_info(_args: argparse.Namespace) -> int:
         ("v16.0 Genesis Birth-of-Geometry", "data/genesis_geometry_v16.json"),
         ("v16.0 5-Task Recursive K-FAC Chain", "data/continual_chain_v16.json"),
         ("v16.0 Multi-Layer Teleport & .ctx", "data/multilayer_teleport_v16.json"),
+        ("v35.0 Make Two Explanations Disagree", "data/v35_trackA_disagreement_7b.json"),
+        ("v37.0 Off-Ceiling FP32 Compile (7B)", "data/v37_trackB_offceiling_fp32_compile.json"),
+        ("v39.0 Analytical Spherical & N_crit", "data/v39_trackA_analytical_scaling_laws.json"),
+        ("v43.0 Native 5.5MiB Side-Branch+PoT", "data/v43_trackA_fp32_sidebranch_and_verified_math.json"),
+        ("v44.0 Great Convergence + Shield", "data/v44_trackA_convergence_15k_vs_7b.json"),
+        ("v45.0 Hybrid Brain O(2) Graft (7B)", "data/v45_cortex_graft_o2_7b.json"),
+        ("v46.0 Non-Abelian D4 + Passive (7B)", "data/v46_nonabelian_d4_passive_graft_7b.json"),
+        ("v47.0 Universal Neural PCIe (3-Fam)", "data/v47_cross_arch_organ_transfer.json"),
+        ("v48.0 Python 3-Organ Bus + Crucible", "data/v48_program_state_organ_bus_crucible.json"),
+        ("v49.0 GGUF X-Ray v5.0 Proof Suite", "data/v49_gguf_xray_v5_proof.json"),
+        ("v49.0 Wild Branch Code + Weak-Sup", "data/v49_wild_branch_and_weak_sup_7b.json"),
+        ("X-Ray v4.0 2.8T Kimi Deep Decode", "data/external_audits/obliteratus_kimi_k31_xray_v4_decode.json"),
     ]
     for label, rel in receipts:
         sha = _file_sha256(rel)
@@ -462,21 +474,40 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp_xr = sub.add_parser(
         "xray",
-        help="Zero-download HTTP byte-range cryptographic & SVD weight diff between any two HF Safetensors repos",
+        help="Zero-download HTTP byte-range & local cryptographic/SVD weight diff for Safetensors AND quantized GGUF models",
     )
-    sp_xr.add_argument("--base", required=True, help="Base Hugging Face repo (e.g. deepseek-ai/DeepSeek-V4.1-Flash-1017)")
+    sp_xr.add_argument("--inspect-gguf", default="", help="Single-model GGUF forensic inspect (local .gguf/dir, HTTPS URL, or HF repo:file.gguf)")
+    sp_xr.add_argument("--base", default="", help="Base HF Safetensors repo OR GGUF spec (local .gguf/dir, URL, or owner/repo:file.gguf)")
     sp_xr.add_argument("--base-rev", default="main", help="Base git revision / commit SHA")
-    sp_xr.add_argument("--target", required=True, help="Target Hugging Face repo (e.g. deepseek-ai/DeepSeek-V4.1-Flash-1214)")
+    sp_xr.add_argument("--base-file", default="", help="Optional GGUF filename inside --base HF repo")
+    sp_xr.add_argument("--target", default="", help="Target HF Safetensors repo OR GGUF spec (local .gguf/dir, URL, or owner/repo:file.gguf)")
     sp_xr.add_argument("--target-rev", default="main", help="Target git revision / commit SHA")
-    sp_xr.add_argument("--tensors", nargs="*", default=[], help="Optional exact tensor names to byte-range stream & SVD diff")
-    sp_xr.add_argument("--auto-anchors", action="store_true", help="Automatically select depth-spanning attention/MLP/norm anchors from safetensors index")
+    sp_xr.add_argument("--target-file", default="", help="Optional GGUF filename inside --target HF repo")
+    sp_xr.add_argument("--tensors", nargs="*", default=[], help="Optional exact tensor names (HF or GGUF) to stream & SVD diff")
+    sp_xr.add_argument("--auto-anchors", action="store_true", help="Automatically select depth-spanning attention/MLP/norm anchors")
     sp_xr.add_argument("--max-anchors", type=int, default=6, help="Max tensors for --auto-anchors (default 6)")
     sp_xr.add_argument("--no-svd", action="store_true", help="Skip full SVD on streamed tensors for ultra-fast scan")
+    sp_xr.add_argument("--deep-decode", action="store_true", help="X-Ray v4/v5: recover exact per-direction surgery strength alpha/R^2 & merge fingerprint")
+    sp_xr.add_argument("--logit-lens-dirs", type=int, default=0, help="GGUF X-Ray v5: decode top-K delta directions through embedded lm_head + vocab (0 GPU)")
     sp_xr.add_argument("--out", default="", help="Optional JSON receipt path to save")
     sp_xr.add_argument("--report-html", default="", help="Optional standalone HTML+SVG forensic audit report path to generate")
     sp_xr.set_defaults(func=cmd_xray)
 
+    sp_tl = sub.add_parser(
+        "tracelab",
+        help="TraceLab Genesis geometric reasoning track (verify, verify-v02, verify-v03, verify-v04, infer)",
+    )
+    sp_tl.add_argument("tracelab_args", nargs=argparse.REMAINDER, help="Arguments passed to python -m cortex_lab.tracelab")
+    sp_tl.set_defaults(func=cmd_tracelab)
+
     return p
+
+
+def cmd_tracelab(args: argparse.Namespace) -> int:
+    root = _repo_root()
+    tl_args = list(args.tracelab_args or ["verify"])
+    res = subprocess.run([sys.executable, "-B", "-m", "cortex_lab.tracelab"] + tl_args, cwd=str(root))
+    return int(res.returncode)
 
 
 def cmd_blind_run(args: argparse.Namespace) -> int:
@@ -486,6 +517,20 @@ def cmd_blind_run(args: argparse.Namespace) -> int:
     return int(res.returncode)
 
 
+def _is_gguf_spec(spec: str, explicit_file: str = "") -> bool:
+    s = (spec or "").strip()
+    if explicit_file.strip().lower().endswith(".gguf"):
+        return True
+    if not s:
+        return False
+    if s.lower().endswith(".gguf"):
+        return True
+    p = Path(s)
+    if p.exists() and p.is_dir() and any(p.glob("*.gguf")):
+        return True
+    return False
+
+
 def cmd_xray(args: argparse.Namespace) -> int:
     from cortex_lab.crucible import canonical_sha256
     from cortex_lab.frontier_xray import (
@@ -493,15 +538,105 @@ def cmd_xray(args: argparse.Namespace) -> int:
         classify_delta_provenance,
         compute_tensor_delta_xray,
         decode_safetensors_tensor,
+        decompose_surgery_operator,
         diff_non_weight_files,
         diff_repo_shards,
         fetch_safetensors_header,
+        fingerprint_merge_and_sparsity,
         generate_xray_html_report,
         generate_xray_svg,
         hf_repo_tree,
         http_get,
     )
+    from cortex_lab.gguf_xray import (
+        diff_gguf_models,
+        diff_safetensors_vs_gguf,
+        inspect_single_gguf,
+    )
     from datetime import datetime, timezone
+
+    # Mode 1: Single-model GGUF forensic inspect (local or remote HF HTTP Range)
+    inspect_spec = getattr(args, "inspect_gguf", "") or ""
+    if inspect_spec:
+        doc = inspect_single_gguf(
+            inspect_spec,
+            rev=args.base_rev,
+            gguf_file=getattr(args, "base_file", ""),
+            sample_anchors=int(getattr(args, "max_anchors", 4)),
+            compute_svd=not args.no_svd,
+        )
+        doc["timestamp_utc"] = datetime.now(timezone.utc).isoformat()
+        doc["sha256"] = canonical_sha256(doc)
+        if args.out:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+            sm = doc["summary"]
+            print(f"Saved GGUF X-Ray inspect receipt -> {out_p} (arch={sm['architecture']}, params={sm['total_params_b']}B, bpw={sm['effective_bpw']}, SHA={doc['sha256'][:16]}...)")
+        else:
+            print(json.dumps(doc, indent=2))
+        return 0
+
+    if not args.base or not args.target:
+        print("Error: --base and --target are required unless --inspect-gguf is specified.", file=sys.stderr)
+        return 2
+
+    base_is_gguf = _is_gguf_spec(args.base, getattr(args, "base_file", ""))
+    target_is_gguf = _is_gguf_spec(args.target, getattr(args, "target_file", ""))
+
+    # Mode 2: GGUF vs GGUF (local, multi-shard, or remote HF HTTP Range)
+    if base_is_gguf and target_is_gguf:
+        doc = diff_gguf_models(
+            args.base,
+            args.target,
+            base_rev=args.base_rev,
+            target_rev=args.target_rev,
+            base_file=getattr(args, "base_file", ""),
+            target_file=getattr(args, "target_file", ""),
+            tensors=list(args.tensors or []) or None,
+            max_anchors=int(getattr(args, "max_anchors", 6)),
+            compute_svd=not args.no_svd,
+            deep_decode=bool(getattr(args, "deep_decode", False)),
+            logit_lens_dirs=int(getattr(args, "logit_lens_dirs", 0)),
+        )
+        doc["timestamp_utc"] = datetime.now(timezone.utc).isoformat()
+        doc["sha256"] = canonical_sha256(doc)
+        if args.out:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+            print(f"Saved GGUF-vs-GGUF X-Ray receipt -> {out_p} (Verdict={doc['verdict']}, SHA={doc['sha256'][:16]}...)")
+        else:
+            print(json.dumps(doc, indent=2))
+        return 0
+
+    # Mode 3: Cross-Format Safetensors <-> GGUF (zero-download HTTP Range!)
+    if target_is_gguf and not base_is_gguf:
+        doc = diff_safetensors_vs_gguf(
+            args.base,
+            args.target,
+            base_rev=args.base_rev,
+            target_rev=args.target_rev,
+            target_file=getattr(args, "target_file", ""),
+            tensors=list(args.tensors or []) or None,
+            max_anchors=int(getattr(args, "max_anchors", 6)),
+            compute_svd=not args.no_svd,
+            deep_decode=bool(getattr(args, "deep_decode", False)),
+        )
+        doc["timestamp_utc"] = datetime.now(timezone.utc).isoformat()
+        doc["sha256"] = canonical_sha256(doc)
+        if args.out:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+            print(f"Saved Cross-Format Safetensors->GGUF X-Ray receipt -> {out_p} (Verdict={doc['verdict']}, SHA={doc['sha256'][:16]}...)")
+        else:
+            print(json.dumps(doc, indent=2))
+        return 0
+
+    if base_is_gguf and not target_is_gguf:
+        print("Error: For cross-format X-Ray, pass the Safetensors repo as --base and the GGUF spec as --target.", file=sys.stderr)
+        return 2
 
     b_tree = hf_repo_tree(args.base, args.base_rev)
     t_tree = hf_repo_tree(args.target, args.target_rev)
@@ -526,6 +661,10 @@ def cmd_xray(args: argparse.Namespace) -> int:
             wt, tm = decode_safetensors_tensor(args.target, args.target_rev, st, ts, th, tname)
             r = compute_tensor_delta_xray(wb, wt, base_meta=bm, target_meta=tm, compute_svd=not args.no_svd)
             r["tensor"] = tname
+            if getattr(args, "deep_decode", False) and wb.ndim == 2 and (not r.get("byte_identical")):
+                op_d = decompose_surgery_operator(wb, wt, n_dirs=12)
+                r["surgery_operator"] = {k: v for k, v in op_d.items() if k != "u_top"}
+                r["merge_fingerprint"] = fingerprint_merge_and_sparsity(wb, wt)
             tensor_results.append(r)
     provenance = classify_delta_provenance(shard_diff, non_w, tensor_results)
     doc: dict[str, Any] = {
@@ -573,6 +712,12 @@ def cmd_doctor(_args: argparse.Namespace) -> int:
         "v41_spectral_packing_present": (root / "data" / "v41_trackA_genesis_spectral_packing.json").exists(),
         "v42_blind_kit_present": (root / "data" / "v42_trackA_colin_blind_kit_audit.json").exists(),
         "v42_autodiscover_7b_present": (root / "data" / "v42_trackB_autonomous_discovery_7b.json").exists(),
+        "v45_hybrid_brain_present": (root / "data" / "v45_cortex_graft_o2_7b.json").exists(),
+        "v46_nonabelian_d4_present": (root / "data" / "v46_nonabelian_d4_passive_graft_7b.json").exists(),
+        "v47_neural_pcie_present": (root / "data" / "v47_cross_arch_organ_transfer.json").exists(),
+        "v48_code_organ_bus_present": (root / "data" / "v48_program_state_organ_bus_crucible.json").exists(),
+        "v49_gguf_xray_v5_present": (root / "data" / "v49_gguf_xray_v5_proof.json").exists(),
+        "v49_wild_branch_present": (root / "data" / "v49_wild_branch_and_weak_sup_7b.json").exists(),
     }
     try:
         import torch

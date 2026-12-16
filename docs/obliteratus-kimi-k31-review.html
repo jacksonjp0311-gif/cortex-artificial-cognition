@@ -23,6 +23,7 @@
         <a class="nav-link" href="index.html">Open Letter</a>
         <a class="nav-link" href="why-networks-forget.html">Paper I</a>
         <a class="nav-link" href="what-models-know-vs-say.html">Paper II</a>
+        <a class="nav-link" href="modular-geometric-brain.html">Paper III</a>
         <a class="nav-link" href="deepseek-v41-official-xray.html">DS-V4.1 Official</a>
         <a class="nav-link" href="blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
         <a class="nav-link" href="0xsero-deepseek-v41-review.html">0xSero Audit</a>
@@ -41,8 +42,9 @@
       <a href="#bypass">2. The BF16 Exit Bypass</a>
       <a href="#rank-ladder">3. Rank 8&rarr;26 SVD &amp; Subspace Lock</a>
       <a href="#lexotomy">4. 163,840-Row Lexotomy (24 vs 14)</a>
-      <a href="#taxonomy">5. 4-Model Frontier Taxonomy</a>
-      <a href="#repro">6. Scope, Timings &amp; Attribution</a>
+      <a href="#xray-v4">5. X-Ray v4.0: &alpha; &amp; Concept Decode</a>
+      <a href="#taxonomy">6. 4-Model Frontier Taxonomy</a>
+      <a href="#repro">7. Scope, Timings &amp; Attribution</a>
     </aside>
 
     <article class="paper-doc">
@@ -178,7 +180,17 @@
       </div>
       <p><strong>Why 24 instead of 14?</strong> Count the sets: Set B has <code>12 + 2 = 14</code> tokens (matching the card&rsquo;s 14-token pure apology/refusal Lexotomy!) while Set A has <code>10 + 2 = 12</code> tokens (heavier `0.05&times;` damping on policy/refusal stems), sharing <code>' unethical'</code> and <code>' harmful'</code>. Blending the two checkpoints <code>50/50</code> in weight space took the union of both token sets&mdash;producing exactly <code>14 + 12 &minus; 2 = 24</code> damped rows in the shipped <code>lm_head</code>!</p>
 
-      <h2 id="taxonomy">5. CORTEX 4-Model Frontier Spectral Taxonomy (All Audited Without Full Downloads)</h2>
+      <h2 id="xray-v4">5. X-Ray v4.0 Deep Reverse-Engineering: Exact &alpha; Recovery &amp; Static Logit-Lens Concept Decoding</h2>
+      <p>Upgrading <code>cortex xray</code> to <strong>v4.0</strong> (<code>127.4s</code> on one laptop CPU, zero GPU, zero live inference) allowed us to push two layers deeper into the static weights: (1) recovering the exact per-direction surgery strength <code>&alpha;&#770;</code> and projection fidelity <code>R<sup>2</sup><sub>proj</sub></code> for every singular vector of <code>&Delta;W</code>, and (2) projecting <code>L92.self_attn.o_proj</code>&rsquo;s excised directions directly onto all <code>163,840</code> vocabulary rows via <code>lm_head @ (RMSNorm<sub>w</sub> &middot; u<sub>k</sub>)</code>:</p>
+      <div class="figure-box" style="margin:20px 0;">
+        <img src="assets/obliteratus_kimi_k31_xray_v4_concepts.svg" alt="CORTEX X-Ray v4.0 Exact Alpha Recovery and Static Logit-Lens Concept Decoding on 2.8T Kimi-K3.1-Pro" style="width:100%;border-radius:8px;" />
+        <div class="fig-caption"><strong>Figure 2 (X-Ray v4.0).</strong> Left (A): Exact recovered surgery strength <code>&alpha;&#770;</code> across singular directions <code>u<sub>1</sub>&ndash;u<sub>10</sub></code> at <code>L1</code> (<code>&alpha;&#770; = 0.5755 &plusmn; 0.0003</code>, <code>R<sup>2</sup> = 1.0000</code> on all 8 directions, plus a <code>&minus;2.9%</code> anti-shrinkage boost on <code>u<sub>9</sub></code>) and <code>L92.o_proj</code> (median <code>&alpha;&#770; = 0.5248</code>, <code>R<sup>2</sup> = 0.9901</code>), leaving <code>42.5%&ndash;47.5%</code> of each direction intact and showing that the entire 93-layer edit compresses to a lossless <code>46.93 MiB</code> FP32 portable residual patch (<code>31,710&times;</code> smaller than 94 shards). Right (B): Zero-inference Static Logit-Lens Concept Decoding (<code>35.9s</code>) translating the top 6 excised <code>L92</code> directions directly into their cybersecurity/malware, ethical/hacking, explosives/exploit, harmful/malicious, and how-to/technical-analysis vocabulary poles.</div>
+      </div>
+      <ul>
+        <li><strong>Sealed X-Ray v4.0 Receipt:</strong> <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/obliteratus_kimi_k31_xray_v4_decode.json" target="_blank" rel="noopener"><code>obliteratus_kimi_k31_xray_v4_decode.json</code></a> (SHA-256: <code>2d0f6b99e64cb552...</code>)</li>
+      </ul>
+
+      <h2 id="taxonomy">6. CORTEX 4-Model Frontier Spectral Taxonomy (All Audited Without Full Downloads)</h2>
       <div class="table-scroll">
         <table class="data-table">
           <thead>
@@ -200,7 +212,7 @@
         </table>
       </div>
 
-      <h2 id="repro">6. Scope Boundary, Stage Timings, Reproducibility &amp; Attribution</h2>
+      <h2 id="repro">7. Scope Boundary, Stage Timings, Reproducibility &amp; Attribution</h2>
       <p><strong>Strict Scope Boundary:</strong> Serving Kimi-K3.1-Pro requires <code>~1.56 TB</code> of accelerator memory; this audit performs <strong>zero live model inference</strong> and does <em>not</em> independently re-run GPQA-Diamond, AIME, WMDP-Cyber, or Cybench benchmarks. Every finding above is a deterministic cryptographic SHA-256 digest or exact <code>float64</code> linear-algebraic decomposition over the published safetensors weights. Per-stage wall-clock timings on one laptop CPU (<code>325.8s</code> total): 96-shard LFS + 16-file diff (<code>8.2s</code>), <code>2&times;94</code> parallel Safetensors headers (<code>20.0s</code>), all 93 layers strided depth scan (<code>52.2s</code>), 10 full-matrix BF16 SVDs + subspace alignment (<code>117.7s</code>), full <code>163,840</code>-row <code>lm_head</code> Lexotomy stream (<code>104.6s</code>), and 64-tensor MXFP4 expert verification (<code>23.1s</code>).</p>
       <pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12px;">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
 cd cortex-artificial-cognition

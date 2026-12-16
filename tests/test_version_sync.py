@@ -1,0 +1,53 @@
+"""Automated zero-drift version & navigation synchronization guard across CORTEX docs & code."""
+
+from __future__ import annotations
+
+import json
+import re
+import unittest
+from pathlib import Path
+
+from cortex_lab import __version__
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+class TestVersionAndDocsSync(unittest.TestCase):
+    def test_single_source_of_truth_version_sync(self) -> None:
+        ver = __version__
+        major_minor = ".".join(ver.split(".")[:2])
+
+        pyproj = (REPO / "pyproject.toml").read_text(encoding="utf-8")
+        m = re.search(r'^version\s*=\s*"([^"]+)"', pyproj, re.M)
+        self.assertTrue(m and m.group(1) == ver, f"pyproject.toml version drift: {m.group(1) if m else None} != {ver}")
+
+        idx_html = (REPO / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f"v{ver}", idx_html[:1000])
+        self.assertIn(f"v{major_minor} STUDIO", idx_html[:2000])
+
+        readme = (REPO / "README.md").read_text(encoding="utf-8")
+        self.assertIn(f"v{ver}", readme[:3500])
+        self.assertIn("modular-geometric-brain.html", readme[:2500])
+
+        mc = (REPO / "MODEL_CARD.md").read_text(encoding="utf-8")
+        self.assertIn(f"v{ver}", mc[:400])
+
+        prog = json.loads((REPO / "data" / "ai_understanding_progress.json").read_text(encoding="utf-8"))
+        self.assertEqual(prog["current_version"], f"v{ver}")
+        prog_html = (REPO / "docs" / "progress.html").read_text(encoding="utf-8")
+        self.assertIn(f"v{ver}", prog_html[:1200])
+
+        docs_idx = (REPO / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f"v{ver}", docs_idx[:1800])
+
+        paper3 = REPO / "docs" / "modular-geometric-brain.html"
+        self.assertTrue(paper3.exists(), "Paper III HTML missing")
+        self.assertIn(f"v{major_minor}", paper3.read_text(encoding="utf-8")[:2000])
+
+    def test_unified_docs_navigation_links(self) -> None:
+        docs_dir = REPO / "docs"
+        for html_file in sorted(docs_dir.glob("*.html")):
+            txt = html_file.read_text(encoding="utf-8")
+            self.assertIn("modular-geometric-brain.html", txt, f"{html_file.name} missing Paper III nav link")
+            self.assertIn("obliteratus-kimi-k31-review.html", txt, f"{html_file.name} missing Kimi 2.8T Audit link")
+

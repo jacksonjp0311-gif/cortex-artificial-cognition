@@ -1,0 +1,38 @@
+{
+  "schema_version": "cortex.v47.preregistered_predictions.v1",
+  "sealed_utc": "2026-12-16T11:39:00Z",
+  "experiment": "CORTEX-Graft v47 — Tri-Family Cross-Architecture Frozen-Core Organ Transplant (Qwen2.5-7B -> SmolLM2-1.7B & OLMo-2-1B)",
+  "donor_model": "Qwen/Qwen2.5-7B-Instruct",
+  "recipient_models": [
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "allenai/OLMo-2-0425-1B-Instruct"
+  ],
+  "protocol_invariants": {
+    "recipient_base_weights_frozen_pct": 100.0,
+    "transplanted_geometric_core_frozen_pct": 100.0,
+    "zero_external_regex_parser_in_forward": true,
+    "train_depths": [0, 1, 2, 3],
+    "test_unseen_depths": [4, 6, 8],
+    "only_socket_adapter_trained": ["proj_sem", "inject_out"]
+  },
+  "precommitted_predictions": {
+    "smollm2_1_7b": {
+      "base_zeroshot_L4_6_8_range": [0.40, 0.62],
+      "matched_adapter_zeroshot_L4_6_8_range": [0.40, 0.65],
+      "transplanted_frozen_core_zeroshot_L4_6_8_min": 0.78,
+      "transplanted_beats_adapter_pp_min": 18.0,
+      "transplanted_unseen_nouns_min": 0.75,
+      "causal_negate_flip_min": 0.75,
+      "unseen_kl_32p_max_bits": 0.05
+    },
+    "olmo2_1b": {
+      "base_zeroshot_L4_6_8_range": [0.40, 0.62],
+      "matched_adapter_zeroshot_L4_6_8_range": [0.40, 0.65],
+      "transplanted_frozen_core_zeroshot_L4_6_8_min": 0.78,
+      "transplanted_beats_adapter_pp_min": 18.0,
+      "transplanted_unseen_nouns_min": 0.75,
+      "causal_negate_flip_min": 0.75,
+      "unseen_kl_32p_max_bits": 0.05
+    }
+  }
+}

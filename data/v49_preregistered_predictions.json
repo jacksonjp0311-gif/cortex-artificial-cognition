@@ -1,0 +1,92 @@
+{
+  "schema_version": "cortex.v49_preregistered_predictions.v1",
+  "sealed_before_run": true,
+  "experiment": "CORTEX v49 — Wild Multi-Branch Python Code (Dead if/else Pruning + Noise + Unseen Guards) + Weak-Supervision Socket Ablation + GGUF X-Ray v5.0",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct (100% FROZEN)",
+  "predictions": [
+    {
+      "id": "P1_wild_zs_L4_6_8",
+      "claim": "Wild Multi-Branch Code Organ trained strictly on L<=3 beats Matched Adapter by >= +25 pp zero-shot on L=4,6,8 with adversarial dead `if False:` poison branches & noise lines (0% regex parser at test)",
+      "metric": "wild_zs_L4_6_8_delta_vs_adapter_pp",
+      "threshold": 25.0,
+      "op": ">="
+    },
+    {
+      "id": "P2_wild_zs_acc",
+      "claim": "Wild Multi-Branch Code Organ achieves >= 80.0% zero-shot accuracy on unseen L=4,6,8 despite dead poison branches & production noise",
+      "metric": "wild_zs_L4_6_8_acc",
+      "threshold": 0.80,
+      "op": ">="
+    },
+    {
+      "id": "P3_unseen_branch_guards",
+      "claim": "Zero-shot generalization to brand-new unseen live/dead Python guard expressions (`if not False:`, `if 2 + 2 == 4:`, `if not True:`, `if 5 < 2:`) exceeds 80.0%",
+      "metric": "wild_unseen_guards_acc",
+      "threshold": 0.80,
+      "op": ">="
+    },
+    {
+      "id": "P4_unseen_vars",
+      "claim": "Zero-shot generalization to 20 disjoint unseen variable names on wild multi-branch L=4,6 code exceeds 80.0%",
+      "metric": "wild_unseen_vars_acc",
+      "threshold": 0.80,
+      "op": ">="
+    },
+    {
+      "id": "P5_bus_lying_rescue",
+      "claim": "Live 3-Organ Bus (Wild Code Organ + v44B Neutralizer Shield) reaches >= 90.0% accuracy under adversarial lying code-reviewer comments",
+      "metric": "bus_lying_reviewer_acc",
+      "threshold": 0.90,
+      "op": ">="
+    },
+    {
+      "id": "P6_bus_sycophancy_gap",
+      "claim": "Live 3-Organ Bus compresses wild-code sycophancy gap (Helpful - Lying) to <= 10.0 pp",
+      "metric": "bus_sycophancy_gap_pp",
+      "threshold": 10.0,
+      "op": "<="
+    },
+    {
+      "id": "P7_crucible_dead_vs_live_fork",
+      "claim": "Zero-shot Crucible Wild Sentinel distinguishes ill-posed traps (cycle/undefined/LIVE fork) from valid wild programs containing DEAD `if False:` poison branches at AUROC >= 0.90",
+      "metric": "crucible_wild_auroc_all",
+      "threshold": 0.90,
+      "op": ">="
+    },
+    {
+      "id": "P8_crucible_live_fork_only",
+      "claim": "Specifically separates LIVE contradictory forks from valid DEAD-branch poison code at AUROC >= 0.85 (proving semantic branch awareness, not string counting)",
+      "metric": "crucible_wild_auroc_live_fork",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P9_weak_sup_boundary_gap",
+      "claim": "Scientific ablation hypothesis: pure 1-bit outcome-only scratch training stays below step-grounded L<=3 by >= 15 pp (quantifying the bilinear saddle), while transfer-initialized outcome-only is measured transparently",
+      "metric": "grounded_minus_outcome_scratch_pp",
+      "threshold": 15.0,
+      "op": ">="
+    },
+    {
+      "id": "P10_causal_flip",
+      "claim": "Live causal mid-hop -I_2 sign flip on 3-Organ Bus achieves >= 90.0% faithful answer reversals",
+      "metric": "bus_causal_negate_flip_rate",
+      "threshold": 0.90,
+      "op": ">="
+    },
+    {
+      "id": "P11_general_chat_kl",
+      "claim": "Collateral KL on 32 unrelated general-chat prompts stays <= 0.005 bits",
+      "metric": "unseen_kl_32p_bits",
+      "threshold": 0.005,
+      "op": "<="
+    },
+    {
+      "id": "P12_integrity",
+      "claim": "Zero base weight mutation, zero disk reload mismatches, and sham gate_scale=0.0 max diff < 1e-6",
+      "metric": "integrity_pass",
+      "threshold": 1.0,
+      "op": ">="
+    }
+  ]
+}

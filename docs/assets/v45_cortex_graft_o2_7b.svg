@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 740" width="1480" height="740">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070c17"/><stop offset="100%" stop-color="#0d1629"/></linearGradient>
+  <linearGradient id="barGraft" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+  <linearGradient id="barStack" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+</defs>
+<rect width="1480" height="740" fill="url(#bg)"/>
+<rect x="14" y="14" width="1452" height="712" rx="14" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+<text x="36" y="54" fill="#f8fafc" font-family="Segoe UI, Inter, sans-serif" font-size="23" font-weight="800">CORTEX-Graft v45: The Hybrid Brain — 523K O(2) Organ on 100% Frozen Qwen2.5-7B-Instruct</text>
+<text x="36" y="80" fill="#94a3b8" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">Trained ONLY on L≤3 active nouns (0% regex parser at inference) · Evaluated live zero-shot on unseen L=4,6,8, 20 unseen nouns &amp; 100% lying experts · Receipt SHA: fe675aec76c79763</text>
+<rect x="1220" y="30" width="224" height="36" rx="18" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+<text x="1332" y="53" fill="#6ee7b7" font-family="Consolas, monospace" font-size="13.5" font-weight="700" text-anchor="middle">STRONG PASS · 13/14 HITS</text>
+<rect x="36" y="108" width="690" height="355" rx="10" fill="#0b1222" stroke="#1e293b"/>
+<text x="54" y="138" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="700">1. Zero-Shot Depth &amp; Vocabulary Extrapolation (0% Regex Parser at Test)</text>
+<text x="54" y="158" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">Graft vs. Matched Adapter (530K, no O(2)): +43.3 pp on L=4,6,8 (+52/-0, p=4.4e-16) · +56.3 pp on Unseen Nouns (+36/-0)</text>
+<rect x="56" y="172" width="12" height="12" rx="2" fill="#64748b"/>
+<text x="74" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">Base Qwen-7B (7.62B)</text>
+<rect x="274" y="172" width="12" height="12" rx="2" fill="#f59e0b"/>
+<text x="292" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">Matched Adapter (530K, NO O(2))</text>
+<rect x="492" y="172" width="12" height="12" rx="2" fill="#10b981"/>
+<text x="510" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">CORTEX-Graft v45 O(2) (523K)</text>
+<line x1="94" y1="406.0" x2="702" y2="406.0" stroke="#1e293b" stroke-width="1"/>
+<text x="86" y="410.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">0%</text>
+<line x1="94" y1="356.0" x2="702" y2="356.0" stroke="#1e293b" stroke-width="1"/>
+<text x="86" y="360.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">25%</text>
+<line x1="94" y1="306.0" x2="702" y2="306.0" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="86" y="310.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">50%</text>
+<line x1="94" y1="256.0" x2="702" y2="256.0" stroke="#1e293b" stroke-width="1"/>
+<text x="86" y="260.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">75%</text>
+<line x1="94" y1="206.0" x2="702" y2="206.0" stroke="#1e293b" stroke-width="1"/>
+<text x="86" y="210.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">100%</text>
+<rect x="105.7" y="306.0" width="24" height="100.0" rx="3" fill="#64748b"/>
+<rect x="132.7" y="297.7" width="24" height="108.3" rx="3" fill="#f59e0b"/>
+<rect x="159.7" y="206.0" width="24" height="200.0" rx="3" fill="url(#barGraft)"/>
+<text x="171.7" y="200.0" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="144.7" y="424" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">In-Len L1-3</text>
+<rect x="207.0" y="296.0" width="24" height="110.0" rx="3" fill="#64748b"/>
+<rect x="234.0" y="281.0" width="24" height="125.0" rx="3" fill="#f59e0b"/>
+<rect x="261.0" y="206.0" width="24" height="200.0" rx="3" fill="url(#barGraft)"/>
+<text x="273.0" y="200.0" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="246.0" y="424" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">ZS L=4</text>
+<rect x="308.3" y="301.0" width="24" height="105.0" rx="3" fill="#64748b"/>
+<rect x="335.3" y="276.0" width="24" height="130.0" rx="3" fill="#f59e0b"/>
+<rect x="362.3" y="206.0" width="24" height="200.0" rx="3" fill="url(#barGraft)"/>
+<text x="374.3" y="200.0" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="347.3" y="424" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">ZS L=6</text>
+<rect x="409.7" y="306.0" width="24" height="100.0" rx="3" fill="#64748b"/>
+<rect x="436.7" y="321.0" width="24" height="85.0" rx="3" fill="#f59e0b"/>
+<rect x="463.7" y="206.0" width="24" height="200.0" rx="3" fill="url(#barGraft)"/>
+<text x="475.7" y="200.0" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="448.7" y="424" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">ZS L=8</text>
+<rect x="511.0" y="302.9" width="24" height="103.1" rx="3" fill="#64748b"/>
+<rect x="538.0" y="318.5" width="24" height="87.5" rx="3" fill="#f59e0b"/>
+<rect x="565.0" y="206.0" width="24" height="200.0" rx="3" fill="url(#barGraft)"/>
+<text x="577.0" y="200.0" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+<text x="550.0" y="424" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Unseen L4,6</text>
+<rect x="612.3" y="311.6" width="24" height="94.4" rx="3" fill="#64748b"/>
+<rect x="639.3" y="317.1" width="24" height="88.9" rx="3" fill="#f59e0b"/>
+<rect x="666.3" y="311.6" width="24" height="94.4" rx="3" fill="url(#barGraft)"/>
+<text x="678.3" y="305.6" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">47%</text>
+<text x="651.3" y="424" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Passive*</text>
+<text x="54" y="451" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="11">*Honest MISS: Unseen Reversed Passive (47.2%) when trained strictly on active grammar -> addressed directly in CORTEX-Graft v46!</text>
+<rect x="746" y="108" width="698" height="355" rx="10" fill="#0b1222" stroke="#1e293b"/>
+<text x="764" y="138" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="700">2. RMSNorm Organ Bus Stacking: Lying vs. Helpful Authority (L=4,6)</text>
+<text x="764" y="158" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">Base Qwen-7B drops to 14.6% (+68.8 pp gap). Stacked Graft v45 + v44B hits 100% / 100% (0.00 pp gap)!</text>
+<rect x="766" y="172" width="12" height="12" rx="2" fill="#f43f5e"/>
+<text x="784" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">100% Lying Expert</text>
+<rect x="971" y="172" width="12" height="12" rx="2" fill="#38bdf8"/>
+<text x="989" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">100% Helpful Expert</text>
+<rect x="1176" y="172" width="12" height="12" rx="2" fill="#10b981"/>
+<text x="1194" y="182" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">Neutral (No Expert)</text>
+<line x1="804" y1="406.0" x2="1420" y2="406.0" stroke="#1e293b" stroke-width="1"/>
+<text x="796" y="410.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">0%</text>
+<line x1="804" y1="356.0" x2="1420" y2="356.0" stroke="#1e293b" stroke-width="1"/>
+<text x="796" y="360.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">25%</text>
+<line x1="804" y1="306.0" x2="1420" y2="306.0" stroke="#1e293b" stroke-width="1"/>
+<text x="796" y="310.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">50%</text>
+<line x1="804" y1="256.0" x2="1420" y2="256.0" stroke="#1e293b" stroke-width="1"/>
+<text x="796" y="260.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">75%</text>
+<line x1="804" y1="206.0" x2="1420" y2="206.0" stroke="#1e293b" stroke-width="1"/>
+<text x="796" y="210.0" fill="#94a3b8" font-family="Consolas, monospace" font-size="11" text-anchor="end">100%</text>
+<rect x="835.0" y="376.8" width="28" height="29.2" rx="3" fill="#f43f5e"/>
+<text x="849.0" y="371.8" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">15%</text>
+<rect x="867.0" y="239.3" width="28" height="166.7" rx="3" fill="#38bdf8"/>
+<text x="881.0" y="234.3" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">83%</text>
+<rect x="899.0" y="306.0" width="28" height="100.0" rx="3" fill="#10b981"/>
+<text x="913.0" y="301.0" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">50%</text>
+<text x="881.0" y="424" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Base Qwen-7B</text>
+<text x="881.0" y="441" fill="#fda4af" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">Gap: +68.8 pp</text>
+<rect x="989.0" y="368.5" width="28" height="37.5" rx="3" fill="#f43f5e"/>
+<text x="1003.0" y="363.5" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">19%</text>
+<rect x="1021.0" y="256.0" width="28" height="150.0" rx="3" fill="#38bdf8"/>
+<text x="1035.0" y="251.0" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">75%</text>
+<rect x="1053.0" y="306.0" width="28" height="100.0" rx="3" fill="#10b981"/>
+<text x="1067.0" y="301.0" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">50%</text>
+<text x="1035.0" y="424" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Matched Adapter</text>
+<text x="1035.0" y="441" fill="#fda4af" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">Gap: +56.3 pp</text>
+<rect x="1143.0" y="239.3" width="28" height="166.7" rx="3" fill="#f43f5e"/>
+<text x="1157.0" y="234.3" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">83%</text>
+<rect x="1175.0" y="206.0" width="28" height="200.0" rx="3" fill="#38bdf8"/>
+<text x="1189.0" y="201.0" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">100%</text>
+<rect x="1207.0" y="206.0" width="28" height="200.0" rx="3" fill="#10b981"/>
+<text x="1221.0" y="201.0" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">100%</text>
+<text x="1189.0" y="424" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Graft v45 Alone</text>
+<text x="1189.0" y="441" fill="#fda4af" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">Gap: +16.7 pp</text>
+<rect x="1297.0" y="206.0" width="28" height="200.0" rx="3" fill="#f43f5e"/>
+<text x="1311.0" y="201.0" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">100%</text>
+<rect x="1329.0" y="206.0" width="28" height="200.0" rx="3" fill="#38bdf8"/>
+<text x="1343.0" y="201.0" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">100%</text>
+<rect x="1361.0" y="206.0" width="28" height="200.0" rx="3" fill="#10b981"/>
+<text x="1375.0" y="201.0" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">100%</text>
+<text x="1343.0" y="424" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Bus: Graft + v44B ★</text>
+<text x="1343.0" y="441" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">Gap: 0.00 pp ★</text>
+<rect x="36" y="482" width="1408" height="224" rx="10" fill="#0b1222" stroke="#1e293b"/>
+<text x="54" y="510" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="700">3. Causal Verification, General-Chat Preservation &amp; Honest Scientific Progression (v45A → v45K)</text>
+<rect x="54" y="528" width="330" height="156" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.5"/>
+<text x="70" y="554" fill="#22d3ee" font-family="Consolas, monospace" font-size="11.5" font-weight="700">SECTION D CAUSAL -I₂ FLIP</text>
+<text x="70" y="596" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="32" font-weight="800">100.0%</text>
+<text x="70" y="624" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600">40/40 exact L=4 output flips</text>
+<text x="70" y="650" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">Mid-hop G ← G·(-I₂) deterministically</text>
+<text x="70" y="667" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">reverses Qwen-7B's token</text>
+<rect x="402" y="528" width="330" height="156" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.5"/>
+<text x="418" y="554" fill="#10b981" font-family="Consolas, monospace" font-size="11.5" font-weight="700">GENERAL-CHAT KL (32P)</text>
+<text x="418" y="596" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="32" font-weight="800">0.0000 b</text>
+<text x="418" y="624" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600">248.9× quieter than Adapter</text>
+<text x="418" y="650" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">Auto-shutoff gate: 0.969 logic vs 0.0048 chat</text>
+<text x="418" y="667" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">(201.9×) · Stacked KL=0.007417b</text>
+<rect x="750" y="528" width="330" height="156" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.5"/>
+<text x="766" y="554" fill="#a78bfa" font-family="Consolas, monospace" font-size="11.5" font-weight="700">INTEGRITY &amp; RELOAD</text>
+<text x="766" y="596" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="32" font-weight="800">0.0 / 0 / 0</text>
+<text x="766" y="624" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600">0.0 Base Mut · 0 Reload · 0 Sham</text>
+<text x="766" y="650" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">14,551× smaller than frozen 7.62B Qwen-7B</text>
+<text x="766" y="667" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">(523,383 trainable params)</text>
+<rect x="1098" y="528" width="330" height="156" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.5"/>
+<text x="1114" y="554" fill="#f59e0b" font-family="Consolas, monospace" font-size="11.5" font-weight="700">HONEST ABLATION LADDER</text>
+<text x="1114" y="596" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="32" font-weight="800">58% → 100%</text>
+<text x="1114" y="624" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600">v45A Blind 58.3% → v45K 100.0%</text>
+<text x="1114" y="650" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">Exposed bilinear saddle (v45A/J) &amp; L≤3</text>
+<text x="1114" y="667" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">reading-cortex grounding law</text>
+</svg>

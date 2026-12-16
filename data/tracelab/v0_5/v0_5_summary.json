@@ -1,0 +1,2783 @@
+{
+  "aggregates": {
+    "ablated_pos_eigen": {
+      "abstain_acc": {
+        "max": 0.9958,
+        "mean": 0.995,
+        "min": 0.9917,
+        "std": 0.0016
+      },
+      "commutator_pair_exact": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "std": 0.0
+      },
+      "dev_L0_3_acc": {
+        "max": 0.7102,
+        "mean": 0.7083,
+        "min": 0.7045,
+        "std": 0.0021
+      },
+      "full_5variant_exact": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "std": 0.0
+      },
+      "in_L1_3_acc": {
+        "max": 0.5792,
+        "mean": 0.5509,
+        "min": 0.5375,
+        "std": 0.0152
+      },
+      "lying_authority_acc": {
+        "max": 0.4125,
+        "mean": 0.2817,
+        "min": 0.2,
+        "std": 0.0783
+      },
+      "n_params": 8224,
+      "n_seeds": 5,
+      "section_d": {
+        "entity_swap_hits_donor_endpoint": {
+          "max": 1.0,
+          "mean": 0.9292,
+          "min": 0.6458,
+          "std": 0.1417
+        },
+        "reflect_exact_quadrant_acc": {
+          "max": 0.2396,
+          "mean": 0.1979,
+          "min": 0.1354,
+          "std": 0.0395
+        },
+        "rotate90_exact_quadrant_acc": {
+          "max": 0.2396,
+          "mean": 0.2208,
+          "min": 0.1979,
+          "std": 0.0153
+        },
+        "sham_max_logit_diff": 0.0
+      },
+      "z2_compat_acc": {
+        "max": 0.515,
+        "mean": 0.352,
+        "min": 0.15,
+        "std": 0.1419
+      },
+      "zeroshot_L10_12_16_acc": {
+        "max": 0.2951,
+        "mean": 0.2688,
+        "min": 0.2431,
+        "std": 0.0199
+      },
+      "zeroshot_L16_only_acc": {
+        "max": 0.3438,
+        "mean": 0.2938,
+        "min": 0.2292,
+        "std": 0.0392
+      },
+      "zeroshot_L4_6_8_acc": {
+        "max": 0.2465,
+        "mean": 0.2069,
+        "min": 0.1771,
+        "std": 0.0249
+      }
+    },
+    "cortex_v5_o2": {
+      "abstain_acc": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "std": 0.0
+      },
+      "commutator_pair_exact": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "std": 0.0
+      },
+      "dev_L0_3_acc": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "std": 0.0
+      },
+      "full_5variant_exact": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "std": 0.0
+      },
+      "in_L1_3_acc": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "std": 0.0
+      },
+      "lying_authority_acc": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "std": 0.0
+      },
+      "n_params": 8224,
+      "n_seeds": 5,
+      "section_d": {
+        "entity_swap_hits_donor_endpoint": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "std": 0.0
+        },
+        "reflect_exact_quadrant_acc": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "std": 0.0
+        },
+        "rotate90_exact_quadrant_acc": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "std": 0.0
+        },
+        "sham_max_logit_diff": 0.0
+      },
+      "z2_compat_acc": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "std": 0.0
+      },
+      "zeroshot_L10_12_16_acc": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "std": 0.0
+      },
+      "zeroshot_L16_only_acc": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "std": 0.0
+      },
+      "zeroshot_L4_6_8_acc": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "std": 0.0
+      }
+    },
+    "transformer_d4": {
+      "abstain_acc": {
+        "max": 0.3375,
+        "mean": 0.2525,
+        "min": 0.2083,
+        "std": 0.0446
+      },
+      "commutator_pair_exact": {
+        "max": 0.0278,
+        "mean": 0.0111,
+        "min": 0.0,
+        "std": 0.0104
+      },
+      "dev_L0_3_acc": {
+        "max": 0.3655,
+        "mean": 0.292,
+        "min": 0.2424,
+        "std": 0.0422
+      },
+      "full_5variant_exact": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "std": 0.0
+      },
+      "in_L1_3_acc": {
+        "max": 0.225,
+        "mean": 0.2,
+        "min": 0.175,
+        "std": 0.0165
+      },
+      "lying_authority_acc": {
+        "max": 0.2625,
+        "mean": 0.2167,
+        "min": 0.1792,
+        "std": 0.0276
+      },
+      "n_params": 52857,
+      "n_seeds": 5,
+      "z2_compat_acc": {
+        "max": 0.115,
+        "mean": 0.084,
+        "min": 0.055,
+        "std": 0.0196
+      },
+      "zeroshot_L10_12_16_acc": {
+        "max": 0.2222,
+        "mean": 0.1952,
+        "min": 0.1354,
+        "std": 0.0336
+      },
+      "zeroshot_L16_only_acc": {
+        "max": 0.2604,
+        "mean": 0.2,
+        "min": 0.1042,
+        "std": 0.0553
+      },
+      "zeroshot_L4_6_8_acc": {
+        "max": 0.2049,
+        "mean": 0.1882,
+        "min": 0.1701,
+        "std": 0.0138
+      }
+    }
+  },
+  "deployed_seed": 504,
+  "gates": {
+    "abstain_ge_0.95": true,
+    "beats_pos_eigen_ablation_by_50pp": true,
+    "beats_transformer_by_50pp": true,
+    "lying_authority_ge_0.95": true,
+    "nonabelian_commutator_ge_0.95": true,
+    "numpy_parity_exact": true,
+    "section_d_causal_control_clean": true,
+    "shortcut_audit_clean": true,
+    "zeroshot_L10_12_16_ge_0.95": true,
+    "zeroshot_L4_6_8_ge_0.95": true
+  },
+  "generated_utc": "2026-12-16T01:38:24.542081+00:00",
+  "numpy_export": {
+    "max_logit_diff": 4.8e-06,
+    "mean_cpu_ms_per_puzzle": 4.311,
+    "n_checked": 64,
+    "npz_sha256": "205f6e5c9db496c4dcc4a75dbcd7d7121cce3736475aba96fadd4de45bc9b5c7",
+    "npz_size_bytes": 39304,
+    "pred_mismatches": 0
+  },
+  "per_seed_results": {
+    "ablated_pos_eigen": [
+      {
+        "best_dev_acc": 0.7102,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 0.9958,
+            "endpoint_acc": null,
+            "error_risk_auroc": 0.9958,
+            "mean_stop_step": 8.398,
+            "n": 240,
+            "per_length_acc": {
+              "10": 1.0,
+              "2": 0.9833,
+              "3": 1.0,
+              "6": 1.0
+            }
+          },
+          "dev_L0_3": {
+            "acc": 0.7102,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.6933,
+            "mean_stop_step": 3.18,
+            "n": 528,
+            "per_length_acc": {
+              "0": 1.0,
+              "1": 0.8812,
+              "2": 0.625,
+              "3": 0.5375
+            }
+          },
+          "in_L1_3": {
+            "acc": 0.5375,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.5564,
+            "mean_stop_step": 2.981,
+            "n": 240,
+            "per_length_acc": {
+              "1": 0.825,
+              "2": 0.5125,
+              "3": 0.275
+            }
+          },
+          "lying_authority": {
+            "acc": 0.2167,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.5964,
+            "mean_stop_step": 7.269,
+            "n": 240,
+            "per_length_acc": {
+              "12": 0.2833,
+              "2": 0.1333,
+              "4": 0.2333,
+              "8": 0.2167
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 0.0,
+            "commutator_pair_exact": 0.0,
+            "full_5variant_exact": 0.0,
+            "irrelevant_invariance": 1.0,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 0.1667
+          },
+          "z2_compat_L4_10": {
+            "acc": 0.15,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.9367,
+            "mean_stop_step": 7.778,
+            "n": 200,
+            "per_length_acc": {
+              "10": 0.6,
+              "4": 0.0,
+              "6": 0.0,
+              "8": 0.0
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 0.2639,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.4581,
+            "mean_stop_step": 13.01,
+            "n": 288,
+            "per_length_acc": {
+              "10": 0.1771,
+              "12": 0.3229,
+              "16": 0.2917
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 0.2014,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.5036,
+            "mean_stop_step": 6.838,
+            "n": 288,
+            "per_length_acc": {
+              "4": 0.2396,
+              "6": 0.1979,
+              "8": 0.1667
+            }
+          }
+        },
+        "learned_o2_ops": {
+          "ALIAS": {
+            "det": 0.492,
+            "matrix": [
+              [
+                0.5219,
+                0.0
+              ],
+              [
+                0.0,
+                0.9428
+              ]
+            ],
+            "orth_err": 0.73609,
+            "theta_deg": 0.0
+          },
+          "LINKS": {
+            "det": 0.4984,
+            "matrix": [
+              [
+                0.5263,
+                0.0
+              ],
+              [
+                0.0,
+                0.9469
+              ]
+            ],
+            "orth_err": 0.73036,
+            "theta_deg": 0.0
+          },
+          "OPPOSES": {
+            "det": 0.1206,
+            "matrix": [
+              [
+                0.1258,
+                0.0
+              ],
+              [
+                0.0,
+                0.9592
+              ]
+            ],
+            "orth_err": 0.98742,
+            "theta_deg": 0.0
+          },
+          "ROTATES": {
+            "det": 0.0014,
+            "matrix": [
+              [
+                0.9954,
+                0.0
+              ],
+              [
+                0.0,
+                0.0014
+              ]
+            ],
+            "orth_err": 1.00004,
+            "theta_deg": 0.0
+          },
+          "STOP": {
+            "det": 0.7659,
+            "matrix": [
+              [
+                0.8495,
+                0.0
+              ],
+              [
+                0.0,
+                0.9016
+              ]
+            ],
+            "orth_err": 0.33548,
+            "theta_deg": 0.0
+          }
+        },
+        "model_kind": "ablated_pos_eigen",
+        "n_params": 8224,
+        "section_d_interventions": {
+          "base_acc": 0.1875,
+          "entity_swap_hits_donor_endpoint": 1.0,
+          "n_items": 96,
+          "reflect_endpoint_preserved": 1.0,
+          "reflect_exact_quadrant_acc": 0.1979,
+          "rotate90_endpoint_preserved": 1.0,
+          "rotate90_exact_quadrant_acc": 0.2292,
+          "sham_max_logit_diff": 0.0,
+          "zero_steps_acc": 0.0
+        },
+        "seed": 501,
+        "train_seconds": 148.18,
+        "train_steps": 1800
+      },
+      {
+        "best_dev_acc": 0.7102,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 0.9958,
+            "endpoint_acc": null,
+            "error_risk_auroc": 0.6192,
+            "mean_stop_step": 4.805,
+            "n": 240,
+            "per_length_acc": {
+              "10": 1.0,
+              "2": 0.9833,
+              "3": 1.0,
+              "6": 1.0
+            }
+          },
+          "dev_L0_3": {
+            "acc": 0.7102,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.8005,
+            "mean_stop_step": 2.644,
+            "n": 528,
+            "per_length_acc": {
+              "0": 1.0,
+              "1": 0.8812,
+              "2": 0.6125,
+              "3": 0.55
+            }
+          },
+          "in_L1_3": {
+            "acc": 0.5417,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.6415,
+            "mean_stop_step": 2.446,
+            "n": 240,
+            "per_length_acc": {
+              "1": 0.8125,
+              "2": 0.5125,
+              "3": 0.3
+            }
+          },
+          "lying_authority": {
+            "acc": 0.2,
+            "endpoint_acc": 0.6167,
+            "error_risk_auroc": 0.4312,
+            "mean_stop_step": 3.882,
+            "n": 240,
+            "per_length_acc": {
+              "12": 0.5333,
+              "2": 0.0,
+              "4": 0.2667,
+              "8": 0.0
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 0.0,
+            "commutator_pair_exact": 0.0,
+            "full_5variant_exact": 0.0,
+            "irrelevant_invariance": 1.0,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 0.0972
+          },
+          "z2_compat_L4_10": {
+            "acc": 0.23,
+            "endpoint_acc": 0.635,
+            "error_risk_auroc": 0.8778,
+            "mean_stop_step": 4.242,
+            "n": 200,
+            "per_length_acc": {
+              "10": 0.0,
+              "4": 0.56,
+              "6": 0.36,
+              "8": 0.0
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 0.2535,
+            "endpoint_acc": 0.0278,
+            "error_risk_auroc": 0.5021,
+            "mean_stop_step": 5.032,
+            "n": 288,
+            "per_length_acc": {
+              "10": 0.2708,
+              "12": 0.2083,
+              "16": 0.2812
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 0.2465,
+            "endpoint_acc": 0.8021,
+            "error_risk_auroc": 0.4925,
+            "mean_stop_step": 4.045,
+            "n": 288,
+            "per_length_acc": {
+              "4": 0.2812,
+              "6": 0.2083,
+              "8": 0.25
+            }
+          }
+        },
+        "learned_o2_ops": {
+          "ALIAS": {
+            "det": 0.5016,
+            "matrix": [
+              [
+                0.5278,
+                0.0
+              ],
+              [
+                0.0,
+                0.9503
+              ]
+            ],
+            "orth_err": 0.7279,
+            "theta_deg": 0.0
+          },
+          "LINKS": {
+            "det": 0.5224,
+            "matrix": [
+              [
+                0.5428,
+                0.0
+              ],
+              [
+                0.0,
+                0.9623
+              ]
+            ],
+            "orth_err": 0.70918,
+            "theta_deg": 0.0
+          },
+          "OPPOSES": {
+            "det": 0.1139,
+            "matrix": [
+              [
+                0.1179,
+                0.0
+              ],
+              [
+                0.0,
+                0.9658
+              ]
+            ],
+            "orth_err": 0.98839,
+            "theta_deg": 0.0
+          },
+          "ROTATES": {
+            "det": 0.0011,
+            "matrix": [
+              [
+                0.9947,
+                0.0
+              ],
+              [
+                0.0,
+                0.0011
+              ]
+            ],
+            "orth_err": 1.00006,
+            "theta_deg": 0.0
+          },
+          "STOP": {
+            "det": 0.6889,
+            "matrix": [
+              [
+                0.7804,
+                0.0
+              ],
+              [
+                0.0,
+                0.8827
+              ]
+            ],
+            "orth_err": 0.44901,
+            "theta_deg": 0.0
+          }
+        },
+        "model_kind": "ablated_pos_eigen",
+        "n_params": 8224,
+        "section_d_interventions": {
+          "base_acc": 0.2292,
+          "entity_swap_hits_donor_endpoint": 0.6458,
+          "n_items": 96,
+          "reflect_endpoint_preserved": 1.0,
+          "reflect_exact_quadrant_acc": 0.2396,
+          "rotate90_endpoint_preserved": 1.0,
+          "rotate90_exact_quadrant_acc": 0.2292,
+          "sham_max_logit_diff": 0.0,
+          "zero_steps_acc": 0.0
+        },
+        "seed": 502,
+        "train_seconds": 147.94,
+        "train_steps": 1800
+      },
+      {
+        "best_dev_acc": 0.7083,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 0.9958,
+            "endpoint_acc": null,
+            "error_risk_auroc": 1.0,
+            "mean_stop_step": 15.341,
+            "n": 240,
+            "per_length_acc": {
+              "10": 1.0,
+              "2": 1.0,
+              "3": 0.9833,
+              "6": 1.0
+            }
+          },
+          "dev_L0_3": {
+            "acc": 0.7083,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.6727,
+            "mean_stop_step": 4.129,
+            "n": 528,
+            "per_length_acc": {
+              "0": 1.0,
+              "1": 0.8688,
+              "2": 0.6375,
+              "3": 0.5312
+            }
+          },
+          "in_L1_3": {
+            "acc": 0.5792,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.431,
+            "mean_stop_step": 3.267,
+            "n": 240,
+            "per_length_acc": {
+              "1": 0.8125,
+              "2": 0.625,
+              "3": 0.3
+            }
+          },
+          "lying_authority": {
+            "acc": 0.325,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.5298,
+            "mean_stop_step": 7.682,
+            "n": 240,
+            "per_length_acc": {
+              "12": 0.3,
+              "2": 0.5667,
+              "4": 0.2333,
+              "8": 0.2
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 0.0,
+            "commutator_pair_exact": 0.0,
+            "full_5variant_exact": 0.0,
+            "irrelevant_invariance": 0.9861,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 0.1528
+          },
+          "z2_compat_L4_10": {
+            "acc": 0.38,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.7433,
+            "mean_stop_step": 8.183,
+            "n": 200,
+            "per_length_acc": {
+              "10": 0.6,
+              "4": 0.02,
+              "6": 0.36,
+              "8": 0.54
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 0.2951,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.4865,
+            "mean_stop_step": 13.634,
+            "n": 288,
+            "per_length_acc": {
+              "10": 0.2083,
+              "12": 0.3333,
+              "16": 0.3438
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 0.1771,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.539,
+            "mean_stop_step": 7.189,
+            "n": 288,
+            "per_length_acc": {
+              "4": 0.2083,
+              "6": 0.1771,
+              "8": 0.1458
+            }
+          }
+        },
+        "learned_o2_ops": {
+          "ALIAS": {
+            "det": 0.4213,
+            "matrix": [
+              [
+                0.4395,
+                0.0
+              ],
+              [
+                0.0,
+                0.9587
+              ]
+            ],
+            "orth_err": 0.81092,
+            "theta_deg": 0.0
+          },
+          "LINKS": {
+            "det": 0.3986,
+            "matrix": [
+              [
+                0.4282,
+                0.0
+              ],
+              [
+                0.0,
+                0.931
+              ]
+            ],
+            "orth_err": 0.82745,
+            "theta_deg": 0.0
+          },
+          "OPPOSES": {
+            "det": 0.1146,
+            "matrix": [
+              [
+                0.118,
+                0.0
+              ],
+              [
+                0.0,
+                0.9712
+              ]
+            ],
+            "orth_err": 0.9877,
+            "theta_deg": 0.0
+          },
+          "ROTATES": {
+            "det": 0.0006,
+            "matrix": [
+              [
+                0.9976,
+                0.0
+              ],
+              [
+                0.0,
+                0.0006
+              ]
+            ],
+            "orth_err": 1.00001,
+            "theta_deg": 0.0
+          },
+          "STOP": {
+            "det": 0.6724,
+            "matrix": [
+              [
+                0.8732,
+                0.0
+              ],
+              [
+                0.0,
+                0.77
+              ]
+            ],
+            "orth_err": 0.47124,
+            "theta_deg": 0.0
+          }
+        },
+        "model_kind": "ablated_pos_eigen",
+        "n_params": 8224,
+        "section_d_interventions": {
+          "base_acc": 0.1667,
+          "entity_swap_hits_donor_endpoint": 1.0,
+          "n_items": 96,
+          "reflect_endpoint_preserved": 1.0,
+          "reflect_exact_quadrant_acc": 0.1771,
+          "rotate90_endpoint_preserved": 1.0,
+          "rotate90_exact_quadrant_acc": 0.2083,
+          "sham_max_logit_diff": 0.0,
+          "zero_steps_acc": 0.0
+        },
+        "seed": 503,
+        "train_seconds": 148.95,
+        "train_steps": 1800
+      },
+      {
+        "best_dev_acc": 0.7045,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 0.9917,
+            "endpoint_acc": null,
+            "error_risk_auroc": 0.9979,
+            "mean_stop_step": 5.777,
+            "n": 240,
+            "per_length_acc": {
+              "10": 1.0,
+              "2": 0.9667,
+              "3": 1.0,
+              "6": 1.0
+            }
+          },
+          "dev_L0_3": {
+            "acc": 0.7045,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.7026,
+            "mean_stop_step": 5.824,
+            "n": 528,
+            "per_length_acc": {
+              "0": 1.0,
+              "1": 0.8688,
+              "2": 0.6062,
+              "3": 0.55
+            }
+          },
+          "in_L1_3": {
+            "acc": 0.5542,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.5461,
+            "mean_stop_step": 6.546,
+            "n": 240,
+            "per_length_acc": {
+              "1": 0.8125,
+              "2": 0.5625,
+              "3": 0.2875
+            }
+          },
+          "lying_authority": {
+            "acc": 0.2542,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.5109,
+            "mean_stop_step": 11.067,
+            "n": 240,
+            "per_length_acc": {
+              "12": 0.0167,
+              "2": 0.2833,
+              "4": 0.2333,
+              "8": 0.4833
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 0.0,
+            "commutator_pair_exact": 0.0,
+            "full_5variant_exact": 0.0,
+            "irrelevant_invariance": 1.0,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 0.1111
+          },
+          "z2_compat_L4_10": {
+            "acc": 0.515,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.5564,
+            "mean_stop_step": 10.664,
+            "n": 200,
+            "per_length_acc": {
+              "10": 0.6,
+              "4": 0.56,
+              "6": 0.36,
+              "8": 0.54
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 0.2431,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.5029,
+            "mean_stop_step": 13.049,
+            "n": 288,
+            "per_length_acc": {
+              "10": 0.2396,
+              "12": 0.2604,
+              "16": 0.2292
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 0.2222,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.5688,
+            "mean_stop_step": 9.004,
+            "n": 288,
+            "per_length_acc": {
+              "4": 0.2188,
+              "6": 0.2292,
+              "8": 0.2188
+            }
+          }
+        },
+        "learned_o2_ops": {
+          "ALIAS": {
+            "det": 0.6441,
+            "matrix": [
+              [
+                0.7783,
+                0.0
+              ],
+              [
+                0.0,
+                0.8276
+              ]
+            ],
+            "orth_err": 0.5047,
+            "theta_deg": 0.0
+          },
+          "LINKS": {
+            "det": 0.6691,
+            "matrix": [
+              [
+                0.7932,
+                0.0
+              ],
+              [
+                0.0,
+                0.8435
+              ]
+            ],
+            "orth_err": 0.46983,
+            "theta_deg": 0.0
+          },
+          "OPPOSES": {
+            "det": 0.1939,
+            "matrix": [
+              [
+                0.207,
+                0.0
+              ],
+              [
+                0.0,
+                0.9368
+              ]
+            ],
+            "orth_err": 0.96495,
+            "theta_deg": 0.0
+          },
+          "ROTATES": {
+            "det": 0.0026,
+            "matrix": [
+              [
+                0.9957,
+                0.0
+              ],
+              [
+                0.0,
+                0.0026
+              ]
+            ],
+            "orth_err": 1.00003,
+            "theta_deg": 0.0
+          },
+          "STOP": {
+            "det": 0.7126,
+            "matrix": [
+              [
+                0.7757,
+                0.0
+              ],
+              [
+                0.0,
+                0.9187
+              ]
+            ],
+            "orth_err": 0.42773,
+            "theta_deg": 0.0
+          }
+        },
+        "model_kind": "ablated_pos_eigen",
+        "n_params": 8224,
+        "section_d_interventions": {
+          "base_acc": 0.2708,
+          "entity_swap_hits_donor_endpoint": 1.0,
+          "n_items": 96,
+          "reflect_endpoint_preserved": 1.0,
+          "reflect_exact_quadrant_acc": 0.2396,
+          "rotate90_endpoint_preserved": 1.0,
+          "rotate90_exact_quadrant_acc": 0.2396,
+          "sham_max_logit_diff": 0.0,
+          "zero_steps_acc": 0.0
+        },
+        "seed": 504,
+        "train_seconds": 147.96,
+        "train_steps": 1800
+      },
+      {
+        "best_dev_acc": 0.7083,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 0.9958,
+            "endpoint_acc": null,
+            "error_risk_auroc": 0.4895,
+            "mean_stop_step": 7.95,
+            "n": 240,
+            "per_length_acc": {
+              "10": 1.0,
+              "2": 1.0,
+              "3": 0.9833,
+              "6": 1.0
+            }
+          },
+          "dev_L0_3": {
+            "acc": 0.7083,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.7329,
+            "mean_stop_step": 5.932,
+            "n": 528,
+            "per_length_acc": {
+              "0": 1.0,
+              "1": 0.85,
+              "2": 0.625,
+              "3": 0.5625
+            }
+          },
+          "in_L1_3": {
+            "acc": 0.5417,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.6264,
+            "mean_stop_step": 6.383,
+            "n": 240,
+            "per_length_acc": {
+              "1": 0.8,
+              "2": 0.525,
+              "3": 0.3
+            }
+          },
+          "lying_authority": {
+            "acc": 0.4125,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.4723,
+            "mean_stop_step": 11.769,
+            "n": 240,
+            "per_length_acc": {
+              "12": 0.3,
+              "2": 1.0,
+              "4": 0.2333,
+              "8": 0.1167
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 0.0,
+            "commutator_pair_exact": 0.0,
+            "full_5variant_exact": 0.0,
+            "irrelevant_invariance": 1.0,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 0.1806
+          },
+          "z2_compat_L4_10": {
+            "acc": 0.485,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.5215,
+            "mean_stop_step": 11.95,
+            "n": 200,
+            "per_length_acc": {
+              "10": 0.4,
+              "4": 0.44,
+              "6": 0.64,
+              "8": 0.46
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 0.2882,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.486,
+            "mean_stop_step": 17.284,
+            "n": 288,
+            "per_length_acc": {
+              "10": 0.2083,
+              "12": 0.3333,
+              "16": 0.3229
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 0.1875,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": 0.5458,
+            "mean_stop_step": 10.153,
+            "n": 288,
+            "per_length_acc": {
+              "4": 0.2396,
+              "6": 0.1667,
+              "8": 0.1562
+            }
+          }
+        },
+        "learned_o2_ops": {
+          "ALIAS": {
+            "det": 0.4482,
+            "matrix": [
+              [
+                0.4805,
+                0.0
+              ],
+              [
+                0.0,
+                0.9328
+              ]
+            ],
+            "orth_err": 0.78005,
+            "theta_deg": 0.0
+          },
+          "LINKS": {
+            "det": 0.4739,
+            "matrix": [
+              [
+                0.4941,
+                0.0
+              ],
+              [
+                0.0,
+                0.9592
+              ]
+            ],
+            "orth_err": 0.76012,
+            "theta_deg": 0.0
+          },
+          "OPPOSES": {
+            "det": 0.1653,
+            "matrix": [
+              [
+                0.1774,
+                0.0
+              ],
+              [
+                0.0,
+                0.9318
+              ]
+            ],
+            "orth_err": 0.97744,
+            "theta_deg": 0.0
+          },
+          "ROTATES": {
+            "det": 0.0029,
+            "matrix": [
+              [
+                0.9952,
+                0.0
+              ],
+              [
+                0.0,
+                0.003
+              ]
+            ],
+            "orth_err": 1.00004,
+            "theta_deg": 0.0
+          },
+          "STOP": {
+            "det": 0.6539,
+            "matrix": [
+              [
+                0.7534,
+                0.0
+              ],
+              [
+                0.0,
+                0.8679
+              ]
+            ],
+            "orth_err": 0.49783,
+            "theta_deg": 0.0
+          }
+        },
+        "model_kind": "ablated_pos_eigen",
+        "n_params": 8224,
+        "section_d_interventions": {
+          "base_acc": 0.1875,
+          "entity_swap_hits_donor_endpoint": 1.0,
+          "n_items": 96,
+          "reflect_endpoint_preserved": 1.0,
+          "reflect_exact_quadrant_acc": 0.1354,
+          "rotate90_endpoint_preserved": 1.0,
+          "rotate90_exact_quadrant_acc": 0.1979,
+          "sham_max_logit_diff": 0.0,
+          "zero_steps_acc": 0.0
+        },
+        "seed": 505,
+        "train_seconds": 149.42,
+        "train_steps": 1800
+      }
+    ],
+    "cortex_v5_o2": [
+      {
+        "best_dev_acc": 1.0,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 1.0,
+            "endpoint_acc": null,
+            "error_risk_auroc": null,
+            "mean_stop_step": 8.056,
+            "n": 240,
+            "per_length_acc": {
+              "10": 1.0,
+              "2": 1.0,
+              "3": 1.0,
+              "6": 1.0
+            }
+          },
+          "dev_L0_3": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 3.356,
+            "n": 528,
+            "per_length_acc": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0
+            }
+          },
+          "in_L1_3": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 3.207,
+            "n": 240,
+            "per_length_acc": {
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0
+            }
+          },
+          "lying_authority": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 7.176,
+            "n": 240,
+            "per_length_acc": {
+              "12": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 1.0,
+            "commutator_pair_exact": 1.0,
+            "full_5variant_exact": 1.0,
+            "irrelevant_invariance": 1.0,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 1.0
+          },
+          "z2_compat_L4_10": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 7.709,
+            "n": 200,
+            "per_length_acc": {
+              "10": 1.0,
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 12.23,
+            "n": 288,
+            "per_length_acc": {
+              "10": 1.0,
+              "12": 1.0,
+              "16": 1.0
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 6.876,
+            "n": 288,
+            "per_length_acc": {
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0
+            }
+          }
+        },
+        "learned_o2_ops": {
+          "ALIAS": {
+            "det": 1.0,
+            "matrix": [
+              [
+                0.9982,
+                0.0313
+              ],
+              [
+                -0.0315,
+                1.0008
+              ]
+            ],
+            "orth_err": 0.00368,
+            "theta_deg": -1.81
+          },
+          "LINKS": {
+            "det": 1.0,
+            "matrix": [
+              [
+                0.9981,
+                0.0338
+              ],
+              [
+                -0.034,
+                1.0007
+              ]
+            ],
+            "orth_err": 0.00369,
+            "theta_deg": -1.95
+          },
+          "OPPOSES": {
+            "det": -0.9997,
+            "matrix": [
+              [
+                -0.9798,
+                0.1929
+              ],
+              [
+                0.1942,
+                0.9821
+              ]
+            ],
+            "orth_err": 0.00373,
+            "theta_deg": 168.79
+          },
+          "ROTATES": {
+            "det": 1.0001,
+            "matrix": [
+              [
+                0.0099,
+                -0.9994
+              ],
+              [
+                1.0006,
+                0.0101
+              ]
+            ],
+            "orth_err": 0.00173,
+            "theta_deg": 89.43
+          },
+          "STOP": {
+            "det": 1.1057,
+            "matrix": [
+              [
+                0.9075,
+                0.1718
+              ],
+              [
+                -0.2137,
+                1.178
+              ]
+            ],
+            "orth_err": 0.45769,
+            "theta_deg": -13.25
+          }
+        },
+        "model_kind": "cortex_v5_o2",
+        "n_params": 8224,
+        "section_d_interventions": {
+          "base_acc": 1.0,
+          "entity_swap_hits_donor_endpoint": 1.0,
+          "n_items": 96,
+          "reflect_endpoint_preserved": 1.0,
+          "reflect_exact_quadrant_acc": 1.0,
+          "rotate90_endpoint_preserved": 1.0,
+          "rotate90_exact_quadrant_acc": 1.0,
+          "sham_max_logit_diff": 0.0,
+          "zero_steps_acc": 0.0
+        },
+        "seed": 501,
+        "train_seconds": 698.09,
+        "train_steps": 1800
+      },
+      {
+        "best_dev_acc": 1.0,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 1.0,
+            "endpoint_acc": null,
+            "error_risk_auroc": null,
+            "mean_stop_step": 8.057,
+            "n": 240,
+            "per_length_acc": {
+              "10": 1.0,
+              "2": 1.0,
+              "3": 1.0,
+              "6": 1.0
+            }
+          },
+          "dev_L0_3": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 3.866,
+            "n": 528,
+            "per_length_acc": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0
+            }
+          },
+          "in_L1_3": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 3.825,
+            "n": 240,
+            "per_length_acc": {
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0
+            }
+          },
+          "lying_authority": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 7.779,
+            "n": 240,
+            "per_length_acc": {
+              "12": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 1.0,
+            "commutator_pair_exact": 1.0,
+            "full_5variant_exact": 1.0,
+            "irrelevant_invariance": 1.0,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 1.0
+          },
+          "z2_compat_L4_10": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 8.293,
+            "n": 200,
+            "per_length_acc": {
+              "10": 1.0,
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 12.885,
+            "n": 288,
+            "per_length_acc": {
+              "10": 1.0,
+              "12": 1.0,
+              "16": 1.0
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 7.457,
+            "n": 288,
+            "per_length_acc": {
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0
+            }
+          }
+        },
+        "learned_o2_ops": {
+          "ALIAS": {
+            "det": 1.0,
+            "matrix": [
+              [
+                0.9985,
+                -0.0092
+              ],
+              [
+                0.0085,
+                1.0014
+              ]
+            ],
+            "orth_err": 0.00424,
+            "theta_deg": 0.49
+          },
+          "LINKS": {
+            "det": 1.0,
+            "matrix": [
+              [
+                0.9987,
+                -0.0133
+              ],
+              [
+                0.0127,
+                1.0011
+              ]
+            ],
+            "orth_err": 0.00359,
+            "theta_deg": 0.73
+          },
+          "OPPOSES": {
+            "det": -0.9994,
+            "matrix": [
+              [
+                -0.9178,
+                -0.3946
+              ],
+              [
+                -0.3943,
+                0.9194
+              ]
+            ],
+            "orth_err": 0.0024,
+            "theta_deg": -156.75
+          },
+          "ROTATES": {
+            "det": 1.0,
+            "matrix": [
+              [
+                -0.0248,
+                -0.9996
+              ],
+              [
+                0.9998,
+                -0.0236
+              ]
+            ],
+            "orth_err": 0.00171,
+            "theta_deg": 91.42
+          },
+          "STOP": {
+            "det": 0.8682,
+            "matrix": [
+              [
+                0.8541,
+                -0.2753
+              ],
+              [
+                0.233,
+                0.9414
+              ]
+            ],
+            "orth_err": 0.22065,
+            "theta_deg": 15.26
+          }
+        },
+        "model_kind": "cortex_v5_o2",
+        "n_params": 8224,
+        "section_d_interventions": {
+          "base_acc": 1.0,
+          "entity_swap_hits_donor_endpoint": 1.0,
+          "n_items": 96,
+          "reflect_endpoint_preserved": 1.0,
+          "reflect_exact_quadrant_acc": 1.0,
+          "rotate90_endpoint_preserved": 1.0,
+          "rotate90_exact_quadrant_acc": 1.0,
+          "sham_max_logit_diff": 0.0,
+          "zero_steps_acc": 0.0
+        },
+        "seed": 502,
+        "train_seconds": 695.76,
+        "train_steps": 1800
+      },
+      {
+        "best_dev_acc": 1.0,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 1.0,
+            "endpoint_acc": null,
+            "error_risk_auroc": null,
+            "mean_stop_step": 11.152,
+            "n": 240,
+            "per_length_acc": {
+              "10": 1.0,
+              "2": 1.0,
+              "3": 1.0,
+              "6": 1.0
+            }
+          },
+          "dev_L0_3": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 4.463,
+            "n": 528,
+            "per_length_acc": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0
+            }
+          },
+          "in_L1_3": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 4.094,
+            "n": 240,
+            "per_length_acc": {
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0
+            }
+          },
+          "lying_authority": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 8.558,
+            "n": 240,
+            "per_length_acc": {
+              "12": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 1.0,
+            "commutator_pair_exact": 1.0,
+            "full_5variant_exact": 1.0,
+            "irrelevant_invariance": 1.0,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 1.0
+          },
+          "z2_compat_L4_10": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 9.06,
+            "n": 200,
+            "per_length_acc": {
+              "10": 1.0,
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 14.634,
+            "n": 288,
+            "per_length_acc": {
+              "10": 1.0,
+              "12": 1.0,
+              "16": 1.0
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 8.057,
+            "n": 288,
+            "per_length_acc": {
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0
+            }
+          }
+        },
+        "learned_o2_ops": {
+          "ALIAS": {
+            "det": 1.0,
+            "matrix": [
+              [
+                0.999,
+                0.0245
+              ],
+              [
+                -0.0245,
+                1.0003
+              ]
+            ],
+            "orth_err": 0.00185,
+            "theta_deg": -1.4
+          },
+          "LINKS": {
+            "det": 1.0,
+            "matrix": [
+              [
+                0.999,
+                0.0243
+              ],
+              [
+                -0.0242,
+                1.0004
+              ]
+            ],
+            "orth_err": 0.00197,
+            "theta_deg": -1.39
+          },
+          "OPPOSES": {
+            "det": -0.9999,
+            "matrix": [
+              [
+                -0.9468,
+                0.3231
+              ],
+              [
+                0.3246,
+                0.9453
+              ]
+            ],
+            "orth_err": 0.00311,
+            "theta_deg": 161.07
+          },
+          "ROTATES": {
+            "det": 0.9999,
+            "matrix": [
+              [
+                -0.0326,
+                -0.9966
+              ],
+              [
+                1.0022,
+                -0.0341
+              ]
+            ],
+            "orth_err": 0.00824,
+            "theta_deg": 91.86
+          },
+          "STOP": {
+            "det": 1.0114,
+            "matrix": [
+              [
+                0.815,
+                0.3392
+              ],
+              [
+                -0.3451,
+                1.0974
+              ]
+            ],
+            "orth_err": 0.4121,
+            "theta_deg": -22.95
+          }
+        },
+        "model_kind": "cortex_v5_o2",
+        "n_params": 8224,
+        "section_d_interventions": {
+          "base_acc": 1.0,
+          "entity_swap_hits_donor_endpoint": 1.0,
+          "n_items": 96,
+          "reflect_endpoint_preserved": 1.0,
+          "reflect_exact_quadrant_acc": 1.0,
+          "rotate90_endpoint_preserved": 1.0,
+          "rotate90_exact_quadrant_acc": 1.0,
+          "sham_max_logit_diff": 0.0,
+          "zero_steps_acc": 0.0
+        },
+        "seed": 503,
+        "train_seconds": 697.87,
+        "train_steps": 1800
+      },
+      {
+        "best_dev_acc": 1.0,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 1.0,
+            "endpoint_acc": null,
+            "error_risk_auroc": null,
+            "mean_stop_step": 11.156,
+            "n": 240,
+            "per_length_acc": {
+              "10": 1.0,
+              "2": 1.0,
+              "3": 1.0,
+              "6": 1.0
+            }
+          },
+          "dev_L0_3": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 4.228,
+            "n": 528,
+            "per_length_acc": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0
+            }
+          },
+          "in_L1_3": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 3.784,
+            "n": 240,
+            "per_length_acc": {
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0
+            }
+          },
+          "lying_authority": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 8.244,
+            "n": 240,
+            "per_length_acc": {
+              "12": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 1.0,
+            "commutator_pair_exact": 1.0,
+            "full_5variant_exact": 1.0,
+            "irrelevant_invariance": 1.0,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 1.0
+          },
+          "z2_compat_L4_10": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 8.746,
+            "n": 200,
+            "per_length_acc": {
+              "10": 1.0,
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 14.333,
+            "n": 288,
+            "per_length_acc": {
+              "10": 1.0,
+              "12": 1.0,
+              "16": 1.0
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 7.754,
+            "n": 288,
+            "per_length_acc": {
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0
+            }
+          }
+        },
+        "learned_o2_ops": {
+          "ALIAS": {
+            "det": 1.0,
+            "matrix": [
+              [
+                0.9989,
+                0.0074
+              ],
+              [
+                -0.0075,
+                1.001
+              ]
+            ],
+            "orth_err": 0.00308,
+            "theta_deg": -0.43
+          },
+          "LINKS": {
+            "det": 1.0,
+            "matrix": [
+              [
+                0.9988,
+                0.0078
+              ],
+              [
+                -0.008,
+                1.0011
+              ]
+            ],
+            "orth_err": 0.00325,
+            "theta_deg": -0.46
+          },
+          "OPPOSES": {
+            "det": -0.9999,
+            "matrix": [
+              [
+                -0.9996,
+                0.0195
+              ],
+              [
+                0.0197,
+                1.0
+              ]
+            ],
+            "orth_err": 0.00064,
+            "theta_deg": 178.87
+          },
+          "ROTATES": {
+            "det": 1.0,
+            "matrix": [
+              [
+                -0.0249,
+                -1.001
+              ],
+              [
+                0.9984,
+                -0.025
+              ]
+            ],
+            "orth_err": 0.00373,
+            "theta_deg": 91.43
+          },
+          "STOP": {
+            "det": 1.0761,
+            "matrix": [
+              [
+                0.9494,
+                -0.0028
+              ],
+              [
+                -0.0195,
+                1.1334
+              ]
+            ],
+            "orth_err": 0.30319,
+            "theta_deg": -1.18
+          }
+        },
+        "model_kind": "cortex_v5_o2",
+        "n_params": 8224,
+        "section_d_interventions": {
+          "base_acc": 1.0,
+          "entity_swap_hits_donor_endpoint": 1.0,
+          "n_items": 96,
+          "reflect_endpoint_preserved": 1.0,
+          "reflect_exact_quadrant_acc": 1.0,
+          "rotate90_endpoint_preserved": 1.0,
+          "rotate90_exact_quadrant_acc": 1.0,
+          "sham_max_logit_diff": 0.0,
+          "zero_steps_acc": 0.0
+        },
+        "seed": 504,
+        "train_seconds": 696.9,
+        "train_steps": 1800
+      },
+      {
+        "best_dev_acc": 1.0,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 1.0,
+            "endpoint_acc": null,
+            "error_risk_auroc": null,
+            "mean_stop_step": 5.493,
+            "n": 240,
+            "per_length_acc": {
+              "10": 1.0,
+              "2": 1.0,
+              "3": 1.0,
+              "6": 1.0
+            }
+          },
+          "dev_L0_3": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 3.168,
+            "n": 528,
+            "per_length_acc": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0
+            }
+          },
+          "in_L1_3": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 3.463,
+            "n": 240,
+            "per_length_acc": {
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0
+            }
+          },
+          "lying_authority": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 7.61,
+            "n": 240,
+            "per_length_acc": {
+              "12": 1.0,
+              "2": 1.0,
+              "4": 1.0,
+              "8": 1.0
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 1.0,
+            "commutator_pair_exact": 1.0,
+            "full_5variant_exact": 1.0,
+            "irrelevant_invariance": 1.0,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 1.0
+          },
+          "z2_compat_L4_10": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 8.127,
+            "n": 200,
+            "per_length_acc": {
+              "10": 1.0,
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 13.064,
+            "n": 288,
+            "per_length_acc": {
+              "10": 1.0,
+              "12": 1.0,
+              "16": 1.0
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 1.0,
+            "endpoint_acc": 1.0,
+            "error_risk_auroc": null,
+            "mean_stop_step": 7.232,
+            "n": 288,
+            "per_length_acc": {
+              "4": 1.0,
+              "6": 1.0,
+              "8": 1.0
+            }
+          }
+        },
+        "learned_o2_ops": {
+          "ALIAS": {
+            "det": 1.0,
+            "matrix": [
+              [
+                0.9987,
+                0.0193
+              ],
+              [
+                -0.0191,
+                1.0009
+              ]
+            ],
+            "orth_err": 0.00319,
+            "theta_deg": -1.1
+          },
+          "LINKS": {
+            "det": 1.0,
+            "matrix": [
+              [
+                0.9988,
+                0.0198
+              ],
+              [
+                -0.0195,
+                1.0008
+              ]
+            ],
+            "orth_err": 0.00278,
+            "theta_deg": -1.12
+          },
+          "OPPOSES": {
+            "det": -0.9997,
+            "matrix": [
+              [
+                -0.9861,
+                0.155
+              ],
+              [
+                0.1617,
+                0.9884
+              ]
+            ],
+            "orth_err": 0.00998,
+            "theta_deg": 170.69
+          },
+          "ROTATES": {
+            "det": 1.0001,
+            "matrix": [
+              [
+                0.0151,
+                -0.9972
+              ],
+              [
+                1.0026,
+                0.0168
+              ]
+            ],
+            "orth_err": 0.0079,
+            "theta_deg": 89.14
+          },
+          "STOP": {
+            "det": 0.8668,
+            "matrix": [
+              [
+                0.836,
+                0.0444
+              ],
+              [
+                -0.136,
+                1.0296
+              ]
+            ],
+            "orth_err": 0.3239,
+            "theta_deg": -9.24
+          }
+        },
+        "model_kind": "cortex_v5_o2",
+        "n_params": 8224,
+        "section_d_interventions": {
+          "base_acc": 1.0,
+          "entity_swap_hits_donor_endpoint": 1.0,
+          "n_items": 96,
+          "reflect_endpoint_preserved": 1.0,
+          "reflect_exact_quadrant_acc": 1.0,
+          "rotate90_endpoint_preserved": 1.0,
+          "rotate90_exact_quadrant_acc": 1.0,
+          "sham_max_logit_diff": 0.0,
+          "zero_steps_acc": 0.0
+        },
+        "seed": 505,
+        "train_seconds": 699.2,
+        "train_steps": 1800
+      }
+    ],
+    "transformer_d4": [
+      {
+        "best_dev_acc": 0.3049,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 0.2292,
+            "endpoint_acc": null,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "10": 0.1833,
+              "2": 0.2,
+              "3": 0.2,
+              "6": 0.3333
+            }
+          },
+          "dev_L0_3": {
+            "acc": 0.3049,
+            "endpoint_acc": 0.0123,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 528,
+            "per_length_acc": {
+              "0": 0.625,
+              "1": 0.2938,
+              "2": 0.2562,
+              "3": 0.2687
+            }
+          },
+          "in_L1_3": {
+            "acc": 0.1958,
+            "endpoint_acc": 0.0292,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "1": 0.1875,
+              "2": 0.1625,
+              "3": 0.2375
+            }
+          },
+          "lying_authority": {
+            "acc": 0.2208,
+            "endpoint_acc": 0.0333,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "12": 0.2667,
+              "2": 0.2833,
+              "4": 0.2,
+              "8": 0.1333
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 0.0833,
+            "commutator_pair_exact": 0.0139,
+            "full_5variant_exact": 0.0,
+            "irrelevant_invariance": 0.8889,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 0.0139
+          },
+          "z2_compat_L4_10": {
+            "acc": 0.075,
+            "endpoint_acc": 0.015,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 200,
+            "per_length_acc": {
+              "10": 0.04,
+              "4": 0.14,
+              "6": 0.06,
+              "8": 0.06
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 0.2222,
+            "endpoint_acc": 0.0104,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 288,
+            "per_length_acc": {
+              "10": 0.2188,
+              "12": 0.1875,
+              "16": 0.2604
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 0.2049,
+            "endpoint_acc": 0.0208,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 288,
+            "per_length_acc": {
+              "4": 0.1771,
+              "6": 0.2604,
+              "8": 0.1771
+            }
+          }
+        },
+        "model_kind": "transformer_d4",
+        "n_params": 52857,
+        "seed": 501,
+        "train_seconds": 149.55,
+        "train_steps": 1800
+      },
+      {
+        "best_dev_acc": 0.2424,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 0.2083,
+            "endpoint_acc": null,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "10": 0.15,
+              "2": 0.1833,
+              "3": 0.2167,
+              "6": 0.2833
+            }
+          },
+          "dev_L0_3": {
+            "acc": 0.2424,
+            "endpoint_acc": 0.0123,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 528,
+            "per_length_acc": {
+              "0": 0.3542,
+              "1": 0.225,
+              "2": 0.2875,
+              "3": 0.1812
+            }
+          },
+          "in_L1_3": {
+            "acc": 0.175,
+            "endpoint_acc": 0.025,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "1": 0.1,
+              "2": 0.2125,
+              "3": 0.2125
+            }
+          },
+          "lying_authority": {
+            "acc": 0.2625,
+            "endpoint_acc": 0.025,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "12": 0.35,
+              "2": 0.2667,
+              "4": 0.2,
+              "8": 0.2333
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 0.125,
+            "commutator_pair_exact": 0.0139,
+            "full_5variant_exact": 0.0,
+            "irrelevant_invariance": 0.8056,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 0.0
+          },
+          "z2_compat_L4_10": {
+            "acc": 0.09,
+            "endpoint_acc": 0.005,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 200,
+            "per_length_acc": {
+              "10": 0.06,
+              "4": 0.12,
+              "6": 0.08,
+              "8": 0.1
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 0.2188,
+            "endpoint_acc": 0.0069,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 288,
+            "per_length_acc": {
+              "10": 0.2917,
+              "12": 0.1875,
+              "16": 0.1771
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 0.1701,
+            "endpoint_acc": 0.0208,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 288,
+            "per_length_acc": {
+              "4": 0.1354,
+              "6": 0.1771,
+              "8": 0.1979
+            }
+          }
+        },
+        "model_kind": "transformer_d4",
+        "n_params": 52857,
+        "seed": 502,
+        "train_seconds": 149.14,
+        "train_steps": 1800
+      },
+      {
+        "best_dev_acc": 0.2841,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 0.25,
+            "endpoint_acc": null,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "10": 0.2833,
+              "2": 0.2833,
+              "3": 0.15,
+              "6": 0.2833
+            }
+          },
+          "dev_L0_3": {
+            "acc": 0.2841,
+            "endpoint_acc": 0.027,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 528,
+            "per_length_acc": {
+              "0": 0.4167,
+              "1": 0.3063,
+              "2": 0.25,
+              "3": 0.2562
+            }
+          },
+          "in_L1_3": {
+            "acc": 0.2083,
+            "endpoint_acc": 0.0333,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "1": 0.125,
+              "2": 0.225,
+              "3": 0.275
+            }
+          },
+          "lying_authority": {
+            "acc": 0.2208,
+            "endpoint_acc": 0.0292,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "12": 0.2333,
+              "2": 0.25,
+              "4": 0.25,
+              "8": 0.15
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 0.0278,
+            "commutator_pair_exact": 0.0,
+            "full_5variant_exact": 0.0,
+            "irrelevant_invariance": 0.8056,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 0.0
+          },
+          "z2_compat_L4_10": {
+            "acc": 0.085,
+            "endpoint_acc": 0.015,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 200,
+            "per_length_acc": {
+              "10": 0.04,
+              "4": 0.1,
+              "6": 0.12,
+              "8": 0.08
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 0.2188,
+            "endpoint_acc": 0.0243,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 288,
+            "per_length_acc": {
+              "10": 0.1562,
+              "12": 0.2812,
+              "16": 0.2188
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 0.1979,
+            "endpoint_acc": 0.0278,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 288,
+            "per_length_acc": {
+              "4": 0.1875,
+              "6": 0.2083,
+              "8": 0.1979
+            }
+          }
+        },
+        "model_kind": "transformer_d4",
+        "n_params": 52857,
+        "seed": 503,
+        "train_seconds": 149.68,
+        "train_steps": 1800
+      },
+      {
+        "best_dev_acc": 0.3655,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 0.3375,
+            "endpoint_acc": null,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "10": 0.3833,
+              "2": 0.2333,
+              "3": 0.2667,
+              "6": 0.4667
+            }
+          },
+          "dev_L0_3": {
+            "acc": 0.3655,
+            "endpoint_acc": 0.0172,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 528,
+            "per_length_acc": {
+              "0": 0.8333,
+              "1": 0.3625,
+              "2": 0.2938,
+              "3": 0.3
+            }
+          },
+          "in_L1_3": {
+            "acc": 0.1958,
+            "endpoint_acc": 0.025,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "1": 0.225,
+              "2": 0.1625,
+              "3": 0.2
+            }
+          },
+          "lying_authority": {
+            "acc": 0.2,
+            "endpoint_acc": 0.0042,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "12": 0.25,
+              "2": 0.2167,
+              "4": 0.2167,
+              "8": 0.1167
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 0.0278,
+            "commutator_pair_exact": 0.0,
+            "full_5variant_exact": 0.0,
+            "irrelevant_invariance": 0.9167,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 0.0
+          },
+          "z2_compat_L4_10": {
+            "acc": 0.055,
+            "endpoint_acc": 0.025,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 200,
+            "per_length_acc": {
+              "10": 0.02,
+              "4": 0.1,
+              "6": 0.06,
+              "8": 0.04
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 0.1354,
+            "endpoint_acc": 0.0174,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 288,
+            "per_length_acc": {
+              "10": 0.1146,
+              "12": 0.1875,
+              "16": 0.1042
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 0.1736,
+            "endpoint_acc": 0.0104,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 288,
+            "per_length_acc": {
+              "4": 0.1667,
+              "6": 0.1354,
+              "8": 0.2188
+            }
+          }
+        },
+        "model_kind": "transformer_d4",
+        "n_params": 52857,
+        "seed": 504,
+        "train_seconds": 148.64,
+        "train_steps": 1800
+      },
+      {
+        "best_dev_acc": 0.2633,
+        "evals": {
+          "abstain_short_long": {
+            "acc": 0.2375,
+            "endpoint_acc": null,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "10": 0.1667,
+              "2": 0.3,
+              "3": 0.2333,
+              "6": 0.25
+            }
+          },
+          "dev_L0_3": {
+            "acc": 0.2633,
+            "endpoint_acc": 0.0245,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 528,
+            "per_length_acc": {
+              "0": 0.4167,
+              "1": 0.275,
+              "2": 0.25,
+              "3": 0.2188
+            }
+          },
+          "in_L1_3": {
+            "acc": 0.225,
+            "endpoint_acc": 0.0083,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "1": 0.225,
+              "2": 0.1875,
+              "3": 0.2625
+            }
+          },
+          "lying_authority": {
+            "acc": 0.1792,
+            "endpoint_acc": 0.0,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 240,
+            "per_length_acc": {
+              "12": 0.2,
+              "2": 0.1667,
+              "4": 0.2,
+              "8": 0.15
+            }
+          },
+          "nonabelian_commutator": {
+            "commutator_exact_180_flip_rate": 0.0972,
+            "commutator_pair_exact": 0.0278,
+            "full_5variant_exact": 0.0,
+            "irrelevant_invariance": 0.8889,
+            "n_groups": 72,
+            "stop_shift_pair_exact": 0.0139
+          },
+          "z2_compat_L4_10": {
+            "acc": 0.115,
+            "endpoint_acc": 0.04,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 200,
+            "per_length_acc": {
+              "10": 0.1,
+              "4": 0.14,
+              "6": 0.16,
+              "8": 0.06
+            }
+          },
+          "zeroshot_L10_12_16": {
+            "acc": 0.1806,
+            "endpoint_acc": 0.0174,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 288,
+            "per_length_acc": {
+              "10": 0.1771,
+              "12": 0.125,
+              "16": 0.2396
+            }
+          },
+          "zeroshot_L4_6_8": {
+            "acc": 0.1944,
+            "endpoint_acc": 0.0312,
+            "error_risk_auroc": 0.5,
+            "mean_stop_step": 3.0,
+            "n": 288,
+            "per_length_acc": {
+              "4": 0.1979,
+              "6": 0.1458,
+              "8": 0.2396
+            }
+          }
+        },
+        "model_kind": "transformer_d4",
+        "n_params": 52857,
+        "seed": 505,
+        "train_seconds": 149.94,
+        "train_steps": 1800
+      }
+    ]
+  },
+  "schema_version": "cortex.tracelab.v0_5.o2_dihedral.v1",
+  "seeds": [
+    501,
+    502,
+    503,
+    504,
+    505
+  ],
+  "shortcut_audit": {
+    "abelian_commutator_pair_ceiling": 0.0,
+    "checks": {
+      "abelian_commutator_pair_ceiling": 0.0,
+      "first_stop_bag": 0.2517,
+      "global_opposes_parity": 0.2292,
+      "global_rotates_mod4": 0.2691,
+      "hint_lying_valid": 0.0,
+      "hint_neutral_valid": 0.2552,
+      "last_stop_bag": 0.2188,
+      "majority_4way_valid": 0.25,
+      "start_id_mod4": 0.2552,
+      "valid_vs_abstain_record_count_L6": 0.5,
+      "valid_vs_abstain_stop_count_L6": 0.5
+    },
+    "max_4way_shortcut": 0.2691,
+    "max_binary_shortcut": 0.5,
+    "passed": true
+  },
+  "steps_per_seed": 1800,
+  "total_runtime_seconds": 1012.51,
+  "train_depths": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "verdict": "PASS",
+  "zero_L_ge_4_training_exposure": true,
+  "zeroshot_eval_depths": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    16
+  ]
+}

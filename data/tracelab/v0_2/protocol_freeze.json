@@ -1,0 +1,111 @@
+{
+  "schema_version": "cortex.tracelab.v0_2.protocol_freeze.v1",
+  "frozen_utc": "2026-12-15T23:54:51.020192+00:00",
+  "torch_version": "2.9.1+rocm7.13.0a20260424",
+  "python_version": "3.12.10",
+  "device": "cpu",
+  "code_sha256": {
+    "__init__.py": "1d71b49517255f7117caa7dc390058dd721a117d5eab305b9a21becf55f86253",
+    "benchmark.py": "324d3954f80c04907341f15e1161bc731f545beb93e7597c1227d25db81b213c",
+    "interventions.py": "946446b9de64c7c5c561fc7082efa99ab4b2f428da6d1b29c316b6b802a14f67",
+    "models.py": "534fb7a356df5360d713b49acbc02e816cfeb7d7c4abe70d485449a8bfbafdd2",
+    "runner.py": "a1fbf7c887ba5731e78a5bc2163243d1cb259e1507a5fa8c024c9ca150b15321",
+    "shortcuts.py": "08b599250ceaaddb44c0088b323a61c25d2d25f8a80dd8e01b54d1741130fc13",
+    "stats.py": "baa25d73c082858f6c31aeea4977af8b0e0d07a8a030f366169f4516282b1aa7",
+    "verify_v0_2.py": "cdfcef820fd67f63b8936b651e956a1aead0bee2d072256bbfd685c389e14e21"
+  },
+  "training_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "matched_budget": {
+    "train_depths": [
+      1,
+      2,
+      3
+    ],
+    "updates_per_seed": 600,
+    "batch_size": 64,
+    "examples_per_seed": 38400,
+    "optimizer": "AdamW",
+    "lr": 0.025,
+    "max_steps_recurrent": 12
+  },
+  "arms": [
+    "task_only",
+    "paired_only",
+    "geom_only",
+    "paired_plus_geom",
+    "position_only_reader",
+    "shuffled_edge_control",
+    "untied_qk_ablation",
+    "equal_budget_transformer"
+  ],
+  "frozen_panels": {
+    "primary_in_len": {
+      "kind": "counterfactual",
+      "seed": 21001,
+      "n_groups": 1000,
+      "depths": [
+        1,
+        2,
+        3
+      ],
+      "family": "four_chain",
+      "isomorphism_note": "fresh_instances_equal_length_chains",
+      "fingerprint": "9ba997deed5890d5b8f20e87e00416e57fcf8733e2cbeaf710f91d807572be05"
+    },
+    "unseen_lengths": {
+      "kind": "counterfactual",
+      "seed": 22001,
+      "n_groups": 1000,
+      "depths": [
+        4,
+        6,
+        8
+      ],
+      "family": "four_chain",
+      "isomorphism_note": "strictly_unseen_depths_4_6_8",
+      "fingerprint": "c4ff019f13294e2e38b57c67228b6eaaf84479c9c178ab63b4153b1a22de534a"
+    },
+    "fork_decoy_family": {
+      "kind": "counterfactual",
+      "seed": 23001,
+      "n_groups": 1000,
+      "depths": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "family": "fork_decoy_family",
+      "isomorphism_note": "heldout_non_isomorphic_fork_decoy_structure",
+      "fingerprint": "f17c6ba97b18eb8a8e68457c1892c91a08f822e147b23a54437511ebbe4336a2"
+    },
+    "abstention_suite": {
+      "kind": "abstention",
+      "seed": 24001,
+      "n_cases": 600,
+      "depths": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "family": "cyclic_ambiguous_invalid"
+    }
+  },
+  "section_e_gates": {
+    "shortcut_max_binary_acc": 0.55,
+    "target_unseen_length_strict_group": 0.9,
+    "target_row_permutation_consistency": 0.99,
+    "geometry_min_lower95_gain_pp": 2.0,
+    "max_clean_degradation_pp": 1.0,
+    "exact_reload_mismatches_allowed": 0
+  },
+  "dev_power_note": "At N=1,000 independent graph groups, binomial SE at p=0.90 is 0.95pp (paired SE <= 0.7pp -> >95% power for >=2.0pp gain)."
+}

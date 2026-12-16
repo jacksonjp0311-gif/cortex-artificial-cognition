@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v43.0.0 — Native 5.5 MiB FP32 Side-Branch, Verifier-Gated PoT Math, Open-Ended Truth Decoder & 475 GiB MXFP4/FP8 Frontier X-Ray):
+Foundational glass-box engines powering CORTEX Studio (v49.0.0 — Modular Geometric Brain, Universal Neural PCIe, Live RMSNorm Organ Bus, Wild Multi-Branch Code & Zero-Download GGUF/Safetensors Frontier X-Ray v5.0):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -36,11 +36,16 @@ Foundational glass-box engines powering CORTEX Studio (v43.0.0 — Native 5.5 Mi
   - `cortex_lab.pretrain_telemetry` : Frontier 4 — Step-0 & Real Public Pythia 300B Pretraining Emergence Telescope
   - `cortex_lab.shift_audit`        : Frontier 5 — Myth-Proof Orthogonal (t_G + t_E_perp) Verifier (7/7 PASS) & Conformal OOD
   - `cortex_lab.ssm`                : Frontier 6 — Non-Transformer Selective State-Space (`GenesisSSM` / Pretrained Mamba-130M)
+  - `cortex_lab.frontier_xray`      : Zero-Download HTTP-Range Safetensors X-Ray v4.0 (SVD, Surgery alpha/R^2, Static Logit-Lens)
+  - `cortex_lab.gguf_xray`          : Zero-Download HTTP-Range & Local Multi-Shard GGUF X-Ray v5.0 (16 GGML Formats + Cross-Format Safetensors<->GGUF)
+  - `cortex_lab.cortex_graft_o2`    : Zero-Parser Exact D4 subset O(2) Cognitive Organ & Universal 43K Frozen Geometric Core (v45-v49)
+  - `cortex_lab.organ_bus`          : RMSNorm-Invariant Composable Residual-Stream Organ Bus ("Universal Neural PCIe")
+  - `cortex_lab.tracelab`           : TraceLab Genesis Geometric Reasoning Track (8.2K Pure-NumPy O(2)/D4 Engine)
 """
 
 import importlib
 
-__version__ = "43.0.0"
+__version__ = "49.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
@@ -56,13 +61,16 @@ _LAZY_SUBMODULES = {
     "colin_blind_kit",
     "compiler",
     "consolidation",
+    "cortex_graft_o2",
     "discover",
     "fp32_sidebranch",
     "freeform_recovery",
     "frontier_xray",
+    "gguf_xray",
     "live_recorder",
     "observatory_metrics",
     "open_ended_decoder",
+    "organ_bus",
     "phase_theory",
     "portability",
     "predictor",
@@ -72,6 +80,7 @@ _LAZY_SUBMODULES = {
     "selfforge",
     "shift_audit",
     "ssm",
+    "tracelab",
     "trainer",
     "trajectory_lab",
     "v36_multihop_bridge",

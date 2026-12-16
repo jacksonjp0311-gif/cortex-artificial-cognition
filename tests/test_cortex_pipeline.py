@@ -139,9 +139,10 @@ class TestCortexLocalServer(unittest.TestCase):
             return json.loads(resp.read().decode("utf-8"))
 
     def test_api_endpoints(self) -> None:
+        from cortex_lab import __version__ as CORTEX_VERSION
         health = self._get_json("/api/health")
         self.assertEqual(health["status"], "ok")
-        self.assertEqual(health["version"], "43.0.0")
+        self.assertEqual(health["version"], CORTEX_VERSION)
         self.assertTrue(health["ledger_chain_valid"])
 
         f2 = self._get_json("/api/v23/scale35b_causal_steering")
@@ -175,7 +176,7 @@ class TestCortexLocalServer(unittest.TestCase):
         with patch.object(cs_mod, "HOOK_SERVER_URL", "http://127.0.0.1:1"):
             studio_st = self._get_json("/api/studio/status")
         self.assertEqual(studio_st["status"], "ok")
-        self.assertEqual(studio_st["version"], "43.0.0")
+        self.assertEqual(studio_st["version"], CORTEX_VERSION)
 
         fr_sum = self._get_json("/api/frontiers/summary")
         self.assertIn("progress", fr_sum)

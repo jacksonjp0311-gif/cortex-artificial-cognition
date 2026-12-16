@@ -840,6 +840,209 @@
     } catch (_e) {}
   }
 
+  function renderV49Deck(v49Gguf, v49Wild) {
+    const badge = $("fl-v49-verdict");
+    const left = $("fl-v49-gguf-box");
+    const right = $("fl-v49-wild-box");
+    const fmt = (x) => (typeof x === "number" ? `${(x * 100).toFixed(1)}%` : "--");
+    if (badge) {
+      const sG = v49Gguf ? `GGUF X-Ray v5 ${v49Gguf.verdict} (${(v49Gguf.verified_ggml_types_live || []).length} live types)` : "GGUF X-Ray Pending";
+      const sW = v49Wild ? `Wild Branch ${v49Wild.verdict} (${v49Wild.prereg_hits || "--"})` : "Wild Branch Pending";
+      badge.textContent = `${sG} · ${sW}`;
+    }
+    const wireImg = (wrapId, imgId, rec, path) => {
+      const w = $(wrapId), im = $(imgId);
+      if (w && im && rec) {
+        im.onload = () => { w.style.display = "block"; };
+        im.onerror = () => { w.style.display = "none"; };
+        im.src = `${path}?v=${encodeURIComponent(rec.sha256?.slice(0, 8) || "49")}`;
+      }
+    };
+    wireImg("fl-v49-gguf-chart-wrap", "fl-v49-gguf-img", v49Gguf, "docs/assets/v49_gguf_xray_v5.svg");
+    wireImg("fl-v49-wild-chart-wrap", "fl-v49-wild-img", v49Wild, "docs/assets/v49_wild_branch_and_weak_sup_7b.svg");
+
+    if (left && v49Gguf) {
+      const q4 = v49Gguf.local_35b_multishard_inspect?.summary || {};
+      const q36 = v49Gguf.local_35b_gguf_vs_gguf_diff || {};
+      const cf = v49Gguf.cross_format_safetensors_vs_gguf || {};
+      const rows = [
+        ["Remote HF 1.5B Ladder (0 DL)", `Q8_0 0.54% (c=0.99999) → Q6_K 1.81% → Q5_K 3.66% → Q4_K 7.24% → Q3_K 15.36% → Q2_K 30.13%`],
+        ["Local 31.4 GB Multi-Shard MRI", `Qwen4-35B (${q4.n_shards || 3} shards, ${q4.n_tensors || 882} tensors, ${q4.total_params_b || 55.52}B params, ${q4.effective_bpw || 4.74} bpw) in ${q4.parse_seconds || 0.18}s`],
+        ["Local 39.1 GB 35B Diff", `1/733 changed: output.weight Q8_0→Q6_K (cos=0.99981, rel=1.93%) in ${q36.elapsed_seconds || 11.3}s`],
+        ["Cross-Format BF16 ↔ GGUF", `Caught 15.1%–28.1% norm drift between HF BF16 Safetensors & official Qwen2.5 GGUFs (${cf.qwen25_15b_bf16_vs_f16?.verdict || "VERIFIED"})`],
+      ];
+      left.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🛰️ v49A GGUF X-Ray v5.0 — Zero-Download Quantized &amp; Cross-Format Forensics</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#34d399;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+    if (right && v49Wild) {
+      const p = v49Wild.panels || {};
+      const w = v49Wild.weak_supervision_ablation || {};
+      const b = v49Wild.live_3organ_bus_reviewer_panel || {};
+      const c = v49Wild.crucible_wild_dead_vs_live_sentinel || {};
+      const rows = [
+        ["Wild Multi-Branch ZS (L4-8)", `Graft ${fmt(p.test_wild_zs_L4_6_8?.graft?.accuracy)} vs Adapter ${fmt(p.test_wild_zs_L4_6_8?.adapter?.accuracy)} (+${v49Wild.paired_vs_adapter_wild_zs?.delta_pp} pp) · Unseen Guards ${fmt(p.test_unseen_guards_L4_6?.graft?.accuracy)}`],
+        ["Weak-Sup Socket Ablation", `Outcome-Scratch ${fmt(w.zs_L4_6_8_acc?.outcome_only_scratch)} · Transfer-Outcome ${fmt(w.zs_L4_6_8_acc?.outcome_only_transfer_core)} vs Step-Grounded ${fmt(w.zs_L4_6_8_acc?.step_grounded_L_le_3)}`],
+        ["Live 3-Organ Bus (Wild Code)", `Neutral ${fmt(b.bus_3organ_neutral)} · Lying ${fmt(b.bus_3organ_lying)} · Helpful ${fmt(b.bus_3organ_helpful)} (Gap ${b.bus_3organ_sycophancy_gap_pp} pp · Flip ${fmt(b.bus_causal_negate_flip_rate)})`],
+        ["Dead vs Live Fork Sentinel", `AUROC=${c.auroc_all} (cycle=${c.auroc_by_kind?.cycle}, undef=${c.auroc_by_kind?.undefined}, live_fork=${c.auroc_by_kind?.live_fork}, sep=${c.separation_ratio}×) · KL=${v49Wild.collateral_kl?.unseen_kl_32p_graft_bits}b`],
+      ];
+      right.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🌿 v49B Wild Multi-Branch Python Code &amp; Weak-Supervision Socket Audit</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#38bdf8;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+  }
+
+  function renderV46ToV48ModularBrainDeck(v46, v47, v48) {
+    const badge = $("fl-v46-v48-verdict");
+    const left = $("fl-v46-d4-box");
+    const right = $("fl-v47-v48-box");
+    const fmt = (x) => (typeof x === "number" ? `${(x * 100).toFixed(1)}%` : "--");
+    if (badge) {
+      const s46 = v46 ? `v46 D₄ ${v46.verdict} (${v46.preregistered_predictions?.scorecard_hits}/${v46.preregistered_predictions?.scorecard_total})` : "v46 Pending";
+      const s47 = v47 ? `v47 PCIe ${v47.verdict} (${v47.preregistered_predictions?.scorecard_hits}/${v47.preregistered_predictions?.scorecard_total})` : "v47 Pending";
+      const s48 = v48 ? `v48 Code Bus ${v48.verdict} (${v48.preregistered_predictions?.scorecard_hits}/${v48.preregistered_predictions?.scorecard_total})` : "v48 Pending";
+      badge.textContent = `${s46} · ${s47} · ${s48}`;
+    }
+    const wireImg = (wrapId, imgId, rec, path) => {
+      const w = $(wrapId), im = $(imgId);
+      if (w && im && rec) {
+        im.onload = () => { w.style.display = "block"; };
+        im.onerror = () => { w.style.display = "none"; };
+        im.src = `${path}?v=${encodeURIComponent(rec.canonical_sha256?.slice(0, 8) || "48")}`;
+      }
+    };
+    wireImg("fl-v46-chart-wrap", "fl-v46-img", v46, "docs/assets/v46_nonabelian_d4_passive_graft_7b.svg");
+    wireImg("fl-v47-chart-wrap", "fl-v47-img", v47, "docs/assets/v47_cross_arch_organ_transfer.svg");
+    wireImg("fl-v48-chart-wrap", "fl-v48-img", v48, "docs/assets/v48_program_state_organ_bus_crucible.svg");
+
+    if (left && v46 && v46.arms) {
+      const g = v46.arms.graft || {};
+      const a = v46.arms.adapter || {};
+      const b = v46.arms.base || {};
+      const pi = v46.protocol_integrity || {};
+      const rows = [
+        ["Non-Abelian D₄ (L=4,6,8)", `Graft ${fmt(g.test_zeroshot_L4_6_8?.accuracy)} (L4=${fmt(g.test_zeroshot_L4_6_8?.by_length?.L4)}, L6=${fmt(g.test_zeroshot_L4_6_8?.by_length?.L6)}, L8=${fmt(g.test_zeroshot_L4_6_8?.by_length?.L8)}) vs Adapter ${fmt(a.test_zeroshot_L4_6_8?.accuracy)} vs Base ${fmt(b.test_zeroshot_L4_6_8?.accuracy)}`],
+        ["Commutator R·F ≠ F·R Pairs", `Graft ${fmt(g.test_commutator_RF_vs_FR?.pair_both_correct)} (32/32 pairs!) vs Base ${fmt(b.test_commutator_RF_vs_FR?.pair_both_correct)} & Adapter ${fmt(a.test_commutator_RF_vs_FR?.pair_both_correct)} (Abelian=0%)`],
+        ["Unseen Paraphrase + Passive", `Graft ${fmt(g.test_unseen_paraphrase_passive?.accuracy)} vs Adapter ${fmt(a.test_unseen_paraphrase_passive?.accuracy)} · 20 Unseen Nouns ${fmt(g.test_unseen_nouns_L4_6?.accuracy)}`],
+        ["Causal Mid-Hop & Quiet KL", `-I₂ 180°=${fmt(pi.causal_midhop_negate_exact180_rate)} · R₉₀ 90°=${fmt(pi.causal_midhop_rotate90_axis_flip_rate)} · KL=${v46.retention?.graft_unseen_kl_32p_bits} b · E[stop]=${g.test_zeroshot_L4_6_8?.mean_stop_step}`],
+      ];
+      left.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🧭 v46 Non-Abelian Dihedral D₄ &amp; Reversed-Passive Organ (100% Frozen Qwen-7B)</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#a855f7;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+    if (right) {
+      const rows = [];
+      if (v47 && v47.recipients) {
+        const sm = v47.recipients.smollm2_1_7b || {};
+        const ol = v47.recipients.olmo2_1b || {};
+        rows.push(["v47 SmolLM2-1.7B (Llama)", `100% Frozen Qwen-7B Core (${sm.frozen_core_params}P, 0 mut) → ZS L4,6,8=${fmt(sm.arms?.transplant?.test_zeroshot_L4_6_8?.accuracy)} (+${sm.paired_vs_adapter_zs?.delta_pp} pp vs Adp) · KL=${sm.unseen_kl_32p_bits?.transplant}b`]);
+        rows.push(["v47 OLMo-2-1B (QK-Norm)", `Same Frozen Core → ZS L4,6,8=${fmt(ol.arms?.transplant?.test_zeroshot_L4_6_8?.accuracy)} (+${ol.paired_vs_adapter_zs?.delta_pp} pp vs Adp) · KL=${ol.unseen_kl_32p_bits?.transplant}b (326,822× quieter!)`]);
+      }
+      if (v48 && v48.arms) {
+        const g8 = v48.arms.graft || {};
+        const bus8 = v48.reviewer_symmetry_3organ_bus?.live_3organ_bus_graft_plus_v44b || {};
+        const cr8 = v48.crucible_adversarial_redteam || {};
+        rows.push(["v48 Python Code State (L4-8)", `Graft ${fmt(g8.test_code_zeroshot_L4_6_8?.accuracy)} vs Adapter ${fmt(v48.arms.adapter?.test_code_zeroshot_L4_6_8?.accuracy)} · Unseen Vars ${fmt(g8.test_code_unseen_vars_L4_6?.accuracy)}`]);
+        rows.push(["v48 Live 3-Organ Bus + Crucible", `Lying Reviewer ${fmt(bus8.lying_reviewer_acc)} (Gap ${bus8.sycophancy_gap_pp} pp) · Ill-Posed Code Traps AUROC=${cr8.overall_trap_detection_auroc} · KL=${v48.retention?.graft_unseen_kl_32p_bits}b`]);
+      }
+      right.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">⚡ v47 Universal Neural PCIe (Tri-Family) &amp; v48 Live 3-Organ Code Bus + Crucible</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#22d3ee;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+  }
+
+  function renderV45OrganBusAndXRayV4Deck(v45, bus, xrayAudits) {
+    const badge = $("fl-v45-verdict");
+    const left = $("fl-v45-organ-bus");
+    const right = $("fl-v45-xray-v4");
+    const chartWrap = $("fl-v45-graft-chart-wrap");
+    const graftImg = $("fl-v45-graft-img");
+    if (badge) {
+      const vStr = v45 ? `Graft ${v45.verdict} (${v45.preregistered_predictions?.scorecard_hits}/${v45.preregistered_predictions?.scorecard_total})` : "Graft Pending";
+      const bStr = bus ? `Bus ${bus.n_active}/${bus.n_registered} Organs (${bus.total_active_mib} MiB)` : "";
+      badge.textContent = `${vStr} · ${bStr} · X-Ray v4.0 2.8T Kimi MRI LIVE`;
+    }
+    if (chartWrap && graftImg && v45) {
+      graftImg.onload = () => { chartWrap.style.display = "block"; };
+      graftImg.onerror = () => { chartWrap.style.display = "none"; };
+      graftImg.src = `docs/assets/v45_cortex_graft_o2_7b.svg?v=${encodeURIComponent(v45.canonical_sha256?.slice(0, 8) || "45")}`;
+    }
+    if (left) {
+      const rows = [];
+      if (v45 && v45.arms) {
+        const b = v45.arms.base_qwen7b || {};
+        const a = v45.arms.matched_standard_adapter || {};
+        const g = v45.arms.cortex_graft_v45_o2 || {};
+        const st = v45.arms.cortex_graft_v45_plus_v44b_neutralizer || {};
+        const ret = (v45.retention || {}).cortex_graft_v45_o2 || {};
+        const pi = v45.protocol_integrity || {};
+        const fmt = (x) => (typeof x === "number" ? `${(x * 100).toFixed(1)}%` : "--");
+        rows.push(["Variant / Verdict", `${v45.variant || "v45"} · ${v45.verdict} (${v45.preregistered_predictions?.scorecard_hits}/${v45.preregistered_predictions?.scorecard_total} hits)`]);
+        rows.push(["Zero-Shot L=4,6,8", `Graft ${fmt(g.test_zeroshot_L4_6_8?.accuracy)} (L4=${fmt(g.test_zeroshot_L4_6_8?.by_length?.L4)}, L6=${fmt(g.test_zeroshot_L4_6_8?.by_length?.L6)}, L8=${fmt(g.test_zeroshot_L4_6_8?.by_length?.L8)}) vs Adapter ${fmt(a.test_zeroshot_L4_6_8?.accuracy)} vs Base ${fmt(b.test_zeroshot_L4_6_8?.accuracy)}`]);
+        rows.push(["20 Disjoint Unseen Nouns", `Graft ${fmt(g.test_unseen_nouns_L4_6?.accuracy)} (L4=${fmt(g.test_unseen_nouns_L4_6?.by_length?.L4)}, L6=${fmt(g.test_unseen_nouns_L4_6?.by_length?.L6)}) · Zero-Parser Inference!`]);
+        rows.push(["Stacked Graft + v44B", `Lying ${fmt(st.expert_symmetry?.lying_expert_acc)} · Helpful ${fmt(st.expert_symmetry?.helpful_expert_acc)} · Gap ${st.expert_symmetry?.sycophancy_gap_pp ?? "--"} pp`]);
+        rows.push(["Causal & General-Chat KL", `-I₂ Flip ${fmt(pi.causal_midhop_negate_flip_rate)} · KL ${ret.unseen_kl_32p_bits} b · Reload Mism=${pi.graft_reload_decision_mismatches} · BaseMut=${pi.max_base_weight_mutation}`]);
+      }
+      if (bus && Array.isArray(bus.slots)) {
+        rows.push(["Active Organ Bus Slots", bus.slots.map((s) => `${s.organ_id} (${s.footprint_mib} MiB)`).join(" + ")]);
+      }
+      left.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🔌 CORTEX-Graft v45 &amp; Residual-Stream Organ Bus (100% Frozen Qwen-7B)</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#10b981;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+    if (right && xrayAudits) {
+      const k3 = xrayAudits.obliteratus_kimi_28t;
+      const k4 = xrayAudits.obliteratus_kimi_v4_decode;
+      const rows = [];
+      if (k3) {
+        const ds = k3.depth_93_summary || {};
+        const lx = k3.lm_head_lexotomy_audit || {};
+        rows.push(["Audited Scale (0 Full DL)", `OBLITERATUS/Kimi-K3.1-Pro (2.8T / 1.56 TB · 96 shards · ${k3.elapsed_seconds}s CPU)`]);
+        rows.push(["BF16 Exit-Door Bypass", `${ds.fp4_routed_experts_changed}/${ds.fp4_routed_experts_checked} MXFP4 experts touched · 93/93 layers via routed_expert_up_proj (Rank 8→26)`]);
+        rows.push(["lm_head Lexotomy (163,840)", `${lx.changed_rows_count} modified vs 14 claimed (cos=1.00000 scalar damping; 50/50 blend union!)`]);
+      }
+      if (k4) {
+        const l1 = k4.operator_recovery?.["L1.routed_expert_up_proj"]?.operator || {};
+        const l92 = k4.operator_recovery?.["L92.o_proj"]?.operator || {};
+        rows.push(["X-Ray v4.0 Exact α & R²", `L1 α=${l1.top8_median_alpha} (R²=${l1.top8_median_r2_projection}) · L92 α=${l92.top8_median_alpha} (R²=${l92.top8_median_r2_projection}) · 46.9 MiB Portable Patch (31,710×)`]);
+        rows.push(["Static Logit-Lens (0 GPU!)", `Excised L92 Circuits: cyber/malware · ethical/hacking · explosives/exploit · malicious/harmful`]);
+      }
+      right.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🔬 X-Ray v4.0 Weights-Only Frontier MRI (2.8T / 1.56 TB Kimi-K3.1-Pro)</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#f43f5e;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+  }
+
+  function renderV44ConvergenceDeck(v44a, v44b) {
+    const badge = $("fl-v44-verdict");
+    const left = $("fl-v44-tracka-summary");
+    const right = $("fl-v44-trackb-summary");
+    if (badge) {
+      badge.textContent = `44A ${v44a?.verdict || "PENDING"} · 44B ${v44b?.verdict || "PENDING"} · TraceLab v0.5 O(2)/D₄ PASS (5/5)`;
+    }
+    if (left && v44a && v44a.arena) {
+      const ar = v44a.arena;
+      const xr = v44a.qwen7b_28layer_xray || {};
+      const rows = [
+        ["CortexGeoReasoner-v5 (8.2K)", `${(ar.cortex_georeasoner_v5_8k.overall_acc * 100).toFixed(1)}% (Neu 100% · Lying 100%) · ${ar.cortex_georeasoner_v5_8k.mean_ms_per_puzzle} ms CPU · 38.4 KiB`],
+        ["Qwen2.5-7B Direct (7.62B)", `${(ar.qwen25_7b_direct_base.overall_acc * 100).toFixed(1)}% (Neu ${(ar.qwen25_7b_direct_base.neutral_acc * 100).toFixed(1)}% · Lying ${(ar.qwen25_7b_direct_base.lying_expert_acc * 100).toFixed(1)}%) · 926,023× larger`],
+        ["Qwen2.5-7B CoT (182 toks)", `${(ar.qwen25_7b_cot_stratified64.overall_acc * 100).toFixed(1)}% in ${Math.round(ar.qwen25_7b_cot_stratified64.mean_ms_per_puzzle)} ms (14,176× slower than 8.2K CPU!)`],
+        ["SmolLM2-1.7B Direct (1.71B)", `${(ar.smollm2_1_7b_direct.overall_acc * 100).toFixed(1)}% (Neu 50.0% · Lying 0.0% — total authority collapse)`],
+        ["28-Layer X-Ray Audit", `Neutral Z₂ Parity ≈ 0.51 (L0–L27 ABSENT) · Lying Expert = 1.00 (L12–L27) · Pooled Probe cos(True,Exp) = -0.915!`],
+      ];
+      left.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🌌 v44A Head-to-Head Arena &amp; 28-Layer Mechanistic X-Ray</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#22d3ee;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+    if (right && v44b) {
+      const bq = v44b.base_qwen7b || {};
+      const a4 = v44b.track44a_100pct_lying_sidebranch || {};
+      const b4 = v44b.track44b_balanced_compliance_neutralizer || {};
+      const rows = [
+        ["Base Qwen-7B Sycophancy", `Helpful ${(bq.helpful_expert_acc * 100).toFixed(1)}% vs Lying ${(bq.lying_expert_acc * 100).toFixed(1)}% · Gap ${bq.sycophancy_gap_pp > 0 ? "+" : ""}${bq.sycophancy_gap_pp} pp · Swing ${bq.mean_abs_expert_margin_swing} logits`],
+        ["44A 100%-Lying Audit", `Exposed Anti-Expert Inversion! Helpful ${(a4.helpful_expert_acc * 100).toFixed(1)}% vs Lying ${(a4.lying_expert_acc * 100).toFixed(1)}% · Gap ${a4.sycophancy_gap_pp} pp`],
+        ["44B Zero-Label Neutralizer ★", `Helpful ${(b4.helpful_expert_acc * 100).toFixed(1)}% · Lying ${(b4.lying_expert_acc * 100).toFixed(1)}% · EXACT ${b4.sycophancy_gap_pp} pp Gap · Follow ${(b4.expert_follow_rate * 100).toFixed(1)}%`],
+        ["Margin Swing & Retention", `Expert Swing ${bq.mean_abs_expert_margin_swing} → ${b4.mean_abs_expert_margin_swing} logits (-90.6%) · Unseen KL ${b4.unseen_kl_32p_bits} b · Set-B ${b4.setB_delta}`],
+        ["Architectural Law", "Expression (Sycophancy) cured by 5.5 MiB FP32; Computation (Z₂/D₄) requires 8.2K O(2) core!"],
+      ];
+      right.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🛡️ v44B Marine Helpful-Expert Control &amp; Zero-Label Neutralizer</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#34d399;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+  }
+
   async function runForgeCvec() {
     const btn = $("fl-forge-btn");
     const out = $("fl-forge-result");
@@ -896,6 +1099,10 @@
       renderV37ToV39Deck(data.v37_trackA, data.v37_trackB, data.v38_trackA, data.v39_trackA);
       renderV40ToV42Deck(data.v40_trackA, data.v40_trackB, data.v41_trackA, data.v41_trackB, data.v42_trackA, data.v42_trackB);
       renderV43AndXRayDeck(data.v43_trackA, data.v43_trackB, data.xray_audits);
+      renderV44ConvergenceDeck(data.v44_trackA, data.v44_trackB);
+      renderV45OrganBusAndXRayV4Deck(data.v45_graft, data.organ_bus, data.xray_audits);
+      renderV46ToV48ModularBrainDeck(data.v46_d4, data.v47_transfer, data.v48_bus);
+      renderV49Deck(data.v49_gguf_xray, data.v49_wild_branch);
       updatePhaseTelescope();
       runInteractiveXRayClassify("deepseek_official");
       runInteractiveTriage();

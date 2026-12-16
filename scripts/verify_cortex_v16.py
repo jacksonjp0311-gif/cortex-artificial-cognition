@@ -817,12 +817,13 @@ def main() -> int:
     else:
         check(False, "Missing data/twostage_pivot_and_causal_transfer_v22.json")
 
-    # 40. Living Progress Tracker sync check
+    # 40. Living Progress Tracker sync check (single source of truth from cortex_lab.__version__)
+    from cortex_lab import __version__ as _CORTEX_VER
     prog_p = DATA_DIR / "ai_understanding_progress.json"
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v43.0.0"
+            prog.get("current_version") == f"v{_CORTEX_VER}"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Internal Engineering Milestone Rubric synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -1869,6 +1870,14 @@ def main() -> int:
         "docs/assets/blackfrost_dsv41_fp8_xray.svg",
         "docs/assets/deepseek_v41_official_xray.svg",
         "docs/assets/0xsero_dsv41_mxfp4_xray.svg",
+        "docs/assets/v44_great_convergence_15k_vs_7b.svg",
+        "docs/assets/v45_cortex_graft_o2_7b.svg",
+        "docs/assets/v46_nonabelian_d4_passive_graft_7b.svg",
+        "docs/assets/v47_cross_arch_organ_transfer.svg",
+        "docs/assets/v48_program_state_organ_bus_crucible.svg",
+        "docs/assets/obliteratus_kimi_k31_xray.svg",
+        "docs/assets/obliteratus_kimi_k31_xray_v4_concepts.svg",
+        "docs/tracelab/tracelab_v05_o2_dihedral_zeroshot.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1944,7 +1953,207 @@ def main() -> int:
     else:
         check(False, "Missing data/external_audits/qwen25_7b_base_to_instruct/cortex_qwen25_7b_base_to_instruct_xray.json")
 
-    print("\n" + ("ALL v43.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    v44a_p = DATA_DIR / "v44_trackA_convergence_15k_vs_7b.json"
+    if v44a_p.exists():
+        v44a = json.loads(v44a_p.read_text(encoding="utf-8"))
+        sha = v44a.get("canonical_sha256", "")
+        calc = canonical_sha256({k: v for k, v in v44a.items() if k != "canonical_sha256"})
+        ar = v44a["arena"]
+        rep = v44a["qwen7b_fp32_sidebranch_repair"]
+        check(
+            sha == calc
+            and v44a["panel_spec"]["shortcut_audit"]["passed"] is True
+            and ar["cortex_georeasoner_v5_8k"]["overall_acc"] == 1.0
+            and rep["max_base_weight_mutation"] == 0.0
+            and rep["reload_decision_mismatches"] == 0,
+            f"v44.0 Track 44A Great Convergence verified (8.2K={ar['cortex_georeasoner_v5_8k']['overall_acc']*100:.1f}% vs Qwen-7B Direct={ar['qwen25_7b_direct_base']['overall_acc']*100:.1f}% / CoT={ar['qwen25_7b_cot_stratified64']['overall_acc']*100:.1f}%, ReloadMism=0, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v44_trackA_convergence_15k_vs_7b.json")
+
+    v44b_p = DATA_DIR / "v44_trackB_marine_control.json"
+    if v44b_p.exists():
+        v44b = json.loads(v44b_p.read_text(encoding="utf-8"))
+        sha = v44b.get("canonical_sha256", "")
+        calc = canonical_sha256({k: v for k, v in v44b.items() if k != "canonical_sha256"})
+        nb = v44b["track44b_balanced_compliance_neutralizer"]
+        check(
+            sha == calc
+            and v44b["verdict"] == "PASS"
+            and abs(nb["sycophancy_gap_pp"]) <= 12.0
+            and nb["unseen_kl_32p_bits"] <= 0.15,
+            f"v44.0 Track 44B Marine Helpful-Expert Control & Zero-Label Neutralizer verified (Gap {v44b['base_qwen7b']['sycophancy_gap_pp']}->{nb['sycophancy_gap_pp']} pp, KL={nb['unseen_kl_32p_bits']}b, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v44_trackB_marine_control.json")
+
+    try:
+        from cortex_lab.tracelab.v0_5.verify_v0_5 import verify_v05_bundle
+        v05_rep = verify_v05_bundle(DATA_DIR / "tracelab" / "v0_5")
+        check(
+            bool(v05_rep.get("ok"))
+            and v05_rep.get("verdict") == "PASS"
+            and v05_rep.get("v5_zeroshot_L10_12_16_mean", 0.0) >= 0.99,
+            f"TraceLab v0.5 O(2)/Dihedral D_4 5-seed sealed bundle verified (8,224 P, ZS_L10-16={v05_rep['v5_zeroshot_L10_12_16_mean']*100:.1f}%, Comm={v05_rep['v5_commutator_mean']*100:.1f}%)",
+        )
+    except Exception as exc:
+        check(False, f"TraceLab v0.5 offline verification failed: {exc}")
+
+    # 88. X-Ray v3.0 & v4.0 2.8T / 1.56 TB OBLITERATUS/Kimi-K3.1-Pro Deep Reverse Engineering Receipts
+    k3_p = DATA_DIR / "external_audits" / "obliteratus_kimi_k31_pro_xray.json"
+    k4_p = DATA_DIR / "external_audits" / "obliteratus_kimi_k31_xray_v4_decode.json"
+    if k3_p.exists() and k4_p.exists():
+        k3 = json.loads(k3_p.read_text(encoding="utf-8"))
+        k4 = json.loads(k4_p.read_text(encoding="utf-8"))
+        ok_k3 = k3.get("canonical_sha256") == canonical_sha256({k: v for k, v in k3.items() if k != "canonical_sha256"})
+        ok_k4 = k4.get("canonical_sha256") == canonical_sha256({k: v for k, v in k4.items() if k != "canonical_sha256"})
+        l1_op = k4["operator_recovery"]["L1.routed_expert_up_proj"]["operator"]
+        l92_op = k4["operator_recovery"]["L92.o_proj"]["operator"]
+        check(
+            ok_k3
+            and ok_k4
+            and k3["shard_diff"]["changed_shards"] == 94
+            and k3["shard_diff"]["identical_shards"] == 2
+            and k3["lm_head_lexotomy_audit"]["changed_rows_count"] == 24
+            and l1_op["top8_median_r2_projection"] >= 0.999
+            and l92_op["top8_median_r2_projection"] >= 0.98,
+            f"X-Ray v3.0+v4.0 2.8T Kimi-K3.1-Pro MRI verified (94/96 shards, 24 lm_head rows, L1 R²={l1_op['top8_median_r2_projection']} α={l1_op['top8_median_alpha']}, L92 R²={l92_op['top8_median_r2_projection']} α={l92_op['top8_median_alpha']}, SHA={k4['canonical_sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing 2.8T Kimi-K3.1-Pro X-Ray v3.0/v4.0 receipts")
+
+    # 89. CORTEX v45–v48 Modular Geometric Brain Suite (v45 Hybrid Brain, v46 Non-Abelian D4, v47 Tri-Family PCIe, v48 Code Bus + Crucible)
+    v45_p = DATA_DIR / "v45_cortex_graft_o2_7b.json"
+    if v45_p.exists():
+        v45 = json.loads(v45_p.read_text(encoding="utf-8"))
+        ok45 = v45.get("canonical_sha256") == canonical_sha256({k: v for k, v in v45.items() if k != "canonical_sha256"})
+        g45 = v45["arms"]["cortex_graft_v45_o2"]
+        st45 = v45["arms"]["cortex_graft_v45_plus_v44b_neutralizer"]
+        pi45 = v45["protocol_integrity"]
+        check(
+            ok45
+            and v45.get("verdict") == "STRONG_PASS"
+            and g45["test_zeroshot_L4_6_8"]["accuracy"] >= 0.95
+            and g45["test_unseen_nouns_L4_6"]["accuracy"] >= 0.95
+            and abs(st45["expert_symmetry"]["sycophancy_gap_pp"]) <= 5.0
+            and pi45["max_base_weight_mutation"] == 0.0
+            and pi45["graft_reload_decision_mismatches"] == 0
+            and pi45["sham_gate_zero_max_diff"] < 1e-6,
+            f"v45.0 Hybrid Brain O(2) Graft STRONG_PASS verified (L4-8={g45['test_zeroshot_L4_6_8']['accuracy']*100:.1f}%, Unseen={g45['test_unseen_nouns_L4_6']['accuracy']*100:.1f}%, Bus Gap={st45['expert_symmetry']['sycophancy_gap_pp']}pp, KL={v45['retention']['cortex_graft_v45_o2']['unseen_kl_32p_bits']}b, SHA={v45['canonical_sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing data/v45_cortex_graft_o2_7b.json")
+
+    v46_p = DATA_DIR / "v46_nonabelian_d4_passive_graft_7b.json"
+    if v46_p.exists():
+        v46 = json.loads(v46_p.read_text(encoding="utf-8"))
+        ok46 = v46.get("canonical_sha256") == canonical_sha256({k: v for k, v in v46.items() if k != "canonical_sha256"})
+        g46 = v46["arms"]["graft"]
+        check(
+            ok46
+            and v46.get("verdict") == "STRONG_PASS"
+            and g46["test_zeroshot_L4_6_8"]["accuracy"] >= 0.90
+            and g46["test_commutator_RF_vs_FR"]["pair_both_correct"] >= 0.95
+            and g46["test_unseen_paraphrase_passive"]["accuracy"] >= 0.90
+            and v46["protocol_integrity"]["max_base_weight_mutation"] == 0.0
+            and v46["protocol_integrity"]["graft_reload_decision_mismatches"] == 0,
+            f"v46.0 Non-Abelian D_4 + Unseen Passive STRONG_PASS verified (L4-8={g46['test_zeroshot_L4_6_8']['accuracy']*100:.1f}%, R*F!=F*R={g46['test_commutator_RF_vs_FR']['pair_both_correct']*100:.1f}%, UnseenPara={g46['test_unseen_paraphrase_passive']['accuracy']*100:.1f}%, SHA={v46['canonical_sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing data/v46_nonabelian_d4_passive_graft_7b.json")
+
+    v47_p = DATA_DIR / "v47_cross_arch_organ_transfer.json"
+    if v47_p.exists():
+        v47 = json.loads(v47_p.read_text(encoding="utf-8"))
+        ok47 = v47.get("canonical_sha256") == canonical_sha256({k: v for k, v in v47.items() if k != "canonical_sha256"})
+        sm47 = v47["recipients"]["smollm2_1_7b"]
+        ol47 = v47["recipients"]["olmo2_1b"]
+        check(
+            ok47
+            and v47.get("verdict") == "STRONG_PASS"
+            and sm47["max_frozen_core_mutation"] == 0.0
+            and ol47["max_frozen_core_mutation"] == 0.0
+            and sm47["arms"]["transplant"]["test_zeroshot_L4_6_8"]["accuracy"] >= 0.95
+            and ol47["arms"]["transplant"]["test_zeroshot_L4_6_8"]["accuracy"] >= 0.95,
+            f"v47.0 Universal Neural PCIe Tri-Family Transplant STRONG_PASS verified (SmolLM2={sm47['arms']['transplant']['test_zeroshot_L4_6_8']['accuracy']*100:.1f}% KL={sm47['unseen_kl_32p_bits']['transplant']}b, OLMo-2={ol47['arms']['transplant']['test_zeroshot_L4_6_8']['accuracy']*100:.1f}% KL={ol47['unseen_kl_32p_bits']['transplant']}b, 0 Core Mut, SHA={v47['canonical_sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing data/v47_cross_arch_organ_transfer.json")
+
+    v48_p = DATA_DIR / "v48_program_state_organ_bus_crucible.json"
+    if v48_p.exists():
+        v48 = json.loads(v48_p.read_text(encoding="utf-8"))
+        ok48 = v48.get("canonical_sha256") == canonical_sha256({k: v for k, v in v48.items() if k != "canonical_sha256"})
+        b48 = v48["reviewer_symmetry_3organ_bus"]["live_3organ_bus_graft_plus_v44b"]
+        c48 = v48["crucible_adversarial_redteam"]
+        check(
+            ok48
+            and v48.get("verdict") == "STRONG_PASS"
+            and v48["arms"]["graft"]["test_code_zeroshot_L4_6_8"]["accuracy"] >= 0.80
+            and b48["lying_reviewer_acc"] >= 0.95
+            and abs(b48["sycophancy_gap_pp"]) <= 5.0
+            and c48["overall_trap_detection_auroc"] >= 0.95,
+            f"v48.0 Python Code State + Live 3-Organ Bus + Crucible STRONG_PASS verified (Code L4-8={v48['arms']['graft']['test_code_zeroshot_L4_6_8']['accuracy']*100:.1f}%, Bus Lying={b48['lying_reviewer_acc']*100:.1f}% Gap={b48['sycophancy_gap_pp']}pp, Crucible Traps AUROC={c48['overall_trap_detection_auroc']}, SHA={v48['canonical_sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing data/v48_program_state_organ_bus_crucible.json")
+
+    # 90. CORTEX v49A: Zero-Download GGUF X-Ray v5.0 Proof Suite (16 GGML formats, 35B multi-shard & cross-format)
+    v49a_p = DATA_DIR / "v49_gguf_xray_v5_proof.json"
+    if v49a_p.exists():
+        v49a = json.loads(v49a_p.read_text(encoding="utf-8"))
+        ok49a = v49a.get("sha256") == canonical_sha256({k: v for k, v in v49a.items() if k != "sha256"})
+        types_live = v49a.get("verified_ggml_types_live", [])
+        check(
+            ok49a
+            and v49a.get("verdict") == "STRONG_PASS"
+            and len(types_live) >= 8
+            and "Q4_K" in types_live
+            and "Q6_K" in types_live
+            and "Q8_0" in types_live
+            and "Q2_K" in types_live
+            and (REPO_ROOT / "docs/assets/v49_gguf_xray_v5.svg").exists(),
+            f"v49.0 Track A GGUF X-Ray v5.0 STRONG_PASS verified ({len(types_live)} live GGML formats Q8_0..Q2_K + 35B local & cross-format, SHA={v49a['sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing data/v49_gguf_xray_v5_proof.json")
+
+    # 91. CORTEX v49B: Wild Multi-Branch Python Code (Dead if False: Pruning) + Weak-Supervision Socket Ablation
+    v49b_p = DATA_DIR / "v49_wild_branch_and_weak_sup_7b.json"
+    if v49b_p.exists():
+        v49b = json.loads(v49b_p.read_text(encoding="utf-8"))
+        ok49b = v49b.get("sha256") == canonical_sha256({k: v for k, v in v49b.items() if k != "sha256"})
+        zs49 = v49b["panels"]["test_wild_zs_L4_6_8"]
+        cr49 = v49b["crucible_wild_dead_vs_live_sentinel"]
+        check(
+            ok49b
+            and v49b.get("verdict") in ("STRONG_PASS", "PARTIAL_PASS")
+            and zs49["graft"]["accuracy"] >= 0.90
+            and cr49["auroc_all"] >= 0.95
+            and cr49["auroc_by_kind"]["live_fork"] >= 0.95
+            and v49b["base_weight_mutation"] == 0.0
+            and v49b["reload_mismatches_16"] == 0
+            and v49b["sham_max_abs_diff"] < 1e-6
+            and (REPO_ROOT / "docs/assets/v49_wild_branch_and_weak_sup_7b.svg").exists(),
+            f"v49.0 Track B Wild Multi-Branch Code + Weak-Sup verified ({v49b['verdict']} {v49b['prereg_hits']}, ZS={zs49['graft']['accuracy']*100:.1f}%, Dead-vs-Live Fork AUROC={cr49['auroc_all']}, KL={v49b['collateral_kl']['unseen_kl_32p_graft_bits']}b, SHA={v49b['sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing data/v49_wild_branch_and_weak_sup_7b.json")
+
+    # 92. Zero-Drift Documentation & Paper III Publication Sync Guard
+    p3_html = REPO_ROOT / "docs" / "modular-geometric-brain.html"
+    pyproj_txt = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    readme_txt = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    docs_idx_txt = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    check(
+        p3_html.exists()
+        and f'version = "{_CORTEX_VER}"' in pyproj_txt
+        and f"v{_CORTEX_VER}" in readme_txt[:3500]
+        and f"v{_CORTEX_VER}" in docs_idx_txt[:1800],
+        f"v{_CORTEX_VER} Zero-Drift Packaging, README, Open Letter & Paper III HTML sync verified",
+    )
+
+    print("\n" + (f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

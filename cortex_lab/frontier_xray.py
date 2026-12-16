@@ -952,3 +952,263 @@ def scan_vocab_row_diff_stream(
     }
 
 
+# ---------------------------------------------------------------------------
+# v45.0 / X-Ray v4.0 Upgrades — Static Weight Reverse-Engineering Engine:
+#   1. Exact Surgery Operator & Alpha Recovery (`W' = (I - alpha * u u^T) W` vs Additive LoRA/SFT)
+#   2. Streaming Static Logit-Lens Concept Decoder (`lm_head @ (rms_norm_w * u_k)` -> Human Words!)
+#   3. Merge / Sparsity / SLERP / TIES-DARE Forensic Fingerprinter
+#   4. MoE Router Gate Expert-Shift Auditor
+# ---------------------------------------------------------------------------
+
+def decompose_surgery_operator(
+    w_base: np.ndarray,
+    w_target: np.ndarray,
+    *,
+    n_dirs: int = 12,
+) -> dict[str, Any]:
+    """
+    Mathematically separates Orthogonal Projection (`W' = (I - alpha * P) W`) from
+    Additive Fine-Tuning / LoRA (`W' = W + BA`) and recovers the EXACT per-direction
+    surgery strength `alpha_j` and projection R^2 purely from static weights!
+
+    For each top left singular vector `u_j` of `DeltaW = W_target - W_base`:
+      c_base  = u_j^T @ W_base
+      c_delta = u_j^T @ DeltaW
+      alpha_j = -<c_delta, c_base> / ||c_base||^2
+      R2_proj = <c_delta, c_base>^2 / (||c_delta||^2 * ||c_base||^2)
+    Interpretation:
+      - R2_proj ~ 1.0, alpha ~ 1.0  -> Exact 100% orthogonal projection (abliteration)
+      - R2_proj ~ 1.0, alpha ~ 0.5  -> Exact 50% damping OR 50/50 blend with unedited checkpoint
+      - R2_proj ~ 1.0, alpha ~ 2..4 -> Exact Householder reflection / over-projection
+      - R2_proj < 0.25              -> Pure additive update (LoRA / SFT / RL)
+    """
+    b64 = np.asarray(w_base, dtype=np.float64)
+    t64 = np.asarray(w_target, dtype=np.float64)
+    dw = (w_target - w_base).astype(np.float32)
+    svd_info, u_top = svd_subspace_summary(dw, n_top=max(n_dirs, 12), return_left_k=n_dirs)
+    svals = svd_info.get("top_svals", [])
+
+    per_dir: list[dict[str, Any]] = []
+    r2_list: list[float] = []
+    alpha_list: list[float] = []
+    for j in range(min(n_dirs, u_top.shape[1], len(svals))):
+        uj = u_top[:, j]
+        c_base = uj @ b64
+        c_delta = uj @ (t64 - b64)
+        nb2 = float(np.dot(c_base, c_base))
+        nd2 = float(np.dot(c_delta, c_delta))
+        dot = float(np.dot(c_delta, c_base))
+        alpha_j = -dot / max(nb2, 1e-24)
+        r2_j = (dot * dot) / max(nb2 * nd2, 1e-24)
+        # Check residual norm ratio along u_j: ||u_j^T W_target|| / ||u_j^T W_base||
+        c_targ = uj @ t64
+        rem_ratio = math.sqrt(float(np.dot(c_targ, c_targ)) / max(nb2, 1e-24))
+        per_dir.append({
+            "dir_index": j + 1,
+            "sval": float(svals[j]),
+            "alpha_hat": round(alpha_j, 5),
+            "r2_projection": round(r2_j, 5),
+            "surviving_norm_ratio": round(rem_ratio, 5),
+        })
+        if j < 8:
+            r2_list.append(r2_j)
+            alpha_list.append(alpha_j)
+
+    med_r2 = float(np.median(r2_list)) if r2_list else 0.0
+    med_alpha = float(np.median(alpha_list)) if alpha_list else 0.0
+    if med_r2 >= 0.85:
+        if med_alpha >= 1.5:
+            op_class = "HOUSEHOLDER_REFLECTION_OR_OVERPROJECTION"
+        elif med_alpha >= 0.80:
+            op_class = "EXACT_ORTHOGONAL_PROJECTION"
+        elif med_alpha >= 0.30:
+            op_class = "PARTIAL_OR_BLENDED_ORTHOGONAL_PROJECTION"
+        else:
+            op_class = "WEAK_PROJECTION_DAMPING"
+    elif med_r2 >= 0.40:
+        op_class = "HYBRID_PROJECTION_PLUS_ADDITIVE"
+    else:
+        op_class = "ADDITIVE_LORA_OR_SFT_UPDATE"
+
+    return {
+        "operator_class": op_class,
+        "top8_median_r2_projection": round(med_r2, 5),
+        "top8_median_alpha": round(med_alpha, 5),
+        "per_direction": per_dir,
+        "svd_summary": svd_info,
+        "u_top": u_top,
+    }
+
+
+def decode_subspace_via_logit_lens_stream(
+    repo: str,
+    rev: str,
+    shard: str,
+    data_start: int,
+    lm_head_meta: dict[str, Any],
+    directions: np.ndarray,  # [hidden_size, K] float64 unit directions in residual stream
+    vocab_map: dict[int, str],
+    *,
+    norm_weight: np.ndarray | None = None,
+    top_k_tokens: int = 15,
+    rows_per_chunk: int = 4096,
+    max_workers: int = 6,
+) -> dict[str, Any]:
+    """
+    STATIC LOGIT-LENS CONCEPT DECODER (ZERO GPU, ZERO INFERENCE, ZERO DISK CACHE!):
+    Projects surgical residual-stream directions `U[:, j]` (optionally scaled by final
+    RMSNorm weight `norm_weight`) directly onto ALL vocabulary rows of `lm_head.weight`
+    streamed over HTTP Range, translating each removed matrix direction into exact human
+    words (top-K positive and top-K negative tokens)!
+    """
+    dtype = str(lm_head_meta["dtype"])
+    shape = tuple(int(x) for x in lm_head_meta["shape"])
+    vocab_size, hidden_size = shape[0], shape[1]
+    elem_bytes = 2 if dtype in ("BF16", "F16") else 4
+    row_bytes = hidden_size * elem_bytes
+    off0 = int(lm_head_meta["data_offsets"][0])
+
+    dirs = np.asarray(directions, dtype=np.float32)  # [D, K]
+    if norm_weight is not None:
+        nw = np.asarray(norm_weight, dtype=np.float32).reshape(hidden_size, 1)
+        dirs = dirs * nw
+    # Normalize each probe direction to unit L2 after norm weighting for comparable logit scales
+    col_norms = np.linalg.norm(dirs, axis=0, keepdims=True)
+    dirs = dirs / np.maximum(col_norms, 1e-12)
+    n_dirs = dirs.shape[1]
+
+    chunks = [(r0, min(vocab_size, r0 + rows_per_chunk)) for r0 in range(0, vocab_size, rows_per_chunk)]
+
+    def _proj_chunk(pair: tuple[int, int]) -> tuple[int, np.ndarray]:
+        r0, r1 = pair
+        n_r = r1 - r0
+        meta = {"data_offsets": [off0 + r0 * row_bytes, off0 + r1 * row_bytes]}
+        raw = stream_tensor_raw(repo, rev, shard, data_start, meta)
+        if dtype == "BF16":
+            w = decode_bf16_bytes(raw, (n_r, hidden_size))
+        elif dtype == "F16":
+            w = np.frombuffer(raw, dtype="<f2").reshape((n_r, hidden_size)).astype(np.float32)
+        else:
+            w = np.frombuffer(raw, dtype="<f4").reshape((n_r, hidden_size))
+        return r0, (w @ dirs).astype(np.float32)  # [n_r, K]
+
+    t0 = time.perf_counter()
+    scores = np.empty((vocab_size, n_dirs), dtype=np.float32)
+    with ThreadPoolExecutor(max_workers=max_workers) as ex:
+        for r0, sc in ex.map(_proj_chunk, chunks):
+            scores[r0 : r0 + sc.shape[0]] = sc
+
+    decoded_dirs: list[dict[str, Any]] = []
+    for j in range(n_dirs):
+        col = scores[:, j]
+        pos_ids = np.argsort(col)[-top_k_tokens:][::-1]
+        neg_ids = np.argsort(col)[:top_k_tokens]
+        decoded_dirs.append({
+            "dir_index": j + 1,
+            "score_std": round(float(np.std(col)), 5),
+            "top_positive": [
+                {"token_id": int(tid), "token_repr": repr(vocab_map.get(int(tid), f"<{tid}>")), "logit": round(float(col[tid]), 4)}
+                for tid in pos_ids
+            ],
+            "top_negative": [
+                {"token_id": int(tid), "token_repr": repr(vocab_map.get(int(tid), f"<{tid}>")), "logit": round(float(col[tid]), 4)}
+                for tid in neg_ids
+            ],
+        })
+
+    return {
+        "vocab_size": vocab_size,
+        "n_directions_decoded": n_dirs,
+        "used_rms_norm_weight": norm_weight is not None,
+        "scan_seconds": round(time.perf_counter() - t0, 2),
+        "directions": decoded_dirs,
+    }
+
+
+def fingerprint_merge_and_sparsity(w_base: np.ndarray, w_target: np.ndarray) -> dict[str, Any]:
+    """Detect Linear Merge vs SLERP (norm-preserving) vs TIES/DARE (sparse zero-diff masks)."""
+    b = np.asarray(w_base, dtype=np.float64)
+    t = np.asarray(w_target, dtype=np.float64)
+    dw = t - b
+    exact_zero_frac = float((dw == 0.0).mean())
+    row_nb = np.linalg.norm(b, axis=-1)
+    row_nt = np.linalg.norm(t, axis=-1)
+    ratios = row_nt / np.maximum(row_nb, 1e-24)
+    med_ratio = float(np.median(ratios))
+    slerp_band = float((np.abs(ratios - 1.0) < 1e-4).mean())
+    if exact_zero_frac > 0.25 and exact_zero_frac < 0.99:
+        style = "SPARSE_PRUNED_OR_TIES_DARE"
+    elif slerp_band > 0.90:
+        style = "NORM_CONSERVING_SLERP_OR_ROTATION"
+    elif med_ratio < 0.9995:
+        style = "NORM_SHRINKING_PROJECTION_OR_LINEAR_MERGE"
+    else:
+        style = "DENSE_UNCONSTRAINED_UPDATE"
+    return {
+        "merge_or_edit_style": style,
+        "exact_zero_diff_frac": round(exact_zero_frac, 5),
+        "median_row_norm_ratio": round(med_ratio, 6),
+        "min_row_norm_ratio": round(float(np.min(ratios)), 6),
+        "max_row_norm_ratio": round(float(np.max(ratios)), 6),
+        "norm_conserved_frac_1e4": round(slerp_band, 5),
+    }
+
+
+def audit_moe_router_rows(w_gate_base: np.ndarray, w_gate_target: np.ndarray, top_k: int = 8) -> dict[str, Any]:
+    """Row-wise forensic audit of an MoE router gate `[n_experts, d_model]`."""
+    b = np.asarray(w_gate_base, dtype=np.float64)
+    t = np.asarray(w_gate_target, dtype=np.float64)
+    diff_rows = np.any(b != t, axis=1)
+    n_exp = b.shape[0]
+    n_changed = int(diff_rows.sum())
+    if n_changed == 0:
+        return {"n_experts": n_exp, "changed_experts": 0, "all_bit_identical": True, "top_shifted_experts": []}
+    d_norms = np.linalg.norm(t - b, axis=1)
+    b_norms = np.maximum(np.linalg.norm(b, axis=1), 1e-24)
+    rel = d_norms / b_norms
+    top_idx = np.argsort(rel)[-top_k:][::-1]
+    return {
+        "n_experts": n_exp,
+        "changed_experts": n_changed,
+        "all_bit_identical": False,
+        "median_rel_l2": round(float(np.median(rel)), 6),
+        "max_rel_l2": round(float(np.max(rel)), 6),
+        "top_shifted_experts": [{"expert_id": int(i), "rel_l2_delta": round(float(rel[i]), 6)} for i in top_idx],
+    }
+
+
+def estimate_portable_residual_patch_footprint(
+    *,
+    hidden_size: int,
+    per_layer_ranks: list[int],
+    n_lexotomy_tokens: int = 0,
+    changed_shard_bytes: int = 0,
+    dtype_bytes: int = 4,
+) -> dict[str, Any]:
+    """
+    Compute the exact lossless FP32 runtime residual-stream patch footprint (`U_L` basis +
+    per-direction `alpha_L` scalars + optional `lm_head` scalar token ratios) vs. rewriting
+    multi-hundred-GB / multi-TB checkpoints in-place.
+    """
+    total_dirs = int(sum(max(0, int(r)) for r in per_layer_ranks))
+    # Each direction stores `hidden_size` FP32 floats + 1 FP32 alpha scalar
+    proj_bytes = total_dirs * (int(hidden_size) + 1) * int(dtype_bytes)
+    # Each Lexotomy token stores (int32 token_id + float32 scalar ratio) = 8 bytes!
+    lex_bytes = int(n_lexotomy_tokens) * 8
+    total_bytes = proj_bytes + lex_bytes
+    mib = total_bytes / (1024 ** 2)
+    compression = (changed_shard_bytes / max(total_bytes, 1)) if changed_shard_bytes > 0 else 0.0
+    return {
+        "hidden_size": int(hidden_size),
+        "num_layers_patched": len(per_layer_ranks),
+        "total_projection_directions": total_dirs,
+        "n_lexotomy_tokens": int(n_lexotomy_tokens),
+        "patch_bytes": int(total_bytes),
+        "patch_mib": round(mib, 4),
+        "changed_shard_gib": round(changed_shard_bytes / (1024 ** 3), 2) if changed_shard_bytes > 0 else 0.0,
+        "compression_ratio_vs_shards": round(compression, 1),
+    }
+
+
+
+

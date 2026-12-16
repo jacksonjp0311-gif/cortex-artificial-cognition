@@ -63,7 +63,7 @@ def render_svg(doc: dict[str, Any]) -> str:
         '  <rect x="0" y="0" width="1160" height="72" rx="16" fill="#0f172a"/>',
         '  <rect x="0" y="56" width="1160" height="16" fill="#0f172a"/>',
         '  <text x="28" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">CORTEX Internal Engineering Milestone Rubric (Self-Tracked)</text>',
-        f'  <text x="28" y="54" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#94a3b8">Release {_esc(ver)} · Self-tracked project rubric tied to SHA-256 receipts, null controls &amp; honest HOLD boundaries (0.13B → 35B MoE)</text>',
+        f'  <text x="28" y="54" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#94a3b8">Release {_esc(ver)} · Self-tracked project rubric tied to SHA-256 receipts, null controls &amp; honest HOLD boundaries (0.13B → 2.8T MoE)</text>',
         # Right header pill: composite score
         '  <rect x="916" y="16" width="218" height="40" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>',
         '  <text x="930" y="32" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">INTERNAL RUBRIC (5 LAYERS)</text>',
@@ -300,9 +300,11 @@ def render_html(doc: dict[str, Any]) -> str:
         <a href="./index.html">Open Letter</a>
         <a href="./why-networks-forget.html">Paper I</a>
         <a href="./what-models-know-vs-say.html">Paper II</a>
+        <a href="./modular-geometric-brain.html">Paper III</a>
         <a href="./deepseek-v41-official-xray.html">DS-V4.1 Official</a>
         <a href="./blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
         <a href="./0xsero-deepseek-v41-review.html">0xSero Audit</a>
+        <a href="./obliteratus-kimi-k31-review.html">Kimi 2.8T Audit</a>
         <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition">GitHub</a>
       </div>
     </div>

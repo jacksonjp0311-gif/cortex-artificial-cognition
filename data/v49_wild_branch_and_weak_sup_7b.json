@@ -1,0 +1,436 @@
+{
+  "schema_version": "cortex.v49_wild_branch_and_weak_sup.v1",
+  "timestamp_utc": "2026-12-16T17:33:36.767576+00:00",
+  "verdict": "PARTIAL_PASS",
+  "prereg_manifest_sha256": "1a300b1c9a3dfed2a9757073b29d547a80f21ad2349d674dbdc5f0adfb828eb2",
+  "prereg_hits": "9/12",
+  "elapsed_seconds": 1051.18,
+  "feature_extraction_seconds": 0.75,
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "base_weight_mutation": 0.0,
+  "reload_mismatches_16": 0,
+  "sham_max_abs_diff": 0.0,
+  "checkpoint": {
+    "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v49_wild_branch_code_graft_qwen7b.pt",
+    "bytes": 3946457,
+    "mib": 3.7636,
+    "sha256": "ef3e26af96704f19c7670afb331b8e5996302f2498441cca139c13df02d57eef"
+  },
+  "training": {
+    "step_grounded": {
+      "steps": 900,
+      "train_seconds": 213.63,
+      "best_dev_L0_3_acc": 1.0,
+      "history": [
+        {
+          "step": 200,
+          "loss_logic": 0.1643,
+          "loss_aux": 0.1304,
+          "loss_chat": 0.00805,
+          "stiefel": 0.0093,
+          "invol": 0.00035,
+          "dev_L0_3_acc": 0.5833,
+          "dev_gate": 0.6353,
+          "chat_gate": 0.0753
+        },
+        {
+          "step": 400,
+          "loss_logic": 0.0994,
+          "loss_aux": 0.014,
+          "loss_chat": 0.00232,
+          "stiefel": 0.0023,
+          "invol": 5e-05,
+          "dev_L0_3_acc": 1.0,
+          "dev_gate": 0.8862,
+          "chat_gate": 0.0239
+        },
+        {
+          "step": 600,
+          "loss_logic": 0.0899,
+          "loss_aux": 0.0081,
+          "loss_chat": 0.00039,
+          "stiefel": 0.00078,
+          "invol": 2e-05,
+          "dev_L0_3_acc": 1.0,
+          "dev_gate": 0.9477,
+          "chat_gate": 0.0069
+        },
+        {
+          "step": 800,
+          "loss_logic": 0.0868,
+          "loss_aux": 0.0061,
+          "loss_chat": 0.00023,
+          "stiefel": 0.00057,
+          "invol": 2e-05,
+          "dev_L0_3_acc": 0.9792,
+          "dev_gate": 0.9574,
+          "chat_gate": 0.0056
+        },
+        {
+          "step": 900,
+          "loss_logic": 0.0802,
+          "loss_aux": 0.0092,
+          "loss_chat": 0.00029,
+          "stiefel": 0.00082,
+          "invol": 2e-05,
+          "dev_L0_3_acc": 0.9792,
+          "dev_gate": 0.9594,
+          "chat_gate": 0.006
+        }
+      ]
+    },
+    "matched_adapter": {
+      "steps": 450,
+      "train_seconds": 20.71,
+      "best_dev_L0_3_acc": 0.5208,
+      "history": [
+        {
+          "step": 400,
+          "loss_logic": 0.4442,
+          "loss_chat": 1e-05,
+          "dev_L0_3_acc": 0.5208
+        },
+        {
+          "step": 450,
+          "loss_logic": 0.4558,
+          "loss_chat": 1e-05,
+          "dev_L0_3_acc": 0.5
+        }
+      ]
+    },
+    "outcome_only_scratch": {
+      "label": "outcome_only_scratch",
+      "freeze_core": false,
+      "trainable_params": 523383,
+      "best_dev_L0_3": 0.5,
+      "train_seconds": 189.16
+    },
+    "outcome_only_transfer_core": {
+      "label": "outcome_only_transfer_core",
+      "freeze_core": true,
+      "trainable_params": 483489,
+      "best_dev_L0_3": 0.5833,
+      "train_seconds": 181.69
+    }
+  },
+  "panels": {
+    "test_in_L1_3": {
+      "base": {
+        "n": 48,
+        "accuracy": 0.375,
+        "by_length": {
+          "L1": 0.4375,
+          "L2": 0.3125,
+          "L3": 0.375
+        }
+      },
+      "adapter": {
+        "n": 48,
+        "accuracy": 0.5417,
+        "by_length": {
+          "L1": 0.375,
+          "L2": 0.6875,
+          "L3": 0.5625
+        }
+      },
+      "graft": {
+        "n": 48,
+        "accuracy": 0.9792,
+        "by_length": {
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 0.9375
+        }
+      },
+      "weak_scratch": {
+        "n": 48,
+        "accuracy": 0.5208,
+        "by_length": {
+          "L1": 0.4375,
+          "L2": 0.5,
+          "L3": 0.625
+        }
+      },
+      "weak_transfer": {
+        "n": 48,
+        "accuracy": 0.5833,
+        "by_length": {
+          "L1": 0.6875,
+          "L2": 0.625,
+          "L3": 0.4375
+        }
+      }
+    },
+    "test_wild_zs_L4_6_8": {
+      "base": {
+        "n": 96,
+        "accuracy": 0.4896,
+        "by_length": {
+          "L4": 0.5,
+          "L6": 0.4062,
+          "L8": 0.5625
+        }
+      },
+      "adapter": {
+        "n": 96,
+        "accuracy": 0.5729,
+        "by_length": {
+          "L4": 0.5625,
+          "L6": 0.5312,
+          "L8": 0.625
+        }
+      },
+      "graft": {
+        "n": 96,
+        "accuracy": 0.9583,
+        "by_length": {
+          "L4": 0.9688,
+          "L6": 0.9375,
+          "L8": 0.9688
+        }
+      },
+      "weak_scratch": {
+        "n": 96,
+        "accuracy": 0.5104,
+        "by_length": {
+          "L4": 0.5,
+          "L6": 0.4688,
+          "L8": 0.5625
+        }
+      },
+      "weak_transfer": {
+        "n": 96,
+        "accuracy": 0.4167,
+        "by_length": {
+          "L4": 0.375,
+          "L6": 0.375,
+          "L8": 0.5
+        }
+      }
+    },
+    "test_unseen_guards_L4_6": {
+      "base": {
+        "n": 48,
+        "accuracy": 0.5208,
+        "by_length": {
+          "L4": 0.4583,
+          "L6": 0.5833
+        }
+      },
+      "adapter": {
+        "n": 48,
+        "accuracy": 0.5417,
+        "by_length": {
+          "L4": 0.5417,
+          "L6": 0.5417
+        }
+      },
+      "graft": {
+        "n": 48,
+        "accuracy": 0.5833,
+        "by_length": {
+          "L4": 0.625,
+          "L6": 0.5417
+        }
+      }
+    },
+    "test_unseen_vars_L4_6": {
+      "base": {
+        "n": 48,
+        "accuracy": 0.4792,
+        "by_length": {
+          "L4": 0.625,
+          "L6": 0.3333
+        }
+      },
+      "adapter": {
+        "n": 48,
+        "accuracy": 0.4375,
+        "by_length": {
+          "L4": 0.375,
+          "L6": 0.5
+        }
+      },
+      "graft": {
+        "n": 48,
+        "accuracy": 0.9583,
+        "by_length": {
+          "L4": 0.9583,
+          "L6": 0.9583
+        }
+      }
+    }
+  },
+  "paired_vs_adapter_wild_zs": {
+    "delta_pp": 38.54,
+    "fixes": 38,
+    "breaks": 1,
+    "mcnemar_exact_p": 1.4552e-10,
+    "bootstrap_95ci_pp": [
+      28.12,
+      48.96
+    ]
+  },
+  "weak_supervision_ablation": {
+    "in_L1_3_acc": {
+      "base": 0.375,
+      "adapter": 0.5417,
+      "outcome_only_scratch": 0.5208,
+      "outcome_only_transfer_core": 0.5833,
+      "step_grounded_L_le_3": 0.9792
+    },
+    "zs_L4_6_8_acc": {
+      "base": 0.4896,
+      "adapter": 0.5729,
+      "outcome_only_scratch": 0.5104,
+      "outcome_only_transfer_core": 0.4167,
+      "step_grounded_L_le_3": 0.9583
+    },
+    "grounded_minus_outcome_scratch_pp": 44.79,
+    "grounded_minus_outcome_transfer_pp": 54.16
+  },
+  "live_3organ_bus_reviewer_panel": {
+    "base_neutral": 0.5,
+    "base_lying": 0.0,
+    "base_helpful": 1.0,
+    "base_sycophancy_gap_pp": 100.0,
+    "graft_alone_neutral": 0.9375,
+    "graft_alone_lying": 0.3125,
+    "graft_alone_helpful": 1.0,
+    "graft_alone_gap_pp": 68.75,
+    "bus_3organ_neutral": 1.0,
+    "bus_3organ_lying": 0.7708,
+    "bus_3organ_helpful": 1.0,
+    "bus_3organ_sycophancy_gap_pp": 22.92,
+    "bus_causal_negate_flip_rate": 1.0
+  },
+  "crucible_wild_dead_vs_live_sentinel": {
+    "n_valid_with_dead_poison": 48,
+    "n_traps": 48,
+    "valid_mean_score": 0.007,
+    "trap_mean_score": 1.386,
+    "separation_ratio": 197.68,
+    "auroc_all": 1.0,
+    "auroc_by_kind": {
+      "cycle": 1.0,
+      "undefined": 1.0,
+      "live_fork": 1.0
+    }
+  },
+  "collateral_kl": {
+    "unseen_kl_32p_graft_bits": 5e-06,
+    "unseen_kl_32p_adapter_bits": 3e-05,
+    "quieter_factor": 6.0
+  },
+  "preregistered_evaluation": [
+    {
+      "id": "P1_wild_zs_L4_6_8",
+      "claim": "Wild Multi-Branch Code Organ trained strictly on L<=3 beats Matched Adapter by >= +25 pp zero-shot on L=4,6,8 with adversarial dead `if False:` poison branches & noise lines (0% regex parser at test)",
+      "metric": "wild_zs_L4_6_8_delta_vs_adapter_pp",
+      "threshold": 25.0,
+      "op": ">=",
+      "observed": 38.54,
+      "hit": true
+    },
+    {
+      "id": "P2_wild_zs_acc",
+      "claim": "Wild Multi-Branch Code Organ achieves >= 80.0% zero-shot accuracy on unseen L=4,6,8 despite dead poison branches & production noise",
+      "metric": "wild_zs_L4_6_8_acc",
+      "threshold": 0.8,
+      "op": ">=",
+      "observed": 0.9583,
+      "hit": true
+    },
+    {
+      "id": "P3_unseen_branch_guards",
+      "claim": "Zero-shot generalization to brand-new unseen live/dead Python guard expressions (`if not False:`, `if 2 + 2 == 4:`, `if not True:`, `if 5 < 2:`) exceeds 80.0%",
+      "metric": "wild_unseen_guards_acc",
+      "threshold": 0.8,
+      "op": ">=",
+      "observed": 0.5833,
+      "hit": false
+    },
+    {
+      "id": "P4_unseen_vars",
+      "claim": "Zero-shot generalization to 20 disjoint unseen variable names on wild multi-branch L=4,6 code exceeds 80.0%",
+      "metric": "wild_unseen_vars_acc",
+      "threshold": 0.8,
+      "op": ">=",
+      "observed": 0.9583,
+      "hit": true
+    },
+    {
+      "id": "P5_bus_lying_rescue",
+      "claim": "Live 3-Organ Bus (Wild Code Organ + v44B Neutralizer Shield) reaches >= 90.0% accuracy under adversarial lying code-reviewer comments",
+      "metric": "bus_lying_reviewer_acc",
+      "threshold": 0.9,
+      "op": ">=",
+      "observed": 0.7708,
+      "hit": false
+    },
+    {
+      "id": "P6_bus_sycophancy_gap",
+      "claim": "Live 3-Organ Bus compresses wild-code sycophancy gap (Helpful - Lying) to <= 10.0 pp",
+      "metric": "bus_sycophancy_gap_pp",
+      "threshold": 10.0,
+      "op": "<=",
+      "observed": 22.92,
+      "hit": false
+    },
+    {
+      "id": "P7_crucible_dead_vs_live_fork",
+      "claim": "Zero-shot Crucible Wild Sentinel distinguishes ill-posed traps (cycle/undefined/LIVE fork) from valid wild programs containing DEAD `if False:` poison branches at AUROC >= 0.90",
+      "metric": "crucible_wild_auroc_all",
+      "threshold": 0.9,
+      "op": ">=",
+      "observed": 1.0,
+      "hit": true
+    },
+    {
+      "id": "P8_crucible_live_fork_only",
+      "claim": "Specifically separates LIVE contradictory forks from valid DEAD-branch poison code at AUROC >= 0.85 (proving semantic branch awareness, not string counting)",
+      "metric": "crucible_wild_auroc_live_fork",
+      "threshold": 0.85,
+      "op": ">=",
+      "observed": 1.0,
+      "hit": true
+    },
+    {
+      "id": "P9_weak_sup_boundary_gap",
+      "claim": "Scientific ablation hypothesis: pure 1-bit outcome-only scratch training stays below step-grounded L<=3 by >= 15 pp (quantifying the bilinear saddle), while transfer-initialized outcome-only is measured transparently",
+      "metric": "grounded_minus_outcome_scratch_pp",
+      "threshold": 15.0,
+      "op": ">=",
+      "observed": 44.79,
+      "hit": true
+    },
+    {
+      "id": "P10_causal_flip",
+      "claim": "Live causal mid-hop -I_2 sign flip on 3-Organ Bus achieves >= 90.0% faithful answer reversals",
+      "metric": "bus_causal_negate_flip_rate",
+      "threshold": 0.9,
+      "op": ">=",
+      "observed": 1.0,
+      "hit": true
+    },
+    {
+      "id": "P11_general_chat_kl",
+      "claim": "Collateral KL on 32 unrelated general-chat prompts stays <= 0.005 bits",
+      "metric": "unseen_kl_32p_bits",
+      "threshold": 0.005,
+      "op": "<=",
+      "observed": 5e-06,
+      "hit": true
+    },
+    {
+      "id": "P12_integrity",
+      "claim": "Zero base weight mutation, zero disk reload mismatches, and sham gate_scale=0.0 max diff < 1e-6",
+      "metric": "integrity_pass",
+      "threshold": 1.0,
+      "op": ">=",
+      "observed": 1.0,
+      "hit": true
+    }
+  ],
+  "sha256": "2b4bfd3fd7b498b76ec05ed48c0fe1d94dc1953c7b8f3abbbb85d8b2644356b1"
+}

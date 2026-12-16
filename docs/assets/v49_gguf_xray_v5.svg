@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-label="CORTEX GGUF X-Ray v5.0 Zero-Download Quantized Model Forensics">
+  <defs>
+    <linearGradient id="bg49g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="560" rx="16" fill="url(#bg49g)" stroke="#1e293b" stroke-width="2"/>
+  <rect x="0" y="0" width="1280" height="74" rx="16" fill="#0f172a"/>
+  <rect x="0" y="58" width="1280" height="16" fill="#0f172a"/>
+  <text x="28" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="800" fill="#f8fafc">CORTEX X-Ray v5.0 — Zero-Download GGUF &amp; Cross-Format Quantized Forensics</text>
+  <text x="28" y="55" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#94a3b8">Pure NumPy HTTP Range &amp; Local Seek · 16 GGML Formats (F32/F16/BF16/Q4_0..Q8_0/Q2_K..Q6_K/IQ4_NL/MXFP4) · 0 GPU · SHA 8e964061412af10d</text>
+  <rect x="1032" y="18" width="220" height="36" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="1142" y="40" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="800" fill="#6ee7b7">GGUF X-RAY v5 · PASS</text>
+  <rect x="28" y="92" width="412" height="418" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="44" y="118" font-family="Inter, Segoe UI, sans-serif" font-size="13.5" font-weight="800" fill="#38bdf8">1. Remote HF Quant Distortion Ladder (0 Download)</text>
+  <text x="44" y="136" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" fill="#94a3b8">Qwen2.5-1.5B-Instruct-GGUF · blk.14.ffn_up vs FP16 (HTTP Range)</text>
+  <text x="44" y="174" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="700" fill="#e2e8f0">Q8_0</text>
+  <text x="44" y="187" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#64748b">8.50 bpw</text>
+  <rect x="114" y="164" width="196" height="18" rx="4" fill="#1e293b"/>
+  <rect x="114" y="164" width="3.3" height="18" rx="4" fill="#10b981"/>
+  <text x="318" y="176" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#f8fafc"> 0.54%</text>
+  <text x="366" y="176" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#94a3b8">c=0.99999</text>
+  <text x="44" y="214" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="700" fill="#e2e8f0">Q6_K</text>
+  <text x="44" y="227" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#64748b">6.56 bpw</text>
+  <rect x="114" y="204" width="196" height="18" rx="4" fill="#1e293b"/>
+  <rect x="114" y="204" width="11.1" height="18" rx="4" fill="#22c55e"/>
+  <text x="318" y="216" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#f8fafc"> 1.81%</text>
+  <text x="366" y="216" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#94a3b8">c=0.99984</text>
+  <text x="44" y="254" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="700" fill="#e2e8f0">Q5_K</text>
+  <text x="44" y="267" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#64748b">5.76 bpw</text>
+  <rect x="114" y="244" width="196" height="18" rx="4" fill="#1e293b"/>
+  <rect x="114" y="244" width="22.4" height="18" rx="4" fill="#38bdf8"/>
+  <text x="318" y="256" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#f8fafc"> 3.66%</text>
+  <text x="366" y="256" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#94a3b8">c=0.99933</text>
+  <text x="44" y="294" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="700" fill="#e2e8f0">Q5_0</text>
+  <text x="44" y="307" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#64748b">5.64 bpw</text>
+  <rect x="114" y="284" width="196" height="18" rx="4" fill="#1e293b"/>
+  <rect x="114" y="284" width="26.6" height="18" rx="4" fill="#0ea5e9"/>
+  <text x="318" y="296" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#f8fafc"> 4.35%</text>
+  <text x="366" y="296" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#94a3b8">c=0.99905</text>
+  <text x="44" y="334" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="700" fill="#e2e8f0">Q4_K</text>
+  <text x="44" y="347" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#64748b">5.00 bpw</text>
+  <rect x="114" y="324" width="196" height="18" rx="4" fill="#1e293b"/>
+  <rect x="114" y="324" width="44.3" height="18" rx="4" fill="#f59e0b"/>
+  <text x="318" y="336" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#f8fafc"> 7.24%</text>
+  <text x="366" y="336" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#94a3b8">c=0.99738</text>
+  <text x="44" y="374" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="700" fill="#e2e8f0">Q4_0</text>
+  <text x="44" y="387" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#64748b">4.77 bpw</text>
+  <rect x="114" y="364" width="196" height="18" rx="4" fill="#1e293b"/>
+  <rect x="114" y="364" width="53.6" height="18" rx="4" fill="#fb923c"/>
+  <text x="318" y="376" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#f8fafc"> 8.74%</text>
+  <text x="366" y="376" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#94a3b8">c=0.99618</text>
+  <text x="44" y="414" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="700" fill="#e2e8f0">Q3_K</text>
+  <text x="44" y="427" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#64748b">4.13 bpw</text>
+  <rect x="114" y="404" width="196" height="18" rx="4" fill="#1e293b"/>
+  <rect x="114" y="404" width="94.1" height="18" rx="4" fill="#f97316"/>
+  <text x="318" y="416" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#f8fafc">15.36%</text>
+  <text x="366" y="416" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#94a3b8">c=0.98830</text>
+  <text x="44" y="454" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="700" fill="#e2e8f0">Q2_K</text>
+  <text x="44" y="467" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#64748b">3.36 bpw</text>
+  <rect x="114" y="444" width="196" height="18" rx="4" fill="#1e293b"/>
+  <rect x="114" y="444" width="184.6" height="18" rx="4" fill="#ef4444"/>
+  <text x="318" y="456" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#f8fafc">30.13%</text>
+  <text x="366" y="456" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#94a3b8">c=0.95627</text>
+  <text x="44" y="496" font-family="Inter, Segoe UI, sans-serif" font-size="10.2" fill="#94a3b8">9.0–11.6s per gigabyte repo · Monotonic 0.54% (Q8_0) → 30.13% (Q2_K)</text>
+  <rect x="456" y="92" width="396" height="418" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="472" y="118" font-family="Inter, Segoe UI, sans-serif" font-size="13.5" font-weight="800" fill="#a78bfa">2. Local 31.4 GB Multi-Shard Qwen4-35B MRI</text>
+  <text x="472" y="136" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" fill="#94a3b8">Auto-discovered 3 shards · 882 tensors · parsed in 0.183s</text>
+  <rect x="472" y="150" width="114" height="54" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="529" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#94a3b8">TOTAL PARAMS</text>
+  <text x="529" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#f8fafc">55.52B</text>
+  <rect x="597" y="150" width="114" height="54" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="654" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#94a3b8">WEIGHT SIZE</text>
+  <text x="654" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#38bdf8">30.63 GiB</text>
+  <rect x="722" y="150" width="114" height="54" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="779" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#94a3b8">EFFECTIVE BPW</text>
+  <text x="779" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" fill="#34d399">4.739</text>
+  <text x="472" y="228" font-family="Inter, sans-serif" font-size="11.2" font-weight="700" fill="#cbd5e1">Quantization Share Across All 882 Tensors:</text>
+  <text x="472" y="259" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#f8fafc">Q4_K</text>
+  <text x="472" y="273" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#64748b">120 tensors</text>
+  <rect x="542" y="248" width="220" height="18" rx="4" fill="#1e293b"/>
+  <rect x="542" y="248" width="196.4" height="18" rx="4" fill="#f59e0b"/>
+  <text x="770" y="261" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700" fill="#e2e8f0">58.02%</text>
+  <text x="770" y="274" font-family="JetBrains Mono, monospace" font-size="9.0" fill="#94a3b8">16.88 GiB</text>
+  <text x="472" y="305" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#f8fafc">IQ4_NL</text>
+  <text x="472" y="319" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#64748b">1 tensors</text>
+  <rect x="542" y="294" width="220" height="18" rx="4" fill="#1e293b"/>
+  <rect x="542" y="294" width="124.9" height="18" rx="4" fill="#a78bfa"/>
+  <text x="770" y="307" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700" fill="#e2e8f0">36.89%</text>
+  <text x="770" y="320" font-family="JetBrains Mono, monospace" font-size="9.0" fill="#94a3b8">10.73 GiB</text>
+  <text x="472" y="351" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#f8fafc">Q8_0</text>
+  <text x="472" y="365" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#64748b">304 tensors</text>
+  <rect x="542" y="340" width="220" height="18" rx="4" fill="#1e293b"/>
+  <rect x="542" y="340" width="15.9" height="18" rx="4" fill="#38bdf8"/>
+  <text x="770" y="353" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700" fill="#e2e8f0"> 4.71%</text>
+  <text x="770" y="366" font-family="JetBrains Mono, monospace" font-size="9.0" fill="#94a3b8">2.58 GiB</text>
+  <text x="472" y="397" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#f8fafc">BF16</text>
+  <text x="472" y="411" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#64748b">133 tensors</text>
+  <rect x="542" y="386" width="220" height="18" rx="4" fill="#1e293b"/>
+  <rect x="542" y="386" width="4.0" height="18" rx="4" fill="#10b981"/>
+  <text x="770" y="399" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700" fill="#e2e8f0"> 0.34%</text>
+  <text x="770" y="412" font-family="JetBrains Mono, monospace" font-size="9.0" fill="#94a3b8">0.35 GiB</text>
+  <text x="472" y="443" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#f8fafc">F32</text>
+  <text x="472" y="457" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#64748b">324 tensors</text>
+  <rect x="542" y="432" width="220" height="18" rx="4" fill="#1e293b"/>
+  <rect x="542" y="432" width="4.0" height="18" rx="4" fill="#94a3b8"/>
+  <text x="770" y="445" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700" fill="#e2e8f0"> 0.04%</text>
+  <text x="770" y="458" font-family="JetBrains Mono, monospace" font-size="9.0" fill="#94a3b8">0.08 GiB</text>
+  <text x="472" y="496" font-family="Inter, sans-serif" font-size="10.2" fill="#94a3b8">Zero full-RAM load · Exact byte-seek across 3 multi-shard GGUF files</text>
+  <rect x="868" y="92" width="384" height="418" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="884" y="118" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#34d399">3. Live Forensic Catches (39 GB + Cross-Format)</text>
+  <text x="884" y="136" font-family="Inter, sans-serif" font-size="10.8" fill="#94a3b8">Local 39.1 GB 35B Diff (11.34s) + HF Safetensors↔GGUF</text>
+  <rect x="884" y="150" width="352" height="156" rx="10" fill="#1e293b" stroke="#059669" stroke-width="1.2"/>
+  <text x="896" y="171" font-family="Inter, sans-serif" font-size="11.3" font-weight="800" fill="#6ee7b7">A. 39.1 GB Qwen3.6-35B Diff (733 Tensors)</text>
+  <text x="896" y="190" font-family="JetBrains Mono, monospace" font-size="10.0" fill="#cbd5e1">blk.0  ffn_down_shexp : Q8_0=Q8_0 · BYTE IDENTICAL</text>
+  <text x="896" y="208" font-family="JetBrains Mono, monospace" font-size="10.0" fill="#cbd5e1">blk.20 ffn_down_shexp : Q8_0=Q8_0 · BYTE IDENTICAL</text>
+  <text x="896" y="226" font-family="JetBrains Mono, monospace" font-size="10.0" fill="#cbd5e1">blk.39 ffn_down_shexp : Q8_0=Q8_0 · BYTE IDENTICAL</text>
+  <rect x="894" y="238" width="332" height="54" rx="6" fill="#064e3b" stroke="#10b981"/>
+  <text x="904" y="257" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#a7f3d0">1/733 CHANGED: output.weight (lm_head)</text>
+  <text x="904" y="274" font-family="JetBrains Mono, monospace" font-size="10.0" fill="#ecfdf5">Q8_0 → Q6_K · cos=0.999814 · rel=1.931%</text>
+  <text x="904" y="287" font-family="Inter, sans-serif" font-size="9.3" fill="#6ee7b7">Explains exact 117.5 MB file-size gap in 11.34s!</text>
+  <rect x="884" y="320" width="352" height="156" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="896" y="341" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#fcd34d">B. Cross-Format: HF BF16 Safetensors ↔ GGUF</text>
+  <text x="896" y="361" font-family="JetBrains Mono, monospace" font-size="10.0" fill="#e2e8f0">1.5B BF16 vs F16  : cos=0.9958 · rel=15.11%</text>
+  <text x="896" y="379" font-family="JetBrains Mono, monospace" font-size="10.0" fill="#e2e8f0">1.5B BF16 vs Q4_K : cos=0.9932 · rel=17.26%</text>
+  <text x="896" y="397" font-family="JetBrains Mono, monospace" font-size="10.0" fill="#fde68a">0.5B BF16 vs F16  : norm 38.04 vs 28.27 (28.1%!)</text>
+  <text x="896" y="419" font-family="Inter, sans-serif" font-size="10.2" fill="#cbd5e1">Forensic Catch: Official HF GGUF &amp; Safetensors</text>
+  <text x="896" y="435" font-family="Inter, sans-serif" font-size="10.2" fill="#cbd5e1">repos diverge by 15–28% norm drift (different</text>
+  <text x="896" y="451" font-family="Inter, sans-serif" font-size="10.2" fill="#cbd5e1">upstream revision / rescaling) — invisible until</text>
+  <text x="896" y="467" font-family="Inter, sans-serif" font-size="10.2" fill="#fde68a">audited cross-format via cortex xray v5.0!</text>
+  <text x="884" y="496" font-family="Inter, sans-serif" font-size="10.2" fill="#94a3b8">Built-in GGUF Static Logit-Lens (embedded vocab, 0 external files)</text>
+  <text x="28" y="544" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#64748b">CORTEX v49.0.0 · Receipt: data/v49_gguf_xray_v5_proof.json (SHA 8e964061412af10d) · CLI: cortex xray --base A --target B | --inspect-gguf X</text>
+</svg>

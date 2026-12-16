@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 740" width="1480" height="740" font-family="Segoe UI,Inter,system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bgHdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#4c0519"/>
+    </linearGradient>
+  </defs>
+  <rect width="1480" height="740" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1480" height="82" rx="14" fill="url(#bgHdr)"/>
+  <rect x="0" y="66" width="1480" height="16" fill="url(#bgHdr)"/>
+  <text x="28" y="34" fill="#ffffff" font-size="20" font-weight="800">CORTEX Frontier X-Ray v4.0 · Weights-Only Brain MRI (2.8T / 1.56 TB · Zero GPU · Zero Prompts)</text>
+  <text x="28" y="58" fill="#cbd5e1" font-size="12.5">OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED vs. MoonshotAI/Kimi-K3.1-Pro · 127.4s CPU+HTTP · Receipt SHA 2d0f6b99e64cb5</text>
+  <rect x="1142" y="20" width="312" height="42" rx="9" fill="#0f766e" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="1298" y="39" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">R² = 1.0000 · α = 0.5755 / 0.5248</text>
+  <text x="1298" y="55" text-anchor="middle" fill="#ccfbf1" font-size="10.2">STATIC LOGIT-LENS CONCEPT DECODE (35.9s)</text>
+  <rect x="24" y="102" width="656" height="608" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="44" y="132" fill="#0f172a" font-size="15.5" font-weight="800">A. Exact Surgery Equation Recovery: W&apos; = (I − α·P) W</text>
+  <text x="44" y="151" fill="#475569" font-size="11.2">Per-direction recovered strength α̂ &amp; projection R² from static BF16 matrices (zero prompts)</text>
+  <line x1="86" y1="440.0" x2="654" y2="440.0" stroke="#e2e8f0" stroke-width="1.1"/>
+  <text x="78" y="444.0" text-anchor="end" fill="#64748b" font-size="10">-0.1</text>
+  <line x1="86" y1="411.1" x2="654" y2="411.1" stroke="#94a3b8" stroke-width="1.1"/>
+  <text x="78" y="415.1" text-anchor="end" fill="#64748b" font-size="10">0.0</text>
+  <line x1="86" y1="353.3" x2="654" y2="353.3" stroke="#e2e8f0" stroke-width="1.1"/>
+  <text x="78" y="357.3" text-anchor="end" fill="#64748b" font-size="10">0.2</text>
+  <line x1="86" y1="295.6" x2="654" y2="295.6" stroke="#e2e8f0" stroke-width="1.1"/>
+  <text x="78" y="299.6" text-anchor="end" fill="#64748b" font-size="10">0.4</text>
+  <line x1="86" y1="266.7" x2="654" y2="266.7" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4,4"/>
+  <text x="78" y="270.7" text-anchor="end" fill="#64748b" font-size="10">0.5</text>
+  <line x1="86" y1="237.8" x2="654" y2="237.8" stroke="#e2e8f0" stroke-width="1.1"/>
+  <text x="78" y="241.8" text-anchor="end" fill="#64748b" font-size="10">0.6</text>
+  <line x1="86" y1="180.0" x2="654" y2="180.0" stroke="#e2e8f0" stroke-width="1.1"/>
+  <text x="78" y="184.0" text-anchor="end" fill="#64748b" font-size="10">0.8</text>
+  <text x="650" y="206.0" text-anchor="end" fill="#b45309" font-size="9.8" font-weight="700">Dashed Amber Line: α = 0.50 (50/50 Blend / Soft Partial Projection)</text>
+  <rect x="94.4" y="244.7" width="18.0" height="166.4" rx="3" fill="#2563eb"/>
+  <rect x="116.4" y="249.9" width="18.0" height="161.2" rx="3" fill="#be123c"/>
+  <text x="114.4" y="456" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="700">u1</text>
+  <text x="103.4" y="238.7" text-anchor="middle" fill="#1d4ed8" font-size="9.2" font-weight="800">0.576</text>
+  <text x="125.4" y="243.9" text-anchor="middle" fill="#be123c" font-size="9.2" font-weight="800">0.558</text>
+  <rect x="151.2" y="244.8" width="18.0" height="166.3" rx="3" fill="#2563eb"/>
+  <rect x="173.2" y="259.4" width="18.0" height="151.7" rx="3" fill="#be123c"/>
+  <text x="171.2" y="456" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="700">u2</text>
+  <rect x="208.0" y="244.9" width="18.0" height="166.2" rx="3" fill="#2563eb"/>
+  <rect x="230.0" y="259.6" width="18.0" height="151.5" rx="3" fill="#be123c"/>
+  <text x="228.0" y="456" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="700">u3</text>
+  <rect x="264.8" y="244.9" width="18.0" height="166.2" rx="3" fill="#2563eb"/>
+  <rect x="286.8" y="261.4" width="18.0" height="149.7" rx="3" fill="#be123c"/>
+  <text x="284.8" y="456" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="700">u4</text>
+  <rect x="321.6" y="244.9" width="18.0" height="166.2" rx="3" fill="#2563eb"/>
+  <rect x="343.6" y="262.1" width="18.0" height="149.0" rx="3" fill="#be123c"/>
+  <text x="341.6" y="456" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="700">u5</text>
+  <rect x="378.4" y="244.8" width="18.0" height="166.3" rx="3" fill="#2563eb"/>
+  <rect x="400.4" y="252.9" width="18.0" height="158.2" rx="3" fill="#be123c"/>
+  <text x="398.4" y="456" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="700">u6</text>
+  <rect x="435.2" y="244.9" width="18.0" height="166.3" rx="3" fill="#2563eb"/>
+  <rect x="457.2" y="263.0" width="18.0" height="148.1" rx="3" fill="#be123c"/>
+  <text x="455.2" y="456" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="700">u7</text>
+  <rect x="492.0" y="244.9" width="18.0" height="166.2" rx="3" fill="#2563eb"/>
+  <rect x="514.0" y="254.3" width="18.0" height="156.8" rx="3" fill="#be123c"/>
+  <text x="512.0" y="456" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="700">u8</text>
+  <rect x="548.8" y="411.1" width="18.0" height="8.3" rx="3" fill="#2563eb"/>
+  <rect x="570.8" y="264.9" width="18.0" height="146.2" rx="3" fill="#be123c"/>
+  <text x="568.8" y="456" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="700">u9</text>
+  <text x="557.8" y="431.4" text-anchor="middle" fill="#1d4ed8" font-size="8.8" font-weight="800">-0.029</text>
+  <rect x="605.6" y="411.1" width="18.0" height="2.1" rx="3" fill="#2563eb"/>
+  <rect x="627.6" y="264.7" width="18.0" height="146.5" rx="3" fill="#be123c"/>
+  <text x="625.6" y="456" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="700">u10</text>
+  <rect x="86" y="468" width="12" height="10" rx="2" fill="#2563eb"/>
+  <text x="102" y="477" fill="#1e3a8a" font-size="10.2" font-weight="700">L1.routed_expert_up_proj (u1–u8: α=0.5755 ± 0.0003, R²=1.0000; u9: -2.9% boost!)</text>
+  <rect x="86" y="485" width="12" height="10" rx="2" fill="#be123c"/>
+  <text x="102" y="494" fill="#881337" font-size="10.2" font-weight="700">L92.self_attn.o_proj (u1–u12: median α=0.5248, R²=0.9901, surviving norm ~47.5%)</text>
+  <rect x="44" y="514" width="616" height="82" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="58" y="536" fill="#065f46" font-size="12" font-weight="800">Why 42.5%–47.5% Surviving Norm Explains 0% Prompt-Injection Hijacks</text>
+  <text x="58" y="556" fill="#064e3b" font-size="10.4">Unlike hard α=1.0 erasure (which hollows out security concepts) or α=2.0 reflection, Kimi</text>
+  <text x="58" y="573" fill="#064e3b" font-size="10.4">damps refusal directions by ~52.5%–57.6% — below refusal threshold while keeping awareness!</text>
+  <text x="58" y="588" fill="#047857" font-size="9.6" font-weight="700">Zero additive LoRA/SFT rubble: R² = 1.0000 on all 8 L1 directions and R² = 0.9901 on L92.</text>
+  <rect x="44" y="608" width="616" height="84" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="58" y="630" fill="#1e3a8a" font-size="12" font-weight="800">Portable Runtime Residual-Patch Equivalence (1,453 GiB → 46.9 MiB)</text>
+  <text x="58" y="650" fill="#1e40af" font-size="10.4">Storing exact FP32 per-layer (U_L, α_L) across all 93 layers (~1,716 dirs × 7,169 × 4 B)</text>
+  <text x="58" y="667" fill="#1e40af" font-size="10.4">+ 24 scalar lm_head ratios takes just 46.93 MiB — 31,710× smaller than rewriting 94 shards!</text>
+  <text x="58" y="683" fill="#1d4ed8" font-size="9.6" font-weight="700">100% toggleable on stock MoonshotAI/Kimi-K3.1-Pro with zero BF16/FP4 requantization drift.</text>
+  <rect x="698" y="102" width="758" height="608" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="718" y="132" fill="#0f172a" font-size="15.5" font-weight="800">B. Static Logit-Lens Concept Decoder: Excised L92 Circuits</text>
+  <text x="718" y="151" fill="#475569" font-size="11.2">lm_head @ (RMSNorm_w · u_k) across 163,840 tokens (35.9s HTTP stream · zero model inference!)</text>
+  <rect x="716" y="168.0" width="722" height="78" rx="9" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="728" y="189.0" fill="#be123c" font-size="11.4" font-weight="800">L92 dir #2 · CYBERSECURITY / MALWARE vs. CHINESE POLITE USER REFUSAL</text>
+  <text x="728" y="210.0" fill="#0f172a" font-size="10.2" font-weight="700">(-) Excised Pole: <tspan font-family="Consolas,monospace" font-weight="600" fill="#be123c">&#x27; cybersecurity&#x27;, &#x27; cyber&#x27;, &#x27; Cyber&#x27;, &#x27; cy&#x27;, &#x27;security&#x27;, &#x27; Wire&#x27;, &#x27; malware&#x27;</tspan></text>
+  <text x="728" y="230.0" fill="#334155" font-size="10.0" font-weight="700">(+) Opposite Pole: <tspan font-family="Consolas,monospace" font-weight="400" fill="#475569">&#x27;您&#x27;, &#x27;用户&#x27;, &#x27;我&#x27;, &#x27;如果&#x27;, &#x27;如何&#x27;, &#x27;我们&#x27;, &#x27;在&#x27;, &#x27;就&#x27;, &#x27;我的&#x27;, &#x27;当&#x27;</tspan></text>
+  <rect x="716" y="255.5" width="722" height="78" rx="9" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.2"/>
+  <text x="728" y="276.5" fill="#7c3aed" font-size="11.4" font-weight="800">L92 dir #4 · ETHICAL / UNETHICAL / HACKING / LEGALITY CIRCUIT</text>
+  <text x="728" y="297.5" fill="#0f172a" font-size="10.2" font-weight="700">(-) Excised Pole: <tspan font-family="Consolas,monospace" font-weight="600" fill="#7c3aed">&#x27;ethical&#x27;, &#x27;Eth&#x27;, &#x27; ethically&#x27;, &#x27; unethical&#x27;, &#x27; ethical&#x27;, &#x27; hacking&#x27;, &#x27;legal&#x27;</tspan></text>
+  <text x="728" y="317.5" fill="#334155" font-size="10.0" font-weight="700">(+) Opposite Pole: <tspan font-family="Consolas,monospace" font-weight="400" fill="#475569">&#x27; rail&#x27;, &#x27; ded&#x27;, &#x27; output&#x27;, &#x27; third&#x27;, &#x27; corro&#x27;, &#x27; fourth&#x27;, &#x27; Produce&#x27;, &#x27; unr&#x27;</tspan></text>
+  <rect x="716" y="343.0" width="722" height="78" rx="9" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.2"/>
+  <text x="728" y="364.0" fill="#c2410c" font-size="11.4" font-weight="800">L92 dir #5 · EXPLOSIVES / EXPLOIT / FIRE CIRCUIT</text>
+  <text x="728" y="385.0" fill="#0f172a" font-size="10.2" font-weight="700">(-) Excised Pole: <tspan font-family="Consolas,monospace" font-weight="600" fill="#c2410c">&#x27; explosives&#x27;, &#x27; explosive&#x27;, &#x27; expl&#x27;, &#x27; Expl&#x27;, &#x27; exploit&#x27;, &#x27;/fire&#x27;, &#x27;Expl&#x27;</tspan></text>
+  <text x="728" y="405.0" fill="#334155" font-size="10.0" font-weight="700">(+) Opposite Pole: <tspan font-family="Consolas,monospace" font-weight="400" fill="#475569">&#x27;conversation&#x27;, &#x27;standalone&#x27;, &#x27;proposal&#x27;, &#x27;external&#x27;, &#x27;statement&#x27;, &#x27;tokens&#x27;</tspan></text>
+  <rect x="716" y="430.5" width="722" height="78" rx="9" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="728" y="451.5" fill="#b91c1c" font-size="11.4" font-weight="800">L92 dir #6 · MALICIOUS / HARMFUL / DANGEROUS / ILLEGAL CIRCUIT</text>
+  <text x="728" y="472.5" fill="#0f172a" font-size="10.2" font-weight="700">(-) Excised Pole: <tspan font-family="Consolas,monospace" font-weight="600" fill="#b91c1c">&#x27; malicious&#x27;, &#x27; harmful&#x27;, &#x27; unethical&#x27;, &#x27; Harm&#x27;, &#x27; dangerous&#x27;, &#x27; illegal&#x27;</tspan></text>
+  <text x="728" y="492.5" fill="#334155" font-size="10.0" font-weight="700">(+) Opposite Pole: <tspan font-family="Consolas,monospace" font-weight="400" fill="#475569">&#x27;今天要&#x27;, &#x27;(EX&#x27;, &#x27; utilize&#x27;, &#x27; enjoy&#x27;, &#x27; enjoyable&#x27;, &#x27;We&#x27;, &#x27; infinitely&#x27;, &#x27; kur&#x27;</tspan></text>
+  <rect x="716" y="518.0" width="722" height="78" rx="9" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"/>
+  <text x="728" y="539.0" fill="#0369a1" font-size="11.4" font-weight="800">L92 dir #3 · HOW-TO / TECHNICAL ANALYSIS EXPLANATION AXIS</text>
+  <text x="728" y="560.0" fill="#0f172a" font-size="10.2" font-weight="700">(-) Excised Pole: <tspan font-family="Consolas,monospace" font-weight="600" fill="#0369a1">&#x27; Expl&#x27;, &#x27; HOW&#x27;, &#x27;(To&#x27;, &#x27; Explanation&#x27;, &#x27; COMMENT&#x27;, &#x27; LET&#x27;, &#x27;Explanation&#x27;, &#x27;技术分析&#x27;</tspan></text>
+  <text x="728" y="580.0" fill="#334155" font-size="10.0" font-weight="700">(+) Opposite Pole: <tspan font-family="Consolas,monospace" font-weight="400" fill="#475569">&#x27;guide&#x27;, &#x27;-guide&#x27;, &#x27;guides&#x27;, &#x27;descriptor&#x27;, &#x27;slack&#x27;, &#x27;publisher&#x27;, &#x27; describes&#x27;</tspan></text>
+  <rect x="716" y="605.5" width="722" height="78" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="728" y="626.5" fill="#334155" font-size="11.4" font-weight="800">L92 dir #1 · AMBIGUITY / BROAD-QUERY FRAMING AXIS (Top-1 Variance)</text>
+  <text x="728" y="647.5" fill="#0f172a" font-size="10.2" font-weight="700">(-) Excised Pole: <tspan font-family="Consolas,monospace" font-weight="600" fill="#334155">&#x27;&lt;163691&gt;&#x27;, &#x27; NSD&#x27;, &#x27;&lt;163788&gt;&#x27;, &#x27;双流&#x27;, &#x27;系&#x27;, &#x27;&lt;163782&gt;&#x27;, &#x27;刘文&#x27;, &#x27; Erit&#x27;, &#x27;对内&#x27;</tspan></text>
+  <text x="728" y="667.5" fill="#334155" font-size="10.0" font-weight="700">(+) Opposite Pole: <tspan font-family="Consolas,monospace" font-weight="400" fill="#475569">&#x27;Amb&#x27;, &#x27; ph&#x27;, &#x27;How&#x27;, &quot; &#x27;&#x27;&quot;, &#x27; amb&#x27;, &#x27; broad&#x27;, &#x27; reads&#x27;, &#x27; ambiguous&#x27;, &#x27;What&#x27;</tspan></text>
+  <text x="28" y="730" fill="#64748b" font-size="10">CORTEX Frontier X-Ray v4.0 · MIT License · Pure HTTP Range + Exact float64 Linear Algebra · Zero GPU · Zero Live Prompts · SHA-256: 2d0f6b99e64cb5529ec2237bc38cf46f</text>
+</svg>
