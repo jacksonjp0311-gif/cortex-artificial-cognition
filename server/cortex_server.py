@@ -310,6 +310,7 @@ _ENGINE_PROCS: dict[str, dict[str, Any]] = {}
 _SHA_CACHE: dict[Path, tuple[int, int, str]] = {}
 _TRACELAB_LOCK = threading.Lock()
 _TRACELAB_ENGINE_CACHE: tuple[float, Any] | None = None
+_TRACELAB_V5_CACHE: tuple[float, Any] | None = None
 
 
 def _get_tracelab_engine():
@@ -330,8 +331,26 @@ def _get_tracelab_engine():
         return eng
 
 
+def _get_tracelab_v5_engine():
+    """Lazily load and cache James's zero-PyTorch pure-NumPy `CortexGeoReasoner-v5` (O(2)/Dihedral D_4)."""
+    global _TRACELAB_V5_CACHE
+    npz_path = DATA_DIR / "tracelab" / "v0_5" / "cortex_georeasoner_v5.npz"
+    if not npz_path.exists():
+        raise FileNotFoundError(
+            "TraceLab v0.5 pure-NumPy model not found at data/tracelab/v0_5/cortex_georeasoner_v5.npz"
+        )
+    mtime = npz_path.stat().st_mtime
+    with _TRACELAB_LOCK:
+        if _TRACELAB_V5_CACHE is not None and _TRACELAB_V5_CACHE[0] == mtime:
+            return _TRACELAB_V5_CACHE[1]
+        from cortex_lab.tracelab.v0_5.infer_numpy_v5 import NumpyCortexGeoReasonerV5
+        eng = NumpyCortexGeoReasonerV5.from_npz(npz_path)
+        _TRACELAB_V5_CACHE = (mtime, eng)
+        return eng
+
+
 def build_tracelab_summary() -> dict[str, Any]:
-    """Read sealed TraceLab v0.1, v0.2, v0.3, v0.4 receipts cleanly without PyTorch."""
+    """Read sealed TraceLab v0.1..v0.5 & CORTEX v44 convergence receipts cleanly without PyTorch."""
     tl_root = DATA_DIR / "tracelab"
 
     def _read_j(p: Path) -> dict[str, Any] | None:
@@ -346,7 +365,12 @@ def build_tracelab_summary() -> dict[str, Any]:
     v02_res = _read_j(tl_root / "v0_2" / "results.json")
     v03_res = _read_j(tl_root / "v0_3" / "results_v0_3.json")
     v04_res = _read_j(tl_root / "v0_4" / "results_v0_4.json")
+    v05_res = _read_j(tl_root / "v0_5" / "v0_5_summary.json")
+    v05_nl = _read_j(tl_root / "v0_5_nl" / "v0_5_nl_summary.json")
+    v44_a = _read_j(DATA_DIR / "v44_trackA_convergence_15k_vs_7b.json")
+    v44_b = _read_j(DATA_DIR / "v44_trackB_marine_control.json")
     npz_p = tl_root / "v0_4" / "cortex_georeasoner_gen3.npz"
+    npz_v5 = tl_root / "v0_5" / "cortex_georeasoner_v5.npz"
 
     v02_payload: dict[str, Any] = {"present": v02_res is not None}
     if v02_res is not None:
@@ -370,9 +394,19 @@ def build_tracelab_summary() -> dict[str, Any]:
             holds.append("v0.2 auxiliary rename-equivariance geometry loss HELD (0.1% / 19.2% vs 93.7% paired_only PSD)")
         if v03_res and (v03_res.get("verdict") or {}).get("zero_shot_reversed_grammar_honest_hold"):
             holds.append("v0.3 zero-shot reversed passive grammar HELD (requires frozen-core syntax adapter)")
+        if v05_nl and v05_nl.get("verdict") != "PASS":
+            holds.append("v0.5 Track B NL 3-seed end-to-end passive transfer HONEST HOLD/PARTIAL (seed variance on soft NL pointers; Track A O(2)/D4 is 100.0% 5/5 PASS)")
         v02_payload["arms"] = arms_out
         v02_payload["verdict"] = v02_res.get("section_e_gates")
         v02_payload["honest_holds"] = holds
+
+    v05_ops = None
+    if v05_res and v05_res.get("per_seed_results"):
+        dep_sd = v05_res.get("deployed_seed")
+        for r in v05_res["per_seed_results"].get("cortex_v5_o2", []):
+            if r.get("seed") == dep_sd:
+                v05_ops = r.get("learned_o2_ops")
+                break
 
     return {
         "status": "ok",
@@ -392,6 +426,40 @@ def build_tracelab_summary() -> dict[str, Any]:
             "numpy_parity": (v04_res or {}).get("numpy_parity_audit"),
             "section_d": (v04_res or {}).get("section_d_causal_audit"),
             "paired_bootstrap": (v04_res or {}).get("paired_bootstrap"),
+        },
+        "v0_5": {
+            "present": v05_res is not None,
+            "numpy_ready": npz_v5.exists(),
+            "verdict": (v05_res or {}).get("verdict"),
+            "deployed_seed": (v05_res or {}).get("deployed_seed"),
+            "zero_L_ge_4_training_exposure": (v05_res or {}).get("zero_L_ge_4_training_exposure"),
+            "aggregates": (v05_res or {}).get("aggregates"),
+            "numpy_export": (v05_res or {}).get("numpy_export"),
+            "gates": (v05_res or {}).get("gates"),
+            "learned_o2_ops": v05_ops,
+        },
+        "v0_5_nl": {
+            "present": v05_nl is not None,
+            "verdict": (v05_nl or {}).get("verdict"),
+            "aggregates": (v05_nl or {}).get("aggregates"),
+            "gates": (v05_nl or {}).get("gates"),
+        },
+        "v44_convergence": {
+            "present": v44_a is not None,
+            "verdict": (v44_a or {}).get("verdict"),
+            "arena": (v44_a or {}).get("arena"),
+            "xray_summary": {
+                k: (v44_a or {}).get("qwen7b_28layer_xray", {}).get(k)
+                for k in (
+                    "peak_endpoint_base_layer",
+                    "peak_true_parity_layer",
+                    "peak_lying_expert_layer",
+                    "final_layer_cos_expert_vs_readout",
+                    "final_layer_cos_true_vs_readout",
+                )
+            } if v44_a else None,
+            "fp32_repair": (v44_a or {}).get("qwen7b_fp32_sidebranch_repair"),
+            "marine_control": v44_b,
         },
     }
 _LIVE_CAPTURE_CACHE: dict[str, dict[str, Any]] = {}
@@ -2098,6 +2166,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v42_trackB": _load_opt("v42_trackB_autonomous_discovery_7b.json"),
                     "v43_trackA": _load_opt("v43_trackA_fp32_sidebranch_and_verified_math.json"),
                     "v43_trackB": _load_opt("v43_trackB_open_ended_truth_decoder.json"),
+                    "v44_trackA": _load_opt("v44_trackA_convergence_15k_vs_7b.json"),
+                    "v44_trackB": _load_opt("v44_trackB_marine_control.json"),
                     "xray_audits": {
                         "deepseek_v41_official": _load_opt("external_audits/deepseek_v41_official_1214/cortex_deepseek_v41_official_1017_to_1214_xray.json"),
                         "blackfrost_48shard": _load_opt("external_audits/blackfrost_dsv41_derisked/cortex_blackfrost_48shard_complete_audit.json"),
@@ -3146,18 +3216,37 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json({"error": "puzzle_text exceeds 8000-character safety bound"}, status=400)
                 return
             try:
-                eng = _get_tracelab_engine()
+                engine_req = str(req.get("engine", "auto")).strip().lower()
                 iv_step = req.get("intervene_step")
                 iv_step_i = int(iv_step) if (iv_step is not None and str(iv_step) != "") else None
                 iv_ent = str(req.get("intervene_entity_name", "")).strip() or None
+                iv_op = str(req.get("intervene_op", "")).strip().lower() or None
                 iv_flip = bool(req.get("intervene_flip_parity", False))
+
+                low_p = puzzle_text.lower()
+                has_d4_syntax = any(w in low_p for w in ("rotates", "turns", "spins", " east", " north", " west", " south"))
+                use_v5 = (engine_req in ("v5", "v5_o2", "d4")) or (engine_req == "auto" and (has_d4_syntax or iv_op is not None))
+
                 t0 = time.perf_counter()
-                out = eng.infer_text(
-                    puzzle_text,
-                    intervene_step=iv_step_i,
-                    intervene_entity_name=iv_ent,
-                    intervene_flip_parity=iv_flip,
-                )
+                if use_v5:
+                    eng_v5 = _get_tracelab_v5_engine()
+                    op_eff = iv_op or ("reflect" if iv_flip else None)
+                    out = eng_v5.infer_text(
+                        puzzle_text,
+                        intervene_step=iv_step_i,
+                        intervene_entity_name=iv_ent,
+                        intervene_op=op_eff,
+                    )
+                    out["engine"] = "v5_o2"
+                else:
+                    eng = _get_tracelab_engine()
+                    out = eng.infer_text(
+                        puzzle_text,
+                        intervene_step=iv_step_i,
+                        intervene_entity_name=iv_ent,
+                        intervene_flip_parity=iv_flip,
+                    )
+                    out["engine"] = "v4_gen3"
                 out["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 3)
                 self._send_json(out)
             except FileNotFoundError as exc:

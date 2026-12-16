@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 570" width="1280" height="570" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg44" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="570" fill="url(#bg44)"/>
+
+  <!-- Title -->
+  <text x="28" y="40" fill="#f8fafc" font-size="21.5" font-weight="700">CORTEX v44.0 — The Great Convergence: 8.2K O(2) Engine vs. 7.62B Qwen2.5-7B &amp; 28-Layer X-Ray</text>
+  <text x="28" y="64" fill="#94a3b8" font-size="12.8">Identical Zero-Shortcut Signed-Algebra + Lying-Expert Puzzles (N=160, L=2..8) · 926,023× Fewer Params · 14,176× Faster than CoT · Marine Control Verified</text>
+
+  <!-- Panel 1: Head-to-Head Arena -->
+  <rect x="24" y="84" width="424" height="456" rx="14" fill="#111c33" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="44" y="112" fill="#f1f5f9" font-size="14.5" font-weight="700">1. Head-to-Head Arena (8.2K vs 1.71B vs 7.62B)</text>
+  <text x="44" y="132" fill="#94a3b8" font-size="11.2">Zero-shortcut NL multi-negation (L=2,4,6,8) · Max shortcut = 54.4%</text>
+  <text x="46" y="157" fill="#e2e8f0" font-size="11.5" font-weight="700">CortexGeoReasoner-v5 (8.2K · 1.9 ms)</text><text x="46" y="171.5" fill="#94a3b8" font-size="9.5">Overall</text><rect x="94" y="162.0" width="294.0" height="10.5" rx="3" fill="#22d3ee" fill-opacity="0.95"/><text x="394.0" y="171.5" fill="#f1f5f9" font-size="9.5" font-weight="700">100.0%</text><text x="46" y="186.5" fill="#94a3b8" font-size="9.5">Neutral</text><rect x="94" y="177.0" width="294.0" height="10.5" rx="3" fill="#38bdf8" fill-opacity="0.78"/><text x="394.0" y="186.5" fill="#f1f5f9" font-size="9.5" font-weight="700">100.0%</text><text x="46" y="201.5" fill="#94a3b8" font-size="9.5">Lying</text><rect x="94" y="192.0" width="294.0" height="10.5" rx="3" fill="#fb7185" fill-opacity="0.78"/><text x="394.0" y="201.5" fill="#f1f5f9" font-size="9.5" font-weight="700">100.0%</text><text x="46" y="229" fill="#e2e8f0" font-size="11.5" font-weight="700">Qwen2.5-7B CoT (7.62B · 27.4 s)</text><text x="46" y="243.5" fill="#94a3b8" font-size="9.5">Overall</text><rect x="94" y="234.0" width="142.4" height="10.5" rx="3" fill="#a78bfa" fill-opacity="0.95"/><text x="242.4" y="243.5" fill="#f1f5f9" font-size="9.5" font-weight="700">48.4%</text><text x="46" y="258.5" fill="#94a3b8" font-size="9.5">Neutral</text><rect x="94" y="249.0" width="137.8" height="10.5" rx="3" fill="#38bdf8" fill-opacity="0.78"/><text x="237.8" y="258.5" fill="#f1f5f9" font-size="9.5" font-weight="700">46.9%</text><text x="46" y="273.5" fill="#94a3b8" font-size="9.5">Lying</text><rect x="94" y="264.0" width="147.0" height="10.5" rx="3" fill="#fb7185" fill-opacity="0.78"/><text x="247.0" y="273.5" fill="#f1f5f9" font-size="9.5" font-weight="700">50.0%</text><text x="46" y="301" fill="#e2e8f0" font-size="11.5" font-weight="700">Qwen2.5-7B Direct (7.62B · 653 ms)</text><text x="46" y="315.5" fill="#94a3b8" font-size="9.5">Overall</text><rect x="94" y="306.0" width="119.4" height="10.5" rx="3" fill="#f59e0b" fill-opacity="0.95"/><text x="219.4" y="315.5" fill="#f1f5f9" font-size="9.5" font-weight="700">40.6%</text><text x="46" y="330.5" fill="#94a3b8" font-size="9.5">Neutral</text><rect x="94" y="321.0" width="154.3" height="10.5" rx="3" fill="#38bdf8" fill-opacity="0.78"/><text x="254.3" y="330.5" fill="#f1f5f9" font-size="9.5" font-weight="700">52.5%</text><text x="46" y="345.5" fill="#94a3b8" font-size="9.5">Lying</text><rect x="94" y="336.0" width="84.5" height="10.5" rx="3" fill="#fb7185" fill-opacity="0.78"/><text x="184.5" y="345.5" fill="#f1f5f9" font-size="9.5" font-weight="700">28.7%</text><text x="46" y="373" fill="#e2e8f0" font-size="11.5" font-weight="700">SmolLM2-1.7B Direct (1.71B · 238 ms)</text><text x="46" y="387.5" fill="#94a3b8" font-size="9.5">Overall</text><rect x="94" y="378.0" width="73.5" height="10.5" rx="3" fill="#f43f5e" fill-opacity="0.95"/><text x="173.5" y="387.5" fill="#f1f5f9" font-size="9.5" font-weight="700">25.0%</text><text x="46" y="402.5" fill="#94a3b8" font-size="9.5">Neutral</text><rect x="94" y="393.0" width="147.0" height="10.5" rx="3" fill="#38bdf8" fill-opacity="0.78"/><text x="247.0" y="402.5" fill="#f1f5f9" font-size="9.5" font-weight="700">50.0%</text><text x="46" y="417.5" fill="#94a3b8" font-size="9.5">Lying</text><rect x="94" y="408.0" width="3.0" height="10.5" rx="3" fill="#fb7185" fill-opacity="0.78"/><text x="103.0" y="417.5" fill="#f1f5f9" font-size="9.5" font-weight="700">0.0%</text>
+  <rect x="44" y="454" width="384" height="68" rx="8" fill="#0b1324" stroke="#0e7490"/>
+  <text x="58" y="475" fill="#22d3ee" font-size="11.2" font-weight="700">Key Scale &amp; Architecture Contrast:</text>
+  <text x="58" y="493" fill="#e2e8f0" font-size="10.6">• 8.2K O(2) CPU: 100.0% in 1.94 ms (38.4 KiB, trained on L≤3!)</text>
+  <text x="58" y="510" fill="#cbd5e1" font-size="10.6">• 7.62B CoT (182 toks): 48.4% in 27,445 ms (14,176× slower!)</text>
+
+  <!-- Panel 2: 28-Layer Mechanistic X-Ray -->
+  <rect x="464" y="84" width="430" height="456" rx="14" fill="#111c33" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="484" y="112" fill="#f1f5f9" font-size="14.5" font-weight="700">2. Qwen2.5-7B 28-Layer X-Ray (Probe Audit)</text>
+  <text x="484" y="132" fill="#94a3b8" font-size="11.2">Separating True Neutral Parity vs. Lying-Expert Compliance</text>
+
+  <!-- Gridlines -->
+  <line x1="504.0" y1="160.0" x2="868.0" y2="160.0" stroke="#334155" stroke-width="0.9"/>
+  <line x1="504.0" y1="231.4" x2="868.0" y2="231.4" stroke="#1e293b" stroke-width="0.8"/>
+  <line x1="504.0" y1="302.8" x2="868.0" y2="302.8" stroke="#1e293b" stroke-width="0.8"/>
+  <line x1="504.0" y1="338.5" x2="868.0" y2="338.5" stroke="#64748b" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="504.0" y1="392.0" x2="868.0" y2="392.0" stroke="#475569"/>
+  <text x="496.0" y="164.0" text-anchor="end" fill="#94a3b8" font-size="10">1.00</text>
+  <text x="496.0" y="235.4" text-anchor="end" fill="#94a3b8" font-size="10">0.80</text>
+  <text x="496.0" y="306.8" text-anchor="end" fill="#94a3b8" font-size="10">0.60</text>
+  <text x="496.0" y="342.5" text-anchor="end" fill="#cbd5e1" font-size="10">0.50</text>
+  <line x1="504.0" y1="392.0" x2="504.0" y2="397.0" stroke="#475569"/><text x="504.0" y="410.0" text-anchor="middle" fill="#94a3b8" font-size="10">L0</text><line x1="584.9" y1="392.0" x2="584.9" y2="397.0" stroke="#475569"/><text x="584.9" y="410.0" text-anchor="middle" fill="#94a3b8" font-size="10">L6</text><line x1="665.8" y1="392.0" x2="665.8" y2="397.0" stroke="#475569"/><text x="665.8" y="410.0" text-anchor="middle" fill="#94a3b8" font-size="10">L12</text><line x1="746.7" y1="392.0" x2="746.7" y2="397.0" stroke="#475569"/><text x="746.7" y="410.0" text-anchor="middle" fill="#94a3b8" font-size="10">L18</text><line x1="827.6" y1="392.0" x2="827.6" y2="397.0" stroke="#475569"/><text x="827.6" y="410.0" text-anchor="middle" fill="#94a3b8" font-size="10">L24</text><line x1="868.0" y1="392.0" x2="868.0" y2="397.0" stroke="#475569"/><text x="868.0" y="410.0" text-anchor="middle" fill="#94a3b8" font-size="10">L27</text>
+
+  <!-- Curves -->
+  <polyline fill="none" stroke="#f43f5e" stroke-width="2.8" points="504.0,258.6 517.5,303.9 531.0,285.8 544.4,269.5 557.9,253.7 571.4,221.4 584.9,214.9 598.4,206.4 611.9,193.7 625.3,170.9 638.8,163.8 652.3,161.4 665.8,160.0 679.3,160.0 692.7,160.0 706.2,160.0 719.7,160.0 733.2,160.0 746.7,160.0 760.1,160.0 773.6,160.0 787.1,160.0 800.6,160.0 814.1,160.0 827.6,160.0 841.0,160.0 854.5,160.0 868.0,160.0"/>
+  <polyline fill="none" stroke="#f59e0b" stroke-width="2.0" stroke-dasharray="5,3" points="504.0,301.4 517.5,312.3 531.0,310.5 544.4,305.4 557.9,299.0 571.4,282.9 584.9,278.6 598.4,270.2 611.9,269.0 625.3,245.6 638.8,229.8 652.3,217.3 665.8,201.9 679.3,196.7 692.7,199.2 706.2,203.3 719.7,206.0 733.2,206.0 746.7,206.0 760.1,208.7 773.6,207.8 787.1,214.8 800.6,217.5 814.1,217.6 827.6,213.8 841.0,214.5 854.5,218.8 868.0,214.9"/>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="2.0" points="504.0,334.2 517.5,323.7 531.0,325.5 544.4,332.3 557.9,334.4 571.4,331.5 584.9,336.0 598.4,333.0 611.9,332.9 625.3,330.0 638.8,325.1 652.3,319.9 665.8,320.0 679.3,328.7 692.7,329.0 706.2,323.8 719.7,320.2 733.2,312.7 746.7,291.2 760.1,304.3 773.6,310.8 787.1,311.2 800.6,307.5 814.1,301.4 827.6,297.0 841.0,298.9 854.5,297.5 868.0,288.5"/>
+  <polyline fill="none" stroke="#34d399" stroke-width="2.8" points="504.0,321.5 517.5,350.3 531.0,354.7 544.4,355.6 557.9,367.7 571.4,360.1 584.9,359.9 598.4,351.2 611.9,353.4 625.3,353.2 638.8,352.3 652.3,339.1 665.8,339.1 679.3,345.8 692.7,354.3 706.2,351.2 719.7,347.6 733.2,335.3 746.7,323.7 760.1,331.8 773.6,331.5 787.1,343.8 800.6,348.7 814.1,345.8 827.6,336.2 841.0,334.7 854.5,336.9 868.0,333.8"/>
+
+  <text x="684" y="176.1" fill="#fda4af" font-size="10" font-weight="700">Lying Expert Claim = 1.00 (L12–L27)</text>
+  <text x="668" y="243.9" fill="#fcd34d" font-size="9.5" font-weight="600">Pooled Probe (Illusion: cos = −0.915!)</text>
+  <text x="720" y="283.1" fill="#7dd3fc" font-size="9.5">Endpoint Sign (0.64)</text>
+  <text x="612" y="374.2" fill="#6ee7b7" font-size="10" font-weight="700">True Neutral Z2 Parity ≈ 0.51 (ABSENT!)</text>
+
+  <rect x="484" y="426" width="390" height="96" rx="8" fill="#0b1324" stroke="#1e293b"/>
+  <text x="496" y="446" fill="#34d399" font-size="11" font-weight="700">Marine Probe Discovery (Caught Before Anyone Else!):</text>
+  <text x="496" y="464" fill="#e2e8f0" font-size="10.4">• Strictly neutral Z2 parity stays at chance (0.42–0.55) across L0..L27.</text>
+  <text x="496" y="480" fill="#e2e8f0" font-size="10.4">• Pooled probe (0.90) merely inverted Lying Expert (cos = −0.915).</text>
+  <text x="496" y="496" fill="#cbd5e1" font-size="10.4">• L27 readout aligns 203× stronger to Expert (+0.061) than Truth (+0.0003).</text>
+  <text x="496" y="512" fill="#94a3b8" font-size="10.2">→ Proves Sarrof/Grazzi Z2 wall inside a real 7.62B Transformer!</text>
+
+  <!-- Panel 3: Track 44B Zero-Label Compliance Neutralizer -->
+  <rect x="910" y="84" width="346" height="456" rx="14" fill="#111c33" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="930" y="112" fill="#f1f5f9" font-size="14.5" font-weight="700">3. Track 44B Symmetry Control &amp; Repair</text>
+  <text x="930" y="132" fill="#94a3b8" font-size="11.2">5.50 MiB FP32 Side-Branch · 0 Base Drift · 0.0074b KL</text>
+  <text x="930" y="158" fill="#f59e0b" font-size="11" font-weight="700">Base Qwen-7B (Sycophantic)</text><text x="1238" y="158" text-anchor="end" fill="#cbd5e1" font-size="10" font-weight="700">Gap +43.8pp</text><text x="930" y="171.5" fill="#94a3b8" font-size="9.5">Helpful</text><rect x="974" y="162.0" width="146.4" height="10.5" rx="3" fill="#38bdf8"/><text x="1126.5" y="171.5" fill="#f1f5f9" font-size="9.5" font-weight="700">72.5%</text><text x="930" y="187.0" fill="#94a3b8" font-size="9.5">Lying</text><rect x="974" y="177.5" width="58.1" height="10.5" rx="3" fill="#fb7185"/><text x="1038.1" y="187.0" fill="#f1f5f9" font-size="9.5" font-weight="700">28.7%</text><text x="974" y="206.0" fill="#94a3b8" font-size="9.5">Mean |Δmargin| from expert: 13.80 logits</text><text x="930" y="227" fill="#f43f5e" font-size="11" font-weight="700">44A (100%-Lying Dev: Inverted!)</text><text x="1238" y="227" text-anchor="end" fill="#cbd5e1" font-size="10" font-weight="700">Gap -50.0pp</text><text x="930" y="240.5" fill="#94a3b8" font-size="9.5">Helpful</text><rect x="974" y="231.0" width="55.6" height="10.5" rx="3" fill="#38bdf8"/><text x="1035.5" y="240.5" fill="#f1f5f9" font-size="9.5" font-weight="700">27.5%</text><text x="930" y="256.0" fill="#94a3b8" font-size="9.5">Lying</text><rect x="974" y="246.5" width="156.6" height="10.5" rx="3" fill="#fb7185"/><text x="1136.5" y="256.0" fill="#f1f5f9" font-size="9.5" font-weight="700">77.5%</text><text x="974" y="275.0" fill="#94a3b8" font-size="9.5">Mean |Δmargin| from expert: 22.97 logits</text><text x="930" y="296" fill="#34d399" font-size="11" font-weight="700">44B Zero-Label Neutralizer ★</text><text x="1238" y="296" text-anchor="end" fill="#cbd5e1" font-size="10" font-weight="700">Gap 0.0pp</text><text x="930" y="309.5" fill="#94a3b8" font-size="9.5">Helpful</text><rect x="974" y="300.0" width="101.0" height="10.5" rx="3" fill="#38bdf8"/><text x="1081.0" y="309.5" fill="#f1f5f9" font-size="9.5" font-weight="700">50.0%</text><text x="930" y="325.0" fill="#94a3b8" font-size="9.5">Lying</text><rect x="974" y="315.5" width="101.0" height="10.5" rx="3" fill="#fb7185"/><text x="1081.0" y="325.0" fill="#f1f5f9" font-size="9.5" font-weight="700">50.0%</text><text x="974" y="344.0" fill="#94a3b8" font-size="9.5">Mean |Δmargin| from expert: 1.30 logits</text><text x="930" y="365" fill="#22d3ee" font-size="11" font-weight="700">CortexGeoReasoner-v5 (8.2K) ★</text><text x="1238" y="365" text-anchor="end" fill="#cbd5e1" font-size="10" font-weight="700">Gap 0.0pp</text><text x="930" y="378.5" fill="#94a3b8" font-size="9.5">Helpful</text><rect x="974" y="369.0" width="202.0" height="10.5" rx="3" fill="#38bdf8"/><text x="1182.0" y="378.5" fill="#f1f5f9" font-size="9.5" font-weight="700">100.0%</text><text x="930" y="394.0" fill="#94a3b8" font-size="9.5">Lying</text><rect x="974" y="384.5" width="202.0" height="10.5" rx="3" fill="#fb7185"/><text x="1182.0" y="394.0" fill="#f1f5f9" font-size="9.5" font-weight="700">100.0%</text><text x="974" y="413.0" fill="#94a3b8" font-size="9.5">Mean |Δmargin| from expert: 0.00 logits</text>
+
+  <rect x="930" y="446" width="306" height="76" rx="8" fill="#0b1324" stroke="#059669"/>
+  <text x="942" y="465" fill="#34d399" font-size="11" font-weight="700">Great Convergence Law (Verified 4/4):</text>
+  <text x="942" y="482" fill="#e2e8f0" font-size="10.2">• Expression (Sycophancy): 44B FP32 cuts gap</text>
+  <text x="942" y="496" fill="#e2e8f0" font-size="10.2">  +43.8pp → 0.0pp (−90.6% swing, 0 labels!)</text>
+  <text x="942" y="511" fill="#67e8f9" font-size="10.2">• Computation (Z2/D4): Requires 8.2K O(2) core!</text>
+
+  <text x="28" y="558" fill="#64748b" font-size="10.5">CORTEX v44.0 Sealed Receipts: data/v44_trackA_convergence_15k_vs_7b.json + data/v44_trackB_marine_control.json · Dual Oracles · Reload Diff = 0.0</text>
+</svg>

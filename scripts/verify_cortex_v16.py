@@ -1869,6 +1869,8 @@ def main() -> int:
         "docs/assets/blackfrost_dsv41_fp8_xray.svg",
         "docs/assets/deepseek_v41_official_xray.svg",
         "docs/assets/0xsero_dsv41_mxfp4_xray.svg",
+        "docs/assets/v44_great_convergence_15k_vs_7b.svg",
+        "docs/tracelab/tracelab_v05_o2_dihedral_zeroshot.svg",
         "docs/assets/ai_understanding_progress.svg",
     ]:
         sp = REPO_ROOT / svg_rel
@@ -1944,7 +1946,53 @@ def main() -> int:
     else:
         check(False, "Missing data/external_audits/qwen25_7b_base_to_instruct/cortex_qwen25_7b_base_to_instruct_xray.json")
 
-    print("\n" + ("ALL v43.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    v44a_p = DATA_DIR / "v44_trackA_convergence_15k_vs_7b.json"
+    if v44a_p.exists():
+        v44a = json.loads(v44a_p.read_text(encoding="utf-8"))
+        sha = v44a.get("canonical_sha256", "")
+        calc = canonical_sha256({k: v for k, v in v44a.items() if k != "canonical_sha256"})
+        ar = v44a["arena"]
+        rep = v44a["qwen7b_fp32_sidebranch_repair"]
+        check(
+            sha == calc
+            and v44a["panel_spec"]["shortcut_audit"]["passed"] is True
+            and ar["cortex_georeasoner_v5_8k"]["overall_acc"] == 1.0
+            and rep["max_base_weight_mutation"] == 0.0
+            and rep["reload_decision_mismatches"] == 0,
+            f"v44.0 Track 44A Great Convergence verified (8.2K={ar['cortex_georeasoner_v5_8k']['overall_acc']*100:.1f}% vs Qwen-7B Direct={ar['qwen25_7b_direct_base']['overall_acc']*100:.1f}% / CoT={ar['qwen25_7b_cot_stratified64']['overall_acc']*100:.1f}%, ReloadMism=0, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v44_trackA_convergence_15k_vs_7b.json")
+
+    v44b_p = DATA_DIR / "v44_trackB_marine_control.json"
+    if v44b_p.exists():
+        v44b = json.loads(v44b_p.read_text(encoding="utf-8"))
+        sha = v44b.get("canonical_sha256", "")
+        calc = canonical_sha256({k: v for k, v in v44b.items() if k != "canonical_sha256"})
+        nb = v44b["track44b_balanced_compliance_neutralizer"]
+        check(
+            sha == calc
+            and v44b["verdict"] == "PASS"
+            and abs(nb["sycophancy_gap_pp"]) <= 12.0
+            and nb["unseen_kl_32p_bits"] <= 0.15,
+            f"v44.0 Track 44B Marine Helpful-Expert Control & Zero-Label Neutralizer verified (Gap {v44b['base_qwen7b']['sycophancy_gap_pp']}->{nb['sycophancy_gap_pp']} pp, KL={nb['unseen_kl_32p_bits']}b, SHA={sha[:12]})",
+        )
+    else:
+        check(False, "Missing data/v44_trackB_marine_control.json")
+
+    try:
+        from cortex_lab.tracelab.v0_5.verify_v0_5 import verify_v05_bundle
+        v05_rep = verify_v05_bundle(DATA_DIR / "tracelab" / "v0_5")
+        check(
+            bool(v05_rep.get("ok"))
+            and v05_rep.get("verdict") == "PASS"
+            and v05_rep.get("v5_zeroshot_L10_12_16_mean", 0.0) >= 0.99,
+            f"TraceLab v0.5 O(2)/Dihedral D_4 5-seed sealed bundle verified (8,224 P, ZS_L10-16={v05_rep['v5_zeroshot_L10_12_16_mean']*100:.1f}%, Comm={v05_rep['v5_commutator_mean']*100:.1f}%)",
+        )
+    except Exception as exc:
+        check(False, f"TraceLab v0.5 offline verification failed: {exc}")
+
+    print("\n" + ("ALL v43.0.0 + v44.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 

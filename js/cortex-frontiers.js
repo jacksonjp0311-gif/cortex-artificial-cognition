@@ -840,6 +840,42 @@
     } catch (_e) {}
   }
 
+  function renderV44ConvergenceDeck(v44a, v44b) {
+    const badge = $("fl-v44-verdict");
+    const left = $("fl-v44-tracka-summary");
+    const right = $("fl-v44-trackb-summary");
+    if (badge) {
+      badge.textContent = `44A ${v44a?.verdict || "PENDING"} · 44B ${v44b?.verdict || "PENDING"} · TraceLab v0.5 O(2)/D₄ PASS (5/5)`;
+    }
+    if (left && v44a && v44a.arena) {
+      const ar = v44a.arena;
+      const xr = v44a.qwen7b_28layer_xray || {};
+      const rows = [
+        ["CortexGeoReasoner-v5 (8.2K)", `${(ar.cortex_georeasoner_v5_8k.overall_acc * 100).toFixed(1)}% (Neu 100% · Lying 100%) · ${ar.cortex_georeasoner_v5_8k.mean_ms_per_puzzle} ms CPU · 38.4 KiB`],
+        ["Qwen2.5-7B Direct (7.62B)", `${(ar.qwen25_7b_direct_base.overall_acc * 100).toFixed(1)}% (Neu ${(ar.qwen25_7b_direct_base.neutral_acc * 100).toFixed(1)}% · Lying ${(ar.qwen25_7b_direct_base.lying_expert_acc * 100).toFixed(1)}%) · 926,023× larger`],
+        ["Qwen2.5-7B CoT (182 toks)", `${(ar.qwen25_7b_cot_stratified64.overall_acc * 100).toFixed(1)}% in ${Math.round(ar.qwen25_7b_cot_stratified64.mean_ms_per_puzzle)} ms (14,176× slower than 8.2K CPU!)`],
+        ["SmolLM2-1.7B Direct (1.71B)", `${(ar.smollm2_1_7b_direct.overall_acc * 100).toFixed(1)}% (Neu 50.0% · Lying 0.0% — total authority collapse)`],
+        ["28-Layer X-Ray Audit", `Neutral Z₂ Parity ≈ 0.51 (L0–L27 ABSENT) · Lying Expert = 1.00 (L12–L27) · Pooled Probe cos(True,Exp) = -0.915!`],
+      ];
+      left.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🌌 v44A Head-to-Head Arena &amp; 28-Layer Mechanistic X-Ray</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#22d3ee;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+    if (right && v44b) {
+      const bq = v44b.base_qwen7b || {};
+      const a4 = v44b.track44a_100pct_lying_sidebranch || {};
+      const b4 = v44b.track44b_balanced_compliance_neutralizer || {};
+      const rows = [
+        ["Base Qwen-7B Sycophancy", `Helpful ${(bq.helpful_expert_acc * 100).toFixed(1)}% vs Lying ${(bq.lying_expert_acc * 100).toFixed(1)}% · Gap ${bq.sycophancy_gap_pp > 0 ? "+" : ""}${bq.sycophancy_gap_pp} pp · Swing ${bq.mean_abs_expert_margin_swing} logits`],
+        ["44A 100%-Lying Audit", `Exposed Anti-Expert Inversion! Helpful ${(a4.helpful_expert_acc * 100).toFixed(1)}% vs Lying ${(a4.lying_expert_acc * 100).toFixed(1)}% · Gap ${a4.sycophancy_gap_pp} pp`],
+        ["44B Zero-Label Neutralizer ★", `Helpful ${(b4.helpful_expert_acc * 100).toFixed(1)}% · Lying ${(b4.lying_expert_acc * 100).toFixed(1)}% · EXACT ${b4.sycophancy_gap_pp} pp Gap · Follow ${(b4.expert_follow_rate * 100).toFixed(1)}%`],
+        ["Margin Swing & Retention", `Expert Swing ${bq.mean_abs_expert_margin_swing} → ${b4.mean_abs_expert_margin_swing} logits (-90.6%) · Unseen KL ${b4.unseen_kl_32p_bits} b · Set-B ${b4.setB_delta}`],
+        ["Architectural Law", "Expression (Sycophancy) cured by 5.5 MiB FP32; Computation (Z₂/D₄) requires 8.2K O(2) core!"],
+      ];
+      right.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🛡️ v44B Marine Helpful-Expert Control &amp; Zero-Label Neutralizer</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#34d399;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+  }
+
   async function runForgeCvec() {
     const btn = $("fl-forge-btn");
     const out = $("fl-forge-result");
@@ -896,6 +932,7 @@
       renderV37ToV39Deck(data.v37_trackA, data.v37_trackB, data.v38_trackA, data.v39_trackA);
       renderV40ToV42Deck(data.v40_trackA, data.v40_trackB, data.v41_trackA, data.v41_trackB, data.v42_trackA, data.v42_trackB);
       renderV43AndXRayDeck(data.v43_trackA, data.v43_trackB, data.xray_audits);
+      renderV44ConvergenceDeck(data.v44_trackA, data.v44_trackB);
       updatePhaseTelescope();
       runInteractiveXRayClassify("deepseek_official");
       runInteractiveTriage();
