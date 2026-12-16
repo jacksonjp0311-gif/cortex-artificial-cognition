@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CORTEX — Artificial Cognition v0.1.0
+CORTEX — Artificial Cognition (v49.0.0)
 Local Research Server (Python stdlib only — zero external dependencies required).
 
 Serves:
@@ -42,6 +42,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from server.strict_verifier import verify_letter_count_answer, verify_answer_strict
 from server.model_adapters import chat_via_portable_backend, discover_local_backends
+from cortex_lab import __version__ as CORTEX_VERSION
 from cortex_lab.live_recorder import LiveRecordingRegistry
 
 HOOK_SERVER_URL = os.environ.get("CORTEX_HOOK_URL", "http://127.0.0.1:8766").rstrip("/")
@@ -1744,8 +1745,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 {
                     "status": "ok",
                     "app": "CORTEX — Artificial Cognition",
-                    "version": "43.0.0",
-                    "edition": "v39.0 Full P0-P4 Observatory + Cross-Family OrthFlat (3/3 Families PASS) + Off-Ceiling 7.61B Zero-Label FP32 (TQA 46.9%->82.8%, +23/0, Leak 2e-7) + Free-Form Recovery (v38) + First-Principles Spherical RMSNorm Damping & LOFO N_crit Laws (v39)",
+                    "version": CORTEX_VERSION,
+                    "edition": f"v{CORTEX_VERSION} Modular Geometric Brain (v45-v49 D4 O(2) Organs, Universal Neural PCIe Qwen/Llama/OLMo, Live RMSNorm 3-Organ Bus, Crucible Traps & Wild Branch Code) + Zero-Download GGUF/Safetensors Frontier X-Ray v5.0 (1B-2.8T)",
                     "platform": platform.platform(),
                     "python": platform.python_version(),
                     "recorded_telemetry_sha256": tel_sha,
@@ -2006,7 +2007,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(
                     {
                         "status": "ok",
-                        "version": "43.0.0",
+                        "version": CORTEX_VERSION,
                         "hook_online": False,
                         "active_model": "Offline (Start :8766 Hook Server)",
                         "n_layers": 24,
@@ -2182,6 +2183,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "v46_d4": _load_opt("v46_nonabelian_d4_passive_graft_7b.json"),
                     "v47_transfer": _load_opt("v47_cross_arch_organ_transfer.json"),
                     "v48_bus": _load_opt("v48_program_state_organ_bus_crucible.json"),
+                    "v49_gguf_xray": _load_opt("v49_gguf_xray_v5_proof.json"),
+                    "v49_wild_branch": _load_opt("v49_wild_branch_and_weak_sup_7b.json"),
                     "organ_bus": _load_organ_bus_summary(),
                     "xray_audits": {
                         "deepseek_v41_official": _load_opt("external_audits/deepseek_v41_official_1214/cortex_deepseek_v41_official_1017_to_1214_xray.json"),
@@ -2198,6 +2201,14 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
 
         if path == "/api/organ_bus/status":
             self._send_json(_load_organ_bus_summary())
+            return
+
+        if path == "/api/xray/gguf/status":
+            p = REPO_ROOT / "data" / "v49_gguf_xray_v5_proof.json"
+            if p.exists():
+                self._send_json(json.loads(p.read_text(encoding="utf-8")))
+            else:
+                self._send_json({"status": "pending", "schema_version": "cortex.v49_gguf_xray_v5.v1"})
             return
 
         if path == "/api/tracelab/summary":

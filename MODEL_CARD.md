@@ -1,30 +1,35 @@
-# CORTEX Model & Artifact Card (`v10.0.0`)
+# CORTEX Model & Artifact Card (`v49.0.0`)
 
 ## Overview
 
-**CORTEX — Artificial Cognition** is an open-source mechanistic interpretability, verification, and surgical weight-space engineering platform built and validated locally on a single consumer workstation (**ASUS ROG Flow Z13, 128 GB unified memory**).
+**CORTEX — Artificial Cognition (`v49.0.0`)** is an open-source mechanistic interpretability, zero-download weight forensics (`X-Ray v5.0` for Safetensors & quantized GGUF), and modular residual-stream cognitive organ platform built and verified locally on a single consumer workstation (**ASUS ROG Flow Z13, 128 GB unified memory, AMD Radeon 8060S**).
 
-Rather than training a proprietary foundation model from scratch, CORTEX audits, aligns, and surgically composes open-weight transformers with cryptographic SHA-256 provenance and zero-overhead weight folding.
+Rather than training a proprietary monolithic foundation model from scratch, CORTEX audits frontier checkpoints (`0.13B` to `2.8T` parameters), plugs tiny architecture-independent geometric organs (`~172 KB–2 MB`) onto 100%-frozen LLMs via an `RMSNorm`-invariant Organ Bus ("Universal Neural PCIe"), and seals every metric with SHA-256 receipts verifiable offline on CPU (`cortex verify`).
 
-## Audited Base Models & Adapters
+## Audited Base Models & Cognitive Organ Cartridges
 
-| Model / Artifact | Architecture | Parameters | Role in CORTEX |
+| Model / Artifact | Architecture / Format | Parameters / Size | Role in CORTEX |
 | :--- | :--- | :---: | :--- |
-| `Qwen/Qwen2.5-0.5B-Instruct` | Qwen2 (24L, `d=896`) | 494M | Primary MIB circuit lab, `104`-scalar `±α` Weight-Space Attention, 2D Forgetting Phase Diagram, Plato's Key target |
-| `Qwen/Qwen2.5-1.5B-Instruct` | Qwen2 (28L, `d=1536`) | 1.54B | Same-family Plato's Key donor, LRCP Nullspace Projection + `±α` GSM8K-100 scaling |
-| `HuggingFaceTB/SmolLM2-1.7B-Instruct` | Llama (24L, `d=2048`, GPT-2 BPE) | 1.71B | True cross-family, cross-tokenizer Plato's Key Dark Memory donor |
-| `Qwen4-35B-A3B-Q4_K_M` (local GGUF) | Qwen MoE (`40L`) | 35B (3B active) | `N=500` official public benchmark host (GSM8K, HumanEval, TruthfulQA MC1) & Cinema capture |
-| `data/forge_models/v6_donors/*` | LoRA `r=8` Attn+MLP | 4 donors | Saved specialist adapters (`letter_count`, `hard_math`, `calibration`, `code_logic`) for live `±α` mixing & zero-cost folding |
-| `data/platos_key_smollm2_to_qwen05b.npy` | `896-d` unit vector | 896 floats | Cross-family rotated calibration vector (`SmolLM2-1.7B → Qwen2.5-0.5B`, `p = 0.0100`) |
+| `Qwen/Qwen2.5-7B-Instruct` | Qwen2 (`28L`, `d=3584`, BF16) | `7.62B` | Primary 100%-frozen neocortex host for `v35–v49` causal interventions, `v44B` Neutralizer, `v45K` Hybrid Brain, `v46` Non-Abelian $D_4$, `v48` Python 3-Organ Bus, and `v49` Wild Multi-Branch Code |
+| `HuggingFaceTB/SmolLM2-1.7B-Instruct` | Llama (`24L`, `d=2048`, BF16) | `1.71B` | Cross-family `v47` Universal Neural PCIe transplant host (`100.0%` zero-shot `L=4,6,8`, `KL=0.000000 b`) & `v38–v40` scaling benchmark |
+| `allenai/OLMo-2-0425-1B-Instruct` | OLMo-2 Post-Norm QK-Norm (`16L`, `d=2048`) | `1.48B` | Third independent family for `v47` Universal Neural PCIe transplant (`100.0%` zero-shot `L=4,6,8`, `KL=0.000005 b` = `326,822×` quieter than Adapter) |
+| `Qwen/Qwen2.5-0.5B` & `1.5B-Instruct` (+ GGUF) | Qwen2 (Safetensors + 9 GGUF quant levels) | `0.5B / 1.5B` | Live `X-Ray v5.0` HTTP-Range quantization distortion ladder (`Q8_0` → `Q2_K`) & Cross-Format Safetensors↔GGUF audits |
+| `state-spaces/mamba-130m-hf` | Pure-SSM Mamba (0 Attention) | `130M` | Non-Transformer control proving Spherical `RMSNorm` Damping (`r=0.9990`) & Spectral Sleep (`24`-skill) universality |
+| `Qwen4-35B-A3B-Q4_K_M` & `Qwen3.6-35B-A3B-Q4_K_M` | Local Multi-Shard & Single-File GGUF (`40L` MoE) | `35B–55.5B` (`31.4 / 19.6 GB`) | Local 35B blind steering crucible (`kupitzc/open-research-checks#1`) & live `X-Ray v5.0` GGUF multi-shard / 39.1 GB diff forensics |
+| `deepseek-ai/DeepSeek-V4.1-Flash` (+ Blackfrost & 0xSero) | `48`-shard Safetensors (`BF16 / FP8 / MXFP4`) | `475 GiB` | Zero-download HTTP-Range X-Ray proving the `BF16 (0.4%) → FP8 (40.6%) → MXFP4 (65.9%)` Precision Quantization Tax Law |
+| `OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED` | `96`-shard Safetensors (`1.56 TB`) | `2.8T` MoE | Zero-GPU `X-Ray v4.0` surgery operator decode (`R²=0.99995`, `α̂=0.5755`, `46.93 MiB` patch) & Static Logit-Lens concept decoding |
+| `cortex_lab/cortex_graft_o2.py` + `organ_bus.py` | Frozen `43K` $D_4 \subset O(2)$ Core + Sockets | `172 KB` core / `~2 MB` full | Hot-pluggable zero-parser inference cognitive organs + `v44B` (`5.5 MiB`) Anti-Sycophancy Shield + zero-shot Crucible trap sentinel |
 
 ## Intended Use
 
-- **Mechanistic Research:** Reproducing ICML 2025 MIB causal circuit discovery (`EAP-IG`), 2D catastrophic forgetting phase transitions, LRCP nullspace gradient projection, and cross-family Procrustes latent translation.
-- **Reliable Local AI Engineering:** Verifier-gated self-healing inference and zero-cost `±α` adapter composition without datacenter GPUs.
-- **Independent Auditing:** Running `cortex verify` on any CPU-only machine to independently check SHA-256 receipts, null controls, and `PASS / HOLD` boundaries.
+- **Zero-Download Frontier & Quantized Model Forensics (`cortex xray`):** Auditing Safetensors (`BF16/FP16/FP8/MXFP4`) AND quantized GGUF (`F32/F16/BF16/Q4_0..Q8_0/Q2_K..Q6_K/IQ4_NL/MXFP4`) checkpoints locally or over Hugging Face HTTP `Range` requests with zero GPU.
+- **Modular Frozen-LLM Cognitive Engineering:** Composing reversible $D_4 \subset O(2)$ reasoning organs, anti-sycophancy shields, and geometric contradiction sentinels onto 100%-frozen open models with `0.0` base weight mutation and `< 0.0001 b` collateral KL.
+- **Independent CPU Verification:** Running `cortex verify` on any standard CPU machine to check all `v1.0–v49.0` SHA-256 receipts, version synchronization, and unit invariants offline.
 
 ## Out-of-Scope Uses & Explicit Non-Claims
 
-- **Not Consciousness or Sentience:** Lock-in metrics, activation heatmaps, and cross-family Procrustes alignments measure statistical and geometric properties of neural tensors—never subjective experience or biological brain mapping.
-- **Not a Safety-Bypass Tool:** CORTEX steering hooks and weight-space mixing are strictly intended for factual calibration, mathematical reasoning, and forgetting mitigation—never for removing safety alignment or eliciting harmful outputs. See [ETHICS_AND_DUAL_USE.md](ETHICS_AND_DUAL_USE.md).
-- **Known Limitations:** Small local models (`0.5B–1.5B`) remain bounded by their pretrained capacity; cross-family Dark Memory recovery requires factual knowledge to already reside in the donor model and linear subspace overlap with the target.
+- **Not Consciousness or Sentience:** Spectral thin shells, Lie-group state updates, and geometric alarms measure mathematical properties of tensors—never subjective experience or biological brain mapping.
+- **Not a Safety-Bypass Tool:** CORTEX X-Ray and Organ Bus modules are strictly designed for forensic auditing, factual reliability, anti-sycophancy shielding, and verifiable reasoning—never for removing safety alignment or eliciting harmful outputs. See [ETHICS_AND_DUAL_USE.md](ETHICS_AND_DUAL_USE.md).
+- **Explicit Scientific Boundaries:**
+  - `v45–v49` organs execute with **0% regex parsing at inference**, while socket training on short `L ≤ 3` examples uses step-level grounding (explicitly contrasted against outcome-only weak supervision in `v49`).
+  - `X-Ray v4.0/v5.0` static weight MRI on `475 GiB–1.56 TB` models inspects static weight geometry and unembedding projections without executing live 2.8T behavioral forward passes.

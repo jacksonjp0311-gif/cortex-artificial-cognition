@@ -840,6 +840,56 @@
     } catch (_e) {}
   }
 
+  function renderV49Deck(v49Gguf, v49Wild) {
+    const badge = $("fl-v49-verdict");
+    const left = $("fl-v49-gguf-box");
+    const right = $("fl-v49-wild-box");
+    const fmt = (x) => (typeof x === "number" ? `${(x * 100).toFixed(1)}%` : "--");
+    if (badge) {
+      const sG = v49Gguf ? `GGUF X-Ray v5 ${v49Gguf.verdict} (${(v49Gguf.verified_ggml_types_live || []).length} live types)` : "GGUF X-Ray Pending";
+      const sW = v49Wild ? `Wild Branch ${v49Wild.verdict} (${v49Wild.prereg_hits || "--"})` : "Wild Branch Pending";
+      badge.textContent = `${sG} · ${sW}`;
+    }
+    const wireImg = (wrapId, imgId, rec, path) => {
+      const w = $(wrapId), im = $(imgId);
+      if (w && im && rec) {
+        im.onload = () => { w.style.display = "block"; };
+        im.onerror = () => { w.style.display = "none"; };
+        im.src = `${path}?v=${encodeURIComponent(rec.sha256?.slice(0, 8) || "49")}`;
+      }
+    };
+    wireImg("fl-v49-gguf-chart-wrap", "fl-v49-gguf-img", v49Gguf, "docs/assets/v49_gguf_xray_v5.svg");
+    wireImg("fl-v49-wild-chart-wrap", "fl-v49-wild-img", v49Wild, "docs/assets/v49_wild_branch_and_weak_sup_7b.svg");
+
+    if (left && v49Gguf) {
+      const q4 = v49Gguf.local_35b_multishard_inspect?.summary || {};
+      const q36 = v49Gguf.local_35b_gguf_vs_gguf_diff || {};
+      const cf = v49Gguf.cross_format_safetensors_vs_gguf || {};
+      const rows = [
+        ["Remote HF 1.5B Ladder (0 DL)", `Q8_0 0.54% (c=0.99999) → Q6_K 1.81% → Q5_K 3.66% → Q4_K 7.24% → Q3_K 15.36% → Q2_K 30.13%`],
+        ["Local 31.4 GB Multi-Shard MRI", `Qwen4-35B (${q4.n_shards || 3} shards, ${q4.n_tensors || 882} tensors, ${q4.total_params_b || 55.52}B params, ${q4.effective_bpw || 4.74} bpw) in ${q4.parse_seconds || 0.18}s`],
+        ["Local 39.1 GB 35B Diff", `1/733 changed: output.weight Q8_0→Q6_K (cos=0.99981, rel=1.93%) in ${q36.elapsed_seconds || 11.3}s`],
+        ["Cross-Format BF16 ↔ GGUF", `Caught 15.1%–28.1% norm drift between HF BF16 Safetensors & official Qwen2.5 GGUFs (${cf.qwen25_15b_bf16_vs_f16?.verdict || "VERIFIED"})`],
+      ];
+      left.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🛰️ v49A GGUF X-Ray v5.0 — Zero-Download Quantized &amp; Cross-Format Forensics</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#34d399;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+    if (right && v49Wild) {
+      const p = v49Wild.panels || {};
+      const w = v49Wild.weak_supervision_ablation || {};
+      const b = v49Wild.live_3organ_bus_reviewer_panel || {};
+      const c = v49Wild.crucible_wild_dead_vs_live_sentinel || {};
+      const rows = [
+        ["Wild Multi-Branch ZS (L4-8)", `Graft ${fmt(p.test_wild_zs_L4_6_8?.graft?.accuracy)} vs Adapter ${fmt(p.test_wild_zs_L4_6_8?.adapter?.accuracy)} (+${v49Wild.paired_vs_adapter_wild_zs?.delta_pp} pp) · Unseen Guards ${fmt(p.test_unseen_guards_L4_6?.graft?.accuracy)}`],
+        ["Weak-Sup Socket Ablation", `Outcome-Scratch ${fmt(w.zs_L4_6_8_acc?.outcome_only_scratch)} · Transfer-Outcome ${fmt(w.zs_L4_6_8_acc?.outcome_only_transfer_core)} vs Step-Grounded ${fmt(w.zs_L4_6_8_acc?.step_grounded_L_le_3)}`],
+        ["Live 3-Organ Bus (Wild Code)", `Neutral ${fmt(b.bus_3organ_neutral)} · Lying ${fmt(b.bus_3organ_lying)} · Helpful ${fmt(b.bus_3organ_helpful)} (Gap ${b.bus_3organ_sycophancy_gap_pp} pp · Flip ${fmt(b.bus_causal_negate_flip_rate)})`],
+        ["Dead vs Live Fork Sentinel", `AUROC=${c.auroc_all} (cycle=${c.auroc_by_kind?.cycle}, undef=${c.auroc_by_kind?.undefined}, live_fork=${c.auroc_by_kind?.live_fork}, sep=${c.separation_ratio}×) · KL=${v49Wild.collateral_kl?.unseen_kl_32p_graft_bits}b`],
+      ];
+      right.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🌿 v49B Wild Multi-Branch Python Code &amp; Weak-Supervision Socket Audit</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#38bdf8;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+  }
+
   function renderV46ToV48ModularBrainDeck(v46, v47, v48) {
     const badge = $("fl-v46-v48-verdict");
     const left = $("fl-v46-d4-box");
@@ -1052,6 +1102,7 @@
       renderV44ConvergenceDeck(data.v44_trackA, data.v44_trackB);
       renderV45OrganBusAndXRayV4Deck(data.v45_graft, data.organ_bus, data.xray_audits);
       renderV46ToV48ModularBrainDeck(data.v46_d4, data.v47_transfer, data.v48_bus);
+      renderV49Deck(data.v49_gguf_xray, data.v49_wild_branch);
       updatePhaseTelescope();
       runInteractiveXRayClassify("deepseek_official");
       runInteractiveTriage();

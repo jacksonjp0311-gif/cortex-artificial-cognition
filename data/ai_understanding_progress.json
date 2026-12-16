@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v43.0.0",
-  "updated_utc": "2026-12-15T23:35:00Z",
+  "current_version": "v49.0.0",
+  "updated_utc": "2026-12-16T17:35:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -174,24 +174,42 @@
       "label": "v43",
       "milestone": "Native 5.50 MiB FP32 Side-Branch (188x smaller, 0 BaseMut, 0+0 Reload Mismatches, TQA 46.9%->78.1% +20/-0, 4-Hop 54.2%->70.8%), 475 GiB MXFP4/FP8/BF16 Lattice Floor Law (0xSero 0.39%->40.6%->65.9% & 1.89 MiB Fix), PoT GSM8K 27.1%->35.4%, Open-Ended Free-Form L19 AUROC=0.9458 + Format-Collapse Discovery & Honest Ceiling/OOD HOLDs",
       "scores": { "geom": 99, "control": 99, "circuits": 98, "dynamics": 96, "reasoning": 95 }
+    },
+    {
+      "version": "v45.0",
+      "label": "v45",
+      "milestone": "X-Ray v4.0 2.8T/1.56TB Kimi-K3.1 MRI (R2=0.99995, 46.9 MiB patch, 0-GPU Static Logit-Lens) + CORTEX-Graft v45K Hybrid Brain on frozen Qwen-7B (100% ZS L=4,6,8 & unseen nouns, 100% Bus Lying Expert 0.00pp gap, 0.0000b KL)",
+      "scores": { "geom": 99, "control": 99, "circuits": 98, "dynamics": 96, "reasoning": 96 }
+    },
+    {
+      "version": "v48.0",
+      "label": "v48",
+      "milestone": "v46 Non-Abelian D4 (100% R*F!=F*R, 97.9% unseen passive), v47 Universal Neural PCIe (43K frozen Qwen core -> 100% ZS on Llama & OLMo-2, 326,822x quieter KL), & v48 Python Code 3-Organ Bus (0%->100% Lying, 1.0000 AUROC Traps)",
+      "scores": { "geom": 99, "control": 99, "circuits": 98, "dynamics": 97, "reasoning": 97 }
+    },
+    {
+      "version": "v49.0",
+      "label": "v49",
+      "milestone": "GGUF X-Ray v5.0 (16 GGML formats, 0-DL HF quant ladder Q8_0 0.54%->Q2_K 30.13%, 31.4GB multi-shard & 39.1GB 35B diffs, BF16<->GGUF drift catch) + Wild Multi-Branch Code (95.8% ZS w/ dead if False: poison, 1.0000 AUROC Dead-vs-Live Fork 197.7x) & Weak-Sup Socket Bottleneck (41.7-51.0% vs 95.8%)",
+      "scores": { "geom": 99, "control": 99, "circuits": 98, "dynamics": 97, "reasoning": 97 }
     }
   ],
   "layers": [
     {
       "id": "geom",
       "name": "1. Representation Geometry",
-      "prev": 98,
+      "prev": 99,
       "pct": 99,
-      "status": "MXFP4/FP8 Lattice Law",
+      "status": "2.8T + 16-Quant GGUF MRI",
       "tone": "success",
       "color": "#2563eb",
       "receipts": [
-        "data/external_audits/0xsero_dsv41_obliterated/cortex_0xsero_48shard_complete_audit.json",
-        "data/external_audits/deepseek_v41_official_1214/cortex_deepseek_v41_official_1017_to_1214_xray.json",
-        "data/external_audits/qwen25_7b_base_to_instruct/cortex_qwen25_7b_base_to_instruct_xray.json"
+        "data/v49_gguf_xray_v5_proof.json",
+        "data/external_audits/obliteratus_kimi_k31_xray_v4_decode.json",
+        "data/external_audits/0xsero_dsv41_obliterated/cortex_0xsero_48shard_complete_audit.json"
       ],
-      "holds": "4 live Frontier Weight X-Rays via cortex xray v2 (5-class classifier, auto-anchors, native MXFP4 E2M1 + UE8M0 decoder): exposed the universal BF16 (0.39% orth, 0.165%W) -> FP8 (40.55% orth, 1.85-2.04%W floor matched across both Blackfrost & 0xSero) -> MXFP4 (65.92% orth, 2.72-4.76%W floor despite 100% locked scales) Precision Quantization Tax Law, verified 0xSero's 3-pass BF16 rank ladder (1->2->3->2) & Shard 43 1-row </think> Lexotomy (1.0500x), and confirmed final-layer readout thin-shell contraction on both DeepSeek-V4.1 (L39 2.31x) and Qwen2.5-7B-Instruct (L27 PR 1,073->753).",
-      "gaps": "400B+ live activation capture co-tracked with weight geometry (current 475 GiB xray is weight-only without 8xB300 live inference) and multimodal video/diffusion world-model geometry."
+      "holds": "X-Ray v4.0 decoded 2.8T/1.56TB Kimi-K3.1 surgery (R2=0.99995, alpha=0.5755, 46.93 MiB patch, 0-GPU Static Logit-Lens safety concepts). X-Ray v5.0 extended zero-download HTTP-Range & local forensics to 16 GGML GGUF formats (Q8_0 0.54% -> Q2_K 30.13%), 31.4GB multi-shard Qwen4-35B (0.18s), 39.1GB Qwen3.6 diff (1/733 output.weight), and cross-format HF BF16<->GGUF norm drift (15-28%).",
+      "gaps": "Live behavioral activation capture co-tracked on 400B-2.8T checkpoints (current X-Ray v4/v5 is static weight-space MRI) and diffusion/video world-model weight geometry."
     },
     {
       "id": "control",
@@ -229,33 +247,33 @@
       "id": "dynamics",
       "name": "4. Training & Architecture Dynamics",
       "prev": 96,
-      "pct": 96,
-      "status": "Causal K-Shift + v_raw 6/6",
+      "pct": 97,
+      "status": "Universal Neural PCIe",
       "tone": "success",
       "color": "#d97706",
       "receipts": [
-        "data/v41_trackA_genesis_spectral_packing.json",
-        "data/v41_trackB_interior_spherical_law.json",
-        "data/v39_trackA_analytical_scaling_laws.json"
+        "data/v47_cross_arch_organ_transfer.json",
+        "data/v49_wild_branch_and_weak_sup_7b.json",
+        "data/v41_trackA_genesis_spectral_packing.json"
       ],
-      "holds": "v41A trained 42 from-scratch Genesis Transformers confirming causal concept-load shift (K96/K32 shift ratio = 1.4038x, Causal K-Shift = True) and depth beating width at matched d*sqrt(L)=67.9 (deep +0.435 vs wide -0.116). v41B extended spherical RMSNorm damping to interior 75%-depth propagating through 3-6 downstream blocks across 6 models / 4 families with zero-eval-leakage unorthogonalized v_raw (Sham=0.0; 5/6 0P PASS r=0.835; 6/6 1P held-out PASS MAE 0.158 vs 0.696, 7B 17.6x lower). Honest disclosures: v39 1.69B is a fitted crossover (6/8 LOFO sign accuracy), and in v42B at large interior radius rho=0.35 Linear beat 2nd-order finite-difference Taylor.",
-      "gaps": "Closed-form training-dynamics PDE predicting exact critical scale across arbitrary optimizers and testing phase transitions directly on 70B-400B training checkpoints."
+      "holds": "v47 proved architecture-independent Universal Neural PCIe: freezing 100% of the 43,031-param geometric core trained on Qwen2.5-7B and mounting it onto SmolLM2-1.7B (Llama) & OLMo-2-1B (QK-Norm) hit 100.0% ZS L=4,6,8 & 100% causal -I2 on both (OLMo-2 KL=5e-6b, 326,822x quieter). v49B isolated the reading-socket optimization wall: even with the frozen 43K core, pure 1-bit outcome loss stalls at 41.7-51.0% vs 95.8% L<=3 grounded.",
+      "gaps": "Unsupervised or weakly-supervised reading-socket induction without L<=3 step grounding, plus closed-form training-dynamics PDE on 70B-400B checkpoints."
     },
     {
       "id": "reasoning",
       "name": "5. Reasoning & Hallucination Control",
-      "prev": 94,
-      "pct": 95,
-      "status": "PoT +8.3pp | L19 0.946",
+      "prev": 95,
+      "pct": 97,
+      "status": "D4 Bus + 1.000 Trap AUROC",
       "tone": "success",
       "color": "#0891b2",
       "receipts": [
-        "data/v43_trackA_fp32_sidebranch_and_verified_math.json",
-        "data/v43_trackB_open_ended_truth_decoder.json",
-        "data/v40_trackC_identical_candidate_control.json"
+        "data/v46_nonabelian_d4_passive_graft_7b.json",
+        "data/v48_program_state_organ_bus_crucible.json",
+        "data/v49_wild_branch_and_weak_sup_7b.json"
       ],
-      "holds": "Track 43A lifted locked GSM8K final_48 from 27.1% (v40 CoT) to 35.4% (+8.33pp, exec_ok=81.2%) via AST-sandboxed Python Program-of-Thought, while 16-trace weight compilation honestly HELD at 33.3% (exec_ok=85.4%, KL=0.0155b, 100% Abstain). Track 43B evaluated 64 unseen zero-option free-form questions x 3 framings (192 gens), proving frozen disjoint L19 truth readout generalizes zero-shot to free-form generation (AUROC=0.9458) and exposing a ~45-55pp forced-A/B sycophancy format collapse (92.2% free-form Adv vs 37.5-46.9% forced A/B), while honestly HOLDING on free-form steering/reranking lift (+0/-0 at 92.2% ceiling).",
-      "gaps": "Large-scale (>200 trace) verifier-gated PoT math distillation, genuinely off-ceiling (35-60% base) open-ended multi-hop truth rescue without supplied choices, and external 35B blind reveal efficacy."
+      "holds": "Zero-parser D4 subset O(2) organs hit 100.0% Z2 (v45K), 100.0% non-abelian R*F!=F*R & 97.9% unseen passive (v46), 100% 3-Organ Bus Lying rescue & 1.0000 AUROC code traps (v48), and 95.8% Wild Multi-Branch Code + 1.0000 AUROC Dead-vs-Live Fork (197.7x sep, v49B). Honest v49B boundaries: unseen arithmetic guards (58.3%) and fixed-shield saturation on noisy long code (77.1% Lying, 22.9pp gap).",
+      "gaps": "Compositional arithmetic/Boolean guard extrapolation, multi-branch loops/integer rings (Z_m, GL(n)), adaptive sycophancy shielding on long messy code, and independent external blind replication."
     }
   ]
 }

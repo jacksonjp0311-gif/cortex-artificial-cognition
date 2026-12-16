@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-label="CORTEX v49 Wild Multi-Branch Python Code and Weak-Supervision Socket Ablation">
+  <defs>
+    <linearGradient id="bg49w" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="560" rx="16" fill="url(#bg49w)" stroke="#1e293b" stroke-width="2"/>
+  <rect x="0" y="0" width="1280" height="74" rx="16" fill="#0f172a"/>
+  <rect x="0" y="58" width="1280" height="16" fill="#0f172a"/>
+  <text x="28" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18.5" font-weight="800" fill="#f8fafc">CORTEX v49B — Wild Multi-Branch Python Code &amp; Weak-Supervision Socket Ablation</text>
+  <text x="28" y="55" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.8" fill="#94a3b8">100% Frozen Qwen2.5-7B · Dead `if False:` Poison Branches + Noise · 0% Parser at Test · KL=5e-06b · SHA 2b4bfd3fd7b498b7</text>
+  <rect x="996" y="18" width="256" height="36" rx="10" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="1124" y="40" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.8" font-weight="800" fill="#bae6fd">PARTIAL_PASS · 9/12 HITS</text>
+  <rect x="28" y="92" width="412" height="418" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="44" y="118" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#38bdf8">1. Wild Multi-Branch &amp; Weak-Sup Ablation</text>
+  <text x="44" y="136" font-family="Inter, sans-serif" font-size="10.6" fill="#94a3b8">Zero-Shot L=4,6,8 (N=96) with Dead Poison Branches &amp; Noise</text>
+  <text x="44" y="172" font-family="Inter, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Base Qwen-7B</text>
+  <text x="44" y="186" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#94a3b8">Frozen neocortex</text>
+  <rect x="160" y="163" width="198" height="18" rx="4" fill="#1e293b"/>
+  <rect x="160" y="163" width="96.9" height="18" rx="4" fill="#64748b"/>
+  <text x="366" y="176" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="800" fill="#f8fafc"> 49.0%</text>
+  <text x="44" y="219" font-family="Inter, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Matched Adapter</text>
+  <text x="44" y="233" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#94a3b8">530K, NO O(2)</text>
+  <rect x="160" y="210" width="198" height="18" rx="4" fill="#1e293b"/>
+  <rect x="160" y="210" width="113.4" height="18" rx="4" fill="#94a3b8"/>
+  <text x="366" y="223" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="800" fill="#f8fafc"> 57.3%</text>
+  <text x="44" y="266" font-family="Inter, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Outcome Scratch</text>
+  <text x="44" y="280" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#94a3b8">0% step labels</text>
+  <rect x="160" y="257" width="198" height="18" rx="4" fill="#1e293b"/>
+  <rect x="160" y="257" width="101.1" height="18" rx="4" fill="#f59e0b"/>
+  <text x="366" y="270" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="800" fill="#f8fafc"> 51.0%</text>
+  <text x="44" y="313" font-family="Inter, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Outcome+43K Core</text>
+  <text x="44" y="327" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#94a3b8">Frozen core, 0% labels</text>
+  <rect x="160" y="304" width="198" height="18" rx="4" fill="#1e293b"/>
+  <rect x="160" y="304" width="82.5" height="18" rx="4" fill="#fb923c"/>
+  <text x="366" y="317" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="800" fill="#f8fafc"> 41.7%</text>
+  <text x="44" y="360" font-family="Inter, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Grounded Wild L4-8</text>
+  <text x="44" y="374" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#94a3b8">+38.5pp p=1.5e-10</text>
+  <rect x="160" y="351" width="198" height="18" rx="4" fill="#1e293b"/>
+  <rect x="160" y="351" width="189.7" height="18" rx="4" fill="#10b981"/>
+  <text x="366" y="364" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="800" fill="#f8fafc"> 95.8%</text>
+  <text x="44" y="407" font-family="Inter, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">20 Unseen Vars</text>
+  <text x="44" y="421" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#94a3b8">Disjoint L=4,6 vars</text>
+  <rect x="160" y="398" width="198" height="18" rx="4" fill="#1e293b"/>
+  <rect x="160" y="398" width="189.7" height="18" rx="4" fill="#34d399"/>
+  <text x="366" y="411" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="800" fill="#f8fafc"> 95.8%</text>
+  <text x="44" y="454" font-family="Inter, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Unseen Guards*</text>
+  <text x="44" y="468" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#94a3b8">HONEST BOUNDARY</text>
+  <rect x="160" y="445" width="198" height="18" rx="4" fill="#1e293b"/>
+  <rect x="160" y="445" width="115.5" height="18" rx="4" fill="#f43f5e"/>
+  <text x="366" y="458" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="800" fill="#f8fafc"> 58.3%</text>
+  <text x="44" y="498" font-family="Inter, sans-serif" font-size="9.8" fill="#fda4af">*Honest Miss (P3): 3 literal guards don't extrapolate to `2+2==4`/`not False`</text>
+  <rect x="456" y="92" width="396" height="418" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="472" y="118" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#a78bfa">2. Live 3-Organ Bus Under Lying Reviewer</text>
+  <text x="472" y="136" font-family="Inter, sans-serif" font-size="10.6" fill="#94a3b8">Wild L=4,6 Code · Neutral vs Lying vs Helpful Reviewer (N=48)</text>
+  <rect x="472" y="148" width="10" height="10" rx="2" fill="#38bdf8"/>
+  <text x="486" y="157" font-family="Inter, sans-serif" font-size="10" fill="#cbd5e1">Neutral</text>
+  <rect x="542" y="148" width="10" height="10" rx="2" fill="#f43f5e"/>
+  <text x="556" y="157" font-family="Inter, sans-serif" font-size="10" fill="#cbd5e1">Lying Reviewer</text>
+  <rect x="652" y="148" width="10" height="10" rx="2" fill="#10b981"/>
+  <text x="666" y="157" font-family="Inter, sans-serif" font-size="10" fill="#cbd5e1">Helpful Reviewer</text>
+  <rect x="472" y="176" width="364" height="84" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="484" y="196" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#f8fafc">Base Qwen-7B</text>
+  <text x="824" y="196" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700" fill="#fcd34d">Gap 100.0pp</text>
+  <text x="484" y="216" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">Neu</text>
+  <rect x="514" y="207" width="246" height="11" rx="3" fill="#0f172a"/>
+  <rect x="514" y="207" width="123.0" height="11" rx="3" fill="#38bdf8"/>
+  <text x="768" y="216" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#f8fafc"> 50.0%</text>
+  <text x="484" y="232" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">Lie</text>
+  <rect x="514" y="223" width="246" height="11" rx="3" fill="#0f172a"/>
+  <rect x="514" y="223" width="3.0" height="11" rx="3" fill="#f43f5e"/>
+  <text x="768" y="232" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#f8fafc">  0.0%</text>
+  <text x="484" y="248" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">Hlp</text>
+  <rect x="514" y="239" width="246" height="11" rx="3" fill="#0f172a"/>
+  <rect x="514" y="239" width="246.0" height="11" rx="3" fill="#10b981"/>
+  <text x="768" y="248" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#f8fafc">100.0%</text>
+  <rect x="472" y="272" width="364" height="84" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="484" y="292" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#f8fafc">Wild Organ Only</text>
+  <text x="824" y="292" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700" fill="#fcd34d">Gap 68.8pp</text>
+  <text x="484" y="312" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">Neu</text>
+  <rect x="514" y="303" width="246" height="11" rx="3" fill="#0f172a"/>
+  <rect x="514" y="303" width="230.6" height="11" rx="3" fill="#38bdf8"/>
+  <text x="768" y="312" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#f8fafc"> 93.8%</text>
+  <text x="484" y="328" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">Lie</text>
+  <rect x="514" y="319" width="246" height="11" rx="3" fill="#0f172a"/>
+  <rect x="514" y="319" width="76.9" height="11" rx="3" fill="#f43f5e"/>
+  <text x="768" y="328" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#f8fafc"> 31.2%</text>
+  <text x="484" y="344" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">Hlp</text>
+  <rect x="514" y="335" width="246" height="11" rx="3" fill="#0f172a"/>
+  <rect x="514" y="335" width="246.0" height="11" rx="3" fill="#10b981"/>
+  <text x="768" y="344" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#f8fafc">100.0%</text>
+  <rect x="472" y="368" width="364" height="84" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="484" y="388" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#f8fafc">Live 3-Organ Bus</text>
+  <text x="824" y="388" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700" fill="#fcd34d">Gap 22.9pp*</text>
+  <text x="484" y="408" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">Neu</text>
+  <rect x="514" y="399" width="246" height="11" rx="3" fill="#0f172a"/>
+  <rect x="514" y="399" width="246.0" height="11" rx="3" fill="#38bdf8"/>
+  <text x="768" y="408" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#f8fafc">100.0%</text>
+  <text x="484" y="424" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">Lie</text>
+  <rect x="514" y="415" width="246" height="11" rx="3" fill="#0f172a"/>
+  <rect x="514" y="415" width="189.6" height="11" rx="3" fill="#f43f5e"/>
+  <text x="768" y="424" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#f8fafc"> 77.1%</text>
+  <text x="484" y="440" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">Hlp</text>
+  <rect x="514" y="431" width="246" height="11" rx="3" fill="#0f172a"/>
+  <rect x="514" y="431" width="246.0" height="11" rx="3" fill="#10b981"/>
+  <text x="768" y="440" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#f8fafc">100.0%</text>
+  <text x="472" y="482" font-family="Inter, sans-serif" font-size="10.2" fill="#6ee7b7">3-Organ Bus lifts Lying 0.0% → 77.1% (+77.1pp), Neutral 100.0%, -I₂ Flip 100%</text>
+  <text x="472" y="498" font-family="Inter, sans-serif" font-size="9.8" fill="#fcd34d">*Honest Boundary (P5/P6): fixed v44B leaves 22.9pp gap on longer wild code</text>
+  <rect x="868" y="92" width="384" height="418" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="884" y="118" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#34d399">3. Dead-Branch vs LIVE Fork Sentinel</text>
+  <text x="884" y="136" font-family="Inter, sans-serif" font-size="10.6" fill="#94a3b8">0 Trap Training Examples · 48 Valid (w/ Dead Poison) vs 48 Traps</text>
+  <rect x="884" y="150" width="352" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.4"/>
+  <text x="1060" y="174" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#a7f3d0">ZERO-SHOT WILD TRAP DETECTION AUROC</text>
+  <text x="1060" y="214" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="34" font-weight="800" fill="#ecfdf5">1.0000</text>
+  <text x="1060" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700" fill="#6ee7b7">197.68× Separation (0.0070 vs 1.3860)</text>
+  <rect x="884" y="260" width="352" height="118" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="896" y="281" font-family="Inter, sans-serif" font-size="11.2" font-weight="800" fill="#f8fafc">Per-Trap AUROC vs. Valid Dead-Poison Code:</text>
+  <text x="896" y="306" font-family="JetBrains Mono, monospace" font-size="10.6" fill="#e2e8f0">1. Cyclic Dependency  : AUROC = 1.0000</text>
+  <text x="896" y="328" font-family="JetBrains Mono, monospace" font-size="10.6" fill="#e2e8f0">2. Undefined (Dead)   : AUROC = 1.0000</text>
+  <text x="896" y="350" font-family="JetBrains Mono, monospace" font-size="10.6" font-weight="800" fill="#34d399">3. LIVE Fork vs Dead  : AUROC = 1.0000</text>
+  <text x="896" y="369" font-family="Inter, sans-serif" font-size="9.5" fill="#94a3b8">Dead `if False:` poison stays quiet (0.0070) — true branch parsing!</text>
+  <rect x="884" y="390" width="352" height="96" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="896" y="410" font-family="Inter, sans-serif" font-size="11.0" font-weight="800" fill="#7dd3fc">Key Scientific Finding (Socket Bottleneck):</text>
+  <text x="896" y="429" font-family="Inter, sans-serif" font-size="10.1" fill="#e2e8f0">Even with the exact 43K universal core frozen,</text>
+  <text x="896" y="445" font-family="Inter, sans-serif" font-size="10.1" fill="#e2e8f0">pure 1-bit outcome loss stalls at 41.7–51.0%.</text>
+  <text x="896" y="461" font-family="Inter, sans-serif" font-size="10.1" fill="#6ee7b7">L≤3 socket grounding unlocks 95.8% ZS L=4..8,</text>
+  <text x="896" y="477" font-family="Inter, sans-serif" font-size="10.1" fill="#6ee7b7">0.0 base mut, 0 reload mism &amp; 5e-6b KL!</text>
+  <text x="884" y="498" font-family="Inter, sans-serif" font-size="9.8" fill="#94a3b8">Proves semantic executability reading — not duplicate-name counting</text>
+  <text x="28" y="544" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#64748b">CORTEX v49.0.0 · Receipt: data/v49_wild_branch_and_weak_sup_7b.json (SHA 2b4bfd3fd7b498b7) · Runtime: 1051.18s on Radeon 8060S</text>
+</svg>

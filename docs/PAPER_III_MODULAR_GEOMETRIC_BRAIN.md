@@ -2,8 +2,8 @@
 
 **Author:** James Paul Jackson (`@unifiedenergy11`) · CORTEX Open Research Laboratory  
 **Date:** December 16, 2026  
-**Status:** Complete Verified Draft (v45 – v48 All Receipts Sealed · 47/48 Pre-Registered Hits · 4/4 `STRONG_PASS`)  
-**License:** MIT (Code & Receipts)
+**Status:** Complete Verified Edition (`v45 – v49` + `X-Ray v4.0/v5.0` All Receipts Sealed · `56 / 60` Pre-Registered Hits = `93.33%` · `4 STRONG_PASS + 1 PARTIAL_PASS`)  
+**Web Edition:** [`docs/modular-geometric-brain.html`](modular-geometric-brain.html) · **License:** MIT (Code & Receipts)
 
 ---
 
@@ -31,6 +31,8 @@ In this paper, we unify **Weights-Only Frontier MRI (`X-Ray v3.0–v4.0`)** and 
 | **v46: Non-Abelian $D_4$ + Passive** | `Qwen2.5-7B-Instruct` (`7.62B`, 100% frozen) | **`96.9%`** 4-way ZS `L=4,6,8` (`L8=100%`, `+71.9 pp` vs Adapter, `p=3.4e-21`), **`100.0%`** `R·F ≠ F·R` commutator pairs (`0%` Base), **`97.9%`** unseen paraphrases+passive, `KL = 0.000035 b` | **`12 / 12`** · **`STRONG_PASS`** | `v46_nonabelian_d4_passive_graft_7b.json` (`6ee6f75d`) · `v46_nonabelian_d4_passive_graft_7b.svg` |
 | **v47: Universal Neural PCIe** | `Qwen2.5-7B` Core → `SmolLM2-1.7B` & `OLMo-2-1B` | **`100.0%`** ZS `L=4,6,8`, **`100.0%`** unseen nouns & **`100%` `-I₂`** on **BOTH** Llama & OLMo-2 (`0.0` core mut, `0.0` LLM mut; OLMo-2 `KL = 5e-6 b` = **`326,822×` quieter** than Adapter!) | **`10 / 10`** · **`STRONG_PASS`** | `v47_cross_arch_organ_transfer.json` (`1920b314`) · `v47_cross_arch_organ_transfer.svg` |
 | **v48: Python Code Bus + Crucible** | `Qwen2.5-7B` + Live 3-Organ Bus (`Graft + v44B + Sentinel`) | **`84.4%`** Code `L=4,6,8` (`+35.4 pp`), **`91.7%`** unseen vars; Live 3-Organ Bus **`100%/100%/100%`** Neutral/Lying/Helpful (`+100 pp → 0.00 pp` gap!); **`1.0000` AUROC** zero-shot on `cycle / undefined / fork` code traps (`122.9×` sep)! | **`12 / 12`** · **`STRONG_PASS`** | `v48_program_state_organ_bus_crucible.json` (`cda3a5e2`) · `v48_program_state_organ_bus_crucible.svg` |
+| **v49A: GGUF X-Ray v5.0** | `16` GGML Formats (`Q8_0→Q2_K`) + Local `35B` + HF Cross-Format | Monotonic `Q8_0 (0.54%) → Q2_K (30.13%)` zero-download ladder; `0.183 s` `31.4 GB` 3-shard `Qwen4-35B` MRI; `11.34 s` `39.1 GB` diff pinpointing `1/733` (`output.weight: Q8_0→Q6_K`); caught `15–28%` HF `BF16↔GGUF` norm drift | **`STRONG_PASS`** | `v49_gguf_xray_v5_proof.json` (`8e964061`) · `v49_gguf_xray_v5.svg` |
+| **v49B: Wild Multi-Branch Code + Weak-Sup** | `Qwen2.5-7B` (100% frozen) + 5-Arm Controlled Ablation | **`95.8%`** Wild ZS `L=4,6,8` (`+38.5 pp` vs Adapter, `p=1.46e-10`) & **`95.8%`** unseen vars despite adversarial dead `if False:` poison + noise; **`1.0000` AUROC** Dead-vs-Live Fork (`197.7×` sep); Outcome-only stalls `41.7–51.0%`; honest Unseen-Guard (`58.3%`) & Bus-Lying (`77.1%`, `22.9 pp` gap) boundaries | **`9 / 12`** · **`PARTIAL_PASS`** | `v49_wild_branch_and_weak_sup_7b.json` (`2b4bfd3f`) · `v49_wild_branch_and_weak_sup_7b.svg` |
 
 ---
 
@@ -51,7 +53,8 @@ Frozen frontier LLMs act as the **neocortex** (language, semantics, perception),
 ---
 
 ## 3. Honest Negative Findings & Scope Boundaries
-- **Blind End-to-End Operator Cold Start (`v45A–v45J`):** Strictly preserved alongside `v45K`. Pure 1-bit final-answer supervision on `404` prompts stalls at `58.3%` (`v45A`), and structural-only grounding without verb/stop reading grounding stalls in the `M = 0` bilinear saddle (`62.5%`) under strict `50/50` balanced parity even when raw `L18` is `100.0%` linearly separable. Grounding the reading socket strictly on `L ≤ 3` unlocks `100.0%` zero-parser generalization to `L = 4, 6, 8`, unseen nouns, unseen paraphrases, and cross-architecture transplants.
+- **Weak-Supervision Socket Bottleneck (`v45A–v45J` & `v49B`):** Strictly preserved alongside `v45K/v49B`. Pure 1-bit final-answer supervision stalls at `51.0%` from scratch and `41.7%` even when the exact `43K` universal $D_4$ core is pre-loaded and frozen (`v49B`, `-44.8 pp` to `-54.2 pp` below `L ≤ 3` step-grounded `95.8%`), isolating the reading socket—not the reasoning core—as the key optimization frontier.
+- **Unseen Compositional Guard & Fixed-Shield Saturation Boundaries (`v49B`):** Training on 3 literal keyword guards (`if True:`, `if 1 == 1:`, `if enabled:`) did not extrapolate zero-shot to unseen arithmetic/negation guards (`if 2 + 2 == 4:`, `if not False:`, `58.3%`), and on longer noisy wild-code prompts the fixed `v44B` shield delivered a `+77.1 pp` rescue over Base (`0.0% → 77.1%`, `100%` Neutral) while leaving a `22.9 pp` residual sycophancy gap.
 - **Active-Only Passive Boundary (`v45K`):** Training strictly on active clauses leaves reversed passive at `47.2%` (`13/14` hits); including active+passive `L ≤ 3` templates in `v46` lifts **held-out unseen** active/passive paraphrases to **`97.92%`**.
-- **Static 2.8T Kimi Audit Boundary:** X-Ray v3.0/v4.0 is a pure static cryptographic and linear-algebraic audit (zero live 2.8T inference or benchmark re-runs).
-- **Next Horizon (Beyond v48):** Scaling the Organ Bus to continuous multi-variable Python ASTs / arithmetic rings ($\mathbb{Z}_m, GL(n)$), live `llama.cpp` / `vLLM` runtime hot-plugging on 35B–100B+ frozen models, and external blind third-party replication across all four `v45–v48` cartridges.
+- **Static 2.8T Kimi & GGUF X-Ray Boundary:** X-Ray v3.0–v5.0 is a pure static cryptographic, dequantization, and linear-algebraic audit (zero live 2.8T inference or benchmark re-runs).
+- **Next Horizon (Beyond v49):** Unsupervised/self-bootstrapped socket alignment, diverse semantic Boolean/AST guards & arithmetic rings ($\mathbb{Z}_m, GL(n)$), adaptive prompt-length sycophancy shielding, and external third-party blind replication.

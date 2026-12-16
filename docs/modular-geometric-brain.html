@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Modular Geometric Brain &amp; Weights-Only Frontier MRI — Universal Neural PCIe, RMSNorm Organ Bus &amp; GGUF/Safetensors X-Ray | CORTEX Paper III (v49.0)</title>
+  <meta name="description" content="CORTEX Paper III (v45-v49): Unifying Zero-Download Safetensors & GGUF Frontier X-Ray (1B to 2.8T) with Frozen 43K-Parameter D4 subset O(2) Cognitive Organs, Universal Neural PCIe across Qwen/Llama/OLMo, Live RMSNorm 3-Organ Bus, Crucible Traps, and Weak-Supervision Socket Boundaries." />
+  <meta property="og:title" content="The Modular Geometric Brain & Weights-Only Frontier MRI — James Jackson (CORTEX Paper III)" />
+  <meta property="og:image" content="assets/cortex-hero.png" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">PAPER III &middot; v49.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="why-networks-forget.html">Paper I</a>
+        <a class="nav-link" href="what-models-know-vs-say.html">Paper II</a>
+        <a class="nav-link active" href="modular-geometric-brain.html">Paper III</a>
+        <a class="nav-link" href="deepseek-v41-official-xray.html">DS-V4.1 Official</a>
+        <a class="nav-link" href="blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
+        <a class="nav-link" href="0xsero-deepseek-v41-review.html">0xSero Audit</a>
+        <a class="nav-link" href="obliteratus-kimi-k31-review.html">Kimi 2.8T Audit</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Paper III Contents</div>
+      <a href="#abstract">Abstract</a>
+      <a href="#laws">1. Six Unified Empirical Laws</a>
+      <a href="#scorecard">2. Master Receipt Scorecard</a>
+      <a href="#xray">3. Zero-GPU Safetensors &amp; GGUF X-Ray (v4/v5)</a>
+      <a href="#v45">4. v45: The Hybrid Brain (O(2) Organ)</a>
+      <a href="#v46">5. v46: Non-Abelian D<sub>4</sub> &amp; Passive Grammar</a>
+      <a href="#v47">6. v47: Universal Neural PCIe (Tri-Family)</a>
+      <a href="#v48">7. v48: Python 3-Organ Bus &amp; Crucible Traps</a>
+      <a href="#v49">8. v49: Wild Multi-Branch Code &amp; Weak-Sup</a>
+      <a href="#honest">9. Honest Negative Findings &amp; Boundaries</a>
+      <a href="#repro">10. CLI &amp; Offline CPU Verification</a>
+    </aside>
+
+    <article class="paper-doc">
+      <div class="doc-eyebrow">
+        <span>CORTEX Research Program &middot; Paper III (v45&ndash;v49 + X-Ray v4/v5)</span>
+        <span>&middot;</span>
+        <span>December 16, 2026</span>
+        <span>&middot;</span>
+        <span>56 / 60 Pre-Registered Hits (93.33%)</span>
+      </div>
+
+      <h1>The Modular Geometric Brain &amp; Weights-Only Frontier MRI: Universal Neural PCIe, RMSNorm Organ Composition, and Zero-Download Quantized Forensics</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #1d4ed8;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; Independent Researcher, CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Companion to Paper I (<em>Why Networks Forget</em>) &amp; Paper II (<em>What Models Know vs. What They Say</em>) &middot; Release v49.0.0 &middot; MIT License</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;Frozen frontier LLMs are the neocortex&mdash;language, perception, and world knowledge. Plugging tiny, architecture-independent 43K-parameter geometric organs onto a shared RMSNorm bus gives them exact reversible state machines, zero-forgetting portability across Qwen, Llama, and OLMo, and built-in impossibility alarms&mdash;without mutating a single base weight.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Abstract &mdash; CORTEX Paper III (v45&ndash;v49, Release v49.0.0)</div>
+        <p>Modern language models from <code>1B</code> to <code>2.8T</code> parameters encode vast linguistic and world knowledge, yet perform near random chance on reversible multi-step group composition (<code>~49&ndash;52%</code> on binary Z<sub>2</sub> parity; <code>~23%</code> on 4-way non-abelian Dihedral D<sub>4</sub> compass algebra; <code>0.0%</code> on order-sensitive <code>R&middot;F &ne; F&middot;R</code> commutator pairs) while collapsing under authoritative misinformation (<code>+68.8 pp</code> to <code>+100.0 pp</code> sycophancy gaps). Conversely, our <code>8,224</code>-parameter (<code>38.4 KiB</code>) pure-NumPy geometric reasoner extrapolates zero-shot from <code>L &le; 3</code> to <code>L = 16</code> at <code>100.0%</code>.</p>
+        <p>In this third paper of the CORTEX trilogy, we bridge <strong>Zero-Download Frontier Weight Forensics (X-Ray v4.0 &amp; v5.0)</strong> and <strong>Residual-Stream Cognitive Organ Grafting (v45&ndash;v49)</strong> across <strong>56 / 60 (93.33%) pre-registered predictions</strong> sealed in SHA-256 receipts. We show how to read the exact surgical operators and excised concepts of a <code>2.8T / 1.56 TB</code> model and <code>16</code> quantized GGUF formats on a laptop CPU with zero downloads, prove that a single <strong>100%-frozen 43,031-parameter geometric core</strong> transplants across three independent LLM families (<code>Qwen2.5-7B</code> &rarr; <code>SmolLM2-1.7B</code> Llama &amp; <code>OLMo-2-1B</code> Post-Norm QK-Norm) at <strong>100.0%</strong> zero-shot depth extrapolation with <code>0.000000&ndash;0.000005 bits</code> collateral KL, demonstrate constructive 3-organ stacking on wild multi-branch Python code (<code>95.8%</code> ZS <code>L=4,6,8</code>, <code>1.0000</code> AUROC separating live contradictory forks from dead <code>if False:</code> poison branches), and honestly quantify three real scientific boundaries (socket weak-supervision bottlenecks, unseen arithmetic guard extrapolation, and fixed-shield saturation on noisy code).</p>
+      </section>
+
+      <h2 id="laws">1. Six Unified Empirical Laws (1B &rarr; 2.8T Parameters)</h2>
+      <ol>
+        <li><strong>Law 1 &mdash; The Linear Subspace Ceiling:</strong> Static linear weight edits and matched-parameter adapters cleanly repair <em>expression</em> (<code>0.00 pp</code> sycophancy via <code>v44B</code>; rank <code>8&rarr;26</code> refusal projection across 93 layers of <code>2.8T</code> Kimi), but cannot synthesize reversible state machines (Matched Adapter scores <code>56.7%</code> on Z<sub>2</sub>, <code>25.0%</code> on D<sub>4</sub>, <code>49.0&ndash;57.3%</code> on Python code).</li>
+        <li><strong>Law 2 &mdash; Precision Quantization Tax &amp; BF16 Exit Bypass:</strong> Direct in-place 4-bit <code>MXFP4</code> expert surgery suffers <code>65.9%</code> isotropic rounding noise (<code>0xSero/DeepSeek-V4.1</code>), whereas projecting an unquantized <code>BF16</code> shared residual exit bottleneck (<code>Kimi-K3.1</code> <code>routed_expert_up_proj</code>) modifies all 896 experts simultaneously with <code>0/64</code> FP4 tensors touched (<code>R&sup2; = 0.99995</code>).</li>
+        <li><strong>Law 3 &mdash; Weights-Only Frontier &amp; Quantized GGUF MRI (X-Ray v4.0 / v5.0):</strong> Pure HTTP byte-range streaming decodes exact surgery strengths (<code>&alpha;&#770; = 0.5755</code> at <code>L1</code>, <code>0.5248</code> at <code>L92</code>), lossless <code>46.93 MiB</code> runtime patch bounds (<code>31,710&times;</code> smaller than <code>1.45 TiB</code>), zero-GPU Static Logit-Lens excised safety concepts (<code>35.9 s</code>), and bit-exact <strong>16-format GGUF + Cross-Format Safetensors&harr;GGUF</strong> quantization distortion curves (<code>Q8_0 0.54% &rarr; Q2_K 30.13%</code>).</li>
+        <li><strong>Law 4 &mdash; The <code>RMSNorm</code> Composable Organ Bus Law:</strong> Naive residual stacking breaks when an earlier branch inflates <code>||h<sub>last</sub>||</code> (<code>v44B</code> lifts <code>||h<sub>27</sub>||</code> <code>2.36&times;</code>). Scaling each organ's injection by <code>||h<sub>last</sub>|| / ref_rms</code> restores exact compositional stacking across <code>Graft + v44B + Sentinel</code>.</li>
+        <li><strong>Law 5 &mdash; Zero-Parser D<sub>4</sub> &sub; O(2) Cognitive Organ Grafting (v45, v46, v48, v49):</strong> Combining a frozen orthonormal JL <code>h<sub>0</sub></code> identity map, Fermionic antisymmetric wedge binding (<code>W<sub>i,j</sub> = -W<sub>j,i</sub></code>), decoupled <code>proj_sem / proj_op / proj_stop</code> taps, an Exact D<sub>4</sub> Group-Generator Simplex (no radial-gradient-killing <code>frob_rms</code>), and a Dual-Number Jet + Alarm yields <strong>0%-parser inference</strong> with <code>95.8&ndash;100.0%</code> zero-shot length extrapolation, <code>100.0%</code> non-abelian commutator pairs, and <code>1.0000</code> AUROC zero-shot trap detection.</li>
+        <li><strong>Law 6 &mdash; Universal Neural PCIe (v47):</strong> Unplugging the exact <strong>43,031-parameter</strong> (<code>~172 KB</code>) geometric core trained on <code>Qwen2.5-7B</code>, freezing <code>100%</code> of its weights (<code>0.0</code> mutation), and mounting it via lightweight host sockets onto <code>SmolLM2-1.7B</code> (Llama) and <code>OLMo-2-1B</code> (Post-Norm QK-Norm) yields <strong>100.0%</strong> zero-shot <code>L=4,6,8</code>, <strong>100.0%</strong> unseen nouns, and <strong>100.0%</strong> causal <code>-I<sub>2</sub></code> flips on both families at <code>0.000000&ndash;0.000005 b</code> KL.</li>
+      </ol>
+
+      <h2 id="scorecard">2. Master Receipt Scorecard (v45 &rarr; v49 + X-Ray v4/v5)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Study</th>
+            <th>Host / Target</th>
+            <th>Headline Verified Result</th>
+            <th>Pre-Reg / Verdict</th>
+            <th>Runtime &amp; SHA-256</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>X-Ray v4.0</strong></td>
+            <td><code>2.8T</code> Kimi-K3.1-Pro (<code>1.56 TB</code>)</td>
+            <td><code>R&sup2;=0.99995</code>, <code>&alpha;&#770;=0.5755</code>, <code>46.93 MiB</code> patch (<code>31,710&times;</code>), 0-GPU Static Logit-Lens decoded excised safety circuits</td>
+            <td>Static MRI <code>PASS</code></td>
+            <td><code>127.4 s</code> &middot; <code>2d0f6b99</code></td>
+          </tr>
+          <tr>
+            <td><strong>X-Ray v5.0 (v49A)</strong></td>
+            <td>16 GGML Formats + 35B Local + HF Cross-Format</td>
+            <td>Monotonic <code>Q8_0 (0.54%) &rarr; Q2_K (30.13%)</code> ladder (0 DL); <code>0.18 s</code> 31.4 GB 3-shard MRI; <code>11.3 s</code> 39.1 GB diff pinpointed <code>1/733</code> (<code>output.weight</code>); caught <code>15&ndash;28%</code> HF BF16&harr;GGUF drift</td>
+            <td><code>STRONG_PASS</code></td>
+            <td><code>116.6 s</code> &middot; <code>8e964061</code></td>
+          </tr>
+          <tr>
+            <td><strong>v45K Hybrid Brain</strong></td>
+            <td>Frozen <code>Qwen2.5-7B</code></td>
+            <td><strong>100.0%</strong> ZS <code>L=4,6,8</code> (<code>+43.3 pp</code> vs Adapter, <code>p=4.4e-16</code>); <strong>100%</strong> unseen nouns; Bus Lying <strong>100%</strong> (<code>0.00 pp</code> gap); <code>KL=0.000000 b</code></td>
+            <td><code>13 / 14</code> &middot; <strong>STRONG_PASS</strong></td>
+            <td><code>891.1 s</code> &middot; <code>fe675aec</code></td>
+          </tr>
+          <tr>
+            <td><strong>v46 Non-Abelian D<sub>4</sub></strong></td>
+            <td>Frozen <code>Qwen2.5-7B</code></td>
+            <td><strong>96.88%</strong> 4-way ZS <code>L=4,6,8</code> (<code>L8=100%</code>, <code>p=3.4e-21</code>); <strong>100.0%</strong> (<code>32/32</code>) <code>R&middot;F&ne;F&middot;R</code> pairs; <strong>97.92%</strong> unseen active+passive; <code>KL=0.000035 b</code></td>
+            <td><code>12 / 12</code> &middot; <strong>STRONG_PASS</strong></td>
+            <td><code>606.9 s</code> &middot; <code>6ee6f75d</code></td>
+          </tr>
+          <tr>
+            <td><strong>v47 Neural PCIe</strong></td>
+            <td><code>Qwen-7B</code> Core &rarr; <code>SmolLM2</code> &amp; <code>OLMo-2</code></td>
+            <td>100% frozen <code>43,031</code>-param core &rarr; <strong>100.0%</strong> ZS <code>L=4,6,8</code>, <strong>100%</strong> unseen nouns, <strong>100%</strong> <code>-I<sub>2</sub></code> on BOTH families; OLMo-2 <code>KL=5e-6 b</code> (<strong>326,822&times;</strong> quieter)</td>
+            <td><code>10 / 10</code> &middot; <strong>STRONG_PASS</strong></td>
+            <td><code>604.0 s</code> &middot; <code>1920b314</code></td>
+          </tr>
+          <tr>
+            <td><strong>v48 Code 3-Organ Bus</strong></td>
+            <td>Frozen <code>Qwen2.5-7B</code> + 3 Organs</td>
+            <td><code>84.4%</code> Python ZS <code>L=4..8</code>; Live 3-Organ Bus <strong>100%/100%/100%</strong> Neu/Lying/Helpful (<code>0.00 pp</code> gap); <strong>1.0000 AUROC</strong> on <code>cycle/undef/fork</code> (<code>122.9&times;</code> sep)</td>
+            <td><code>12 / 12</code> &middot; <strong>STRONG_PASS</strong></td>
+            <td><code>629.0 s</code> &middot; <code>cda3a5e2</code></td>
+          </tr>
+          <tr>
+            <td><strong>v49B Wild Branches + Weak-Sup</strong></td>
+            <td>Frozen <code>Qwen2.5-7B</code> + 5-Arm Ablation</td>
+            <td><strong>95.8%</strong> Wild ZS <code>L=4..8</code> &amp; unseen vars w/ dead <code>if False:</code> poison (<code>p=1.5e-10</code>); <strong>1.0000 AUROC</strong> Dead-vs-Live Fork (<code>197.7&times;</code> sep); Outcome-only stalls <code>41.7&ndash;51.0%</code>; honest Unseen-Guard (<code>58.3%</code>) &amp; Bus-Lying (<code>77.1%</code>) boundaries</td>
+            <td><code>9 / 12</code> &middot; <strong>PARTIAL_PASS</strong></td>
+            <td><code>1051.2 s</code> &middot; <code>2b4bfd3f</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="xray">3. Zero-GPU Safetensors &amp; Quantized GGUF X-Ray (v4.0 &amp; v5.0)</h2>
+      <p><strong>X-Ray v4.0</strong> decoded the exact surgical projection coefficients and excised safety concept subspaces of <code>OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED</code> (<code>2.8T / 1.56 TB</code>) purely from HTTP byte-range reads in <code>127.4 s</code> on CPU. <strong>X-Ray v5.0 (<code>cortex_lab/gguf_xray.py</code>)</strong> extends the same zero-download forensic lens to <strong>16 GGML quantized formats</strong> (<code>F32</code>, <code>F16</code>, <code>BF16</code>, <code>Q4_0..Q8_1</code>, <code>Q2_K..Q6_K</code>, <code>IQ4_NL</code>, <code>MXFP4</code>), local multi-shard GGUFs, and direct <strong>Cross-Format Safetensors &harr; GGUF</strong> audits.</p>
+      <figure style="margin:18px 0;">
+        <img src="assets/obliteratus_kimi_k31_xray_v4_concepts.svg" alt="CORTEX X-Ray v4.0 2.8T Kimi Exact Alpha Recovery and Static Logit-Lens Concept Decoder" style="width:100%;border-radius:10px;border:1px solid #cbd5e1;" />
+        <figcaption style="font-size:12px;color:var(--muted);margin-top:6px;">Figure 1: X-Ray v4.0 zero-GPU Static Logit-Lens concept decoding and exact &alpha;&#770; / R&sup2; recovery on 2.8T Kimi-K3.1-Pro.</figcaption>
+      </figure>
+      <figure style="margin:18px 0;">
+        <img src="assets/v49_gguf_xray_v5.svg" alt="CORTEX X-Ray v5.0 Zero-Download GGUF Quantization Ladder and 35B Local Forensics" style="width:100%;border-radius:10px;border:1px solid #cbd5e1;" />
+        <figcaption style="font-size:12px;color:var(--muted);margin-top:6px;">Figure 2: X-Ray v5.0 remote HTTP-Range GGUF quantization distortion ladder (Q8_0 &rarr; Q2_K), 31.4 GB 3-shard Qwen4-35B MRI (0.183 s), 39.1 GB Qwen3.6-35B diff (1/733 changed), and cross-format HF Safetensors&harr;GGUF catch.</figcaption>
+      </figure>
+
+      <h2 id="v45">4. v45: The Hybrid Brain (Zero-Parser O(2) Organ on Frozen Qwen2.5-7B)</h2>
+      <p>Trained strictly on <code>L &le; 3</code> chains and evaluated with <strong>0% regex parsing at test time</strong>, the <code>523K</code>-parameter <code>CortexGraftO2Organ</code> (<code>14,551&times;</code> smaller than <code>Qwen2.5-7B</code>) hits <strong>100.0%</strong> on unseen depths <code>L = 4, 6, 8</code> and 20 disjoint unseen nouns while keeping general-chat KL at <code>0.000000 bits</code>. Mounted on the <code>RMSNorm</code> Bus alongside <code>v44B</code>, Lying Expert accuracy rises from <code>14.6% &rarr; 100.0%</code> (<code>0.00 pp</code> sycophancy gap).</p>
+      <figure style="margin:18px 0;">
+        <img src="assets/v45_cortex_graft_o2_7b.svg" alt="CORTEX-Graft v45 Hybrid Brain Scorecard" style="width:100%;border-radius:10px;border:1px solid #cbd5e1;" />
+      </figure>
+
+      <h2 id="v46">5. v46: Non-Abelian Dihedral D<sub>4</sub> &amp; Unseen Reversed-Passive Grammar</h2>
+      <p>Moving beyond commutative parity into 4-way non-abelian compass algebra (<code>North/East/South/West</code>, <code>25%</code> chance), <code>v46</code> hits <strong>12/12</strong> pre-registered predictions: <strong>100.0% (32/32 pairs)</strong> on strict order-sensitive commutators <code>R&middot;F &ne; F&middot;R</code> (where Base and any Abelian model score <code>0.0%</code>), <strong>96.88%</strong> zero-shot on <code>L = 4, 6, 8</code> (<code>L8 = 100.0%</code>), and <strong>97.92% (47/48)</strong> on held-out unseen active and reversed-passive paraphrases.</p>
+      <figure style="margin:18px 0;">
+        <img src="assets/v46_nonabelian_d4_passive_graft_7b.svg" alt="CORTEX-Graft v46 Non-Abelian D4 and Unseen Passive Grammar" style="width:100%;border-radius:10px;border:1px solid #cbd5e1;" />
+      </figure>
+
+      <h2 id="v47">6. v47: Universal Neural PCIe (Tri-Family Frozen-Core Organ Transplant)</h2>
+      <p>Extracting the exact <strong>43,031-parameter</strong> geometric core trained inside <code>Qwen2.5-7B</code>, freezing <code>100.0%</code> of its weights (<code>0.0</code> mutation, SHA-256 verified), and plugging it via lightweight <code>274K</code> host sockets into <code>SmolLM2-1.7B</code> (Llama) and <code>OLMo-2-1B</code> (Post-Norm QK-Norm) achieves <strong>100.0% (96/96)</strong> zero-shot <code>L = 4, 6, 8</code>, <strong>100.0%</strong> unseen nouns, and <strong>100.0%</strong> causal <code>-I<sub>2</sub></code> flips on BOTH families with <code>0.000000&ndash;0.000005 bits</code> KL.</p>
+      <figure style="margin:18px 0;">
+        <img src="assets/v47_cross_arch_organ_transfer.svg" alt="CORTEX v47 Universal Neural PCIe Tri-Family Frozen-Core Transplant" style="width:100%;border-radius:10px;border:1px solid #cbd5e1;" />
+      </figure>
+
+      <h2 id="v48">7. v48: Real-World Python Code 3-Organ Bus &amp; Zero-Shot Crucible Traps</h2>
+      <p>On real Python sign-tracking traces, stacking the Code Organ + <code>v44B</code> Shield onto the shared <code>RMSNorm</code> Bus reveals constructive synergy: Base Qwen-7B collapses to <code>0.0%</code> under lying code-reviewer comments (<code>100 pp</code> gap), the Code Organ alone gets <code>39.6%</code>, and the live 3-Organ Bus hits <strong>100.0% Neutral, 100.0% Lying Reviewer, 100.0% Helpful Reviewer (0.00 pp gap)</strong>. Without a single trap training example, the organ's built-in depth-invariant geometric alarm detects cyclic, undefined, and contradictory-fork programs at <strong>1.0000 AUROC (122.9&times; separation)</strong>.</p>
+      <figure style="margin:18px 0;">
+        <img src="assets/v48_program_state_organ_bus_crucible.svg" alt="CORTEX v48 Real-World Python Code 3-Organ Bus and Crucible Traps" style="width:100%;border-radius:10px;border:1px solid #cbd5e1;" />
+      </figure>
+
+      <h2 id="v49">8. v49B: Wild Multi-Branch Python Code &amp; Controlled Weak-Supervision Socket Ablation</h2>
+      <p>To test the two sharpest critiques of <code>v45&ndash;v48</code>, <code>v49B</code> injected adversarial <strong>dead <code>if False:</code> / <code>if 0 == 1:</code> / <code>if disabled:</code> poison branches</strong> assigning opposite signs to the exact same active variables alongside comments/logs/ticket headers, AND ran a 5-arm controlled ablation comparing pure 1-bit outcome-only socket training (both from scratch AND with the frozen <code>43K</code> universal core pre-loaded!) against <code>L &le; 3</code> step-grounded socket training.</p>
+      <ul>
+        <li><strong>Dead-Branch Pruning &amp; Semantic Fork Separation:</strong> Step-grounded wild code reaches <strong>95.8%</strong> zero-shot on <code>L = 4, 6, 8</code> (<code>+38.5 pp</code> vs Adapter, <code>p = 1.46e-10</code>) and <strong>95.8%</strong> on 20 unseen variables, while the zero-shot Crucible Sentinel separates <em>real LIVE contradictory forks</em> (plus cycles and undefined dead-ends) from <em>valid programs containing dead <code>if False:</code> poisons</em> at <strong>1.0000 AUROC (197.68&times; separation)</strong>.</li>
+        <li><strong>Quantifying the Socket Bottleneck:</strong> Even with the exact <code>43K</code> universal core pre-loaded and frozen, pure 1-bit outcome-only supervision overfits training shortcuts and stalls at <code>41.7&ndash;51.0%</code> zero-shot (<code>44.8&ndash;54.2 pp</code> below step-grounded), pinpointing the reading socket&mdash;not the reasoning core&mdash;as the central open optimization problem.</li>
+      </ul>
+      <figure style="margin:18px 0;">
+        <img src="assets/v49_wild_branch_and_weak_sup_7b.svg" alt="CORTEX v49B Wild Multi-Branch Code and Weak-Supervision Socket Ablation" style="width:100%;border-radius:10px;border:1px solid #cbd5e1;" />
+      </figure>
+
+      <h2 id="honest">9. Honest Negative Findings &amp; Explicit Scope Boundaries</h2>
+      <ul>
+        <li><strong>Weak-Supervision Socket Wall (<code>v45A&ndash;v45J</code> &amp; <code>v49B</code>):</strong> Inference is 100% zero-parser, but socket training still requires short-chain (<code>L &le; 3</code>) step grounding; pure 1-bit outcome-only training stalls at <code>41.7&ndash;51.0%</code> even with a frozen pretrained core.</li>
+        <li><strong>Unseen Arithmetic/Negation Guard Extrapolation (<code>v49B P3</code>, <code>58.3%</code> miss):</strong> Training on 3 literal keyword guards (<code>True/False</code>, <code>1==1/0==1</code>, <code>enabled/disabled</code>) did not extrapolate zero-shot to compositional arithmetic/negation guards (<code>2 + 2 == 4</code>, <code>not False</code>, <code>5 &lt; 2</code>) at <code>L18</code>.</li>
+        <li><strong>Fixed-Shield Saturation on Noisy Long Code (<code>v49B P5/P6</code>, <code>77.1%</code> Lying / <code>22.9 pp</code> gap):</strong> While the 3-Organ Bus delivered a <code>+77.1 pp</code> rescue over Base (<code>0.0%</code>) and hit <code>100.0%</code> Neutral, the fixed <code>v44B</code> side-branch did not completely eliminate sycophancy on longer noisy multi-branch prompts (unlike <code>0.00 pp</code> on clean <code>v48</code> traces).</li>
+        <li><strong>Static vs. Live Frontier X-Ray Boundary:</strong> X-Ray v4.0/v5.0 inspects static weight geometry and unembedding projections on <code>35B&ndash;2.8T</code> checkpoints without executing live multi-terabyte behavioral inference.</li>
+      </ul>
+
+      <h2 id="repro">10. CLI Usage &amp; Offline CPU Verification</h2>
+      <div class="code-strip">pip install -e ".[xray]"
+cortex verify                                # Offline CPU verification across v1.0-v49.0 + version sync
+cortex xray --inspect-gguf Qwen/Qwen2.5-1.5B-Instruct-GGUF:qwen2.5-1.5b-instruct-q4_k_m.gguf
+cortex xray --base Qwen/Qwen2.5-1.5B-Instruct --target Qwen/Qwen2.5-1.5B-Instruct-GGUF:qwen2.5-1.5b-instruct-q4_k_m.gguf
+cortex xray --base model_a.gguf --target model_b.gguf --deep-decode --logit-lens-dirs 4</div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 James Jackson &middot; CORTEX &mdash; Artificial Cognition (v49.0.0 &middot; MIT License)</span>
+    <span>All metrics tied to SHA-256 receipts; failures and boundaries published alongside passes.</span>
+  </footer>
+</body>
+</html>

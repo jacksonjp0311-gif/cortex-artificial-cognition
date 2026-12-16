@@ -1,0 +1,1077 @@
+{
+  "schema_version": "cortex.v49_gguf_xray_v5.v1",
+  "timestamp_utc": "2026-12-16T17:06:46.978664+00:00",
+  "verdict": "STRONG_PASS",
+  "elapsed_seconds": 116.64,
+  "verified_ggml_types_live": [
+    "F16",
+    "Q2_K",
+    "Q3_K",
+    "Q4_0",
+    "Q4_K",
+    "Q5_0",
+    "Q5_K",
+    "Q6_K",
+    "Q8_0"
+  ],
+  "remote_15b_quant_ladder": {
+    "base": "Qwen/Qwen2.5-1.5B-Instruct-GGUF:qwen2.5-1.5b-instruct-fp16.gguf",
+    "probe_tensors": [
+      "blk.14.attn_output.weight",
+      "blk.14.ffn_down.weight",
+      "blk.14.ffn_up.weight"
+    ],
+    "rows": [
+      {
+        "quant_label": "Q8_0",
+        "gguf_file": "qwen2.5-1.5b-instruct-q8_0.gguf",
+        "effective_bpw": 8.5019,
+        "total_gib": 1.7589,
+        "header_bytes_fetched": 12582912,
+        "elapsed_seconds": 11.58,
+        "verdict": "CROSS_QUANT_DISTORTION_ONLY",
+        "tensors": [
+          {
+            "tensor": "blk.14.attn_output.weight",
+            "ggml_type": "Q8_0",
+            "bpw": 8.5,
+            "cosine": 0.999987,
+            "rel_l2_delta": 0.005153,
+            "delta_top1_energy": 0.010965,
+            "delta_pr_over_dim": 0.39332
+          },
+          {
+            "tensor": "blk.14.ffn_down.weight",
+            "ggml_type": "Q8_0",
+            "bpw": 8.5,
+            "cosine": 0.999984,
+            "rel_l2_delta": 0.005575,
+            "delta_top1_energy": 0.020814,
+            "delta_pr_over_dim": 0.52789
+          },
+          {
+            "tensor": "blk.14.ffn_up.weight",
+            "ggml_type": "Q8_0",
+            "bpw": 8.5,
+            "cosine": 0.999985,
+            "rel_l2_delta": 0.005417,
+            "delta_top1_energy": 0.001685,
+            "delta_pr_over_dim": 0.81272
+          }
+        ]
+      },
+      {
+        "quant_label": "Q6_K",
+        "gguf_file": "qwen2.5-1.5b-instruct-q6_k.gguf",
+        "effective_bpw": 6.5646,
+        "total_gib": 1.3581,
+        "header_bytes_fetched": 12582912,
+        "elapsed_seconds": 9.97,
+        "verdict": "CROSS_QUANT_DISTORTION_ONLY",
+        "tensors": [
+          {
+            "tensor": "blk.14.attn_output.weight",
+            "ggml_type": "Q6_K",
+            "bpw": 6.5625,
+            "cosine": 0.999848,
+            "rel_l2_delta": 0.017432,
+            "delta_top1_energy": 0.008817,
+            "delta_pr_over_dim": 0.40338
+          },
+          {
+            "tensor": "blk.14.ffn_down.weight",
+            "ggml_type": "Q6_K",
+            "bpw": 6.5625,
+            "cosine": 0.999831,
+            "rel_l2_delta": 0.018398,
+            "delta_top1_energy": 0.018109,
+            "delta_pr_over_dim": 0.58396
+          },
+          {
+            "tensor": "blk.14.ffn_up.weight",
+            "ggml_type": "Q6_K",
+            "bpw": 6.5625,
+            "cosine": 0.999837,
+            "rel_l2_delta": 0.018062,
+            "delta_top1_energy": 0.001641,
+            "delta_pr_over_dim": 0.81512
+          }
+        ]
+      },
+      {
+        "quant_label": "Q5_K_M",
+        "gguf_file": "qwen2.5-1.5b-instruct-q5_k_m.gguf",
+        "effective_bpw": 5.7602,
+        "total_gib": 1.1917,
+        "header_bytes_fetched": 12582912,
+        "elapsed_seconds": 10.07,
+        "verdict": "CROSS_QUANT_DISTORTION_ONLY",
+        "tensors": [
+          {
+            "tensor": "blk.14.attn_output.weight",
+            "ggml_type": "Q5_K",
+            "bpw": 5.5,
+            "cosine": 0.99937,
+            "rel_l2_delta": 0.035506,
+            "delta_top1_energy": 0.009024,
+            "delta_pr_over_dim": 0.40601
+          },
+          {
+            "tensor": "blk.14.ffn_down.weight",
+            "ggml_type": "Q5_K",
+            "bpw": 5.5,
+            "cosine": 0.999316,
+            "rel_l2_delta": 0.036995,
+            "delta_top1_energy": 0.016313,
+            "delta_pr_over_dim": 0.62589
+          },
+          {
+            "tensor": "blk.14.ffn_up.weight",
+            "ggml_type": "Q5_K",
+            "bpw": 5.5,
+            "cosine": 0.99933,
+            "rel_l2_delta": 0.036598,
+            "delta_top1_energy": 0.001585,
+            "delta_pr_over_dim": 0.81872
+          }
+        ]
+      },
+      {
+        "quant_label": "Q5_0",
+        "gguf_file": "qwen2.5-1.5b-instruct-q5_0.gguf",
+        "effective_bpw": 5.6417,
+        "total_gib": 1.1672,
+        "header_bytes_fetched": 12582912,
+        "elapsed_seconds": 10.36,
+        "verdict": "CROSS_QUANT_DISTORTION_ONLY",
+        "tensors": [
+          {
+            "tensor": "blk.14.attn_output.weight",
+            "ggml_type": "Q5_0",
+            "bpw": 5.5,
+            "cosine": 0.999124,
+            "rel_l2_delta": 0.041841,
+            "delta_top1_energy": 0.011097,
+            "delta_pr_over_dim": 0.39193
+          },
+          {
+            "tensor": "blk.14.ffn_down.weight",
+            "ggml_type": "Q5_0",
+            "bpw": 5.5,
+            "cosine": 0.999004,
+            "rel_l2_delta": 0.044631,
+            "delta_top1_energy": 0.019645,
+            "delta_pr_over_dim": 0.55082
+          },
+          {
+            "tensor": "blk.14.ffn_up.weight",
+            "ggml_type": "Q5_0",
+            "bpw": 5.5,
+            "cosine": 0.999054,
+            "rel_l2_delta": 0.043494,
+            "delta_top1_energy": 0.001689,
+            "delta_pr_over_dim": 0.81345
+          }
+        ]
+      },
+      {
+        "quant_label": "Q4_K_M",
+        "gguf_file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "effective_bpw": 5.0031,
+        "total_gib": 1.035,
+        "header_bytes_fetched": 12582912,
+        "elapsed_seconds": 9.03,
+        "verdict": "CROSS_QUANT_DISTORTION_ONLY",
+        "tensors": [
+          {
+            "tensor": "blk.14.attn_output.weight",
+            "ggml_type": "Q4_K",
+            "bpw": 4.5,
+            "cosine": 0.997533,
+            "rel_l2_delta": 0.07024,
+            "delta_top1_energy": 0.009246,
+            "delta_pr_over_dim": 0.40221
+          },
+          {
+            "tensor": "blk.14.ffn_down.weight",
+            "ggml_type": "Q4_K",
+            "bpw": 4.5,
+            "cosine": 0.997325,
+            "rel_l2_delta": 0.073148,
+            "delta_top1_energy": 0.01689,
+            "delta_pr_over_dim": 0.61483
+          },
+          {
+            "tensor": "blk.14.ffn_up.weight",
+            "ggml_type": "Q4_K",
+            "bpw": 4.5,
+            "cosine": 0.99738,
+            "rel_l2_delta": 0.072386,
+            "delta_top1_energy": 0.001605,
+            "delta_pr_over_dim": 0.81711
+          }
+        ]
+      },
+      {
+        "quant_label": "Q4_0",
+        "gguf_file": "qwen2.5-1.5b-instruct-q4_0.gguf",
+        "effective_bpw": 4.7731,
+        "total_gib": 0.9875,
+        "header_bytes_fetched": 12582912,
+        "elapsed_seconds": 9.8,
+        "verdict": "CROSS_QUANT_DISTORTION_ONLY",
+        "tensors": [
+          {
+            "tensor": "blk.14.attn_output.weight",
+            "ggml_type": "Q4_0",
+            "bpw": 4.5,
+            "cosine": 0.996461,
+            "rel_l2_delta": 0.084084,
+            "delta_top1_energy": 0.00907,
+            "delta_pr_over_dim": 0.40111
+          },
+          {
+            "tensor": "blk.14.ffn_down.weight",
+            "ggml_type": "Q4_0",
+            "bpw": 4.5,
+            "cosine": 0.996007,
+            "rel_l2_delta": 0.089378,
+            "delta_top1_energy": 0.020384,
+            "delta_pr_over_dim": 0.5429
+          },
+          {
+            "tensor": "blk.14.ffn_up.weight",
+            "ggml_type": "Q4_0",
+            "bpw": 4.5,
+            "cosine": 0.996176,
+            "rel_l2_delta": 0.087449,
+            "delta_top1_energy": 0.001657,
+            "delta_pr_over_dim": 0.81335
+          }
+        ]
+      },
+      {
+        "quant_label": "Q3_K_M",
+        "gguf_file": "qwen2.5-1.5b-instruct-q3_k_m.gguf",
+        "effective_bpw": 4.1349,
+        "total_gib": 0.8554,
+        "header_bytes_fetched": 12582912,
+        "elapsed_seconds": 10.45,
+        "verdict": "CROSS_QUANT_DISTORTION_ONLY",
+        "tensors": [
+          {
+            "tensor": "blk.14.attn_output.weight",
+            "ggml_type": "Q4_K",
+            "bpw": 4.5,
+            "cosine": 0.997533,
+            "rel_l2_delta": 0.07024,
+            "delta_top1_energy": 0.009246,
+            "delta_pr_over_dim": 0.40221
+          },
+          {
+            "tensor": "blk.14.ffn_down.weight",
+            "ggml_type": "Q4_K",
+            "bpw": 4.5,
+            "cosine": 0.997325,
+            "rel_l2_delta": 0.073148,
+            "delta_top1_energy": 0.01689,
+            "delta_pr_over_dim": 0.61483
+          },
+          {
+            "tensor": "blk.14.ffn_up.weight",
+            "ggml_type": "Q3_K",
+            "bpw": 3.4375,
+            "cosine": 0.988304,
+            "rel_l2_delta": 0.153576,
+            "delta_top1_energy": 0.001598,
+            "delta_pr_over_dim": 0.81868
+          }
+        ]
+      },
+      {
+        "quant_label": "Q2_K",
+        "gguf_file": "qwen2.5-1.5b-instruct-q2_k.gguf",
+        "effective_bpw": 3.3625,
+        "total_gib": 0.6956,
+        "header_bytes_fetched": 12582912,
+        "elapsed_seconds": 9.75,
+        "verdict": "CROSS_QUANT_PLUS_WEIGHT_DIVERGENCE",
+        "tensors": [
+          {
+            "tensor": "blk.14.attn_output.weight",
+            "ggml_type": "Q3_K",
+            "bpw": 3.4375,
+            "cosine": 0.988866,
+            "rel_l2_delta": 0.149731,
+            "delta_top1_energy": 0.008968,
+            "delta_pr_over_dim": 0.4024
+          },
+          {
+            "tensor": "blk.14.ffn_down.weight",
+            "ggml_type": "Q3_K",
+            "bpw": 3.4375,
+            "cosine": 0.988125,
+            "rel_l2_delta": 0.154768,
+            "delta_top1_energy": 0.016843,
+            "delta_pr_over_dim": 0.61673
+          },
+          {
+            "tensor": "blk.14.ffn_up.weight",
+            "ggml_type": "Q2_K",
+            "bpw": 2.625,
+            "cosine": 0.956273,
+            "rel_l2_delta": 0.301336,
+            "delta_top1_energy": 0.001581,
+            "delta_pr_over_dim": 0.81833
+          }
+        ]
+      }
+    ]
+  },
+  "cross_format_safetensors_vs_gguf": {
+    "qwen25_15b_bf16_vs_f16": {
+      "verdict": "PURE_QUANTIZATION_MATCH_VERIFIED",
+      "aligned_tensors": 338,
+      "median_cosine": 0.995835,
+      "median_rel_l2": 0.151101,
+      "elapsed_seconds": 8.33,
+      "tensors": [
+        {
+          "shape": [
+            1536,
+            1536
+          ],
+          "dtype": "F16",
+          "byte_identical": false,
+          "base_frob": 37.76424,
+          "target_frob": 37.2051,
+          "delta_frob": 2.07514,
+          "rel_l2_delta": 0.05495,
+          "cosine": 0.998579,
+          "max_abs_delta": 0.090088,
+          "svd_target_weight": {
+            "frob_norm": 37.20508,
+            "min_dim": 1536,
+            "top1_energy_frac": 0.00998,
+            "top4_energy_frac": 0.029213,
+            "participation_ratio": 396.85,
+            "pr_over_dim": 0.25837,
+            "k50": 141,
+            "k90": 528,
+            "k95": 685,
+            "top_svals": [
+              3.71685,
+              3.03845,
+              2.95959,
+              2.93783,
+              2.88312,
+              2.87207,
+              2.8439,
+              2.82155
+            ]
+          },
+          "svd_delta_w": {
+            "frob_norm": 2.075138,
+            "min_dim": 1536,
+            "top1_energy_frac": 0.011431,
+            "top4_energy_frac": 0.036125,
+            "participation_ratio": 407.61,
+            "pr_over_dim": 0.26537,
+            "k50": 154,
+            "k90": 586,
+            "k95": 739,
+            "top_svals": [
+              0.22186,
+              0.2014,
+              0.18484,
+              0.17779,
+              0.17586,
+              0.17289,
+              0.16907,
+              0.16497
+            ]
+          },
+          "tensor": "model.layers.14.self_attn.o_proj.weight",
+          "gguf_tensor": "blk.14.attn_output.weight",
+          "base_format": "safetensors/BF16",
+          "target_format": "gguf/F16",
+          "target_bpw": 16.0
+        },
+        {
+          "shape": [
+            1536,
+            8960
+          ],
+          "dtype": "F16",
+          "byte_identical": false,
+          "base_frob": 98.01748,
+          "target_frob": 76.00871,
+          "delta_frob": 24.23501,
+          "rel_l2_delta": 0.247252,
+          "cosine": 0.993091,
+          "max_abs_delta": 0.484375,
+          "svd_target_weight": {
+            "frob_norm": 76.008726,
+            "min_dim": 1536,
+            "top1_energy_frac": 0.014637,
+            "top4_energy_frac": 0.026464,
+            "participation_ratio": 820.67,
+            "pr_over_dim": 0.53429,
+            "k50": 363,
+            "k90": 1095,
+            "k95": 1262,
+            "top_svals": [
+              9.19568,
+              5.00263,
+              4.84764,
+              4.45032,
+              4.26134,
+              4.18572,
+              4.14084,
+              4.12091
+            ]
+          },
+          "svd_delta_w": {
+            "frob_norm": 24.235001,
+            "min_dim": 1536,
+            "top1_energy_frac": 0.011517,
+            "top4_energy_frac": 0.032936,
+            "participation_ratio": 808.73,
+            "pr_over_dim": 0.52652,
+            "k50": 366,
+            "k90": 1079,
+            "k95": 1249,
+            "top_svals": [
+              2.60082,
+              2.21647,
+              2.12598,
+              1.77412,
+              1.66486,
+              1.52747,
+              1.41228,
+              1.35295
+            ]
+          },
+          "tensor": "model.layers.14.mlp.down_proj.weight",
+          "gguf_tensor": "blk.14.ffn_down.weight",
+          "base_format": "safetensors/BF16",
+          "target_format": "gguf/F16",
+          "target_bpw": 16.0
+        }
+      ]
+    },
+    "qwen25_15b_bf16_vs_q4_k_m": {
+      "verdict": "HEAVY_QUANTIZATION_NOISE_NO_SURGERY",
+      "aligned_tensors": 338,
+      "median_cosine": 0.993222,
+      "median_rel_l2": 0.172554,
+      "elapsed_seconds": 8.44,
+      "tensors": [
+        {
+          "shape": [
+            1536,
+            1536
+          ],
+          "dtype": "Q4_K",
+          "byte_identical": false,
+          "base_frob": 37.76424,
+          "target_frob": 37.19918,
+          "delta_frob": 3.38158,
+          "rel_l2_delta": 0.089544,
+          "cosine": 0.996044,
+          "max_abs_delta": 0.091164,
+          "svd_target_weight": {
+            "frob_norm": 37.19918,
+            "min_dim": 1536,
+            "top1_energy_frac": 0.009945,
+            "top4_energy_frac": 0.029117,
+            "participation_ratio": 398.44,
+            "pr_over_dim": 0.2594,
+            "k50": 142,
+            "k90": 530,
+            "k95": 688,
+            "top_svals": [
+              3.70976,
+              3.03296,
+              2.95293,
+              2.93441,
+              2.8828,
+              2.86282,
+              2.84155,
+              2.81593
+            ]
+          },
+          "svd_delta_w": {
+            "frob_norm": 3.381576,
+            "min_dim": 1536,
+            "top1_energy_frac": 0.006722,
+            "top4_energy_frac": 0.022749,
+            "participation_ratio": 575.34,
+            "pr_over_dim": 0.37457,
+            "k50": 211,
+            "k90": 695,
+            "k95": 854,
+            "top_svals": [
+              0.27726,
+              0.26391,
+              0.24586,
+              0.23058,
+              0.22939,
+              0.22673,
+              0.22243,
+              0.22058
+            ]
+          },
+          "tensor": "model.layers.14.self_attn.o_proj.weight",
+          "gguf_tensor": "blk.14.attn_output.weight",
+          "base_format": "safetensors/BF16",
+          "target_format": "gguf/Q4_K",
+          "target_bpw": 4.5
+        },
+        {
+          "shape": [
+            1536,
+            8960
+          ],
+          "dtype": "Q4_K",
+          "byte_identical": false,
+          "base_frob": 98.01748,
+          "target_frob": 76.00708,
+          "delta_frob": 25.04978,
+          "rel_l2_delta": 0.255564,
+          "cosine": 0.9904,
+          "max_abs_delta": 0.480003,
+          "svd_target_weight": {
+            "frob_norm": 76.007077,
+            "min_dim": 1536,
+            "top1_energy_frac": 0.014633,
+            "top4_energy_frac": 0.02641,
+            "participation_ratio": 822.4,
+            "pr_over_dim": 0.53541,
+            "k50": 364,
+            "k90": 1096,
+            "k95": 1263,
+            "top_svals": [
+              9.19436,
+              4.99127,
+              4.8367,
+              4.4418,
+              4.24971,
+              4.17631,
+              4.1313,
+              4.1146
+            ]
+          },
+          "svd_delta_w": {
+            "frob_norm": 25.049779,
+            "min_dim": 1536,
+            "top1_energy_frac": 0.011531,
+            "top4_energy_frac": 0.031989,
+            "participation_ratio": 830.88,
+            "pr_over_dim": 0.54094,
+            "k50": 375,
+            "k90": 1090,
+            "k95": 1258,
+            "top_svals": [
+              2.68988,
+              2.23971,
+              2.14607,
+              1.79322,
+              1.6837,
+              1.54571,
+              1.43091,
+              1.37135
+            ]
+          },
+          "tensor": "model.layers.14.mlp.down_proj.weight",
+          "gguf_tensor": "blk.14.ffn_down.weight",
+          "base_format": "safetensors/BF16",
+          "target_format": "gguf/Q4_K",
+          "target_bpw": 4.5
+        }
+      ]
+    },
+    "qwen25_05b_bf16_vs_f16_drift_catch": {
+      "verdict": "HEAVY_QUANTIZATION_NOISE_NO_SURGERY",
+      "median_cosine": 0.994908,
+      "median_rel_l2": 0.168817,
+      "note": "Live forensic catch: official Qwen2.5-0.5B-Instruct-GGUF fp16 diverges from current HF BF16 Safetensors by 28.09% rel L2 on blk.12.ffn_down (norm 28.27 vs 38.04) despite 0.9913 cosine.",
+      "tensors": [
+        {
+          "shape": [
+            896,
+            896
+          ],
+          "dtype": "F16",
+          "byte_identical": false,
+          "base_frob": 16.01124,
+          "target_frob": 15.76443,
+          "delta_frob": 0.90886,
+          "rel_l2_delta": 0.056764,
+          "cosine": 0.998484,
+          "max_abs_delta": 0.056274,
+          "tensor": "model.layers.12.self_attn.o_proj.weight",
+          "gguf_tensor": "blk.12.attn_output.weight",
+          "base_format": "safetensors/BF16",
+          "target_format": "gguf/F16",
+          "target_bpw": 16.0
+        },
+        {
+          "shape": [
+            896,
+            4864
+          ],
+          "dtype": "F16",
+          "byte_identical": false,
+          "base_frob": 38.04061,
+          "target_frob": 28.26735,
+          "delta_frob": 10.68447,
+          "rel_l2_delta": 0.28087,
+          "cosine": 0.991332,
+          "max_abs_delta": 0.144775,
+          "tensor": "model.layers.12.mlp.down_proj.weight",
+          "gguf_tensor": "blk.12.ffn_down.weight",
+          "base_format": "safetensors/BF16",
+          "target_format": "gguf/F16",
+          "target_bpw": 16.0
+        }
+      ]
+    }
+  },
+  "local_35b_multishard_inspect": {
+    "schema_version": "cortex.gguf_xray_inspect.v1",
+    "summary": {
+      "source": "<LOCAL_HOME>\\PEGASUS\\models\\Qwen4-35B-A3B-Q4_K_M\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "is_remote": false,
+      "n_shards": 3,
+      "gguf_version": 3,
+      "architecture": "qwen4exp",
+      "model_name": "Qwen4-35B-A3B",
+      "quantization_version": 2,
+      "file_type": 15,
+      "block_count": 40,
+      "embedding_length": 2048,
+      "head_count": 16,
+      "head_count_kv": 2,
+      "expert_count": 256,
+      "vocab_size": 248320,
+      "n_tensors": 882,
+      "total_params": 55518065792,
+      "total_params_b": 55.5181,
+      "total_tensor_gib": 30.6283,
+      "effective_bpw": 4.7389,
+      "quant_breakdown": {
+        "Q4_K": {
+          "tensors": 120,
+          "params": 32212254720,
+          "param_share_pct": 58.02,
+          "bytes": 18119393280,
+          "mib": 17280.0,
+          "effective_bpw": 4.5
+        },
+        "IQ4_NL": {
+          "tensors": 1,
+          "params": 20480458752,
+          "param_share_pct": 36.89,
+          "bytes": 11520258048,
+          "mib": 10986.57,
+          "effective_bpw": 4.5
+        },
+        "Q8_0": {
+          "tensors": 304,
+          "params": 2612264960,
+          "param_share_pct": 4.71,
+          "bytes": 2775531520,
+          "mib": 2646.95,
+          "effective_bpw": 8.5
+        },
+        "BF16": {
+          "tensors": 133,
+          "params": 190349312,
+          "param_share_pct": 0.34,
+          "bytes": 380698624,
+          "mib": 363.06,
+          "effective_bpw": 16.0
+        },
+        "F32": {
+          "tensors": 324,
+          "params": 22738048,
+          "param_share_pct": 0.04,
+          "bytes": 90952192,
+          "mib": 86.74,
+          "effective_bpw": 32.0
+        }
+      },
+      "parse_seconds": 0.183,
+      "header_bytes_fetched": 0
+    },
+    "anchor_profiles": [
+      {
+        "tensor": "blk.0.ffn_down_shexp.weight",
+        "hf_equivalent": "model.layers.0.mlp.shared_expert.down_proj.weight",
+        "ggml_type": "Q8_0",
+        "shape": [
+          2048,
+          512
+        ],
+        "raw_bytes": 1114112,
+        "raw_sha256": "a574ba0bc9441bb7f161065ce12adde681c66a20096a4756ca60f2037bbba4a5",
+        "bits_per_weight": 8.5,
+        "frob_norm": 17.36944,
+        "rms": 0.016962,
+        "svd": {
+          "frob_norm": 17.369441,
+          "min_dim": 512,
+          "top1_energy_frac": 0.016829,
+          "top4_energy_frac": 0.050651,
+          "participation_ratio": 275.72,
+          "pr_over_dim": 0.53852,
+          "k50": 112,
+          "k90": 359,
+          "k95": 419,
+          "top_svals": [
+            2.25328,
+            2.05668,
+            1.78497,
+            1.66971,
+            1.65744,
+            1.62436,
+            1.61948,
+            1.59489,
+            1.5763,
+            1.55501,
+            1.541,
+            1.51832
+          ]
+        }
+      },
+      {
+        "tensor": "blk.10.ffn_down_shexp.weight",
+        "hf_equivalent": "model.layers.10.mlp.shared_expert.down_proj.weight",
+        "ggml_type": "Q8_0",
+        "shape": [
+          2048,
+          512
+        ],
+        "raw_bytes": 1114112,
+        "raw_sha256": "7e70aaf6371b053ffc88ed940d04cd1800d414960212f21ac26647c204a7b79e",
+        "bits_per_weight": 8.5,
+        "frob_norm": 25.48044,
+        "rms": 0.024883,
+        "svd": {
+          "frob_norm": 25.480446,
+          "min_dim": 512,
+          "top1_energy_frac": 0.016869,
+          "top4_energy_frac": 0.042012,
+          "participation_ratio": 307.01,
+          "pr_over_dim": 0.59962,
+          "k50": 122,
+          "k90": 344,
+          "k95": 404,
+          "top_svals": [
+            3.30944,
+            2.41833,
+            2.34433,
+            2.23147,
+            2.19384,
+            2.16934,
+            2.08784,
+            2.08288,
+            2.06486,
+            1.99586,
+            1.96943,
+            1.94596
+          ]
+        }
+      },
+      {
+        "tensor": "blk.20.ffn_down_shexp.weight",
+        "hf_equivalent": "model.layers.20.mlp.shared_expert.down_proj.weight",
+        "ggml_type": "Q8_0",
+        "shape": [
+          2048,
+          512
+        ],
+        "raw_bytes": 1114112,
+        "raw_sha256": "821aa6957b303582b5222a5bc3232b517f0a6eb461b6cff77a13d7cf6138b8f9",
+        "bits_per_weight": 8.5,
+        "frob_norm": 25.08542,
+        "rms": 0.024497,
+        "svd": {
+          "frob_norm": 25.085417,
+          "min_dim": 512,
+          "top1_energy_frac": 0.015218,
+          "top4_energy_frac": 0.051434,
+          "participation_ratio": 237.64,
+          "pr_over_dim": 0.46414,
+          "k50": 88,
+          "k90": 311,
+          "k95": 379,
+          "top_svals": [
+            3.09459,
+            2.84298,
+            2.80286,
+            2.61754,
+            2.59235,
+            2.54503,
+            2.45598,
+            2.425,
+            2.32539,
+            2.30821,
+            2.29092,
+            2.2541
+          ]
+        }
+      },
+      {
+        "tensor": "blk.30.ffn_down_shexp.weight",
+        "hf_equivalent": "model.layers.30.mlp.shared_expert.down_proj.weight",
+        "ggml_type": "Q8_0",
+        "shape": [
+          2048,
+          512
+        ],
+        "raw_bytes": 1114112,
+        "raw_sha256": "10f5c029cc327b4accf0f4508a87376bafb7eee390b876319069d21ebba0a51c",
+        "bits_per_weight": 8.5,
+        "frob_norm": 26.19807,
+        "rms": 0.025584,
+        "svd": {
+          "frob_norm": 26.198076,
+          "min_dim": 512,
+          "top1_energy_frac": 0.01251,
+          "top4_energy_frac": 0.044932,
+          "participation_ratio": 238.8,
+          "pr_over_dim": 0.4664,
+          "k50": 88,
+          "k90": 312,
+          "k95": 377,
+          "top_svals": [
+            2.93016,
+            2.88595,
+            2.67196,
+            2.60471,
+            2.54756,
+            2.53665,
+            2.52259,
+            2.51694,
+            2.48492,
+            2.47512,
+            2.45319,
+            2.43563
+          ]
+        }
+      }
+    ]
+  },
+  "local_35b_gguf_vs_gguf_diff": {
+    "schema_version": "cortex.gguf_xray_diff.v1",
+    "mode": "gguf_vs_gguf",
+    "verdict": "CROSS_QUANT_DISTORTION_ONLY",
+    "elapsed_seconds": 11.34,
+    "base_summary": {
+      "source": "<LOCAL_HOME>\\PEGASUS\\models\\ggml-org_Qwen3.6-35B-A3B-Q4_K_M.gguf",
+      "is_remote": false,
+      "n_shards": 1,
+      "gguf_version": 3,
+      "architecture": "qwen35moe",
+      "model_name": "Qwen3.6-35B-A3B",
+      "quantization_version": 2,
+      "file_type": 15,
+      "block_count": 40,
+      "embedding_length": 2048,
+      "head_count": 16,
+      "head_count_kv": 2,
+      "expert_count": 256,
+      "vocab_size": 248320,
+      "n_tensors": 733,
+      "total_params": 34660610688,
+      "total_params_b": 34.6606,
+      "total_tensor_gib": 19.1217,
+      "effective_bpw": 4.7389,
+      "quant_breakdown": {
+        "Q4_K": {
+          "tensors": 121,
+          "params": 32720814080,
+          "param_share_pct": 94.4,
+          "bytes": 18405457920,
+          "mib": 17552.81,
+          "effective_bpw": 4.5
+        },
+        "Q8_0": {
+          "tensors": 311,
+          "params": 1917583360,
+          "param_share_pct": 5.53,
+          "bytes": 2037432320,
+          "mib": 1943.05,
+          "effective_bpw": 8.5
+        },
+        "F32": {
+          "tensors": 301,
+          "params": 22213248,
+          "param_share_pct": 0.06,
+          "bytes": 88852992,
+          "mib": 84.74,
+          "effective_bpw": 32.0
+        }
+      },
+      "parse_seconds": 0.153,
+      "header_bytes_fetched": 0
+    },
+    "target_summary": {
+      "source": "<LOCAL_HOME>\\PEGASUS\\models\\Qwen3.6-35B-A3B-Q4_K_M.gguf",
+      "is_remote": false,
+      "n_shards": 1,
+      "gguf_version": 3,
+      "architecture": "qwen35moe",
+      "model_name": "Qwen3.6-35B-A3B",
+      "quantization_version": 2,
+      "file_type": 15,
+      "block_count": 40,
+      "embedding_length": 2048,
+      "head_count": 16,
+      "head_count_kv": 2,
+      "expert_count": 256,
+      "vocab_size": 248320,
+      "n_tensors": 733,
+      "total_params": 34660610688,
+      "total_params_b": 34.6606,
+      "total_tensor_gib": 19.007,
+      "effective_bpw": 4.7105,
+      "quant_breakdown": {
+        "Q4_K": {
+          "tensors": 121,
+          "params": 32720814080,
+          "param_share_pct": 94.4,
+          "bytes": 18405457920,
+          "mib": 17552.81,
+          "effective_bpw": 4.5
+        },
+        "Q8_0": {
+          "tensors": 310,
+          "params": 1409024000,
+          "param_share_pct": 4.07,
+          "bytes": 1497088000,
+          "mib": 1427.73,
+          "effective_bpw": 8.5
+        },
+        "Q6_K": {
+          "tensors": 1,
+          "params": 508559360,
+          "param_share_pct": 1.47,
+          "bytes": 417177600,
+          "mib": 397.85,
+          "effective_bpw": 6.562
+        },
+        "F32": {
+          "tensors": 301,
+          "params": 22213248,
+          "param_share_pct": 0.06,
+          "bytes": 88852992,
+          "mib": 84.74,
+          "effective_bpw": 32.0
+        }
+      },
+      "parse_seconds": 0.152,
+      "header_bytes_fetched": 0
+    },
+    "catalog_diff": {
+      "shared_tensors": 733,
+      "only_in_base": 0,
+      "only_in_target": 0,
+      "quant_type_changed_count": 1,
+      "shape_changed_count": 0,
+      "quant_changes_sample": [
+        {
+          "tensor": "output.weight",
+          "base_type": "Q8_0",
+          "target_type": "Q6_K"
+        }
+      ]
+    },
+    "tensors": [
+      {
+        "shape": [
+          2048,
+          512
+        ],
+        "dtype": "Q8_0",
+        "byte_identical": true,
+        "base_frob": 11.04975,
+        "target_frob": 11.04975,
+        "delta_frob": 0.0,
+        "rel_l2_delta": 0.0,
+        "cosine": 1.0,
+        "max_abs_delta": 0.0,
+        "tensor": "blk.0.ffn_down_shexp.weight",
+        "hf_equivalent": "model.layers.0.mlp.shared_expert.down_proj.weight",
+        "base_ggml_type": "Q8_0",
+        "target_ggml_type": "Q8_0",
+        "base_bpw": 8.5,
+        "target_bpw": 8.5
+      },
+      {
+        "shape": [
+          2048,
+          512
+        ],
+        "dtype": "Q8_0",
+        "byte_identical": true,
+        "base_frob": 10.71551,
+        "target_frob": 10.71551,
+        "delta_frob": 0.0,
+        "rel_l2_delta": 0.0,
+        "cosine": 1.0,
+        "max_abs_delta": 0.0,
+        "tensor": "blk.20.ffn_down_shexp.weight",
+        "hf_equivalent": "model.layers.20.mlp.shared_expert.down_proj.weight",
+        "base_ggml_type": "Q8_0",
+        "target_ggml_type": "Q8_0",
+        "base_bpw": 8.5,
+        "target_bpw": 8.5
+      },
+      {
+        "shape": [
+          2048,
+          512
+        ],
+        "dtype": "Q8_0",
+        "byte_identical": true,
+        "base_frob": 7.51158,
+        "target_frob": 7.51158,
+        "delta_frob": 0.0,
+        "rel_l2_delta": 0.0,
+        "cosine": 1.0,
+        "max_abs_delta": 0.0,
+        "tensor": "blk.39.ffn_down_shexp.weight",
+        "hf_equivalent": "model.layers.39.mlp.shared_expert.down_proj.weight",
+        "base_ggml_type": "Q8_0",
+        "target_ggml_type": "Q8_0",
+        "base_bpw": 8.5,
+        "target_bpw": 8.5
+      },
+      {
+        "shape": [
+          248320,
+          2048
+        ],
+        "dtype": "Q6_K",
+        "byte_identical": false,
+        "base_frob": 414.26093,
+        "target_frob": 414.29862,
+        "delta_frob": 7.99925,
+        "rel_l2_delta": 0.01931,
+        "cosine": 0.999814,
+        "max_abs_delta": 0.004967,
+        "tensor": "output.weight",
+        "hf_equivalent": "lm_head.weight",
+        "base_ggml_type": "Q8_0",
+        "target_ggml_type": "Q6_K",
+        "base_bpw": 8.5,
+        "target_bpw": 6.5625
+      }
+    ],
+    "static_logit_lens": null
+  },
+  "sha256": "8e964061412af10dc99b0bf1d02e4523b22707c5d336f407a496aec93ec8358b"
+}

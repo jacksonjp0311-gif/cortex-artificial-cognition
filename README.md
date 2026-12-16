@@ -8,21 +8,23 @@
   <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say (v43.0)</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-geometric-brain.html"><strong>🧩 Paper III: The Modular Geometric Brain (v49.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/deepseek-v41-official-xray.html"><strong>🔬 Official DeepSeek-V4.1 X-Ray</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/blackfrost-deepseek-v41-review.html"><strong>🛡️ Blackfrost Audit</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/0xsero-deepseek-v41-review.html"><strong>⚡ 0xSero MXFP4 Audit</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/obliteratus-kimi-k31-review.html"><strong>🛰️ Kimi 2.8T X-Ray v4.0</strong></a> &nbsp;&middot;&nbsp;
   <a href="paper/why_networks_forget.tex">LaTeX I</a> / <a href="paper/what_models_know_vs_say.tex">LaTeX II</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v43.0.0%205.5MiB%20Side--Branch%20%2B%20MXFP4%20X--Ray%20%2B%20Open--Ended-111827?style=for-the-badge" alt="Version v43.0.0" />
-  <img src="https://img.shields.io/badge/5.50MiB%20FP32%20Side--Branch-0%2B0%20Reload%20Mismatches%20%C2%B7%20TQA%20%2B20%2F--0-059669?style=for-the-badge" alt="Native 5.50 MiB FP32 Side-Branch" />
-  <img src="https://img.shields.io/badge/475GiB%20MXFP4%2FFP8%20Tax-BF16%200.4%25%20%E2%86%92%20FP8%2040.6%25%20%E2%86%92%20MXFP4%2065.9%25-be123c?style=for-the-badge" alt="475 GiB MXFP4/FP8 Precision Quantization Tax Law" />
-  <img src="https://img.shields.io/badge/Open--Ended%20L19%20Probe-AUROC%200.9458%20%C2%B7%20PoT%20GSM8K%20%2B8.3pp-2563eb?style=for-the-badge" alt="Open-Ended Free-Form L19 AUROC 0.9458 and PoT GSM8K" />
-  <img src="https://img.shields.io/badge/cortex%20xray%20v2-4%20Live%20Audits%20%28475GiB%20%2B%20MXFP4%29-7c3aed?style=for-the-badge" alt="cortex xray v2 4 Live Audits" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-97.4%25%20%28v43.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 97.4%" />
+  <img src="https://img.shields.io/badge/version-v49.0.0%20Modular%20Brain%20%2B%20GGUF%20X--Ray%20v5.0-111827?style=for-the-badge" alt="Version v49.0.0" />
+  <img src="https://img.shields.io/badge/Universal%20Neural%20PCIe-43K%20Frozen%20Core%20%E2%86%92%20100%25%20Qwen%2FLlama%2FOLMo-059669?style=for-the-badge" alt="Universal Neural PCIe Tri-Family Transplant" />
+  <img src="https://img.shields.io/badge/3--Organ%20Bus%20%2B%20Crucible-100%25%20Lying%20Rescue%20%C2%B7%201.0000%20Trap%20AUROC-7c3aed?style=for-the-badge" alt="Live 3-Organ Bus and Crucible Trap Sentinel" />
+  <img src="https://img.shields.io/badge/cortex%20xray%20v5.0-2.8T%20Safetensors%20%2B%2016%20GGUF%20Quants%20%280%20GPU%29-2563eb?style=for-the-badge" alt="cortex xray v5.0 Safetensors and GGUF" />
+  <img src="https://img.shields.io/badge/Pre--Reg%20v45--v49-56%2F60%20Hits%20%2893.3%25%29%20%C2%B7%200.0%20Base%20Mut-be123c?style=for-the-badge" alt="Pre-Registered v45-v49 56/60 Hits" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-98.0%25%20%28v49.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 98.0%" />
 </p>
 
 ---
@@ -59,6 +61,39 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v45.0.0 → v49.0.0` (**THE MODULAR GEOMETRIC BRAIN, UNIVERSAL NEURAL PCIe, LIVE 3-ORGAN CODE BUS, WILD MULTI-BRANCH CODE & ZERO-DOWNLOAD GGUF / 2.8T X-RAY v4.0–v5.0**)
+
+> **Paper III Web Edition:** [The Modular Geometric Brain & Weights-Only Frontier MRI](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-geometric-brain.html) (`56 / 60` Pre-Registered Hits = **`93.33%`** · `0.0` Base Weight Mutation · `0` Reload Mismatches · `0.00e+00` Sham)
+> - **v49A — GGUF X-Ray v5.0 (`STRONG_PASS`, `116.64 s`, `0` GPU):** [v49_gguf_xray_v5_proof.json](data/v49_gguf_xray_v5_proof.json) (`SHA-256: 8e964061...`)
+> - **v49B — Wild Multi-Branch Code + Weak-Sup Ablation (`PARTIAL_PASS`, `9/12`, `1051.2 s`):** [v49_wild_branch_and_weak_sup_7b.json](data/v49_wild_branch_and_weak_sup_7b.json) (`SHA-256: 2b4bfd3f...`)
+> - **v48 — Python Code 3-Organ Bus + Crucible (`STRONG_PASS`, `12/12`):** [v48_program_state_organ_bus_crucible.json](data/v48_program_state_organ_bus_crucible.json) (`SHA-256: cda3a5e2...`)
+> - **v47 — Universal Neural PCIe Tri-Family Transplant (`STRONG_PASS`, `10/10`):** [v47_cross_arch_organ_transfer.json](data/v47_cross_arch_organ_transfer.json) (`SHA-256: 1920b314...`)
+> - **v46 — Non-Abelian $D_4$ + Unseen Passive (`STRONG_PASS`, `12/12`):** [v46_nonabelian_d4_passive_graft_7b.json](data/v46_nonabelian_d4_passive_graft_7b.json) (`SHA-256: 6ee6f75d...`)
+> - **v45K — Hybrid Brain $O(2)$ Organ (`STRONG_PASS`, `13/14`) & X-Ray v4.0 2.8T Kimi MRI:** [v45_cortex_graft_o2_7b.json](data/v45_cortex_graft_o2_7b.json) (`fe675aec...`) · [Kimi 2.8T Audit](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/obliteratus-kimi-k31-review.html) (`2d0f6b99...`)
+
+- **1. Zero-Download Quantized GGUF X-Ray v5.0 & 2.8T Kimi X-Ray v4.0 (`cortex_lab/gguf_xray.py` · `cortex xray`):** Pure-NumPy HTTP `Range` & local byte-seek engine supporting **16 GGML formats** (`F32/F16/BF16`, `Q4_0..Q8_1`, `Q2_K..Q6_K`, `IQ4_NL`, `MXFP4`), multi-shard auto-discovery, automatic **Safetensors ↔ GGUF** name mapping, and built-in GGUF Static Logit-Lens concept decoding. Verified live across the full `Qwen2.5-1.5B-GGUF` quantization ladder (`Q8_0 0.54% → Q6_K 1.81% → Q4_K 7.24% → Q2_K 30.13%`), a `0.183 s` `31.4 GB` 3-shard `Qwen4-35B` MRI, an `11.34 s` `39.1 GB` `Qwen3.6-35B` diff pinpointing the exact `1/733` changed tensor (`output.weight: Q8_0 → Q6_K`), and a surprise cross-format catch (`15–28%` norm drift between official HF `Qwen2.5` BF16 Safetensors and GGUF repos). On `2.8T / 1.56 TB` `OBLITERATUS/Kimi-K3.1-Pro`, X-Ray v4.0 recovered `R² = 0.99995`, `α̂ = 0.5755`, a `46.93 MiB` portable patch (`31,710×`), and 0-GPU Static Logit-Lens excised safety circuits (`35.9 s`).
+- **2. Zero-Parser $D_4 \subset O(2)$ Organs & Universal Neural PCIe (`v45–v47`):** Plugging a `523K`-parameter exact $D_4 \subset O(2)$ organ (`14,551×` smaller than `Qwen2.5-7B`) onto 100%-frozen LLMs hits **`100.0%`** zero-shot `L=4,6,8` & unseen nouns (`v45K`, `KL = 0.000000 b`), **`100.0%` (`32/32`)** non-abelian commutator pairs `R·F ≠ F·R` & **`97.9%`** unseen active/passive paraphrases (`v46`), and **Universal Neural PCIe (`v47`)**: freezing `100%` of the exact `43,031`-param `Qwen-7B` geometric core and mounting it onto **`SmolLM2-1.7B` (Llama)** and **`OLMo-2-1B` (Post-Norm QK-Norm)** hits **`100.0%` (`96/96`)** zero-shot `L=4,6,8` on BOTH families (`OLMo-2 KL = 0.000005 b` = **`326,822×` quieter** than Adapter!).
+- **3. Live 3-Organ Code Bus, Wild Multi-Branch Pruning & Honest Socket Boundaries (`v48–v49B`):** Stacking the Code Organ + `v44B` Shield onto the `RMSNorm` Bus rescues `Qwen-7B` under lying reviewers from **`0.0% → 100.0%`** (`0.00 pp` gap, `v48`) and **`0.0% → 77.1%`** on longer noisy multi-branch code (`100%` Neutral, `v49B`). On wild multi-branch Python with adversarial dead `if False:` poison branches (`v49B`), the organ hits **`95.8%`** zero-shot `L=4,6,8` & unseen vars (`p = 1.46e-10`) while separating *live contradictory forks* from *valid dead-poison code* at **`1.0000` AUROC (`197.7×` separation)** with zero trap training. *Honest `v49B` boundaries preserved:* even with the frozen `43K` universal core, 1-bit outcome-only socket training stalls at `41.7–51.0%` vs `95.8%` `L≤3`-grounded, and 3 literal guards do not extrapolate zero-shot to unseen arithmetic/negation guards (`58.3%`).
+
+```bash
+pip install -e ".[xray]"
+cortex verify                                # Offline CPU verification across v1.0-v49.0 + version sync
+cortex xray --inspect-gguf Qwen/Qwen2.5-1.5B-Instruct-GGUF:qwen2.5-1.5b-instruct-q4_k_m.gguf
+cortex xray --base Qwen/Qwen2.5-1.5B-Instruct --target Qwen/Qwen2.5-1.5B-Instruct-GGUF:qwen2.5-1.5b-instruct-q4_k_m.gguf
+```
+
+<p align="center">
+  <img src="docs/assets/v49_gguf_xray_v5.svg" alt="CORTEX X-Ray v5.0 Zero-Download GGUF and Cross-Format Quantized Forensics" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/assets/v47_cross_arch_organ_transfer.svg" alt="CORTEX v47 Universal Neural PCIe Tri-Family Frozen-Core Organ Transplant" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/assets/v49_wild_branch_and_weak_sup_7b.svg" alt="CORTEX v49B Wild Multi-Branch Python Code and Weak-Supervision Socket Ablation" width="100%" />
+</p>
 
 ---
 

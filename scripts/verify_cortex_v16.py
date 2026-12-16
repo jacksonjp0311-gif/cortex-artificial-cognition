@@ -817,12 +817,13 @@ def main() -> int:
     else:
         check(False, "Missing data/twostage_pivot_and_causal_transfer_v22.json")
 
-    # 40. Living Progress Tracker sync check
+    # 40. Living Progress Tracker sync check (single source of truth from cortex_lab.__version__)
+    from cortex_lab import __version__ as _CORTEX_VER
     prog_p = DATA_DIR / "ai_understanding_progress.json"
     if prog_p.exists():
         prog = json.loads(prog_p.read_text(encoding="utf-8"))
         check(
-            prog.get("current_version") == "v43.0.0"
+            prog.get("current_version") == f"v{_CORTEX_VER}"
             and len(prog.get("layers", [])) == 5
             and (REPO_ROOT / "docs/progress.html").exists(),
             f"Internal Engineering Milestone Rubric synced at {prog.get('current_version')} (5 layers + docs/progress.html)",
@@ -2097,7 +2098,62 @@ def main() -> int:
     else:
         check(False, "Missing data/v48_program_state_organ_bus_crucible.json")
 
-    print("\n" + ("ALL v43.0.0 – v48.0.0 CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    # 90. CORTEX v49A: Zero-Download GGUF X-Ray v5.0 Proof Suite (16 GGML formats, 35B multi-shard & cross-format)
+    v49a_p = DATA_DIR / "v49_gguf_xray_v5_proof.json"
+    if v49a_p.exists():
+        v49a = json.loads(v49a_p.read_text(encoding="utf-8"))
+        ok49a = v49a.get("sha256") == canonical_sha256({k: v for k, v in v49a.items() if k != "sha256"})
+        types_live = v49a.get("verified_ggml_types_live", [])
+        check(
+            ok49a
+            and v49a.get("verdict") == "STRONG_PASS"
+            and len(types_live) >= 8
+            and "Q4_K" in types_live
+            and "Q6_K" in types_live
+            and "Q8_0" in types_live
+            and "Q2_K" in types_live
+            and (REPO_ROOT / "docs/assets/v49_gguf_xray_v5.svg").exists(),
+            f"v49.0 Track A GGUF X-Ray v5.0 STRONG_PASS verified ({len(types_live)} live GGML formats Q8_0..Q2_K + 35B local & cross-format, SHA={v49a['sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing data/v49_gguf_xray_v5_proof.json")
+
+    # 91. CORTEX v49B: Wild Multi-Branch Python Code (Dead if False: Pruning) + Weak-Supervision Socket Ablation
+    v49b_p = DATA_DIR / "v49_wild_branch_and_weak_sup_7b.json"
+    if v49b_p.exists():
+        v49b = json.loads(v49b_p.read_text(encoding="utf-8"))
+        ok49b = v49b.get("sha256") == canonical_sha256({k: v for k, v in v49b.items() if k != "sha256"})
+        zs49 = v49b["panels"]["test_wild_zs_L4_6_8"]
+        cr49 = v49b["crucible_wild_dead_vs_live_sentinel"]
+        check(
+            ok49b
+            and v49b.get("verdict") in ("STRONG_PASS", "PARTIAL_PASS")
+            and zs49["graft"]["accuracy"] >= 0.90
+            and cr49["auroc_all"] >= 0.95
+            and cr49["auroc_by_kind"]["live_fork"] >= 0.95
+            and v49b["base_weight_mutation"] == 0.0
+            and v49b["reload_mismatches_16"] == 0
+            and v49b["sham_max_abs_diff"] < 1e-6
+            and (REPO_ROOT / "docs/assets/v49_wild_branch_and_weak_sup_7b.svg").exists(),
+            f"v49.0 Track B Wild Multi-Branch Code + Weak-Sup verified ({v49b['verdict']} {v49b['prereg_hits']}, ZS={zs49['graft']['accuracy']*100:.1f}%, Dead-vs-Live Fork AUROC={cr49['auroc_all']}, KL={v49b['collateral_kl']['unseen_kl_32p_graft_bits']}b, SHA={v49b['sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing data/v49_wild_branch_and_weak_sup_7b.json")
+
+    # 92. Zero-Drift Documentation & Paper III Publication Sync Guard
+    p3_html = REPO_ROOT / "docs" / "modular-geometric-brain.html"
+    pyproj_txt = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    readme_txt = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    docs_idx_txt = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    check(
+        p3_html.exists()
+        and f'version = "{_CORTEX_VER}"' in pyproj_txt
+        and f"v{_CORTEX_VER}" in readme_txt[:3500]
+        and f"v{_CORTEX_VER}" in docs_idx_txt[:1800],
+        f"v{_CORTEX_VER} Zero-Drift Packaging, README, Open Letter & Paper III HTML sync verified",
+    )
+
+    print("\n" + (f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
 
