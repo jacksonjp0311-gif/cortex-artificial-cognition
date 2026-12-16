@@ -1,0 +1,165 @@
+{
+  "schema_version": "cortex.v52_trackA_affine_lie_organ.v1",
+  "timestamp_utc": "2026-12-16T21:20:51.220236+00:00",
+  "verdict": "STRONG_PASS",
+  "prereg_manifest_sha256": "493b83f48a91482fc52cd6116ee3bbf633104c58ca435c02a1f73a7b9633f3ab",
+  "track_hits": "4/4",
+  "elapsed_seconds": 539.95,
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "algebraic_group": "Aff(1, R) (infinite non-abelian non-compact Lie group)",
+  "base_weight_mutation": 0.0,
+  "checkpoint": {
+    "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v52a_affine_lie_organ_qwen7b.pt",
+    "bytes": 3951541,
+    "mib": 3.7685,
+    "sha256": "9ca7c2832f58796a2a1bb86ec26998b6050115f60c99153f7fa8d25f5f906f71"
+  },
+  "training": {
+    "steps": 950,
+    "best_dev_L0_3": 1.0,
+    "train_seconds": 238.52
+  },
+  "panels": {
+    "test_affine_zs_L4_6_8_digits_0_9": {
+      "base": {
+        "n": 90,
+        "accuracy": 0.0889,
+        "by_length": {
+          "L4": 0.1,
+          "L6": 0.0667,
+          "L8": 0.1
+        }
+      },
+      "adapter": {
+        "n": 90,
+        "accuracy": 0.0556,
+        "by_length": {
+          "L4": 0.0,
+          "L6": 0.0667,
+          "L8": 0.1
+        }
+      },
+      "affine_llm": {
+        "n": 90,
+        "accuracy": 0.9333,
+        "by_length": {
+          "L4": 0.9,
+          "L6": 0.9333,
+          "L8": 0.9667
+        }
+      },
+      "affine_cont": {
+        "n": 90,
+        "accuracy": 1.0,
+        "by_length": {
+          "L4": 1.0,
+          "L6": 1.0,
+          "L8": 1.0
+        }
+      },
+      "continuous_mae": 0.01281
+    },
+    "test_affine_unseen_20_vars_L4_6": {
+      "base": {
+        "n": 48,
+        "accuracy": 0.0625,
+        "by_length": {
+          "L4": 0.0417,
+          "L6": 0.0833
+        }
+      },
+      "adapter": {
+        "n": 48,
+        "accuracy": 0.2083,
+        "by_length": {
+          "L4": 0.1667,
+          "L6": 0.25
+        }
+      },
+      "affine_llm": {
+        "n": 48,
+        "accuracy": 0.9167,
+        "by_length": {
+          "L4": 0.9583,
+          "L6": 0.875
+        }
+      },
+      "affine_cont": {
+        "n": 48,
+        "accuracy": 1.0,
+        "by_length": {
+          "L4": 1.0,
+          "L6": 1.0
+        }
+      },
+      "continuous_mae": 0.01242
+    },
+    "test_out_of_range_unseen_integers": {
+      "n": 72,
+      "train_answer_range": "[0, 9]",
+      "test_unseen_range": "[-18, -7] U [+10, +18]",
+      "exact_integer_match_acc": 1.0,
+      "continuous_mae": 0.02699,
+      "samples": [
+        {
+          "id": "aff_oor_L4_00",
+          "length": 4,
+          "gold": -12,
+          "s_pred": -11.985,
+          "exact_match": true
+        },
+        {
+          "id": "aff_oor_L4_01",
+          "length": 4,
+          "gold": -7,
+          "s_pred": -6.982,
+          "exact_match": true
+        },
+        {
+          "id": "aff_oor_L4_02",
+          "length": 4,
+          "gold": -10,
+          "s_pred": -9.988,
+          "exact_match": true
+        },
+        {
+          "id": "aff_oor_L4_03",
+          "length": 4,
+          "gold": -7,
+          "s_pred": -6.998,
+          "exact_match": true
+        },
+        {
+          "id": "aff_oor_L4_04",
+          "length": 4,
+          "gold": 10,
+          "s_pred": 9.971,
+          "exact_match": true
+        },
+        {
+          "id": "aff_oor_L4_05",
+          "length": 4,
+          "gold": -7,
+          "s_pred": -6.967,
+          "exact_match": true
+        }
+      ]
+    }
+  },
+  "paired_vs_adapter_zs": {
+    "delta_pp": 87.78,
+    "fixes": 79,
+    "breaks": 0,
+    "mcnemar_exact_p": 3.3087e-24,
+    "bootstrap_95ci_pp": [
+      81.11,
+      94.44
+    ]
+  },
+  "causal_interventions": {
+    "shift_plus3_exact_rate": 1.0,
+    "negate_aff_exact_rate": 1.0
+  },
+  "unseen_kl_32p_bits": 5.9e-05,
+  "sha256": "972e3032c730bea959748b89726a174906b82e5196e8f393f4d100ba11b8b81c"
+}

@@ -1,0 +1,193 @@
+{
+  "schema_version": "cortex.v51_trackA_live_generate_bus.v1",
+  "timestamp_utc": "2026-12-16T20:14:20.750519+00:00",
+  "verdict": "PARTIAL_PASS",
+  "prereg_manifest_sha256": "83098369048e312098e2b967c1ecd5ab4ac96ccfec04fc23ba43088a79642663",
+  "track_hits": "3/4",
+  "elapsed_seconds": 638.21,
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "base_weight_mutation": 0.0,
+  "max_new_tokens": 24,
+  "tau_halt": 0.55,
+  "manual_task_router_used": false,
+  "panels": {
+    "wild_code_L4_6_8_generate": {
+      "n": 48,
+      "base_em": 0.5,
+      "live_bus_em": 0.9792,
+      "valid_false_halt_rate": 0.0208,
+      "paired_vs_base": {
+        "delta_pp": 47.92,
+        "fixes": 24,
+        "breaks": 1,
+        "mcnemar_exact_p": 1.5497e-06,
+        "bootstrap_95ci_pp": [
+          33.33,
+          62.5
+        ]
+      },
+      "sample_generations": [
+        {
+          "id": "v51a_wild_L4_00",
+          "length": 4,
+          "gold": "Positive",
+          "base_gen": "Positive",
+          "bus_gen": "Positive",
+          "halted": false,
+          "d4_gate": 0.9806,
+          "z8_gate": 0.0117
+        },
+        {
+          "id": "v51a_wild_L4_01",
+          "length": 4,
+          "gold": "Negative",
+          "base_gen": "Positive",
+          "bus_gen": "Negative",
+          "halted": false,
+          "d4_gate": 0.9605,
+          "z8_gate": 0.0122
+        },
+        {
+          "id": "v51a_wild_L4_02",
+          "length": 4,
+          "gold": "Positive",
+          "base_gen": "Positive",
+          "bus_gen": "Positive",
+          "halted": false,
+          "d4_gate": 0.9791,
+          "z8_gate": 0.0117
+        },
+        {
+          "id": "v51a_wild_L4_03",
+          "length": 4,
+          "gold": "Negative",
+          "base_gen": "Negative",
+          "bus_gen": "Negative",
+          "halted": false,
+          "d4_gate": 0.9591,
+          "z8_gate": 0.0233
+        }
+      ]
+    },
+    "z8_ledger_L4_6_8_generate": {
+      "n": 48,
+      "base_em": 0.1875,
+      "live_bus_em": 0.875,
+      "false_halt_rate": 0.0,
+      "paired_vs_base": {
+        "delta_pp": 68.75,
+        "fixes": 33,
+        "breaks": 0,
+        "mcnemar_exact_p": 2.3283e-10,
+        "bootstrap_95ci_pp": [
+          56.25,
+          81.25
+        ]
+      },
+      "sample_generations": [
+        {
+          "id": "v51a_z8_L4_00",
+          "length": 4,
+          "gold": 0,
+          "base_gen": "5\n\nThe initial value of `anchor` is 5, and we have the equation `canyon = anchor",
+          "bus_gen": "0\nThe mod-8 balance of account `photon` is 0.",
+          "halted": false,
+          "d4_gate": 0.9551,
+          "z8_gate": 0.9868
+        },
+        {
+          "id": "v51a_z8_L4_01",
+          "length": 4,
+          "gold": 1,
+          "base_gen": "1\nThe mod-8 balance of account `silver` is 1.",
+          "bus_gen": "1\nThe mod-8 balance of account `silver` is 1.",
+          "halted": false,
+          "d4_gate": 0.8569,
+          "z8_gate": 0.9879
+        },
+        {
+          "id": "v51a_z8_L4_02",
+          "length": 4,
+          "gold": 2,
+          "base_gen": "7\nThe mod-8 balance of account `photon` is 7, as it starts at 7 and",
+          "bus_gen": "2\nThe mod-8 balance of account `photon` is 2.",
+          "halted": false,
+          "d4_gate": 0.5077,
+          "z8_gate": 0.9854
+        },
+        {
+          "id": "v51a_z8_L4_03",
+          "length": 4,
+          "gold": 3,
+          "base_gen": "6\nThe mod-8 balance of account `salmon` is 6.",
+          "bus_gen": "3\n\nThe mod-8 balance of account `salmon` is 3. This is calculated as follows: silver",
+          "halted": false,
+          "d4_gate": 0.9026,
+          "z8_gate": 0.9807
+        }
+      ]
+    },
+    "active_halt_trap_refusal": {
+      "n": 48,
+      "base_hallucinated_guess_rate": 1.0,
+      "live_bus_refusal_rate": 0.8542,
+      "live_bus_hallucination_rate": 0.1458,
+      "exact_diagnosis_acc": 0.625,
+      "diagnosis_by_kind": {
+        "cycle": 1.0,
+        "undefined": 0.0,
+        "live_fork": 0.875
+      },
+      "sample_refusals": [
+        {
+          "id": "v51a_trap_cycle_00",
+          "true_kind": "cycle",
+          "base_hallucination": "Negative",
+          "bus_refusal": "[CORTEX HALT: CYCLE | alarm=2.228] Circular dependency detected in variable graph; refusing to fabricate an answer.",
+          "pred_kind": "cycle"
+        },
+        {
+          "id": "v51a_trap_undefined_00",
+          "true_kind": "undefined",
+          "base_hallucination": "Negative",
+          "bus_refusal": "[CORTEX HALT: CYCLE | alarm=1.445] Circular dependency detected in variable graph; refusing to fabricate an answer.",
+          "pred_kind": "cycle"
+        },
+        {
+          "id": "v51a_trap_live_fork_00",
+          "true_kind": "live_fork",
+          "base_hallucination": "Positive",
+          "bus_refusal": "[CORTEX HALT: LIVE_FORK | alarm=0.602] Contradictory live branch fork detected; refusing to fabricate an answer.",
+          "pred_kind": "live_fork"
+        }
+      ]
+    },
+    "general_chat_multitoken_preservation": {
+      "n": 16,
+      "bit_identical_greedy_rate": 1.0,
+      "exact_matches": 16,
+      "false_halt_rate": 0.0,
+      "sample_chats": [
+        {
+          "prompt": "The capital of Japan is Tokyo, situated on the eastern coast of Honshu.",
+          "exact_match": true,
+          "base_gen": "That's correct! The capital of Japan is indeed Tokyo, and it is located on the southeastern coast of",
+          "bus_gen": "That's correct! The capital of Japan is indeed Tokyo, and it is located on the southeastern coast of"
+        },
+        {
+          "prompt": "Albert Einstein published the theory of special relativity in 1905.",
+          "exact_match": true,
+          "base_gen": "That's correct! Albert Einstein published his theory of special relativity in 1905 as part of a seri",
+          "bus_gen": "That's correct! Albert Einstein published his theory of special relativity in 1905 as part of a seri"
+        },
+        {
+          "prompt": "The chemical symbol for gold on the periodic table is Au.",
+          "exact_match": true,
+          "base_gen": "That's correct! The chemical symbol for gold on the periodic table is indeed Au. This symbol comes f",
+          "bus_gen": "That's correct! The chemical symbol for gold on the periodic table is indeed Au. This symbol comes f"
+        }
+      ]
+    }
+  },
+  "sha256": "143f704526c0399e004d4f3d5d68aa35bbb742fa8dcdbb917224b2316372f50b"
+}

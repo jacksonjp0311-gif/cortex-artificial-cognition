@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 580" width="1280" height="580" role="img" aria-label="CORTEX v51.0 Live Multi-Token Generation and Tri-Architecture Z_8 Universal Neural PCIe">
+  <defs>
+    <linearGradient id="bg51" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="580" rx="16" fill="url(#bg51)" stroke="#1e293b" stroke-width="2"/>
+  <rect x="0" y="0" width="1280" height="74" rx="16" fill="#0f172a"/>
+  <rect x="0" y="58" width="1280" height="16" fill="#0f172a"/>
+  <text x="26" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18.2" font-weight="800" fill="#f8fafc">CORTEX v51.0 — Live Multi-Token Generation &amp; Tri-Arch Z_8 Neural PCIe</text>
+  <text x="26" y="55" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.3" fill="#94a3b8">Real model.generate(24 tok) · 0.0 Core &amp; Host Mutation · 16/16 Bit-Identical Chat · SHA 51A:143f7045 51B:7a786a55 51C:ca2a7143</text>
+  <rect x="966" y="18" width="288" height="36" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.3"/>
+  <text x="1110" y="40" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#a7f3d0">TRI-ARCH Z8: 100 / 100 / 100%</text>
+  <rect x="26" y="90" width="404" height="442" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="42" y="116" font-family="Inter, sans-serif" font-size="13.2" font-weight="800" fill="#38bdf8">1. Live model.generate() Bus (51A)</text>
+  <text x="42" y="133" font-family="Inter, sans-serif" font-size="10.2" fill="#94a3b8">24-Token Autoregressive Decode · Prefill Hook · 0 Router</text>
+  <text x="42" y="163" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Wild Code Base Generate</text>
+  <text x="414" y="163" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#64748b">50.0%</text>
+  <rect x="42" y="168" width="372" height="10" rx="5" fill="#1e293b"/>
+  <rect x="42" y="168" width="186.0" height="10" rx="5" fill="#64748b"/>
+  <text x="42" y="188" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Unsteered frozen Qwen2.5-7B on L=4,6,8</text>
+  <text x="42" y="215" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Wild Code Live Organ Bus</text>
+  <text x="414" y="215" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#10b981">97.9%</text>
+  <rect x="42" y="220" width="372" height="10" rx="5" fill="#1e293b"/>
+  <rect x="42" y="220" width="364.3" height="10" rx="5" fill="#10b981"/>
+  <text x="42" y="240" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">+47.9pp (24 fix/1 brk, p=1.5e-6)</text>
+  <text x="42" y="267" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Z_8 Ledger Base Generate</text>
+  <text x="414" y="267" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#64748b">18.8%</text>
+  <rect x="42" y="272" width="372" height="10" rx="5" fill="#1e293b"/>
+  <rect x="42" y="272" width="69.8" height="10" rx="5" fill="#64748b"/>
+  <text x="42" y="292" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">8-way modular ledger (12.5% chance)</text>
+  <text x="42" y="319" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Z_8 Ledger Live Organ Bus</text>
+  <text x="414" y="319" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#34d399">87.5%</text>
+  <rect x="42" y="324" width="372" height="10" rx="5" fill="#1e293b"/>
+  <rect x="42" y="324" width="325.5" height="10" rx="5" fill="#34d399"/>
+  <text x="42" y="344" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">+68.8pp (33 fix/0 brk, p=2.3e-10)</text>
+  <text x="42" y="371" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Active [CORTEX HALT] Refusal</text>
+  <text x="414" y="371" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#a78bfa">85.4%</text>
+  <rect x="42" y="376" width="372" height="10" rx="5" fill="#1e293b"/>
+  <rect x="42" y="376" width="317.8" height="10" rx="5" fill="#a78bfa"/>
+  <text x="42" y="396" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Base hallucinated 100% (48/48) · Cycle 100%</text>
+  <text x="42" y="423" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">General Chat Bit-Identical</text>
+  <text x="414" y="423" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#22d3ee">100.0%</text>
+  <rect x="42" y="428" width="372" height="10" rx="5" fill="#1e293b"/>
+  <rect x="42" y="428" width="372.0" height="10" rx="5" fill="#22d3ee"/>
+  <text x="42" y="448" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">16/16 char-for-char identical 24-tok replies</text>
+  <rect x="40" y="468" width="376" height="50" rx="8" fill="#0b2239" stroke="#38bdf8"/>
+  <text x="50" y="488" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" font-weight="700" fill="#bae6fd">Bus: &quot;2 — The mod-8 balance of account photon is 2.&quot;</text>
+  <text x="50" y="506" font-family="Inter, sans-serif" font-size="9.5" fill="#cbd5e1">Prefill-only injection preserves fluent multi-token language</text>
+  <rect x="444" y="90" width="412" height="442" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.4"/>
+  <text x="460" y="116" font-family="Inter, sans-serif" font-size="13.2" font-weight="800" fill="#34d399">2. Tri-Arch Z_8 Universal Neural PCIe (51B)</text>
+  <text x="460" y="133" font-family="Inter, sans-serif" font-size="10.2" fill="#94a3b8">ONE 100%-Frozen 43,031p Core (0.0 Mutation) -&gt; 3 Families</text>
+  <text x="460" y="163" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Qwen2.5-7B Base / Adapter</text>
+  <text x="840" y="163" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#64748b">14.6%</text>
+  <rect x="460" y="168" width="380" height="10" rx="5" fill="#1e293b"/>
+  <rect x="460" y="168" width="55.4" height="10" rx="5" fill="#64748b"/>
+  <text x="460" y="188" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Base 6.2% · Adapter 14.6% (chance 12.5%)</text>
+  <text x="460" y="215" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Qwen2.5-7B Donor Z_8 Core</text>
+  <text x="840" y="215" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#10b981">100.0%</text>
+  <rect x="460" y="220" width="380" height="10" rx="5" fill="#1e293b"/>
+  <rect x="460" y="220" width="380.0" height="10" rx="5" fill="#10b981"/>
+  <text x="460" y="240" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">L4=100% L6=100% L8=100% · p=4.1e-25 · KL=1e-6b</text>
+  <text x="460" y="267" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">SmolLM2-1.7B Base (Llama)</text>
+  <text x="840" y="267" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#64748b">15.6%</text>
+  <rect x="460" y="272" width="380" height="10" rx="5" fill="#1e293b"/>
+  <rect x="460" y="272" width="59.4" height="10" rx="5" fill="#64748b"/>
+  <text x="460" y="292" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">d=2048, 24L · Adapter 15.6%</text>
+  <text x="460" y="319" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">SmolLM2-1.7B Transplant</text>
+  <text x="840" y="319" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#34d399">100.0%</text>
+  <rect x="460" y="324" width="380" height="10" rx="5" fill="#1e293b"/>
+  <rect x="460" y="324" width="380.0" height="10" rx="5" fill="#34d399"/>
+  <text x="460" y="344" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Unseen20=100% · Causal+4=100% · p=8.3e-25 · KL=0.0b</text>
+  <text x="460" y="371" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">OLMo-2-1B Base (Post-Norm)</text>
+  <text x="840" y="371" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#64748b">10.4%</text>
+  <rect x="460" y="376" width="380" height="10" rx="5" fill="#1e293b"/>
+  <rect x="460" y="376" width="39.6" height="10" rx="5" fill="#64748b"/>
+  <text x="460" y="396" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">d=2048, 16L · Adapter 11.5%</text>
+  <text x="460" y="423" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">OLMo-2-1B Transplant</text>
+  <text x="840" y="423" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#22d3ee">100.0%</text>
+  <rect x="460" y="428" width="380" height="10" rx="5" fill="#1e293b"/>
+  <rect x="460" y="428" width="380.0" height="10" rx="5" fill="#22d3ee"/>
+  <text x="460" y="448" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Unseen20=100% · Causal+4=100% · p=5.2e-26 · KL=1.6e-5b</text>
+  <rect x="458" y="468" width="384" height="50" rx="8" fill="#062c22" stroke="#10b981"/>
+  <text x="468" y="488" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#a7f3d0">1B OLMo-2 + 2.2MB Z_8 Core (100%) beats raw 7B (6.2%)</text>
+  <text x="468" y="506" font-family="Inter, sans-serif" font-size="9.5" fill="#d1fae5">Universal Neural PCIe now verified on Z_2, D_4 &amp; Z_8 groups!</text>
+  <rect x="870" y="90" width="384" height="442" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="886" y="116" font-family="Inter, sans-serif" font-size="13.2" font-weight="800" fill="#fbbf24">3. Interleaved Context Frontier (51C)</text>
+  <text x="886" y="133" font-family="Inter, sans-serif" font-size="10.2" fill="#94a3b8">HONEST HOLD: D_4 + Z_8 Mixed Inside ONE Document</text>
+  <text x="886" y="163" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Separate Bus (v50C): D_4</text>
+  <text x="1238" y="163" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#10b981">95.8%</text>
+  <rect x="886" y="168" width="352" height="10" rx="5" fill="#1e293b"/>
+  <rect x="886" y="168" width="337.3" height="10" rx="5" fill="#10b981"/>
+  <text x="886" y="188" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Zero interference across separate prompts (0.0pp)</text>
+  <text x="886" y="215" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Separate Bus (v50C): Z_8</text>
+  <text x="1238" y="215" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#34d399">100.0%</text>
+  <rect x="886" y="220" width="352" height="10" rx="5" fill="#1e293b"/>
+  <rect x="886" y="220" width="352.0" height="10" rx="5" fill="#34d399"/>
+  <text x="886" y="240" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Zero interference across separate prompts (0.0pp)</text>
+  <text x="886" y="267" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Interleaved (51C): D_4 Flag</text>
+  <text x="1238" y="267" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#38bdf8">91.7%</text>
+  <rect x="886" y="272" width="352" height="10" rx="5" fill="#1e293b"/>
+  <rect x="886" y="272" width="322.7" height="10" rx="5" fill="#38bdf8"/>
+  <text x="886" y="292" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Base 56.2% · D_4 gate stayed open (0.97)</text>
+  <text x="886" y="319" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Interleaved (51C): Z_8 Ledger*</text>
+  <text x="1238" y="319" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#f43f5e">12.5%*</text>
+  <rect x="886" y="324" width="352" height="10" rx="5" fill="#1e293b"/>
+  <rect x="886" y="324" width="44.0" height="10" rx="5" fill="#f43f5e"/>
+  <text x="886" y="344" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Dropped! Whole-prompt quiet cut gate 0.98 -&gt; 0.44</text>
+  <text x="886" y="371" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Interleaved Joint (Sign,Digit)</text>
+  <text x="1238" y="371" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#fb923c">10.4%</text>
+  <rect x="886" y="376" width="352" height="10" rx="5" fill="#1e293b"/>
+  <rect x="886" y="376" width="36.7" height="10" rx="5" fill="#fb923c"/>
+  <text x="886" y="396" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Base 6.2% (chance 6.25%) · p=0.69 HOLD</text>
+  <text x="886" y="423" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Next Law: Clause-Level Ignore</text>
+  <text x="1238" y="423" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#a78bfa">LAW</text>
+  <rect x="886" y="428" width="352" height="10" rx="5" fill="#1e293b"/>
+  <rect x="886" y="428" width="352.0" height="10" rx="5" fill="#a78bfa"/>
+  <text x="886" y="448" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Ignore foreign clauses locally; never mute whole prompt!</text>
+  <rect x="884" y="468" width="356" height="50" rx="8" fill="#2c1d0a" stroke="#f59e0b"/>
+  <text x="894" y="488" font-family="Inter, sans-serif" font-size="10.0" font-weight="700" fill="#fde68a">Architectural Discovery from Honest HOLD:</text>
+  <text x="894" y="506" font-family="Inter, sans-serif" font-size="9.4" fill="#fef3c7">Mixed documents need clause-level IGNORE, not prompt gates</text>
+  <text x="26" y="560" font-family="Inter, Segoe UI, sans-serif" font-size="10.4" fill="#64748b">CORTEX v51.0.0 Sealed Receipts (AMD Radeon 8060S ROCm) · Zero base-LLM &amp; zero core mutation (SHA-256) · *Honest HOLD published verbatim.</text>
+</svg>

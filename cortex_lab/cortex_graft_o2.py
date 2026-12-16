@@ -50,8 +50,10 @@ def build_punctuation_delim_ids(tokenizer: Any) -> set[int]:
     """
     Build the exact set of punctuation/newline token IDs from a tokenizer's vocabulary
     (catches merged BPE tokens like '.\\n', '?\\n', ':\\n', '.\\n\\n') with ZERO regex parsing!
+    Note: comparison operator tokens containing '!' paired with '=' (e.g. '!=', ' !=', '!==')
+    are explicitly excluded so Python/code clauses never split mid-expression.
     """
-    delim_chars = (".", "\n", "?", "!")
+    hard_delim_chars = (".", "\n", "?")
     prefilter_chars = (".", "\n", "?", "!", "\u010a", "\u010d")
     delim_ids: set[int] = set()
     vocab = tokenizer.get_vocab()
@@ -59,7 +61,7 @@ def build_punctuation_delim_ids(tokenizer: Any) -> set[int]:
         if not any(ch in tok_str for ch in prefilter_chars):
             continue
         decoded = tokenizer.decode([tid])
-        if any(ch in decoded for ch in delim_chars):
+        if any(ch in decoded for ch in hard_delim_chars) or ("!" in decoded and "=" not in decoded):
             delim_ids.add(int(tid))
     return delim_ids
 

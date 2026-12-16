@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v49.0.0 — Modular Geometric Brain, Universal Neural PCIe, Live RMSNorm Organ Bus, Wild Multi-Branch Code & Zero-Download GGUF/Safetensors Frontier X-Ray v5.0):
+Foundational glass-box engines powering CORTEX Studio (v52.0.0 — The Living Modular Brain: Live Autoregressive Organ Bus, Tri-Arch Z_8 Universal Neural PCIe, Continuous Aff(1, R) Lie-Group Organ, Zero-Human-Label Unstructured Prose Self-Bootstrap & X-Ray v6.0 PEFT/GGUF/Safetensors Forensics):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -38,14 +38,18 @@ Foundational glass-box engines powering CORTEX Studio (v49.0.0 — Modular Geome
   - `cortex_lab.ssm`                : Frontier 6 — Non-Transformer Selective State-Space (`GenesisSSM` / Pretrained Mamba-130M)
   - `cortex_lab.frontier_xray`      : Zero-Download HTTP-Range Safetensors X-Ray v4.0 (SVD, Surgery alpha/R^2, Static Logit-Lens)
   - `cortex_lab.gguf_xray`          : Zero-Download HTTP-Range & Local Multi-Shard GGUF X-Ray v5.0 (16 GGML Formats + Cross-Format Safetensors<->GGUF)
-  - `cortex_lab.cortex_graft_o2`    : Zero-Parser Exact D4 subset O(2) Cognitive Organ & Universal 43K Frozen Geometric Core (v45-v49)
+  - `cortex_lab.cortex_graft_o2`    : Zero-Parser Exact D4 subset O(2) Cognitive Organ & Universal 43K Frozen Geometric Core (v45-v52)
+  - `cortex_lab.cortex_organ_zm`    : Exact Cyclic-Ring Z_8 subset SO(2) Modular Conservation Organ (Tri-Arch 100%/100%/100%, v50-v51)
+  - `cortex_lab.cortex_organ_affine`: Infinite Non-Abelian Aff(1, R) Continuous Lie-Group Organ & Out-of-Range Extrapolation (v52)
+  - `cortex_lab.live_bus`           : Prefill-Hooked Live Autoregressive `model.generate()` Multi-Organ Bus & Active Halt Sentinel (v51)
+  - `cortex_lab.xray_v6`            : Universal Zero-Download PEFT/LoRA QR-SVD, GGUF & Safetensors Auto-Forensics (v52)
   - `cortex_lab.organ_bus`          : RMSNorm-Invariant Composable Residual-Stream Organ Bus ("Universal Neural PCIe")
   - `cortex_lab.tracelab`           : TraceLab Genesis Geometric Reasoning Track (8.2K Pure-NumPy O(2)/D4 Engine)
 """
 
 import importlib
 
-__version__ = "49.0.0"
+__version__ = "52.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
@@ -62,11 +66,14 @@ _LAZY_SUBMODULES = {
     "compiler",
     "consolidation",
     "cortex_graft_o2",
+    "cortex_organ_affine",
+    "cortex_organ_zm",
     "discover",
     "fp32_sidebranch",
     "freeform_recovery",
     "frontier_xray",
     "gguf_xray",
+    "live_bus",
     "live_recorder",
     "observatory_metrics",
     "open_ended_decoder",
@@ -85,6 +92,7 @@ _LAZY_SUBMODULES = {
     "trajectory_lab",
     "v36_multihop_bridge",
     "v37_offceiling_flips",
+    "xray_v6",
 }
 
 

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 580" width="1280" height="580" role="img" aria-label="CORTEX v52.0 Beyond Finite Groups: Aff(1,R) Continuous Lie Organ, 0-Label Prose Self-Bootstrap, and X-Ray v6.0">
+  <defs>
+    <linearGradient id="bg52" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="580" rx="16" fill="url(#bg52)" stroke="#1e293b" stroke-width="2"/>
+  <rect x="0" y="0" width="1280" height="74" rx="16" fill="#0f172a"/>
+  <rect x="0" y="58" width="1280" height="16" fill="#0f172a"/>
+  <text x="26" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18.2" font-weight="800" fill="#f8fafc">CORTEX v52.0 — Beyond Finite Groups: Aff(1,R), 0-Label Prose &amp; X-Ray v6.0</text>
+  <text x="26" y="55" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.3" fill="#94a3b8">100% Frozen Qwen2.5-7B · Infinite Non-Abelian Arithmetic + Unstructured Narrative + PEFT QR-SVD · SHA 52A:972e3032 52B:92297743 52C:04781ee5</text>
+  <rect x="966" y="18" width="288" height="36" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.3"/>
+  <text x="1110" y="40" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#a7f3d0">AFF(1,R) 93% · PROSE 94.4%</text>
+  <rect x="26" y="90" width="412" height="442" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.4"/>
+  <text x="42" y="116" font-family="Inter, sans-serif" font-size="13.2" font-weight="800" fill="#34d399">1. Infinite Aff(1, R) Lie-Group Organ (52A)</text>
+  <text x="42" y="133" font-family="Inter, sans-serif" font-size="10.2" fill="#94a3b8">Non-Abelian Non-Modular Arithmetic · Train [0..9] ONLY</text>
+  <text x="42" y="163" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Base / Adapter (L=4,6,8)</text>
+  <text x="422" y="163" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#64748b">8.9%</text>
+  <rect x="42" y="168" width="380" height="10" rx="5" fill="#1e293b"/>
+  <rect x="42" y="168" width="33.8" height="10" rx="5" fill="#64748b"/>
+  <text x="42" y="188" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Base 8.9% · Adapter 5.6% (chance 10%)</text>
+  <text x="42" y="215" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Aff(1,R) LLM Digit Readout</text>
+  <text x="422" y="215" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#10b981">93.3%</text>
+  <rect x="42" y="220" width="380" height="10" rx="5" fill="#1e293b"/>
+  <rect x="42" y="220" width="354.7" height="10" rx="5" fill="#10b981"/>
+  <text x="42" y="240" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">+87.8pp vs Adapter (p=3.3e-24) · KL=5.9e-05b</text>
+  <text x="42" y="267" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Aff(1,R) Exact Continuous L4-8</text>
+  <text x="422" y="267" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#34d399">100.0%</text>
+  <rect x="42" y="272" width="380" height="10" rx="5" fill="#1e293b"/>
+  <rect x="42" y="272" width="380.0" height="10" rx="5" fill="#34d399"/>
+  <text x="42" y="292" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">L4=100% · L6=100% · L8=100% · MAE=0.01281</text>
+  <text x="42" y="319" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">NEVER-SEEN Out-of-Range Ints!</text>
+  <text x="422" y="319" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#22d3ee">100.0%</text>
+  <rect x="42" y="324" width="380" height="10" rx="5" fill="#1e293b"/>
+  <rect x="42" y="324" width="380.0" height="10" rx="5" fill="#22d3ee"/>
+  <text x="42" y="344" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Test [-18..-7] U [+10..+18] NEVER seen in train! MAE=0.02699</text>
+  <text x="42" y="371" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">20 Disjoint Unseen Vars</text>
+  <text x="422" y="371" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#38bdf8">91.7%</text>
+  <rect x="42" y="376" width="380" height="10" rx="5" fill="#1e293b"/>
+  <rect x="42" y="376" width="348.3" height="10" rx="5" fill="#38bdf8"/>
+  <text x="42" y="396" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">LLM=91.7% · Cont=100.0% (MAE=0.01242)</text>
+  <text x="42" y="423" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Causal +3 &amp; -y Matrix Shift</text>
+  <text x="422" y="423" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#a78bfa">100%</text>
+  <rect x="42" y="428" width="380" height="10" rx="5" fill="#1e293b"/>
+  <rect x="42" y="428" width="380.0" height="10" rx="5" fill="#a78bfa"/>
+  <text x="42" y="448" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">shift_plus3=100% · negate_aff=100% (32/32)</text>
+  <rect x="40" y="468" width="384" height="50" rx="8" fill="#062c22" stroke="#10b981"/>
+  <text x="50" y="488" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#a7f3d0">Unseen OOR: gold=-12 -&gt; -11.985 | gold=-10 -&gt; -9.988</text>
+  <text x="50" y="506" font-family="Inter, sans-serif" font-size="9.5" fill="#d1fae5">First infinite non-abelian Lie-group organ inside frozen 7B LLM!</text>
+  <rect x="452" y="90" width="404" height="442" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="468" y="116" font-family="Inter, sans-serif" font-size="13.2" font-weight="800" fill="#38bdf8">2. 0-Label Unstructured Prose Boot (52B)</text>
+  <text x="468" y="133" font-family="Inter, sans-serif" font-size="10.2" fill="#94a3b8">ZERO Bullet Lists · ZERO Code · ZERO Human Step Labels!</text>
+  <text x="468" y="163" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Qwen Self-Label (L&lt;=2 Single)</text>
+  <text x="840" y="163" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#a78bfa">100.0%</text>
+  <rect x="468" y="168" width="372" height="10" rx="5" fill="#1e293b"/>
+  <rect x="468" y="168" width="372.0" height="10" rx="5" fill="#a78bfa"/>
+  <text x="468" y="188" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">1352/1352 exact · 220/220 Crucible-verified (0 human labels!)</text>
+  <text x="468" y="215" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Base Qwen-7B Prose L4-8</text>
+  <text x="840" y="215" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#64748b">47.2%</text>
+  <rect x="468" y="220" width="372" height="10" rx="5" fill="#1e293b"/>
+  <rect x="468" y="220" width="175.7" height="10" rx="5" fill="#64748b"/>
+  <text x="468" y="240" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Frozen 7B fails globally on multi-hop prose paragraphs</text>
+  <text x="468" y="267" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Matched Adapter Prose L4-8</text>
+  <text x="840" y="267" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#94a3b8">45.8%</text>
+  <rect x="468" y="272" width="372" height="10" rx="5" fill="#1e293b"/>
+  <rect x="468" y="272" width="170.5" height="10" rx="5" fill="#94a3b8"/>
+  <text x="468" y="292" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">530K residual MLP collapses on L=4,6,8 narrative</text>
+  <text x="468" y="319" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">SelfBoot Prose ZS L=4,6,8</text>
+  <text x="840" y="319" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#10b981">94.4%</text>
+  <rect x="468" y="324" width="372" height="10" rx="5" fill="#1e293b"/>
+  <rect x="468" y="324" width="351.3" height="10" rx="5" fill="#10b981"/>
+  <text x="468" y="344" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">+47.2pp vs Teacher! (34 fix/0 brk, p=1.2e-10)</text>
+  <text x="468" y="371" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Unseen Memo Style (Base)</text>
+  <text x="840" y="371" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#64748b">62.5%</text>
+  <rect x="468" y="376" width="372" height="10" rx="5" fill="#1e293b"/>
+  <rect x="468" y="376" width="232.5" height="10" rx="5" fill="#64748b"/>
+  <text x="468" y="396" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Brand-new Incident Memo prose style at L=4,6</text>
+  <text x="468" y="423" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Unseen Memo Style (SelfBoot)</text>
+  <text x="840" y="423" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#34d399">87.5%</text>
+  <rect x="468" y="428" width="372" height="10" rx="5" fill="#1e293b"/>
+  <rect x="468" y="428" width="325.5" height="10" rx="5" fill="#34d399"/>
+  <text x="468" y="448" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">L4=91.7% · L6=83.3% · KL=0.000000b!</text>
+  <rect x="466" y="468" width="376" height="50" rx="8" fill="#0b2239" stroke="#38bdf8"/>
+  <text x="476" y="488" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#bae6fd">Weak-to-Strong Proof: 47.2% Teacher -&gt; 94.4% Organ</text>
+  <text x="476" y="506" font-family="Inter, sans-serif" font-size="9.5" fill="#cbd5e1">0 human step labels · 0.0 base &amp; routing-core mutation · KL=0.0b</text>
+  <rect x="870" y="90" width="384" height="442" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.3"/>
+  <text x="886" y="116" font-family="Inter, sans-serif" font-size="13.2" font-weight="800" fill="#c4b5fd">3. X-Ray v6.0 PEFT/LoRA MRI (52C)</text>
+  <text x="886" y="133" font-family="Inter, sans-serif" font-size="10.2" fill="#94a3b8">Exact QR-SVD (&lt;1ms CPU) · Zero Full-Model Downloads</text>
+  <text x="886" y="163" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Live HF Bandwidth Saved</text>
+  <text x="1238" y="163" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#22d3ee">90.5%</text>
+  <rect x="886" y="168" width="352" height="10" rx="5" fill="#1e293b"/>
+  <rect x="886" y="168" width="318.7" height="10" rx="5" fill="#22d3ee"/>
+  <text x="886" y="188" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">9mark9/fin-lora-news-qwen2.5-1.5b (14.81s, 0 GPU)</text>
+  <text x="886" y="215" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Public Fin-LoRA Rank Util</text>
+  <text x="1238" y="215" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#f59e0b">8.03/16</text>
+  <rect x="886" y="220" width="352" height="10" rx="5" fill="#1e293b"/>
+  <rect x="886" y="220" width="176.6" height="10" rx="5" fill="#f59e0b"/>
+  <text x="886" y="240" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">r=16 · eff_rank=8.03 (broad domain adapt)</text>
+  <text x="886" y="267" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Public Fin-LoRA Top-1 Share</text>
+  <text x="1238" y="267" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#fb923c">40.7%</text>
+  <rect x="886" y="272" width="352" height="10" rx="5" fill="#1e293b"/>
+  <rect x="886" y="272" width="143.2" height="10" rx="5" fill="#fb923c"/>
+  <text x="886" y="292" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">Diffuse energy across >=8 singular directions</text>
+  <text x="886" y="319" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">v44B Surgical Shield Rank</text>
+  <text x="1238" y="319" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#10b981">1.75/16</text>
+  <rect x="886" y="324" width="352" height="10" rx="5" fill="#1e293b"/>
+  <rect x="886" y="324" width="38.5" height="10" rx="5" fill="#10b981"/>
+  <text x="886" y="344" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">r=16, L25-27 · eff_rank=1.75 (ultra-surgical!)</text>
+  <text x="886" y="371" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">v44B Shield Top-1 Energy</text>
+  <text x="1238" y="371" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#34d399">80.0%</text>
+  <rect x="886" y="376" width="352" height="10" rx="5" fill="#1e293b"/>
+  <rect x="886" y="376" width="281.7" height="10" rx="5" fill="#34d399"/>
+  <text x="886" y="396" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">80.0% of entire neutralizer energy lives in rank-1!</text>
+  <text x="886" y="423" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" font-weight="700" fill="#e2e8f0">Auto-Format Detect (3/3)</text>
+  <text x="1238" y="423" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.8" font-weight="800" fill="#a78bfa">100.0%</text>
+  <rect x="886" y="428" width="352" height="10" rx="5" fill="#1e293b"/>
+  <rect x="886" y="428" width="352.0" height="10" rx="5" fill="#a78bfa"/>
+  <text x="886" y="448" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" fill="#94a3b8">PEFT_LORA · GGUF (16 types) · SAFETENSORS</text>
+  <rect x="884" y="468" width="356" height="50" rx="8" fill="#1e1538" stroke="#a78bfa"/>
+  <text x="894" y="488" font-family="Inter, sans-serif" font-size="10.0" font-weight="700" fill="#ddd6fe">Spectral Law: Surgical Alignment = Rank-1 (1.75)</text>
+  <text x="894" y="506" font-family="Inter, sans-serif" font-size="9.4" fill="#e9d5ff">Exact QR-SVD matches dense SVD to 4.36e-7 on laptop CPU</text>
+  <text x="26" y="560" font-family="Inter, Segoe UI, sans-serif" font-size="10.4" fill="#64748b">CORTEX v52.0.0 Sealed Receipts (AMD Radeon 8060S ROCm + Pure-NumPy CPU X-Ray v6.0) · Zero base-LLM weight mutation (SHA-256 verified).</text>
+</svg>

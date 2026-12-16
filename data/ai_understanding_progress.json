@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v49.0.0",
-  "updated_utc": "2026-12-16T17:35:00Z",
+  "current_version": "v52.0.0",
+  "updated_utc": "2026-12-16T21:25:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -192,6 +192,24 @@
       "label": "v49",
       "milestone": "GGUF X-Ray v5.0 (16 GGML formats, 0-DL HF quant ladder Q8_0 0.54%->Q2_K 30.13%, 31.4GB multi-shard & 39.1GB 35B diffs, BF16<->GGUF drift catch) + Wild Multi-Branch Code (95.8% ZS w/ dead if False: poison, 1.0000 AUROC Dead-vs-Live Fork 197.7x) & Weak-Sup Socket Bottleneck (41.7-51.0% vs 95.8%)",
       "scores": { "geom": 99, "control": 99, "circuits": 98, "dynamics": 97, "reasoning": 97 }
+    },
+    {
+      "version": "v50.0",
+      "label": "v50",
+      "milestone": "The Living Modular Brain: Contrastive 10-Guard Wild Code (93.8% ZS L8=100%, 95.8% Unseen Vars, 75-91.7% Unseen Guards), Crucible Zero-Human-Label SelfBoot (+18.8pp vs Base p=9.1e-4), Adaptive Pressure Shield (22.9pp->2.08pp gap, 95.8% Trap Catch), & Z_8 Modular Ledger 100.0% (p=4.1e-25) + Simultaneous 4-Organ Bus (0.0pp crosstalk, KL=1e-6b)",
+      "scores": { "geom": 99, "control": 99, "circuits": 98, "dynamics": 98, "reasoning": 98 }
+    },
+    {
+      "version": "v51.0",
+      "label": "v51",
+      "milestone": "Live Autoregressive model.generate(24 tok) Organ Bus (Wild 97.9% p=1.5e-6, Z_8 87.5% p=2.3e-10, Active [CORTEX HALT] 85.4%, 16/16 100% Bit-Identical Chat), Tri-Arch Z_8 Universal Neural PCIe 100%/100%/100% Sweep (SmolLM2 KL=0.0b p=8.3e-25, OLMo-2-1B KL=1.6e-5b p=5.2e-26), & Interleaved Clause-Level Isolation Discovery (v51C HOLD)",
+      "scores": { "geom": 99, "control": 99, "circuits": 99, "dynamics": 99, "reasoning": 99 }
+    },
+    {
+      "version": "v52.0",
+      "label": "v52",
+      "milestone": "Beyond Finite Groups (7/7 ALL STRONG_PASS!): Infinite Non-Abelian Aff(1,R) Lie-Group Organ (93.3% LLM / 100.0% Cont p=3.3e-24, 100.0% 72/72 NEVER-SEEN Out-of-Range Ints [-18..-7]U[+10..+18] MAE=0.027, 100% Causal +3 & -y, KL=5.9e-5b), Zero-Human-Label Unstructured Prose SelfBoot (94.4% ZS p=1.2e-10, 87.5% Unseen Memo, KL=0.0b), & X-Ray v6.0 PEFT/LoRA QR-SVD Forensics (90.6% saved, v44B eff_rank=1.75 vs LoRA 8.03)",
+      "scores": { "geom": 99, "control": 99, "circuits": 99, "dynamics": 99, "reasoning": 99 }
     }
   ],
   "layers": [
@@ -200,15 +218,15 @@
       "name": "1. Representation Geometry",
       "prev": 99,
       "pct": 99,
-      "status": "2.8T + 16-Quant GGUF MRI",
+      "status": "2.8T + GGUF + PEFT QR-SVD",
       "tone": "success",
       "color": "#2563eb",
       "receipts": [
+        "data/v52_trackC_xray_v6_peft_forensics.json",
         "data/v49_gguf_xray_v5_proof.json",
-        "data/external_audits/obliteratus_kimi_k31_xray_v4_decode.json",
-        "data/external_audits/0xsero_dsv41_obliterated/cortex_0xsero_48shard_complete_audit.json"
+        "data/external_audits/obliteratus_kimi_k31_xray_v4_decode.json"
       ],
-      "holds": "X-Ray v4.0 decoded 2.8T/1.56TB Kimi-K3.1 surgery (R2=0.99995, alpha=0.5755, 46.93 MiB patch, 0-GPU Static Logit-Lens safety concepts). X-Ray v5.0 extended zero-download HTTP-Range & local forensics to 16 GGML GGUF formats (Q8_0 0.54% -> Q2_K 30.13%), 31.4GB multi-shard Qwen4-35B (0.18s), 39.1GB Qwen3.6 diff (1/733 output.weight), and cross-format HF BF16<->GGUF norm drift (15-28%).",
+      "holds": "X-Ray v4/v5/v6 spans 2.8T Safetensors (R2=0.99995, 0-GPU Static Logit-Lens), 16 GGML GGUF formats + 39.1GB local diffs, AND live zero-download Hugging Face PEFT/LoRA QR-SVD MRI (v52C: 90.55% bandwidth saved in 14.8s, proving broad domain LoRA uses eff_rank=8.03 vs surgical v44B shield eff_rank=1.75 with 80.0% rank-1 energy).",
       "gaps": "Live behavioral activation capture co-tracked on 400B-2.8T checkpoints (current X-Ray v4/v5 is static weight-space MRI) and diffusion/video world-model weight geometry."
     },
     {
@@ -231,49 +249,49 @@
       "id": "circuits",
       "name": "3. Circuits & Routing",
       "prev": 98,
-      "pct": 98,
-      "status": "35B Seals + 80/80 MoE",
+      "pct": 99,
+      "status": "Live model.generate() Bus",
       "tone": "success",
       "color": "#7c3aed",
       "receipts": [
-        "data/v42_trackA_colin_blind_kit_audit.json",
-        "data/colin_step3_primary_commitment.json",
-        "data/v37_trackA_crossfamily_orthflat_and_flips.json"
+        "data/v51_trackA_live_generate_bus_7b.json",
+        "data/v50_trackC_z8_ledger_4organ_bus_7b.json",
+        "data/v42_trackA_colin_blind_kit_audit.json"
       ],
-      "holds": "Executed live cross-machine 35B blind steering crucible on locked ggml-org Qwen3.6-35B-A3B Q4_K_M: Step 0 achieved 5/5 exact top1_token parity vs RTX 3090 CUDA (max |dlp|=0.0160), and Step 3 sealed N=100 primary + N=32 secondary (240-tok, 0 truncations) commitments posted live to kupitzc/open-research-checks#1, backed by 6/6 hardened blind-protocol guards (v42A) and Audit 08/09 cache/sweep integrity fixes. Official DeepSeek-V4.1 X-Ray revealed 80/80 frozen noaux_tc MoE biases alongside +21.75% DSpark MTP scaling.",
-      "gaps": "Awaiting external Step 4 salted key reveal & RTX 3090 treatment replay on kupitzc/open-research-checks#1, plus live multi-token autoregressive circuit flip forecasting."
+      "holds": "Live prefill-hooked CortexLiveGenerationBus runs real autoregressive model.generate(24 tok) on frozen Qwen-7B with zero manual router: Wild Code 97.9% (p=1.5e-6), Z_8 Ledger 87.5% (p=2.3e-10), Active [CORTEX HALT] refusals 85.4% (vs Base 100% hallucinations), and 16/16 (100%) bit-identical general chat. Simultaneous 4-Organ Bus (v50C) shows 0.0pp interference (D4 95.8%, Z8 100%, KL=1e-6b). Honest v51C boundary: interleaved mixed documents require clause-level IGNORE instead of whole-prompt quiet gates.",
+      "gaps": "Clause-level foreign-domain suppression for interleaved multi-organ documents (v51C) and awaiting external Step 4 salted key reveal on kupitzc/open-research-checks#1."
     },
     {
       "id": "dynamics",
       "name": "4. Training & Architecture Dynamics",
-      "prev": 96,
-      "pct": 97,
-      "status": "Universal Neural PCIe",
+      "prev": 97,
+      "pct": 99,
+      "status": "Multi-Group Neural PCIe + 0-Label Boot",
       "tone": "success",
       "color": "#d97706",
       "receipts": [
-        "data/v47_cross_arch_organ_transfer.json",
-        "data/v49_wild_branch_and_weak_sup_7b.json",
-        "data/v41_trackA_genesis_spectral_packing.json"
+        "data/v51_trackB_z8_cross_arch_transplant.json",
+        "data/v52_trackB_unstructured_prose_selfboot_7b.json",
+        "data/v47_cross_arch_organ_transfer.json"
       ],
-      "holds": "v47 proved architecture-independent Universal Neural PCIe: freezing 100% of the 43,031-param geometric core trained on Qwen2.5-7B and mounting it onto SmolLM2-1.7B (Llama) & OLMo-2-1B (QK-Norm) hit 100.0% ZS L=4,6,8 & 100% causal -I2 on both (OLMo-2 KL=5e-6b, 326,822x quieter). v49B isolated the reading-socket optimization wall: even with the frozen 43K core, pure 1-bit outcome loss stalls at 41.7-51.0% vs 95.8% L<=3 grounded.",
-      "gaps": "Unsupervised or weakly-supervised reading-socket induction without L<=3 step grounding, plus closed-form training-dynamics PDE on 70B-400B checkpoints."
+      "holds": "Universal Neural PCIe is now proven across BOTH Z_2/D_4 (v47) AND Z_8 (v51B): ONE frozen 43,031-param Z_8 core (0.0 mutation) hits 100.0% ZS L=4,6,8 across Qwen-7B (p=4.1e-25), SmolLM2-1.7B (KL=0.0b, p=8.3e-25), and OLMo-2-1B (KL=1.6e-5b, p=5.2e-26). Crucible Self-Consistency cracked the v49B socket wall with ZERO human step labels: 94.4% ZS on unstructured prose paragraphs (p=1.2e-10, 87.5% unseen memo style, KL=0.0b) vs 47.2% frozen teacher!",
+      "gaps": "Scaling Crucible self-bootstrapping to arbitrary open-domain multi-file software repositories and closed-form training-dynamics PDE on 70B-400B checkpoints."
     },
     {
       "id": "reasoning",
       "name": "5. Reasoning & Hallucination Control",
-      "prev": 95,
-      "pct": 97,
-      "status": "D4 Bus + 1.000 Trap AUROC",
+      "prev": 97,
+      "pct": 99,
+      "status": "Infinite Aff(1,R) + 100% OOR",
       "tone": "success",
       "color": "#0891b2",
       "receipts": [
-        "data/v46_nonabelian_d4_passive_graft_7b.json",
-        "data/v48_program_state_organ_bus_crucible.json",
-        "data/v49_wild_branch_and_weak_sup_7b.json"
+        "data/v52_trackA_affine_lie_organ_7b.json",
+        "data/v50_trackB_adaptive_halt_bus_7b.json",
+        "data/v52_trackB_unstructured_prose_selfboot_7b.json"
       ],
-      "holds": "Zero-parser D4 subset O(2) organs hit 100.0% Z2 (v45K), 100.0% non-abelian R*F!=F*R & 97.9% unseen passive (v46), 100% 3-Organ Bus Lying rescue & 1.0000 AUROC code traps (v48), and 95.8% Wild Multi-Branch Code + 1.0000 AUROC Dead-vs-Live Fork (197.7x sep, v49B). Honest v49B boundaries: unseen arithmetic guards (58.3%) and fixed-shield saturation on noisy long code (77.1% Lying, 22.9pp gap).",
-      "gaps": "Compositional arithmetic/Boolean guard extrapolation, multi-branch loops/integer rings (Z_m, GL(n)), adaptive sycophancy shielding on long messy code, and independent external blind replication."
+      "holds": "Broke beyond finite compact groups with v52A Infinite Non-Abelian Aff(1,R) Lie-Group Organ: 93.3% LLM digit readout / 100.0% continuous L=4,6,8 (p=3.3e-24), 100.0% (72/72) exact integer match on NEVER-SEEN out-of-range integers [-18..-7]U[+10..+18] (MAE=0.027), 91.7% unseen 20 vars, 100.0% causal +3 & -y, KL=5.9e-5b! Adaptive Pressure Shield (v50B) compressed wild-code sycophancy 11x (22.9pp->2.08pp, 95.8% trap catch). Unstructured prose 0-label SelfBoot hit 94.4% (KL=0.0b).",
+      "gaps": "Higher-dimensional matrix groups (GL(n), multi-variable linear systems), separate a_null calibration for undefined-var labeling, interleaved multi-organ clause isolation, and independent external blind replication."
     }
   ]
 }

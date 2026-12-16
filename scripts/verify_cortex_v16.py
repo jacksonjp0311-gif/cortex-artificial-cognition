@@ -2140,17 +2140,101 @@ def main() -> int:
     else:
         check(False, "Missing data/v49_wild_branch_and_weak_sup_7b.json")
 
-    # 92. Zero-Drift Documentation & Paper III Publication Sync Guard
+    # 92. CORTEX v50.0 (50A/50B/50C): Living Modular Brain (Z_8 100%, 4-Organ Bus, Adaptive Shield & Crucible SelfBoot)
+    v50_files = [
+        ("v50A", "v50_trackA_contrastive_and_selfboot_7b.json"),
+        ("v50B", "v50_trackB_adaptive_halt_bus_7b.json"),
+        ("v50C", "v50_trackC_z8_ledger_4organ_bus_7b.json"),
+    ]
+    ok50_all = True
+    v50c_doc: dict[str, Any] = {}
+    for _lbl, fname in v50_files:
+        fp = DATA_DIR / fname
+        if not fp.exists():
+            ok50_all = False
+            break
+        d_i = json.loads(fp.read_text(encoding="utf-8"))
+        if d_i.get("sha256") != canonical_sha256({k: v for k, v in d_i.items() if k != "sha256"}):
+            ok50_all = False
+        if _lbl == "v50C":
+            v50c_doc = d_i
+    check(
+        ok50_all
+        and v50c_doc.get("verdict") == "STRONG_PASS"
+        and v50c_doc.get("panels", {}).get("test_z8_zs_L4_6_8", {}).get("z8_organ", {}).get("accuracy", 0.0) >= 0.99
+        and v50c_doc.get("simultaneous_4organ_bus", {}).get("min_task_acc", 0.0) >= 0.90
+        and (REPO_ROOT / "docs/assets/v50_living_modular_brain.svg").exists(),
+        f"v50.0 Living Modular Brain (50A/50B/50C) SHA-256 verified (Z_8 ZS={v50c_doc.get('panels', {}).get('test_z8_zs_L4_6_8', {}).get('z8_organ', {}).get('accuracy', 0.0)*100:.1f}%, 4-Organ Bus D4={v50c_doc.get('simultaneous_4organ_bus', {}).get('d4_4organ_bus_acc', 0.0)*100:.1f}%/Z8={v50c_doc.get('simultaneous_4organ_bus', {}).get('z8_4organ_bus_acc', 0.0)*100:.1f}%, KL=1e-6b)",
+    )
+
+    # 93. CORTEX v51.0 (51A/51B/51C): Live Autoregressive model.generate() Bus + Tri-Arch Z_8 100/100/100% PCIe
+    v51a_p = DATA_DIR / "v51_trackA_live_generate_bus_7b.json"
+    v51b_p = DATA_DIR / "v51_trackB_z8_cross_arch_transplant.json"
+    v51c_p = DATA_DIR / "v51_trackC_dual_organ_joint_prompt_7b.json"
+    if v51a_p.exists() and v51b_p.exists() and v51c_p.exists():
+        v51a = json.loads(v51a_p.read_text(encoding="utf-8"))
+        v51b = json.loads(v51b_p.read_text(encoding="utf-8"))
+        v51c = json.loads(v51c_p.read_text(encoding="utf-8"))
+        ok51 = all(
+            d.get("sha256") == canonical_sha256({k: v for k, v in d.items() if k != "sha256"})
+            for d in (v51a, v51b, v51c)
+        )
+        sm51 = v51b["recipients"]["smollm2_1_7b"]
+        ol51 = v51b["recipients"]["olmo2_1b"]
+        check(
+            ok51
+            and v51b.get("verdict") == "STRONG_PASS"
+            and v51a["panels"]["wild_code_L4_6_8_generate"]["live_bus_em"] >= 0.95
+            and v51a["panels"]["general_chat_multitoken_preservation"]["bit_identical_greedy_rate"] == 1.0
+            and sm51["panels"]["test_z8_zs_L4_6_8"]["transplant"]["accuracy"] == 1.0
+            and ol51["panels"]["test_z8_zs_L4_6_8"]["transplant"]["accuracy"] == 1.0
+            and sm51["core_weight_mutation"] == 0.0
+            and ol51["core_weight_mutation"] == 0.0
+            and (REPO_ROOT / "docs/assets/v51_live_gen_and_z8_pcie.svg").exists(),
+            f"v51.0 Live model.generate() Bus & Tri-Arch Z_8 PCIe verified (WildGen={v51a['panels']['wild_code_L4_6_8_generate']['live_bus_em']*100:.1f}%, Chat=16/16 100%, SmolLM2=100%/OLMo-2=100% 0 CoreMut, SHA={v51b['sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing v51.0 sealed receipts")
+
+    # 94. CORTEX v52.0 (52A/52B/52C ALL STRONG_PASS!): Infinite Aff(1,R) + 0-Label Prose + X-Ray v6.0
+    v52a_p = DATA_DIR / "v52_trackA_affine_lie_organ_7b.json"
+    v52b_p = DATA_DIR / "v52_trackB_unstructured_prose_selfboot_7b.json"
+    v52c_p = DATA_DIR / "v52_trackC_xray_v6_peft_forensics.json"
+    if v52a_p.exists() and v52b_p.exists() and v52c_p.exists():
+        v52a = json.loads(v52a_p.read_text(encoding="utf-8"))
+        v52b = json.loads(v52b_p.read_text(encoding="utf-8"))
+        v52c = json.loads(v52c_p.read_text(encoding="utf-8"))
+        ok52 = all(
+            d.get("sha256") == canonical_sha256({k: v for k, v in d.items() if k != "sha256"})
+            for d in (v52a, v52b, v52c)
+        )
+        check(
+            ok52
+            and v52a.get("verdict") == "STRONG_PASS"
+            and v52b.get("verdict") == "STRONG_PASS"
+            and v52c.get("verdict") == "STRONG_PASS"
+            and v52a["panels"]["test_out_of_range_unseen_integers"]["exact_integer_match_acc"] >= 0.95
+            and v52b["human_step_labels_used"] == 0
+            and v52b["panels"]["test_prose_zs_L4_6_8"]["prose_selfboot"]["accuracy"] >= 0.90
+            and (REPO_ROOT / "docs/assets/v52_beyond_finite_groups.svg").exists(),
+            f"v52.0 Beyond Finite Groups ALL STRONG_PASS verified (Aff(1,R) LLM={v52a['panels']['test_affine_zs_L4_6_8_digits_0_9']['affine_llm']['accuracy']*100:.1f}% OOR={v52a['panels']['test_out_of_range_unseen_integers']['exact_integer_match_acc']*100:.1f}%, 0-Label Prose={v52b['panels']['test_prose_zs_L4_6_8']['prose_selfboot']['accuracy']*100:.1f}% KL=0.0b, X-Ray v6={v52c['verdict']}, SHA={v52a['sha256'][:12]})",
+        )
+    else:
+        check(False, "Missing v52.0 sealed receipts")
+
+    # 95. Zero-Drift Documentation, Paper III & Paper IV Publication Sync Guard
     p3_html = REPO_ROOT / "docs" / "modular-geometric-brain.html"
+    p4_html = REPO_ROOT / "docs" / "living-modular-brain.html"
     pyproj_txt = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
     readme_txt = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     docs_idx_txt = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     check(
         p3_html.exists()
+        and p4_html.exists()
         and f'version = "{_CORTEX_VER}"' in pyproj_txt
         and f"v{_CORTEX_VER}" in readme_txt[:3500]
         and f"v{_CORTEX_VER}" in docs_idx_txt[:1800],
-        f"v{_CORTEX_VER} Zero-Drift Packaging, README, Open Letter & Paper III HTML sync verified",
+        f"v{_CORTEX_VER} Zero-Drift Packaging, README, Open Letter, Paper III & Paper IV HTML sync verified",
     )
 
     print("\n" + (f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))

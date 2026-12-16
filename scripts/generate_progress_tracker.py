@@ -104,10 +104,11 @@ def render_svg(doc: dict[str, Any]) -> str:
                 f'  <rect x="{card_x}" y="{cy}" width="{card_w}" height="{card_h}" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>',
                 f'  <text x="{bar_x}" y="{cy + 22}" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">{_esc(layer["name"])}</text>',
                 # Status badge
-                f'  <rect x="{card_x + 412}" y="{cy + 8}" width="188" height="20" rx="10" fill="{badge_bg}" stroke="{badge_bd}" stroke-width="1"/>',
-                f'  <text x="{card_x + 506}" y="{cy + 21.5}" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="{badge_fg}">{_esc(layer["status"])}</text>',
-                # Percentage + delta
-                f'  <text x="{card_x + card_w - 16}" y="{cy + 22}" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="800" fill="#0f172a">{pct}% <tspan fill="#059669" font-size="11.5" font-weight="700">(+{delta}%)</tspan></text>',
+                f'  <rect x="{card_x + 368}" y="{cy + 8}" width="246" height="20" rx="10" fill="{badge_bg}" stroke="{badge_bd}" stroke-width="1"/>',
+                f'  <text x="{card_x + 491}" y="{cy + 21.5}" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.0" font-weight="700" fill="{badge_fg}">{_esc(layer["status"])}</text>',
+                # Percentage + delta (cleanly separated so SVG/PDF renderers never overlap tspan!)
+                f'  <text x="{card_x + card_w - 64}" y="{cy + 22}" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="800" fill="#0f172a">{pct}%</text>',
+                f'  <text x="{card_x + card_w - 16}" y="{cy + 22}" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.0" font-weight="700" fill="#059669">(+{delta}%)</text>',
                 # Progress bar track (dashed frontier)
                 f'  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="6.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>',
                 f'  <rect x="{bar_x}" y="{bar_y}" width="{fill_w:.1f}" height="{bar_h}" rx="6.5" fill="{col}"/>',
@@ -301,6 +302,7 @@ def render_html(doc: dict[str, Any]) -> str:
         <a href="./why-networks-forget.html">Paper I</a>
         <a href="./what-models-know-vs-say.html">Paper II</a>
         <a href="./modular-geometric-brain.html">Paper III</a>
+        <a href="./living-modular-brain.html">Paper IV</a>
         <a href="./deepseek-v41-official-xray.html">DS-V4.1 Official</a>
         <a href="./blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
         <a href="./0xsero-deepseek-v41-review.html">0xSero Audit</a>

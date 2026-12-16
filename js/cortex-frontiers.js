@@ -840,6 +840,55 @@
     } catch (_e) {}
   }
 
+  function renderV50ToV52Deck(data) {
+    const badge = $("fl-v50-v52-verdict");
+    const left = $("fl-v50-v51-box");
+    const right = $("fl-v52-box");
+    const fmt = (x) => (typeof x === "number" ? `${(x * 100).toFixed(1)}%` : "--");
+    const v50a = data.v50_trackA, v50b = data.v50_trackB, v50c = data.v50_trackC;
+    const v51a = data.v51_trackA, v51b = data.v51_trackB, v51c = data.v51_trackC;
+    const v52a = data.v52_trackA, v52b = data.v52_trackB, v52c = data.v52_trackC;
+    if (badge) {
+      badge.textContent = `v50C Z₈ 100% · v51B Tri-Arch 100/100/100% · v52B 0-Label Prose ${fmt(v52b?.panels?.test_prose_zs_L4_6_8?.prose_selfboot?.accuracy)} · v52C X-Ray v6 ${v52c?.verdict || "--"}`;
+    }
+    const wireImg = (wrapId, imgId, rec, path) => {
+      const w = $(wrapId), im = $(imgId);
+      if (w && im && rec) {
+        im.onload = () => { w.style.display = "block"; };
+        im.onerror = () => { w.style.display = "none"; };
+        im.src = `${path}?v=${encodeURIComponent(rec.sha256?.slice(0, 8) || "52")}`;
+      }
+    };
+    wireImg("fl-v50-chart-wrap", "fl-v50-img", v50c || v50a, "docs/assets/v50_living_modular_brain.svg");
+    wireImg("fl-v51-chart-wrap", "fl-v51-img", v51b || v51a, "docs/assets/v51_live_gen_and_z8_pcie.svg");
+    wireImg("fl-v52-chart-wrap", "fl-v52-img", v52b || v52a, "docs/assets/v52_beyond_finite_groups.svg");
+
+    if (left) {
+      const rows = [
+        ["v50A Contrastive Wild + SelfBoot", `Wild ZS=${fmt(v50a?.panels?.test_wild_zs_L4_6_8?.contrastive_graft?.accuracy)} (L8=100%) · Unseen20=${fmt(v50a?.panels?.test_unseen_20_vars_L4_6?.contrastive_graft?.accuracy)} · Crucible SelfBoot=${fmt(v50a?.panels?.test_wild_zs_L4_6_8?.selfboot_graft?.accuracy)} (+18.8pp p=9.1e-4)`],
+        ["v50B Adaptive Shield & Halt", `Lying=${fmt(v50b?.adaptive_pressure_bus?.lying?.accuracy)} · Gap=${v50b?.adaptive_pressure_bus?.sycophancy_gap_pp ?? "--"}pp (from 22.9pp) · Trap Catch=${fmt(v50b?.active_halt_on_contradiction?.trap_halt_catch_rate)} · KL=1e-6b`],
+        ["v50C Z₈ Organ & 4-Organ Bus", `Z₈ ZS=${fmt(v50c?.panels?.test_z8_zs_L4_6_8?.z8_organ?.accuracy)} (p=4.1e-25) · 4-Organ Bus D4=${fmt(v50c?.simultaneous_4organ_bus?.d4_4organ_bus_acc)} Z₈=${fmt(v50c?.simultaneous_4organ_bus?.z8_4organ_bus_acc)} (0.0pp crosstalk)`],
+        ["v51A Live model.generate(24 tok)", `Wild=${fmt(v51a?.panels?.wild_code_L4_6_8_generate?.live_bus_em)} · Z₈=${fmt(v51a?.panels?.z8_ledger_L4_6_8_generate?.live_bus_em)} · Halt=${fmt(v51a?.panels?.active_halt_trap_refusal?.live_bus_refusal_rate)} · Chat 16/16 (100% bit-identical!)`],
+        ["v51B Tri-Arch Z₈ Neural PCIe", `Frozen 43K core: SmolLM2=${fmt(v51b?.recipients?.smollm2_1_7b?.panels?.test_z8_zs_L4_6_8?.transplant?.accuracy)} (KL=0.0b) · OLMo-2-1B=${fmt(v51b?.recipients?.olmo2_1b?.panels?.test_z8_zs_L4_6_8?.transplant?.accuracy)} (KL=1.6e-5b)`],
+        ["v51C Honest Interleaved HOLD", `Mixed doc: D4=${fmt(v51c?.live_bus_scores?.d4_flag_em)} vs Z₈=${fmt(v51c?.live_bus_scores?.z8_ledger_em)} -> proves Clause-Level IGNORE vs Prompt-Gate Law`],
+      ];
+      left.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🧠 v50–v51 Living Modular Brain, Live Generate &amp; Tri-Arch Z₈ PCIe</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#38bdf8;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+    if (right) {
+      const mri = v52c?.live_hf_peft_lora_mri || {};
+      const v44m = v52c?.local_v44b_sidebranch_mri || {};
+      const rows = [
+        ["v52A Infinite Aff(1,R) Lie Organ", `Cont ZS L4-8=${fmt(v52a?.panels?.test_affine_zs_L4_6_8_digits_0_9?.affine_cont?.accuracy)} (MAE=${v52a?.panels?.test_affine_zs_L4_6_8_digits_0_9?.continuous_mae}) · LLM 0..9=${fmt(v52a?.panels?.test_affine_zs_L4_6_8_digits_0_9?.affine_llm?.accuracy)} · Causal +3 & Neg=100%`],
+        ["v52A Out-of-Range Extrapolation", `NEVER-SEEN [-18..-7] U [+10..+18]: ${fmt(v52a?.panels?.test_out_of_range_unseen_integers?.exact_integer_match_acc)} exact integer match (MAE=${v52a?.panels?.test_out_of_range_unseen_integers?.continuous_mae})!`],
+        ["v52B 0-Label Unstructured Prose", `0 bullets, 0 human step labels! Qwen self-labeled 100% (1352/1352) -> Prose L4-8=${fmt(v52b?.panels?.test_prose_zs_L4_6_8?.prose_selfboot?.accuracy)} (Base ${fmt(v52b?.panels?.test_prose_zs_L4_6_8?.base?.accuracy)}, p=1.2e-10) · Unseen Memo=${fmt(v52b?.panels?.test_unseen_memo_style_L4_6?.prose_selfboot?.accuracy)} · KL=0.0b`],
+        ["v52C X-Ray v6.0 PEFT/LoRA MRI", `Live HF ${mri.repo_id || "--"} (${mri.bandwidth_saved_pct || "--"}% saved in ${mri.elapsed_seconds || "--"}s): eff_rank=${mri.summary?.mean_effective_shannon_rank || "--"} vs v44B shield eff_rank=${v44m.mean_effective_shannon_rank || "--"} (80% rank-1!)`],
+      ];
+      right.innerHTML = `<div class="fl-subhead" style="margin-bottom:6px;">🚀 v52 Beyond Finite Groups — Aff(1,R), 0-Label Prose &amp; X-Ray v6.0</div>` +
+        rows.map(([k, v]) => `<div style="font-size:11px;margin:3px 0;"><strong style="color:#34d399;">${esc(k)}:</strong> <span class="mono" style="color:#e2e8f0;">${esc(v)}</span></div>`).join("");
+    }
+  }
+
   function renderV49Deck(v49Gguf, v49Wild) {
     const badge = $("fl-v49-verdict");
     const left = $("fl-v49-gguf-box");
@@ -1103,6 +1152,7 @@
       renderV45OrganBusAndXRayV4Deck(data.v45_graft, data.organ_bus, data.xray_audits);
       renderV46ToV48ModularBrainDeck(data.v46_d4, data.v47_transfer, data.v48_bus);
       renderV49Deck(data.v49_gguf_xray, data.v49_wild_branch);
+      renderV50ToV52Deck(data);
       updatePhaseTelescope();
       runInteractiveXRayClassify("deepseek_official");
       runInteractiveTriage();

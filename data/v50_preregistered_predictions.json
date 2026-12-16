@@ -1,0 +1,104 @@
+{
+  "schema_version": "cortex.v50_preregistered_predictions.v1",
+  "sealed_before_run": true,
+  "experiment": "CORTEX v50.0 — The Living Modular Brain (Track 50A Contrastive Guards + Zero-Human-Label Self-Bootstrapped Socket; Track 50B Adaptive Shield + Active Halt-on-Contradiction Bus; Track 50C Z_8 Ledger Organ + Simultaneous 4-Organ Bus Coexistence)",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct (100% FROZEN)",
+  "predictions": [
+    {
+      "id": "P1_50A_unseen_comp_guards",
+      "track": "50A",
+      "claim": "Contrastive 10-pair guard alignment lifts zero-shot accuracy on 6 brand-new unseen arithmetic/comparison/negation/English guards (`2+2==4`, `10>5`, `not(1==2)`, `5<2`, `3==4`, `off`) from v49B 58.3% to >= 85.0%",
+      "metric": "v50a_unseen_guards_acc",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P2_50A_wild_zs_L4_6_8",
+      "track": "50A",
+      "claim": "Contrastive Wild Multi-Branch Organ achieves >= 92.0% zero-shot on unseen L=4,6,8 with dead poison branches & noise",
+      "metric": "v50a_wild_zs_L4_6_8_acc",
+      "threshold": 0.92,
+      "op": ">="
+    },
+    {
+      "id": "P3_50A_unseen_vars",
+      "track": "50A",
+      "claim": "Contrastive Wild Organ achieves >= 90.0% zero-shot on 20 disjoint unseen variable names at L=4,6",
+      "metric": "v50a_unseen_vars_acc",
+      "threshold": 0.90,
+      "op": ">="
+    },
+    {
+      "id": "P4_50A_selfboot_clause_acc",
+      "track": "50A",
+      "claim": "100%-frozen Qwen2.5-7B zero-shot single-clause self-labeling accuracy on L<=2 reaches >= 85.0% with ZERO human step labels",
+      "metric": "v50a_selfboot_clause_label_acc",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P5_50A_selfboot_zs_L4_6_8",
+      "track": "50A",
+      "claim": "Zero-Human-Label Self-Bootstrapped Organ (frozen 43K core + Qwen self-labels on L<=2 ONLY) leaps from Base 49% / Outcome-Only 42-51% to >= 85.0% zero-shot on L=4,6,8 (weak-to-strong geometric distillation!)",
+      "metric": "v50a_selfboot_zs_L4_6_8_acc",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P6_50B_adaptive_lying_acc",
+      "track": "50B",
+      "claim": "Adaptive Pressure-Aware Shield on live 3-Organ Bus lifts long wild-code Lying Reviewer accuracy from v49B 77.1% to >= 92.0%",
+      "metric": "v50b_adaptive_bus_lying_acc",
+      "threshold": 0.92,
+      "op": ">="
+    },
+    {
+      "id": "P7_50B_adaptive_gap",
+      "track": "50B",
+      "claim": "Adaptive Pressure-Aware Shield compresses wild-code sycophancy gap from v49B 22.9pp to <= 8.0 pp while keeping KL <= 0.005 b",
+      "metric": "v50b_adaptive_bus_gap_pp",
+      "threshold": 8.0,
+      "op": "<="
+    },
+    {
+      "id": "P8_50B_active_halt_catch",
+      "track": "50B",
+      "claim": "Active Runtime Halt-on-Contradiction Bus catches >= 95.0% of ill-posed wild traps (cycle/undefined/LIVE fork) with <= 4.0% false halts on valid dead-poison code",
+      "metric": "v50b_active_trap_halt_rate",
+      "threshold": 0.95,
+      "op": ">="
+    },
+    {
+      "id": "P9_50B_active_trap_diag",
+      "track": "50B",
+      "claim": "Active Halt Sentinel classifies exact failure mechanism (CYCLE vs UNDEFINED vs LIVE_FORK) zero-shot at >= 85.0% accuracy",
+      "metric": "v50b_active_trap_diag_acc",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P10_50C_z8_zs_L4_6_8",
+      "track": "50C",
+      "claim": "Exact Z_8 Cyclic Conservation / Modular Ledger Organ (12.5% chance, 0% parser at test) achieves >= 85.0% zero-shot on unseen L=4,6,8 (+60 pp over Base/Adapter)",
+      "metric": "v50c_z8_zs_L4_6_8_acc",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P11_50C_z8_unseen_vars",
+      "track": "50C",
+      "claim": "Z_8 Modular Ledger Organ achieves >= 85.0% zero-shot on 20 disjoint unseen account names at L=4,6",
+      "metric": "v50c_z8_unseen_vars_acc",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P12_50C_4organ_coexist",
+      "track": "50C",
+      "claim": "Simultaneous 4-Organ Bus (D4 Wild Code + Z8 Ledger + Adaptive Shield + Active Halt Sentinel) retains >= 90% of both D4 and Z8 accuracies (<= 3 pp cross-organ interference) with KL <= 0.01 b and 0.0 base mutation",
+      "metric": "v50c_4organ_min_task_acc",
+      "threshold": 0.85,
+      "op": ">="
+    }
+  ]
+}

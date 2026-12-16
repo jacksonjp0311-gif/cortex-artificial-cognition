@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>From Black Box to Glass Box — James Jackson | CORTEX v49.0.0</title>
-  <meta name="description" content="An open letter by James Jackson introducing CORTEX v49.0.0: Modular Geometric Brain (D4 O(2) Organs, Universal Neural PCIe across Qwen/Llama/OLMo, Live RMSNorm 3-Organ Bus, Crucible Traps) and Zero-Download GGUF/Safetensors Frontier X-Ray v5.0 (1B to 2.8T)." />
+  <title>From Black Box to Glass Box — James Jackson | CORTEX v52.0.0</title>
+  <meta name="description" content="An open letter by James Jackson introducing CORTEX v52.0.0: The Living Modular Brain (Live Autoregressive model.generate() Bus, Tri-Arch Z_8 100/100/100% Universal Neural PCIe, Infinite Non-Abelian Aff(1,R) with 100% Out-of-Range Integer Extrapolation, 0-Human-Label Unstructured Prose Self-Bootstrapping & X-Ray v6.0 PEFT/GGUF/Safetensors Forensics)." />
   <meta property="og:title" content="From Black Box to Glass Box — James Jackson" />
   <meta property="og:description" content="Moving artificial intelligence from blind trust to open, CPU-verifiable glass-box science." />
   <meta property="og:image" content="assets/cortex-hero.png" />
@@ -17,20 +17,21 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">v49.0.0</span>
+        <span class="brand-tag">v52.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link active" href="index.html">Open Letter</a>
         <a class="nav-link" href="why-networks-forget.html">Paper I</a>
         <a class="nav-link" href="what-models-know-vs-say.html">Paper II</a>
         <a class="nav-link" href="modular-geometric-brain.html">Paper III</a>
+        <a class="nav-link" href="living-modular-brain.html">Paper IV</a>
         <a class="nav-link" href="deepseek-v41-official-xray.html">DS-V4.1 Official</a>
         <a class="nav-link" href="blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
         <a class="nav-link" href="0xsero-deepseek-v41-review.html">0xSero Audit</a>
         <a class="nav-link" href="obliteratus-kimi-k31-review.html">Kimi 2.8T Audit</a>
         <a class="nav-link" href="progress.html">Rubric</a>
         <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn-primary" href="modular-geometric-brain.html">Paper III &rarr;</a>
+        <a class="btn-primary" href="living-modular-brain.html">Paper IV &rarr;</a>
       </nav>
     </div>
   </header>
@@ -67,7 +68,7 @@
             <textPath href="#sealTop" startOffset="50%" text-anchor="middle">CORTEX &middot; OPEN SCIENCE</textPath>
           </text>
           <text font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#1d4ed8" letter-spacing="1.1">
-            <textPath href="#sealBottom" startOffset="50%" text-anchor="middle">DEC 16, 2026 &middot; v49.0.0</textPath>
+            <textPath href="#sealBottom" startOffset="50%" text-anchor="middle">DEC 16, 2026 &middot; v52.0.0</textPath>
           </text>
           <circle cx="22" cy="80" r="2.2" fill="#1d4ed8" />
           <circle cx="138" cy="80" r="2.2" fill="#1d4ed8" />
@@ -87,7 +88,7 @@
           <span>&middot;</span>
           <span>December 16, 2026</span>
           <span>&middot;</span>
-          <span>Release v49.0.0</span>
+          <span>Release v52.0.0</span>
         </div>
         <h1 class="letter-title">From Black Box to Glass Box</h1>
         <p class="letter-subtitle">Why the instruments to inspect, verify, and reshape artificial intelligence must belong to everyone.</p>
@@ -145,42 +146,43 @@
       <div class="card-grid">
         <div class="metric-card">
           <div>
-            <div class="metric-label">v45&ndash;v47 &middot; Universal Neural PCIe</div>
-            <div class="metric-val">100% &middot; 3 Families</div>
-            <p class="metric-desc">Exact <strong>43K-param</strong> frozen <code>D<sub>4</sub> &sub; O(2)</code> core trained on <code>Qwen2.5-7B</code> transplants cleanly into <code>SmolLM2-1.7B</code> (Llama) &amp; <code>OLMo-2-1B</code> (QK-Norm): <strong>100.0%</strong> zero-shot <code>L=4,6,8</code>, <strong>100%</strong> unseen nouns, <code>KL=0.000000&ndash;5e-6 b</code> (<strong>326,822&times;</strong> quieter).</p>
+            <div class="metric-label">v50&ndash;v51 &middot; Live Bus &amp; Multi-Group PCIe</div>
+            <div class="metric-val">100% &middot; 16/16 Chat</div>
+            <p class="metric-desc">Live 24-token <code>model.generate()</code> Bus hits <strong>97.9%</strong> wild code &amp; <strong>87.5%</strong> Z<sub>8</sub> with <strong>16/16 bit-identical chat</strong>. ONE frozen <strong>43K</strong> Z<sub>8</sub> core sweeps <strong>100%/100%/100%</strong> across Qwen, SmolLM2 (<code>0.0 b</code> KL) &amp; OLMo-2-1B (<code>1.6e-5 b</code>).</p>
           </div>
-          <a class="metric-foot" href="modular-geometric-brain.html#v47">Read Paper III &amp; Universal PCIe &rarr;</a>
+          <a class="metric-foot" href="living-modular-brain.html#v51">Read Paper IV &amp; Live Bus &rarr;</a>
         </div>
 
         <div class="metric-card">
           <div>
-            <div class="metric-label">v48&ndash;v49 &middot; 3-Organ Bus &amp; Crucible</div>
-            <div class="metric-val">100% &middot; 1.000 AUROC</div>
-            <p class="metric-desc">Stacking the Code Organ + <code>v44B</code> Shield onto the <code>RMSNorm</code> Bus rescues <code>Qwen-7B</code> under lying reviewers (<strong>0.0% &rarr; 100.0%</strong>, <strong>0.00 pp</strong> gap); built-in geometric alarms catch ill-posed traps zero-shot at <strong>1.0000 AUROC</strong> (<strong>122.9&times;</strong> sep).</p>
+            <div class="metric-label">v52A&ndash;B &middot; Infinite Aff(1,R) &amp; 0-Label Prose</div>
+            <div class="metric-val">100% OOR &middot; 94.4%</div>
+            <p class="metric-desc">First non-compact Lie-group organ (<code>Aff(1,R)</code>) hits <strong>100.0% (72/72)</strong> on <strong>never-seen out-of-range integers</strong> (<code>[-18..-7] &cup; [+10..+18]</code>). Crucible self-bootstrapping lifts unstructured prose <strong>47.2% &rarr; 94.4%</strong> with <strong>0 human step labels</strong> (<code>KL=0.0 b</code>).</p>
           </div>
-          <a class="metric-foot" href="modular-geometric-brain.html#v48">Inspect 3-Organ Bus &amp; Traps &rarr;</a>
+          <a class="metric-foot" href="living-modular-brain.html#v52">Inspect Aff(1,R) &amp; Prose Proof &rarr;</a>
         </div>
 
         <div class="metric-card">
           <div>
-            <div class="metric-label">X-Ray v4.0 &amp; v5.0 &middot; Safetensors + GGUF</div>
-            <div class="metric-val">2.8T &middot; 16 Quants</div>
-            <p class="metric-desc">Zero-GPU HTTP-Range MRI decodes excised safety concepts directly from <strong>2.8T / 1.56 TB</strong> Kimi weights (<code>R&sup2;=0.99995</code>, <code>46.9 MiB</code> patch) and audits <strong>GGUF &amp; Cross-Format Safetensors&harr;GGUF</strong> across 16 GGML formats (<code>Q8_0&ndash;Q2_K</code>) + 39 GB local 35B diffs.</p>
+            <div class="metric-label">X-Ray v4.0&ndash;v6.0 &middot; Safetensors + GGUF + PEFT</div>
+            <div class="metric-val">2.8T &middot; 90.6% Saved</div>
+            <p class="metric-desc">Zero-GPU HTTP-Range MRI audits <strong>2.8T Kimi</strong> (<code>R&sup2;=0.99995</code>), <strong>16 GGUF quant formats</strong>, and live HF <strong>PEFT/LoRA</strong> via exact QR-SVD (<code>eff_rank=1.75</code> surgical <code>v44B</code> vs <code>8.03</code> broad LoRA).</p>
           </div>
-          <a class="metric-foot" href="obliteratus-kimi-k31-review.html">Inspect 2.8T &amp; GGUF X-Ray &rarr;</a>
+          <a class="metric-foot" href="living-modular-brain.html#v52">Inspect X-Ray v6.0 Forensics &rarr;</a>
         </div>
       </div>
 
       <!-- Run the Tool & CPU Verifier -->
       <div class="cta-panel">
-        <h3>Run CORTEX v49.0.0 &amp; Verify All Receipts on CPU (Zero GPU Required)</h3>
-        <p>Works locally across Windows, macOS, and Linux with AMD ROCm / NVIDIA CUDA / Apple MPS GPU or CPU auto-switching. Zero GPU required to verify all <code>v1.0&ndash;v49.0</code> receipts (Paper I, Paper II, Paper III Modular Geometric Brain, and X-Ray v4/v5 Safetensors &amp; GGUF forensics).</p>
+        <h3>Run CORTEX v52.0.0 &amp; Verify All Receipts on CPU (Zero GPU Required)</h3>
+        <p>Works locally across Windows, macOS, and Linux with AMD ROCm / NVIDIA CUDA / Apple MPS GPU or CPU auto-switching. Zero GPU required to verify all <code>v1.0&ndash;v52.0</code> receipts (Papers I&ndash;IV, Live Autoregressive Organ Bus, Infinite <code>Aff(1,R)</code>, 0-Label Prose, and X-Ray v4/v5/v6 forensics).</p>
         <div class="code-strip">git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
 cd cortex-artificial-cognition
-pip install -e ".[xray]" &amp;&amp; cortex verify   # Full CPU-only audit across v1.0-v49.0
-cortex xray --inspect-gguf Qwen/Qwen2.5-1.5B-Instruct-GGUF:qwen2.5-1.5b-instruct-q4_k_m.gguf</div>
+pip install -e ".[xray]" &amp;&amp; cortex verify   # Full CPU-only audit across v1.0-v52.0
+cortex xray --inspect-peft 9mark9/fin-lora-news-qwen2.5-1.5b</div>
         <div class="cta-actions">
-          <a class="btn-white" href="modular-geometric-brain.html">🧠 Paper III: Modular Geometric Brain (v49.0)</a>
+          <a class="btn-white" href="living-modular-brain.html">🧬 Paper IV: The Living Modular Brain (v52.0)</a>
+          <a class="btn-outline-white" href="modular-geometric-brain.html">🧩 Paper III: Modular Brain</a>
           <a class="btn-outline-white" href="what-models-know-vs-say.html">🔭 Paper II: Know vs. Say</a>
           <a class="btn-outline-white" href="why-networks-forget.html">📄 Paper I: Why Networks Forget</a>
           <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">Explore Repository on GitHub</a>

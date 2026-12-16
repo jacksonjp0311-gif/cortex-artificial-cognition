@@ -9,7 +9,8 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-geometric-brain.html"><strong>🧩 Paper III: The Modular Geometric Brain (v49.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-geometric-brain.html"><strong>🧩 Paper III: The Modular Geometric Brain</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/living-modular-brain.html"><strong>🧬 Paper IV: The Living Modular Brain (v52.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/deepseek-v41-official-xray.html"><strong>🔬 Official DeepSeek-V4.1 X-Ray</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/blackfrost-deepseek-v41-review.html"><strong>🛡️ Blackfrost Audit</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/0xsero-deepseek-v41-review.html"><strong>⚡ 0xSero MXFP4 Audit</strong></a> &nbsp;&middot;&nbsp;
@@ -19,12 +20,12 @@
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v49.0.0%20Modular%20Brain%20%2B%20GGUF%20X--Ray%20v5.0-111827?style=for-the-badge" alt="Version v49.0.0" />
-  <img src="https://img.shields.io/badge/Universal%20Neural%20PCIe-43K%20Frozen%20Core%20%E2%86%92%20100%25%20Qwen%2FLlama%2FOLMo-059669?style=for-the-badge" alt="Universal Neural PCIe Tri-Family Transplant" />
-  <img src="https://img.shields.io/badge/3--Organ%20Bus%20%2B%20Crucible-100%25%20Lying%20Rescue%20%C2%B7%201.0000%20Trap%20AUROC-7c3aed?style=for-the-badge" alt="Live 3-Organ Bus and Crucible Trap Sentinel" />
-  <img src="https://img.shields.io/badge/cortex%20xray%20v5.0-2.8T%20Safetensors%20%2B%2016%20GGUF%20Quants%20%280%20GPU%29-2563eb?style=for-the-badge" alt="cortex xray v5.0 Safetensors and GGUF" />
-  <img src="https://img.shields.io/badge/Pre--Reg%20v45--v49-56%2F60%20Hits%20%2893.3%25%29%20%C2%B7%200.0%20Base%20Mut-be123c?style=for-the-badge" alt="Pre-Registered v45-v49 56/60 Hits" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-98.0%25%20%28v49.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 98.0%" />
+  <img src="https://img.shields.io/badge/version-v52.0.0%20Living%20Modular%20Brain%20%2B%20X--Ray%20v6.0-111827?style=for-the-badge" alt="Version v52.0.0" />
+  <img src="https://img.shields.io/badge/Tri--Arch%20Z8%20Neural%20PCIe-100%25%20%2F%20100%25%20%2F%20100%25%20%2843K%20Frozen%20Core%29-059669?style=for-the-badge" alt="Tri-Arch Z8 Universal Neural PCIe" />
+  <img src="https://img.shields.io/badge/Infinite%20Aff%281%2CR%29-100.0%25%20Never--Seen%20Out--of--Range%20Ints-7c3aed?style=for-the-badge" alt="Infinite Aff(1,R) Out-of-Range Extrapolation" />
+  <img src="https://img.shields.io/badge/0--Label%20Unstructured%20Prose-94.4%25%20ZS%20%28KL%3D0.0b%2C%200%20Human%20Labels%29-2563eb?style=for-the-badge" alt="Zero-Human-Label Unstructured Prose Self-Bootstrap" />
+  <img src="https://img.shields.io/badge/Live%20model.generate%28%29-97.9%25%20Wild%20%C2%B7%2016%2F16%20Bit--Identical%20Chat-be123c?style=for-the-badge" alt="Live Autoregressive model.generate Bus" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-99.0%25%20%28v52.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 99.0%" />
 </p>
 
 ---
@@ -61,6 +62,39 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v50.0.0 → v52.0.0` (**THE LIVING MODULAR BRAIN: LIVE `model.generate()` BUS, TRI-ARCH $\mathbb{Z}_8$ `100/100/100%`, INFINITE $\text{Aff}(1,\mathbb{R})$ `100%` OUT-OF-RANGE EXTRAPOLATION, `0`-HUMAN-LABEL UNSTRUCTURED PROSE & X-RAY v6.0**)
+
+> **Paper IV Web Edition:** [The Living Modular Brain: Beyond Finite Groups](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/living-modular-brain.html) (`9` Cryptographically Sealed Receipts · `v52` Swept **`7/7 ALL STRONG_PASS`** · `0.0` Base Weight & Frozen Core Mutation)
+> - **v52A — Infinite Non-Abelian $\text{Aff}(1, \mathbb{R})$ Lie-Group Organ (`STRONG_PASS 4/4`, `539.95 s`):** [v52_trackA_affine_lie_organ_7b.json](data/v52_trackA_affine_lie_organ_7b.json) (`SHA: 972e3032...`)
+> - **v52B — Zero-Human-Label Unstructured Prose Self-Bootstrap (`STRONG_PASS 2/2`, `487.65 s`):** [v52_trackB_unstructured_prose_selfboot_7b.json](data/v52_trackB_unstructured_prose_selfboot_7b.json) (`SHA: 92297743...`)
+> - **v52C — X-Ray v6.0 Zero-Download PEFT/LoRA QR-SVD Forensics (`STRONG_PASS`, `17.23 s`, `0` GPU):** [v52_trackC_xray_v6_peft_forensics.json](data/v52_trackC_xray_v6_peft_forensics.json) (`SHA: 04781ee5...`)
+> - **v51A/B/C — Live `model.generate(24 tok)` Bus + Tri-Arch $\mathbb{Z}_8$ `100/100/100%` PCIe + Interleaved Frontier:** [v51A](data/v51_trackA_live_generate_bus_7b.json) (`143f7045...`) · [v51B](data/v51_trackB_z8_cross_arch_transplant.json) (`7a786a55...`) · [v51C](data/v51_trackC_dual_organ_joint_prompt_7b.json) (`ca2a7143...`)
+> - **v50A/B/C — Contrastive Wild Guards + Crucible SelfBoot + Adaptive Shield (`2.08 pp` gap) + $\mathbb{Z}_8$ `100%` 4-Organ Bus:** [v50A](data/v50_trackA_contrastive_and_selfboot_7b.json) (`ed2de2e4...`) · [v50B](data/v50_trackB_adaptive_halt_bus_7b.json) (`965d8ad1...`) · [v50C](data/v50_trackC_z8_ledger_4organ_bus_7b.json) (`44141c39...`)
+
+- **1. Beyond Finite Groups: Infinite Non-Abelian $\text{Aff}(1, \mathbb{R})$ & `100.0%` Out-of-Range Extrapolation (`v52A`):** Trained strictly on `L ≤ 3` with answers in `[0, 9]`, `CortexGraftAffineOrgan` extrapolates zero-shot to **`93.3%`** frozen-LLM digit readout / **`100.0%` (`90/90`)** continuous exactness (`p = 3.31e-24`, `79` fixes / `0` breaks, `KL = 5.9e-5 b`), **`100.0%` (`72/72`, `MAE = 0.027`)** exact integer match on **never-seen out-of-range integers `[-18, -7] ∪ [+10, +18]`**, **`91.7%`** LLM / **`100.0%`** Cont on 20 unseen variables, and **`100.0%`** causal `+3` & `-y` interventions!
+- **2. Zero-Human-Label Unstructured Prose Self-Bootstrapping (`v52B`):** Drops all bullet lists and code syntax. Frozen `Qwen2.5-7B` (`47.2%` globally) self-labeled `1,352/1,352` (`100.0%`) standalone `L ≤ 2` sentences; Crucible verified `220/220` chains (`0` human step labels!), lifting unstructured English paragraphs `L=4,6,8` from **`47.2% → 94.4%`** (`34` fixes / `0` breaks, `p = 1.16e-10`), unseen Incident Memo prose to **`87.5%`**, and **`KL = 0.000000` bits**!
+- **3. Live Multi-Token `model.generate()` Organ Bus & Tri-Arch $\mathbb{Z}_8$ Universal Neural PCIe (`v50C`, `v51A`, `v51B`):** Prefill-only `CortexLiveGenerationBus` (`cortex_lab/live_bus.py`) steers real 24-token `model.generate()` to **`97.9%`** wild code (`p = 1.55e-6`) and **`87.5%`** $\mathbb{Z}_8$ ledger (`p = 2.33e-10`), emits explicit `[CORTEX HALT: CYCLE / LIVE_FORK]` refusals on **`85.4%`** of impossible traps (Base hallucinated `100%`), and keeps **`16/16` (`100.0%`)** 24-token general-chat replies bit-for-bit identical! Meanwhile, ONE 100%-frozen `43,031`-param $\mathbb{Z}_8$ core sweeps **`100.0% / 100.0% / 100.0%`** across `Qwen2.5-7B` (`p=4.1e-25`), `SmolLM2-1.7B` (`p=8.3e-25`, `KL=0.0 b`), and `OLMo-2-1B` (`p=5.2e-26`, `KL=1.6e-5 b`).
+- **4. X-Ray v6.0 Zero-Download PEFT/LoRA QR-SVD Forensics (`v52C`) & Honest Boundaries:** `cortex xray --inspect-peft` computes exact singular spectra of `ΔW = (α/r)BA` in `<1 ms` CPU via thin QR (`90.55%` bandwidth saved on live HF LoRA), showing surgical `v44B` shield energy lives in rank-1 (`eff_rank = 1.75`, `80.0%` top-1) vs diffuse LoRA (`eff_rank = 8.03`). Honest `v51C` boundary preserved: interleaving `D_4 + Z_8` inside ONE mixed document kept `D_4 = 91.7%` while whole-prompt quiet training cut `Z_8` to `12.5%`, revealing the **Clause-Level `IGNORE` Isolation Law**.
+
+```bash
+pip install -e ".[xray]"
+cortex verify                                            # Full offline CPU verification across v1.0-v52.0
+cortex xray --detect-format Qwen/Qwen2.5-1.5B-Instruct-GGUF
+cortex xray --inspect-peft 9mark9/fin-lora-news-qwen2.5-1.5b
+```
+
+<p align="center">
+  <img src="docs/assets/v50_living_modular_brain.svg" alt="CORTEX v50.0 Living Modular Brain Results" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/assets/v51_live_gen_and_z8_pcie.svg" alt="CORTEX v51.0 Live Multi-Token Generation and Tri-Arch Z_8 Universal Neural PCIe" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/assets/v52_beyond_finite_groups.svg" alt="CORTEX v52.0 Beyond Finite Groups: Aff(1,R), 0-Label Prose Self-Bootstrap, and X-Ray v6.0" width="100%" />
+</p>
 
 ---
 

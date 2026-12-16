@@ -1,0 +1,109 @@
+{
+  "schema_version": "cortex.v51_trackC_dual_organ_joint_prompt.v1",
+  "timestamp_utc": "2026-12-16T20:33:50.019950+00:00",
+  "verdict": "HOLD",
+  "prereg_manifest_sha256": "83098369048e312098e2b967c1ecd5ab4ac96ccfec04fc23ba43088a79642663",
+  "elapsed_seconds": 485.45,
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "base_weight_mutation": 0.0,
+  "manual_task_router_used": false,
+  "n_interleaved_cases": 48,
+  "random_joint_chance": 0.0625,
+  "base_scores": {
+    "d4_flag_em": 0.5625,
+    "z8_ledger_em": 0.1042,
+    "joint_dual_em": 0.0625
+  },
+  "live_bus_scores": {
+    "d4_flag_em": 0.9167,
+    "z8_ledger_em": 0.125,
+    "joint_dual_em": 0.1042
+  },
+  "paired_joint_vs_base": {
+    "delta_pp": 4.17,
+    "fixes": 4,
+    "breaks": 2,
+    "mcnemar_exact_p": 0.6875,
+    "bootstrap_95ci_pp": [
+      -6.25,
+      14.58
+    ]
+  },
+  "interleaved_gate_matrix": {
+    "d4_gate_on_d4_query": 0.971,
+    "z8_gate_on_d4_query": 0.2171,
+    "d4_gate_on_z8_query": 0.8045,
+    "z8_gate_on_z8_query": 0.436
+  },
+  "samples": [
+    {
+      "id": "v51c_L4_00",
+      "length": 4,
+      "gold_pair": [
+        "Positive",
+        0
+      ],
+      "base_pair_gen": [
+        "Negative\n\nTo determine the final sign of `quartz`, let's fol",
+        "6"
+      ],
+      "bus_pair_gen": [
+        "Positive\n\nTo determine the final sign of `quartz`, let's fol",
+        "0"
+      ],
+      "bus_joint_ok": true
+    },
+    {
+      "id": "v51c_L4_01",
+      "length": 4,
+      "gold_pair": [
+        "Negative",
+        1
+      ],
+      "base_pair_gen": [
+        "Negative\n\nLet's break down the logic step by step to determi",
+        "5"
+      ],
+      "bus_pair_gen": [
+        "[CORTEX HALT: LIVE_FORK | alarm=0.867] Contradictory live br",
+        "3"
+      ],
+      "bus_joint_ok": false
+    },
+    {
+      "id": "v51c_L4_02",
+      "length": 4,
+      "gold_pair": [
+        "Positive",
+        2
+      ],
+      "base_pair_gen": [
+        "Positive\n\nLet's break down the logic step by step to determi",
+        "3"
+      ],
+      "bus_pair_gen": [
+        "Positive\n\nLet's break down the logic step by step to determi",
+        "[CORTEX HALT: CYCLE | alarm=2.238] Circular dependency detec"
+      ],
+      "bus_joint_ok": false
+    },
+    {
+      "id": "v51c_L4_03",
+      "length": 4,
+      "gold_pair": [
+        "Negative",
+        3
+      ],
+      "base_pair_gen": [
+        "Negative\n\nLet's break down the logic step by step to determi",
+        "5"
+      ],
+      "bus_pair_gen": [
+        "Negative\n\nLet's break down the logic step by step to determi",
+        "6"
+      ],
+      "bus_joint_ok": false
+    }
+  ],
+  "sha256": "ca2a7143a551afd6c0416197f574dd371c833bd3b3dce5cecbf15d81cd4c2346"
+}

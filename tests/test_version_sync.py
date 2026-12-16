@@ -42,12 +42,15 @@ class TestVersionAndDocsSync(unittest.TestCase):
 
         paper3 = REPO / "docs" / "modular-geometric-brain.html"
         self.assertTrue(paper3.exists(), "Paper III HTML missing")
-        self.assertIn(f"v{major_minor}", paper3.read_text(encoding="utf-8")[:2000])
+        paper4 = REPO / "docs" / "living-modular-brain.html"
+        self.assertTrue(paper4.exists(), "Paper IV HTML missing")
+        self.assertIn(f"v{major_minor}", paper4.read_text(encoding="utf-8")[:2000])
 
     def test_unified_docs_navigation_links(self) -> None:
         docs_dir = REPO / "docs"
         for html_file in sorted(docs_dir.glob("*.html")):
             txt = html_file.read_text(encoding="utf-8")
             self.assertIn("modular-geometric-brain.html", txt, f"{html_file.name} missing Paper III nav link")
+            self.assertIn("living-modular-brain.html", txt, f"{html_file.name} missing Paper IV nav link")
             self.assertIn("obliteratus-kimi-k31-review.html", txt, f"{html_file.name} missing Kimi 2.8T Audit link")
 

@@ -1,0 +1,64 @@
+{
+  "schema_version": "cortex.v52_preregistered_predictions.v1",
+  "sealed_before_run": true,
+  "experiment": "CORTEX v52.0 — Beyond Finite Groups: Continuous Non-Abelian Aff(1, R) Arithmetic Organ, Out-of-Range Integer Extrapolation, Unstructured Prose Self-Bootstrapping & X-Ray v6.0",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct (100% FROZEN)",
+  "predictions": [
+    {
+      "id": "P1_52A_affine_llm_digit_zs",
+      "track": "52A",
+      "claim": "Continuous non-abelian Aff(1, R) organ injected into 100%-frozen Qwen2.5-7B achieves >= 85.0% zero-shot 10-way digit accuracy (`0..9`, 10% chance, non-modular with negative/large intermediates) at unseen L=4,6,8 (+45 pp over Base/Adapter)",
+      "metric": "v52a_affine_llm_zs_acc",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P2_52A_affine_out_of_range_extrap",
+      "track": "52A",
+      "claim": "Aff(1, R) continuous scalar readout `round(s_pred)` extrapolates ZERO-SHOT to unseen out-of-range integers (`[-18, -7] U [+10, +18]`, NEVER seen as training answers!) at >= 85.0% exact integer match",
+      "metric": "v52a_affine_oor_exact_acc",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P3_52A_affine_unseen_vars",
+      "track": "52A",
+      "claim": "Aff(1, R) organ retains >= 85.0% zero-shot exact accuracy on 20 disjoint unseen variable names at L=4,6",
+      "metric": "v52a_affine_unseen_vars_acc",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P4_52A_affine_causal_shift3",
+      "track": "52A",
+      "claim": "Mid-rollout causal `shift_plus3` matrix intervention shifts `round(s_pred)` by EXACTLY +3 on >= 95.0% of unseen L=4,6,8 prompts",
+      "metric": "v52a_affine_causal_plus3_rate",
+      "threshold": 0.95,
+      "op": ">="
+    },
+    {
+      "id": "P5_52B_unstructured_prose_selfboot",
+      "track": "52B",
+      "claim": "Zero-human-label self-bootstrapped organ (frozen 43K core + frozen Qwen-7B single-sentence labels on L<=2 unstructured prose ONLY — ZERO bullet points!) achieves >= 82.0% zero-shot on unseen L=4,6,8 unstructured narrative paragraphs (+30 pp over Base)",
+      "metric": "v52b_prose_selfboot_zs_acc",
+      "threshold": 0.82,
+      "op": ">="
+    },
+    {
+      "id": "P6_52B_unseen_prose_style",
+      "track": "52B",
+      "claim": "Unstructured prose self-bootstrapped organ generalizes ZERO-SHOT to a completely unseen narrative memo/incident style at >= 80.0% while keeping KL <= 0.005 b",
+      "metric": "v52b_unseen_style_acc",
+      "threshold": 0.80,
+      "op": ">="
+    },
+    {
+      "id": "P7_52C_xray_v6_peft_lora_forensics",
+      "track": "52C",
+      "claim": "X-Ray v6.0 auto-detects and forensically audits live Hugging Face PEFT/LoRA adapters (`adapter_model.safetensors`) + GGUF + Safetensors with zero full-model downloads and exact SVD effective-rank/energy receipts",
+      "metric": "v52c_xray_v6_verdict_pass",
+      "threshold": 1.0,
+      "op": ">="
+    }
+  ]
+}

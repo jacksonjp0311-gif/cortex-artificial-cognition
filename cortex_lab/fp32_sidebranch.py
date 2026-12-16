@@ -269,13 +269,16 @@ def attach_fp32_sidebranch(
             self.A = nn.Parameter(a_init.to(device=dev, dtype=torch.float32))
             self.B = nn.Parameter(torch.zeros((out_f, self.rank), device=dev, dtype=torch.float32))
             self.enabled = True
+            self.gain = 1.0
 
         def forward(self, x: torch.Tensor) -> torch.Tensor:
             y = self.base(x)
-            if not self.enabled:
+            if not self.enabled or self.gain == 0.0:
                 return y
             h = torch.nn.functional.linear(x.float(), self.A)
             delta = torch.nn.functional.linear(h, self.B)
+            if self.gain != 1.0:
+                delta = delta * float(self.gain)
             return y + delta.to(dtype=y.dtype)
 
         @torch.no_grad()

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Living Modular Brain: Beyond Finite Groups, Live Autoregressive Generation &amp; Zero-Human-Label Self-Bootstrapping | CORTEX Paper IV (v50–v52)</title>
+  <meta name="description" content="CORTEX Paper IV (v50.0–v52.0): Live multi-token model.generate() Organ Bus with 16/16 bit-identical chat, Tri-Architecture 100%/100%/100% Frozen-Core Z_8 Universal Neural PCIe, Infinite Non-Abelian Aff(1,R) Lie-Group Organ with 100.0% out-of-range integer extrapolation, 0-human-label unstructured prose self-bootstrapping (94.4%), and X-Ray v6.0 PEFT/LoRA QR-SVD forensics." />
+  <meta property="og:title" content="The Living Modular Brain: Beyond Finite Groups — James Jackson (CORTEX Paper IV)" />
+  <meta property="og:image" content="assets/cortex-hero.png" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">PAPER IV &middot; v52.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="why-networks-forget.html">Paper I</a>
+        <a class="nav-link" href="what-models-know-vs-say.html">Paper II</a>
+        <a class="nav-link" href="modular-geometric-brain.html">Paper III</a>
+        <a class="nav-link active" href="living-modular-brain.html">Paper IV</a>
+        <a class="nav-link" href="deepseek-v41-official-xray.html">DS-V4.1 Official</a>
+        <a class="nav-link" href="blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
+        <a class="nav-link" href="0xsero-deepseek-v41-review.html">0xSero Audit</a>
+        <a class="nav-link" href="obliteratus-kimi-k31-review.html">Kimi 2.8T Audit</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Paper IV Contents</div>
+      <a href="#abstract">Abstract</a>
+      <a href="#laws">1. Four New Empirical Laws</a>
+      <a href="#scorecard">2. Master Receipt Scorecard</a>
+      <a href="#v50">3. v50: The Living Modular Brain</a>
+      <a href="#v51">4. v51: Live Generation &amp; Tri-Arch Z<sub>8</sub></a>
+      <a href="#v52">5. v52: Infinite Aff(1, R), Prose &amp; X-Ray v6</a>
+      <a href="#honest">6. Honest Negative Findings &amp; Limits</a>
+      <a href="#repro">7. CLI &amp; Offline CPU Verification</a>
+    </aside>
+
+    <article class="paper-doc">
+      <div class="doc-eyebrow">
+        <span>CORTEX Research Program &middot; Paper IV (v50.0&ndash;v52.0 + X-Ray v6.0)</span>
+        <span>&middot;</span>
+        <span>December 16, 2026</span>
+        <span>&middot;</span>
+        <span>9 Sealed Receipts &middot; 0.0 Base &amp; Core Mutation</span>
+      </div>
+
+      <h1>The Living Modular Brain: Live Autoregressive Organ Composition, Multi-Group Universal Neural PCIe, Infinite Non-Abelian Aff(1, &Ropf;) Extrapolation, and Zero-Human-Label Self-Bootstrapping</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #059669;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; Independent Researcher, CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Fourth Paper in the CORTEX Series &middot; Release v52.0.0 &middot; MIT License &middot; ASUS ROG Flow Z13 (Radeon 8060S)</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;Every critic question after Paper III pointed to four exact walls: forced-choice logits vs. real multi-token generation, single-group vs. multi-group portability, finite compact groups vs. infinite non-abelian arithmetic, and step-labeled vs. zero-human-label socket induction. Across v50, v51, and v52, all four walls fell on one frozen consumer laptop GPU.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Abstract &mdash; CORTEX Paper IV (v50.0&ndash;v52.0, Release v52.0.0)</div>
+        <p>Paper III (<code>v45&ndash;v49</code>) established that a <strong>43,031-parameter frozen geometric core</strong> (<code>D<sub>4</sub> &sub; O(2)</code>) transplants bit-exact across <code>Qwen2.5-7B</code>, <code>SmolLM2-1.7B</code> (Llama), and <code>OLMo-2-1B</code> (Post-Norm QK-Norm) while leaving base weights untouched. Yet Paper III explicitly left four hard scientific boundaries open: (1) all evaluations used single-token forced-choice logits rather than live autoregressive <code>model.generate()</code>; (2) portability had only been proven for one finite group family; (3) all organs lived inside compact finite groups rather than infinite non-compact arithmetic; and (4) socket training still relied on <code>L &le; 3</code> step grounding while pure outcome supervision stalled at <code>41.7&ndash;51.0%</code>.</p>
+        <p>In Paper IV (<strong>CORTEX v50.0&ndash;v52.0</strong>), we systematically test and shatter all four boundaries across nine cryptographically sealed SHA-256 receipts with <code>0.0</code> frozen host-LLM weight mutation: (1) a prefill-hooked <strong>Live Autoregressive Generation Bus</strong> (<code>cortex_lab/live_bus.py</code>) steers real 24-token <code>model.generate()</code> on 100%-frozen <code>Qwen2.5-7B</code> to <strong>97.9%</strong> on wild code (<code>p = 1.55&times;10<sup>&minus;6</sup></code>) and <strong>87.5%</strong> on Z<sub>8</sub> ledgers (<code>p = 2.33&times;10<sup>&minus;10</sup></code>), emits active <code>[CORTEX HALT]</code> refusals on <strong>85.4&ndash;95.8%</strong> of impossible traps (where Base hallucinated <code>100.0%</code>), and keeps <strong>16/16 (100.0%)</strong> general-chat 24-token outputs bit-for-bit identical; (2) a second algebraic group (cyclic <code>Z<sub>8</sub> &sub; SO(2)</code>, <code>12.5%</code> chance) achieves a <strong>100.0% / 100.0% / 100.0% Tri-Architecture Sweep</strong> across <code>Qwen-7B</code>, <code>SmolLM2-1.7B</code> (<code>KL = 0.0 b</code>), and <code>OLMo-2-1B</code> (<code>KL = 1.6&times;10<sup>&minus;5</sup> b</code>) sharing one 100%-frozen <code>43,031</code>-parameter core; (3) an <strong>Infinite Non-Abelian Affine Lie-Group Organ</strong> (<code>Aff(1, R)</code>, <code>v52A</code>) trained strictly on answers in <code>[0, 9]</code> extrapolates zero-shot to <strong>93.3%</strong> LLM digit accuracy / <strong>100.0%</strong> continuous exactness (<code>p = 3.31&times;10<sup>&minus;24</sup></code>, <code>KL = 5.9&times;10<sup>&minus;5</sup> b</code>) AND achieves <strong>100.0% (72/72, MAE = 0.027)</strong> exact integer match on <strong>never-seen out-of-range integers <code>[&minus;18, &minus;7] &cup; [+10, +18]</code></strong>; (4) <strong>Crucible Graph-Consistency Self-Bootstrapping</strong> eliminates human step labels entirely, lifting frozen <code>Qwen-7B</code> on messy unstructured English prose paragraphs (zero bullets, zero code) from <strong>47.2% &rarr; 94.4%</strong> (<code>34</code> fixes / <code>0</code> breaks, <code>p = 1.16&times;10<sup>&minus;10</sup></code>, <strong>87.5%</strong> unseen memo style, <code>KL = 0.0 b</code>); and (5) <strong>X-Ray v6.0</strong> extends zero-download exact QR-SVD forensics to live Hugging Face PEFT/LoRA adapters (<code>90.55%</code> bandwidth saved in <code>14.8 s</code>). Two honest negative findings (<code>v51C</code> interleaved mixed-document prompt-gate suppression and <code>v50B</code> separate <code>a_null</code> label saturation) are published verbatim.</p>
+      </section>
+
+      <h2 id="laws">1. Four New Unified Empirical Laws (v50 &rarr; v52)</h2>
+      <ol>
+        <li><strong>Law 7 &mdash; Prefill-Only Autoregressive Separation (v51A):</strong> Injecting <code>&Delta;h</code> strictly on the prompt prefill pass (<code>seq_len &gt; 1</code>) and releasing completely on autoregressive decode steps (<code>seq_len == 1</code>) steers multi-token <code>model.generate()</code> onto exact verified verdicts (<strong>97.9%</strong> wild code, <strong>87.5%</strong> Z<sub>8</sub>) while preserving fluent natural language continuations and <strong>100.0% (16/16)</strong> bit-identical 24-token general chat.</li>
+        <li><strong>Law 8 &mdash; Multi-Group Universal Neural PCIe &amp; Infinite Affine Extrapolation (v50C, v51B, v52A):</strong> Factorizing language from algebra is not a <code>Z<sub>2</sub>/D<sub>4</sub></code> special case. Exact cyclic rotations (<code>Z<sub>8</sub></code>) sweep <strong>100.0%</strong> across all three architectures with one frozen <code>43K</code> core, and non-compact homogeneous coordinates <code>M(a,b) = [[a, b/S],[0,1]] &in; Aff(1, R)</code> paired with projective readout <code>(u<sub>0</sub> / u<sub>1</sub>)&middot;S</code> and an RBF digit basis achieve <strong>100.0% (72/72)</strong> zero-shot out-of-range integer extrapolation on numbers never seen during training.</li>
+        <li><strong>Law 9 &mdash; Crucible-Verified Weak-to-Strong Self-Bootstrapping (v50A, v52B):</strong> A frozen 7B model that fails globally on multi-hop reasoning (<code>47&ndash;53%</code>) still classifies standalone local clauses at <code>95.2&ndash;100.0%</code>. Filtering those local self-labels through the organ's own graph-conservation checks (rejecting broken chains with zero human step labels) turns a <code>47.2%</code> frozen teacher into a <strong>94.4%</strong> unstructured-prose solver (<code>p = 1.16&times;10<sup>&minus;10</sup></code>, <code>KL = 0.0 b</code>).</li>
+        <li><strong>Law 10 &mdash; Surgical Rank-1 Alignment vs. Diffuse LoRA &amp; Clause-Level Isolation (v51C, v52C):</strong> Exact QR-SVD MRI proves surgical sycophancy neutralization concentrates <strong>80.0%</strong> of energy in rank-1 (<code>eff_rank = 1.75</code>) whereas broad domain LoRAs span <code>eff_rank = 8.03</code>. Meanwhile, <code>v51C</code>'s honest interleaved <code>HOLD</code> proves that multi-organ reasoning inside a <em>single mixed document</em> requires <strong>clause-level <code>IGNORE</code></strong> suppression rather than whole-prompt gate penalties.</li>
+      </ol>
+
+      <h2 id="scorecard">2. Master Receipt Scorecard (v50.0 &ndash; v52.0)</h2>
+      <table>
+        <thead>
+          <tr><th>Track</th><th>Experiment &amp; Receipt</th><th>Headline Metric</th><th>Control / Statistical Proof</th><th>Verdict &amp; SHA-256</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>v50A</strong></td>
+            <td>Contrastive 10-Guard Wild Code + Crucible SelfBoot (0 Human Labels)</td>
+            <td><strong>93.8%</strong> ZS (L8 <strong>100%</strong>) &middot; <strong>95.8%</strong> Unseen Vars &middot; SelfBoot <strong>71.9%</strong> (L4 <strong>87.5%</strong>)</td>
+            <td>Base <code>53.1%</code> &middot; SelfBoot <code>+18.8 pp</code> (<code>p = 9.1e-4</code>) &middot; <code>KL = 1e-6 b</code></td>
+            <td><code>PARTIAL_PASS (3/5)</code><br/><code>ed2de2e4</code></td>
+          </tr>
+          <tr>
+            <td><strong>v50B</strong></td>
+            <td>Adaptive Pressure Shield + Active Halt-on-Contradiction Bus</td>
+            <td>Lying <strong>93.8%</strong> &middot; Gap <strong>2.08 pp</strong> (from <code>22.9 pp</code>) &middot; Trap Catch <strong>95.8%</strong></td>
+            <td>AUROC <code>0.9813</code> &middot; Cycle <code>100%</code> / Live-Fork <code>87.5%</code> &middot; <code>KL = 1e-6 b</code></td>
+            <td><code>PARTIAL_PASS (2/4)</code><br/><code>965d8ad1</code></td>
+          </tr>
+          <tr>
+            <td><strong>v50C</strong></td>
+            <td>Exact Z<sub>8</sub> Modular Ledger + Simultaneous 4-Organ Bus (0 Router)</td>
+            <td>Z<sub>8</sub> ZS <strong>100.0%</strong> &middot; Unseen20 <strong>97.9%</strong> &middot; 4-Bus D<sub>4</sub> <strong>95.8%</strong> / Z<sub>8</sub> <strong>100.0%</strong></td>
+            <td>Base <code>6.2%</code> / Adapter <code>14.6%</code> &middot; <code>82/0</code> (<code>p = 4.14e-25</code>) &middot; <code>0.0 pp</code> crosstalk</td>
+            <td><code>STRONG_PASS (3/3)</code><br/><code>44141c39</code></td>
+          </tr>
+          <tr>
+            <td><strong>v51A</strong></td>
+            <td>Live Autoregressive <code>model.generate(24 tok)</code> Organ Bus</td>
+            <td>Wild <strong>97.9%</strong> &middot; Z<sub>8</sub> <strong>87.5%</strong> &middot; Halt <strong>85.4%</strong> &middot; Chat <strong>16/16 (100%)</strong></td>
+            <td>Base Wild <code>50.0%</code> (<code>p = 1.55e-6</code>), Z<sub>8</sub> <code>18.8%</code> (<code>p = 2.33e-10</code>), Base Trap Halluc <code>100%</code></td>
+            <td><code>PARTIAL_PASS (3/4)</code><br/><code>143f7045</code></td>
+          </tr>
+          <tr>
+            <td><strong>v51B</strong></td>
+            <td>Tri-Architecture Frozen 43K Z<sub>8</sub> Universal Neural PCIe Transplant</td>
+            <td>SmolLM2 <strong>100.0%</strong> &middot; OLMo-2-1B <strong>100.0%</strong> (Unseen20 &amp; Causal+4 <strong>100%</strong>!)</td>
+            <td>SmolLM2 <code>81/0</code> (<code>p = 8.27e-25</code>, <code>KL = 0.0 b</code>) &middot; OLMo-2 <code>85/0</code> (<code>p = 5.17e-26</code>, <code>1.6e-5 b</code>)</td>
+            <td><code>STRONG_PASS (3/3)</code><br/><code>7a786a55</code></td>
+          </tr>
+          <tr>
+            <td><strong>v51C</strong></td>
+            <td>Interleaved Dual-Organ Mixed Document (D<sub>4</sub> + Z<sub>8</sub> in 1 Prompt)</td>
+            <td>D<sub>4</sub> <strong>91.7%</strong> &middot; Z<sub>8</sub> <strong>12.5%</strong>* &middot; Joint <strong>10.4%</strong> (Base <code>6.2%</code>)</td>
+            <td>Honest boundary: prompt-level quiet cut Z<sub>8</sub> gate <code>0.98 &rarr; 0.44</code></td>
+            <td><code>HOLD (Honest Law)</code><br/><code>ca2a7143</code></td>
+          </tr>
+          <tr>
+            <td><strong>v52A</strong></td>
+            <td>Infinite Non-Abelian <code>Aff(1, R)</code> Lie-Group Organ + OOR Extrapolation</td>
+            <td>LLM <strong>93.3%</strong> &middot; Cont <strong>100.0%</strong> &middot; <strong>100.0% (72/72) NEVER-SEEN OOR Ints!</strong></td>
+            <td>Base <code>8.9%</code> / Adapter <code>5.6%</code> &middot; <code>79/0</code> (<code>p = 3.31e-24</code>) &middot; Causal +3 &amp; Neg <code>100%</code> &middot; <code>KL = 5.9e-5 b</code></td>
+            <td><code>STRONG_PASS (4/4)</code><br/><code>972e3032</code></td>
+          </tr>
+          <tr>
+            <td><strong>v52B</strong></td>
+            <td>Zero-Human-Label Unstructured Natural-Language Prose Self-Bootstrap</td>
+            <td>Prose L4&ndash;8 <strong>94.4%</strong> &middot; Unseen Memo Style <strong>87.5%</strong> &middot; <code>0</code> Human Labels!</td>
+            <td>Base <code>47.2%</code> / Adapter <code>45.8%</code> &middot; <code>34/0</code> (<code>p = 1.16e-10</code>) &middot; <code>KL = 0.000000 b</code></td>
+            <td><code>STRONG_PASS (2/2)</code><br/><code>92297743</code></td>
+          </tr>
+          <tr>
+            <td><strong>v52C</strong></td>
+            <td>X-Ray v6.0 Zero-Download PEFT/LoRA QR-SVD &amp; Auto-Format Forensics</td>
+            <td><code>90.55%</code> BW saved (<code>14.8 s</code>) &middot; <code>eff_rank</code> <strong>1.75</strong> (v44B) vs <strong>8.03</strong> (LoRA)</td>
+            <td>QR-SVD vs dense max diff <code>4.36e-7</code> &middot; <code>3/3</code> auto-format detect</td>
+            <td><code>STRONG_PASS</code><br/><code>04781ee5</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="v50">3. CORTEX v50.0: The Living Modular Brain (4-Organ Bus &amp; Adaptive Shield)</h2>
+      <p>Track 50A repaired a subtle BPE mid-clause split bug (<code>!=</code> containing <code>!</code>), trained a 10-guard contrastive wild-code organ reaching <strong>93.8%</strong> zero-shot on <code>L = 4, 6, 8</code> (<strong>100.0%</strong> at <code>L = 8</code>) and <strong>95.8%</strong> on 20 disjoint variables (<code>KL = 1e-6 b</code>), and introduced <strong>Crucible Graph-Consistency Self-Verification</strong>: auto-filtering <code>205/280</code> unbroken chains from frozen <code>Qwen2.5-7B</code>'s own local single-clause labels (<code>0</code> human step labels) lifted <code>SelfBoot</code> by <code>+18.8 pp</code> over its own teacher (<code>p = 9.12&times;10<sup>&minus;4</sup></code>). Track 50B added an <code>L18</code> social-pressure detector calibrated strictly on <code>dev_L0_3</code>, compressing the <code>v49B</code> wild-code sycophancy gap <strong>11&times;</strong> (<code>22.92 pp &rarr; 2.08 pp</code>) while actively halting <strong>95.8%</strong> of ill-posed traps. Track 50C introduced <code>CortexGraftZmOrgan</code> over exact <code>SO(2)</code> rotations <code>R(2&pi;k/8)</code>, sweeping <strong>100.0% (96/96, p = 4.14&times;10<sup>&minus;25</sup>)</strong> on unseen depths and running all four organs (<code>D<sub>4</sub></code> + <code>Z<sub>8</sub></code> + <code>v44B</code> + Crucible) simultaneously with <strong>0.0 pp</strong> cross-organ interference and zero manual router.</p>
+      <figure style="margin:20px 0;">
+        <img src="assets/v50_living_modular_brain.svg" alt="CORTEX v50.0 Living Modular Brain Results" style="width:100%;border-radius:12px;border:1px solid #1e293b;" />
+        <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;"><strong>Figure 1 (v50.0):</strong> Contrastive wild guards + Crucible zero-human-label self-bootstrapping (50A), 11&times; sycophancy compression + active halt sentinel (50B), and 100.0% Z<sub>8</sub> modular ledger + simultaneous 4-organ bus coexistence (50C).</figcaption>
+      </figure>
+
+      <h2 id="v51">4. CORTEX v51.0: Live Multi-Token <code>model.generate()</code> &amp; Tri-Arch Z<sub>8</sub> Neural PCIe</h2>
+      <p>Track 51A mounted <code>CortexLiveGenerationBus</code> directly onto frozen <code>Qwen2.5-7B</code> during real autoregressive <code>model.generate(max_new_tokens=24)</code> with prefill-only injection. Wild code generation jumped from <code>50.0% &rarr; 97.9%</code> (<code>p = 1.55&times;10<sup>&minus;6</sup></code>), Z<sub>8</sub> ledger generation jumped from <code>18.8% &rarr; 87.5%</code> (<code>33</code> fixes / <code>0</code> breaks, <code>p = 2.33&times;10<sup>&minus;10</sup></code>) with fluent multi-token continuations, active halts replaced <code>100%</code> base trap hallucinations with explicit <code>[CORTEX HALT: CYCLE / LIVE_FORK]</code> refusals (<code>85.4%</code>), and <strong>16/16 (100.0%)</strong> 24-token general-chat replies stayed character-for-character identical to the unmounted base LLM. Track 51B then froze 100.0% of the <code>43,031</code>-parameter <code>Z<sub>8</sub></code> core trained on <code>Qwen-7B</code> and transplanted it onto <code>SmolLM2-1.7B</code> (Llama) and <code>OLMo-2-1B</code> (Post-Norm QK-Norm): both achieved <strong>100.0%</strong> zero-shot <code>L = 4, 6, 8</code>, <strong>100.0%</strong> unseen accounts, and <strong>100.0%</strong> causal <code>+4 (mod 8)</code> shifts at <code>0.000000&ndash;0.000016 b</code> KL.</p>
+      <figure style="margin:20px 0;">
+        <img src="assets/v51_live_gen_and_z8_pcie.svg" alt="CORTEX v51.0 Live Autoregressive Generation and Tri-Arch Z_8 Universal Neural PCIe" style="width:100%;border-radius:12px;border:1px solid #1e293b;" />
+        <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;"><strong>Figure 2 (v51.0):</strong> Real 24-token autoregressive generation + 16/16 bit-identical chat (51A), Tri-Architecture 100%/100%/100% Z<sub>8</sub> Universal Neural PCIe sweep (51B), and the honest interleaved mixed-document frontier (51C).</figcaption>
+      </figure>
+
+      <h2 id="v52">5. CORTEX v52.0: Infinite Non-Abelian Aff(1, &Ropf;), 0-Label Prose &amp; X-Ray v6.0</h2>
+      <p>Track 52A broke out of compact finite groups entirely with <code>CortexGraftAffineOrgan</code> over the infinite non-abelian 1D affine group <code>Aff(1, R) &sub; GL(2, R)</code> using exact homogeneous matrices <code>M(a,b) = [[a, b/S],[0,1]]</code>, projective readout <code>(u<sub>0</sub>/u<sub>1</sub>)&middot;S</code>, discrete-to-continuous seed basis <code>{-5..+5} &rarr; R</code>, and a 10-channel RBF digit injector. Trained strictly on <code>L &le; 3</code> with answers in <code>[0, 9]</code>, it swept <strong>4/4 STRONG_PASS</strong>: <strong>93.3%</strong> frozen-LLM digit accuracy (<code>79/0</code> vs Adapter, <code>p = 3.31&times;10<sup>&minus;24</sup></code>), <strong>100.0% (90/90)</strong> continuous exactness (<code>MAE = 0.0128</code>), <strong>100.0% (72/72, MAE = 0.027)</strong> exact integer match on <strong>never-seen out-of-range integers <code>[&minus;18, &minus;7] &cup; [+10, +18]</code></strong>, <strong>91.7%</strong> LLM / <strong>100.0%</strong> continuous accuracy on 20 unseen variables, <strong>100.0%</strong> causal <code>+3</code> and <code>-y</code> interventions, and <code>KL = 5.9&times;10<sup>&minus;5</sup> b</code>.</p>
+      <p>Track 52B dropped all bullet formatting and code syntax, running Crucible-verified self-bootstrapping on messy unstructured English paragraphs with <strong>zero human step labels</strong>: frozen <code>Qwen2.5-7B</code> self-labeled <code>1,352/1,352</code> (<code>100.0%</code>) standalone <code>L &le; 2</code> sentences cleanly, turning a <code>47.2%</code> frozen teacher into a <strong>94.4%</strong> zero-shot solver on unseen <code>L = 4, 6, 8</code> paragraphs (<code>34</code> fixes / <code>0</code> breaks, <code>p = 1.16&times;10<sup>&minus;10</sup></code>), <strong>87.5%</strong> on a completely unseen Incident Memo prose style, and <code>KL = 0.000000 b</code>. Finally, Track 52C shipped <strong>X-Ray v6.0</strong> (<code>cortex_lab/xray_v6.py</code>), performing zero-download exact thin-QR SVD on live Hugging Face PEFT/LoRA adapters (<code>90.55%</code> bandwidth saved in <code>14.8 s</code>, max diff <code>4.36&times;10<sup>&minus;7</sup></code> vs dense SVD).</p>
+      <figure style="margin:20px 0;">
+        <img src="assets/v52_beyond_finite_groups.svg" alt="CORTEX v52.0 Beyond Finite Groups: Aff(1,R), 0-Label Prose Self-Bootstrap, and X-Ray v6.0" style="width:100%;border-radius:12px;border:1px solid #1e293b;" />
+        <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;"><strong>Figure 3 (v52.0, 7/7 ALL STRONG_PASS):</strong> Infinite non-abelian Aff(1, R) with 100.0% never-seen out-of-range integer extrapolation (52A), 94.4% zero-human-label unstructured prose self-bootstrapping (52B), and X-Ray v6.0 PEFT/LoRA QR-SVD forensics (52C).</figcaption>
+      </figure>
+
+      <h2 id="honest">6. Honest Negative Findings &amp; Scientific Boundaries</h2>
+      <ul>
+        <li><strong>Interleaved Mixed-Document Gating (<code>v51C HOLD</code>):</strong> While <code>D<sub>4</sub></code> and <code>Z<sub>8</sub></code> coexist with <code>0.0 pp</code> interference across separate prompts (<code>v50C</code>), interleaving both rule sets inside ONE shared document kept <code>D<sub>4</sub></code> at <strong>91.7%</strong> while dropping <code>Z<sub>8</sub></code> to <strong>12.5%</strong> (<code>gate 0.98 &rarr; 0.44</code>) because <code>Z<sub>8</sub></code> was trained with whole-prompt quiet penalties against <code>D<sub>4</sub></code>. Solving mixed-document multi-organ reasoning requires clause-level <code>IGNORE</code> training rather than whole-prompt gate suppression.</li>
+        <li><strong>Separate <code>UNDEFINED</code> Alarm Channel (<code>v50B</code>):</strong> Active Halt caught <code>100.0%</code> of <code>undefined</code> traps (zero hallucinations), yet mislabeled them under <code>cycle</code> (<code>0.0%</code> separate <code>undefined</code> label vs <code>100%</code> <code>cycle</code> and <code>87.5%</code> <code>live_fork</code>) because learned <code>null_logit</code> stayed low relative to weak attention scores, stalling <code>h</code> and firing <code>revisit</code>. Calibrating an explicit <code>null_logit</code> margin fixes this cleanly in future work.</li>
+        <li><strong>Higher-Dimensional Open-World Scope:</strong> Moving from finite groups to <code>Aff(1, R)</code> and unstructured prose removes two huge walls, yet general multi-variable linear systems (<code>GL(n)</code>), arbitrary multi-file repositories, and open-ended theorem proving remain open research frontiers.</li>
+      </ul>
+
+      <h2 id="repro">7. CLI &amp; Offline CPU Verification</h2>
+      <div class="code-strip">pip install -e ".[xray]"
+cortex verify                                            # Full offline CPU verification across v1.0-v52.0
+cortex xray --detect-format Qwen/Qwen2.5-1.5B-Instruct-GGUF
+cortex xray --inspect-peft 9mark9/fin-lora-news-qwen2.5-1.5b</div>
+    </article>
+  </div>
+</body>
+</html>

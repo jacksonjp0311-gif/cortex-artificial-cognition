@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "49.0.0"
-description = "CORTEX v49.0.0 — Modular Geometric Brain (D4 O(2) Organs, Universal Neural PCIe Across Qwen/Llama/OLMo, Live RMSNorm 3-Organ Bus, Crucible Traps) & Zero-Download GGUF/Safetensors Frontier X-Ray v5.0 (1B to 2.8T)"
+version = "52.0.0"
+description = "CORTEX v52.0.0 — Living Modular Brain (Live Autoregressive model.generate() Bus, Tri-Arch Z_8 Universal Neural PCIe, Continuous Aff(1,R) Lie-Group Organ, Zero-Human-Label Unstructured Prose Self-Bootstrap & X-Ray v6.0 PEFT/GGUF/Safetensors Forensics)"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

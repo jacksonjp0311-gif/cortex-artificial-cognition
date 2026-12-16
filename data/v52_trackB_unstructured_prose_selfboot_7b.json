@@ -1,0 +1,142 @@
+{
+  "schema_version": "cortex.v52_trackB_unstructured_prose_selfboot.v1",
+  "timestamp_utc": "2026-12-16T20:50:59.480888+00:00",
+  "verdict": "STRONG_PASS",
+  "prereg_manifest_sha256": "493b83f48a91482fc52cd6116ee3bbf633104c58ca435c02a1f73a7b9633f3ab",
+  "track_hits": "2/2",
+  "elapsed_seconds": 487.65,
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "human_step_labels_used": 0,
+  "bullet_formatting_used": false,
+  "frozen_core_params": 8423,
+  "core_weight_mutation": 0.0,
+  "base_weight_mutation": 0.0,
+  "qwen7b_single_sentence_self_label_acc": 1.0,
+  "n_unique_sentences_labeled": 418,
+  "checkpoint": {
+    "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v52b_prose_selfboot_graft_qwen7b.pt",
+    "bytes": 3946397,
+    "mib": 3.7636,
+    "sha256": "8cfeedc890a349faa29e06843c320f14bcd11d8fbd969487797bf500d35178bb"
+  },
+  "training": {
+    "steps": 800,
+    "train_seconds": 123.01,
+    "best_dev_L0_3_acc": 0.9792,
+    "history": [
+      {
+        "step": 200,
+        "loss_logic": 0.1162,
+        "loss_aux": 0.0027,
+        "loss_chat": 8e-05,
+        "stiefel": 0.00086,
+        "invol": 0.0,
+        "dev_L0_3_acc": 0.9792,
+        "dev_gate": 0.9842,
+        "chat_gate": 0.0047
+      },
+      {
+        "step": 400,
+        "loss_logic": 0.1185,
+        "loss_aux": 0.0023,
+        "loss_chat": 5e-05,
+        "stiefel": 0.00064,
+        "invol": 0.0,
+        "dev_L0_3_acc": 0.9792,
+        "dev_gate": 0.9884,
+        "chat_gate": 0.0034
+      },
+      {
+        "step": 600,
+        "loss_logic": 0.0964,
+        "loss_aux": 0.0011,
+        "loss_chat": 5e-05,
+        "stiefel": 0.00042,
+        "invol": 0.0,
+        "dev_L0_3_acc": 0.9792,
+        "dev_gate": 0.9899,
+        "chat_gate": 0.003
+      },
+      {
+        "step": 800,
+        "loss_logic": 0.0819,
+        "loss_aux": 0.0015,
+        "loss_chat": 4e-05,
+        "stiefel": 0.00034,
+        "invol": 0.0,
+        "dev_L0_3_acc": 0.9792,
+        "dev_gate": 0.9904,
+        "chat_gate": 0.0028
+      }
+    ]
+  },
+  "panels": {
+    "test_prose_zs_L4_6_8": {
+      "base": {
+        "n": 72,
+        "accuracy": 0.4722,
+        "by_length": {
+          "L4": 0.5,
+          "L6": 0.4583,
+          "L8": 0.4583
+        }
+      },
+      "adapter": {
+        "n": 72,
+        "accuracy": 0.4583,
+        "by_length": {
+          "L4": 0.4583,
+          "L6": 0.4167,
+          "L8": 0.5
+        }
+      },
+      "prose_selfboot": {
+        "n": 72,
+        "accuracy": 0.9444,
+        "by_length": {
+          "L4": 1.0,
+          "L6": 0.875,
+          "L8": 0.9583
+        }
+      }
+    },
+    "test_unseen_memo_style_L4_6": {
+      "base": {
+        "n": 48,
+        "accuracy": 0.625,
+        "by_length": {
+          "L4": 0.6667,
+          "L6": 0.5833
+        }
+      },
+      "adapter": {
+        "n": 48,
+        "accuracy": 0.4167,
+        "by_length": {
+          "L4": 0.375,
+          "L6": 0.4583
+        }
+      },
+      "prose_selfboot": {
+        "n": 48,
+        "accuracy": 0.875,
+        "by_length": {
+          "L4": 0.9167,
+          "L6": 0.8333
+        }
+      }
+    }
+  },
+  "paired_vs_base_zs": {
+    "delta_pp": 47.22,
+    "fixes": 34,
+    "breaks": 0,
+    "mcnemar_exact_p": 1.1642e-10,
+    "bootstrap_95ci_pp": [
+      36.11,
+      58.33
+    ]
+  },
+  "unseen_kl_32p_bits": 0.0,
+  "sha256": "922977435ba9112e6023eafe276b090951dc451ce0dc37b62c8dc7e6ffd447a1"
+}

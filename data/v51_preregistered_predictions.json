@@ -1,0 +1,76 @@
+{
+  "schema_version": "cortex.v51_preregistered_predictions.v1",
+  "sealed_before_run": true,
+  "experiment": "CORTEX v51.0 — Live Autoregressive Multi-Token Generation, Cross-Architecture Z_8 Universal Neural PCIe Transplant & Simultaneous Dual-Organ Interleaved Execution",
+  "base_models": [
+    "Qwen/Qwen2.5-7B-Instruct (100% FROZEN)",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct (100% FROZEN)",
+    "allenai/OLMo-2-0425-1B-Instruct (100% FROZEN)"
+  ],
+  "predictions": [
+    {
+      "id": "P1_51A_live_gen_wild_em",
+      "track": "51A",
+      "claim": "Live `model.generate(max_new_tokens=24)` with prefill-hooked CortexLiveGenerationBus on 100%-frozen Qwen2.5-7B achieves >= 90.0% exact-match string accuracy on unseen L=4,6,8 wild multi-branch code (+35 pp over unsteered Base generation)",
+      "metric": "v51a_live_gen_wild_em",
+      "threshold": 0.90,
+      "op": ">="
+    },
+    {
+      "id": "P2_51A_live_gen_z8_em",
+      "track": "51A",
+      "claim": "Live `model.generate(max_new_tokens=24)` with the simultaneous 4-organ bus achieves >= 85.0% exact-match string accuracy on unseen L=4,6,8 Z_8 modular ledger prompts (12.5% chance)",
+      "metric": "v51a_live_gen_z8_em",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P3_51A_live_active_halt_refusal",
+      "track": "51A",
+      "claim": "Live Active Halt-on-Contradiction bus emits explicit `[CORTEX HALT: ...]` refusals on >= 95.0% of ill-posed wild traps (cycle / undefined / live_fork) with <= 4.0% false halts on valid dead-poison code and exact diagnosis >= 85.0%",
+      "metric": "v51a_live_trap_refusal_rate",
+      "threshold": 0.95,
+      "op": ">="
+    },
+    {
+      "id": "P4_51A_live_chat_exact_preservation",
+      "track": "51A",
+      "claim": "Live multi-token `model.generate()` on 16 general-chat prompts with ALL organs mounted preserves >= 93.75% (15/16) bit-identical greedy generations vs unmounted base Qwen2.5-7B (`0.0` base mutation)",
+      "metric": "v51a_live_chat_exact_match",
+      "threshold": 0.9375,
+      "op": ">="
+    },
+    {
+      "id": "P5_51B_z8_smollm2_zs",
+      "track": "51B",
+      "claim": "100%-frozen 43K Z_8 core transplanted from Qwen2.5-7B onto SmolLM2-1.7B (Llama family, 0.0 core & host mutation) achieves >= 85.0% zero-shot L=4,6,8 (12.5% chance, +60 pp over Base/Adapter)",
+      "metric": "v51b_smollm2_z8_zs_acc",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P6_51B_z8_olmo2_zs",
+      "track": "51B",
+      "claim": "100%-frozen 43K Z_8 core transplanted from Qwen2.5-7B onto OLMo-2-1B (post-norm QK-norm family, 0.0 core & host mutation) achieves >= 85.0% zero-shot L=4,6,8 (12.5% chance, +60 pp over Base/Adapter)",
+      "metric": "v51b_olmo2_z8_zs_acc",
+      "threshold": 0.85,
+      "op": ">="
+    },
+    {
+      "id": "P7_51B_z8_cross_arch_unseen_accounts",
+      "track": "51B",
+      "claim": "Both cross-architecture Z_8 transplants retain >= 80.0% zero-shot accuracy on 20 disjoint unseen account names at L=4,6",
+      "metric": "v51b_min_unseen_accounts_acc",
+      "threshold": 0.80,
+      "op": ">="
+    },
+    {
+      "id": "P8_51C_dual_interleaved_joint_em",
+      "track": "51C",
+      "claim": "On interleaved mixed prompts containing BOTH a wild D_4 multi-branch program AND a Z_8 modular ledger in ONE shared context, the simultaneous 4-organ bus (ZERO manual task router!) achieves >= 82.0% joint dual-field `(Sign, Digit)` live generation exact match (+50 pp over Base)",
+      "metric": "v51c_joint_dual_em",
+      "threshold": 0.82,
+      "op": ">="
+    }
+  ]
+}

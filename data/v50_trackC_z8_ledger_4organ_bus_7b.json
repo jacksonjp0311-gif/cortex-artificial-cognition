@@ -1,0 +1,111 @@
+{
+  "schema_version": "cortex.v50_trackC_z8_ledger_4organ_bus.v1",
+  "timestamp_utc": "2026-12-16T20:03:21.336097+00:00",
+  "verdict": "STRONG_PASS",
+  "prereg_manifest_sha256": "537753717bf3d7ec9aff67c6b44e58871105ac2408173a5327924c4963581909",
+  "track_hits": "3/3",
+  "elapsed_seconds": 675.65,
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "base_weight_mutation": 0.0,
+  "z8_checkpoint": {
+    "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v50c_z8_ledger_graft_qwen7b.pt",
+    "bytes": 3946097,
+    "mib": 3.7633,
+    "sha256": "9f715a937fb1156344d6a3d49f51ab5a6adc8238db30ae3d7299aaefb33c2234"
+  },
+  "training": {
+    "steps": 950,
+    "best_dev_L0_3": 0.9844,
+    "train_seconds": 296.61
+  },
+  "panels": {
+    "test_z8_zs_L4_6_8": {
+      "base": {
+        "n": 96,
+        "accuracy": 0.0625,
+        "by_length": {
+          "L4": 0.0938,
+          "L6": 0.0625,
+          "L8": 0.0312
+        }
+      },
+      "adapter": {
+        "n": 96,
+        "accuracy": 0.1458,
+        "by_length": {
+          "L4": 0.0938,
+          "L6": 0.2188,
+          "L8": 0.125
+        }
+      },
+      "z8_organ": {
+        "n": 96,
+        "accuracy": 1.0,
+        "by_length": {
+          "L4": 1.0,
+          "L6": 1.0,
+          "L8": 1.0
+        }
+      }
+    },
+    "test_z8_unseen_20_accounts_L4_6": {
+      "base": {
+        "n": 48,
+        "accuracy": 0.1458,
+        "by_length": {
+          "L4": 0.1667,
+          "L6": 0.125
+        }
+      },
+      "adapter": {
+        "n": 48,
+        "accuracy": 0.0417,
+        "by_length": {
+          "L4": 0.0417,
+          "L6": 0.0417
+        }
+      },
+      "z8_organ": {
+        "n": 48,
+        "accuracy": 0.9792,
+        "by_length": {
+          "L4": 1.0,
+          "L6": 0.9583
+        }
+      }
+    }
+  },
+  "paired_z8_vs_adapter_zs": {
+    "delta_pp": 85.42,
+    "fixes": 82,
+    "breaks": 0,
+    "mcnemar_exact_p": 4.1359e-25,
+    "bootstrap_95ci_pp": [
+      78.12,
+      91.67
+    ]
+  },
+  "z8_causal_midhop_plus4_mod8_rate": 1.0,
+  "simultaneous_4organ_bus": {
+    "organs_active": [
+      "D4_wild_code",
+      "Z8_modular_ledger",
+      "v44B_neutralizer_shield",
+      "crucible_halt_sentinel"
+    ],
+    "manual_task_router_used": false,
+    "d4_single_acc": 0.9583,
+    "d4_4organ_bus_acc": 0.9583,
+    "z8_single_acc": 1.0,
+    "z8_4organ_bus_acc": 1.0,
+    "min_task_acc": 0.9583,
+    "cross_organ_gate_matrix": {
+      "d4_gate_on_d4_task": 0.9705,
+      "z8_gate_on_d4_task": 0.0527,
+      "d4_gate_on_z8_task": 0.7274,
+      "z8_gate_on_z8_task": 0.9812
+    },
+    "stacked_unseen_kl_32p_bits": 1e-06
+  },
+  "sha256": "44141c39f19ea0c13c5f7f4a44af5d6f64e4dad9b45b0679984a041f898a58db"
+}

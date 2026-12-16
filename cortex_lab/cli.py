@@ -474,9 +474,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp_xr = sub.add_parser(
         "xray",
-        help="Zero-download HTTP byte-range & local cryptographic/SVD weight diff for Safetensors AND quantized GGUF models",
+        help="X-Ray v6.0: Zero-download HTTP byte-range & local cryptographic/SVD forensics for Safetensors, GGUF, and PEFT/LoRA adapters",
     )
     sp_xr.add_argument("--inspect-gguf", default="", help="Single-model GGUF forensic inspect (local .gguf/dir, HTTPS URL, or HF repo:file.gguf)")
+    sp_xr.add_argument("--inspect-peft", default="", help="X-Ray v6.0: Zero-download exact QR-SVD MRI of a live Hugging Face PEFT/LoRA adapter repo")
+    sp_xr.add_argument("--detect-format", default="", help="X-Ray v6.0: Zero-download HF repo format auto-detection (PEFT_LORA / GGUF / SAFETENSORS)")
     sp_xr.add_argument("--base", default="", help="Base HF Safetensors repo OR GGUF spec (local .gguf/dir, URL, or owner/repo:file.gguf)")
     sp_xr.add_argument("--base-rev", default="main", help="Base git revision / commit SHA")
     sp_xr.add_argument("--base-file", default="", help="Optional GGUF filename inside --base HF repo")
@@ -554,6 +556,29 @@ def cmd_xray(args: argparse.Namespace) -> int:
         inspect_single_gguf,
     )
     from datetime import datetime, timezone
+
+    # Mode 0: X-Ray v6.0 Auto-Format Detection & Zero-Download PEFT/LoRA Exact QR-SVD MRI
+    detect_spec = getattr(args, "detect_format", "") or ""
+    if detect_spec:
+        from cortex_lab.xray_v6 import detect_hf_artifact_format
+        doc = detect_hf_artifact_format(detect_spec, revision=args.base_rev)
+        print(json.dumps(doc, indent=2))
+        return 0
+
+    peft_spec = getattr(args, "inspect_peft", "") or ""
+    if peft_spec:
+        from cortex_lab.xray_v6 import xray_peft_lora_hf_repo
+        doc = xray_peft_lora_hf_repo(peft_spec, revision=args.base_rev, max_pairs_to_xray=int(getattr(args, "max_anchors", 18)))
+        doc["timestamp_utc"] = datetime.now(timezone.utc).isoformat()
+        doc["sha256"] = canonical_sha256(doc)
+        if args.out:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+            print(f"Saved PEFT/LoRA X-Ray v6.0 receipt -> {out_p} (r={doc['r']}, eff_rank={doc['summary']['mean_effective_shannon_rank']}, SHA={doc['sha256'][:16]}...)")
+        else:
+            print(json.dumps(doc, indent=2))
+        return 0
 
     # Mode 1: Single-model GGUF forensic inspect (local or remote HF HTTP Range)
     inspect_spec = getattr(args, "inspect_gguf", "") or ""
@@ -718,6 +743,9 @@ def cmd_doctor(_args: argparse.Namespace) -> int:
         "v48_code_organ_bus_present": (root / "data" / "v48_program_state_organ_bus_crucible.json").exists(),
         "v49_gguf_xray_v5_present": (root / "data" / "v49_gguf_xray_v5_proof.json").exists(),
         "v49_wild_branch_present": (root / "data" / "v49_wild_branch_and_weak_sup_7b.json").exists(),
+        "v50_living_brain_present": (root / "data" / "v50_trackC_z8_ledger_4organ_bus_7b.json").exists(),
+        "v51_live_gen_and_z8_pcie_present": (root / "data" / "v51_trackB_z8_cross_arch_transplant.json").exists(),
+        "v52_affine_prose_xray_v6_present": (root / "data" / "v52_trackB_unstructured_prose_selfboot_7b.json").exists(),
     }
     try:
         import torch
