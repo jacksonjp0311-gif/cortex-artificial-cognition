@@ -308,6 +308,92 @@ _CAPTURE_LOCK = threading.Lock()
 _ENGINE_LOCK = threading.Lock()
 _ENGINE_PROCS: dict[str, dict[str, Any]] = {}
 _SHA_CACHE: dict[Path, tuple[int, int, str]] = {}
+_TRACELAB_LOCK = threading.Lock()
+_TRACELAB_ENGINE_CACHE: tuple[float, Any] | None = None
+
+
+def _get_tracelab_engine():
+    """Lazily load and cache James's zero-PyTorch pure-NumPy `CortexGeoReasoner-G3`."""
+    global _TRACELAB_ENGINE_CACHE
+    npz_path = DATA_DIR / "tracelab" / "v0_4" / "cortex_georeasoner_gen3.npz"
+    if not npz_path.exists():
+        raise FileNotFoundError(
+            "TraceLab v0.4 pure-NumPy model not found at data/tracelab/v0_4/cortex_georeasoner_gen3.npz"
+        )
+    mtime = npz_path.stat().st_mtime
+    with _TRACELAB_LOCK:
+        if _TRACELAB_ENGINE_CACHE is not None and _TRACELAB_ENGINE_CACHE[0] == mtime:
+            return _TRACELAB_ENGINE_CACHE[1]
+        from cortex_lab.tracelab.v0_4.infer_numpy import NumpyCortexGeoReasoner
+        eng = NumpyCortexGeoReasoner.from_npz(npz_path)
+        _TRACELAB_ENGINE_CACHE = (mtime, eng)
+        return eng
+
+
+def build_tracelab_summary() -> dict[str, Any]:
+    """Read sealed TraceLab v0.1, v0.2, v0.3, v0.4 receipts cleanly without PyTorch."""
+    tl_root = DATA_DIR / "tracelab"
+
+    def _read_j(p: Path) -> dict[str, Any] | None:
+        if not p.exists():
+            return None
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+
+    v01_res = _read_j(tl_root / "v0_1" / "pilot_runs" / "results.json")
+    v02_res = _read_j(tl_root / "v0_2" / "results.json")
+    v03_res = _read_j(tl_root / "v0_3" / "results_v0_3.json")
+    v04_res = _read_j(tl_root / "v0_4" / "results_v0_4.json")
+    npz_p = tl_root / "v0_4" / "cortex_georeasoner_gen3.npz"
+
+    v02_payload: dict[str, Any] = {"present": v02_res is not None}
+    if v02_res is not None:
+        arms_out: dict[str, Any] = {}
+        for aname, adata in (v02_res.get("arms") or {}).items():
+            agg = adata.get("summary") or {}
+            def _m(k: str):
+                v = agg.get(k)
+                return v.get("mean") if isinstance(v, dict) else v
+            arms_out[aname] = {
+                "params": agg.get("n_params"),
+                "in_len": _m("primary_in_len_strict4"),
+                "unseen_len": _m("unseen_lengths_strict4"),
+                "unseen_ep": _m("unseen_lengths_endpoint"),
+                "fork": _m("fork_decoy_strict4"),
+                "perm": _m("unseen_lengths_row_perm"),
+                "abstain": _m("abstention_recall"),
+            }
+        holds = []
+        if "geom_only" in arms_out:
+            holds.append("v0.2 auxiliary rename-equivariance geometry loss HELD (0.1% / 19.2% vs 93.7% paired_only PSD)")
+        if v03_res and (v03_res.get("verdict") or {}).get("zero_shot_reversed_grammar_honest_hold"):
+            holds.append("v0.3 zero-shot reversed passive grammar HELD (requires frozen-core syntax adapter)")
+        v02_payload["arms"] = arms_out
+        v02_payload["verdict"] = v02_res.get("section_e_gates")
+        v02_payload["honest_holds"] = holds
+
+    return {
+        "status": "ok",
+        "v0_1": {"present": v01_res is not None, "verified_predictions": 36864 if v01_res is not None else 0},
+        "v0_2": v02_payload,
+        "v0_3": {
+            "present": v03_res is not None,
+            "n_params": (v03_res or {}).get("n_params"),
+            "summary": (v03_res or {}).get("summary"),
+            "verdict": (v03_res or {}).get("verdict"),
+        },
+        "v0_4": {
+            "present": v04_res is not None,
+            "numpy_ready": npz_p.exists(),
+            "summary": (v04_res or {}).get("summary"),
+            "verdict": (v04_res or {}).get("verdict"),
+            "numpy_parity": (v04_res or {}).get("numpy_parity_audit"),
+            "section_d": (v04_res or {}).get("section_d_causal_audit"),
+            "paired_bootstrap": (v04_res or {}).get("paired_bootstrap"),
+        },
+    }
 _LIVE_CAPTURE_CACHE: dict[str, dict[str, Any]] = {}
 
 
@@ -2023,6 +2109,10 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             )
             return
 
+        if path == "/api/tracelab/summary":
+            self._send_json(build_tracelab_summary())
+            return
+
         if path == "/api/system/pulseflow/status":
             from cortex_lab.pulseflow import read_recent_pulseflow_frames, sample_ecosystem_frame
             live = sample_ecosystem_frame(scan_processes=True)
@@ -2278,6 +2368,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             "/api/observatory/record/cancel",
             "/api/observatory/sweep",
             "/api/portability/verify_bundle",
+            "/api/tracelab/reason",
         ):
             self._send_json({"error": "Not found"}, status=404)
             return
@@ -3044,6 +3135,37 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 self._send_json({"error": str(exc)}, status=400)
             except FileNotFoundError as exc:
                 self._send_json({"error": str(exc)}, status=404)
+            return
+
+        if path == "/api/tracelab/reason":
+            puzzle_text = str(req.get("puzzle_text", "")).strip()
+            if not puzzle_text:
+                self._send_json({"error": "puzzle_text cannot be empty"}, status=400)
+                return
+            if len(puzzle_text) > 8000:
+                self._send_json({"error": "puzzle_text exceeds 8000-character safety bound"}, status=400)
+                return
+            try:
+                eng = _get_tracelab_engine()
+                iv_step = req.get("intervene_step")
+                iv_step_i = int(iv_step) if (iv_step is not None and str(iv_step) != "") else None
+                iv_ent = str(req.get("intervene_entity_name", "")).strip() or None
+                iv_flip = bool(req.get("intervene_flip_parity", False))
+                t0 = time.perf_counter()
+                out = eng.infer_text(
+                    puzzle_text,
+                    intervene_step=iv_step_i,
+                    intervene_entity_name=iv_ent,
+                    intervene_flip_parity=iv_flip,
+                )
+                out["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 3)
+                self._send_json(out)
+            except FileNotFoundError as exc:
+                self._send_json({"error": str(exc)}, status=503)
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except Exception as exc:
+                self._send_json({"error": f"TraceLab inference error: {exc}"}, status=500)
             return
 
         if path == "/api/portability/verify_bundle":

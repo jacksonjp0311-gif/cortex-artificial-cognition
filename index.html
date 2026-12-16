@@ -22,6 +22,7 @@
       <button class="tab-btn active" data-view="view-graph">Harness</button>
       <button class="tab-btn" data-view="view-forge">⚡ Neural Studio</button>
       <button class="tab-btn" data-view="view-frontiers">🧬 Frontier Lab</button>
+      <button class="tab-btn" data-view="view-tracelab">🧭 TraceLab</button>
       <button class="tab-btn" data-view="view-compare">Compare</button>
       <button class="tab-btn" data-view="view-alignment">Probing Lab</button>
       <button class="tab-btn" data-view="view-ledger">Evidence</button>
@@ -2099,6 +2100,96 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
     </div>
   </section>
 
+  <!-- VIEW 8: TRACELAB — ORIGINAL GEOMETRIC REASONING MODEL & CAUSAL INTERVENTION SANDBOX -->
+  <section id="view-tracelab" class="view">
+    <div class="tl-shell">
+      <div class="tl-hero">
+        <div class="tl-hero-top">
+          <div>
+            <div class="tl-kicker">CORTEX GENESIS · SIX-PILLAR ARCHITECTURE (X-RAY · GENESIS · TRACELAB · CAUSAL AUDIT · FORGE · CRUCIBLE)</div>
+            <h2 class="tl-title">🧭 TraceLab — Original Geometric Reasoning Model (<code>CortexGeoReasoner</code>)</h2>
+            <p class="tl-sub">100% original neural architectures built from random initialization (zero pretrained weights). Live pure-NumPy inference (&lt; 2 ms, zero PyTorch runtime) with real-time step-by-step entity tracing, learned Z₂ relational parity algebra, geometric cycle detection, and 1-click causal state intervention.</p>
+          </div>
+          <div id="tl-status-badges" class="tl-badges">Loading sealed TraceLab receipts...</div>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-card-head">
+          <span>🧪 LIVE GEOMETRIC REASONER SANDBOX — <code>CortexGeoReasoner-G3</code> (PURE NUMPY · <code>POST /api/tracelab/reason</code>)</span>
+          <div class="tl-presets">
+            <button class="tl-preset-btn active" data-preset="neg8_lying" type="button">8-Hop Multi-Negation + Lying Expert</button>
+            <button class="tl-preset-btn" data-preset="neg5_odd" type="button">5-Hop Odd Negation</button>
+            <button class="tl-preset-btn" data-preset="cyclic" type="button">Cyclic Loop (Abstain)</button>
+            <button class="tl-preset-btn" data-preset="ambiguous" type="button">Ambiguous Fork</button>
+            <button class="tl-preset-btn" data-preset="deadend" type="button">Invalid Dead-End</button>
+          </div>
+        </div>
+
+        <div class="tl-sandbox-grid">
+          <div class="tl-input-col">
+            <label class="tl-label" for="tl-puzzle-input">Unordered Natural-Language Relation Puzzle (edit freely — supports <code>leads to</code>, <code>opposes</code>, <code>mirrors</code>, <code>ends positive/negative</code>, <code>expert claims ...</code>)</label>
+            <textarea id="tl-puzzle-input" class="tl-textarea mono" rows="13"></textarea>
+            <div class="tl-controls-row">
+              <button id="tl-run-btn" class="tl-btn primary" type="button">▶ Run Reasoner</button>
+              <label class="tl-mini-lbl">Step t: <input id="tl-intervene-step" type="number" min="0" max="12" value="3" class="tl-num-in mono" /></label>
+              <button id="tl-flip-parity-btn" class="tl-btn warn" type="button" title="Invert Z₂ parity register p_t -> -p_t mid-hop">⚡ Flip Parity (pₜ → −pₜ)</button>
+              <select id="tl-swap-entity" class="tl-select mono" aria-label="Donor entity for causal swap">
+                <option value="">(None — no entity swap)</option>
+              </select>
+              <button id="tl-swap-entity-btn" class="tl-btn violet" type="button" title="Replace latent entity state h_t with selected donor entity mid-hop">🔀 Swap Entity (hₜ)</button>
+            </div>
+          </div>
+
+          <div class="tl-output-col">
+            <div id="tl-reason-output" class="tl-result-box">Loading live CortexGeoReasoner-G3 inference...</div>
+            <div class="tl-trace-wrap">
+              <table class="data-table tl-trace-table">
+                <thead>
+                  <tr>
+                    <th>Step</th>
+                    <th>Decoded Entity</th>
+                    <th>Top Attended Relation</th>
+                    <th>Attn Peak</th>
+                    <th>Z₂ Parity</th>
+                    <th>Revisit</th>
+                    <th>p(Halt)</th>
+                  </tr>
+                </thead>
+                <tbody id="tl-trace-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-card-head">
+          <span>📊 TRACELAB EVOLUTION SCOREBOARD (v0.1 → v0.2 → v0.3 → v0.4 Gen 1 / Gen 2 / Gen 3 · SEALED SHA-256)</span>
+          <span class="mono" style="font-size:11px;color:#94a3b8;">Zero Shortcuts (&le;55%) · Dual Exact Oracles · Strict Counterfactual Groups</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Track</th>
+                <th>Architecture</th>
+                <th>In-Length</th>
+                <th>OOD Extrap</th>
+                <th>Multi-Neg / Rev</th>
+                <th>Adv Hint / Perm</th>
+                <th>Abstain</th>
+                <th>Verified Evidence / Notes</th>
+              </tr>
+            </thead>
+            <tbody id="tl-scoreboard-tbody"></tbody>
+          </table>
+        </div>
+        <div id="tl-honest-notes" class="tl-honest-box">Loading verification &amp; honest HOLD records...</div>
+      </div>
+    </div>
+  </section>
+
   <div class="toast" id="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.137.5/build/three.min.js"></script>
@@ -2111,5 +2202,6 @@ Do goldfish have a 3-second memory? => No. Behavioral tests show goldfish rememb
   <script src="js/cortex-studio.js?v=43.0.0"></script>
   <script src="js/cortex-pulseflow.js?v=43.0.0"></script>
   <script src="js/cortex-frontiers.js?v=43.0.0"></script>
+  <script src="js/cortex-tracelab.js?v=43.0.0"></script>
 </body>
 </html>

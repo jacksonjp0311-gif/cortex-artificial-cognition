@@ -476,7 +476,21 @@ def build_parser() -> argparse.ArgumentParser:
     sp_xr.add_argument("--report-html", default="", help="Optional standalone HTML+SVG forensic audit report path to generate")
     sp_xr.set_defaults(func=cmd_xray)
 
+    sp_tl = sub.add_parser(
+        "tracelab",
+        help="TraceLab Genesis geometric reasoning track (verify, verify-v02, verify-v03, verify-v04, infer)",
+    )
+    sp_tl.add_argument("tracelab_args", nargs=argparse.REMAINDER, help="Arguments passed to python -m cortex_lab.tracelab")
+    sp_tl.set_defaults(func=cmd_tracelab)
+
     return p
+
+
+def cmd_tracelab(args: argparse.Namespace) -> int:
+    root = _repo_root()
+    tl_args = list(args.tracelab_args or ["verify"])
+    res = subprocess.run([sys.executable, "-B", "-m", "cortex_lab.tracelab"] + tl_args, cwd=str(root))
+    return int(res.returncode)
 
 
 def cmd_blind_run(args: argparse.Namespace) -> int:
