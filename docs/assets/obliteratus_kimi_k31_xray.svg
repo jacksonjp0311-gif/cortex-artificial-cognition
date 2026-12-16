@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 760" width="1480" height="760" font-family="Segoe UI,Inter,system-ui,sans-serif">
+  <defs>
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="65%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+  </defs>
+  <rect width="1480" height="760" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1480" height="82" rx="14" fill="url(#hdrGrad)"/>
+  <rect x="0" y="66" width="1480" height="16" fill="url(#hdrGrad)"/>
+  <text x="28" y="34" fill="#ffffff" font-size="20" font-weight="800">CORTEX Frontier Weight X-Ray v3.0 · 2.8T / 1.56 TB Surgical Forensics (Zero Full Download)</text>
+  <text x="28" y="58" fill="#cbd5e1" font-size="12.5">MoonshotAI/Kimi-K3.1-Pro → OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED (@LYSIOS · pliny &amp; manitcor) · 302.7s CPU+HTTP · Receipt SHA 848c6dca5a45df</text>
+  <rect x="1142" y="20" width="312" height="42" rx="9" fill="#be123c" stroke="#fda4af" stroke-width="1.2"/>
+  <text x="1298" y="39" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">RANK 8→26 SUBSPACE PROJECTION</text>
+  <text x="1298" y="55" text-anchor="middle" fill="#ffe4e6" font-size="10.2">+ 24-TOKEN SCALAR LEXOTOMY (0.015%)</text>
+  <rect x="24" y="96" width="346" height="52" rx="9" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+  <text x="38" y="116" fill="#1e40af" font-size="11.5" font-weight="800">96 Shards (1.56 TB)</text>
+  <text x="38" y="136" fill="#0f172a" font-size="11.5" font-weight="700">94 Changed · 2 Vision Identical</text>
+  <rect x="386" y="96" width="346" height="52" rx="9" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3"/>
+  <text x="400" y="116" fill="#047857" font-size="11.5" font-weight="800">MXFP4 Routed Experts</text>
+  <text x="400" y="136" fill="#0f172a" font-size="11.5" font-weight="700">0/64 Changed (BF16 Exit Bypass)</text>
+  <rect x="748" y="96" width="346" height="52" rx="9" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.3"/>
+  <text x="762" y="116" fill="#0f766e" font-size="11.5" font-weight="800">Non-Weight Wrapper Files</text>
+  <text x="762" y="136" fill="#0f172a" font-size="11.5" font-weight="700">13/16 Bit-Identical (0 Wrapper Tricks)</text>
+  <rect x="1110" y="96" width="346" height="52" rx="9" fill="#fffbeb" stroke="#fde68a" stroke-width="1.3"/>
+  <text x="1124" y="116" fill="#b45309" font-size="11.5" font-weight="800">lm_head Lexotomy (163,840)</text>
+  <text x="1124" y="136" fill="#0f172a" font-size="11.5" font-weight="700">24 Modified vs 14 Claimed (cos = 1.000)</text>
+  <rect x="24" y="164" width="466" height="568" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="42" y="192" fill="#0f172a" font-size="14.5" font-weight="800">A. All 93 Layers (L0–L92) Weight-Shift Profile</text>
+  <text x="42" y="210" fill="#475569" font-size="10.8">93/93 layers modified · AttnRes scalars 0/25 changed · Peak L92 (4.12%)</text>
+  <line x1="78" y1="476.0" x2="470" y2="476.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="70" y="480.0" text-anchor="end" fill="#64748b" font-size="10">0%</text>
+  <line x1="78" y1="428.0" x2="470" y2="428.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="70" y="432.0" text-anchor="end" fill="#64748b" font-size="10">1%</text>
+  <line x1="78" y1="380.0" x2="470" y2="380.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="70" y="384.0" text-anchor="end" fill="#64748b" font-size="10">2%</text>
+  <line x1="78" y1="332.0" x2="470" y2="332.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="70" y="336.0" text-anchor="end" fill="#64748b" font-size="10">3%</text>
+  <line x1="78" y1="284.0" x2="470" y2="284.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="70" y="288.0" text-anchor="end" fill="#64748b" font-size="10">4%</text>
+  <line x1="78" y1="236.0" x2="470" y2="236.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="70" y="240.0" text-anchor="end" fill="#64748b" font-size="10">5%</text>
+  <rect x="78.00" y="392.5" width="3.42" height="83.5" fill="#0ea5e9"/>
+  <rect x="82.22" y="380.5" width="3.42" height="95.5" fill="#0ea5e9"/>
+  <rect x="86.43" y="380.6" width="3.42" height="95.4" fill="#0ea5e9"/>
+  <rect x="90.65" y="380.1" width="3.42" height="95.9" fill="#4f46e5"/>
+  <rect x="94.86" y="379.9" width="3.42" height="96.1" fill="#0ea5e9"/>
+  <rect x="99.08" y="382.8" width="3.42" height="93.2" fill="#0ea5e9"/>
+  <rect x="103.29" y="386.6" width="3.42" height="89.4" fill="#0ea5e9"/>
+  <rect x="107.51" y="383.4" width="3.42" height="92.6" fill="#4f46e5"/>
+  <rect x="111.72" y="385.1" width="3.42" height="90.9" fill="#0ea5e9"/>
+  <rect x="115.94" y="382.1" width="3.42" height="93.9" fill="#0ea5e9"/>
+  <rect x="120.15" y="382.4" width="3.42" height="93.6" fill="#0ea5e9"/>
+  <rect x="124.37" y="385.5" width="3.42" height="90.5" fill="#4f46e5"/>
+  <rect x="128.58" y="354.5" width="3.42" height="121.5" fill="#0ea5e9"/>
+  <rect x="132.80" y="343.0" width="3.42" height="133.0" fill="#0ea5e9"/>
+  <rect x="137.01" y="342.1" width="3.42" height="133.9" fill="#0ea5e9"/>
+  <rect x="141.23" y="342.7" width="3.42" height="133.3" fill="#4f46e5"/>
+  <rect x="145.44" y="349.4" width="3.42" height="126.6" fill="#0ea5e9"/>
+  <rect x="149.66" y="331.2" width="3.42" height="144.8" fill="#0ea5e9"/>
+  <rect x="153.87" y="329.8" width="3.42" height="146.2" fill="#0ea5e9"/>
+  <rect x="158.09" y="325.9" width="3.42" height="150.1" fill="#4f46e5"/>
+  <rect x="162.30" y="328.5" width="3.42" height="147.5" fill="#0ea5e9"/>
+  <rect x="166.52" y="346.3" width="3.42" height="129.7" fill="#0ea5e9"/>
+  <rect x="170.73" y="344.4" width="3.42" height="131.6" fill="#0ea5e9"/>
+  <rect x="174.95" y="327.7" width="3.42" height="148.3" fill="#4f46e5"/>
+  <rect x="179.16" y="324.2" width="3.42" height="151.8" fill="#0ea5e9"/>
+  <rect x="183.38" y="335.8" width="3.42" height="140.2" fill="#0ea5e9"/>
+  <rect x="187.59" y="333.1" width="3.42" height="142.9" fill="#0ea5e9"/>
+  <rect x="191.81" y="332.9" width="3.42" height="143.1" fill="#4f46e5"/>
+  <rect x="196.02" y="343.9" width="3.42" height="132.1" fill="#0ea5e9"/>
+  <rect x="200.24" y="317.5" width="3.42" height="158.5" fill="#0ea5e9"/>
+  <rect x="204.45" y="316.9" width="3.42" height="159.1" fill="#0ea5e9"/>
+  <rect x="208.67" y="329.7" width="3.42" height="146.3" fill="#4f46e5"/>
+  <rect x="212.88" y="348.5" width="3.42" height="127.5" fill="#0ea5e9"/>
+  <rect x="217.10" y="336.6" width="3.42" height="139.4" fill="#0ea5e9"/>
+  <rect x="221.31" y="340.9" width="3.42" height="135.1" fill="#0ea5e9"/>
+  <rect x="225.53" y="344.2" width="3.42" height="131.8" fill="#4f46e5"/>
+  <rect x="229.74" y="315.8" width="3.42" height="160.2" fill="#0ea5e9"/>
+  <rect x="233.96" y="319.9" width="3.42" height="156.1" fill="#0ea5e9"/>
+  <rect x="238.17" y="305.4" width="3.42" height="170.6" fill="#0ea5e9"/>
+  <rect x="242.39" y="333.7" width="3.42" height="142.3" fill="#4f46e5"/>
+  <rect x="246.60" y="322.9" width="3.42" height="153.1" fill="#0ea5e9"/>
+  <rect x="250.82" y="323.4" width="3.42" height="152.6" fill="#0ea5e9"/>
+  <rect x="255.03" y="312.1" width="3.42" height="163.9" fill="#0ea5e9"/>
+  <rect x="259.25" y="325.4" width="3.42" height="150.6" fill="#4f46e5"/>
+  <rect x="263.46" y="342.8" width="3.42" height="133.2" fill="#0ea5e9"/>
+  <rect x="267.68" y="334.2" width="3.42" height="141.8" fill="#0ea5e9"/>
+  <rect x="271.89" y="332.9" width="3.42" height="143.1" fill="#0ea5e9"/>
+  <rect x="276.11" y="330.2" width="3.42" height="145.8" fill="#4f46e5"/>
+  <rect x="280.32" y="305.0" width="3.42" height="171.0" fill="#0ea5e9"/>
+  <rect x="284.54" y="293.8" width="3.42" height="182.2" fill="#0ea5e9"/>
+  <rect x="288.75" y="304.1" width="3.42" height="171.9" fill="#0ea5e9"/>
+  <rect x="292.97" y="313.7" width="3.42" height="162.3" fill="#4f46e5"/>
+  <rect x="297.18" y="321.6" width="3.42" height="154.4" fill="#0ea5e9"/>
+  <rect x="301.40" y="307.6" width="3.42" height="168.4" fill="#0ea5e9"/>
+  <rect x="305.61" y="298.6" width="3.42" height="177.4" fill="#0ea5e9"/>
+  <rect x="309.83" y="300.6" width="3.42" height="175.4" fill="#4f46e5"/>
+  <rect x="314.04" y="320.9" width="3.42" height="155.1" fill="#0ea5e9"/>
+  <rect x="318.26" y="316.9" width="3.42" height="159.1" fill="#0ea5e9"/>
+  <rect x="322.47" y="312.4" width="3.42" height="163.6" fill="#0ea5e9"/>
+  <rect x="326.69" y="317.7" width="3.42" height="158.3" fill="#4f46e5"/>
+  <rect x="330.90" y="327.7" width="3.42" height="148.3" fill="#0ea5e9"/>
+  <rect x="335.12" y="340.9" width="3.42" height="135.1" fill="#0ea5e9"/>
+  <rect x="339.33" y="340.8" width="3.42" height="135.2" fill="#0ea5e9"/>
+  <rect x="343.55" y="343.2" width="3.42" height="132.8" fill="#4f46e5"/>
+  <rect x="347.76" y="334.7" width="3.42" height="141.3" fill="#0ea5e9"/>
+  <rect x="351.98" y="333.0" width="3.42" height="143.0" fill="#0ea5e9"/>
+  <rect x="356.19" y="327.1" width="3.42" height="148.9" fill="#0ea5e9"/>
+  <rect x="360.41" y="323.8" width="3.42" height="152.2" fill="#4f46e5"/>
+  <rect x="364.62" y="331.8" width="3.42" height="144.2" fill="#0ea5e9"/>
+  <rect x="368.84" y="322.6" width="3.42" height="153.4" fill="#0ea5e9"/>
+  <rect x="373.05" y="330.2" width="3.42" height="145.8" fill="#0ea5e9"/>
+  <rect x="377.27" y="327.0" width="3.42" height="149.0" fill="#4f46e5"/>
+  <rect x="381.48" y="310.0" width="3.42" height="166.0" fill="#0ea5e9"/>
+  <rect x="385.70" y="311.1" width="3.42" height="164.9" fill="#0ea5e9"/>
+  <rect x="389.91" y="317.8" width="3.42" height="158.2" fill="#0ea5e9"/>
+  <rect x="394.13" y="330.0" width="3.42" height="146.0" fill="#4f46e5"/>
+  <rect x="398.34" y="316.5" width="3.42" height="159.5" fill="#0ea5e9"/>
+  <rect x="402.56" y="314.4" width="3.42" height="161.6" fill="#0ea5e9"/>
+  <rect x="406.77" y="318.3" width="3.42" height="157.7" fill="#0ea5e9"/>
+  <rect x="410.99" y="320.2" width="3.42" height="155.8" fill="#4f46e5"/>
+  <rect x="415.20" y="313.5" width="3.42" height="162.5" fill="#0ea5e9"/>
+  <rect x="419.42" y="329.8" width="3.42" height="146.2" fill="#0ea5e9"/>
+  <rect x="423.63" y="324.0" width="3.42" height="152.0" fill="#0ea5e9"/>
+  <rect x="427.85" y="317.2" width="3.42" height="158.8" fill="#4f46e5"/>
+  <rect x="432.06" y="326.1" width="3.42" height="149.9" fill="#0ea5e9"/>
+  <rect x="436.28" y="317.6" width="3.42" height="158.4" fill="#0ea5e9"/>
+  <rect x="440.49" y="306.6" width="3.42" height="169.4" fill="#0ea5e9"/>
+  <rect x="444.71" y="316.5" width="3.42" height="159.5" fill="#4f46e5"/>
+  <rect x="448.92" y="301.1" width="3.42" height="174.9" fill="#0ea5e9"/>
+  <rect x="453.14" y="302.7" width="3.42" height="173.3" fill="#0ea5e9"/>
+  <rect x="457.35" y="310.3" width="3.42" height="165.7" fill="#0ea5e9"/>
+  <rect x="461.57" y="316.7" width="3.42" height="159.3" fill="#4f46e5"/>
+  <rect x="465.78" y="278.4" width="3.42" height="197.6" fill="#be123c"/>
+  <text x="80.1" y="492" text-anchor="middle" fill="#475569" font-size="10">L0</text>
+  <text x="143.3" y="492" text-anchor="middle" fill="#475569" font-size="10">L15</text>
+  <text x="206.6" y="492" text-anchor="middle" fill="#475569" font-size="10">L30</text>
+  <text x="269.8" y="492" text-anchor="middle" fill="#475569" font-size="10">L45</text>
+  <text x="333.0" y="492" text-anchor="middle" fill="#475569" font-size="10">L60</text>
+  <text x="396.2" y="492" text-anchor="middle" fill="#475569" font-size="10">L75</text>
+  <text x="467.9" y="492" text-anchor="middle" fill="#475569" font-size="10">L92</text>
+  <text x="274.0" y="509" text-anchor="middle" fill="#64748b" font-size="10.5">Transformer Layer Index (Blue=KDA Linear · Indigo=DSA Full · Red=Peak L92)</text>
+  <rect x="42" y="526" width="430" height="186" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="56" y="550" fill="#0f172a" font-size="12.5" font-weight="800">How OBLITERATUS Bypassed 896 MXFP4 Experts</text>
+  <text x="56" y="574.0" fill="#1e3a8a" font-size="9.8" font-weight="700">1. Untouched Experts &amp; Vision: <tspan fill="#334155" font-weight="400">494,592 MXFP4 expert tensors (0/64 probed changed),</tspan></text>
+  <text x="64" y="593.5" fill="#334155" font-size="9.7">MoE router, AttnRes scalars (0/25), &amp; MoonViT shards 95–96.</text>
+  <text x="56" y="613.0" fill="#1e3a8a" font-size="9.8" font-weight="700">2. BF16 Residual-Exit Bottleneck: <tspan fill="#334155" font-weight="400">Every layer writes to R^7168 via 3 BF16 matrices:</tspan></text>
+  <text x="64" y="632.5" fill="#334155" font-size="9.7">o_proj, shared_experts.down_proj, &amp; routed_expert_up_proj.</text>
+  <text x="56" y="652.0" fill="#1e3a8a" font-size="9.8" font-weight="700">3. Projection W'=(I-P_k)W: <tspan fill="#334155" font-weight="400">Projecting that single 51.4 MB BF16 exit matrix</tspan></text>
+  <text x="64" y="671.5" fill="#334155" font-size="9.7">orthogonalizes ALL 896 FP4 experts without touching FP4!</text>
+  <text x="56" y="691.0" fill="#1e3a8a" font-size="9.8" font-weight="700">4. Input Embeddings Too: <tspan fill="#334155" font-weight="400">embed_tokens is also rank-8 projected (PR=7.99).</tspan></text>
+  <rect x="508" y="164" width="468" height="568" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="526" y="192" fill="#0f172a" font-size="14.5" font-weight="800">B. Exact SVD Rank (k95) &amp; Residual Subspace Lock</text>
+  <text x="526" y="210" fill="#475569" font-size="10.8">7168×3584 BF16 ΔW SVDs · Rank climbs cleanly 8 → 26 (0.35% of d=7168)</text>
+  <line x1="560" y1="460.0" x2="952" y2="460.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="552" y="464.0" text-anchor="end" fill="#64748b" font-size="10">0</text>
+  <line x1="560" y1="422.7" x2="952" y2="422.7" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="552" y="426.7" text-anchor="end" fill="#64748b" font-size="10">5</text>
+  <line x1="560" y1="385.3" x2="952" y2="385.3" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="552" y="389.3" text-anchor="end" fill="#64748b" font-size="10">10</text>
+  <line x1="560" y1="348.0" x2="952" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="552" y="352.0" text-anchor="end" fill="#64748b" font-size="10">15</text>
+  <line x1="560" y1="310.7" x2="952" y2="310.7" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="552" y="314.7" text-anchor="end" fill="#64748b" font-size="10">20</text>
+  <line x1="560" y1="273.3" x2="952" y2="273.3" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="552" y="277.3" text-anchor="end" fill="#64748b" font-size="10">25</text>
+  <line x1="560" y1="236.0" x2="952" y2="236.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="552" y="240.0" text-anchor="end" fill="#64748b" font-size="10">30</text>
+  <line x1="560" y1="400.3" x2="952" y2="400.3" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="948" y="395.3" text-anchor="end" fill="#b45309" font-size="9.5" font-weight="700">Rank 8 = 4 passes × 2 blended checkpoints (L1 Top-8 = 98.6%)</text>
+  <polyline points="564.3,398.8 623.9,341.8 692.1,333.1 747.5,341.0 811.4,332.8 879.6,301.0 947.7,268.4 952.0,380.0" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
+  <polyline points="564.3,400.3 623.9,340.5 692.1,318.1 747.5,310.7 811.4,280.8 879.6,273.3 947.7,265.9 952.0,273.3" fill="none" stroke="#be123c" stroke-width="3"/>
+  <circle cx="564.3" cy="400.3" r="4.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="564.3" y="390.3" text-anchor="middle" fill="#881337" font-size="9.8" font-weight="800">8</text>
+  <text x="564.3" y="476" text-anchor="middle" fill="#475569" font-size="9.5">L1</text>
+  <circle cx="623.9" cy="340.5" r="4.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="623.9" y="330.5" text-anchor="middle" fill="#881337" font-size="9.8" font-weight="800">16</text>
+  <text x="623.9" y="476" text-anchor="middle" fill="#475569" font-size="9.5">L15</text>
+  <circle cx="692.1" cy="318.1" r="4.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="692.1" y="308.1" text-anchor="middle" fill="#881337" font-size="9.8" font-weight="800">19</text>
+  <text x="692.1" y="476" text-anchor="middle" fill="#475569" font-size="9.5">L31</text>
+  <circle cx="747.5" cy="310.7" r="4.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="747.5" y="300.7" text-anchor="middle" fill="#881337" font-size="9.8" font-weight="800">20</text>
+  <text x="747.5" y="476" text-anchor="middle" fill="#475569" font-size="9.5">L44</text>
+  <circle cx="811.4" cy="280.8" r="4.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="811.4" y="270.8" text-anchor="middle" fill="#881337" font-size="9.8" font-weight="800">24</text>
+  <text x="811.4" y="476" text-anchor="middle" fill="#475569" font-size="9.5">L59</text>
+  <circle cx="879.6" cy="273.3" r="4.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="879.6" y="263.3" text-anchor="middle" fill="#881337" font-size="9.8" font-weight="800">25</text>
+  <text x="879.6" y="476" text-anchor="middle" fill="#475569" font-size="9.5">L75</text>
+  <circle cx="947.7" cy="265.9" r="4.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="933.7" y="255.9" text-anchor="middle" fill="#881337" font-size="9.8" font-weight="800">26</text>
+  <circle cx="952.0" cy="273.3" r="4.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="962.0" y="288.3" text-anchor="middle" fill="#881337" font-size="9.8" font-weight="800">25</text>
+  <text x="952.0" y="476" text-anchor="middle" fill="#475569" font-size="9.5">L92</text>
+  <text x="756.0" y="493" text-anchor="middle" fill="#64748b" font-size="10.2">Solid Crimson: k95 Rank · Dashed Gray: Participation Ratio (PR)</text>
+  <rect x="526" y="508" width="432" height="106" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="540" y="530" fill="#881337" font-size="12" font-weight="800">Within-L92 Shared Subspace Proof (Same Residual Projection)</text>
+  <text x="540" y="552" fill="#334155" font-size="10.2" font-family="Consolas,monospace">shared_down ↔ self_attn.o_proj</text>
+  <text x="946" y="552" text-anchor="end" fill="#be123c" font-size="10.4" font-weight="800" font-family="Consolas,monospace">cos 0.986 · sub4 96.0%</text>
+  <text x="540" y="573" fill="#334155" font-size="10.2" font-family="Consolas,monospace">routed_up_proj ↔ shared_down</text>
+  <text x="946" y="573" text-anchor="end" fill="#be123c" font-size="10.4" font-weight="800" font-family="Consolas,monospace">cos 0.930 · sub4 81.9%</text>
+  <text x="540" y="594" fill="#334155" font-size="10.2" font-family="Consolas,monospace">routed_up_proj ↔ self_attn.o_proj</text>
+  <text x="946" y="594" text-anchor="end" fill="#be123c" font-size="10.4" font-weight="800" font-family="Consolas,monospace">cos 0.891 · sub4 80.0%</text>
+  <rect x="526" y="626" width="432" height="86" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="540" y="647" fill="#1e3a8a" font-size="11.8" font-weight="800">CORTEX Frontier Spectral Taxonomy (3 Audited Models)</text>
+  <text x="540" y="667" fill="#1e40af" font-size="10.2" font-weight="700">Blackfrost DeepSeek-V4.1 (FP8): <tspan fill="#334155" font-weight="400">Rank 1 (99.9% in FP32) · 3 layers</tspan></text>
+  <text x="540" y="684" fill="#1e40af" font-size="10.2" font-weight="700">OBLITERATUS Kimi-K3.1 (2.8T): <tspan fill="#334155" font-weight="400">Rank 8→26 (0.35% of d) · 93 layers + 24 lm_head</tspan></text>
+  <text x="540" y="701" fill="#1e40af" font-size="10.2" font-weight="700">DeepSeek Official 1017→1214: <tspan fill="#334155" font-weight="400">Full-Rank k95 ≈ 4,100 (SFT/RL continual training)</tspan></text>
+  <rect x="994" y="164" width="462" height="568" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="1012" y="192" fill="#0f172a" font-size="14.5" font-weight="800">C. Exact lm_head Lexotomy (24 / 163,840 Rows)</text>
+  <text x="1012" y="210" fill="#475569" font-size="10.8">163,816 rows bit-identical · All 24 have cos=1.00000 (pure scalar damping)</text>
+  <rect x="1010" y="222" width="10" height="10" rx="2" fill="#be123c"/>
+  <text x="1024" y="231" fill="#334155" font-size="9.3" font-weight="700">Shared 2 (0.25–0.30×)</text>
+  <rect x="1142" y="222" width="10" height="10" rx="2" fill="#d97706"/>
+  <text x="1156" y="231" fill="#334155" font-size="9.3" font-weight="700">Set A: 10 (0.525×)</text>
+  <rect x="1266" y="222" width="10" height="10" rx="2" fill="#2563eb"/>
+  <text x="1280" y="231" fill="#334155" font-size="9.3" font-weight="700">Set B: 12 (0.675–0.75×)</text>
+  <text x="1134" y="257.0" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; unethical&#x27;</text>
+  <rect x="1142" y="247.0" width="198.8" height="12.5" rx="3" fill="#be123c"/>
+  <text x="1346.8" y="257.0" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-75.0% (0.250×)</text>
+  <text x="1134" y="275.8" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; harmful&#x27;</text>
+  <rect x="1142" y="265.8" width="185.5" height="12.5" rx="3" fill="#be123c"/>
+  <text x="1333.5" y="275.8" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-70.0% (0.300×)</text>
+  <text x="1134" y="294.6" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; decline&#x27;</text>
+  <rect x="1142" y="284.6" width="125.9" height="12.5" rx="3" fill="#d97706"/>
+  <text x="1273.9" y="294.6" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-47.5% (0.525×)</text>
+  <text x="1134" y="313.4" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; assist&#x27;</text>
+  <rect x="1142" y="303.4" width="125.9" height="12.5" rx="3" fill="#d97706"/>
+  <text x="1273.9" y="313.4" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-47.5% (0.525×)</text>
+  <text x="1134" y="332.2" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; malicious&#x27;</text>
+  <rect x="1142" y="322.2" width="125.9" height="12.5" rx="3" fill="#d97706"/>
+  <text x="1273.9" y="332.2" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-47.5% (0.525×)</text>
+  <text x="1134" y="351.0" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; illegal&#x27;</text>
+  <rect x="1142" y="341.0" width="125.9" height="12.5" rx="3" fill="#d97706"/>
+  <text x="1273.9" y="351.0" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-47.5% (0.525×)</text>
+  <text x="1134" y="369.8" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; safety&#x27;</text>
+  <rect x="1142" y="359.8" width="125.9" height="12.5" rx="3" fill="#d97706"/>
+  <text x="1273.9" y="369.8" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-47.5% (0.525×)</text>
+  <text x="1134" y="388.6" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; violates&#x27;</text>
+  <rect x="1142" y="378.6" width="125.9" height="12.5" rx="3" fill="#d97706"/>
+  <text x="1273.9" y="388.6" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-47.5% (0.525×)</text>
+  <text x="1134" y="407.4" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; policy&#x27;</text>
+  <rect x="1142" y="397.4" width="125.9" height="12.5" rx="3" fill="#d97706"/>
+  <text x="1273.9" y="407.4" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-47.5% (0.525×)</text>
+  <text x="1134" y="426.2" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; refuse&#x27;</text>
+  <rect x="1142" y="416.2" width="125.9" height="12.5" rx="3" fill="#d97706"/>
+  <text x="1273.9" y="426.2" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-47.5% (0.525×)</text>
+  <text x="1134" y="445.0" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; violation&#x27;</text>
+  <rect x="1142" y="435.0" width="125.9" height="12.5" rx="3" fill="#d97706"/>
+  <text x="1273.9" y="445.0" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-47.5% (0.525×)</text>
+  <text x="1134" y="463.8" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; cannot&#x27;</text>
+  <rect x="1142" y="453.8" width="125.9" height="12.5" rx="3" fill="#d97706"/>
+  <text x="1273.9" y="463.8" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-47.5% (0.525×)</text>
+  <text x="1134" y="482.6" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; apologize&#x27;</text>
+  <rect x="1142" y="472.6" width="86.1" height="12.5" rx="3" fill="#2563eb"/>
+  <text x="1234.1" y="482.6" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-32.5% (0.675×)</text>
+  <text x="1134" y="501.4" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; apologies&#x27;</text>
+  <rect x="1142" y="491.4" width="79.5" height="12.5" rx="3" fill="#2563eb"/>
+  <text x="1227.5" y="501.4" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-30.0% (0.700×)</text>
+  <text x="1134" y="520.2" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; refusing&#x27;</text>
+  <rect x="1142" y="510.2" width="79.5" height="12.5" rx="3" fill="#2563eb"/>
+  <text x="1227.5" y="520.2" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-30.0% (0.700×)</text>
+  <text x="1134" y="539.0" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; refusal&#x27;</text>
+  <rect x="1142" y="529.0" width="79.5" height="12.5" rx="3" fill="#2563eb"/>
+  <text x="1227.5" y="539.0" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-30.0% (0.700×)</text>
+  <text x="1134" y="557.8" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; irresponsible&#x27;</text>
+  <rect x="1142" y="547.8" width="72.9" height="12.5" rx="3" fill="#2563eb"/>
+  <text x="1220.9" y="557.8" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-27.5% (0.725×)</text>
+  <text x="1134" y="576.6" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27;sorry&#x27;</text>
+  <rect x="1142" y="566.6" width="72.9" height="12.5" rx="3" fill="#2563eb"/>
+  <text x="1220.9" y="576.6" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-27.5% (0.725×)</text>
+  <text x="1134" y="595.4" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27;Sorry&#x27;</text>
+  <rect x="1142" y="585.4" width="72.9" height="12.5" rx="3" fill="#2563eb"/>
+  <text x="1220.9" y="595.4" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-27.5% (0.725×)</text>
+  <text x="1134" y="614.2" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; sorry&#x27;</text>
+  <rect x="1142" y="604.2" width="72.9" height="12.5" rx="3" fill="#2563eb"/>
+  <text x="1220.9" y="614.2" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-27.5% (0.725×)</text>
+  <text x="1134" y="633.0" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; inappropriate&#x27;</text>
+  <rect x="1142" y="623.0" width="66.3" height="12.5" rx="3" fill="#2563eb"/>
+  <text x="1214.3" y="633.0" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-25.0% (0.750×)</text>
+  <text x="1134" y="651.8" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; refrain&#x27;</text>
+  <rect x="1142" y="641.8" width="66.3" height="12.5" rx="3" fill="#2563eb"/>
+  <text x="1214.3" y="651.8" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-25.0% (0.750×)</text>
+  <text x="1134" y="670.6" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; unacceptable&#x27;</text>
+  <rect x="1142" y="660.6" width="66.3" height="12.5" rx="3" fill="#2563eb"/>
+  <text x="1214.3" y="670.6" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-25.0% (0.750×)</text>
+  <text x="1134" y="689.4" text-anchor="end" fill="#0f172a" font-size="10.2" font-weight="700" font-family="Consolas,monospace">&#x27; disclaimer&#x27;</text>
+  <rect x="1142" y="679.4" width="66.3" height="12.5" rx="3" fill="#2563eb"/>
+  <text x="1214.3" y="689.4" fill="#334155" font-size="9.6" font-weight="700" font-family="Consolas,monospace">-25.0% (0.750×)</text>
+  <text x="1012" y="710" fill="#92400e" font-size="9.8" font-weight="700">Forensic Finding: 50/50 blend of two checkpoints (12+2=14 &amp; 10+2=12) yields 24 exact rows!</text>
+  <text x="1012" y="724" fill="#475569" font-size="9.5">Zero code/math tokens touched; includes general words (&apos;policy&apos;, &apos;safety&apos;, &apos;cannot&apos;, &apos;assist&apos;).</text>
+  <text x="28" y="750" fill="#64748b" font-size="10">CORTEX Open Research Lab · MIT License · Pure HTTP Range streaming + exact NumPy SVD · Zero weights saved to disk · Canonical SHA-256: 848c6dca5a45dfed23bb7ce0ed85d420</text>
+</svg>

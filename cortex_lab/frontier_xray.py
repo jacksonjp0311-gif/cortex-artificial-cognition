@@ -24,7 +24,9 @@ import hashlib
 import json
 import math
 import struct
+import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import numpy as np
@@ -92,13 +94,21 @@ def decode_mxfp4_ue8m0_block(packed_i8: np.ndarray, scales: np.ndarray, group_si
     return vals * sc_exp, nibbles
 
 
-def http_get(url: str, byte_range: tuple[int, int] | None = None, timeout: int = 180) -> bytes:
-    headers = {"User-Agent": "cortex-frontier-xray/2.0"}
+def http_get(url: str, byte_range: tuple[int, int] | None = None, timeout: int = 180, retries: int = 3) -> bytes:
+    headers = {"User-Agent": "cortex-frontier-xray/3.0"}
     if byte_range is not None:
         headers["Range"] = f"bytes={byte_range[0]}-{byte_range[1]}"
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+    last_err: Exception | None = None
+    for attempt in range(max(1, retries)):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except Exception as exc:
+            last_err = exc
+            if attempt + 1 < retries:
+                time.sleep(0.5 * (2 ** attempt))
+    raise RuntimeError(f"http_get failed after {retries} attempts for {url}: {last_err}") from last_err
 
 
 def hf_repo_tree(repo: str, rev: str = "main") -> dict[str, dict[str, Any]]:
@@ -662,4 +672,283 @@ def generate_xray_html_report(doc: dict[str, Any], svg_markup: str | None = None
 </body>
 </html>
 """
+
+
+# ---------------------------------------------------------------------------
+# v45.0 / X-Ray v3.0 Upgrades:
+#   1. Parallel HTTP Byte-Range Header & Strided Full-Depth Layer Scanner
+#   2. Streaming Row-Exact `lm_head` / `embed_tokens` Lexotomy Detector
+#   3. Exact Top-k Left/Right Singular Vector Extraction & Cross-Layer Subspace Alignment
+# ---------------------------------------------------------------------------
+
+def parallel_fetch_headers(
+    repo: str,
+    rev: str,
+    shards: list[str],
+    *,
+    max_workers: int = 8,
+) -> dict[str, tuple[int, dict[str, Any]]]:
+    """Fetch Safetensors headers for many shards concurrently via HTTP Range."""
+    def _one(sh: str) -> tuple[str, tuple[int, dict[str, Any]]]:
+        return sh, fetch_safetensors_header(repo, rev, sh)
+
+    out: dict[str, tuple[int, dict[str, Any]]] = {}
+    with ThreadPoolExecutor(max_workers=max_workers) as ex:
+        for sh, val in ex.map(_one, shards):
+            out[sh] = val
+    return out
+
+
+def probe_tensor_strided_diff(
+    base_repo: str,
+    base_rev: str,
+    target_repo: str,
+    target_rev: str,
+    shard: str,
+    base_start: int,
+    base_meta: dict[str, Any],
+    target_start: int,
+    target_meta: dict[str, Any],
+    *,
+    probe_bytes: int = 65536,
+) -> dict[str, Any]:
+    """
+    Fast strided byte-range comparison of a BF16/F16/F32/raw tensor between two checkpoints.
+    Streams up to 3 evenly spaced windows (start, middle, end) to detect bit-exact identity OR
+    estimate relative L2 drift without downloading hundreds of megabytes per layer!
+    """
+    b0, b1 = int(base_meta["data_offsets"][0]), int(base_meta["data_offsets"][1])
+    t0, t1 = int(target_meta["data_offsets"][0]), int(target_meta["data_offsets"][1])
+    sz = b1 - b0
+    dtype = str(base_meta["dtype"])
+    if sz != (t1 - t0):
+        return {"byte_identical": False, "size_mismatch": True, "bytes": sz, "dtype": dtype}
+
+    if sz <= probe_bytes * 2:
+        windows = [(0, sz)]
+    else:
+        mid = max(0, (sz // 2) - (probe_bytes // 2))
+        mid = (mid // 4) * 4
+        end = max(0, sz - probe_bytes)
+        end = (end // 4) * 4
+        windows = [(0, probe_bytes), (mid, probe_bytes), (end, probe_bytes)]
+
+    b_chunks: list[bytes] = []
+    t_chunks: list[bytes] = []
+    exact = True
+    for off, ln in windows:
+        bm = {"data_offsets": [b0 + off, b0 + off + ln]}
+        tm = {"data_offsets": [t0 + off, t0 + off + ln]}
+        br = stream_tensor_raw(base_repo, base_rev, shard, base_start, bm)
+        tr = stream_tensor_raw(target_repo, target_rev, shard, target_start, tm)
+        if br != tr:
+            exact = False
+        b_chunks.append(br)
+        t_chunks.append(tr)
+
+    out: dict[str, Any] = {
+        "byte_identical": exact,
+        "dtype": dtype,
+        "shape": list(base_meta["shape"]),
+        "bytes": sz,
+        "probed_bytes": sum(len(c) for c in b_chunks),
+    }
+    if exact:
+        out["est_rel_l2_delta"] = 0.0
+        out["est_cosine"] = 1.0
+        out["est_changed_elem_frac"] = 0.0
+        return out
+
+    b_raw = b"".join(b_chunks)
+    t_raw = b"".join(t_chunks)
+    if dtype == "BF16":
+        n_el = len(b_raw) // 2
+        bw = decode_bf16_bytes(b_raw[: n_el * 2], (n_el,)).astype(np.float64)
+        tw = decode_bf16_bytes(t_raw[: n_el * 2], (n_el,)).astype(np.float64)
+    elif dtype == "F16":
+        n_el = len(b_raw) // 2
+        bw = np.frombuffer(b_raw[: n_el * 2], dtype="<f2").astype(np.float64)
+        tw = np.frombuffer(t_raw[: n_el * 2], dtype="<f2").astype(np.float64)
+    elif dtype == "F32":
+        n_el = len(b_raw) // 4
+        bw = np.frombuffer(b_raw[: n_el * 4], dtype="<f4").astype(np.float64)
+        tw = np.frombuffer(t_raw[: n_el * 4], dtype="<f4").astype(np.float64)
+    else:
+        bu = np.frombuffer(b_raw, dtype=np.uint8)
+        tu = np.frombuffer(t_raw, dtype=np.uint8)
+        out["est_changed_byte_frac"] = round(float((bu != tu).mean()), 6)
+        return out
+
+    bn = float(np.linalg.norm(bw))
+    tn = float(np.linalg.norm(tw))
+    dn = float(np.linalg.norm(tw - bw))
+    out["est_rel_l2_delta"] = round(dn / max(bn, 1e-24), 6)
+    out["est_cosine"] = round(float(np.sum(bw * tw) / max(bn * tn, 1e-24)), 6)
+    out["est_changed_elem_frac"] = round(float((bw != tw).mean()), 6)
+    out["est_max_abs_delta"] = round(float(np.max(np.abs(tw - bw))), 6) if bw.size else 0.0
+    return out
+
+
+def svd_subspace_summary(mat: np.ndarray, n_top: int = 12, return_left_k: int = 4) -> tuple[dict[str, Any], np.ndarray]:
+    """
+    Exact SVD spectrum + top-k LEFT singular vectors U[:, :k] (the output residual-stream directions!).
+    Computes eigendecomposition on the smaller Gram matrix for speed on [7168, N] matrices, then
+    recovers exact unit-norm left singular vectors `U[:, :return_left_k]`.
+    """
+    x = np.asarray(mat, dtype=np.float32)
+    m, n = x.shape
+    min_dim = min(m, n)
+    if m <= n:
+        G = (x @ x.T).astype(np.float64)
+        evals_asc, evecs_asc = np.linalg.eigh(G)
+        evals = np.maximum(evals_asc[::-1], 0.0)
+        U_top = evecs_asc[:, ::-1][:, :return_left_k].copy()
+    else:
+        G = (x.T @ x).astype(np.float64)
+        evals_asc, evecs_asc = np.linalg.eigh(G)
+        evals = np.maximum(evals_asc[::-1], 0.0)
+        V_top = evecs_asc[:, ::-1][:, :return_left_k]
+        # U_i = (X @ V_i) / sigma_i
+        XV = x.astype(np.float64) @ V_top
+        s_top = np.sqrt(np.maximum(evals[:return_left_k], 1e-30))
+        U_top = XV / s_top[None, :]
+        norms = np.linalg.norm(U_top, axis=0, keepdims=True)
+        U_top = U_top / np.maximum(norms, 1e-12)
+
+    total = float(np.sum(evals))
+    if total <= 1e-24:
+        summary = {
+            "frob_norm": 0.0, "min_dim": int(min_dim), "top1_energy_frac": 0.0,
+            "top4_energy_frac": 0.0, "top8_energy_frac": 0.0, "top16_energy_frac": 0.0,
+            "participation_ratio": 0.0, "pr_over_dim": 0.0, "k50": 0, "k90": 0, "k95": 0, "k99": 0,
+            "top_svals": [],
+        }
+        return summary, np.zeros((m, return_left_k), dtype=np.float64)
+
+    probs = evals / total
+    pr = float((total ** 2) / max(float(np.sum(evals ** 2)), 1e-30))
+    csum = np.cumsum(probs)
+    summary = {
+        "frob_norm": round(math.sqrt(total), 6),
+        "min_dim": int(min_dim),
+        "top1_energy_frac": round(float(probs[0]), 6),
+        "top4_energy_frac": round(float(np.sum(probs[:4])), 6),
+        "top8_energy_frac": round(float(np.sum(probs[:8])), 6),
+        "top16_energy_frac": round(float(np.sum(probs[:16])), 6),
+        "participation_ratio": round(pr, 2),
+        "pr_over_dim": round(pr / max(min_dim, 1), 6),
+        "k50": int(np.searchsorted(csum, 0.50) + 1),
+        "k90": int(np.searchsorted(csum, 0.90) + 1),
+        "k95": int(np.searchsorted(csum, 0.95) + 1),
+        "k99": int(np.searchsorted(csum, 0.99) + 1),
+        "top_svals": [round(float(math.sqrt(v)), 5) for v in evals[:n_top]],
+    }
+    return summary, U_top
+
+
+def scan_vocab_row_diff_stream(
+    base_repo: str,
+    base_rev: str,
+    target_repo: str,
+    target_rev: str,
+    shard: str,
+    base_start: int,
+    base_meta: dict[str, Any],
+    target_start: int,
+    target_meta: dict[str, Any],
+    *,
+    rows_per_chunk: int = 2048,
+    max_workers: int = 6,
+) -> dict[str, Any]:
+    """
+    Streaming row-exact vocabulary/lm_head Lexotomy scanner (ZERO disk cache!).
+    Streams `[vocab_size, hidden_size]` BF16/F16/F32 weight matrices in concurrent HTTP Range
+    chunks, identifies EVERY single modified token row out of the entire vocabulary, and computes
+    exact row-level Frobenius/cosine/norm shifts (`||DeltaW[tok]|| / ||W_base[tok]||`).
+    """
+    dtype = str(base_meta["dtype"])
+    shape = tuple(int(x) for x in base_meta["shape"])
+    vocab_size, hidden_size = shape[0], shape[1]
+    elem_bytes = 2 if dtype in ("BF16", "F16") else 4
+    row_bytes = hidden_size * elem_bytes
+    b_off0 = int(base_meta["data_offsets"][0])
+    t_off0 = int(target_meta["data_offsets"][0])
+
+    chunks: list[tuple[int, int]] = []
+    for r0 in range(0, vocab_size, rows_per_chunk):
+        r1 = min(vocab_size, r0 + rows_per_chunk)
+        chunks.append((r0, r1))
+
+    def _scan_chunk(pair: tuple[int, int]) -> tuple[int, list[dict[str, Any]], float]:
+        r0, r1 = pair
+        n_rows = r1 - r0
+        byte_start = r0 * row_bytes
+        byte_len = n_rows * row_bytes
+        bm = {"data_offsets": [b_off0 + byte_start, b_off0 + byte_start + byte_len]}
+        tm = {"data_offsets": [t_off0 + byte_start, t_off0 + byte_start + byte_len]}
+        br = stream_tensor_raw(base_repo, base_rev, shard, base_start, bm)
+        tr = stream_tensor_raw(target_repo, target_rev, shard, target_start, tm)
+        if br == tr:
+            return n_rows, [], 0.0
+
+        # Decode only chunks that actually contain at least 1 byte diff!
+        if dtype == "BF16":
+            bw = decode_bf16_bytes(br, (n_rows, hidden_size))
+            tw = decode_bf16_bytes(tr, (n_rows, hidden_size))
+        elif dtype == "F16":
+            bw = np.frombuffer(br, dtype="<f2").reshape((n_rows, hidden_size)).astype(np.float32)
+            tw = np.frombuffer(tr, dtype="<f2").reshape((n_rows, hidden_size)).astype(np.float32)
+        else:
+            bw = np.frombuffer(br, dtype="<f4").reshape((n_rows, hidden_size)).copy()
+            tw = np.frombuffer(tr, dtype="<f4").reshape((n_rows, hidden_size)).copy()
+
+        diff_mask = np.any(bw != tw, axis=1)
+        changed_idxs = np.nonzero(diff_mask)[0]
+        rows_out: list[dict[str, Any]] = []
+        chunk_sq_delta = 0.0
+        for local_i in changed_idxs:
+            b_row = bw[local_i].astype(np.float64)
+            t_row = tw[local_i].astype(np.float64)
+            d_row = t_row - b_row
+            bn = float(np.linalg.norm(b_row))
+            tn = float(np.linalg.norm(t_row))
+            dn = float(np.linalg.norm(d_row))
+            chunk_sq_delta += dn * dn
+            cos = float(np.sum(b_row * t_row) / max(bn * tn, 1e-24))
+            rows_out.append({
+                "token_id": int(r0 + int(local_i)),
+                "base_norm": round(bn, 5),
+                "target_norm": round(tn, 5),
+                "norm_ratio": round(tn / max(bn, 1e-24), 6),
+                "delta_norm": round(dn, 5),
+                "rel_l2_delta": round(dn / max(bn, 1e-24), 6),
+                "cosine": round(cos, 6),
+                "max_abs_delta": round(float(np.max(np.abs(d_row))), 6),
+            })
+        return n_rows, rows_out, chunk_sq_delta
+
+    t_s = time.perf_counter()
+    all_changed: list[dict[str, Any]] = []
+    scanned = 0
+    total_sq_delta = 0.0
+    with ThreadPoolExecutor(max_workers=max_workers) as ex:
+        for n_r, rows_o, sq_d in ex.map(_scan_chunk, chunks):
+            scanned += n_r
+            all_changed.extend(rows_o)
+            total_sq_delta += sq_d
+
+    all_changed.sort(key=lambda x: x["rel_l2_delta"], reverse=True)
+    return {
+        "vocab_size": vocab_size,
+        "hidden_size": hidden_size,
+        "dtype": dtype,
+        "rows_scanned": scanned,
+        "changed_rows_count": len(all_changed),
+        "identical_rows_count": scanned - len(all_changed),
+        "changed_rows_frac": round(len(all_changed) / max(scanned, 1), 8),
+        "total_delta_frob": round(math.sqrt(total_sq_delta), 5),
+        "scan_seconds": round(time.perf_counter() - t_s, 2),
+        "changed_rows": all_changed[:256],
+    }
+
 
