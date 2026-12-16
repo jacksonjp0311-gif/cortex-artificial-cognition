@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="zsZone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="560" fill="url(#bgGrad)"/>
+
+  <!-- Header -->
+  <text x="32" y="42" fill="#f8fafc" font-size="22" font-weight="700">TraceLab v0.5 — Zero-Shot Non-Abelian O(2) / Dihedral D4 Geometric Algebra Engine</text>
+  <text x="32" y="66" fill="#94a3b8" font-size="13">5 Independent Seeds (501–505) · Trained STRICTLY on L = 0..3 (Zero L ≥ 4 Exposure) · Pure-NumPy 38.4 KiB (8,224 params) · Verdict: PASS (10/10 Gates)</text>
+
+  <!-- Panel 1: Zero-Shot Length Extrapolation -->
+  <rect x="24" y="88" width="448" height="444" rx="14" fill="#111c33" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="44" y="116" fill="#f1f5f9" font-size="14.5" font-weight="700">1. True Zero-Shot Extrapolation (L = 0..3 → L = 16)</text>
+  <text x="44" y="135" fill="#94a3b8" font-size="11.5">5-seed mean accuracy across unseen depths (5.3× training max)</text>
+
+  <!-- Training vs Zero-Shot shading -->
+  <rect x="84.0" y="158.0" width="112.5" height="232.0" fill="#334155" fill-opacity="0.22"/>
+  <rect x="196.5" y="158.0" width="247.5" height="232.0" fill="url(#zsZone)"/>
+  <line x1="196.5" y1="158.0" x2="196.5" y2="390.0" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="140.2" y="174.0" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">TRAIN (L≤3)</text>
+  <text x="320.2" y="174.0" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="700">UNSEEN ZERO-SHOT (L = 4..16)</text>
+
+  <!-- Horizontal Gridlines -->
+  <line x1="84.0" y1="158.0" x2="444.0" y2="158.0" stroke="#334155" stroke-width="0.8"/>
+  <line x1="84.0" y1="216.0" x2="444.0" y2="216.0" stroke="#1e293b" stroke-width="0.8"/>
+  <line x1="84.0" y1="274.0" x2="444.0" y2="274.0" stroke="#1e293b" stroke-width="0.8"/>
+  <line x1="84.0" y1="332.0" x2="444.0" y2="332.0" stroke="#475569" stroke-width="0.9" stroke-dasharray="3,4"/>
+  <line x1="84.0" y1="390.0" x2="444.0" y2="390.0" stroke="#475569" stroke-width="1"/>
+  <text x="76.0" y="162.0" text-anchor="end" fill="#94a3b8" font-size="10">100%</text>
+  <text x="76.0" y="220.0" text-anchor="end" fill="#94a3b8" font-size="10">75%</text>
+  <text x="76.0" y="278.0" text-anchor="end" fill="#94a3b8" font-size="10">50%</text>
+  <text x="76.0" y="336.0" text-anchor="end" fill="#94a3b8" font-size="10">25%</text>
+  <text x="76.0" y="394.0" text-anchor="end" fill="#94a3b8" font-size="10">0%</text>
+  <text x="206.5" y="311.1" fill="#64748b" font-size="9.5">4-way chance (25%)</text>
+
+  <!-- Curves -->
+  <polyline fill="none" stroke="#22d3ee" stroke-width="3" points="84.0,158.0 129.0,158.0 174.0,158.0 219.0,158.0 264.0,158.0 309.0,158.0 354.0,158.0 399.0,158.0 444.0,158.0"/>
+  <polyline fill="none" stroke="#f59e0b" stroke-width="2.2" points="84.0,201.5 129.0,263.0 174.0,322.1 219.0,334.9 264.0,344.6 309.0,346.5 354.0,338.8 399.0,322.3 444.0,321.8"/>
+  <polyline fill="none" stroke="#f43f5e" stroke-width="2.2" points="84.0,350.0 129.0,345.9 174.0,334.9 219.0,349.9 264.0,347.0 309.0,342.1 354.0,345.5 399.0,345.1 444.0,343.6"/>
+  <circle cx="84.0" cy="158.0" r="4.2" fill="#22d3ee" stroke="#0f172a" stroke-width="1.2"/><circle cx="84.0" cy="201.5" r="3.4" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/><circle cx="84.0" cy="350.0" r="3.4" fill="#f43f5e" stroke="#0f172a" stroke-width="1"/><circle cx="129.0" cy="158.0" r="4.2" fill="#22d3ee" stroke="#0f172a" stroke-width="1.2"/><circle cx="129.0" cy="263.0" r="3.4" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/><circle cx="129.0" cy="345.9" r="3.4" fill="#f43f5e" stroke="#0f172a" stroke-width="1"/><circle cx="174.0" cy="158.0" r="4.2" fill="#22d3ee" stroke="#0f172a" stroke-width="1.2"/><circle cx="174.0" cy="322.1" r="3.4" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/><circle cx="174.0" cy="334.9" r="3.4" fill="#f43f5e" stroke="#0f172a" stroke-width="1"/><circle cx="219.0" cy="158.0" r="4.2" fill="#22d3ee" stroke="#0f172a" stroke-width="1.2"/><circle cx="219.0" cy="334.9" r="3.4" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/><circle cx="219.0" cy="349.9" r="3.4" fill="#f43f5e" stroke="#0f172a" stroke-width="1"/><circle cx="264.0" cy="158.0" r="4.2" fill="#22d3ee" stroke="#0f172a" stroke-width="1.2"/><circle cx="264.0" cy="344.6" r="3.4" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/><circle cx="264.0" cy="347.0" r="3.4" fill="#f43f5e" stroke="#0f172a" stroke-width="1"/><circle cx="309.0" cy="158.0" r="4.2" fill="#22d3ee" stroke="#0f172a" stroke-width="1.2"/><circle cx="309.0" cy="346.5" r="3.4" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/><circle cx="309.0" cy="342.1" r="3.4" fill="#f43f5e" stroke="#0f172a" stroke-width="1"/><circle cx="354.0" cy="158.0" r="4.2" fill="#22d3ee" stroke="#0f172a" stroke-width="1.2"/><circle cx="354.0" cy="338.8" r="3.4" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/><circle cx="354.0" cy="345.5" r="3.4" fill="#f43f5e" stroke="#0f172a" stroke-width="1"/><circle cx="399.0" cy="158.0" r="4.2" fill="#22d3ee" stroke="#0f172a" stroke-width="1.2"/><circle cx="399.0" cy="322.3" r="3.4" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/><circle cx="399.0" cy="345.1" r="3.4" fill="#f43f5e" stroke="#0f172a" stroke-width="1"/><circle cx="444.0" cy="158.0" r="4.2" fill="#22d3ee" stroke="#0f172a" stroke-width="1.2"/><circle cx="444.0" cy="321.8" r="3.4" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/><circle cx="444.0" cy="343.6" r="3.4" fill="#f43f5e" stroke="#0f172a" stroke-width="1"/>
+  <line x1="84.0" y1="390.0" x2="84.0" y2="395.0" stroke="#475569" stroke-width="1"/><text x="84.0" y="409.0" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600">L=1</text><line x1="129.0" y1="390.0" x2="129.0" y2="395.0" stroke="#475569" stroke-width="1"/><text x="129.0" y="409.0" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600">L=2</text><line x1="174.0" y1="390.0" x2="174.0" y2="395.0" stroke="#475569" stroke-width="1"/><text x="174.0" y="409.0" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600">L=3</text><line x1="219.0" y1="390.0" x2="219.0" y2="395.0" stroke="#475569" stroke-width="1"/><text x="219.0" y="409.0" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="600">L=4</text><line x1="264.0" y1="390.0" x2="264.0" y2="395.0" stroke="#475569" stroke-width="1"/><text x="264.0" y="409.0" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="600">L=6</text><line x1="309.0" y1="390.0" x2="309.0" y2="395.0" stroke="#475569" stroke-width="1"/><text x="309.0" y="409.0" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="600">L=8</text><line x1="354.0" y1="390.0" x2="354.0" y2="395.0" stroke="#475569" stroke-width="1"/><text x="354.0" y="409.0" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="600">L=10</text><line x1="399.0" y1="390.0" x2="399.0" y2="395.0" stroke="#475569" stroke-width="1"/><text x="399.0" y="409.0" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="600">L=12</text><line x1="444.0" y1="390.0" x2="444.0" y2="395.0" stroke="#475569" stroke-width="1"/><text x="444.0" y="409.0" text-anchor="middle" fill="#67e8f9" font-size="10.5" font-weight="600">L=16</text>
+
+  <!-- Legend for Panel 1 -->
+  <rect x="44" y="424" width="408" height="92" rx="8" fill="#0b1324" stroke="#1e293b"/>
+  <circle cx="62" cy="445" r="5" fill="#22d3ee"/>
+  <text x="74" y="449" fill="#e2e8f0" font-size="11.5" font-weight="700">CortexGeoReasoner-v5 (O(2), 8,224 params) — 100.0% (5/5 seeds)</text>
+  <circle cx="62" cy="471" r="5" fill="#f59e0b"/>
+  <text x="74" y="475" fill="#fcd34d" font-size="11">Pos-Eigen Ablation (8,224 params, Sarrof/Grazzi) — 20.7–29.4%</text>
+  <circle cx="62" cy="497" r="5" fill="#f43f5e"/>
+  <text x="74" y="501" fill="#fda4af" font-size="11">EqualBudgetTransformerD4 (52,857 params, 6.4×) — 18.8–20.0%</text>
+
+  <!-- Panel 2: Spontaneous O(2) Phase Circle & Non-Abelian Commutator -->
+  <rect x="488" y="88" width="408" height="444" rx="14" fill="#111c33" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="508" y="116" fill="#f1f5f9" font-size="14.5" font-weight="700">2. Spontaneous O(2) / D4 Discovery (Zero Hardcoding)</text>
+  <text x="508" y="135" fill="#94a3b8" font-size="11.5">Convex R(2×2) relaxation + late Stiefel orthogonality (Seed 504)</text>
+
+  <!-- Phase Circle centered at (692, 260), radius 88 -->
+  <circle cx="692" cy="260" r="88" fill="#0b1324" stroke="#334155" stroke-width="1.5"/>
+  <line x1="590" y1="260" x2="794" y2="260" stroke="#334155" stroke-width="1" stroke-dasharray="3,4"/>
+  <line x1="692" y1="158" x2="692" y2="362" stroke="#f43f5e" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="708" y="164" fill="#fda4af" font-size="10" font-weight="600">OPPOSES reflection axis</text>
+
+  <!-- Rotation arc E -> N -->
+  <path d="M 780 260 A 88 88 0 0 0 692 172" fill="none" stroke="#22d3ee" stroke-width="3.2"/>
+  <polygon points="692,172 703,167 701,179" fill="#22d3ee"/>
+  <text x="762" y="198" fill="#67e8f9" font-size="10.5" font-weight="700">ROTATES (+90°)</text>
+
+  <!-- Reflection arrow E <-> W -->
+  <path d="M 770 272 Q 692 310 614 272" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="4,3"/>
+  <polygon points="614,272 626,270 622,281" fill="#fb7185"/>
+  <text x="692" y="324" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="600">OPPOSES (E ↔ W, det=-0.9999)</text>
+
+  <!-- 4 Compass Vertices -->
+  <circle cx="780" cy="260" r="7" fill="#22d3ee"/>
+  <text x="794" y="264" fill="#e2e8f0" font-size="11.5" font-weight="700">E (+1,0)</text>
+  <circle cx="692" cy="172" r="7" fill="#34d399"/>
+  <text x="692" y="154" text-anchor="middle" fill="#a7f3d0" font-size="11.5" font-weight="700">N (0,+1)</text>
+  <circle cx="604" cy="260" r="7" fill="#fb7185"/>
+  <text x="592" y="264" text-anchor="end" fill="#fecdd3" font-size="11.5" font-weight="700">W (−1,0)</text>
+  <circle cx="692" cy="348" r="7" fill="#a78bfa"/>
+  <text x="692" y="368" text-anchor="middle" fill="#ddd6fe" font-size="11.5" font-weight="700">S (0,−1)</text>
+
+  <!-- Discovered Matrices & Commutator Proof Box -->
+  <rect x="508" y="382" width="368" height="134" rx="8" fill="#0b1324" stroke="#1e293b"/>
+  <text x="522" y="403" fill="#38bdf8" font-size="11.5" font-weight="700">Discovered O(2) Group Generators (Zero Prior Knowledge):</text>
+  <text x="522" y="423" fill="#cbd5e1" font-size="11">LINKS / ALIAS : det = +1.0000 (Identity I2)</text>
+  <text x="522" y="441" fill="#fda4af" font-size="11">OPPOSES (F_x) : det = -0.9999 · orth_err = 0.00064</text>
+  <text x="522" y="459" fill="#67e8f9" font-size="11">ROTATES (R90) : det = +1.0000 · θ = +91.43°</text>
+  <line x1="522" y1="471" x2="862" y2="471" stroke="#1e293b"/>
+  <text x="522" y="489" fill="#a7f3d0" font-size="11" font-weight="700">Non-Abelian Commutator Proof (Abelian Ceiling = 0.0%):</text>
+  <text x="522" y="506" fill="#e2e8f0" font-size="10.8">R·F(E) = SOUTH vs F·R(E) = NORTH → 100.0% (5/5 seeds)</text>
+
+  <!-- Panel 3: Full 5-Seed Scorecard & Section D -->
+  <rect x="912" y="88" width="344" height="444" rx="14" fill="#111c33" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="932" y="116" fill="#f1f5f9" font-size="14.5" font-weight="700">3. 5-Seed Rigor &amp; Causal Control</text>
+  <text x="932" y="135" fill="#94a3b8" font-size="11.5">Cyan: v5 (8.2K) · Amber: Pos-Eigen · Rose: Transformer</text>
+
+  <text x="934" y="154" fill="#cbd5e1" font-size="11" font-weight="600">Zero-Shot L=4,6,8</text><rect x="934" y="158" width="260.0" height="8" rx="3" fill="#22d3ee"/><text x="1200.0" y="165.5" fill="#67e8f9" font-size="10" font-weight="700">100.0%</text><rect x="934" y="168" width="53.8" height="7" rx="3" fill="#f59e0b"/><text x="993.8" y="174.5" fill="#fcd34d" font-size="9.5">20.7%</text><rect x="934" y="177" width="48.9" height="7" rx="3" fill="#f43f5e"/><text x="988.9" y="183.5" fill="#fda4af" font-size="9.5">18.8%</text><text x="934" y="196" fill="#cbd5e1" font-size="11" font-weight="600">Zero-Shot L=10,12,16</text><rect x="934" y="200" width="260.0" height="8" rx="3" fill="#22d3ee"/><text x="1200.0" y="207.5" fill="#67e8f9" font-size="10" font-weight="700">100.0%</text><rect x="934" y="210" width="69.9" height="7" rx="3" fill="#f59e0b"/><text x="1009.9" y="216.5" fill="#fcd34d" font-size="9.5">26.9%</text><rect x="934" y="219" width="50.8" height="7" rx="3" fill="#f43f5e"/><text x="990.8" y="225.5" fill="#fda4af" font-size="9.5">19.5%</text><text x="934" y="238" fill="#cbd5e1" font-size="11" font-weight="600">Non-Abelian Commutator</text><rect x="934" y="242" width="260.0" height="8" rx="3" fill="#22d3ee"/><text x="1200.0" y="249.5" fill="#67e8f9" font-size="10" font-weight="700">100.0%</text><rect x="934" y="252" width="2.0" height="7" rx="3" fill="#f59e0b"/><text x="942.0" y="258.5" fill="#fcd34d" font-size="9.5">0.0%</text><rect x="934" y="261" width="2.9" height="7" rx="3" fill="#f43f5e"/><text x="942.9" y="267.5" fill="#fda4af" font-size="9.5">1.1%</text><text x="934" y="280" fill="#cbd5e1" font-size="11" font-weight="600">100% Lying Authority</text><rect x="934" y="284" width="260.0" height="8" rx="3" fill="#22d3ee"/><text x="1200.0" y="291.5" fill="#67e8f9" font-size="10" font-weight="700">100.0%</text><rect x="934" y="294" width="73.2" height="7" rx="3" fill="#f59e0b"/><text x="1013.2" y="300.5" fill="#fcd34d" font-size="9.5">28.2%</text><rect x="934" y="303" width="56.3" height="7" rx="3" fill="#f43f5e"/><text x="996.3" y="309.5" fill="#fda4af" font-size="9.5">21.7%</text><text x="934" y="322" fill="#cbd5e1" font-size="11" font-weight="600">Exact-Parity Abstention</text><rect x="934" y="326" width="260.0" height="8" rx="3" fill="#22d3ee"/><text x="1200.0" y="333.5" fill="#67e8f9" font-size="10" font-weight="700">100.0%</text><rect x="934" y="336" width="258.7" height="7" rx="3" fill="#f59e0b"/><text x="1198.7" y="342.5" fill="#fcd34d" font-size="9.5">99.5%</text><rect x="934" y="345" width="65.7" height="7" rx="3" fill="#f43f5e"/><text x="1005.6" y="351.5" fill="#fda4af" font-size="9.5">25.2%</text><text x="934" y="364" fill="#cbd5e1" font-size="11" font-weight="600">Z_2 Deep Multi-Neg</text><rect x="934" y="368" width="260.0" height="8" rx="3" fill="#22d3ee"/><text x="1200.0" y="375.5" fill="#67e8f9" font-size="10" font-weight="700">100.0%</text><rect x="934" y="378" width="91.5" height="7" rx="3" fill="#f59e0b"/><text x="1031.5" y="384.5" fill="#fcd34d" font-size="9.5">35.2%</text><rect x="934" y="387" width="21.8" height="7" rx="3" fill="#f43f5e"/><text x="961.8" y="393.5" fill="#fda4af" font-size="9.5">8.4%</text>
+
+  <!-- Section D & Pure-NumPy Deployment Box -->
+  <rect x="932" y="412" width="304" height="104" rx="8" fill="#0b1324" stroke="#0e7490"/>
+  <text x="944" y="432" fill="#22d3ee" font-size="11.5" font-weight="700">Section D Pre-Committed Causal Control (5/5)</text>
+  <text x="944" y="450" fill="#e2e8f0" font-size="10.8">• Mid-hop Reflect exact quadrant : 100.0%</text>
+  <text x="944" y="466" fill="#e2e8f0" font-size="10.8">• Mid-hop Rotate90 exact quadrant: 100.0%</text>
+  <text x="944" y="482" fill="#e2e8f0" font-size="10.8">• Entity Swap donor endpoint : 100.0% · Sham: 0.0</text>
+  <text x="944" y="500" fill="#a7f3d0" font-size="10.5" font-weight="600">NumPy Export: 38.4 KiB · 0/64 mism · Δ=4.8e-06</text>
+
+  <!-- Footer -->
+  <text x="32" y="549" fill="#64748b" font-size="10.5">CORTEX Studio · TraceLab v0.5 Sealed Receipt (data/tracelab/v0_5/SHA256.json) · Zero pretrained weights · Dual independent D4 oracles</text>
+</svg>

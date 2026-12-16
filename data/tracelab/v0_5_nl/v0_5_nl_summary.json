@@ -1,0 +1,269 @@
+{
+  "aggregates": {
+    "abstain_AB_fc": {
+      "max": 0.7431,
+      "mean": 0.2708,
+      "min": 0.0
+    },
+    "adapt_C_rev_in_fc": {
+      "max": 0.9889,
+      "mean": 0.6148,
+      "min": 0.3556
+    },
+    "adapt_C_rev_ood_fc": {
+      "max": 0.5,
+      "mean": 0.3352,
+      "min": 0.0056
+    },
+    "adapt_C_rev_ood_ff": {
+      "max": 0.0167,
+      "mean": 0.0074,
+      "min": 0.0
+    },
+    "adapt_D_ood_fc": {
+      "max": 0.5,
+      "mean": 0.3278,
+      "min": 0.0
+    },
+    "adapt_D_ood_ff": {
+      "max": 0.0056,
+      "mean": 0.0019,
+      "min": 0.0
+    },
+    "in_AB_fc": {
+      "max": 0.9792,
+      "mean": 0.7306,
+      "min": 0.5
+    },
+    "in_AB_ff": {
+      "max": 0.7667,
+      "mean": 0.375,
+      "min": 0.0167
+    },
+    "max_core_and_entity_drift": 0.0,
+    "n_params": 61157,
+    "n_seeds": 3,
+    "ood_AB_L4_8_ep": {
+      "max": 0.5451,
+      "mean": 0.2338,
+      "min": 0.0347
+    },
+    "ood_AB_L4_8_fc": {
+      "max": 0.6215,
+      "mean": 0.5405,
+      "min": 0.5
+    },
+    "ood_AB_L4_8_ff": {
+      "max": 0.2917,
+      "mean": 0.1065,
+      "min": 0.0104
+    }
+  },
+  "gates": {
+    "all_3_seeds_converged_in_AB": false,
+    "frozen_core_adapt_C_reversed_ood_ge_0.80": false,
+    "frozen_core_adapt_D_ood_ge_0.85": false,
+    "nl_shortcuts_clean": true,
+    "ood_L4_8_fc_ge_0.90": false,
+    "ood_L4_8_freeform_ge_0.85": false,
+    "zero_core_and_entity_drift": true
+  },
+  "generated_utc": "2026-12-16T03:17:51.098172+00:00",
+  "per_seed": [
+    {
+      "abstain_AB": {
+        "endpoint_acc": null,
+        "forced_choice_acc": 0.7431,
+        "freeform_exact_acc": 0.6806,
+        "n": 144
+      },
+      "frozen_core_adapt_C_reversed": {
+        "core_and_entity_drift": 0.0,
+        "in_L1_3": {
+          "endpoint_acc": 0.0222,
+          "forced_choice_acc": 0.3556,
+          "freeform_exact_acc": 0.0,
+          "n": 180
+        },
+        "ood_L4_8": {
+          "endpoint_acc": 0.0111,
+          "forced_choice_acc": 0.0056,
+          "freeform_exact_acc": 0.0,
+          "n": 180
+        }
+      },
+      "frozen_core_adapt_D": {
+        "core_and_entity_drift": 0.0,
+        "in_L1_3": {
+          "endpoint_acc": 0.0,
+          "forced_choice_acc": 0.5,
+          "freeform_exact_acc": 0.0,
+          "n": 180
+        },
+        "ood_L4_8": {
+          "endpoint_acc": 0.0,
+          "forced_choice_acc": 0.0,
+          "freeform_exact_acc": 0.0,
+          "n": 180
+        }
+      },
+      "in_AB_L1_3": {
+        "endpoint_acc": 0.5167,
+        "forced_choice_acc": 0.9792,
+        "freeform_exact_acc": 0.7667,
+        "n": 240
+      },
+      "n_params": 61157,
+      "ood_AB_L4_8": {
+        "endpoint_acc": 0.5451,
+        "forced_choice_acc": 0.6215,
+        "freeform_exact_acc": 0.2917,
+        "n": 288
+      },
+      "seed": 521,
+      "train_info": {
+        "best_dev_score": 0.8254,
+        "final_phase": 3,
+        "train_seconds": 123.91
+      }
+    },
+    {
+      "abstain_AB": {
+        "endpoint_acc": null,
+        "forced_choice_acc": 0.0694,
+        "freeform_exact_acc": 0.2222,
+        "n": 144
+      },
+      "frozen_core_adapt_C_reversed": {
+        "core_and_entity_drift": 0.0,
+        "in_L1_3": {
+          "endpoint_acc": 0.5278,
+          "forced_choice_acc": 0.9889,
+          "freeform_exact_acc": 0.5444,
+          "n": 180
+        },
+        "ood_L4_8": {
+          "endpoint_acc": 0.3167,
+          "forced_choice_acc": 0.5,
+          "freeform_exact_acc": 0.0056,
+          "n": 180
+        }
+      },
+      "frozen_core_adapt_D": {
+        "core_and_entity_drift": 0.0,
+        "in_L1_3": {
+          "endpoint_acc": 0.5111,
+          "forced_choice_acc": 0.9944,
+          "freeform_exact_acc": 0.5333,
+          "n": 180
+        },
+        "ood_L4_8": {
+          "endpoint_acc": 0.3222,
+          "forced_choice_acc": 0.5,
+          "freeform_exact_acc": 0.0,
+          "n": 180
+        }
+      },
+      "in_AB_L1_3": {
+        "endpoint_acc": 0.3417,
+        "forced_choice_acc": 0.7125,
+        "freeform_exact_acc": 0.3417,
+        "n": 240
+      },
+      "n_params": 61157,
+      "ood_AB_L4_8": {
+        "endpoint_acc": 0.1215,
+        "forced_choice_acc": 0.5,
+        "freeform_exact_acc": 0.0174,
+        "n": 288
+      },
+      "seed": 522,
+      "train_info": {
+        "best_dev_score": 0.4616,
+        "final_phase": 3,
+        "train_seconds": 99.59
+      }
+    },
+    {
+      "abstain_AB": {
+        "endpoint_acc": null,
+        "forced_choice_acc": 0.0,
+        "freeform_exact_acc": 0.0,
+        "n": 144
+      },
+      "frozen_core_adapt_C_reversed": {
+        "core_and_entity_drift": 0.0,
+        "in_L1_3": {
+          "endpoint_acc": 0.0889,
+          "forced_choice_acc": 0.5,
+          "freeform_exact_acc": 0.0444,
+          "n": 180
+        },
+        "ood_L4_8": {
+          "endpoint_acc": 0.0278,
+          "forced_choice_acc": 0.5,
+          "freeform_exact_acc": 0.0167,
+          "n": 180
+        }
+      },
+      "frozen_core_adapt_D": {
+        "core_and_entity_drift": 0.0,
+        "in_L1_3": {
+          "endpoint_acc": 0.0667,
+          "forced_choice_acc": 0.4222,
+          "freeform_exact_acc": 0.0722,
+          "n": 180
+        },
+        "ood_L4_8": {
+          "endpoint_acc": 0.0,
+          "forced_choice_acc": 0.4833,
+          "freeform_exact_acc": 0.0056,
+          "n": 180
+        }
+      },
+      "in_AB_L1_3": {
+        "endpoint_acc": 0.0292,
+        "forced_choice_acc": 0.5,
+        "freeform_exact_acc": 0.0167,
+        "n": 240
+      },
+      "n_params": 61157,
+      "ood_AB_L4_8": {
+        "endpoint_acc": 0.0347,
+        "forced_choice_acc": 0.5,
+        "freeform_exact_acc": 0.0104,
+        "n": 288
+      },
+      "seed": 523,
+      "train_info": {
+        "best_dev_score": 0.2019,
+        "final_phase": 3,
+        "train_seconds": 97.95
+      }
+    }
+  ],
+  "runtime_seconds": 565.33,
+  "schema_version": "cortex.tracelab.v0_5_nl.v1",
+  "seeds": [
+    521,
+    522,
+    523
+  ],
+  "shortcut_audit": {
+    "all_shortcuts_clean": true,
+    "flagged": [],
+    "max_shortcut_acc": 0.5174,
+    "n_eval": 288,
+    "scores": {
+      "nl_bag_of_words": 0.5,
+      "nl_first_mention": 0.4965,
+      "nl_last_mention": 0.5174,
+      "nl_length_only": 0.5,
+      "nl_majority_polarity": 0.4826,
+      "nl_query_only": 0.5,
+      "nl_shuffled_label": 0.5
+    }
+  },
+  "steps": 1700,
+  "verdict": "HOLD"
+}

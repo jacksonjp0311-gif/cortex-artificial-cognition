@@ -27,6 +27,16 @@ def main():
     v04_inf.add_argument("--npz", default="data/tracelab/v0_4/cortex_georeasoner_gen3.npz")
     v04_inf.add_argument("--puzzle", default=None, help="Semicolon-separated puzzle lines")
     v04_inf.add_argument("--flip-parity-step", type=int, default=None)
+    sub.add_parser("verify-v05", help="Check saved v0.5 O(2)/Dihedral D_4 receipts & pure-NumPy engine offline (no PyTorch)")
+    v05_run = sub.add_parser("run-v05", help="Run TraceLab v0.5 5-seed O(2)/Dihedral D_4 zero-shot campaign")
+    v05_run.add_argument("--out", default="data/tracelab/v0_5")
+    v05_run.add_argument("--steps", type=int, default=1800)
+    v05_run.add_argument("--workers", type=int, default=5)
+    v05_inf = sub.add_parser("infer-v05", help="Run zero-PyTorch pure-NumPy inference on CortexGeoReasoner-v5 (O(2)/D_4)")
+    v05_inf.add_argument("--npz", default="data/tracelab/v0_5/cortex_georeasoner_v5.npz")
+    v05_inf.add_argument("--puzzle", default=None, help="Plain-English D_4 or Z_2 puzzle text")
+    v05_inf.add_argument("--intervene-step", type=int, default=None)
+    v05_inf.add_argument("--intervene-op", default=None, choices=["reflect", "rotate90", "rotate180", "sham"])
     args = parser.parse_args()
     if args.command == "verify-v02":
         from .v0_2.verify_v0_2 import verify_v0_2
@@ -67,6 +77,32 @@ def main():
             puzzle_txt,
             intervene_step=args.flip_parity_step,
             intervene_flip_parity=(args.flip_parity_step is not None),
+        )
+        print(json.dumps(out, indent=2))
+        raise SystemExit(0)
+    if args.command == "verify-v05":
+        from .v0_5.verify_v0_5 import verify_v05_bundle
+        import json
+        res = verify_v05_bundle()
+        print("PASS TraceLab v0.5:", json.dumps(res))
+        raise SystemExit(0)
+    if args.command == "run-v05":
+        from .v0_5.runner import run_v05_campaign
+        run_v05_campaign(out_dir=args.out, steps=args.steps, workers=args.workers)
+        raise SystemExit(0)
+    if args.command == "infer-v05":
+        from .v0_5.infer_numpy_v5 import NumpyCortexGeoReasonerV5
+        import json
+        eng = NumpyCortexGeoReasonerV5.from_npz(args.npz)
+        puzzle_txt = (
+            args.puzzle
+            if args.puzzle
+            else "Start at alpha. alpha rotates to beta. beta opposes gamma. gamma leads to omega. omega ends east. Expert claims north."
+        )
+        out = eng.infer_text(
+            puzzle_txt,
+            intervene_step=args.intervene_step,
+            intervene_op=args.intervene_op,
         )
         print(json.dumps(out, indent=2))
         raise SystemExit(0)

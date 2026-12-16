@@ -1,0 +1,7 @@
+{
+  "files": {
+    "cortex_georeasoner_v5.npz": "205f6e5c9db496c4dcc4a75dbcd7d7121cce3736475aba96fadd4de45bc9b5c7",
+    "v0_5_summary.json": "6f236d56395549f559be469b24e158d9bc18a52da0ed3189859e1d54bb1b6088"
+  },
+  "schema_version": "cortex.tracelab.v0_5.sha256.v1"
+}
