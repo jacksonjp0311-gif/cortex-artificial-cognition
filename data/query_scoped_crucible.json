@@ -1,0 +1,20 @@
+{
+  "anchor_pairs": 12,
+  "bullet_threshold_correct": 48,
+  "labels": {
+    "CYCLE": 16,
+    "LIVE_FORK": 16,
+    "Negative": 24,
+    "Positive": 24,
+    "UNDEFINED": 16
+  },
+  "model_evaluated": false,
+  "oracle_correct": 96,
+  "panel_sha256": "24fb451556258f43e2ef4bf4c6af147835bd6da8b4011f2ed0b2d8cacbf43721",
+  "schema_version": "cortex.query_scoped_crucible.v1",
+  "scope": "fixture_only",
+  "seed": 4901,
+  "sha256": "7a1e32b46272e5aefd762200c66ba8f86900c96c013041ac1974c0dbccf3cb5d",
+  "test_pairs": 48,
+  "verdict": "PASS"
+}

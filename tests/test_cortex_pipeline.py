@@ -32,6 +32,20 @@ DATA_DIR = REPO_ROOT / "data"
 EVIDENCE_DIR = REPO_ROOT / "evidence"
 
 
+class TestQueryScopedReceipt(unittest.TestCase):
+    def test_replay_public_fixture(self):
+        from cortex_lab.crucible import canonical_sha256
+        from scripts.query_scoped_crucible import receipt
+
+        doc = json.loads((DATA_DIR / "query_scoped_crucible.json").read_text(encoding="utf-8"))
+        self.assertEqual(doc, receipt())
+        digest = doc.pop("sha256")
+        self.assertEqual(canonical_sha256(doc), digest)
+        self.assertIs(doc["model_evaluated"], False)
+        self.assertEqual((doc["test_pairs"], doc["oracle_correct"], doc["bullet_threshold_correct"]),
+                         (48, 96, 48))
+
+
 class TestCortexTelemetryAndAlignment(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
