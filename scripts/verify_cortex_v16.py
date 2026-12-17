@@ -33,6 +33,7 @@ from cortex_lab.crucible import (
     verify_model_passport,
 )
 from scripts.verify_cortex_v15 import main as verify_v15_main
+from scripts.query_scoped_crucible import receipt as scoped_receipt
 
 DATA_DIR = REPO_ROOT / "data"
 CARTRIDGE_DIR = REPO_ROOT / "cartridges"
@@ -2221,6 +2222,15 @@ def main() -> int:
         )
     else:
         check(False, "Missing v52.0 sealed receipts")
+
+    # Companion fixture, not a model verdict. Reconstruct every pair on CPU.
+    scoped_path = DATA_DIR / "query_scoped_crucible.json"
+    try:
+        expected = json.dumps(scoped_receipt(), sort_keys=True, indent=2) + "\n"
+        check(scoped_path.read_text(encoding="utf-8") == expected,
+              "Query-scoped Wild Crucible: sealed fixture replay (no model)")
+    except (OSError, ValueError) as exc:
+        check(False, f"Query-scoped Wild Crucible: {exc}")
 
     # 95. Zero-Drift Documentation, Paper III & Paper IV Publication Sync Guard
     p3_html = REPO_ROOT / "docs" / "modular-geometric-brain.html"
