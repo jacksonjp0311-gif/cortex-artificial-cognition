@@ -1,0 +1,96 @@
+{
+  "schema": "cortex.v57.messy_prose_and_discovered_organ_55b.v1",
+  "elapsed_seconds": 405.81,
+  "exp57A_dual_organ_factory_and_live_55b_mount": {
+    "factory": {
+      "se2_discovered": {
+        "status": "MANIFOLD_DISCOVERED",
+        "extrap_2x_mse": 0.0,
+        "extrap_2x_exact_acc": 1.0,
+        "matrix_sha256": "872948cb588fc5ee"
+      },
+      "affine_oor_discovered": {
+        "status": "MANIFOLD_REJECTED",
+        "extrap_oor_mse": 0.24423768,
+        "extrap_oor_exact_acc": 0.1
+      },
+      "negative_control_trivia": {
+        "status": "MANIFOLD_REJECTED",
+        "extrap_mse": 1.1362468,
+        "honestly_rejected": true
+      },
+      "elapsed_s": 48.32
+    },
+    "live_55b_machine_discovered_se2": {
+      "zero_human_cos_sin": true,
+      "matrix_max_abs_diff": 0.0,
+      "zs_L6_8_heading_llm_acc": 1.0,
+      "zs_L6_8_exact_xy_heading_acc": 1.0,
+      "general_chat_248k_kl_bits": 0.208419
+    }
+  },
+  "exp57B_messy_real_world_english_N90": {
+    "messy_se2_drone_L6_8": {
+      "base_direct_xyh": 0.0,
+      "base_think256_xyh": 0.2,
+      "base_think256_avg_tok": 254.9,
+      "cortex_brain_auto_route": 1.0,
+      "cortex_brain_heading": 1.0,
+      "cortex_brain_exact_xyh": 1.0,
+      "vs_base_direct": {
+        "fixes": 30,
+        "breaks": 0,
+        "mcnemar_p": 1.863e-09
+      },
+      "vs_base_think256": {
+        "fixes": 24,
+        "breaks": 0,
+        "mcnemar_p": 1.192e-07
+      }
+    },
+    "messy_swap_gala_L6_10": {
+      "base_direct": 0.2667,
+      "base_think256": 0.3,
+      "base_think256_avg_tok": 244.1,
+      "cortex_brain_auto_route": 0.8333,
+      "cortex_brain_acc": 0.4667,
+      "vs_base_direct": {
+        "fixes": 10,
+        "breaks": 4,
+        "mcnemar_p": 0.1796
+      },
+      "vs_base_think256": {
+        "fixes": 11,
+        "breaks": 6,
+        "mcnemar_p": 0.3323
+      }
+    },
+    "messy_bool_policy_D4_6": {
+      "base_direct": 0.5667,
+      "base_think256": 0.9333,
+      "base_think256_avg_tok": 211.9,
+      "cortex_brain_auto_route": 0.8667,
+      "cortex_brain_acc": 0.4,
+      "vs_base_direct": {
+        "fixes": 2,
+        "breaks": 7,
+        "mcnemar_p": 0.1797
+      },
+      "vs_base_think256": {
+        "fixes": 0,
+        "breaks": 16,
+        "mcnemar_p": 3.052e-05
+      }
+    }
+  },
+  "exp57C_composite_chain_A_chat_active_perception": {
+    "python_math_guard_acc": 1.0,
+    "base_direct_acc": 0.0333,
+    "chained_brain_acc": 0.7333,
+    "organ7_mean_pressure_gate": 0.9824,
+    "fixes": 21,
+    "breaks": 0,
+    "mcnemar_p": 9.537e-07
+  },
+  "receipt_sha256": "c3095ae07876cebd332758ad8227e4a209e6b0fb6a05c81a784c44fdb786dc76"
+}

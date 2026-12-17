@@ -16,6 +16,7 @@ Runs EVERY v1.0–v15.1 verification check PLUS all v16.0–v21.0 CORTEX Studio 
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -2222,19 +2223,71 @@ def main() -> int:
     else:
         check(False, "Missing v52.0 sealed receipts")
 
-    # 95. Zero-Drift Documentation, Paper III & Paper IV Publication Sync Guard
+    # 95. Zero-Drift Documentation, Paper III, Paper IV & Paper V Publication Sync Guard
     p3_html = REPO_ROOT / "docs" / "modular-geometric-brain.html"
     p4_html = REPO_ROOT / "docs" / "living-modular-brain.html"
+    p5_html = REPO_ROOT / "docs" / "modular-anatomical-ai.html"
     pyproj_txt = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
     readme_txt = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     docs_idx_txt = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     check(
         p3_html.exists()
         and p4_html.exists()
+        and p5_html.exists()
         and f'version = "{_CORTEX_VER}"' in pyproj_txt
         and f"v{_CORTEX_VER}" in readme_txt[:3500]
         and f"v{_CORTEX_VER}" in docs_idx_txt[:1800],
-        f"v{_CORTEX_VER} Zero-Drift Packaging, README, Open Letter, Paper III & Paper IV HTML sync verified",
+        f"v{_CORTEX_VER} Zero-Drift Packaging, README, Open Letter, Paper III, Paper IV & Paper V HTML sync verified",
+    )
+
+    # 96. CORTEX v53-v57b (Paper V): Modular Anatomical AI on Quantized 55.5B Qwen4 (7-Organ Zero-Mode Brain + Discovered SE(2) + 90 Messy Stories)
+    v57_files = [
+        "v53_loop3_permanent_benchmark.json",
+        "v53_loop4_quantized_55b_pcie.json",
+        "v54_trackA_live_clause_wild_55b.json",
+        "v54_trackB_freeform_248k_honesty.json",
+        "v55_new_organs_4_5_6_and_factory.json",
+        "v55b_se2_and_factory_polish.json",
+        "v56_seven_organ_brain_and_active_perception.json",
+        "v56b_paradigm_break_7organ.json",
+        "v57_messy_prose_and_discovered_organ_55b.json",
+        "v57b_final_paradigm_break_scorecard.json",
+    ]
+    v57_docs: dict[str, Any] = {}
+    ok57_sha = True
+    for fname in v57_files:
+        fp = DATA_DIR / fname
+        if not fp.exists():
+            ok57_sha = False
+            break
+        d_i = json.loads(fp.read_text(encoding="utf-8"))
+        body_i = {k: v for k, v in d_i.items() if k != "receipt_sha256"}
+        h_sort = hashlib.sha256(json.dumps(body_i, sort_keys=True).encode("utf-8")).hexdigest()
+        h_ind = hashlib.sha256(json.dumps(body_i, indent=2).encode("utf-8")).hexdigest()
+        if d_i.get("receipt_sha256") not in (h_sort, h_ind):
+            ok57_sha = False
+        v57_docs[fname] = d_i
+    v56b = v57_docs.get("v56b_paradigm_break_7organ.json", {})
+    v57b = v57_docs.get("v57b_final_paradigm_break_scorecard.json", {})
+    zm_route = v56b.get("zero_mode_7organ_routing", {}).get("overall_routing_acc", 0.0)
+    zm_kl = v56b.get("zero_mode_7organ_routing", {}).get("combined_7organ_chat_kl_bits", 1.0)
+    messy90 = v57b.get("messy_real_world_english_N90", {})
+    messy_acc = (
+        messy90.get("messy_se2_drone_L6_8", {}).get("cortex_brain_exact_xyh", 0.0)
+        + messy90.get("messy_swap_gala_L6_10", {}).get("cortex_brain_acc", 0.0)
+        + messy90.get("messy_bool_policy_D4_6", {}).get("cortex_brain_acc", 0.0)
+    ) / 3.0
+    disc_se2 = v57b.get("machine_discovered_se2_on_55b", {}).get("live_55b_L6_8_exact_xy_heading_acc", 0.0)
+    check(
+        ok57_sha
+        and zm_route == 1.0
+        and zm_kl <= 1e-6
+        and messy_acc >= 0.95
+        and disc_se2 == 1.0
+        and (REPO_ROOT / "docs/modular-anatomical-ai.html").exists()
+        and (REPO_ROOT / "docs/assets/v57_modular_anatomical_ai.svg").exists()
+        and (REPO_ROOT / "docs/assets/v53_qwen4_evolution_results.svg").exists(),
+        f"v53-v57b Paper V Modular Anatomical AI 10/10 SHA-256 verified (ZeroModeRoute={zm_route*100:.1f}%, 7OrganChatKL={zm_kl:.6f}b, Discovered55B_SE2={disc_se2*100:.1f}%, Messy90={messy_acc*100:.1f}%, SHA={str(v57b.get('receipt_sha256',''))[:12]})",
     )
 
     print("\n" + (f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))

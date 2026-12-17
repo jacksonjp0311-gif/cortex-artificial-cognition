@@ -303,6 +303,7 @@ def render_html(doc: dict[str, Any]) -> str:
         <a href="./what-models-know-vs-say.html">Paper II</a>
         <a href="./modular-geometric-brain.html">Paper III</a>
         <a href="./living-modular-brain.html">Paper IV</a>
+        <a href="./modular-anatomical-ai.html">Paper V</a>
         <a href="./deepseek-v41-official-xray.html">DS-V4.1 Official</a>
         <a href="./blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
         <a href="./0xsero-deepseek-v41-review.html">0xSero Audit</a>

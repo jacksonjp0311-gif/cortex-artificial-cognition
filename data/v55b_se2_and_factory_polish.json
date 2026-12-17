@@ -1,0 +1,38 @@
+{
+  "schema": "cortex.v55b.se2_and_factory_polish.v1",
+  "elapsed_seconds": 351.66,
+  "organ_factory_noether": {
+    "se2_discovery": {
+      "status": "MANIFOLD_REJECTED",
+      "accepted": false,
+      "train_mse": 0.00102,
+      "extrap_2x_mse": 0.009116,
+      "extrap_2x_mae": 0.047013,
+      "extrap_2x_exact_xy_heading_acc": 0.1917
+    },
+    "negative_control_trivia": {
+      "status": "MANIFOLD_REJECTED",
+      "accepted": false,
+      "train_mse": 0.163377,
+      "extrap_2x_mse": 6.094333,
+      "extrap_2x_mae": 1.770907,
+      "extrap_2x_exact_xy_heading_acc": 0.0
+    }
+  },
+  "organ4_se2_polished": {
+    "core_params": 36737,
+    "core_sha256": "af69303fce9769bf",
+    "base_heading_L6_8_acc": 0.35,
+    "organ_heading_llm_L6_8_acc": 1.0,
+    "organ_exact_xy_and_heading_L6_8_acc": 1.0,
+    "causal_rotate_90_left_acc": 1.0,
+    "causal_shift_east_2_acc": 1.0,
+    "fixes": 39,
+    "breaks": 0,
+    "mcnemar_p": 3.638e-12,
+    "general_chat_248k_kl_bits": 3.2e-05,
+    "checkpoint": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v55\\qwen4_35b_organ4_se2_spatial.pt",
+    "checkpoint_mib": 1.4512
+  },
+  "receipt_sha256": "b4cb7fc3f243539186908df7e5d77fc28305e4f88fe79afea18c67768a959300"
+}

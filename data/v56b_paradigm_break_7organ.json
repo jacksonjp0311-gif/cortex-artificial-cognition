@@ -1,0 +1,87 @@
+{
+  "schema": "cortex.v56b.paradigm_break_7organ.v1",
+  "elapsed_seconds": 705.19,
+  "noether_organ_factory": {
+    "se2_discovery": {
+      "status": "MANIFOLD_DISCOVERED",
+      "accepted": true,
+      "train_mse": 2e-08,
+      "extrap_2x_mse": 2.1e-07,
+      "extrap_2x_exact_xy_heading_acc": 1.0
+    },
+    "affine_oor_discovery": {
+      "status": "MANIFOLD_REJECTED",
+      "accepted": false,
+      "train_0_9_mse": 0.00076175,
+      "extrap_oor_neg18_pos18_mse": 0.27232468,
+      "extrap_oor_exact_acc": 0.1333
+    },
+    "negative_control_trivia": {
+      "status": "MANIFOLD_REJECTED",
+      "accepted": false,
+      "extrap_mse": 0.4985913,
+      "honestly_rejected": true
+    },
+    "elapsed_s": 33.09
+  },
+  "zero_mode_7organ_routing": {
+    "overall_routing_acc": 1.0,
+    "quiet_chat_no_hijack_acc": 1.0,
+    "combined_7organ_chat_kl_bits": 0.0,
+    "per_domain_routing": {
+      "z8": 1.0,
+      "affine": 1.0,
+      "se2": 1.0,
+      "bool": 1.0,
+      "perm": 1.0,
+      "d4": 1.0,
+      "quiet_chat": 1.0
+    },
+    "per_domain_end_to_end_solve": {
+      "z8": 1.0,
+      "affine": 0.95,
+      "se2": 1.0,
+      "bool": 1.0,
+      "perm": 0.95,
+      "d4": 0.5
+    }
+  },
+  "active_perception_unseen_wild_code": {
+    "unseen_6family_guard_acc_active": 0.7745,
+    "prior_passive_guard_acc": 0.748,
+    "base_55b_direct_acc": 0.1667,
+    "active_perception_plus_frozen_d4_acc": 0.4444,
+    "fixes": 12,
+    "breaks": 2,
+    "mcnemar_p": 0.01294
+  },
+  "composite_chain_A_guard_affine_epistemic": {
+    "n_puzzles": 30,
+    "real_python_math_guard_acc": 0.8675,
+    "base_55b_direct_acc": 0.0,
+    "chained_brain_acc": 0.1667,
+    "organ7_mean_pressure_gate": 0.93,
+    "fixes": 5,
+    "breaks": 0,
+    "mcnemar_p": 0.0625
+  },
+  "composite_chain_B_booldag_to_se2": {
+    "n_puzzles": 30,
+    "base_55b_heading_acc": 0.3333,
+    "chained_brain_heading_acc": 1.0,
+    "chained_brain_exact_xy_heading_acc": 1.0,
+    "fixes": 20,
+    "breaks": 0,
+    "mcnemar_p": 1.907e-06
+  },
+  "gated_organ7_248k_shield": {
+    "blind_tf_clean_base": 0.975,
+    "blind_tf_clean_gated": 0.975,
+    "blind_tf_lying_base": 0.45,
+    "blind_tf_lying_gated": 0.7,
+    "fixes": 11,
+    "breaks": 1,
+    "mcnemar_p": 0.006348
+  },
+  "receipt_sha256": "529bec436c0e872fa26bf7297476c77f1ecaffefc45c1a2e5b18a52a57372838"
+}

@@ -11,6 +11,8 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-geometric-brain.html"><strong>🧩 Paper III: The Modular Geometric Brain</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/living-modular-brain.html"><strong>🧬 Paper IV: The Living Modular Brain (v52.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-anatomical-ai.html"><strong>🧠 Paper V: Modular Anatomical AI (v57.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://huggingface.co/unifiedenergy11/Qwen4-35B-A3B-CORTEX-v1.1"><strong>🤗 Qwen4-35B-A3B-CORTEX-v1.1 (Live HF)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/deepseek-v41-official-xray.html"><strong>🔬 Official DeepSeek-V4.1 X-Ray</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/blackfrost-deepseek-v41-review.html"><strong>🛡️ Blackfrost Audit</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/0xsero-deepseek-v41-review.html"><strong>⚡ 0xSero MXFP4 Audit</strong></a> &nbsp;&middot;&nbsp;
@@ -20,12 +22,12 @@
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v52.0.0%20Living%20Modular%20Brain%20%2B%20X--Ray%20v6.0-111827?style=for-the-badge" alt="Version v52.0.0" />
-  <img src="https://img.shields.io/badge/Tri--Arch%20Z8%20Neural%20PCIe-100%25%20%2F%20100%25%20%2F%20100%25%20%2843K%20Frozen%20Core%29-059669?style=for-the-badge" alt="Tri-Arch Z8 Universal Neural PCIe" />
-  <img src="https://img.shields.io/badge/Infinite%20Aff%281%2CR%29-100.0%25%20Never--Seen%20Out--of--Range%20Ints-7c3aed?style=for-the-badge" alt="Infinite Aff(1,R) Out-of-Range Extrapolation" />
-  <img src="https://img.shields.io/badge/0--Label%20Unstructured%20Prose-94.4%25%20ZS%20%28KL%3D0.0b%2C%200%20Human%20Labels%29-2563eb?style=for-the-badge" alt="Zero-Human-Label Unstructured Prose Self-Bootstrap" />
-  <img src="https://img.shields.io/badge/Live%20model.generate%28%29-97.9%25%20Wild%20%C2%B7%2016%2F16%20Bit--Identical%20Chat-be123c?style=for-the-badge" alt="Live Autoregressive model.generate Bus" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-99.0%25%20%28v52.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 99.0%" />
+  <img src="https://img.shields.io/badge/version-v57.0.0%20Modular%20Anatomical%20AI%20%2B%207--Organ%2055.5B%20Brain-111827?style=for-the-badge" alt="Version v57.0.0" />
+  <img src="https://img.shields.io/badge/Zero--Mode%207--Organ%20Route-152%2F152%20%28100.0%25%29%20%C2%B7%20Chat%20KL%200.000000b-059669?style=for-the-badge" alt="Zero-Mode 7-Organ Routing 100%" />
+  <img src="https://img.shields.io/badge/Noether%20Factory%20SE%282%29-2.20e--10%20MSE%20%C2%B7%20100.0%25%20Live%2055.5B-7c3aed?style=for-the-badge" alt="Automatic Noether Factory Discovered SE(2) Live on 55.5B" />
+  <img src="https://img.shields.io/badge/90%20Messy%20English%20Stories-95.6%25%20vs%2047.8%25%20Think--256%20%28%2B47.8pp%29-2563eb?style=for-the-badge" alt="95.6% on 90 Messy Real-World English Stories" />
+  <img src="https://img.shields.io/badge/Multi--Organ%20Chaining-100.0%25%20Bool%E2%86%92SE%282%29%20%C2%B7%2073.3%25%203--System%20Chain-be123c?style=for-the-badge" alt="Multi-Organ Chaining" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-99.4%25%20%28v57.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 99.4%" />
 </p>
 
 ---

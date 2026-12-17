@@ -1,8 +1,8 @@
-# CORTEX Model & Artifact Card (`v52.0.0`)
+# CORTEX Model & Artifact Card (`v57.0.0`)
 
 ## Overview
 
-**CORTEX — Artificial Cognition (`v52.0.0`)** is an open-source mechanistic interpretability, zero-download weight forensics (`X-Ray v5.0/v6.0` for Safetensors, 16 GGUF quant formats, AND Hugging Face PEFT/LoRA adapters), and modular residual-stream cognitive organ platform ("The Living Modular Brain") built and verified locally on a single consumer workstation (**ASUS ROG Flow Z13, 128 GB unified memory, AMD Radeon 8060S**).
+**CORTEX: Artificial Cognition (`v57.0.0`)** is an open-source mechanistic interpretability, zero-download weight forensics (`X-Ray v5.0/v6.0` for Safetensors, 16 GGUF quant formats, AND Hugging Face PEFT/LoRA adapters), and modular anatomical AI platform ("Paper V: 7-Organ Zero-Mode Brain + Automatic Noether Organ Factory + Quantized 55.5B Qwen4 Evolution") built and verified locally on a single consumer workstation (**ASUS ROG Flow Z13, 128 GB unified memory, AMD Radeon 8060S**).
 
 Rather than training a proprietary monolithic foundation model from scratch, CORTEX audits frontier checkpoints (`0.13B` to `2.8T` parameters), plugs tiny architecture-independent geometric organs (`~172 KB–2 MB`) onto 100%-frozen LLMs via an `RMSNorm`-invariant Organ Bus ("Universal Neural PCIe"), and seals every metric with SHA-256 receipts verifiable offline on CPU (`cortex verify`).
 

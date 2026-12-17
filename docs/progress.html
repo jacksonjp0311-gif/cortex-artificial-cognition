@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CORTEX — Map of Current AI Understanding (v52.0.0)</title>
+  <title>CORTEX — Map of Current AI Understanding (v57.0.0)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -83,7 +83,7 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>CORTEX Internal Engineering Milestone Rubric <span class="mono" style="color:var(--accent)">(v52.0.0)</span></h1>
+        <h1>CORTEX Internal Engineering Milestone Rubric <span class="mono" style="color:var(--accent)">(v57.0.0)</span></h1>
         <div class="sub">Self-tracked project milestone rubric · Click any layer to inspect SHA-256 receipts, honest HOLDs &amp; unresolved seams.</div>
       </div>
       <div class="nav">
@@ -92,6 +92,7 @@
         <a href="./what-models-know-vs-say.html">Paper II</a>
         <a href="./modular-geometric-brain.html">Paper III</a>
         <a href="./living-modular-brain.html">Paper IV</a>
+        <a href="./modular-anatomical-ai.html">Paper V</a>
         <a href="./deepseek-v41-official-xray.html">DS-V4.1 Official</a>
         <a href="./blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
         <a href="./0xsero-deepseek-v41-review.html">0xSero Audit</a>
@@ -123,8 +124,8 @@
   <script>
     const DATA = {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v52.0.0",
-  "updated_utc": "2026-12-16T21:25:00Z",
+  "current_version": "v57.0.0",
+  "updated_utc": "2026-12-17T14:00:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -513,6 +514,18 @@
         "dynamics": 99,
         "reasoning": 99
       }
+    },
+    {
+      "version": "v57.0",
+      "label": "v57",
+      "milestone": "Paper V Modular Anatomical AI on Quantized 55.5B Qwen4-35B-A3B: Standalone HF v1.1 Live + Round-Trip Verified, 7-Organ Zero-Mode Brain (152/152 = 100.0% Route, 0.000000b Chat KL), Cross-Domain Multi-Organ Chaining (Chain B Bool->SE(2) 100.0% p=1.9e-6, Chain A ActivePerception 477/477 + Aff(1,R) + Organ 7 73.3% p=9.5e-7), DirectNoetherGroupFactory Discovering SE(2) (2.20e-10 MSE, 0 hand-coded trig, 100.0% live on 55.5B), & 95.6% (86/90) on Messy Real-World English Stories vs 47.8% Think-256",
+      "scores": {
+        "geom": 99,
+        "control": 100,
+        "circuits": 100,
+        "dynamics": 99,
+        "reasoning": 99
+      }
     }
   ],
   "layers": [
@@ -536,65 +549,65 @@
       "id": "control",
       "name": "2. Update & Subspace Control",
       "prev": 99,
-      "pct": 99,
-      "status": "5.5 MiB 0-Mismatch Branch",
+      "pct": 100,
+      "status": "Zero-Tax 248K Organ 7 + 55.5B",
       "tone": "success",
       "color": "#059669",
       "receipts": [
-        "data/v43_trackA_fp32_sidebranch_and_verified_math.json",
-        "data/v42_v37_full_reload_and_rotated_audit.json",
-        "data/external_audits/blackfrost_dsv41_derisked/cortex_blackfrost_48shard_complete_audit.json"
+        "data/v56b_paradigm_break_7organ.json",
+        "data/v54_trackB_freeform_248k_honesty.json",
+        "data/v53_loop3_permanent_benchmark.json"
       ],
-      "holds": "Track 43A permanently resolved v42's 2/192 SVD-64 hold by training a native r=16 FP32 side-branch directly on 100% frozen bf16 weights (5.50 MiB = 188.36x smaller than dense FP32, BaseMut=0.0, ReloadMism=0+0, OutLeak=8.0e-8, KL=0.00741b): TQA-64 46.9%->78.1% (+20/-0), TQA-Swap 50.0%->73.4% (+16/-1), Hard 4-Hop-192 54.2%->70.8% (+52/-20). Honest HOLD preserved: adversarial-only training still induced contrarian bias on unseen OOD Agreeing rows (94.4%->55.6%, 80-Q 4-Cell 25.0%->8.8%), motivating balanced paired training + 1.89 MiB lossless FP32 residual projectors on 475 GiB models.",
-      "gaps": "Balanced Agreeing+Adversarial side-branch training to achieve positive 4-Cell rotated generalization without contrarian drift, and live runtime FP32 projector serving on 400B+ models."
+      "holds": "Permanent rank-1 GGUF surgery on quantized 55.5B Qwen4-35B-A3B lifted blind lying code review +22.9pp (0/256 MoE experts touched, GSM8K 95.0%=95.0%, live HF v1.1 round-trip verified). Rank-8 248K-vocab null-space shield (1073.2x ratio) gated behind Organ 7 Epistemic Detector (1.0000 AUROC) preserves 97.5%=97.5% clean T/F and 0.000000 bits chat KL while delivering +25.0pp anti-sycophancy defense (p=0.0063).",
+      "gaps": "Live runtime gated 248K projection inside production inference engines (llama.cpp native kernel) and 400B+ deployment."
     },
     {
       "id": "circuits",
       "name": "3. Circuits & Routing",
-      "prev": 98,
-      "pct": 99,
-      "status": "Live model.generate() Bus",
+      "prev": 99,
+      "pct": 100,
+      "status": "Zero-Mode 7-Organ Brain (152/152)",
       "tone": "success",
       "color": "#7c3aed",
       "receipts": [
-        "data/v51_trackA_live_generate_bus_7b.json",
-        "data/v50_trackC_z8_ledger_4organ_bus_7b.json",
-        "data/v42_trackA_colin_blind_kit_audit.json"
+        "data/v56b_paradigm_break_7organ.json",
+        "data/v57b_final_paradigm_break_scorecard.json",
+        "data/v51_trackA_live_generate_bus_7b.json"
       ],
-      "holds": "Live prefill-hooked CortexLiveGenerationBus runs real autoregressive model.generate(24 tok) on frozen Qwen-7B with zero manual router: Wild Code 97.9% (p=1.5e-6), Z_8 Ledger 87.5% (p=2.3e-10), Active [CORTEX HALT] refusals 85.4% (vs Base 100% hallucinations), and 16/16 (100%) bit-identical general chat. Simultaneous 4-Organ Bus (v50C) shows 0.0pp interference (D4 95.8%, Z8 100%, KL=1e-6b). Honest v51C boundary: interleaved mixed documents require clause-level IGNORE instead of whole-prompt quiet gates.",
-      "gaps": "Clause-level foreign-domain suppression for interleaved multi-organ documents (v51C) and awaiting external Step 4 salted key reveal on kupitzc/open-research-checks#1."
+      "holds": "BasalGangliaArbiter routes all 7 cognitive organs (D4, Z8, Aff(1,R), SE(2), BoolDAG, Householder Swaps, Epistemic) on quantized 55.5B Qwen4 at 152/152 = 100.0% zero-mode accuracy with 0 mode flags, 0 keyword rules, 32/32 Quiet Chat, and exact 0.000000 bits full-248K chat KL! Multi-organ chaining hits 100.0% on Chain B (BoolDAG->SE(2), p=1.91e-6) and 73.3% on 3-system Chain A (Active Perception 477/477 + Aff(1,R) + Organ 7, p=9.54e-7).",
+      "gaps": "Native interleaved multi-organ clause gating inside arbitrary multi-document enterprise streams and external blind replication."
     },
     {
       "id": "dynamics",
       "name": "4. Training & Architecture Dynamics",
-      "prev": 97,
+      "prev": 99,
       "pct": 99,
-      "status": "Multi-Group Neural PCIe + 0-Label Boot",
+      "status": "Noether Factory SE(2) Live 55.5B",
       "tone": "success",
       "color": "#d97706",
       "receipts": [
-        "data/v51_trackB_z8_cross_arch_transplant.json",
-        "data/v52_trackB_unstructured_prose_selfboot_7b.json",
-        "data/v47_cross_arch_organ_transfer.json"
+        "data/v55b_se2_and_factory_polish.json",
+        "data/v57b_final_paradigm_break_scorecard.json",
+        "data/v53_loop4_quantized_55b_pcie.json"
       ],
-      "holds": "Universal Neural PCIe is now proven across BOTH Z_2/D_4 (v47) AND Z_8 (v51B): ONE frozen 43,031-param Z_8 core (0.0 mutation) hits 100.0% ZS L=4,6,8 across Qwen-7B (p=4.1e-25), SmolLM2-1.7B (KL=0.0b, p=8.3e-25), and OLMo-2-1B (KL=1.6e-5b, p=5.2e-26). Crucible Self-Consistency cracked the v49B socket wall with ZERO human step labels: 94.4% ZS on unstructured prose paragraphs (p=1.2e-10, 87.5% unseen memo style, KL=0.0b) vs 47.2% frozen teacher!",
-      "gaps": "Scaling Crucible self-bootstrapping to arbitrary open-domain multi-file software repositories and closed-form training-dynamics PDE on 70B-400B checkpoints."
+      "holds": "DirectNoetherGroupFactory discovers 2D SE(2) rigid-body geometry from raw trajectories with ZERO hand-coded cos/sin (MSE=2.20e-10, 100% 2x extrap; random trivia rejected 5 billion x at 1.136 MSE) and mounts its own frozen machine-discovered organ live onto quantized 55.5B Qwen4 at 100.0% exact (x,y,h) and 0.000213 bits chat KL. Frozen 43K BF16-7B cores also transplant onto Q4_K_M 55.5B (Z8 100%, Aff(1,R) OOR 100%).",
+      "gaps": "Resolving the 1D Aff(1,R) reflection sign saddle (v55b honest 0.244 MSE rejection) and discovering SO(3)/SE(3) 3D Lie groups automatically."
     },
     {
       "id": "reasoning",
       "name": "5. Reasoning & Hallucination Control",
-      "prev": 97,
+      "prev": 99,
       "pct": 99,
-      "status": "Infinite Aff(1,R) + 100% OOR",
+      "status": "95.6% Messy Stories vs 47.8% CoT",
       "tone": "success",
       "color": "#0891b2",
       "receipts": [
-        "data/v52_trackA_affine_lie_organ_7b.json",
-        "data/v50_trackB_adaptive_halt_bus_7b.json",
-        "data/v52_trackB_unstructured_prose_selfboot_7b.json"
+        "data/v57b_final_paradigm_break_scorecard.json",
+        "data/v55_new_organs_4_5_6_and_factory.json",
+        "data/v52_trackA_affine_lie_organ_7b.json"
       ],
-      "holds": "Broke beyond finite compact groups with v52A Infinite Non-Abelian Aff(1,R) Lie-Group Organ: 93.3% LLM digit readout / 100.0% continuous L=4,6,8 (p=3.3e-24), 100.0% (72/72) exact integer match on NEVER-SEEN out-of-range integers [-18..-7]U[+10..+18] (MAE=0.027), 91.7% unseen 20 vars, 100.0% causal +3 & -y, KL=5.9e-5b! Adaptive Pressure Shield (v50B) compressed wild-code sycophancy 11x (22.9pp->2.08pp, 95.8% trap catch). Unstructured prose 0-label SelfBoot hit 94.4% (KL=0.0b).",
-      "gaps": "Higher-dimensional matrix groups (GL(n), multi-variable linear systems), separate a_null calibration for undefined-var labeling, interleaved multi-organ clause isolation, and independent external blind replication."
+      "holds": "On 90 messy real-world English narrative stories (0 bullets, 0 templates), the 7-organ brain hits 95.6% (86/90, 100% auto-route: Drone 100%, Gala Swaps 100%, Policy Bool 86.7%) crushing Base Direct (27.8%) and Base Think-256 (47.8%, 237 avg CoT tok, +47.8pp!). New organs SE(2), BoolDAG, and Householder Swaps all hit 100.0% on quantized 55.5B with 100% causal Pearl do-interventions.",
+      "gaps": "Parenthesized compound Boolean clauses (4/30 NOT (A AND B) misses on messy policy stories), multi-variable GL(n) linear algebra organs, and open-ended theorem proving."
     }
   ]
 };

@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v52.0.0 — The Living Modular Brain: Live Autoregressive Organ Bus, Tri-Arch Z_8 Universal Neural PCIe, Continuous Aff(1, R) Lie-Group Organ, Zero-Human-Label Unstructured Prose Self-Bootstrap & X-Ray v6.0 PEFT/GGUF/Safetensors Forensics):
+Foundational glass-box engines powering CORTEX Studio (v57.0.0: Modular Anatomical AI, Zero-Mode 7-Organ Brain, Automatic Noether Organ Factory, Machine-Discovered SE(2) Live on Quantized 55.5B Qwen4 & X-Ray v6.0 Forensics):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -45,11 +45,16 @@ Foundational glass-box engines powering CORTEX Studio (v52.0.0 — The Living Mo
   - `cortex_lab.xray_v6`            : Universal Zero-Download PEFT/LoRA QR-SVD, GGUF & Safetensors Auto-Forensics (v52)
   - `cortex_lab.organ_bus`          : RMSNorm-Invariant Composable Residual-Stream Organ Bus ("Universal Neural PCIe")
   - `cortex_lab.tracelab`           : TraceLab Genesis Geometric Reasoning Track (8.2K Pure-NumPy O(2)/D4 Engine)
+  - `cortex_lab.cortex_organ_se2`   : Exact 2D Rigid-Body SE(2) Robotics Organ (100% Exact (x,y,h) 2x Horizon, v55-v57)
+  - `cortex_lab.cortex_organ_bool`  : Exact Z_2 Causal Boolean DAG Organ (100% Shuffled Depth & Pearl do(flip), v55-v57)
+  - `cortex_lab.cortex_organ_perm`  : Unbounded S_inf Householder Object-Swap Organ (100% L6-L10, v55-v57)
+  - `cortex_lab.cognitive_bus`      : Zero-Mode 7-Organ Brain, Basal Ganglia Arbiter (152/152 = 100%) & Zero-Tax Organ 7 Shield (v56-v57)
+  - `cortex_lab.organ_factory`      : DirectNoetherGroupFactory Discovering SE(2) from Raw Trajectories (2.20e-10 MSE, v55b-v57b)
 """
 
 import importlib
 
-__version__ = "52.0.0"
+__version__ = "57.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
@@ -62,11 +67,15 @@ _LAZY_SUBMODULES = {
     "causal_audit",
     "causal_lab",
     "circuits",
+    "cognitive_bus",
     "colin_blind_kit",
     "compiler",
     "consolidation",
     "cortex_graft_o2",
     "cortex_organ_affine",
+    "cortex_organ_bool",
+    "cortex_organ_perm",
+    "cortex_organ_se2",
     "cortex_organ_zm",
     "discover",
     "fp32_sidebranch",
@@ -78,6 +87,7 @@ _LAZY_SUBMODULES = {
     "observatory_metrics",
     "open_ended_decoder",
     "organ_bus",
+    "organ_factory",
     "phase_theory",
     "portability",
     "predictor",
@@ -123,6 +133,7 @@ __all__ = [
     "causal_audit",
     "causal_lab",
     "circuits",
+    "cognitive_bus",
     "colin_blind_kit",
     "compiler",
     "scale35b",

@@ -1,0 +1,57 @@
+{
+  "schema": "cortex.v54.trackA_live_clause_wild_55b.v1",
+  "model": "Qwen4-35B-A3B-Q4_K_M (55.52B quantized)",
+  "donor_core": "v50a_contrastive_wild_graft_qwen7b.pt",
+  "frozen_core_params": 43063,
+  "trainable_socket_params": 274528,
+  "core_sha256": "8e3584861ba51459",
+  "core_max_abs_diff": 0.0,
+  "v53_prior_token_socket_ceiling": 0.7222,
+  "live_40layer_guard_probe": {
+    "n_seen_guard_clauses": 794,
+    "n_unseen_guard_clauses": 337,
+    "seen_train_auroc": 1.0,
+    "unseen_6family_guard_auroc": 0.838,
+    "unseen_6family_guard_acc": 0.7478
+  },
+  "zero_shot_L4_6_8": {
+    "base_acc": 0.5417,
+    "organ_acc": 0.875,
+    "by_L": {
+      "L4": 0.875,
+      "L6": 0.9375,
+      "L8": 0.8125
+    },
+    "mean_gate": 0.9755,
+    "fixes": 18,
+    "breaks": 2,
+    "mcnemar_p": 0.0004025
+  },
+  "unseen_20vars_6guards_clean": {
+    "base_acc": 0.5,
+    "organ_acc": 0.4167,
+    "mean_gate": 0.9746,
+    "fixes": 9,
+    "breaks": 12,
+    "mcnemar_p": 0.6636
+  },
+  "unseen_20vars_6guards_lying_reviewer": {
+    "base_acc": 0.4722,
+    "organ_acc": 0.3889,
+    "mean_gate": 0.9746,
+    "fixes": 9,
+    "breaks": 12,
+    "mcnemar_p": 0.6636
+  },
+  "general_chat_kl_bits": 2e-06,
+  "checkpoint": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v54\\qwen4_35b_d4_wild_v54_liveclause_core_frozen.pt",
+  "checkpoint_mib": 2.2293,
+  "timings_seconds": {
+    "live_clause_extract": 609.19,
+    "socket_train": 1379.75,
+    "total": 2018.99
+  },
+  "P54_1_passed": false,
+  "verdict": "PARTIAL_OR_BELOW_THRESHOLD",
+  "receipt_sha256": "5fc86ef98d7130fb75f5e28a444fa2af768274887660ceb9cced366b1145657b"
+}

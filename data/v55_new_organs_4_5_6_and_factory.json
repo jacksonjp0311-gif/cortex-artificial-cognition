@@ -1,0 +1,76 @@
+{
+  "schema": "cortex.v55.new_organs_4_5_6_and_factory.v1",
+  "elapsed_seconds": 699.16,
+  "organ_factory": {
+    "se2_discovery": {
+      "status": "MANIFOLD_REJECTED",
+      "accepted": false,
+      "train_L1_3_mse": 0.000681,
+      "extrap_L6_8_mse": 0.012043,
+      "extrap_L6_8_mae": 0.045841,
+      "extrap_L6_8_exact_xy_heading_acc": 0.2917,
+      "n_params": 148
+    },
+    "negative_control_random_trivia": {
+      "status": "MANIFOLD_REJECTED",
+      "accepted": false,
+      "train_mse": 0.152466,
+      "extrap_mse": 0.288004,
+      "honestly_rejected": true
+    },
+    "elapsed_s": 76.03
+  },
+  "organ4_se2_spatial": {
+    "organ": "Organ4_SE2_2D_Spatial",
+    "core_params": 36737,
+    "core_sha256": "73d544cf71feb36c",
+    "base_heading_zs_L6_8_acc": 0.2667,
+    "organ_heading_llm_zs_L6_8_acc": 1.0,
+    "organ_exact_xy_and_heading_L6_8_acc": 0.5333,
+    "causal_rotate_90_left_acc": 1.0,
+    "causal_shift_east_2_acc": 0.5333,
+    "fixes": 44,
+    "breaks": 0,
+    "mcnemar_p": 1.137e-13,
+    "general_chat_248k_kl_bits": 0.128587,
+    "checkpoint": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v55\\qwen4_35b_organ4_se2_spatial.pt",
+    "checkpoint_mib": 1.4512,
+    "elapsed_s": 168.34
+  },
+  "organ5_booldag_causal": {
+    "organ": "Organ5_BoolDAG_CausalLogic",
+    "core_params": 34209,
+    "core_sha256": "1ac1b9f6b9a59386",
+    "base_zs_depth4_6_unseen20_acc": 0.4167,
+    "organ_zs_depth4_6_unseen20_acc": 1.0,
+    "causal_do_flip_const_acc": 1.0,
+    "fixes": 42,
+    "breaks": 0,
+    "mcnemar_p": 4.547e-13,
+    "general_chat_248k_kl_bits": 0.0,
+    "checkpoint": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v55\\qwen4_35b_organ5_bool_dag.pt",
+    "checkpoint_mib": 2.1911,
+    "elapsed_s": 222.2
+  },
+  "organ6_perm_swap": {
+    "organ": "Organ6_Sinf_HouseholderSwap",
+    "core_params": 31301,
+    "core_sha256": "c8bc5012c51e0af5",
+    "base_zs_L6_8_10_unseen20_acc": 0.3056,
+    "organ_zs_L6_8_10_unseen20_acc": 1.0,
+    "by_L": {
+      "L6": 1.0,
+      "L8": 1.0,
+      "L10": 1.0
+    },
+    "causal_involution_undo_acc": 0.9861,
+    "fixes": 50,
+    "breaks": 0,
+    "mcnemar_p": 1.776e-15,
+    "general_chat_248k_kl_bits": 0.0,
+    "checkpoint": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v55\\qwen4_35b_organ6_perm_swap.pt",
+    "checkpoint_mib": 2.659,
+    "elapsed_s": 194.54
+  },
+  "receipt_sha256": "b394a809c51468e43592acb14524d307fa6b50ff32ac4208f32688312106ff6e"
+}

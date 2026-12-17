@@ -112,6 +112,13 @@ class Qwen4GGUFBridge:
         with urllib.request.urlopen(req, timeout=30) as r:
             return [int(x) for x in json.loads(r.read().decode("utf-8"))["tokens"]]
 
+    def decode_ids(self, tids: list[int]) -> str:
+        pieces = []
+        for tid in tids:
+            if 0 <= tid < len(self.vocab):
+                pieces.append(self.vocab[tid].replace("\u0120", " ").replace("\u010a", "\n"))
+        return "".join(pieces)
+
     def find_token_variants(self, word: str) -> list[int]:
         out = []
         for cand in (f" {word}", word, f"\u0120{word}"):

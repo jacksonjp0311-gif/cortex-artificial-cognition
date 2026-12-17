@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "52.0.0"
-description = "CORTEX v52.0.0 — Living Modular Brain (Live Autoregressive model.generate() Bus, Tri-Arch Z_8 Universal Neural PCIe, Continuous Aff(1,R) Lie-Group Organ, Zero-Human-Label Unstructured Prose Self-Bootstrap & X-Ray v6.0 PEFT/GGUF/Safetensors Forensics)"
+version = "57.0.0"
+description = "CORTEX v57.0.0: Modular Anatomical AI (Zero-Mode 7-Organ Composition, Machine-Discovered SE(2) Lie-Group Organ Live on Quantized 55.5B Qwen4, Multi-Organ Chaining, 95.6% Messy Real-World English Stories & X-Ray v6.0 Forensics)"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

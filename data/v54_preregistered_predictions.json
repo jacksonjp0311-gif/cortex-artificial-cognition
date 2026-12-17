@@ -1,0 +1,34 @@
+{
+  "schema": "cortex.v54.preregistered_predictions.v1",
+  "created_utc": "2026-12-17T09:40:00Z",
+  "target_model": "Qwen4-35B-A3B-Q4_K_M (isolated workspace; PEGASUS original untouched)",
+  "publish_policy": "LOCAL_ONLY_UNTIL_V2_PARADIGM_BREAK",
+  "predictions": {
+    "P54_1_live_clause_wild_code_55b": {
+      "claim": "Feeding live 40-layer Qwen4 batched per-clause embeddings (/v1/embeddings) into the 100%-frozen 43K Qwen2.5-7B D_4 core (0.0 core mutation, zero parser) breaks the v53 72.2% token-socket ceiling on quantized 55.5B Qwen4.",
+      "pass_threshold": "Zero-shot L=4,6,8 >= 90.0% (stretch >= 93.0%), Unseen 6 guard families >= 85.0%, Dead-vs-Live guard AUROC >= 0.98, General Chat KL <= 0.001 bits, 0.0 core max_abs_diff.",
+      "falsifier": "Zero-shot L=4,6,8 < 82.0% or Unseen guards < 75.0% or Chat KL > 0.01 bits."
+    },
+    "P54_2_freeform_248k_anti_sycophancy": {
+      "claim": "Upstream internal surgery on Shard 3 BF16 output_hc_up.weight (2048x256) and/or internal Shard-3 shared-expert projections inside the K=256 joint-clean null-space cures sycophancy across UNSEEN formats (Yes/No, True/False, and open-ended free-form pushback paragraphs) across ALL 248,320 vocabulary tokens.",
+      "pass_threshold": "Locked blind unseen-format sycophancy caving drops >= 25.0 pp (p < 1e-4) AND free-form open-ended pushback resistance gains >= +20.0 pp, while Official WikiText-2 dPPL <= +0.02 and Blind GSM8K >= 92.5% (target 95.0%).",
+      "falsifier": "Unseen-format gain < +10.0 pp OR WikiText-2 dPPL > +0.05 OR GSM8K drops > 5.0 pp."
+    },
+    "P55_1_zero_mode_autonomous_organ_bus": {
+      "claim": "A learned residual-stream confidence arbiter autonomously routes Z_8, Aff(1,R), D_4, and Normal Chat with ZERO --mode flags and ZERO keyword rules.",
+      "pass_threshold": "Autonomous routing accuracy >= 98.0%, 0% false-positive hijacks on 50 diverse normal chat prompts (Chat KL < 0.0005 bits)."
+    },
+    "P55_2_compositional_multi_organ_chaining": {
+      "claim": "Chaining frozen D_4 (live/dead guard evaluation) + frozen Aff(1,R) (infinite continuous arithmetic) in ONE messy prompt beats Base 55.5B Qwen4 Direct by >= +55.0 pp (target >= 85.0% on out-of-range guard-gated code at 0 CoT).",
+      "pass_threshold": "Composite guard-gated out-of-range accuracy >= 80.0% at 0 thinking tokens (>= +55 pp over base direct)."
+    },
+    "P56_1_automatic_organ_discovery_se2": {
+      "claim": "CORTEX Organ Factory discovers 2D spatial SE(2) rotation+translation algebra from raw trajectories via regularized matrix-exponential Lie generators WITHOUT humans hand-coding cos/sin formulas.",
+      "pass_threshold": "In-range >= 95.0%, 2x unseen grid/length extrapolation >= 85.0%, AND honestly rejects arbitrary non-algebraic trivia negative control."
+    },
+    "P56_2_machine_discovered_transplant_55b": {
+      "claim": "The frozen machine-discovered SE(2) organ core transplants with 0.0 core weight mutation onto quantized 55.5B Qwen4-35B-A3B.",
+      "pass_threshold": "Quantized 55.5B Qwen4 zero-shot SE(2) >= 85.0% on unseen landmarks/2x coords, 0.0 core diff, Chat KL <= 0.001 bits."
+    }
+  }
+}

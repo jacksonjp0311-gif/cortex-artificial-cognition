@@ -44,7 +44,9 @@ class TestVersionAndDocsSync(unittest.TestCase):
         self.assertTrue(paper3.exists(), "Paper III HTML missing")
         paper4 = REPO / "docs" / "living-modular-brain.html"
         self.assertTrue(paper4.exists(), "Paper IV HTML missing")
-        self.assertIn(f"v{major_minor}", paper4.read_text(encoding="utf-8")[:2000])
+        paper5 = REPO / "docs" / "modular-anatomical-ai.html"
+        self.assertTrue(paper5.exists(), "Paper V HTML missing")
+        self.assertIn(f"v{major_minor}", paper5.read_text(encoding="utf-8")[:2000])
 
     def test_unified_docs_navigation_links(self) -> None:
         docs_dir = REPO / "docs"
@@ -52,5 +54,6 @@ class TestVersionAndDocsSync(unittest.TestCase):
             txt = html_file.read_text(encoding="utf-8")
             self.assertIn("modular-geometric-brain.html", txt, f"{html_file.name} missing Paper III nav link")
             self.assertIn("living-modular-brain.html", txt, f"{html_file.name} missing Paper IV nav link")
+            self.assertIn("modular-anatomical-ai.html", txt, f"{html_file.name} missing Paper V nav link")
             self.assertIn("obliteratus-kimi-k31-review.html", txt, f"{html_file.name} missing Kimi 2.8T Audit link")
 

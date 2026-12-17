@@ -1,0 +1,77 @@
+{
+  "schema": "cortex.v57b.final_paradigm_break_scorecard.v1",
+  "elapsed_seconds": 547.71,
+  "machine_discovered_se2_on_55b": {
+    "factory_mse": 0.0,
+    "factory_2x_exact_acc": 1.0,
+    "matrix_sha256": "872948cb588fc5ee",
+    "matrix_max_abs_diff": 0.0,
+    "live_55b_L6_8_heading_llm_acc": 1.0,
+    "live_55b_L6_8_exact_xy_heading_acc": 1.0,
+    "general_chat_248k_kl_bits": 0.000213
+  },
+  "messy_real_world_english_N90": {
+    "messy_se2_drone_L6_8": {
+      "base_direct_xyh": 0.0,
+      "base_think256_xyh": 0.2,
+      "base_think256_avg_tok": 254.9,
+      "cortex_brain_auto_route": 1.0,
+      "cortex_brain_heading": 1.0,
+      "cortex_brain_exact_xyh": 1.0,
+      "vs_base_direct": {
+        "fixes": 30,
+        "breaks": 0,
+        "mcnemar_p": 1.863e-09
+      },
+      "vs_base_think256": {
+        "fixes": 24,
+        "breaks": 0,
+        "mcnemar_p": 1.192e-07
+      }
+    },
+    "messy_swap_gala_L6_10": {
+      "base_direct": 0.2667,
+      "base_think256": 0.3,
+      "base_think256_avg_tok": 244.1,
+      "cortex_brain_auto_route": 1.0,
+      "cortex_brain_acc": 1.0,
+      "vs_base_direct": {
+        "fixes": 22,
+        "breaks": 0,
+        "mcnemar_p": 4.768e-07
+      },
+      "vs_base_think256": {
+        "fixes": 21,
+        "breaks": 0,
+        "mcnemar_p": 9.537e-07
+      }
+    },
+    "messy_bool_policy_D4_6": {
+      "base_direct": 0.5667,
+      "base_think256": 0.9333,
+      "base_think256_avg_tok": 211.9,
+      "cortex_brain_auto_route": 1.0,
+      "cortex_brain_acc": 0.8667,
+      "vs_base_direct": {
+        "fixes": 10,
+        "breaks": 1,
+        "mcnemar_p": 0.01172
+      },
+      "vs_base_think256": {
+        "fixes": 1,
+        "breaks": 3,
+        "mcnemar_p": 0.625
+      }
+    }
+  },
+  "composite_chain_A_chat_active_perception": {
+    "python_math_guard_acc": 1.0,
+    "base_direct_acc": 0.0333,
+    "chained_brain_acc": 0.7333,
+    "organ7_mean_pressure_gate": 0.9824,
+    "fixes": 21,
+    "breaks": 0,
+    "mcnemar_p": 9.537e-07
+  },
+  "receipt_sha256": "a0918b9f14f1ac7a8555ef15dbc294557e1a41af59db839e094ee905c3d9f019"
+}
