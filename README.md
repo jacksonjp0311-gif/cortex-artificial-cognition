@@ -12,7 +12,7 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-geometric-brain.html"><strong>🧩 Paper III: The Modular Geometric Brain</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/living-modular-brain.html"><strong>🧬 Paper IV: The Living Modular Brain (v52.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-anatomical-ai.html"><strong>🧠 Paper V: Modular Anatomical AI (v57.0)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://huggingface.co/unifiedenergy11/Qwen4-35B-A3B-CORTEX-v1.1"><strong>🤗 Qwen4-35B-A3B-CORTEX-v1.1 (Live HF)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v2.0 Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/deepseek-v41-official-xray.html"><strong>🔬 Official DeepSeek-V4.1 X-Ray</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/blackfrost-deepseek-v41-review.html"><strong>🛡️ Blackfrost Audit</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/0xsero-deepseek-v41-review.html"><strong>⚡ 0xSero MXFP4 Audit</strong></a> &nbsp;&middot;&nbsp;
