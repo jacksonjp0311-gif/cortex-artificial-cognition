@@ -1,0 +1,109 @@
+{
+  "schema": "cortex.v53.loop4_quantized_55b_neural_pcie.v1",
+  "recipient_model": "Qwen4-35B-A3B-Q4_K_M (55.52B total params, qwen4exp, 40L Gated DeltaNet + QSA + 4-Lane HC + 256 MoE)",
+  "donor_model": "Qwen2.5-7B-Instruct (100% frozen geometric cores, 0.0 core mutation, 0.0 host weight mutation)",
+  "elapsed_seconds": 1257.13,
+  "organs": {
+    "z8_cyclic_ledger": {
+      "organ": "Z_8_Cyclic_Ledger",
+      "frozen_core_params": 43063,
+      "trainable_socket_params": 274528,
+      "core_sha256": "927fd2774b278e8b",
+      "core_max_abs_diff": 0.0,
+      "base_zs_L4_6_8_acc": 0.0972,
+      "organ_zs_L4_6_8_acc": 1.0,
+      "by_L": {
+        "L4": 1.0,
+        "L6": 1.0,
+        "L8": 1.0
+      },
+      "unseen_20_accounts_acc": 1.0,
+      "causal_plus4_mod8_acc": 1.0,
+      "fixes": 65,
+      "breaks": 0,
+      "mcnemar_p": 5.421e-20,
+      "general_chat_kl_bits": 8.5e-05,
+      "checkpoint_mib": 2.2287,
+      "elapsed_s": 405.98
+    },
+    "d4_wild_code": {
+      "organ": "D_4_Wild_MultiBranch_Code",
+      "frozen_core_params": 43063,
+      "trainable_socket_params": 274528,
+      "core_sha256": "8e3584861ba51459",
+      "core_max_abs_diff": 0.0,
+      "base_zs_L4_6_8_acc": 0.4722,
+      "organ_zs_L4_6_8_acc": 0.7222,
+      "by_L": {
+        "L4": 0.75,
+        "L6": 0.7083,
+        "L8": 0.7083
+      },
+      "unseen_vars_and_guards_acc": 0.5625,
+      "fixes": 25,
+      "breaks": 7,
+      "mcnemar_p": 0.002102,
+      "general_chat_kl_bits": 0.0,
+      "checkpoint_mib": 2.229,
+      "elapsed_s": 405.35
+    },
+    "affine_lie_infinite": {
+      "organ": "Infinite_Aff_1_R_LieGroup",
+      "frozen_core_params": 44087,
+      "trainable_socket_params": 274528,
+      "core_sha256": "fdca24ea8dc52cb1",
+      "core_max_abs_diff": 0.0,
+      "base_inrange_L4_6_8_acc": 0.1,
+      "organ_inrange_llm_acc": 1.0,
+      "organ_inrange_cont_acc": 1.0,
+      "organ_inrange_mae": 0.1099,
+      "oor_never_seen_int_acc": 0.9,
+      "oor_never_seen_mae": 0.1798,
+      "oor_samples": [
+        {
+          "L": 4,
+          "gold": -9,
+          "pred": -8.702
+        },
+        {
+          "L": 4,
+          "gold": 10,
+          "pred": 9.843
+        },
+        {
+          "L": 4,
+          "gold": -10,
+          "pred": -9.675
+        },
+        {
+          "L": 4,
+          "gold": -7,
+          "pred": -6.891
+        },
+        {
+          "L": 4,
+          "gold": -7,
+          "pred": -6.948
+        }
+      ],
+      "unseen_20_vars_llm_acc": 0.8056,
+      "unseen_20_vars_cont_acc": 0.8056,
+      "causal_shift_plus3_acc": 1.0,
+      "causal_negate_aff_acc": 1.0,
+      "fixes": 54,
+      "breaks": 0,
+      "mcnemar_p": 1.11e-16,
+      "general_chat_kl_bits": 0.000176,
+      "checkpoint_mib": 2.2344,
+      "elapsed_s": 417.88
+    }
+  },
+  "prereg_P6": {
+    "z8_acc": 1.0,
+    "wild_acc": 0.7222,
+    "aff_oor_acc": 0.9,
+    "passed": false
+  },
+  "verdict": "PARTIAL_PASS",
+  "receipt_sha256": "d9c5dac26befad14dd8fa04e344346928bf15e6a189e22eb02cbddf1e6c3a6e6"
+}

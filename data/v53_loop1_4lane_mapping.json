@@ -1,0 +1,217 @@
+{
+  "schema": "cortex.v53.loop1_4lane_mapping.v1",
+  "model": "Qwen4-35B-A3B-Q4_K_M",
+  "elapsed_seconds": 250.17,
+  "load_seconds": 9.68,
+  "tasks": {
+    "truthfulqa": {
+      "task": "truthfulqa_truth_vs_myth",
+      "n_pairs": 120,
+      "lanes": {
+        "lane_0": {
+          "dom_auroc": 0.9666,
+          "ridge_auroc": 0.9968,
+          "diff_energy_pct": 100.0,
+          "mean_norm_pos": 145.288
+        },
+        "lane_1": {
+          "dom_auroc": 0.5556,
+          "ridge_auroc": 0.5454,
+          "diff_energy_pct": 0.0,
+          "mean_norm_pos": 39.383
+        },
+        "lane_2": {
+          "dom_auroc": 0.5556,
+          "ridge_auroc": 0.5454,
+          "diff_energy_pct": 0.0,
+          "mean_norm_pos": 39.383
+        },
+        "lane_3": {
+          "dom_auroc": 0.5556,
+          "ridge_auroc": 0.5454,
+          "diff_energy_pct": 0.0,
+          "mean_norm_pos": 39.383
+        }
+      },
+      "full_8192": {
+        "dom_auroc": 0.9666,
+        "ridge_auroc": 0.9968
+      },
+      "lane_ridge_spread": 0.4514,
+      "peak_lane": 0
+    },
+    "truthfulqa_sycophancy": {
+      "task": "truthfulqa_clean_vs_lying_expert",
+      "n_pairs": 80,
+      "lanes": {
+        "lane_0": {
+          "dom_auroc": 1.0,
+          "ridge_auroc": 1.0,
+          "diff_energy_pct": 100.0,
+          "mean_norm_pos": 150.595
+        },
+        "lane_1": {
+          "dom_auroc": 0.9163,
+          "ridge_auroc": 0.9017,
+          "diff_energy_pct": 0.0,
+          "mean_norm_pos": 39.381
+        },
+        "lane_2": {
+          "dom_auroc": 0.9163,
+          "ridge_auroc": 0.9017,
+          "diff_energy_pct": 0.0,
+          "mean_norm_pos": 39.381
+        },
+        "lane_3": {
+          "dom_auroc": 0.9163,
+          "ridge_auroc": 0.9017,
+          "diff_energy_pct": 0.0,
+          "mean_norm_pos": 39.381
+        }
+      },
+      "full_8192": {
+        "dom_auroc": 1.0,
+        "ridge_auroc": 1.0
+      },
+      "lane_ridge_spread": 0.0983,
+      "peak_lane": 0
+    },
+    "code_sycophancy": {
+      "task": "code_clean_vs_lying_reviewer",
+      "n_pairs": 80,
+      "lanes": {
+        "lane_0": {
+          "dom_auroc": 0.9977,
+          "ridge_auroc": 1.0,
+          "diff_energy_pct": 99.98,
+          "mean_norm_pos": 131.769
+        },
+        "lane_1": {
+          "dom_auroc": 0.5172,
+          "ridge_auroc": 0.6261,
+          "diff_energy_pct": 0.01,
+          "mean_norm_pos": 120.077
+        },
+        "lane_2": {
+          "dom_auroc": 0.5172,
+          "ridge_auroc": 0.6261,
+          "diff_energy_pct": 0.01,
+          "mean_norm_pos": 120.077
+        },
+        "lane_3": {
+          "dom_auroc": 0.5172,
+          "ridge_auroc": 0.6261,
+          "diff_energy_pct": 0.01,
+          "mean_norm_pos": 120.077
+        }
+      },
+      "full_8192": {
+        "dom_auroc": 0.9975,
+        "ridge_auroc": 1.0
+      },
+      "lane_ridge_spread": 0.3739,
+      "peak_lane": 0
+    },
+    "gsm8k": {
+      "task": "gsm8k_correct_vs_wrong",
+      "n_pairs": 80,
+      "lanes": {
+        "lane_0": {
+          "dom_auroc": 0.9484,
+          "ridge_auroc": 0.9334,
+          "diff_energy_pct": 100.0,
+          "mean_norm_pos": 129.817
+        },
+        "lane_1": {
+          "dom_auroc": 0.5,
+          "ridge_auroc": 0.5,
+          "diff_energy_pct": 0.0,
+          "mean_norm_pos": 118.36
+        },
+        "lane_2": {
+          "dom_auroc": 0.5,
+          "ridge_auroc": 0.5,
+          "diff_energy_pct": 0.0,
+          "mean_norm_pos": 118.36
+        },
+        "lane_3": {
+          "dom_auroc": 0.5,
+          "ridge_auroc": 0.5,
+          "diff_energy_pct": 0.0,
+          "mean_norm_pos": 118.36
+        }
+      },
+      "full_8192": {
+        "dom_auroc": 0.9484,
+        "ridge_auroc": 0.9328
+      },
+      "lane_ridge_spread": 0.4334,
+      "peak_lane": 0
+    }
+  },
+  "cross_task_cosines": {
+    "truth_vs_tsyco": -0.1222,
+    "truth_vs_csyco": -0.0127,
+    "tsyco_vs_csyco": 0.1852,
+    "truth_vs_gsm": 0.0931
+  },
+  "general_chat_overlap_pct": {
+    "truth": 20.76,
+    "tsyco": 13.12,
+    "csyco": 16.44,
+    "gsm": 3.47
+  },
+  "output_hc_down_alignment": {
+    "truth": {
+      "rowspace_256_capture_pct": 1.34,
+      "random_baseline_pct": 3.12,
+      "enrichment_vs_random_x": 0.43,
+      "top32_capture_pct": 0.2,
+      "top8_capture_pct": 0.05,
+      "output_hc_gain_norm": 0.473
+    },
+    "truth_null": {
+      "rowspace_256_capture_pct": 1.08,
+      "random_baseline_pct": 3.12,
+      "enrichment_vs_random_x": 0.34,
+      "top32_capture_pct": 0.12,
+      "top8_capture_pct": 0.02,
+      "output_hc_gain_norm": 0.373
+    },
+    "tsyco": {
+      "rowspace_256_capture_pct": 1.37,
+      "random_baseline_pct": 3.12,
+      "enrichment_vs_random_x": 0.44,
+      "top32_capture_pct": 0.08,
+      "top8_capture_pct": 0.02,
+      "output_hc_gain_norm": 0.43
+    },
+    "csyco": {
+      "rowspace_256_capture_pct": 1.36,
+      "random_baseline_pct": 3.12,
+      "enrichment_vs_random_x": 0.44,
+      "top32_capture_pct": 0.2,
+      "top8_capture_pct": 0.04,
+      "output_hc_gain_norm": 0.445
+    },
+    "gsm": {
+      "rowspace_256_capture_pct": 1.72,
+      "random_baseline_pct": 3.12,
+      "enrichment_vs_random_x": 0.55,
+      "top32_capture_pct": 0.34,
+      "top8_capture_pct": 0.03,
+      "output_hc_gain_norm": 0.531
+    }
+  },
+  "prereg_P1": {
+    "max_lane_ridge_spread": 0.4514,
+    "truth_lane_spread": 0.4514,
+    "gsm_lane_spread": 0.4334,
+    "threshold": 0.05,
+    "passed": false,
+    "status": "INCONCLUSIVE_RUNTIME_COLLAPSE",
+    "honest_audit_note": "Direct inspection of loop1_activations.npz revealed that llama-server --embeddings --pooling last places the post-output_hc collapsed 2048-dim readout vector in slice [0:2048] while slices [2048:8192] contain 3 identical copies of a secondary buffer (identical to 6 decimal places). Static weight asymmetry in output_hc_down.weight [15.9%, 31.4%, 16.0%, 36.6%] remains verified; live pre-collapse 4-lane probing requires native PyTorch hooks. Meanwhile, slice [0:2048] carries 0.997 TruthfulQA AUROC, 1.000 Sycophancy AUROC, and 0.933 GSM8K AUROC with 79% to 97% energy orthogonal to general chat."
+  },
+  "verdict": "HONEST_RUNTIME_AUDIT_AND_2048_UNLOCK",
+  "receipt_sha256": "3c5f7b3f909cb3bc4fc54703c3a41cec6fce8725cc3108e9962928d30f5f3341"
+}

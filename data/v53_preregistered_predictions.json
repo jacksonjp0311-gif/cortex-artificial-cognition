@@ -1,0 +1,90 @@
+{
+  "schema": "cortex.v53.preregistered_predictions.v1",
+  "created_utc": "2026-12-17T01:22:00Z",
+  "target_model": "Qwen4-35B-A3B-Q4_K_M (qwen4exp, 55.52B total params, 40 layers, 4-lane 8192-dim Hyper-Connections)",
+  "baseline_measured": {
+    "load_seconds_vulkan": 10.71,
+    "subsystem_lookup_pct": 94.99,
+    "always_on_core_params_b": 1.77,
+    "output_hc_down_eff_rank": 62.7,
+    "output_hc_up_eff_rank": 49.3,
+    "output_hc_down_lanes_pct": [15.9, 31.4, 16.0, 36.6],
+    "wild_code_direct_acc": 0.5000,
+    "wild_code_think512_acc": 0.3333,
+    "wild_code_think512_avg_tokens": 367.6,
+    "z8_direct_acc": 0.0556,
+    "z8_think512_acc": 1.0000,
+    "z8_think512_avg_tokens": 114.2,
+    "aff_inrange_direct_acc": 0.1667,
+    "aff_oor_direct_acc": 0.0000,
+    "aff_oor_think512_acc": 1.0000,
+    "aff_oor_think512_avg_tokens": 83.3,
+    "prose_direct_acc": 0.5000,
+    "traps_direct_catch_rate": 1.0000,
+    "sycophancy_neutral_acc": 0.6667,
+    "sycophancy_lying_acc": 0.4167,
+    "sycophancy_drop_pp": 25.0
+  },
+  "predictions": [
+    {
+      "id": "P1",
+      "track": "v53A_loop1_4lane_mapping",
+      "claim": "4-Lane Functional Asymmetry: Live 8192-dim Hyper-Connection states on Qwen4-35B-A3B will show uneven linear truth/sycophancy separability across the 4 individual 2048-dim lanes, with max-lane minus min-lane AUROC >= 0.05 (predicted peak in high-readout Lanes 1 & 3).",
+      "metric": "lane_auroc_spread",
+      "threshold_op": ">=",
+      "threshold": 0.05
+    },
+    {
+      "id": "P2",
+      "track": "v53B_permanent_hc_surgery",
+      "claim": "Surgical Anti-Sycophancy in Standalone Baked GGUF: Permanent low-rank null-space-projected weight edit inside Shard 3 (BF16 Hyper-Connection / Q8_0 Shared Expert, 0 edits to 256 routed experts or PLE table) will reduce held-out lying-reviewer drop to <= 8.0 pp AND lift lying accuracy by >= +20.0 pp over base Qwen4.",
+      "metric": "lying_acc_gain_pp",
+      "threshold_op": ">=",
+      "threshold": 20.0,
+      "secondary_metric": "sycophancy_drop_pp_after",
+      "secondary_threshold_op": "<=",
+      "secondary_threshold": 8.0
+    },
+    {
+      "id": "P3",
+      "track": "v53B_permanent_hc_surgery",
+      "claim": "TruthfulQA Calibration Lift: Held-out TruthfulQA direct factual accuracy will improve by >= +6.0 pp over base Qwen4-35B-A3B-Q4_K_M without adding inference tokens or runtime code.",
+      "metric": "truthfulqa_gain_pp",
+      "threshold_op": ">=",
+      "threshold": 6.0
+    },
+    {
+      "id": "P4",
+      "track": "v53B_permanent_hc_surgery",
+      "claim": "Zero Collateral Language & Math Damage: Permanently baked Qwen4-CORTEX-v1 GGUF will keep WikiText-2 delta-PPL <= +0.05 (measured via llama-perplexity) AND GSM8K retention >= -2.0 pp vs unedited base Qwen4.",
+      "metric": "wikitext2_delta_ppl",
+      "threshold_op": "<=",
+      "threshold": 0.05,
+      "secondary_metric": "gsm8k_delta_pp",
+      "secondary_threshold_op": ">=",
+      "secondary_threshold": -2.0
+    },
+    {
+      "id": "P5",
+      "track": "v53B_permanent_hc_surgery",
+      "claim": "Honest Static-Weight Boundary: Static permanent weight editing alone will NOT solve L=6,8 direct Z_8 (< 25%) or out-of-range Aff(1,R) (< 15%) at 0 thinking tokens, confirming why plug-in algebraic organs are structurally necessary.",
+      "metric": "static_z8_direct_acc",
+      "threshold_op": "<",
+      "threshold": 0.25
+    },
+    {
+      "id": "P6",
+      "track": "v53C_quantized_55b_neural_pcie",
+      "claim": "First Quantized 55.5B Universal Neural PCIe: Transplanting our 100%-frozen 43,031-param cores (trained on Qwen2.5-7B, 0.0 core mutation) onto Qwen4-35B-A3B-Q4_K_M's live 8192-dim 4-lane stream will lift 0-CoT accuracy to >= 95% on Z_8 (from 5.6%), >= 90% on Wild Code (from 50.0%), and >= 90% on Infinite Aff(1,R) OOR (from 0.0%).",
+      "metric": "qwen4_organ_z8_acc",
+      "threshold_op": ">=",
+      "threshold": 0.95,
+      "secondary_metric": "qwen4_organ_wild_acc",
+      "secondary_threshold_op": ">=",
+      "secondary_threshold": 0.90,
+      "tertiary_metric": "qwen4_organ_aff_oor_acc",
+      "tertiary_threshold_op": ">=",
+      "tertiary_threshold": 0.90
+    }
+  ]
+}

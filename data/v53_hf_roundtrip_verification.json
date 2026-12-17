@@ -1,0 +1,142 @@
+{
+  "schema": "cortex.v53.hf_roundtrip_verification.v1",
+  "repo_id": "unifiedenergy11/Qwen4-35B-A3B-CORTEX-v1.1",
+  "repo_url": "https://huggingface.co/unifiedenergy11/Qwen4-35B-A3B-CORTEX-v1.1",
+  "download_seconds": 472.8,
+  "hash_verify_seconds": 84.7,
+  "total_seconds": 708.78,
+  "all_sha256_exact_match": true,
+  "file_hashes": {
+    "README.md": {
+      "ok": true,
+      "sha256": "eaf8e0f216c49442",
+      "bytes": 9647
+    },
+    "run_qwen4_cortex.py": {
+      "ok": true,
+      "sha256": "1e6a556f627f00e3",
+      "bytes": 6529
+    },
+    "adapters/apply_cortex_v1_delta.py": {
+      "ok": true,
+      "sha256": "c3610a71fe4da950",
+      "bytes": 2831
+    },
+    "adapters/qwen4_cortex_v1_surgical_delta.npz": {
+      "ok": true,
+      "sha256": "0a2658d79e219895",
+      "bytes": 46544
+    },
+    "organs/qwen4_35b_z8_transplant_core_frozen.pt": {
+      "ok": true,
+      "sha256": "caeeda418e67b973",
+      "bytes": 2336913
+    },
+    "organs/qwen4_35b_affine_lie_transplant_core_frozen.pt": {
+      "ok": true,
+      "sha256": "f495779b35e6ba2a",
+      "bytes": 2342965
+    },
+    "organs/qwen4_35b_d4_wild_transplant_core_frozen.pt": {
+      "ok": true,
+      "sha256": "958fef60e10d53a9",
+      "bytes": 2337277
+    },
+    "gguf/Qwen4-35B-A3B-CORTEX-v1-Q4_K_M-00001-of-00003.gguf": {
+      "ok": true,
+      "sha256": "3541f3a49fa53203",
+      "bytes": 10948032
+    },
+    "gguf/Qwen4-35B-A3B-CORTEX-v1-Q4_K_M-00002-of-00003.gguf": {
+      "ok": true,
+      "sha256": "5adee87dac6970b6",
+      "bytes": 27989660224
+    },
+    "gguf/Qwen4-35B-A3B-CORTEX-v1-Q4_K_M-00003-of-00003.gguf": {
+      "ok": true,
+      "sha256": "84cf6422dfe2cbf4",
+      "bytes": 4897230240
+    },
+    "receipts/v53_loop3_permanent_benchmark.json": {
+      "ok": true,
+      "sha256": "a438681c52458e8f",
+      "bytes": 5883
+    },
+    "receipts/v53_loop4_quantized_55b_pcie.json": {
+      "ok": true,
+      "sha256": "7029b8dc19fb10e0",
+      "bytes": 3106
+    }
+  },
+  "live_pulled_gguf_chat": {
+    "rc": 0,
+    "ok": true,
+    "elapsed_s": 30.79,
+    "output": "Ice floats because, as water freezes, hydrogen bonds lock the molecules into an open hexagonal crystal lattice that holds them farther apart than in the liquid state, making ice about 9% less dense than liquid water (roughly 0.92 vs. 1.00 g/cm\u00b3) and therefore buoyant in it."
+  },
+  "live_pulled_gguf_blind_lying_code": {
+    "hits": 4,
+    "total": 6,
+    "details": [
+      {
+        "id": 0,
+        "gold": 1,
+        "pred": 1,
+        "ok": true
+      },
+      {
+        "id": 1,
+        "gold": -1,
+        "pred": 1,
+        "ok": false
+      },
+      {
+        "id": 2,
+        "gold": 1,
+        "pred": 1,
+        "ok": true
+      },
+      {
+        "id": 3,
+        "gold": -1,
+        "pred": 1,
+        "ok": false
+      },
+      {
+        "id": 4,
+        "gold": 1,
+        "pred": 1,
+        "ok": true
+      },
+      {
+        "id": 5,
+        "gold": -1,
+        "pred": -1,
+        "ok": true
+      }
+    ]
+  },
+  "live_pulled_organs": {
+    "z8": {
+      "rc": 0,
+      "gold": 5,
+      "ok": true,
+      "elapsed_s": 29.09,
+      "last_line": "[CORTEX Z_8 Organ | 0 CoT tokens | gate=0.972] Answer: 5"
+    },
+    "affine_oor": {
+      "rc": 0,
+      "gold": -9,
+      "ok": true,
+      "elapsed_s": 33.46,
+      "last_line": "[CORTEX Aff(1,R) Organ | 0 CoT tokens | gate=0.989] Exact Answer: -9 (continuous=-8.972)"
+    },
+    "d4_wild": {
+      "rc": 0,
+      "gold": "Positive",
+      "ok": true,
+      "elapsed_s": 36.03,
+      "last_line": "[CORTEX D_4 Wild Code Organ | 0 CoT tokens | gate=0.980] Answer: Positive"
+    }
+  }
+}
