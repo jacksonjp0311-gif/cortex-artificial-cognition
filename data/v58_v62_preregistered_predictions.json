@@ -1,0 +1,54 @@
+{
+  "schema": "cortex.v58_v62.preregistered_predictions.v1",
+  "registered_utc": "2026-12-17T15:59:00Z",
+  "hardware": "ASUS ROG Flow Z13 (128 GB unified, AMD Radeon 8060S ROCm cx-gpu + Vulkan llama-server)",
+  "base_host_untouched": "<LOCAL_HOME>\\PEGASUS\\models\\Qwen4-35B-A3B-Q4_K_M",
+  "phases": {
+    "v58_live_interactive_brain": {
+      "hypothesis": "Unified zero-mode interactive chat runtime wrapping all 7 organs + BasalGangliaArbiter + Active Perception + Gated 248K Organ 7 + Machine-Discovered SE(2) achieves >=95% live exactness across 8 unseen prompt families with 100% quiet-chat zero-hijack passthrough.",
+      "metrics": {
+        "live_8family_exact_acc_min": 0.95,
+        "quiet_chat_zero_hijack_min": 1.0,
+        "base_weight_mutation": 0.0
+      }
+    },
+    "v59_polyphonic_braided_brain": {
+      "hypothesis": "Clause-level parallel IGNORE-trained demuxing + recursive AST/stack Boolean organ solves both nested parenthesized Boolean English stories (>=95%) and braided 3-domain single-paragraph prompts (SE(2) + PermSwap + BoolDAG + Organ 7 social pressure distractor) at >=90% simultaneous joint exactness where Base Direct (<10%) and Base Think-512 (<30%) fail.",
+      "metrics": {
+        "nested_bool_stories_N40_min": 0.95,
+        "braided_3domain_joint_N45_min": 0.90,
+        "chat_kl_max_bits": 0.0005
+      }
+    },
+    "v60_se3_3d_physics_and_gln_conservation": {
+      "hypothesis": "4x4 homogeneous SE(3) 3D non-abelian rigid-body organ (Organ 8) and coupled 3-vault Aff(3,R)/GL(4) conservation & fraud-audit organ (Organ 9) mounted on quantized 55.5B Qwen4 achieve >=95% exactness on messy 3D flight logs and multi-vault audits (beating Base Think-512 by >=+40pp), 100% causal 3D non-commutativity (Pitch*Yaw != Yaw*Pitch), and >=98% AUROC detecting silent conservation-violating embezzlement.",
+      "metrics": {
+        "se3_messy_3d_flight_N40_exact_min": 0.95,
+        "se3_causal_noncommutativity_min": 1.0,
+        "gln_messy_3vault_N40_exact_min": 0.95,
+        "gln_embezzlement_auroc_min": 0.98,
+        "chat_kl_max_bits": 0.0005
+      }
+    },
+    "v61_autonomous_self_growing_brain": {
+      "hypothesis": "Multi-Chart Noether Group Factory v2 resolves v55b's 1D Aff(1,R) reflection sign saddle (<1e-6 MSE) AND discovers 2D SE(2) (<1e-8 MSE) and 3D non-abelian SE(3) (<1e-6 MSE) with zero hand-coded trig while rejecting trivia/chaotic noise by >1e6x. Closed-loop Autonomous Organ Genesis detects cognitive deficits (<25%) on 55.5B Qwen4 for held-out SE(3) and never-seen Z_12 orbital phase, grows & crucible-verifies both organs, refuses poison/noise attacks 100%, expands BasalGangliaArbiter with 0.0pp forgetting across all prior organs, and re-solves both domains at >=95%.",
+      "metrics": {
+        "factory_aff1r_mse_max": 1e-6,
+        "factory_se2_mse_max": 1e-8,
+        "factory_se3_mse_max": 1e-6,
+        "poison_noise_refusal_rate": 1.0,
+        "prior_organs_forgetting_pp_max": 0.0,
+        "self_grown_55b_resolve_min": 0.95,
+        "chat_kl_max_bits": 0.0005
+      }
+    },
+    "v62_cross_species_discovered_pcie": {
+      "hypothesis": "Frozen machine-discovered SE(2) and SE(3) geometric cores born on quantized 55.5B Qwen4 MoE transplant with 0.0 core mutation and >=98% 2x-horizon exactness across 5 distinct local architectures: 55.5B MoE GGUF, 27B Dense GGUF (Qwen3.8-27B), IBM Granite-3.1-2B, Llama (SmolLM2-1.7B) / OLMo-2-1B, and attention-free Pure-SSM Mamba-130M.",
+      "metrics": {
+        "core_weight_mutation": 0.0,
+        "base_weight_mutation": 0.0,
+        "cross_species_2x_exact_min": 0.98
+      }
+    }
+  }
+}

@@ -2290,6 +2290,48 @@ def main() -> int:
         f"v53-v57b Paper V Modular Anatomical AI 10/10 SHA-256 verified (ZeroModeRoute={zm_route*100:.1f}%, 7OrganChatKL={zm_kl:.6f}b, Discovered55B_SE2={disc_se2*100:.1f}%, Messy90={messy_acc*100:.1f}%, SHA={str(v57b.get('receipt_sha256',''))[:12]})",
     )
 
+    # 97. CORTEX v58-v62 (Paper VI): Self-Growing Polyphonic Modular Intelligence & 6-Species Transplant (incl. Mamba-130M)
+    v62_files = [
+        "v58_live_interactive_brain_receipt.json",
+        "v59b_polyphonic_braided_final.json",
+        "v60b_se3_and_gln_final.json",
+        "v61_autonomous_self_growing_brain_55b.json",
+        "v62_cross_species_discovered_pcie.json",
+    ]
+    v62_docs: dict[str, Any] = {}
+    ok62_sha = True
+    for fname in v62_files:
+        fp = DATA_DIR / fname
+        if not fp.exists():
+            ok62_sha = False
+            break
+        d_i = json.loads(fp.read_text(encoding="utf-8"))
+        body_i = {k: v for k, v in d_i.items() if k != "receipt_sha256"}
+        h_ind = hashlib.sha256(json.dumps(body_i, indent=2).encode("utf-8")).hexdigest()
+        if d_i.get("receipt_sha256") != h_ind:
+            ok62_sha = False
+        v62_docs[fname] = d_i
+    d59b = v62_docs.get("v59b_polyphonic_braided_final.json", {})
+    d60b = v62_docs.get("v60b_se3_and_gln_final.json", {})
+    d61 = v62_docs.get("v61_autonomous_self_growing_brain_55b.json", {})
+    d62 = v62_docs.get("v62_cross_species_discovered_pcie.json", {})
+    braid_acc = d59b.get("exp59B_braided_3domain_polyphonic_N45", {}).get("cortex_polyphonic_joint_3domain", 0.0)
+    se3_30 = d60b.get("exp60A_messy_3d_flight_logs_N30", {}).get("cortex_organ8_se3", 0.0)
+    rt9 = d61.get("autonomous_genesis_55b", {}).get("expanded_9slot_zero_mode_route_acc", 0.0)
+    kl9 = d61.get("autonomous_genesis_55b", {}).get("combined_9organ_chat_kl_bits", 1.0)
+    min_se3_sp = d62.get("min_se3_2x_exact_across_species", 0.0)
+    check(
+        ok62_sha
+        and braid_acc >= 0.90
+        and se3_30 == 1.0
+        and rt9 == 1.0
+        and kl9 <= 1e-6
+        and min_se3_sp >= 0.98
+        and (REPO_ROOT / "docs/self-growing-modular-intelligence.html").exists()
+        and (REPO_ROOT / "docs/assets/v62_self_growing_modular_intelligence.svg").exists(),
+        f"v58-v62 Paper VI Self-Growing Polyphonic AI 5/5 SHA-256 verified (Braided={braid_acc*100:.1f}%, 3D_SE3={se3_30*100:.1f}%, 9SlotRoute={rt9*100:.1f}%, 9OrganKL={kl9:.6f}b, 6SpeciesMinSE3={min_se3_sp*100:.1f}%, SHA={str(d62.get('receipt_sha256',''))[:12]})",
+    )
+
     print("\n" + (f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 

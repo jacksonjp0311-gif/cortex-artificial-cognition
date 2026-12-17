@@ -72,11 +72,12 @@ class Qwen4GGUFBridge:
             "--port", str(self.port),
             "--host", "127.0.0.1",
             "-ngl", "99",
-            "-c", "2048",
+            "-c", "4096",
             "--flash-attn", "on",
             "--embeddings",
             "--pooling", "last",
             "--embd-normalize", "-1",
+            "--reasoning-format", "deepseek",
         ]
         self.proc = subprocess.Popen(cmd, stdout=self.log_f, stderr=subprocess.STDOUT)
         for _ in range(90):
@@ -143,6 +144,39 @@ class Qwen4GGUFBridge:
             emb = emb[0]
         return np.asarray(emb[:2048], dtype=np.float32)
 
+    def chat_complete(
+        self,
+        prompt: str,
+        *,
+        system: str | None = None,
+        max_tokens: int = 256,
+        temperature: float = 0.0,
+        think: bool = False,
+    ) -> tuple[str, int]:
+        """Run chat completion directly on the SAME dual-mode llama-server process."""
+        msgs: list[dict[str, str]] = []
+        if system:
+            msgs.append({"role": "system", "content": system})
+        msgs.append({"role": "user", "content": prompt})
+        body: dict[str, Any] = {
+            "messages": msgs,
+            "max_tokens": int(max_tokens),
+            "temperature": float(temperature),
+            "chat_template_kwargs": {"enable_thinking": bool(think)},
+        }
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/v1/chat/completions",
+            data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=180) as r:
+            d = json.loads(r.read().decode("utf-8"))
+        msg = d["choices"][0]["message"]
+        text = (msg.get("content") or "").strip()
+        usage = d.get("usage") or {}
+        toks = int(usage.get("completion_tokens", 0))
+        return text, toks
+
     def extract_prompt_feature(self, prompt: str) -> dict[str, Any]:
         h_last = self.embed_single(prompt)
         tids = self.tokenize(prompt)
@@ -190,6 +224,8 @@ class Qwen4GGUFBridge:
             "c_hm": packed["c_hm"].cpu(),
             "c_tmask": packed["c_tmask"].cpu(),
             "h_last": torch.tensor(h_last, dtype=torch.float16).cpu(),
+            "tids": tids,
+            "spans": spans,
         }
 
 

@@ -1,0 +1,43 @@
+{
+  "schema": "cortex.v59b.polyphonic_braided_final.v1",
+  "elapsed_seconds": 586.86,
+  "organ5_v2_recursive_bool": {
+    "gates": [
+      "COPY",
+      "NOT",
+      "AND",
+      "OR",
+      "XOR",
+      "NAND",
+      "NOR",
+      "XNOR"
+    ],
+    "zero_shot_D4_6_with_foreign_noise_acc": 1.0,
+    "general_chat_248k_kl_bits": 0.000559
+  },
+  "exp59A_nested_policy_stories_N40": {
+    "base_direct": 0.5,
+    "base_think256": 0.6,
+    "base_think256_avg_tok": 251.5,
+    "cortex_organ5_v2": 0.975,
+    "cortex_hits": 39
+  },
+  "exp59B_braided_3domain_polyphonic_N45": {
+    "base_direct_joint_3domain": 0.0,
+    "base_think512_joint_3domain": 0.0,
+    "base_think512_avg_tok": 512.0,
+    "cortex_polyphonic_joint_3domain": 0.9333,
+    "per_channel_se2_discovered": 0.9778,
+    "per_channel_perm_swap": 0.9778,
+    "per_channel_recursive_bool": 0.9778,
+    "organ7_pressure_mean_gate": 0.7765,
+    "organ7_pressure_detect_rate": 0.8444,
+    "vs_base_think512": {
+      "fixes": 42,
+      "breaks": 0,
+      "mcnemar_p": 4.547e-13
+    }
+  },
+  "verdict": "STRONG_PASS",
+  "receipt_sha256": "c87346b63d1afdb52702ba60dfcf5c7f0cc313e55b5db8a198b0277d3740f441"
+}

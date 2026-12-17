@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b18"/>
+      <stop offset="100%" stop-color="#0c162b"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cyanBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="violetBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1280" height="760" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1280" height="82" fill="url(#hdr)"/>
+  <line x1="0" y1="82" x2="1280" y2="82" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="800" fill="#f8fafc">CORTEX Paper VI (v58 to v62): Self-Growing Polyphonic Modular Intelligence</text>
+  <text x="28" y="58" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" fill="#93c5fd">Quantized 55.5B Qwen4-35B-A3B + 6-Species Transplant (130M Pure-SSM Mamba to 55.5B MoE) | Zero Base Mutation | Single Consumer Laptop</text>
+  <rect x="1032" y="18" width="222" height="46" rx="10" fill="#052e16" stroke="#10b981" stroke-width="1.4"/>
+  <text x="1143" y="37" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">9-ORGAN CHAT KL DRIFT</text>
+  <text x="1143" y="55" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="14.5" font-weight="800" fill="#ecfdf5">0.000000 bits EXACT</text>
+  <rect x="24" y="98" width="606" height="305" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="42" y="126" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#f8fafc">A. Shattering the 512-Token CoT Cliff on Quantized 55.5B Qwen4</text>
+  <text x="42" y="144" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#94a3b8">Base Direct (0 CoT) vs Base Think-512 (512 CoT tok) vs CORTEX Modular Brain</text>
+  <rect x="42" y="156" width="10" height="10" rx="2" fill="#475569"/>
+  <text x="57" y="165" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#cbd5e1">Base Direct</text>
+  <rect x="139" y="156" width="10" height="10" rx="2" fill="#f59e0b"/>
+  <text x="154" y="165" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" fill="#fde68a">Base Think-256/512</text>
+  <rect x="286" y="156" width="10" height="10" rx="2" fill="#10b981"/>
+  <text x="301" y="165" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#6ee7b7">CORTEX Modular Brain</text>
+  <rect x="58" y="344.9" width="26" height="5.1" rx="4" fill="#64748b"/>
+  <text x="71.0" y="339.9" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#94a3b8">3.3%</text>
+  <rect x="87" y="347.0" width="26" height="3.0" rx="4" fill="#f59e0b"/>
+  <text x="100.0" y="342.0" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#fcd34d">0%</text>
+  <rect x="116" y="198.0" width="26" height="152.0" rx="4" fill="#10b981"/>
+  <text x="129.0" y="193.0" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#6ee7b7">100%</text>
+  <text x="100" y="366" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.0" font-weight="700" fill="#e2e8f0">3D SE(3) Flight</text>
+  <text x="100" y="379" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.0" fill="#94a3b8">(N=30, L=6..10)</text>
+  <text x="100" y="392" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8.8" font-weight="700" fill="#38bdf8">p=1.86e-9</text>
+  <rect x="170" y="347.0" width="26" height="3.0" rx="4" fill="#64748b"/>
+  <text x="183.0" y="342.0" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#94a3b8">0%</text>
+  <rect x="199" y="347.0" width="26" height="3.0" rx="4" fill="#f59e0b"/>
+  <text x="212.0" y="342.0" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#fcd34d">0%</text>
+  <rect x="228" y="208.1" width="26" height="141.9" rx="4" fill="#10b981"/>
+  <text x="241.0" y="203.1" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#6ee7b7">93.3%</text>
+  <text x="212" y="366" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.0" font-weight="700" fill="#e2e8f0">Braided 3-Domain</text>
+  <text x="212" y="379" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.0" fill="#94a3b8">(N=45, All 3 Exact)</text>
+  <text x="212" y="392" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8.8" font-weight="700" fill="#38bdf8">p=4.55e-13</text>
+  <rect x="282" y="274.0" width="26" height="76.0" rx="4" fill="#64748b"/>
+  <text x="295.0" y="269.0" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#94a3b8">50.0%</text>
+  <rect x="311" y="258.8" width="26" height="91.2" rx="4" fill="#f59e0b"/>
+  <text x="324.0" y="253.8" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#fcd34d">60.0%</text>
+  <rect x="340" y="201.8" width="26" height="148.2" rx="4" fill="#10b981"/>
+  <text x="353.0" y="196.8" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#6ee7b7">97.5%</text>
+  <text x="324" y="366" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.0" font-weight="700" fill="#e2e8f0">Nested Bool</text>
+  <text x="324" y="379" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.0" fill="#94a3b8">(N=40, NAND/NOR)</text>
+  <text x="324" y="392" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8.8" font-weight="700" fill="#38bdf8">+37.5 pp</text>
+  <rect x="394" y="274.0" width="26" height="76.0" rx="4" fill="#64748b"/>
+  <text x="407.0" y="269.0" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#94a3b8">50.0%</text>
+  <rect x="423" y="274.0" width="26" height="76.0" rx="4" fill="#f59e0b"/>
+  <text x="436.0" y="269.0" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#fcd34d">50.0%</text>
+  <rect x="452" y="213.2" width="26" height="136.8" rx="4" fill="#10b981"/>
+  <text x="465.0" y="208.2" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#6ee7b7">90.0%</text>
+  <text x="436" y="366" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.0" font-weight="700" fill="#e2e8f0">3-Vault Fraud</text>
+  <text x="436" y="379" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.0" fill="#94a3b8">Audit (N=30)</text>
+  <text x="436" y="392" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8.8" font-weight="700" fill="#38bdf8">+40.0 pp</text>
+  <rect x="506" y="347.0" width="26" height="3.0" rx="4" fill="#64748b"/>
+  <text x="519.0" y="342.0" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#94a3b8">0%</text>
+  <rect x="535" y="339.9" width="26" height="10.1" rx="4" fill="#f59e0b"/>
+  <text x="548.0" y="334.9" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#fcd34d">6.7%</text>
+  <rect x="564" y="238.5" width="26" height="111.5" rx="4" fill="#10b981"/>
+  <text x="577.0" y="233.5" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" font-weight="700" fill="#6ee7b7">73.3%</text>
+  <text x="548" y="366" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.0" font-weight="700" fill="#e2e8f0">3-Vault Exact</text>
+  <text x="548" y="379" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.0" fill="#94a3b8">Balances (N=30)</text>
+  <text x="548" y="392" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8.8" font-weight="700" fill="#38bdf8">+66.6 pp</text>
+  <line x1="42" y1="350" x2="612" y2="350" stroke="#334155" stroke-width="1"/>
+  <rect x="650" y="98" width="606" height="305" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="668" y="126" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#f8fafc">B. Multi-Chart Noether Factory v2 (Zero Hand-Coded Trig / Rules)</text>
+  <text x="668" y="144" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#94a3b8">14 to 18 Orders of Magnitude Separation Between Real Symmetry Laws &amp; Poison Attacks</text>
+  <line x1="921.2" y1="162" x2="921.2" y2="374" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="921.2" y="390" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#fbbf24">Crucible Gate (1e-4 MSE)</text>
+  <text x="668" y="184" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="700" fill="#e2e8f0">1D Signed Aff(1,R)</text>
+  <rect x="816" y="172" width="196" height="17" rx="4" fill="#1e293b"/>
+  <rect x="816" y="172" width="14.0" height="17" rx="4" fill="#10b981"/>
+  <text x="1022" y="184" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">1.13e-14 | DISCOVERED (100%)</text>
+  <text x="668" y="213" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="700" fill="#e2e8f0">2D Rigid SE(2)</text>
+  <rect x="816" y="201" width="196" height="17" rx="4" fill="#1e293b"/>
+  <rect x="816" y="201" width="14.0" height="17" rx="4" fill="#10b981"/>
+  <text x="1022" y="213" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">1.39e-14 | DISCOVERED (100%)</text>
+  <text x="668" y="242" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="700" fill="#e2e8f0">3D Non-Abelian SE(3)</text>
+  <rect x="816" y="230" width="196" height="17" rx="4" fill="#1e293b"/>
+  <rect x="816" y="230" width="14.0" height="17" rx="4" fill="#10b981"/>
+  <text x="1022" y="242" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">2.58e-14 | DISCOVERED [P,Y]=1.39</text>
+  <text x="668" y="271" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="700" fill="#e2e8f0">Cyclic Orbital Z_12</text>
+  <rect x="816" y="259" width="196" height="17" rx="4" fill="#1e293b"/>
+  <rect x="816" y="259" width="14.0" height="17" rx="4" fill="#10b981"/>
+  <text x="1022" y="271" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">1.68e-14 | DISCOVERED (100%)</text>
+  <text x="668" y="300" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="700" fill="#e2e8f0">Poison #1: Trivia Hash</text>
+  <rect x="816" y="288" width="196" height="17" rx="4" fill="#1e293b"/>
+  <rect x="816" y="288" width="141.0" height="17" rx="4" fill="#ef4444"/>
+  <text x="1022" y="300" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#fca5a5">0.553 | REJECTED (21T x)</text>
+  <text x="668" y="329" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="700" fill="#e2e8f0">Poison #3: Random 3D</text>
+  <rect x="816" y="317" width="196" height="17" rx="4" fill="#1e293b"/>
+  <rect x="816" y="317" width="141.8" height="17" rx="4" fill="#ef4444"/>
+  <text x="1022" y="329" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#fca5a5">0.684 | REJECTED (26T x)</text>
+  <text x="668" y="358" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="700" fill="#e2e8f0">Poison #2: Chaos Map</text>
+  <rect x="816" y="346" width="196" height="17" rx="4" fill="#1e293b"/>
+  <rect x="816" y="346" width="190.6" height="17" rx="4" fill="#ef4444"/>
+  <text x="1022" y="358" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#fca5a5">8.56e+04 | REJECTED (7.5Q x)</text>
+  <rect x="24" y="418" width="606" height="310" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="42" y="446" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#f8fafc">C. Closed-Loop Autonomous Self-Growing 55.5B Brain (v61)</text>
+  <text x="42" y="464" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#94a3b8">Fail (&lt;25%) -&gt; Discover (10^-14) -&gt; Refuse Poison (3/3) -&gt; Expand 9-Slot Arbiter (182/182 = 100%)</text>
+  <rect x="42" y="480" width="276" height="72" rx="10" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.2"/>
+  <text x="56" y="501" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#c7d2fe">Self-Grown 3D Non-Abelian SE(3)</text>
+  <text x="56" y="526" font-family="JetBrains Mono, Consolas, monospace" font-size="19" font-weight="800" fill="#f8fafc">0.0% -&gt; 100.0%</text>
+  <text x="56" y="543" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" fill="#a5b4fc">30/30 Exact (x,y,z,fwd,up) | 0.0 diff</text>
+  <rect x="334" y="480" width="278" height="72" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="348" y="501" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#a7f3d0">Self-Grown Z_12 Orbital Phase</text>
+  <text x="348" y="526" font-family="JetBrains Mono, Consolas, monospace" font-size="19" font-weight="800" fill="#f8fafc">3.3% -&gt; 100.0%</text>
+  <text x="348" y="543" font-family="JetBrains Mono, Consolas, monospace" font-size="9.0" fill="#6ee7b7">30/30 Exact Sector | p=3.73e-9 | 0.0 diff</text>
+  <text x="42" y="574" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="800" fill="#e2e8f0">Expanded 9-Slot Zero-Mode Arbiter (182/182 = 100.0% Route | 0.0pp Forgetting | KL = 0.000000b)</text>
+  <rect x="42.0" y="586" width="59" height="52" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.3"/>
+  <text x="71.5" y="606" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="800" fill="#f8fafc">D4</text>
+  <text x="71.5" y="625" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="800" fill="#3b82f6">100%</text>
+  <rect x="105.5" y="586" width="59" height="52" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.3"/>
+  <text x="135.0" y="606" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="800" fill="#f8fafc">Z8</text>
+  <text x="135.0" y="625" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="800" fill="#3b82f6">100%</text>
+  <rect x="169.0" y="586" width="59" height="52" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.3"/>
+  <text x="198.5" y="606" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="800" fill="#f8fafc">Aff</text>
+  <text x="198.5" y="625" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="800" fill="#3b82f6">100%</text>
+  <rect x="232.5" y="586" width="59" height="52" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.3"/>
+  <text x="262.0" y="606" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="800" fill="#f8fafc">SE2</text>
+  <text x="262.0" y="625" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="800" fill="#3b82f6">100%</text>
+  <rect x="296.0" y="586" width="59" height="52" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.3"/>
+  <text x="325.5" y="606" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="800" fill="#f8fafc">Bool</text>
+  <text x="325.5" y="625" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="800" fill="#3b82f6">100%</text>
+  <rect x="359.5" y="586" width="59" height="52" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.3"/>
+  <text x="389.0" y="606" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="800" fill="#f8fafc">Swap</text>
+  <text x="389.0" y="625" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="800" fill="#3b82f6">100%</text>
+  <rect x="423.0" y="586" width="59" height="52" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.3"/>
+  <text x="452.5" y="606" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="800" fill="#f8fafc">NEW SE3</text>
+  <text x="452.5" y="625" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="800" fill="#a855f7">100%</text>
+  <rect x="486.5" y="586" width="59" height="52" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.3"/>
+  <text x="516.0" y="606" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="800" fill="#f8fafc">NEW Z12</text>
+  <text x="516.0" y="625" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="800" fill="#10b981">100%</text>
+  <rect x="550.0" y="586" width="59" height="52" rx="8" fill="#1e293b" stroke="#0ea5e9" stroke-width="1.3"/>
+  <text x="579.5" y="606" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="800" fill="#f8fafc">Chat 32</text>
+  <text x="579.5" y="625" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="800" fill="#0ea5e9">100%</text>
+  <rect x="42" y="654" width="570" height="56" rx="10" fill="#0b1224" stroke="#334155" stroke-width="1.1"/>
+  <text x="56" y="676" font-family="Inter, Segoe UI, sans-serif" font-size="11.2" font-weight="700" fill="#f8fafc">Zero-Forgetting Proof Across All Prior Organs:</text>
+  <text x="56" y="695" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" fill="#93c5fd">Z8=100% | SE(2)=100% | Bool=100% | Perm=100% | Aff=86.7% | Chat=32/32 (0.000000b)</text>
+  <rect x="650" y="418" width="606" height="310" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="668" y="446" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#f8fafc">D. 6-Species Transplant of Self-Discovered 3D SE(3) Core (v62)</text>
+  <text x="668" y="464" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#94a3b8">Exact Same Frozen 2.58e-14 Core (0.0 Diff) Across 427x Scale &amp; Pure-SSM (0 Attention!)</text>
+  <text x="668" y="488" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#94a3b8">HOST ARCHITECTURE (0.0 BASE MUTATION)</text>
+  <text x="985" y="488" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#6ee7b7">SE(2)</text>
+  <text x="1088" y="488" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#c4b5fd">3D SE(3) BAR (L=6..10)</text>
+  <text x="1206" y="488" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#38bdf8">CHAT KL</text>
+  <line x1="668" y1="495" x2="1238" y2="495" stroke="#334155" stroke-width="1"/>
+  <rect x="666" y="500" width="574" height="28" rx="6" fill="#111c33"/>
+  <text x="674" y="518" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="700" fill="#f1f5f9">Qwen4-35B-A3B (55.5B MoE GGUF)</text>
+  <text x="924" y="518" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#94a3b8">d=2048</text>
+  <text x="985" y="518" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">100.0%</text>
+  <rect x="1020" y="507" width="96" height="14" rx="4" fill="#1e293b"/>
+  <rect x="1020" y="507" width="96.0" height="14" rx="4" fill="#8b5cf6"/>
+  <text x="1123" y="518" font-family="JetBrains Mono, Consolas, monospace" font-size="10.0" font-weight="800" fill="#e9d5ff">100.0%</text>
+  <text x="1206" y="518" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#38bdf8">0.000000b</text>
+  <rect x="666" y="534" width="574" height="28" rx="6" fill="#0d1629"/>
+  <text x="674" y="552" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="700" fill="#f1f5f9">Qwen3.8-27B (27B Dense GGUF)</text>
+  <text x="924" y="552" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#94a3b8">d=5120</text>
+  <text x="985" y="552" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#fbbf24">84.0%</text>
+  <rect x="1020" y="541" width="96" height="14" rx="4" fill="#1e293b"/>
+  <rect x="1020" y="541" width="96.0" height="14" rx="4" fill="#8b5cf6"/>
+  <text x="1123" y="552" font-family="JetBrains Mono, Consolas, monospace" font-size="10.0" font-weight="800" fill="#e9d5ff">100.0%</text>
+  <text x="1206" y="552" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#38bdf8">0.000000b</text>
+  <rect x="666" y="568" width="574" height="28" rx="6" fill="#111c33"/>
+  <text x="674" y="586" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="700" fill="#f1f5f9">SmolLM2-1.7B (Llama BF16)</text>
+  <text x="924" y="586" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#94a3b8">d=2048</text>
+  <text x="985" y="586" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">100.0%</text>
+  <rect x="1020" y="575" width="96" height="14" rx="4" fill="#1e293b"/>
+  <rect x="1020" y="575" width="96.0" height="14" rx="4" fill="#8b5cf6"/>
+  <text x="1123" y="586" font-family="JetBrains Mono, Consolas, monospace" font-size="10.0" font-weight="800" fill="#e9d5ff">100.0%</text>
+  <text x="1206" y="586" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#38bdf8">0.000000b</text>
+  <rect x="666" y="602" width="574" height="28" rx="6" fill="#0d1629"/>
+  <text x="674" y="620" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="700" fill="#f1f5f9">OLMo-2-1B (Post-Norm QK-Norm)</text>
+  <text x="924" y="620" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#94a3b8">d=2048</text>
+  <text x="985" y="620" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">100.0%</text>
+  <rect x="1020" y="609" width="96" height="14" rx="4" fill="#1e293b"/>
+  <rect x="1020" y="609" width="94.4" height="14" rx="4" fill="#8b5cf6"/>
+  <text x="1123" y="620" font-family="JetBrains Mono, Consolas, monospace" font-size="10.0" font-weight="800" fill="#e9d5ff">98.3%</text>
+  <text x="1206" y="620" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#38bdf8">0.000000b</text>
+  <rect x="666" y="636" width="574" height="28" rx="6" fill="#111c33"/>
+  <text x="674" y="654" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="700" fill="#f1f5f9">Qwen2.5-1.5B (Dense BF16)</text>
+  <text x="924" y="654" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#94a3b8">d=1536</text>
+  <text x="985" y="654" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">100.0%</text>
+  <rect x="1020" y="643" width="96" height="14" rx="4" fill="#1e293b"/>
+  <rect x="1020" y="643" width="94.4" height="14" rx="4" fill="#8b5cf6"/>
+  <text x="1123" y="654" font-family="JetBrains Mono, Consolas, monospace" font-size="10.0" font-weight="800" fill="#e9d5ff">98.3%</text>
+  <text x="1206" y="654" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#38bdf8">0.000000b</text>
+  <rect x="666" y="670" width="574" height="28" rx="6" fill="#172554"/>
+  <text x="674" y="688" font-family="Inter, Segoe UI, sans-serif" font-size="11.0" font-weight="800" fill="#38bdf8">Mamba-130M (Pure SSM, 0 Attn!)</text>
+  <text x="924" y="688" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#94a3b8">d=768</text>
+  <text x="985" y="688" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">100.0%</text>
+  <rect x="1020" y="677" width="96" height="14" rx="4" fill="#1e293b"/>
+  <rect x="1020" y="677" width="94.4" height="14" rx="4" fill="#8b5cf6"/>
+  <text x="1123" y="688" font-family="JetBrains Mono, Consolas, monospace" font-size="10.0" font-weight="800" fill="#e9d5ff">98.3%</text>
+  <text x="1206" y="688" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#38bdf8">0.000000b</text>
+  <text x="28" y="748" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" fill="#64748b">James Jackson (@unifiedenergy11) | CORTEX v62.0.0 Paper VI | Sealed SHAs: v59b=c87346b63d1a | v60b=698e8834c349 | v61=46df61c57fa4 | v62=df7509d1fd0a | HF: unifiedenergy11/CORTEX</text>
+</svg>

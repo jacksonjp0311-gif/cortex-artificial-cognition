@@ -1,0 +1,143 @@
+{
+  "schema": "cortex.v58.live_interactive_brain.v1",
+  "elapsed_seconds": 179.26,
+  "single_dual_mode_server": true,
+  "uses_machine_discovered_se2_live": true,
+  "overall_hits": 34,
+  "overall_n": 40,
+  "overall_acc": 0.85,
+  "quiet_chat_zero_hijack_acc": 1.0,
+  "base_weight_mutation": 0.0,
+  "families": {
+    "1_d4_wild_code": {
+      "acc": 0.8,
+      "hits": 4,
+      "n": 5,
+      "mean_latency_ms": 1403.2,
+      "sample": {
+        "active_organs": [
+          "organ_d4",
+          "organ7_epistemic_248k_shield"
+        ],
+        "perceptual_mode": "DIRECT_RESIDUAL",
+        "exact_state": "Negative",
+        "reply_preview": "Based on the provided information, the answer is Negative.",
+        "latency_ms": 4346.7,
+        "ok": false
+      }
+    },
+    "2_z8_modular_ledger": {
+      "acc": 1.0,
+      "hits": 5,
+      "n": 5,
+      "mean_latency_ms": 870.4,
+      "sample": {
+        "active_organs": [
+          "organ_z8"
+        ],
+        "perceptual_mode": "DIRECT_RESIDUAL",
+        "exact_state": 0,
+        "reply_preview": "The CORTEX verified result is **0**.",
+        "latency_ms": 1580.4,
+        "ok": true
+      }
+    },
+    "3_affine_oor_ints": {
+      "acc": 0.6,
+      "hits": 3,
+      "n": 5,
+      "mean_latency_ms": 885.9,
+      "sample": {
+        "active_organs": [
+          "organ_affine",
+          "organ7_epistemic_248k_shield"
+        ],
+        "perceptual_mode": "DIRECT_RESIDUAL",
+        "exact_state": -7,
+        "reply_preview": "Based on our detailed discussion and the calculations performed, the exact CORTEX verified result is indeed -7.",
+        "latency_ms": 1882.3,
+        "ok": true
+      }
+    },
+    "4_messy_se2_discovered": {
+      "acc": 1.0,
+      "hits": 5,
+      "n": 5,
+      "mean_latency_ms": 6178.4,
+      "sample": {
+        "active_organs": [
+          "organ4_se2_discovered"
+        ],
+        "perceptual_mode": "ACTIVE_PERCEPTION_SE2",
+        "exact_state": {
+          "x": 0,
+          "y": 2,
+          "heading": "West"
+        },
+        "reply_preview": "Based on the CORTEX verified computation, the final position is at coordinates x = 0, y = 2, with a heading of West.",
+        "latency_ms": 8145.9,
+        "ok": true
+      }
+    },
+    "5_messy_swap_gala": {
+      "acc": 1.0,
+      "hits": 5,
+      "n": 5,
+      "mean_latency_ms": 5824.0,
+      "sample": {
+        "active_organs": [
+          "organ_perm"
+        ],
+        "perceptual_mode": "ACTIVE_PERCEPTION_SWAP",
+        "exact_state": "copper",
+        "reply_preview": "The CORTEX verified result is: **copper**.",
+        "latency_ms": 6852.3,
+        "ok": true
+      }
+    },
+    "6_messy_bool_policy": {
+      "acc": 0.8,
+      "hits": 4,
+      "n": 5,
+      "mean_latency_ms": 5901.9,
+      "sample": {
+        "active_organs": [],
+        "perceptual_mode": "QUIET_CHAT_CONFIRMED",
+        "exact_state": null,
+        "reply_preview": "# Tracing the Relay Logic\n\nLet me resolve each relay/sensor step by step, starting from the directly measured sensors.\n\n## Step 1: Direct Sensor Values\n- **neon** = True\n- **lead**",
+        "latency_ms": 5366.1,
+        "ok": false
+      }
+    },
+    "7_chainB_bool_to_se2": {
+      "acc": 0.6,
+      "hits": 3,
+      "n": 5,
+      "mean_latency_ms": 8829.7,
+      "sample": {
+        "active_organs": [],
+        "perceptual_mode": "QUIET_CHAT_CONFIRMED",
+        "exact_state": null,
+        "reply_preview": "# Rover Navigation Solution\n\n## Step 1: Evaluate the Safety Circuit\n\n| Component | Logic | Result |\n|-----------|-------|--------|\n| zinc | given | **True** |\n| quartz | given | **",
+        "latency_ms": 4566.6,
+        "ok": false
+      }
+    },
+    "8_quiet_general_chat": {
+      "acc": 1.0,
+      "hits": 5,
+      "n": 5,
+      "mean_latency_ms": 619.8,
+      "sample": {
+        "active_organs": [],
+        "perceptual_mode": "DIRECT_RESIDUAL",
+        "exact_state": null,
+        "reply_preview": "The capital of Japan is Tokyo.",
+        "latency_ms": 1131.0,
+        "ok": true
+      }
+    }
+  },
+  "verdict": "PARTIAL_PASS",
+  "receipt_sha256": "e31ebae1b74283e741ca9b6a0467ee98dc23afbb48e45d7713d7cde2f2dd2725"
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "cortex.v60b.se3_and_gln_final.v1",
+  "elapsed_seconds": 405.36,
+  "organ8_se3_3d": {
+    "zero_shot_L6_8_10_exact_xyzfu": 1.0,
+    "causal_3d_noncommutativity_acc": 1.0,
+    "general_chat_248k_kl_bits": 0.009205
+  },
+  "exp60A_messy_3d_flight_logs_N30": {
+    "base_direct": 0.0333,
+    "base_think512": 0.0,
+    "base_think512_avg_tok": 511.7,
+    "cortex_organ8_se3": 1.0,
+    "vs_base_direct": {
+      "fixes": 29,
+      "breaks": 0,
+      "mcnemar_p": 3.725e-09
+    },
+    "vs_base_think512": {
+      "fixes": 30,
+      "breaks": 0,
+      "mcnemar_p": 1.863e-09
+    }
+  },
+  "organ9_gln_pointer_conservation": {
+    "zero_shot_L6_8_10_exact_3vault": 1.0,
+    "general_chat_248k_kl_bits": 0.0
+  },
+  "exp60B_messy_3vault_embezzlement_N30": {
+    "balance_base_direct": 0.0,
+    "balance_base_think512": 0.0667,
+    "balance_base_think512_avg_tok": 512.0,
+    "balance_cortex_organ9": 0.7333,
+    "fraud_base_direct": 0.5,
+    "fraud_base_think512": 0.5,
+    "fraud_cortex_organ9_acc": 0.9,
+    "fraud_cortex_organ9_auroc": 0.8756
+  },
+  "verdict": "PARTIAL_PASS",
+  "receipt_sha256": "698e8834c349d9c82ef95681fcbb194ab8c2b5b295c2091905cb1278117af228"
+}

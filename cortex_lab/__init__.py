@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v57.0.0: Modular Anatomical AI, Zero-Mode 7-Organ Brain, Automatic Noether Organ Factory, Machine-Discovered SE(2) Live on Quantized 55.5B Qwen4 & X-Ray v6.0 Forensics):
+Foundational glass-box engines powering CORTEX Studio (v62.0.0: Self-Growing Polyphonic Modular Intelligence, Autonomous 10^-14 3D SE(3) & Signed Aff(1,R) Noether Discovery, Braided 3-Domain Mastery & 6-Species Transplant Including Pure-SSM Mamba-130M):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -50,11 +50,16 @@ Foundational glass-box engines powering CORTEX Studio (v57.0.0: Modular Anatomic
   - `cortex_lab.cortex_organ_perm`  : Unbounded S_inf Householder Object-Swap Organ (100% L6-L10, v55-v57)
   - `cortex_lab.cognitive_bus`      : Zero-Mode 7-Organ Brain, Basal Ganglia Arbiter (152/152 = 100%) & Zero-Tax Organ 7 Shield (v56-v57)
   - `cortex_lab.organ_factory`      : DirectNoetherGroupFactory Discovering SE(2) from Raw Trajectories (2.20e-10 MSE, v55b-v57b)
+  - `cortex_lab.cortex_organ_bool_recursive` : Complete 8-Gate Z_2 Recursive Bool Organ + Foreign Clause IGNORE (v59)
+  - `cortex_lab.cortex_organ_se3`   : Exact 4x4 Homogeneous 3D Non-Abelian SE(3) Physics Organ + Discovered Core (v60-v62)
+  - `cortex_lab.cortex_organ_gln`   : Contextual-Pointer Coupled 3-Vault Aff(3,R)/GL(4) Conservation & Fraud Organ (v60b)
+  - `cortex_lab.live_cortex_chat`   : Single Dual-Mode Server Live Interactive Zero-Mode Brain Runtime (v58)
+  - `cortex_lab.organ_factory_v2`   : Multi-Chart Noether Group Factory v2 (10^-14 MSE, 3/3 Poison Refusal, v61)
 """
 
 import importlib
 
-__version__ = "57.0.0"
+__version__ = "62.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
@@ -74,8 +79,11 @@ _LAZY_SUBMODULES = {
     "cortex_graft_o2",
     "cortex_organ_affine",
     "cortex_organ_bool",
+    "cortex_organ_bool_recursive",
+    "cortex_organ_gln",
     "cortex_organ_perm",
     "cortex_organ_se2",
+    "cortex_organ_se3",
     "cortex_organ_zm",
     "discover",
     "fp32_sidebranch",
@@ -83,11 +91,13 @@ _LAZY_SUBMODULES = {
     "frontier_xray",
     "gguf_xray",
     "live_bus",
+    "live_cortex_chat",
     "live_recorder",
     "observatory_metrics",
     "open_ended_decoder",
     "organ_bus",
     "organ_factory",
+    "organ_factory_v2",
     "phase_theory",
     "portability",
     "predictor",

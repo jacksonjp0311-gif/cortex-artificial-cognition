@@ -1,0 +1,51 @@
+{
+  "schema": "cortex.v60.se3_3d_physics_and_gln_conservation.v1",
+  "elapsed_seconds": 1389.36,
+  "organ8_se3_3d": {
+    "zero_shot_L6_8_10_exact_xyzfu": 1.0,
+    "causal_3d_noncommutativity_acc": 1.0,
+    "general_chat_248k_kl_bits": 0.009205
+  },
+  "exp60A_messy_3d_flight_logs_N40": {
+    "base_direct": 0.0333,
+    "base_think512": 0.0,
+    "base_think512_avg_tok": 511.7,
+    "cortex_organ8_se3": 1.0,
+    "vs_base_direct": {
+      "fixes": 29,
+      "breaks": 0,
+      "mcnemar_p": 3.725e-09
+    },
+    "vs_base_think512": {
+      "fixes": 30,
+      "breaks": 0,
+      "mcnemar_p": 1.863e-09
+    }
+  },
+  "organ9_gln_conservation": {
+    "zero_shot_L6_8_10_exact_3vault": 0.2167,
+    "general_chat_248k_kl_bits": 0.0
+  },
+  "exp60B_messy_3vault_embezzlement_N40": {
+    "balance_base_direct": 0.0,
+    "balance_base_think512": 0.0667,
+    "balance_base_think512_avg_tok": 512.0,
+    "balance_cortex_organ9": 0.2333,
+    "fraud_base_direct": 0.5,
+    "fraud_base_think512": 0.5,
+    "fraud_cortex_organ9_acc": 0.6333,
+    "fraud_cortex_organ9_auroc": 0.5644,
+    "balance_vs_think512": {
+      "fixes": 6,
+      "breaks": 1,
+      "mcnemar_p": 0.125
+    },
+    "fraud_vs_think512": {
+      "fixes": 15,
+      "breaks": 11,
+      "mcnemar_p": 0.5572
+    }
+  },
+  "verdict": "PARTIAL_PASS",
+  "receipt_sha256": "a7071c7544359c4a3e175024cbcf3677ee5055577111c4ad8336ab9f1054f5a2"
+}

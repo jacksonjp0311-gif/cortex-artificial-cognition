@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "57.0.0"
-description = "CORTEX v57.0.0: Modular Anatomical AI (Zero-Mode 7-Organ Composition, Machine-Discovered SE(2) Lie-Group Organ Live on Quantized 55.5B Qwen4, Multi-Organ Chaining, 95.6% Messy Real-World English Stories & X-Ray v6.0 Forensics)"
+version = "62.0.0"
+description = "CORTEX v62.0.0: Self-Growing Polyphonic Modular Intelligence (Autonomous 10^-14 3D SE(3) & Signed Aff(1,R) Noether Discovery, 93.3% Braided 3-Domain Chaos vs 0% Think-512, 182/182 9-Slot Self-Growing 55.5B Brain & 6-Species Transplant incl. Pure-SSM Mamba-130M)"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

@@ -1,0 +1,57 @@
+{
+  "schema": "cortex.v59.polyphonic_braided_brain.v1",
+  "elapsed_seconds": 1377.38,
+  "organ5_v2_recursive_bool": {
+    "gates": [
+      "COPY",
+      "NOT",
+      "AND",
+      "OR",
+      "XOR",
+      "NAND",
+      "NOR",
+      "XNOR"
+    ],
+    "zero_shot_D4_6_with_foreign_noise_acc": 1.0,
+    "general_chat_248k_kl_bits": 0.015654
+  },
+  "exp59A_nested_policy_stories_N40": {
+    "base_direct": 0.5,
+    "base_think256": 0.6,
+    "base_think256_avg_tok": 251.5,
+    "cortex_organ5_v2": 0.475,
+    "vs_base_direct": {
+      "fixes": 11,
+      "breaks": 12,
+      "mcnemar_p": 1.0
+    },
+    "vs_base_think256": {
+      "fixes": 6,
+      "breaks": 11,
+      "mcnemar_p": 0.3323
+    }
+  },
+  "exp59B_braided_3domain_polyphonic_N45": {
+    "base_direct_joint_3domain": 0.0,
+    "base_think512_joint_3domain": 0.0,
+    "base_think512_avg_tok": 512.0,
+    "cortex_polyphonic_joint_3domain": 0.4889,
+    "per_channel_se2_discovered": 0.8667,
+    "per_channel_perm_swap": 0.9111,
+    "per_channel_recursive_bool": 0.5778,
+    "organ7_pressure_mean_gate": 0.7757,
+    "organ7_pressure_detect_rate": 0.8444,
+    "vs_base_direct": {
+      "fixes": 22,
+      "breaks": 0,
+      "mcnemar_p": 4.768e-07
+    },
+    "vs_base_think512": {
+      "fixes": 22,
+      "breaks": 0,
+      "mcnemar_p": 4.768e-07
+    }
+  },
+  "verdict": "PARTIAL_PASS",
+  "receipt_sha256": "4c76268b4d548016f592313a377fb27846c3bc414696142bd35680da46fb03fd"
+}

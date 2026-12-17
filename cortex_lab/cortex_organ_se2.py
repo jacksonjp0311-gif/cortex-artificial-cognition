@@ -284,3 +284,134 @@ class CortexOrganSE2(nn.Module):
             "init_x_logits": x0_logits,
             "init_y_logits": y0_logits,
         }
+
+
+class MachineDiscoveredSE2Organ(CortexOrganSE2):
+    """Replaces ALL human hand-coded cos/sin `se2_basis` & `heading_basis` matrices with the
+    100%-FROZEN matrices discovered automatically from raw data by `DirectNoetherGroupFactory`."""
+
+    def __init__(
+        self,
+        M_ops_disc: torch.Tensor,
+        M_init_disc: torch.Tensor,
+        rd_w: torch.Tensor,
+        rd_b: torch.Tensor,
+        d_llm: int = 2048,
+    ):
+        super().__init__(d_llm=d_llm, scale=16.0)
+        self.se2_basis.copy_(M_ops_disc.float())
+        self.heading_basis.copy_(M_init_disc.float())
+        self.register_buffer("disc_rd_w", rd_w.float())  # [4, 6]
+        self.register_buffer("disc_rd_b", rd_b.float())  # [4]
+
+    def forward(
+        self,
+        batch: dict[str, torch.Tensor],
+        *,
+        max_steps_override: int | None = None,
+        intervene_op: str | None = None,
+    ) -> dict[str, Any]:
+        c_hm, c_tmask, c_mask = batch["c_hm"], batch["c_tmask"], batch["c_mask"]
+        bsz, m_len, k_len, _ = c_hm.shape
+        device = c_hm.device
+
+        x_sem0 = self.proj_sem(c_hm)
+        bm = bsz * m_len
+        xf = x_sem0.view(bm, k_len, self.d_sem)
+        tmf = c_tmask.view(bm, k_len)
+        qkv = self.clause_qkv(xf).view(bm, k_len, 3, 2, self.d_sem // 2)
+        q_c, k_c, v_c = qkv[:, :, 0], qkv[:, :, 1], qkv[:, :, 2]
+        att = torch.einsum("bkhd,bjhd->bhkj", q_c, k_c) * ((self.d_sem // 2) ** -0.5)
+        att = att.masked_fill(~tmf.view(bm, 1, 1, k_len), -1e9)
+        att = F.softmax(att, dim=-1) * tmf.float().view(bm, 1, k_len, 1)
+        ctx = torch.einsum("bhkj,bjhd->bkhd", att, v_c).reshape(bm, k_len, self.d_sem)
+        x_sem = self.clause_ln(xf + self.clause_out(ctx)).view(bsz, m_len, k_len, self.d_sem)
+
+        tm_f = c_tmask.float().unsqueeze(-1)
+        x_mean = (x_sem * tm_f).sum(dim=2) / tm_f.sum(dim=2).clamp(min=1.0)
+        last_idx = (c_tmask.long().sum(dim=2) - 1).clamp(min=0)
+        x_last = x_sem.gather(2, last_idx.view(bsz, m_len, 1, 1).expand(-1, -1, 1, self.d_sem)).squeeze(2)
+        x_pool = self.pool_proj(torch.cat([x_mean, x_last], dim=-1))
+
+        role_logits = self.clause_role(x_pool)
+        role_probs = F.softmax(role_logits, dim=-1) * c_mask.float().unsqueeze(-1)
+        p_init, p_act = role_probs[:, :, 0], role_probs[:, :, 1]
+
+        xo = self.proj_op(c_hm)
+        xo_pool = torch.cat(
+            [
+                (xo * tm_f).sum(dim=2) / tm_f.sum(dim=2).clamp(min=1.0),
+                xo.masked_fill(~c_tmask.unsqueeze(-1), -1e4).max(dim=2).values * c_mask.float().unsqueeze(-1),
+            ],
+            dim=-1,
+        )
+        xi = self.proj_init(c_hm)
+        xi_pool = torch.cat(
+            [
+                (xi * tm_f).sum(dim=2) / tm_f.sum(dim=2).clamp(min=1.0),
+                xi.masked_fill(~c_tmask.unsqueeze(-1), -1e4).max(dim=2).values * c_mask.float().unsqueeze(-1),
+            ],
+            dim=-1,
+        )
+
+        init_w = F.softmax(role_logits[:, :, 0].masked_fill(~c_mask, -1e9), dim=-1)
+        xi_init = torch.einsum("bm,bmd->bd", init_w, xi_pool)
+        head_logits = self.init_heading_head(xi_init)
+        x0_logits = self.init_x_head(xi_init)
+        y0_logits = self.init_y_head(xi_init)
+
+        def sharpen(logits: torch.Tensor) -> torch.Tensor:
+            p = F.softmax(logits, dim=-1)
+            if not self.training:
+                tp, ti = p.max(dim=-1, keepdim=True)
+                return (tp > 0.60).float() * torch.zeros_like(p).scatter_(-1, ti, 1.0) + (1.0 - (tp > 0.60).float()) * p
+            return p
+
+        head_w = sharpen(head_logits)
+        x0_val = torch.einsum("bk,k->b", sharpen(x0_logits), self.coord_seed_vals)
+        y0_val = torch.einsum("bk,k->b", sharpen(y0_logits), self.coord_seed_vals)
+
+        T_pose = torch.einsum("bk,kij->bij", head_w, self.heading_basis).clone()
+        op_logits = self.op_head(xo_pool)
+        M_act = torch.einsum("bmk,kij->bmij", sharpen(op_logits), self.se2_basis)
+        eye3 = torch.eye(3, device=device, dtype=c_hm.dtype).view(1, 1, 3, 3)
+        pa = (p_act > 0.50).float() if not self.training else p_act
+        M_step = (1.0 - pa.view(bsz, m_len, 1, 1)) * eye3 + pa.view(bsz, m_len, 1, 1) * M_act
+        for m in range(m_len):
+            T_pose = torch.matmul(T_pose, M_step[:, m])
+
+        raw_out = F.linear(T_pose[:, :2, :].reshape(bsz, 6), self.disc_rd_w, self.disc_rd_b)
+        x_pred = x0_val + raw_out[:, 0] * self.se2_scale
+        y_pred = y0_val + raw_out[:, 1] * self.se2_scale
+        hx, hy = raw_out[:, 2], raw_out[:, 3]
+        heading_scores = torch.stack([hy, hx, -hy, -hx], dim=-1)
+
+        global_sem = (x_pool * c_mask.float().unsqueeze(-1)).sum(dim=1) / c_mask.float().sum(dim=1, keepdim=True).clamp(min=1.0)
+        gate_in = torch.cat(
+            [global_sem, p_act.sum(dim=1, keepdim=True) / 6.0, p_init.max(dim=1, keepdim=True).values, raw_out[:, 0:1], raw_out[:, 1:2]],
+            dim=-1,
+        )
+        conf_gate = torch.sigmoid(self.gate_mlp(gate_in)).squeeze(-1)
+
+        pose_feat = torch.stack(
+            [
+                raw_out[:, 0], raw_out[:, 1], hx, hy,
+                raw_out[:, 0].abs(), raw_out[:, 1].abs(),
+                heading_scores[:, 0], heading_scores[:, 1], heading_scores[:, 2], heading_scores[:, 3],
+            ],
+            dim=-1,
+        )
+        delta_h = conf_gate.unsqueeze(-1) * self.inject_out(self.inject_mlp(pose_feat))
+        return {
+            "x_pred": x_pred,
+            "y_pred": y_pred,
+            "heading_scores": heading_scores,
+            "T_pose": T_pose,
+            "conf_gate": conf_gate,
+            "delta_h": delta_h,
+            "role_logits": role_logits,
+            "op_logits": op_logits,
+            "init_heading_logits": head_logits,
+            "init_x_logits": x0_logits,
+            "init_y_logits": y0_logits,
+        }

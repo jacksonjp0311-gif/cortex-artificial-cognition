@@ -12,7 +12,8 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-geometric-brain.html"><strong>🧩 Paper III: The Modular Geometric Brain</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/living-modular-brain.html"><strong>🧬 Paper IV: The Living Modular Brain (v52.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-anatomical-ai.html"><strong>🧠 Paper V: Modular Anatomical AI (v57.0)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v2.0 Live)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/self-growing-modular-intelligence.html"><strong>🌌 Paper VI: Self-Growing Polyphonic AI (v62.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v3.0 Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/deepseek-v41-official-xray.html"><strong>🔬 Official DeepSeek-V4.1 X-Ray</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/blackfrost-deepseek-v41-review.html"><strong>🛡️ Blackfrost Audit</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/0xsero-deepseek-v41-review.html"><strong>⚡ 0xSero MXFP4 Audit</strong></a> &nbsp;&middot;&nbsp;
@@ -22,12 +23,12 @@
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v57.0.0%20Modular%20Anatomical%20AI%20%2B%207--Organ%2055.5B%20Brain-111827?style=for-the-badge" alt="Version v57.0.0" />
-  <img src="https://img.shields.io/badge/Zero--Mode%207--Organ%20Route-152%2F152%20%28100.0%25%29%20%C2%B7%20Chat%20KL%200.000000b-059669?style=for-the-badge" alt="Zero-Mode 7-Organ Routing 100%" />
-  <img src="https://img.shields.io/badge/Noether%20Factory%20SE%282%29-2.20e--10%20MSE%20%C2%B7%20100.0%25%20Live%2055.5B-7c3aed?style=for-the-badge" alt="Automatic Noether Factory Discovered SE(2) Live on 55.5B" />
-  <img src="https://img.shields.io/badge/90%20Messy%20English%20Stories-95.6%25%20vs%2047.8%25%20Think--256%20%28%2B47.8pp%29-2563eb?style=for-the-badge" alt="95.6% on 90 Messy Real-World English Stories" />
-  <img src="https://img.shields.io/badge/Multi--Organ%20Chaining-100.0%25%20Bool%E2%86%92SE%282%29%20%C2%B7%2073.3%25%203--System%20Chain-be123c?style=for-the-badge" alt="Multi-Organ Chaining" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-99.4%25%20%28v57.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 99.4%" />
+  <img src="https://img.shields.io/badge/version-v62.0.0%20Self--Growing%20Polyphonic%20Modular%20AI-111827?style=for-the-badge" alt="Version v62.0.0" />
+  <img src="https://img.shields.io/badge/Noether%20Factory%20v2-4%20Groups%2010%5E--14%20MSE%20%C2%B7%203%2F3%20Poison%20Refused-059669?style=for-the-badge" alt="Multi-Chart Noether Factory v2" />
+  <img src="https://img.shields.io/badge/Self--Growing%2055.5B-182%2F182%209--Slot%20100%25%20%C2%B7%20KL%200.000000b-7c3aed?style=for-the-badge" alt="Autonomous Self-Growing 55.5B Brain" />
+  <img src="https://img.shields.io/badge/vs%20512--Token%20CoT-3D%20SE%283%29%20100%25%20%C2%B7%20Braided%2093.3%25%20%28Base%200%25%29-2563eb?style=for-the-badge" alt="Shattering 512-Token CoT Cliff" />
+  <img src="https://img.shields.io/badge/6--Species%203D%20SE%283%29-98.3%25--100%25%20incl.%20Pure--SSM%20Mamba--130M-be123c?style=for-the-badge" alt="6-Species Transplant Including Mamba-130M" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-99.8%25%20%28v62.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 99.8%" />
 </p>
 
 ---
