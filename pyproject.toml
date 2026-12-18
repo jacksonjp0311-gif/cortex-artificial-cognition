@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "62.0.0"
-description = "CORTEX v62.0.0: Self-Growing Polyphonic Modular Intelligence (Autonomous 10^-14 3D SE(3) & Signed Aff(1,R) Noether Discovery, 93.3% Braided 3-Domain Chaos vs 0% Think-512, 182/182 9-Slot Self-Growing 55.5B Brain & 6-Species Transplant incl. Pure-SSM Mamba-130M)"
+version = "64.0.0"
+description = "CORTEX v64.0.0: Beyond Chain-of-Thought on 4,000 Official Google BIG-Bench Hard Evaluations (130M Attention-Free Mamba 94.3% & 1.5B Qwen2.5 97.0% vs 55.5B Qwen4 Direct 35.3% / Think-256 60.6%, 1,000/1,000 Dyck-4 & v61 Discovered SE(2) Navigate, 0.000000b Chat KL)"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

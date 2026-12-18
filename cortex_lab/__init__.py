@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v62.0.0: Self-Growing Polyphonic Modular Intelligence, Autonomous 10^-14 3D SE(3) & Signed Aff(1,R) Noether Discovery, Braided 3-Domain Mastery & 6-Species Transplant Including Pure-SSM Mamba-130M):
+Foundational glass-box engines powering CORTEX Studio (v64.0.0: Beyond Chain-of-Thought on 4,000 Official Google BIG-Bench Hard Evaluations, Organ 10 Free-Group Dyck Stack, Law C Direct Deep Sensory Sockets, & 130M Attention-Free Mamba Outperforming 55.5B Qwen4):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -55,11 +55,13 @@ Foundational glass-box engines powering CORTEX Studio (v62.0.0: Self-Growing Pol
   - `cortex_lab.cortex_organ_gln`   : Contextual-Pointer Coupled 3-Vault Aff(3,R)/GL(4) Conservation & Fraud Organ (v60b)
   - `cortex_lab.live_cortex_chat`   : Single Dual-Mode Server Live Interactive Zero-Mode Brain Runtime (v58)
   - `cortex_lab.organ_factory_v2`   : Multi-Chart Noether Group Factory v2 (10^-14 MSE, 3/3 Poison Refusal, v61)
+  - `cortex_lab.wild_sensory_socket`: Law C Shift-Invariant Direct Deep Wild Sensory Sockets & Unseen-Name Binding (v63-v64)
+  - `cortex_lab.cortex_organ_dyck`  : Organ 10 Differentiable Free-Group F_4 Pushdown Stack (1,000/1,000 Google BBH Dyck, v63-v64)
 """
 
 import importlib
 
-__version__ = "62.0.0"
+__version__ = "64.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
@@ -80,6 +82,7 @@ _LAZY_SUBMODULES = {
     "cortex_organ_affine",
     "cortex_organ_bool",
     "cortex_organ_bool_recursive",
+    "cortex_organ_dyck",
     "cortex_organ_gln",
     "cortex_organ_perm",
     "cortex_organ_se2",
@@ -114,6 +117,7 @@ _LAZY_SUBMODULES = {
     "trajectory_lab",
     "v36_multihop_bridge",
     "v37_offceiling_flips",
+    "wild_sensory_socket",
     "xray_v6",
 }
 

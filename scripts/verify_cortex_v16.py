@@ -2332,6 +2332,48 @@ def main() -> int:
         f"v58-v62 Paper VI Self-Growing Polyphonic AI 5/5 SHA-256 verified (Braided={braid_acc*100:.1f}%, 3D_SE3={se3_30*100:.1f}%, 9SlotRoute={rt9*100:.1f}%, 9OrganKL={kl9:.6f}b, 6SpeciesMinSE3={min_se3_sp*100:.1f}%, SHA={str(d62.get('receipt_sha256',''))[:12]})",
     )
 
+    # 98. CORTEX v63A-v64 (Paper VII): Beyond Chain-of-Thought on 4,000 Official Third-Party Google BBH Evals (4 Species incl. Mamba-130M)
+    v64_files = [
+        "v63a_wall1_direct_l40_gln.json",
+        "v63b_official_bbh_1000_55b.json",
+        "v64_cross_species_bbh_3000.json",
+    ]
+    v64_docs: dict[str, Any] = {}
+    ok64_sha = True
+    for fname in v64_files:
+        fp = DATA_DIR / fname
+        if not fp.exists():
+            ok64_sha = False
+            break
+        d_i = json.loads(fp.read_text(encoding="utf-8"))
+        body_i = {k: v for k, v in d_i.items() if k != "receipt_sha256"}
+        h_ind = hashlib.sha256(json.dumps(body_i, indent=2).encode("utf-8")).hexdigest()
+        if d_i.get("receipt_sha256") != h_ind:
+            ok64_sha = False
+        v64_docs[fname] = d_i
+    d63b = v64_docs.get("v63b_official_bbh_1000_55b.json", {})
+    d64 = v64_docs.get("v64_cross_species_bbh_3000.json", {})
+    q4_macro = d63b.get("macro_summary_n1000", {}).get("cortex_zero_cot_mean_acc", 0.0)
+    q15_macro = d64.get("species", {}).get("Qwen2.5-1.5B", {}).get("macro_cortex_zero_cot", 0.0)
+    mb_macro = d64.get("species", {}).get("Mamba-130M", {}).get("macro_cortex_zero_cot", 0.0)
+    kl64_max = max(
+        d63b.get("wall1_guarantees", {}).get("max_248k_chat_kl_bits", 1.0),
+        d64.get("max_full_vocab_chat_kl_bits_all_species", 1.0),
+    )
+    check(
+        ok64_sha
+        and d63b.get("zero_leakage_audit", {}).get("bbh_name_overlap_count") == 0
+        and d64.get("zero_leakage_audit", {}).get("bbh_name_overlap_count") == 0
+        and q4_macro >= 0.85
+        and q15_macro >= 0.95
+        and mb_macro >= 0.90
+        and d64.get("mamba_130m_cortex_beats_qwen4_55b_direct") is True
+        and kl64_max <= 1e-6
+        and (REPO_ROOT / "docs/beyond-chain-of-thought-external-bbh.html").exists()
+        and (REPO_ROOT / "docs/assets/v64_external_bbh_4000_breakthrough.svg").exists(),
+        f"v63-v64 Paper VII 4,000 Official Google BBH Evals 3/3 SHA-256 verified (55.5B={q4_macro*100:.1f}%, 1.5B={q15_macro*100:.1f}%, 130M_Mamba={mb_macro*100:.1f}%, 16/16_KL={kl64_max:.6f}b, 0_Leakage, SHA={str(d64.get('receipt_sha256',''))[:12]})",
+    )
+
     print("\n" + (f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 

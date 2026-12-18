@@ -1,8 +1,8 @@
-# CORTEX Model & Artifact Card (`v62.0.0`)
+# CORTEX Model & Artifact Card (`v64.0.0`)
 
 ## Overview
 
-**CORTEX: Artificial Cognition (`v62.0.0`)** is an open-source mechanistic interpretability, zero-download weight forensics (`X-Ray v5.0/v6.0` for Safetensors, 16 GGUF quant formats, AND Hugging Face PEFT/LoRA adapters), and **Self-Growing Polyphonic Modular Intelligence** platform ("Paper VI: Autonomous 10^-14 3D SE(3) & Signed Aff(1,R) Noether Discovery, 93.3% Braided 3-Domain Chaos vs 0% Think-512, Closed-Loop 9-Slot Self-Growing 55.5B Brain, and 6-Species Transplant Including Attention-Free Pure-SSM Mamba-130M") built and verified locally on a single consumer workstation (**ASUS ROG Flow Z13, 128 GB unified memory, AMD Radeon 8060S**).
+**CORTEX: Artificial Cognition (`v64.0.0`)** is an open-source mechanistic interpretability, zero-download weight forensics (`X-Ray v5.0/v6.0` for Safetensors, 16 GGUF quant formats, AND Hugging Face PEFT/LoRA adapters), and **Beyond Chain-of-Thought Self-Growing Modular Intelligence** platform ("Paper VII: 4,000 Official Third-Party Google BIG-Bench Hard Evaluations across 4 Neural Species Spanning 427x Scale, 1,000/1,000 Dyck-4 Pushdown Stack & v61 Machine-Discovered SE(2) Navigate, 130M Attention-Free Mamba 94.3% & 1.5B Qwen2.5 97.0% vs 55.5B Qwen4 Direct 35.3% / Think-256 60.6%, 0 Thinking Tokens, 0.000000b Chat KL") built and verified locally on a single consumer workstation (**ASUS ROG Flow Z13, 128 GB unified memory, AMD Radeon 8060S**).
 
 Rather than training a proprietary monolithic foundation model from scratch, CORTEX audits frontier checkpoints (`0.13B` to `2.8T` parameters), plugs tiny architecture-independent geometric organs (`~172 KB–2 MB`) onto 100%-frozen LLMs via an `RMSNorm`-invariant Organ Bus ("Universal Neural PCIe"), and seals every metric with SHA-256 receipts verifiable offline on CPU (`cortex verify`).
 

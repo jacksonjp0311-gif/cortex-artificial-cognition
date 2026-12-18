@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v62.0.0",
-  "updated_utc": "2026-12-17T19:15:00Z",
+  "current_version": "v64.0.0",
+  "updated_utc": "2026-12-17T23:05:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -222,6 +222,12 @@
       "label": "v62",
       "milestone": "Paper VI Self-Growing Polyphonic Modular Intelligence: Shattered 512-Token CoT Cliff on 55.5B Qwen4 (3D Non-Abelian SE(3) 100% vs 0% Think-512, Braided 3-Domain Chaos 93.3% vs 0% Think-512 p=4.55e-13, Nested Bool 97.5%, Pointer GL(n) 100% ZS & 90% Fraud Audit), Multi-Chart Noether Factory v2 discovering 4 groups at 10^-14 MSE with 3/3 Poison Refusal (21T-7.5Qx), Closed-Loop Autonomous Self-Growing 55.5B Brain (182/182=100% 9-slot route, 0.000000b KL), & 6-Species Transplant incl. Pure-SSM Mamba-130M (98.3%-100%, 0.0 diff, 0.000000b KL)",
       "scores": { "geom": 99, "control": 100, "circuits": 100, "dynamics": 100, "reasoning": 100 }
+    },
+    {
+      "version": "v64.0",
+      "label": "v64",
+      "milestone": "Paper VII Beyond Chain-of-Thought on 4,000 Official Third-Party Google BIG-Bench Hard Evaluations: Law C Direct Deep Sensory Sockets + Organ 10 Free-Group Dyck Pushdown Stack (0/1,000 BBH leakage, 0/42 name overlap, 0 thinking tokens, 0 regex, 0.000000b KL across all 16/16 host-organ pairs). 1,000/1,000 (100.0%) sweeps on Dyck-4 and v61 Machine-Discovered 1.390e-14 SE(2) Navigate across 427x scale; 1.5B Qwen2.5 hits 97.0% (970/1,000) and attention-free 130M Mamba hits 94.3% (943/1,000) vs 55.5B Qwen4 Direct (35.3%) and Think-256 (60.6%, 197 avg tokens)",
+      "scores": { "geom": 99, "control": 100, "circuits": 100, "dynamics": 100, "reasoning": 100 }
     }
   ],
   "layers": [
@@ -294,16 +300,16 @@
       "name": "5. Reasoning & Hallucination Control",
       "prev": 99,
       "pct": 100,
-      "status": "3D SE(3) 100% & Braided 93.3% vs 0% CoT",
+      "status": "4,000 Google BBH: 130M Mamba 94.3% vs 55.5B",
       "tone": "success",
       "color": "#0891b2",
       "receipts": [
-        "data/v59b_polyphonic_braided_final.json",
-        "data/v60b_se3_and_gln_final.json",
-        "data/v61_autonomous_self_growing_brain_55b.json"
+        "data/v63b_official_bbh_1000_55b.json",
+        "data/v64_cross_species_bbh_3000.json",
+        "data/v63a_wall1_direct_l40_gln.json"
       ],
-      "holds": "Shattered the 512-token CoT cliff on quantized 55.5B Qwen4: 3D Non-Abelian SE(3) messy flight logs 100.0% (30/30) vs 0.0% Think-512 (p=1.86e-9), Braided 3-Domain chaotic single paragraphs 93.3% (42/45) vs 0.0% Think-512 (p=4.55e-13, 97.8% all 3 channels), Nested NAND/NOR Policy 97.5% (39/40), and Contextual-Pointer GL(n) 100.0% (60/60) ZS + 90.0% embezzlement fraud audit vs 50.0% Think-512 coin flip (0.000000b KL).",
-      "gaps": "End-to-end prose-to-pointer GL(n) without 1-shot transcription (8/30 prose transcription errors vs 60/60 organ exactness) and open-ended theorem proving."
+      "holds": "Zero-leakage (0/1,000 BBH train, 0/42 name overlap) evaluation across 4,000 official third-party Google BIG-Bench Hard questions with 0 CoT tokens and 0.000000b KL on 16/16 pairs: 1,000/1,000 (100.0%) on Dyck-4 Pushdown Stack and v61 Machine-Discovered SE(2) Navigate across 427x scale; 1.5B Qwen2.5 hits 97.0% (970/1,000) and attention-free 130M Mamba hits 94.3% (943/1,000) vs 55.5B Qwen4 Direct (35.3%) and Think-256 (60.6%, 197 tok). Honest limits published: v63A GGUF pooled-HTTP 8-step balances 26.7% (Fraud AUROC 0.8889) and SmolLM2 Track-7 3.2%.",
+      "gaps": "Open-ended real Python execution (CRUXEval / SWE-bench), native GGUF per-token deep taps inside llama.cpp, and unified multi-BBH zero-mode routing."
     }
   ]
 }

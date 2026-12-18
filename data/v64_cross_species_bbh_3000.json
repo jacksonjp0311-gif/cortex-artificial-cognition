@@ -1,0 +1,132 @@
+{
+  "schema": "cortex.v64.cross_species_bbh_3000.v1",
+  "elapsed_seconds": 3157.2,
+  "total_official_bbh_evaluations": 3000,
+  "zero_leakage_audit": {
+    "bbh_training_examples_used": 0,
+    "synth_name_pool_size": 42,
+    "bbh_name_overlap_count": 0,
+    "verified": true
+  },
+  "qwen4_55b_base_direct_macro_n1000": 0.353,
+  "mamba_130m_cortex_beats_qwen4_55b_direct": true,
+  "max_full_vocab_chat_kl_bits_all_species": 0.0,
+  "species": {
+    "Qwen2.5-1.5B": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "arch": "Dense GQA Transformer",
+      "params_m": 1543.7,
+      "d_llm": 1536,
+      "suites": {
+        "dyck_languages": {
+          "base_direct": 0.284,
+          "cortex_zero_cot": 1.0,
+          "hits": "250/250",
+          "chat_kl_bits": 0.0
+        },
+        "web_of_lies": {
+          "base_direct": 0.504,
+          "cortex_zero_cot": 1.0,
+          "hits": "250/250",
+          "chat_kl_bits": 0.0
+        },
+        "navigate": {
+          "base_direct": 0.588,
+          "cortex_zero_cot": 1.0,
+          "hits": "250/250",
+          "frozen_v61_se2_core_diff": 0.0,
+          "chat_kl_bits": 0.0
+        },
+        "tracking_shuffled_objects_seven_objects": {
+          "base_direct": 0.108,
+          "cortex_zero_cot": 0.88,
+          "hits": "220/250",
+          "chat_kl_bits": 0.0
+        }
+      },
+      "base_weight_mutation": 0.0,
+      "macro_base_direct": 0.371,
+      "macro_cortex_zero_cot": 0.97,
+      "max_chat_kl_bits": 0.0,
+      "elapsed_sec": 1048.9
+    },
+    "SmolLM2-1.7B": {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "arch": "Llama-family Transformer",
+      "params_m": 1711.4,
+      "d_llm": 2048,
+      "suites": {
+        "dyck_languages": {
+          "base_direct": 0.32,
+          "cortex_zero_cot": 1.0,
+          "hits": "250/250",
+          "chat_kl_bits": 0.0
+        },
+        "web_of_lies": {
+          "base_direct": 0.512,
+          "cortex_zero_cot": 1.0,
+          "hits": "250/250",
+          "chat_kl_bits": 0.0
+        },
+        "navigate": {
+          "base_direct": 0.42,
+          "cortex_zero_cot": 1.0,
+          "hits": "250/250",
+          "frozen_v61_se2_core_diff": 0.0,
+          "chat_kl_bits": 0.0
+        },
+        "tracking_shuffled_objects_seven_objects": {
+          "base_direct": 0.152,
+          "cortex_zero_cot": 0.032,
+          "hits": "8/250",
+          "chat_kl_bits": 0.0
+        }
+      },
+      "base_weight_mutation": 0.0,
+      "macro_base_direct": 0.351,
+      "macro_cortex_zero_cot": 0.758,
+      "max_chat_kl_bits": 0.0,
+      "elapsed_sec": 1196.4
+    },
+    "Mamba-130M": {
+      "model_id": "state-spaces/mamba-130m-hf",
+      "arch": "Pure State-Space Model (ZERO Attention)",
+      "params_m": 129.1,
+      "d_llm": 768,
+      "suites": {
+        "dyck_languages": {
+          "base_direct": 0.08,
+          "cortex_zero_cot": 1.0,
+          "hits": "250/250",
+          "chat_kl_bits": 0.0
+        },
+        "web_of_lies": {
+          "base_direct": 0.532,
+          "cortex_zero_cot": 0.968,
+          "hits": "242/250",
+          "chat_kl_bits": 0.0
+        },
+        "navigate": {
+          "base_direct": 0.42,
+          "cortex_zero_cot": 1.0,
+          "hits": "250/250",
+          "frozen_v61_se2_core_diff": 0.0,
+          "chat_kl_bits": 0.0
+        },
+        "tracking_shuffled_objects_seven_objects": {
+          "base_direct": 0.144,
+          "cortex_zero_cot": 0.804,
+          "hits": "201/250",
+          "chat_kl_bits": 0.0
+        }
+      },
+      "base_weight_mutation": 0.0,
+      "macro_base_direct": 0.294,
+      "macro_cortex_zero_cot": 0.943,
+      "max_chat_kl_bits": 0.0,
+      "elapsed_sec": 909.7
+    }
+  },
+  "verdict": "PARTIAL_PASS",
+  "receipt_sha256": "868a8e2ab58897675aaae3b3bfd6c87b9a2dd51f708c38d21b5d541740fe57f8"
+}
