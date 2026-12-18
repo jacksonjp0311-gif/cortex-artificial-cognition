@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v66.0.0",
-  "updated_utc": "2026-12-18T16:35:00Z",
+  "current_version": "v67.0.0",
+  "updated_utc": "2026-12-18T18:15:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -35,211 +35,433 @@
       "version": "v16.5",
       "label": "v16.5",
       "milestone": "Bilateral K-FAC, 3-Layer Teleport & 12-Industry 7B",
-      "scores": { "geom": 68, "control": 65, "circuits": 40, "dynamics": 35, "reasoning": 28 }
+      "scores": {
+        "geom": 68,
+        "control": 65,
+        "circuits": 40,
+        "dynamics": 35,
+        "reasoning": 28
+      }
     },
     {
       "version": "v17.0",
       "label": "v17",
       "milestone": "Organ Atlas (88%) & Closed-Loop 7B Dual-Lock",
-      "scores": { "geom": 74, "control": 71, "circuits": 48, "dynamics": 41, "reasoning": 33 }
+      "scores": {
+        "geom": 74,
+        "control": 71,
+        "circuits": 48,
+        "dynamics": 41,
+        "reasoning": 33
+      }
     },
     {
       "version": "v18.0",
       "label": "v18",
       "milestone": "Tri-Family Multiplex, Seam Truth Probe & Arch Modularity",
-      "scores": { "geom": 78, "control": 76, "circuits": 55, "dynamics": 47, "reasoning": 38 }
+      "scores": {
+        "geom": 78,
+        "control": 76,
+        "circuits": 55,
+        "dynamics": 47,
+        "reasoning": 38
+      }
     },
     {
       "version": "v19.0",
       "label": "v19",
       "milestone": "Zero-Hook zM+b (7.61B PASS), L19 Verifier (87%) & True nGPT",
-      "scores": { "geom": 80, "control": 82, "circuits": 60, "dynamics": 51, "reasoning": 43 }
+      "scores": {
+        "geom": 80,
+        "control": 82,
+        "circuits": 60,
+        "dynamics": 51,
+        "reasoning": 43
+      }
     },
     {
       "version": "v20.0",
       "label": "v20",
       "milestone": "35B MoE Scale Proof, Frozen Llama 11.8x & Verbal->Math 93.3%",
-      "scores": { "geom": 85, "control": 87, "circuits": 64, "dynamics": 56, "reasoning": 47 }
+      "scores": {
+        "geom": 85,
+        "control": 87,
+        "circuits": 64,
+        "dynamics": 56,
+        "reasoning": 47
+      }
     },
     {
       "version": "v21.0",
       "label": "v21",
       "milestone": "Tri-Domain Code 100%/96%, L27 Top-K SAE, 20-Twin nGPT & OLMo-2",
-      "scores": { "geom": 89, "control": 89, "circuits": 73, "dynamics": 64, "reasoning": 53 }
+      "scores": {
+        "geom": 89,
+        "control": 89,
+        "circuits": 73,
+        "dynamics": 64,
+        "reasoning": 53
+      }
     },
     {
       "version": "v22.0",
       "label": "v22",
       "milestone": "97.6% MLP Pivot, 2D t_G (100% Code), 26x SAE 0-Hook & nGPT/OPLoRA",
-      "scores": { "geom": 90, "control": 91, "circuits": 79, "dynamics": 66, "reasoning": 56 }
+      "scores": {
+        "geom": 90,
+        "control": 91,
+        "circuits": 79,
+        "dynamics": 66,
+        "reasoning": 56
+      }
     },
     {
       "version": "v25.0",
       "label": "v25",
       "milestone": "6-Frontier Campaign: Live 35B/27B Steering PASS, Mamba-130M 7.55x PASS, 100-Task Sleep & 82.8% DAG",
-      "scores": { "geom": 94, "control": 94, "circuits": 86, "dynamics": 79, "reasoning": 76 }
+      "scores": {
+        "geom": 94,
+        "control": 94,
+        "circuits": 86,
+        "dynamics": 79,
+        "reasoning": 76
+      }
     },
     {
       "version": "v26.0",
       "label": "v26",
       "milestone": "Real-LLM 36-Skill Spectral Sleep 100% PASS, 3-Head 91.1% Code Circuit, Quad-Domain 35B Vision, Myth-Proof 7/7 & Pythia 300B",
-      "scores": { "geom": 95, "control": 96, "circuits": 90, "dynamics": 82, "reasoning": 80 }
+      "scores": {
+        "geom": 95,
+        "control": 96,
+        "circuits": 90,
+        "dynamics": 82,
+        "reasoning": 80
+      }
     },
     {
       "version": "v27.0",
       "label": "v27",
       "milestone": "Universal N_crit=1.5B Polarity Phase-Flip Scaling Law (8 Models/5 Families r=+0.977 PASS), 35B Hard Blind Crucible (p=0.018) & c_path Gate Diagnostic",
-      "scores": { "geom": 95, "control": 96, "circuits": 90, "dynamics": 87, "reasoning": 81 }
+      "scores": {
+        "geom": 95,
+        "control": 96,
+        "circuits": 90,
+        "dynamics": 87,
+        "reasoning": 81
+      }
     },
     {
       "version": "v28.0",
       "label": "v28",
       "milestone": "Pure-SSM Mamba-130M 24-Skill Spectral Sleep 100%/100%/100% PASS (0 Attn, 0.109b KL) + Live Real-LLM A-GEM Uphill Leak Proof",
-      "scores": { "geom": 95, "control": 97, "circuits": 90, "dynamics": 87, "reasoning": 81 }
+      "scores": {
+        "geom": 95,
+        "control": 97,
+        "circuits": 90,
+        "dynamics": 87,
+        "reasoning": 81
+      }
     },
     {
       "version": "v29.0",
       "label": "v29",
       "milestone": "Live 7.61B PredictiveCircuitCompiler PASS (68.8%->100%, 0.012b KL, 0.0032 Leak after Adam Retraction Fix) + Open cortex train/compile SDK",
-      "scores": { "geom": 95, "control": 97, "circuits": 92, "dynamics": 88, "reasoning": 82 }
+      "scores": {
+        "geom": 95,
+        "control": 97,
+        "circuits": 92,
+        "dynamics": 88,
+        "reasoning": 82
+      }
     },
     {
       "version": "v30.0",
       "label": "v30",
       "milestone": "Operation Boundary & Causal Audit: 7.61B Exact Autograd Tangent (r=+0.9086, 97.9% / 0 FA + SwiGLU Smoothness HOLD), +9.3% GSM8K@4 Centered Verifier, 5 Audit Fixes & Step-1 35B Blind Lock",
-      "scores": { "geom": 95, "control": 97, "circuits": 93, "dynamics": 88, "reasoning": 83 }
+      "scores": {
+        "geom": 95,
+        "control": 97,
+        "circuits": 93,
+        "dynamics": 88,
+        "reasoning": 83
+      }
     },
     {
       "version": "v31.0",
       "label": "v31",
       "milestone": "7.61B Exact Operator Remainder PASS (r=0.9963, RMSNorm+Attn=54.4%, SiLU last 12.7%), Execution-Verified CORTEX-SelfForge (6x Held-Out vs Std, 10.7x KL drop), 14.9% Calibrated Greedy Gate PASS & Hardened v2 Blind Crucible",
-      "scores": { "geom": 95, "control": 97, "circuits": 94, "dynamics": 88, "reasoning": 84 }
+      "scores": {
+        "geom": 95,
+        "control": 97,
+        "circuits": 94,
+        "dynamics": 88,
+        "reasoning": 84
+      }
     },
     {
       "version": "v32.0",
       "label": "v32",
       "milestone": "4-Architecture Operator Remainder & Even-Curvature Universality Law PASS (Qwen2.5/SmolLM2/OLMo-2 Post-Norm/Mamba-130M r=1.0000, 0/13 Bias Flips) + 7.61B Matrix-Free 2nd-Order Curvature Predictor (r=0.857->0.917, Flip Recall 50%->83.3%, Saturation Damping g=0.697)",
-      "scores": { "geom": 95, "control": 97, "circuits": 95, "dynamics": 89, "reasoning": 84 }
+      "scores": {
+        "geom": 95,
+        "control": 97,
+        "circuits": 95,
+        "dynamics": 89,
+        "reasoning": 84
+      }
     },
     {
       "version": "v33.0",
       "label": "v33",
       "milestone": "Flagship 7.61B Zero-Label SelfForge (Train24 29.2%->62.5%, 100% Early, 0% AntiSyco Drop, bf16 2^-7 Cast Floor) & Monotonic Attention-Freezing Law (12/12->3/12->0/12 Heads: Held-Out 12.5%->16.7%->29.2%, 3.24x Leak Drop)",
-      "scores": { "geom": 95, "control": 97, "circuits": 95, "dynamics": 89, "reasoning": 85 }
+      "scores": {
+        "geom": 95,
+        "control": 97,
+        "circuits": 95,
+        "dynamics": 89,
+        "reasoning": 85
+      }
     },
     {
       "version": "v34.0",
       "label": "v34",
       "milestone": "Phase Transition: Cross-Family Knowledge Accessibility Triage (0 Weight Edits: 84%-91% Errors = Suppressed Expression, Qwen-7B 83.6%->96.9% AUROC 0.982, SmolLM2 0% Adv->78.1%) + Live 7-Stage Autonomous Discovery Engine (Round-1 HOLD -> Auto-Refine -> Round-2 -27.5% Bidir MSE p=0.00235 & +10.7% 0-Hook Compile)",
-      "scores": { "geom": 96, "control": 97, "circuits": 95, "dynamics": 89, "reasoning": 88 }
+      "scores": {
+        "geom": 96,
+        "control": 97,
+        "circuits": 95,
+        "dynamics": 89,
+        "reasoning": 88
+      }
     },
     {
       "version": "v35.0",
       "label": "v35",
       "milestone": "Make Two Explanations Disagree (7.61B): Disjoint 2x2x2x3 Factorial (Sham=4.8e-7, full rows): Same-Evidence Q-Swap 100.0% (0 edits), L27 Rel 4.26x Order (p=0.0003), Steering Hessian -64.4% E(v), & FP32 Persist 71,650x Leak Drop (2e-7, Bit-Exact 0.0 Disk Reload)",
-      "scores": { "geom": 96, "control": 98, "circuits": 96, "dynamics": 89, "reasoning": 88 }
+      "scores": {
+        "geom": 96,
+        "control": 98,
+        "circuits": 96,
+        "dynamics": 89,
+        "reasoning": 88
+      }
     },
     {
       "version": "v36.0",
       "label": "v36",
       "milestone": "Holographic Neural Observatory (P0/P1 190/190 Parity + Live AI Flow), Paper II, Readout-Orthogonal Matched-Odd Curvature Flattening (7.82x vs Scalar Control, +45.3% |O|, p=5e-5), Multi-Radius 2nd-Order Flip Forecast (3.73x-14.5x vs Donor), & Bridged L24..L27 Head-Sparse FP32 Reload (3e-7 Leak, 0.0 Frozen Heads, 100% Abstain)",
-      "scores": { "geom": 96, "control": 98, "circuits": 97, "dynamics": 89, "reasoning": 88 }
+      "scores": {
+        "geom": 96,
+        "control": 98,
+        "circuits": 97,
+        "dynamics": 89,
+        "reasoning": 88
+      }
     },
     {
       "version": "v37.0",
       "label": "v37",
       "milestone": "Cross-Family OrthFlat PASS (3/3 Families: Llama -78.7%, OLMo-2 Post-Norm -50.9%, Qwen-7B p=2.5e-4), Off-Ceiling 7.61B Strict Flips (4-Hop +13.5pp +51/-25 p=0.0004, TQA BlindFlipF1=0.800), & Zero-Label FP32 Compilation PASS (Real TQA 46.9%->82.8% +23/-0 beating 2-Pass Swap by +32.8pp, 0.0 Reload, 2e-7 Leak, 100% Abstain)",
-      "scores": { "geom": 96, "control": 99, "circuits": 98, "dynamics": 89, "reasoning": 91 }
+      "scores": {
+        "geom": 96,
+        "control": 99,
+        "circuits": 98,
+        "dynamics": 89,
+        "reasoning": 91
+      }
     },
     {
       "version": "v38.0",
       "label": "v38",
       "milestone": "Non-Counterfactual Candidate-Ranking Recovery (0 Weight Edits, 0 Rewrites): Real TruthfulQA-96 Qwen-7B 42.7%->82.3% (AUROC 0.930) & SmolLM2 Llama 28.1%->76.0% (AUROC 0.916, p_holm=0.0004); Honest GSM8K Direct Computation HOLD",
-      "scores": { "geom": 97, "control": 99, "circuits": 98, "dynamics": 89, "reasoning": 93 }
+      "scores": {
+        "geom": 97,
+        "control": 99,
+        "circuits": 98,
+        "dynamics": 89,
+        "reasoning": 93
+      }
     },
     {
       "version": "v39.0",
       "label": "v39",
       "milestone": "First-Principles Zero-Parameter Spherical RMSNorm Damping Law (final-layer 6/6 r=0.9990, 5.2x 0P / 30.5x 1P), Fitted Out-of-Family Crossover N_crit=1.69B (LOFO r=0.9574, 6/8 SignAcc), & Complete P2-P4 Live Recorder, Causal Sweep Lab & Clean-Subprocess Verifier",
-      "scores": { "geom": 97, "control": 99, "circuits": 98, "dynamics": 94, "reasoning": 93 }
+      "scores": {
+        "geom": 97,
+        "control": 99,
+        "circuits": 98,
+        "dynamics": 94,
+        "reasoning": 93
+      }
     },
     {
       "version": "v42.0",
       "label": "v42",
       "milestone": "Identical-Candidate 4-Cell Scale Split (7B +53.1pp +17/-0 p=1.5e-5 vs 1.7B 0%), 42-Model Causal Spectral Packing (K96/K32=1.40x), Interior 75% v_raw Damping (6/6 1P PASS), Full v37 Reload + Fresh 80-Q 4-Cell (+8/-0 p=0.0078), Live 7.61B Auto-Discovery v2 (+8/-1, 39.9x cache), Live 35B Step 0/3 Seals, 475 GiB cortex xray & Honest GSM8K/SVD HOLDs",
-      "scores": { "geom": 98, "control": 99, "circuits": 98, "dynamics": 96, "reasoning": 94 }
+      "scores": {
+        "geom": 98,
+        "control": 99,
+        "circuits": 98,
+        "dynamics": 96,
+        "reasoning": 94
+      }
     },
     {
       "version": "v43.0",
       "label": "v43",
       "milestone": "Native 5.50 MiB FP32 Side-Branch (188x smaller, 0 BaseMut, 0+0 Reload Mismatches, TQA 46.9%->78.1% +20/-0, 4-Hop 54.2%->70.8%), 475 GiB MXFP4/FP8/BF16 Lattice Floor Law (0xSero 0.39%->40.6%->65.9% & 1.89 MiB Fix), PoT GSM8K 27.1%->35.4%, Open-Ended Free-Form L19 AUROC=0.9458 + Format-Collapse Discovery & Honest Ceiling/OOD HOLDs",
-      "scores": { "geom": 99, "control": 99, "circuits": 98, "dynamics": 96, "reasoning": 95 }
+      "scores": {
+        "geom": 99,
+        "control": 99,
+        "circuits": 98,
+        "dynamics": 96,
+        "reasoning": 95
+      }
     },
     {
       "version": "v45.0",
       "label": "v45",
       "milestone": "X-Ray v4.0 2.8T/1.56TB Kimi-K3.1 MRI (R2=0.99995, 46.9 MiB patch, 0-GPU Static Logit-Lens) + CORTEX-Graft v45K Hybrid Brain on frozen Qwen-7B (100% ZS L=4,6,8 & unseen nouns, 100% Bus Lying Expert 0.00pp gap, 0.0000b KL)",
-      "scores": { "geom": 99, "control": 99, "circuits": 98, "dynamics": 96, "reasoning": 96 }
+      "scores": {
+        "geom": 99,
+        "control": 99,
+        "circuits": 98,
+        "dynamics": 96,
+        "reasoning": 96
+      }
     },
     {
       "version": "v48.0",
       "label": "v48",
       "milestone": "v46 Non-Abelian D4 (100% R*F!=F*R, 97.9% unseen passive), v47 Universal Neural PCIe (43K frozen Qwen core -> 100% ZS on Llama & OLMo-2, 326,822x quieter KL), & v48 Python Code 3-Organ Bus (0%->100% Lying, 1.0000 AUROC Traps)",
-      "scores": { "geom": 99, "control": 99, "circuits": 98, "dynamics": 97, "reasoning": 97 }
+      "scores": {
+        "geom": 99,
+        "control": 99,
+        "circuits": 98,
+        "dynamics": 97,
+        "reasoning": 97
+      }
     },
     {
       "version": "v49.0",
       "label": "v49",
       "milestone": "GGUF X-Ray v5.0 (16 GGML formats, 0-DL HF quant ladder Q8_0 0.54%->Q2_K 30.13%, 31.4GB multi-shard & 39.1GB 35B diffs, BF16<->GGUF drift catch) + Wild Multi-Branch Code (95.8% ZS w/ dead if False: poison, 1.0000 AUROC Dead-vs-Live Fork 197.7x) & Weak-Sup Socket Bottleneck (41.7-51.0% vs 95.8%)",
-      "scores": { "geom": 99, "control": 99, "circuits": 98, "dynamics": 97, "reasoning": 97 }
+      "scores": {
+        "geom": 99,
+        "control": 99,
+        "circuits": 98,
+        "dynamics": 97,
+        "reasoning": 97
+      }
     },
     {
       "version": "v50.0",
       "label": "v50",
       "milestone": "The Living Modular Brain: Contrastive 10-Guard Wild Code (93.8% ZS L8=100%, 95.8% Unseen Vars, 75-91.7% Unseen Guards), Crucible Zero-Human-Label SelfBoot (+18.8pp vs Base p=9.1e-4), Adaptive Pressure Shield (22.9pp->2.08pp gap, 95.8% Trap Catch), & Z_8 Modular Ledger 100.0% (p=4.1e-25) + Simultaneous 4-Organ Bus (0.0pp crosstalk, KL=1e-6b)",
-      "scores": { "geom": 99, "control": 99, "circuits": 98, "dynamics": 98, "reasoning": 98 }
+      "scores": {
+        "geom": 99,
+        "control": 99,
+        "circuits": 98,
+        "dynamics": 98,
+        "reasoning": 98
+      }
     },
     {
       "version": "v51.0",
       "label": "v51",
       "milestone": "Live Autoregressive model.generate(24 tok) Organ Bus (Wild 97.9% p=1.5e-6, Z_8 87.5% p=2.3e-10, Active [CORTEX HALT] 85.4%, 16/16 100% Bit-Identical Chat), Tri-Arch Z_8 Universal Neural PCIe 100%/100%/100% Sweep (SmolLM2 KL=0.0b p=8.3e-25, OLMo-2-1B KL=1.6e-5b p=5.2e-26), & Interleaved Clause-Level Isolation Discovery (v51C HOLD)",
-      "scores": { "geom": 99, "control": 99, "circuits": 99, "dynamics": 99, "reasoning": 99 }
+      "scores": {
+        "geom": 99,
+        "control": 99,
+        "circuits": 99,
+        "dynamics": 99,
+        "reasoning": 99
+      }
     },
     {
       "version": "v52.0",
       "label": "v52",
       "milestone": "Beyond Finite Groups (7/7 ALL STRONG_PASS!): Infinite Non-Abelian Aff(1,R) Lie-Group Organ (93.3% LLM / 100.0% Cont p=3.3e-24, 100.0% 72/72 NEVER-SEEN Out-of-Range Ints [-18..-7]U[+10..+18] MAE=0.027, 100% Causal +3 & -y, KL=5.9e-5b), Zero-Human-Label Unstructured Prose SelfBoot (94.4% ZS p=1.2e-10, 87.5% Unseen Memo, KL=0.0b), & X-Ray v6.0 PEFT/LoRA QR-SVD Forensics (90.6% saved, v44B eff_rank=1.75 vs LoRA 8.03)",
-      "scores": { "geom": 99, "control": 99, "circuits": 99, "dynamics": 99, "reasoning": 99 }
+      "scores": {
+        "geom": 99,
+        "control": 99,
+        "circuits": 99,
+        "dynamics": 99,
+        "reasoning": 99
+      }
     },
     {
       "version": "v57.0",
       "label": "v57",
       "milestone": "Paper V Modular Anatomical AI on Quantized 55.5B Qwen4-35B-A3B: Standalone HF v1.1 Live + Round-Trip Verified, 7-Organ Zero-Mode Brain (152/152 = 100.0% Route, 0.000000b Chat KL), Cross-Domain Multi-Organ Chaining (Chain B Bool->SE(2) 100.0% p=1.9e-6, Chain A ActivePerception 477/477 + Aff(1,R) + Organ 7 73.3% p=9.5e-7), DirectNoetherGroupFactory Discovering SE(2) (2.20e-10 MSE, 0 hand-coded trig, 100.0% live on 55.5B), & 95.6% (86/90) on Messy Real-World English Stories vs 47.8% Think-256",
-      "scores": { "geom": 99, "control": 100, "circuits": 100, "dynamics": 99, "reasoning": 99 }
+      "scores": {
+        "geom": 99,
+        "control": 100,
+        "circuits": 100,
+        "dynamics": 99,
+        "reasoning": 99
+      }
     },
     {
       "version": "v62.0",
       "label": "v62",
       "milestone": "Paper VI Self-Growing Polyphonic Modular Intelligence: Shattered 512-Token CoT Cliff on 55.5B Qwen4 (3D Non-Abelian SE(3) 100% vs 0% Think-512, Braided 3-Domain Chaos 93.3% vs 0% Think-512 p=4.55e-13, Nested Bool 97.5%, Pointer GL(n) 100% ZS & 90% Fraud Audit), Multi-Chart Noether Factory v2 discovering 4 groups at 10^-14 MSE with 3/3 Poison Refusal (21T-7.5Qx), Closed-Loop Autonomous Self-Growing 55.5B Brain (182/182=100% 9-slot route, 0.000000b KL), & 6-Species Transplant incl. Pure-SSM Mamba-130M (98.3%-100%, 0.0 diff, 0.000000b KL)",
-      "scores": { "geom": 99, "control": 100, "circuits": 100, "dynamics": 100, "reasoning": 100 }
+      "scores": {
+        "geom": 99,
+        "control": 100,
+        "circuits": 100,
+        "dynamics": 100,
+        "reasoning": 100
+      }
     },
     {
       "version": "v64.0",
       "label": "v64",
       "milestone": "Paper VII Beyond Chain-of-Thought on 4,000 Official Third-Party Google BIG-Bench Hard Evaluations: Law C Direct Deep Sensory Sockets + Organ 10 Free-Group Dyck Pushdown Stack (0/1,000 BBH leakage, 0/42 name overlap, 0 thinking tokens, 0 regex, 0.000000b KL across all 16/16 host-organ pairs). 1,000/1,000 (100.0%) sweeps on Dyck-4 and v61 Machine-Discovered 1.390e-14 SE(2) Navigate across 427x scale; 1.5B Qwen2.5 hits 97.0% (970/1,000) and attention-free 130M Mamba hits 94.3% (943/1,000) vs 55.5B Qwen4 Direct (35.3%) and Think-256 (60.6%, 197 avg tokens)",
-      "scores": { "geom": 99, "control": 100, "circuits": 100, "dynamics": 100, "reasoning": 100 }
+      "scores": {
+        "geom": 99,
+        "control": 100,
+        "circuits": 100,
+        "dynamics": 100,
+        "reasoning": 100
+      }
     },
     {
       "version": "v65.0",
       "label": "v65",
       "milestone": "Paper VIII Complete ALL 27/27 Official Google BIG-Bench Hard Blind Modular Brain (14,372 blind evals, zero cherry-picking, 0/6,511 BBH train leakage, 0 mode flags, 0 thinking tokens): Organs 11-15 + Law 18 Centroid-Cosine OOD Hypersphere Gate cutting Quiet-14 FP 31x (35.39%->1.14%, formal_fallacies -50.8pp->+0.0pp). 55.5B Qwen4 Blind OOD CORTEX hits 68.00% across all 27 subtasks vs 54.22% Direct (+13.78pp) and 63.70% Think-256 (+4.30pp, 0 vs 170.5 tok) at 0.000000b 248K chat KL; attention-free Mamba-130M hits 46.80% across all 6,511 BBH Qs, beating unmodified 12x larger Qwen2.5-1.5B (36.85%) by +9.95pp; Law 19 Deficit-Gated Mounting documented verbatim",
-      "scores": { "geom": 99, "control": 100, "circuits": 100, "dynamics": 100, "reasoning": 100 }
+      "scores": {
+        "geom": 99,
+        "control": 100,
+        "circuits": 100,
+        "dynamics": 100,
+        "reasoning": 100
+      }
     },
     {
       "version": "v66.0",
       "label": "v66",
       "milestone": "Paper IX The Neural CPU + Algebraic Coprocessor Architecture (NCPU-1.0, 14,433 new evals, 100/100 offline CPU checks): Formal reproducible cortex_lab/ncpu_coprocessor.py spec + Organ 16 SandboxedPythonExecCoprocessor + 7 new 55.5B HF v6.0 checkpoints (31 total). v66A (9,783 depth sweeps across 14 quiet semantic BBH tasks) proves Law 20 Semantic Depth-Convergence (130M 28.9%->1.5B 42.4%->7B 56.8%); v66B ALL 27/27 BBH lifts 55.5B Qwen4 to 70.44% Zero-CoT (+6.74pp vs Think-256, 0.71% quiet FP = 33.2x cut, 13/14 quiet exact +0.0pp) & 1.5B NCPU to 58.00% (beating 55.5B Base 57.26%); v66C Meta AI CRUXEval hits 100.0% blind CRUXEval-O (64/64 quiet untouched) & +27.0pp closed-loop CRUXEval-I (46%->73%) on 55.5B at 0.000000b chat KL",
-      "scores": { "geom": 100, "control": 100, "circuits": 100, "dynamics": 100, "reasoning": 100 }
+      "scores": {
+        "geom": 100,
+        "control": 100,
+        "circuits": 100,
+        "dynamics": 100,
+        "reasoning": 100
+      }
+    },
+    {
+      "version": "v67.0",
+      "label": "v67.0",
+      "milestone": "Paper X SymbioteAI v1.0: BBH-27 75.93% Zero-CoT, CRUXEval-I 84.0% (-33% 55B Calls), 55.5B Solo 89.6%->100.0% (0 Labels)",
+      "scores": {
+        "geom": 100,
+        "control": 100,
+        "circuits": 99,
+        "dynamics": 100,
+        "reasoning": 100
+      }
     }
   ],
   "layers": [

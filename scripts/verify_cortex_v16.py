@@ -2462,6 +2462,55 @@ def main() -> int:
         f"v66A-v66C Paper IX NCPU-1.0 Architecture 3/3 SHA-256 verified (55.5B_BBH27={b55.get('summary',{}).get('all_27_ncpu10',0)*100:.2f}%, QuietFP={b55.get('ncpu10_quiet_fp_rate',1)*100:.2f}%, 1.5B_NCPU={b15.get('summary',{}).get('all_27_ncpu10',0)*100:.2f}%>55B_Base, CRUX_O={c55.get('cruxeval_o',{}).get('blind_ncpu_organ16_acc',0)*100:.0f}%, CRUX_I={c55.get('cruxeval_i',{}).get('base_1shot_acc',0)*100:.0f}%->{c55.get('cruxeval_i',{}).get('ncpu_organ16_closed_loop_k4_acc',0)*100:.0f}%, MRI_Sweeps={d66a.get('total_full_depth_sweeps')}, SHA={str(d66c.get('receipt_sha256',''))[:12]})",
     )
 
+    # 101. CORTEX v67.0.0 (Paper X): SymbioteAI v1.0 Multi-Species Symbiotic Artificial Cognition (All 4 Proofs STRONG_PASS)
+    v67_files = [
+        "symbiote_v1_phase1_inference.json",
+        "symbiote_v1_phase2_cotrain.json",
+    ]
+    v67_docs: dict[str, Any] = {}
+    ok67_sha = (DATA_DIR / "symbiote_v1_preregistered.json").exists()
+    for fname in v67_files:
+        fp = DATA_DIR / fname
+        if not fp.exists():
+            ok67_sha = False
+            break
+        d_i = json.loads(fp.read_text(encoding="utf-8"))
+        body_i = {k: v for k, v in d_i.items() if k != "receipt_sha256"}
+        h_ind = hashlib.sha256(json.dumps(body_i, indent=2).encode("utf-8")).hexdigest()
+        if d_i.get("receipt_sha256") != h_ind:
+            ok67_sha = False
+        v67_docs[fname] = d_i
+    sp1 = v67_docs.get("symbiote_v1_phase1_inference.json", {})
+    sp2 = v67_docs.get("symbiote_v1_phase2_cotrain.json", {})
+    p3_agg = sp1.get("proof_3_cross_species_immune_system", {}).get("aggregate_covered13_combined", {})
+    p4a_cmp = sp1.get("proof_4a_super_additive_all_bbh27", {}).get("comparison_all_27_macro", {})
+    p4b = sp1.get("proof_4b_super_additive_cruxeval_i", {})
+    p1_15 = sp2.get("proof_1_forward_mutualism", {}).get("qwen25_15b_solo", {})
+    p1_mb = sp2.get("proof_1_forward_mutualism", {}).get("mamba_130m_solo", {})
+    p2_soft = sp2.get("proof_2_reverse_mutualism_ocyroe_soft_kl", {}).get("post_symbiosis_55b_ocyroe_soft_kl", {})
+    check(
+        ok67_sha
+        and sp1.get("verdict") == "STRONG_PASS"
+        and sp2.get("verdict") == "STRONG_PASS"
+        and sp1.get("base_weight_mutation_all_3_species") == 0.0
+        and sp2.get("base_weight_mutation_all_3_species") == 0.0
+        and p3_agg.get("disagreement_error_auroc", 0.0) >= 0.85
+        and p4a_cmp.get("symbiote_v1_full_coupled", 0.0) >= 0.75
+        and p4a_cmp.get("symbiote_v1_full_coupled", 0.0) > p4a_cmp.get("solo_qwen4_55b_ncpu10", 1.0)
+        and p4b.get("symbiote_v1_combined_acc", 0.0) >= 0.80
+        and p4b.get("heavy_55b_calls_reduction_pct", 0.0) >= 25.0
+        and p1_15.get("gain_wild_60_pp", 0.0) >= 15.0
+        and p1_mb.get("gain_wild_60_pp", 0.0) >= 15.0
+        and p2_soft.get("bbh_web_of_lies_250_acc", 0.0) == 1.0
+        and p2_soft.get("gain_wild_60_pp", 0.0) >= 30.0
+        and p2_soft.get("max_248k_chat_kl_bits", 1.0) <= 1e-6
+        and (REPO_ROOT / "cortex_lab/symbiote_bus.py").exists()
+        and (REPO_ROOT / "cortex_lab/symbiote_cotrain.py").exists()
+        and (REPO_ROOT / "docs/symbiotic-artificial-cognition.html").exists()
+        and (REPO_ROOT / "docs/assets/v67_symbiote_ai_v1_architecture.svg").exists(),
+        f"v67.0 Paper X SymbioteAI v1.0 2/2 SHA-256 STRONG_PASS verified (BBH27={p4a_cmp.get('symbiote_v1_full_coupled',0)*100:.2f}%, CRUX_I={p4b.get('symbiote_v1_combined_acc',0)*100:.1f}% [-{p4b.get('heavy_55b_calls_reduction_pct',0):.1f}% 55B calls], ImmuneAUROC={p3_agg.get('disagreement_error_auroc',0):.4f}, P1=+{p1_15.get('gain_wild_60_pp',0):.1f}/+{p1_mb.get('gain_wild_60_pp',0):.1f}pp, P2_55B_Solo=BBH250:{p2_soft.get('bbh_web_of_lies_250_acc',0)*100:.0f}%/Wild:+{p2_soft.get('gain_wild_60_pp',0):.1f}pp, KL=0.0b, SHAs={str(sp1.get('receipt_sha256',''))[:8]}/{str(sp2.get('receipt_sha256',''))[:8]})",
+    )
+
     print("\n" + (f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 

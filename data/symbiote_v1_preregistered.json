@@ -1,0 +1,42 @@
+{
+  "schema": "symbiote.v1.preregistered.v1",
+  "created_utc": "2026-12-18T16:40:00Z",
+  "author": "James Jackson (@unifiedenergy11)",
+  "target_repo": "unifiedenergy11/SymbioteAI",
+  "target_tag": "v1.0",
+  "zero_benchmark_leakage_rule": "0 / 6,511 official Google BBH examples and 0 / 800 official Meta AI CRUXEval examples may be used in organ training, Law 18 centroid calibration, Law 19C BIOS probing, or symbiotic co-training.",
+  "zero_base_weight_mutation_rule": "0 base model parameters modified on Qwen4-55.5B, Qwen2.5-1.5B, or Mamba-130M; general-chat KL must remain 0.000000 bits.",
+  "proofs": {
+    "proof_1_forward_mutualism": {
+      "hypothesis": "Qwen4-55.5B rewrites frozen organ traces into unseen wild natural-language stories; SymbioticCoTrainingReferee rejects algebraic constraint violations (0 collapse). Training ONLY 1.5B and Mamba-130M sensory sockets strictly lifts BOTH solo species on strictly held-out unseen messy stories.",
+      "pass_threshold_15b_gain_pp": 5.0,
+      "pass_threshold_mamba_gain_pp": 5.0,
+      "max_chat_kl_bits": 0.0
+    },
+    "proof_2_reverse_mutualism": {
+      "hypothesis": "Qwen2.5-1.5B native deep-tap + Mamba-130M consensus filtering + Ocyroe-inspired temperature-scaled soft-KL distillation (SoftDistributionDistiller, 0 human labels) strictly lifts Qwen4-55.5B SOLO on held-out official BBH algebraic tasks without modifying base weights.",
+      "pass_threshold_55b_solo_gain_pp": 4.0,
+      "max_248k_chat_kl_bits": 0.0
+    },
+    "proof_3_cross_species_immune_system": {
+      "hypothesis": "Qwen2.5-1.5B (Attention) vs Mamba-130M (Zero-Attention SSM) decoding into identical frozen algebraic cores (CoreDiff = 0.0) provides strong zero-label perceptual error detection on official Google BBH.",
+      "pass_threshold_auroc": 0.75,
+      "pass_threshold_agree_vs_disagree_gap_pp": 25.0,
+      "pass_threshold_agree_subset_acc": 0.93
+    },
+    "proof_4a_super_additive_bbh27": {
+      "hypothesis": "Coupled SymbioteAI v1.0 (55.5B Semantic Host + Law 18 MPU + Automated OOD Law 19C BIOS + 1.5B Native Deep-Tap Bus + Mamba-130M Auditor) strictly beats every solo species on ALL 27/27 official Google BBH (N=1,350, 0 CoT tokens) and automatically unmounts brittle Slot 9 via OOD synthetic BIOS without BBH leakage.",
+      "pass_threshold_macro_acc": 0.74,
+      "must_beat_solo_55b_ncpu10": 0.7044,
+      "must_beat_solo_55b_think256": 0.6370,
+      "max_quiet_fp_rate": 0.015,
+      "max_248k_chat_kl_bits": 0.0
+    },
+    "proof_4b_super_additive_cruxeval_i": {
+      "hypothesis": "Ocyroe-inspired parallel candidate-tree drafting (1.5B drafts K=8 branches -> ParallelTreeOrgan16Verifier verifies in <200ms -> escalate only misses to 55.5B with Organ 16 discrepancy trace) solves >=15% with 0 calls to 55.5B AND strictly beats solo 55.5B + Organ 16 (73.0%).",
+      "pass_threshold_15b_tree_zero_55b_acc": 0.15,
+      "pass_threshold_symbiote_acc": 0.76,
+      "must_beat_solo_55b_organ16": 0.73
+    }
+  }
+}

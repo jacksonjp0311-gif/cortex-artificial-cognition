@@ -1,0 +1,127 @@
+{
+  "schema": "symbiote.v1.phase2_cotrain.v1",
+  "elapsed_seconds": 1354.27,
+  "zero_human_labels": true,
+  "zero_bbh_training_leakage": true,
+  "base_weight_mutation_all_3_species": 0.0,
+  "proof_1_forward_mutualism": {
+    "anti_collapse_referee": {
+      "total_generated": 180,
+      "accepted": 126,
+      "rejected_anti_collapse": 54,
+      "acceptance_rate": 0.7,
+      "rejection_breakdown": {
+        "polarity_flip_truth_line_0": 5,
+        "weak_truth_signal_line_3": 2,
+        "polarity_flip_truth_line_1": 4,
+        "polarity_flip_lie_line_3": 4,
+        "polarity_flip_lie_line_5": 1,
+        "polarity_flip_truth_line_2": 4,
+        "polarity_flip_lie_line_1": 9,
+        "weak_truth_signal_line_2": 2,
+        "line_count_mismatch": 2,
+        "weak_truth_signal_line_1": 3,
+        "weak_truth_signal_line_0": 2,
+        "polarity_flip_lie_line_2": 5,
+        "missing_entity_Devon_line_0": 1,
+        "polarity_flip_lie_line_4": 1,
+        "missing_entity_Darius_line_0": 1,
+        "polarity_flip_truth_line_3": 2,
+        "internal_period_line_1": 2,
+        "polarity_flip_truth_line_5": 3,
+        "internal_period_line_2": 1
+      },
+      "elapsed_sec": 519.1
+    },
+    "qwen25_15b_solo": {
+      "species": "qwen25_15b",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "base_weight_mutation": 0.0,
+      "aligned_wild_train_used": 124,
+      "pre_symbiosis": {
+        "heldout_wild_60_acc": 0.5833,
+        "bbh_web_of_lies_250_acc": 1.0,
+        "bbh_web_of_lies_50_acc": 1.0,
+        "chat_kl_bits": 0.0
+      },
+      "post_symbiosis": {
+        "heldout_wild_60_acc": 0.8167,
+        "bbh_web_of_lies_250_acc": 1.0,
+        "bbh_web_of_lies_50_acc": 1.0,
+        "chat_kl_bits": 0.0
+      },
+      "gain_wild_60_pp": 23.33,
+      "gain_bbh_250_pp": 0.0,
+      "elapsed_sec": 126.24
+    },
+    "mamba_130m_solo": {
+      "species": "mamba_130m",
+      "model_id": "state-spaces/mamba-130m-hf",
+      "base_weight_mutation": 0.0,
+      "aligned_wild_train_used": 124,
+      "pre_symbiosis": {
+        "heldout_wild_60_acc": 0.5333,
+        "bbh_web_of_lies_250_acc": 0.972,
+        "bbh_web_of_lies_50_acc": 0.98,
+        "chat_kl_bits": 0.0
+      },
+      "post_symbiosis": {
+        "heldout_wild_60_acc": 0.7833,
+        "bbh_web_of_lies_250_acc": 0.964,
+        "bbh_web_of_lies_50_acc": 0.96,
+        "chat_kl_bits": 0.0
+      },
+      "gain_wild_60_pp": 25.0,
+      "gain_bbh_250_pp": -0.8,
+      "elapsed_sec": 131.24
+    }
+  },
+  "proof_2_reverse_mutualism_ocyroe_soft_kl": {
+    "base_weight_mutation": 0.0,
+    "zero_human_labels": true,
+    "zero_bbh_leakage": true,
+    "consensus_filter": {
+      "total_unlabeled": 320,
+      "consensus_accepted": 247,
+      "disagreement_rejected": 73,
+      "consensus_rate": 0.7719,
+      "aligned_1to1_clauses": 247,
+      "offline_audit_consensus_precision": 0.9879
+    },
+    "pre_symbiosis_55b_solo": {
+      "bbh_web_of_lies_250_acc": 0.896,
+      "bbh_web_of_lies_50_acc": 0.84,
+      "heldout_wild_60_acc": 0.45,
+      "max_248k_chat_kl_bits": 0.0
+    },
+    "post_symbiosis_55b_hard_label_control": {
+      "soft_weight": 0.0,
+      "bbh_web_of_lies_250_acc": 1.0,
+      "bbh_web_of_lies_50_acc": 1.0,
+      "heldout_wild_60_acc": 0.85,
+      "gain_bbh_250_pp": 10.4,
+      "gain_bbh_50_pp": 16.0,
+      "gain_wild_60_pp": 40.0,
+      "max_248k_chat_kl_bits": 0.0
+    },
+    "post_symbiosis_55b_ocyroe_soft_kl": {
+      "soft_weight": 0.7,
+      "bbh_web_of_lies_250_acc": 1.0,
+      "bbh_web_of_lies_50_acc": 1.0,
+      "heldout_wild_60_acc": 0.8667,
+      "gain_bbh_250_pp": 10.4,
+      "gain_bbh_50_pp": 16.0,
+      "gain_wild_60_pp": 41.67,
+      "max_248k_chat_kl_bits": 0.0
+    },
+    "ocyroe_soft_vs_hard_bbh250_delta_pp": 0.0,
+    "ocyroe_soft_vs_hard_wild60_delta_pp": 1.67,
+    "elapsed_sec": 573.72
+  },
+  "preregistered_checks": {
+    "proof_1_pass": true,
+    "proof_2_pass": true
+  },
+  "verdict": "STRONG_PASS",
+  "receipt_sha256": "b1fe9a16cfdf6790eb74226c334e2cb29bd53d88a70320419109ccea9a3eb082"
+}

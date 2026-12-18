@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780">
+  <rect width="1280" height="780" fill="#070b14"/>
+  <rect x="20" y="14" width="1240" height="76" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="20" y="14" width="8" height="76" rx="4" fill="#10b981"/>
+  <text x="44" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20.5" font-weight="900" fill="#f8fafc">SYMBIOTE-AI v1.0 (CORTEX PAPER X): MULTI-SPECIES SYMBIOTIC ARTIFICIAL COGNITION</text>
+  <text x="44" y="70" font-family="JetBrains Mono, Consolas, monospace" font-size="11.6" font-weight="600" fill="#38bdf8">All-27 BBH: 75.93% (0 CoT!) | CRUXEval-I: 84.0% (-33% 55B Calls) | 55.5B Solo Upgrade: 89.6% -&gt; 100.0% (0 Labels) | KL: 0.000000b</text>
+  <rect x="20" y="104" width="612" height="312" rx="12" fill="#0d1424" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="38" y="130" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.6" font-weight="800" fill="#f8fafc">A. Proof 4A: Super-Additive ALL 27/27 Official Google BBH (N=1,350)</text>
+  <text x="38" y="147" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#94a3b8">Coupled Triad (55.5B + 1.5B + 130M) | 0 CoT Tokens | Law 19C Auto-Bypassed Slot 9</text>
+  <text x="218" y="182" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">Mamba-130M NCPU Solo</text>
+  <rect x="226" y="168" width="310" height="20" rx="4" fill="#131c31"/>
+  <rect x="226" y="168" width="144.2" height="20" rx="4" fill="#475569"/>
+  <text x="546" y="182" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#cbd5e1">46.52%</text>
+  <text x="218" y="213" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">Qwen4-55.5B Base Direct</text>
+  <rect x="226" y="199" width="310" height="20" rx="4" fill="#131c31"/>
+  <rect x="226" y="199" width="177.5" height="20" rx="4" fill="#64748b"/>
+  <text x="546" y="213" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#cbd5e1">57.26%</text>
+  <text x="218" y="244" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">Qwen2.5-1.5B NCPU Solo</text>
+  <rect x="226" y="230" width="310" height="20" rx="4" fill="#131c31"/>
+  <rect x="226" y="230" width="179.8" height="20" rx="4" fill="#6366f1"/>
+  <text x="546" y="244" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#cbd5e1">58.00%</text>
+  <text x="218" y="275" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">55.5B Think-256 (170 tok)</text>
+  <rect x="226" y="261" width="310" height="20" rx="4" fill="#131c31"/>
+  <rect x="226" y="261" width="197.5" height="20" rx="4" fill="#f59e0b"/>
+  <text x="546" y="275" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#cbd5e1">63.70%</text>
+  <text x="218" y="306" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">55.5B NCPU-1.0 Solo</text>
+  <rect x="226" y="292" width="310" height="20" rx="4" fill="#131c31"/>
+  <rect x="226" y="292" width="218.4" height="20" rx="4" fill="#38bdf8"/>
+  <text x="546" y="306" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#cbd5e1">70.44%</text>
+  <text x="218" y="337" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="800" fill="#6ee7b7">SymbioteAI v1.0 (Triad)</text>
+  <rect x="226" y="323" width="310" height="20" rx="4" fill="#131c31"/>
+  <rect x="226" y="323" width="235.4" height="20" rx="4" fill="#10b981"/>
+  <rect x="226" y="323" width="235.4" height="20" rx="4" fill="none" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="546" y="337" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#6ee7b7">75.93%</text>
+  <rect x="38" y="360" width="576" height="42" rx="8" fill="#0b2320" stroke="#10b981" stroke-width="1.2"/>
+  <text x="50" y="378" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#6ee7b7">+18.67pp vs 55B Direct | +12.23pp vs Think-256 | +5.49pp vs 55B Solo</text>
+  <text x="50" y="394" font-family="JetBrains Mono, Consolas, monospace" font-size="9.3" fill="#a7f3d0">Quiet-14: 66.00% (FP=0.71%) | Covered-13: 86.62% | Chat32: 32/32 (0.000000b KL)</text>
+  <rect x="648" y="104" width="612" height="312" rx="12" fill="#0d1424" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="666" y="130" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.6" font-weight="800" fill="#f8fafc">B. Proof 4B: Official Meta AI CRUXEval-I Open Python (N=100)</text>
+  <text x="666" y="147" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#94a3b8">Ocyroe-Inspired 1.5B K=8 Parallel Tree -&gt; Organ 16 VM -&gt; 55.5B Escalation</text>
+  <text x="846" y="182" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">Bare Organ 16 Sandbox</text>
+  <rect x="854" y="168" width="310" height="20" rx="4" fill="#131c31"/>
+  <rect x="854" y="168" width="4.0" height="20" rx="4" fill="#334155"/>
+  <text x="1174" y="182" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#cbd5e1">0.0%</text>
+  <text x="846" y="213" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">1.5B Solo + Org16 (K&lt;=4)</text>
+  <rect x="854" y="199" width="310" height="20" rx="4" fill="#131c31"/>
+  <rect x="854" y="199" width="52.7" height="20" rx="4" fill="#64748b"/>
+  <text x="1174" y="213" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#cbd5e1">17.0%</text>
+  <text x="846" y="244" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">1.5B K=8 Tree (0 55B!)</text>
+  <rect x="854" y="230" width="310" height="20" rx="4" fill="#131c31"/>
+  <rect x="854" y="230" width="86.8" height="20" rx="4" fill="#8b5cf6"/>
+  <text x="1174" y="244" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#cbd5e1">28.0%</text>
+  <text x="846" y="275" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">55.5B Base 1-Shot Solo</text>
+  <rect x="854" y="261" width="310" height="20" rx="4" fill="#131c31"/>
+  <rect x="854" y="261" width="142.6" height="20" rx="4" fill="#f59e0b"/>
+  <text x="1174" y="275" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#cbd5e1">46.0%</text>
+  <text x="846" y="306" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#cbd5e1">55.5B Solo + Org16 (2.27c)</text>
+  <rect x="854" y="292" width="310" height="20" rx="4" fill="#131c31"/>
+  <rect x="854" y="292" width="226.3" height="20" rx="4" fill="#38bdf8"/>
+  <text x="1174" y="306" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#cbd5e1">73.0%</text>
+  <text x="846" y="337" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="800" fill="#6ee7b7">SymbioteAI v1.0 (1.52c)</text>
+  <rect x="854" y="323" width="310" height="20" rx="4" fill="#131c31"/>
+  <rect x="854" y="323" width="260.4" height="20" rx="4" fill="#10b981"/>
+  <rect x="854" y="323" width="260.4" height="20" rx="4" fill="none" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="1174" y="337" font-family="JetBrains Mono, Consolas, monospace" font-size="11.4" font-weight="800" fill="#6ee7b7">84.0%</text>
+  <rect x="666" y="360" width="576" height="42" rx="8" fill="#0c1f38" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="678" y="378" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#7dd3fc">+11.0pp Over 55.5B Solo | -33.0% Heavy 55.5B Calls (2.27 -&gt; 1.52)</text>
+  <text x="678" y="394" font-family="JetBrains Mono, Consolas, monospace" font-size="9.3" fill="#bae6fd">28/100 Solved by 1.5B Tree Instantly (0 55B Calls) + 56/72 Rescued via Organ 16 Traces</text>
+  <rect x="20" y="430" width="612" height="304" rx="12" fill="#0d1424" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="38" y="456" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.6" font-weight="800" fill="#f8fafc">C. Proofs 1 &amp; 2: Bi-Directional Co-Training (A -&gt; B,C -&gt; A, 0 Labels)</text>
+  <text x="38" y="473" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#94a3b8">Pre-Symbiosis Solo (Gray) vs Post-Symbiosis Solo (Color) | Ocyroe Soft-KL (T=2.0)</text>
+  <text x="206" y="513" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#e2e8f0">P1: 1.5B Solo (Wild-60)</text>
+  <rect x="214" y="494" width="240" height="13" rx="3" fill="#131c31"/>
+  <rect x="214" y="494" width="140.0" height="13" rx="3" fill="#475569"/>
+  <rect x="214" y="510" width="240" height="15" rx="3" fill="#131c31"/>
+  <rect x="214" y="510" width="196.0" height="15" rx="3" fill="#38bdf8"/>
+  <text x="464" y="505" font-family="JetBrains Mono, Consolas, monospace" font-size="9.6" fill="#94a3b8"> 58.3% -&gt;  81.7%</text>
+  <text x="464" y="521" font-family="JetBrains Mono, Consolas, monospace" font-size="11.0" font-weight="800" fill="#38bdf8">+23.3pp</text>
+  <text x="206" y="558" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#e2e8f0">P1: Mamba-130M (Wild-60)</text>
+  <rect x="214" y="539" width="240" height="13" rx="3" fill="#131c31"/>
+  <rect x="214" y="539" width="128.0" height="13" rx="3" fill="#475569"/>
+  <rect x="214" y="555" width="240" height="15" rx="3" fill="#131c31"/>
+  <rect x="214" y="555" width="188.0" height="15" rx="3" fill="#a78bfa"/>
+  <text x="464" y="550" font-family="JetBrains Mono, Consolas, monospace" font-size="9.6" fill="#94a3b8"> 53.3% -&gt;  78.3%</text>
+  <text x="464" y="566" font-family="JetBrains Mono, Consolas, monospace" font-size="11.0" font-weight="800" fill="#a78bfa">+25.0pp</text>
+  <text x="206" y="603" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#e2e8f0">P2: 55.5B Solo (Wild-60)</text>
+  <rect x="214" y="584" width="240" height="13" rx="3" fill="#131c31"/>
+  <rect x="214" y="584" width="108.0" height="13" rx="3" fill="#475569"/>
+  <rect x="214" y="600" width="240" height="15" rx="3" fill="#131c31"/>
+  <rect x="214" y="600" width="208.0" height="15" rx="3" fill="#f59e0b"/>
+  <text x="464" y="595" font-family="JetBrains Mono, Consolas, monospace" font-size="9.6" fill="#94a3b8"> 45.0% -&gt;  86.7%</text>
+  <text x="464" y="611" font-family="JetBrains Mono, Consolas, monospace" font-size="11.0" font-weight="800" fill="#f59e0b">+41.7pp</text>
+  <text x="206" y="648" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#e2e8f0">P2: 55.5B Solo (BBH-250)</text>
+  <rect x="214" y="629" width="240" height="13" rx="3" fill="#131c31"/>
+  <rect x="214" y="629" width="215.0" height="13" rx="3" fill="#475569"/>
+  <rect x="214" y="645" width="240" height="15" rx="3" fill="#131c31"/>
+  <rect x="214" y="645" width="240.0" height="15" rx="3" fill="#10b981"/>
+  <text x="464" y="640" font-family="JetBrains Mono, Consolas, monospace" font-size="9.6" fill="#94a3b8"> 89.6% -&gt; 100.0%</text>
+  <text x="464" y="656" font-family="JetBrains Mono, Consolas, monospace" font-size="11.0" font-weight="800" fill="#10b981">+10.4pp</text>
+  <rect x="38" y="678" width="576" height="42" rx="8" fill="#1b1829" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="50" y="696" font-family="JetBrains Mono, Consolas, monospace" font-size="9.6" font-weight="700" fill="#fcd34d">55.5B Solo Beat BOTH Teachers (86.7% &gt; 81.7% &gt; 78.3%) &amp; Swept BBH-250 (250/250)!</text>
+  <text x="50" y="712" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#fde68a">Referee Cut 54/180 Drift | Consensus Precision: 98.79% (0 Labels) | Soft-KL +1.7pp vs Hard</text>
+  <rect x="648" y="430" width="612" height="304" rx="12" fill="#0d1424" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="666" y="456" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.6" font-weight="800" fill="#f8fafc">D. Proof 3: Cross-Species Immune System (Qwen 1.5B &lt;-&gt; Mamba 130M)</text>
+  <text x="666" y="473" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#94a3b8">Attention vs Zero-Attention SSM Inside Identical Frozen Cores (CoreDiff=0.0, N=650)</text>
+  <rect x="666" y="488" width="276" height="106" rx="10" fill="#0b2320" stroke="#10b981" stroke-width="1.5"/>
+  <text x="804" y="510" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#6ee7b7">TRANSFORMER == SSM AGREE</text>
+  <text x="804" y="550" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34.0" font-weight="900" fill="#f8fafc">94.42%</text>
+  <text x="804" y="576" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.0" fill="#a7f3d0">484 / 650 Official BBH Questions</text>
+  <rect x="960" y="488" width="282" height="106" rx="10" fill="#2a121b" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="1101" y="510" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#fda4af">TRANSFORMER != SSM ALARM</text>
+  <text x="1101" y="550" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34.0" font-weight="900" fill="#f8fafc">48.19%</text>
+  <text x="1101" y="576" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.0" fill="#fecdd3">166 / 650 Flagged (76.1% Errors Caught)</text>
+  <rect x="666" y="608" width="576" height="112" rx="10" fill="#131c31" stroke="#334155" stroke-width="1.2"/>
+  <text x="682" y="632" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="800" fill="#38bdf8">Zero-Label Error AUROC: 0.8722  (Binary Alarm: 0.8060)</text>
+  <text x="682" y="654" font-family="JetBrains Mono, Consolas, monospace" font-size="10.4" font-weight="700" fill="#6ee7b7">Agreed vs Disagreed Separation: +46.23 pp (Zero Ground-Truth Labels!)</text>
+  <text x="682" y="676" font-family="JetBrains Mono, Consolas, monospace" font-size="10.0" fill="#e2e8f0">Runtime 3-Species Immune Vote: 62 Disagreements Escalated -&gt; 16 Hard Errors Rescued</text>
+  <text x="682" y="698" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#fcd34d">object_counting Super-Additivity: 1.5B 58% | Mamba 60% | 55B Org 70% -&gt; Triad 76.0%!</text>
+  <rect x="20" y="744" width="1240" height="24" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="640" y="760" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.6" fill="#94a3b8">Sealed SHA-256 Receipts: Phase 1 (01dfef424f35) | Phase 2 (b1fe9a16cfdf) | 0 Weight Edits | 0 BBH/CRUXEval Leakage | unifiedenergy11/SymbioteAI v1.0 | CORTEX v67.0.0</text>
+</svg>
