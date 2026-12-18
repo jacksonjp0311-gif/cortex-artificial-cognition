@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v65.0.0: Complete ALL 27/27 Official Google BIG-Bench Hard Blind Modular Brain, Organs 11-15, Law 18 OOD Hypersphere Gating, & 55.5B Zero-CoT Beating Think-256):
+Foundational glass-box engines powering CORTEX Studio (v66.0.0: The Neural CPU + Algebraic Coprocessor Architecture NCPU-1.0, Organ 16 Real Python CRUXEval, Law 18/19B/20, & 55.5B Full-27 BBH Breaking 70.44% Zero-CoT):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -58,11 +58,13 @@ Foundational glass-box engines powering CORTEX Studio (v65.0.0: Complete ALL 27/
   - `cortex_lab.wild_sensory_socket`: Law C Shift-Invariant Direct Deep Wild Sensory Sockets & Unseen-Name Binding (v63-v64)
   - `cortex_lab.cortex_organ_dyck`  : Organ 10 Differentiable Free-Group F_4 Pushdown Stack (1,000/1,000 Google BBH Dyck, v63-v64)
   - `cortex_lab.cortex_organs_bbh_suite` : Organs 11-15 (BoolStack, Compound-BPE ArithStack, B^24 Interval, ObjCount, S_K PosetCSP) + Law 18 Blind OOD Arbiter (v65)
+  - `cortex_lab.ncpu_coprocessor`   : NCPU-1.0 Formal Reference Architecture (Law 18 MPU, Law 19 BIOS, Organ 16 Sandboxed Python VM, Semantic Layer MRI, v66)
+  - `cortex_lab.symbiote_bus`       : Cross-Species Symbiotic Bus, Transformer<->SSM Disagreement Auditor & Ocyroe Soft-Distill/Tree-Verify (v66)
 """
 
 import importlib
 
-__version__ = "65.0.0"
+__version__ = "66.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
@@ -98,6 +100,7 @@ _LAZY_SUBMODULES = {
     "live_bus",
     "live_cortex_chat",
     "live_recorder",
+    "ncpu_coprocessor",
     "observatory_metrics",
     "open_ended_decoder",
     "organ_bus",
@@ -114,6 +117,7 @@ _LAZY_SUBMODULES = {
     "selfforge",
     "shift_audit",
     "ssm",
+    "symbiote_bus",
     "tracelab",
     "trainer",
     "trajectory_lab",
@@ -159,6 +163,7 @@ __all__ = [
     "freeform_recovery",
     "frontier_xray",
     "live_recorder",
+    "ncpu_coprocessor",
     "observatory_metrics",
     "open_ended_decoder",
     "phase_theory",

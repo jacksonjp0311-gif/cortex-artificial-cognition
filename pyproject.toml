@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "65.0.0"
-description = "CORTEX v65.0.0: Complete ALL 27/27 Official Google BIG-Bench Hard Blind Modular Brain (14,372 Blind Evals, Organs 11-15, Law 18 OOD Hypersphere Gate 31x FP Cut, 55.5B Zero-CoT 68.0% vs 54.2% Direct & 63.7% Think-256, 130M Mamba 46.8% vs 1.5B Base 36.9%, 0.000000b Chat KL)"
+version = "66.0.0"
+description = "CORTEX v66.0.0: The Neural CPU + Algebraic Coprocessor Architecture (NCPU-1.0, 55.5B Full-27 BBH 70.44% Zero-CoT vs 63.70% Think-256, 0.71% Quiet FP, Organ 16 CRUXEval-O 100% & CRUXEval-I 46%->73%, Law 20 Semantic MRI, 0.000000b Chat KL)"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

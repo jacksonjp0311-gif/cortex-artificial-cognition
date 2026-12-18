@@ -1,0 +1,89 @@
+{
+  "schema": "cortex.v66c.organ16_cruxeval.v1",
+  "elapsed_seconds": 2500.73,
+  "benchmark": "Official Meta AI CRUXEval (facebookresearch/cruxeval)",
+  "zero_cruxeval_training_leakage": true,
+  "total_cruxeval_evaluations": 600,
+  "species": {
+    "Qwen2.5-1.5B": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "base_weight_mutation": 0.0,
+      "law18_mpu_tau": {
+        "1": 0.8295
+      },
+      "quiet_chat_32_passthrough": "32/32",
+      "quiet_conceptual_py_32_passthrough": "32/32",
+      "max_chat_kl_bits": 0.0,
+      "cruxeval_o": {
+        "n": 100,
+        "blind_route_acc": 0.93,
+        "base_1shot_acc": 0.05,
+        "blind_ncpu_organ16_acc": 0.94,
+        "gain_pp": 89.0
+      },
+      "cruxeval_i": {
+        "n": 100,
+        "bare_sandbox_only_acc": 0.0,
+        "base_1shot_acc": 0.08,
+        "ncpu_organ16_closed_loop_k4_acc": 0.17,
+        "gain_pp": 9.0,
+        "avg_cycles": 3.61
+      },
+      "elapsed_sec": 360.47
+    },
+    "Qwen2.5-7B": {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "base_weight_mutation": 0.0,
+      "law18_mpu_tau": {
+        "1": 0.86049
+      },
+      "quiet_chat_32_passthrough": "32/32",
+      "quiet_conceptual_py_32_passthrough": "32/32",
+      "max_chat_kl_bits": 0.0,
+      "cruxeval_o": {
+        "n": 100,
+        "blind_route_acc": 0.98,
+        "base_1shot_acc": 0.26,
+        "blind_ncpu_organ16_acc": 0.98,
+        "gain_pp": 72.0
+      },
+      "cruxeval_i": {
+        "n": 100,
+        "bare_sandbox_only_acc": 0.0,
+        "base_1shot_acc": 0.07,
+        "ncpu_organ16_closed_loop_k4_acc": 0.25,
+        "gain_pp": 18.0,
+        "avg_cycles": 3.58
+      },
+      "elapsed_sec": 1489.27
+    },
+    "Qwen4-55.5B": {
+      "model_id": "Qwen4-35B-A3B-Q4_K_M (55.5B Quantized MoE)",
+      "base_weight_mutation": 0.0,
+      "law18_mpu_tau": {
+        "1": 0.84968
+      },
+      "quiet_chat_32_passthrough": "32/32",
+      "quiet_conceptual_py_32_passthrough": "32/32",
+      "max_chat_kl_bits": 0.0,
+      "cruxeval_o": {
+        "n": 100,
+        "blind_route_acc": 1.0,
+        "base_1shot_acc": 0.37,
+        "blind_ncpu_organ16_acc": 1.0,
+        "gain_pp": 63.0
+      },
+      "cruxeval_i": {
+        "n": 100,
+        "bare_sandbox_only_acc": 0.0,
+        "base_1shot_acc": 0.46,
+        "ncpu_organ16_closed_loop_k4_acc": 0.73,
+        "gain_pp": 27.0,
+        "avg_cycles": 2.27
+      },
+      "elapsed_sec": 647.23
+    }
+  },
+  "verdict": "PARTIAL_PASS",
+  "receipt_sha256": "3ef750ea5c19256d84c3d8fc4be13e9354cb0bc57568f737c3983ce6cec67436"
+}

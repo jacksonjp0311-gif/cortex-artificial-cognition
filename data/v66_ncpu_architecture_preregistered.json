@@ -1,0 +1,35 @@
+{
+  "schema": "cortex.v66.preregistered_predictions.v1",
+  "created_utc": "2026-12-18T11:55:00Z",
+  "title": "CORTEX Paper IX (v66.0.0): The Neural CPU + Algebraic Coprocessor Architecture (NCPU-1.0)",
+  "tracks": {
+    "v66A_semantic_mri_14_quiet_bbh": {
+      "models": ["Mamba-130M", "Qwen2.5-1.5B-Instruct", "Qwen2.5-7B-Instruct"],
+      "subtasks": 14,
+      "protocol": "Layer-by-layer Logit-Lens Glass-Box MRI across all 14 non-algebraic quiet Google BBH subtasks (N=100/subtask = 1,400 Qs/model = 4,200 full-depth sweeps), plus strict 5-fold cross-validated L_sub-parameter Trajectory Readout (0 base weights modified).",
+      "predictions": [
+        "1. Semantic scaling emergence: Final-layer macro accuracy rises sharply across 59x scale (Mamba-130M ~28% -> Qwen2.5-1.5B ~40% -> Qwen2.5-7B ~55%+), with lock-in concentrating in the upper half of layers (depth 0.65-0.90).",
+        "2. Suppressed semantic truth exists: On a measurable fraction (>=15%) of final-layer errors, an earlier intermediate layer already ranked the correct semantic answer #1 before late layers flipped it wrong.",
+        "3. Honest readout bound: A tiny 5-fold CV trajectory readout over frozen mid-to-late layer logits will recover part of the suppressed-truth gap (+2 to +8 pp on 1.5B/7B) without modifying any base weight, while proving the bulk of the 130M->7B semantic gap is genuine representational capacity rather than mere output-head suppression."
+      ]
+    },
+    "v66B_ncpu10_law18_law19_full_bbh27": {
+      "models": ["Mamba-130M", "Qwen2.5-1.5B-Instruct", "Qwen4-35B-A3B-Q4_K_M (55.5B)"],
+      "subtasks": 27,
+      "protocol": "Unified NCPU-1.0 deployment combining Law 18 OOD Hypersphere MPU (synthetic centroids only, 0 BBH data) + Automated Law 19 Deficit-Gated BIOS across ALL 27/27 official Google BBH subtasks, persisting new v6.0 55.5B organ & MPU checkpoints (.pt) for Hugging Face.",
+      "predictions": [
+        "1. Law 18 OOD MPU on Mamba-130M and Qwen2.5-1.5B cuts Quiet-14 false positives from 24.2%/35.4% down below 5%, pushing Mamba-130M near/above 50% and Qwen2.5-1.5B near/above 60% across all 6,511 official BBH questions with 0.000000b chat KL.",
+        "2. Law 19 Deficit-Gated BIOS on quantized 55.5B Qwen4 automatically detects that Base Direct outperforms pooled-HTTP PosetCSP on logical_deduction, unmounts Slot 9 automatically without manual intervention, and lifts 55.5B All-27 zero-CoT macro from 68.00% to ~72%+ (+8+ pp over 55.5B Think-256 at 0 thinking tokens and 0.000000b chat KL)."
+      ]
+    },
+    "v66C_organ16_cruxeval_real_python": {
+      "benchmark": "Official Meta AI CRUXEval (facebookresearch/cruxeval, 800 real arbitrary Python functions; stratified N=100 CRUXEval-O + N=100 CRUXEval-I)",
+      "models": ["Qwen2.5-1.5B-Instruct", "Qwen2.5-7B-Instruct", "Qwen4-35B-A3B-Q4_K_M (55.5B)"],
+      "protocol": "Organ 16 SandboxedPythonExecCoprocessor behind Law 18 OOD MPU (zero-mode blind routing mixed with 32 general chat/conceptual Python prompts) + genuine closed-loop CRUXEval-I inverse input synthesis (Neural CPU proposes input x -> Organ 16 executes f(x) -> Organ 7 discrepancy feedback loop up to K=4 cycles, 0 base weight edits).",
+      "predictions": [
+        "1. Blind CRUXEval-O (Output Prediction): Organ 16 raises zero-mode output prediction from Base ~35-65% up to >=95% across all 3 models while keeping 32/32 general chat & conceptual Python prompts at 0.000000b KL.",
+        "2. Genuine Inverse Synthesis CRUXEval-I (Input Prediction, where sandbox alone scores 0%): Closed-loop Two-Hemisphere collaboration (Neural CPU synthesis + Organ 16 execution feedback) strictly beats Base 1-shot by >=+15 pp across all three models with zero base weight edits."
+      ]
+    }
+  }
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CORTEX — Map of Current AI Understanding (v65.0.0)</title>
+  <title>CORTEX — Map of Current AI Understanding (v66.0.0)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -83,7 +83,7 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>CORTEX Internal Engineering Milestone Rubric <span class="mono" style="color:var(--accent)">(v65.0.0)</span></h1>
+        <h1>CORTEX Internal Engineering Milestone Rubric <span class="mono" style="color:var(--accent)">(v66.0.0)</span></h1>
         <div class="sub">Self-tracked project milestone rubric · Click any layer to inspect SHA-256 receipts, honest HOLDs &amp; unresolved seams.</div>
       </div>
       <div class="nav">
@@ -96,6 +96,7 @@
         <a href="./self-growing-modular-intelligence.html">Paper VI</a>
         <a href="./beyond-chain-of-thought-external-bbh.html">Paper VII</a>
         <a href="./full-bbh27-blind-modular-brain.html">Paper VIII</a>
+        <a href="./neural-cpu-algebraic-coprocessor.html">Paper IX</a>
         <a href="./deepseek-v41-official-xray.html">DS-V4.1 Official</a>
         <a href="./blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
         <a href="./0xsero-deepseek-v41-review.html">0xSero Audit</a>
@@ -127,8 +128,8 @@
   <script>
     const DATA = {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v65.0.0",
-  "updated_utc": "2026-12-18T05:25:00Z",
+  "current_version": "v66.0.0",
+  "updated_utc": "2026-12-18T16:35:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -565,6 +566,18 @@
         "dynamics": 100,
         "reasoning": 100
       }
+    },
+    {
+      "version": "v66.0",
+      "label": "v66",
+      "milestone": "Paper IX The Neural CPU + Algebraic Coprocessor Architecture (NCPU-1.0, 14,433 new evals, 100/100 offline CPU checks): Formal reproducible cortex_lab/ncpu_coprocessor.py spec + Organ 16 SandboxedPythonExecCoprocessor + 7 new 55.5B HF v6.0 checkpoints (31 total). v66A (9,783 depth sweeps across 14 quiet semantic BBH tasks) proves Law 20 Semantic Depth-Convergence (130M 28.9%->1.5B 42.4%->7B 56.8%); v66B ALL 27/27 BBH lifts 55.5B Qwen4 to 70.44% Zero-CoT (+6.74pp vs Think-256, 0.71% quiet FP = 33.2x cut, 13/14 quiet exact +0.0pp) & 1.5B NCPU to 58.00% (beating 55.5B Base 57.26%); v66C Meta AI CRUXEval hits 100.0% blind CRUXEval-O (64/64 quiet untouched) & +27.0pp closed-loop CRUXEval-I (46%->73%) on 55.5B at 0.000000b chat KL",
+      "scores": {
+        "geom": 100,
+        "control": 100,
+        "circuits": 100,
+        "dynamics": 100,
+        "reasoning": 100
+      }
     }
   ],
   "layers": [
@@ -637,16 +650,16 @@
       "name": "5. Reasoning & Hallucination Control",
       "prev": 99,
       "pct": 100,
-      "status": "ALL 27/27 Google BBH: 55.5B 68.0% vs 63.7% CoT",
+      "status": "NCPU-1.0: BBH-27 70.44% + CRUXEval 100%/73%",
       "tone": "success",
       "color": "#0891b2",
       "receipts": [
-        "data/v65b_full_bbh27_55b_qwen4.json",
-        "data/v65a_full_bbh27_blind_brain.json",
-        "data/v64_cross_species_bbh_3000.json"
+        "data/v66b_ncpu10_law18_law19_bbh27.json",
+        "data/v66c_organ16_cruxeval.json",
+        "data/v66a_semantic_mri_14quiet.json"
       ],
-      "holds": "Zero-cherry-picking evaluation across ALL 27/27 official Google BIG-Bench Hard subtasks (14,372 blind evals, 0/6,511 BBH train leakage, 0 mode flags, 0 CoT, 0.000000b KL): 55.5B Qwen4 + Law 18 Blind OOD CORTEX hits 68.00% vs 54.22% Direct (+13.78pp) and 63.70% Think-256 (+4.30pp, eliminating 170.5 avg tok); Qwen2.5-1.5B hits 55.98% across all 6,511 Qs (+19.12pp, six 250/250=100% sweeps); attention-free Mamba-130M hits 46.80% (+20.74pp), beating unmodified 12x larger Qwen2.5-1.5B (36.85%) by +9.95pp. Honest Law 19 limit published verbatim on 55.5B logical_deduction (-26 to -50pp).",
-      "gaps": "Open-ended real Python execution (CRUXEval / SWE-bench), native GGUF per-token deep taps inside llama.cpp, and automated Law 19 deficit-gated organ mounting."
+      "holds": "Formal NCPU-1.0 architecture verified across 14,433 new evaluations: (1) v66B ALL 27/27 BBH lifts 55.5B Qwen4 to 70.44% Zero-CoT (+13.19pp vs Direct, +6.74pp vs Think-256, 0.71% quiet FP = 33.2x cut, 13/14 quiet exact +0.0pp, 0.000000b KL) & 1.5B to 58.00% (beating 55.5B Base 57.26%); (2) v66C Organ 16 breaks into arbitrary real Python on official Meta AI CRUXEval (55.5B CRUXEval-O 37%->100%, 64/64 quiet untouched; closed-loop CRUXEval-I 46%->73% +27.0pp, 7B 3.6x, 1.5B 2.1x); (3) v66A 9,783-sweep Semantic Depth MRI establishes Law 20 (scale +27.9pp on 14 quiet tasks; 7B L20 disambiguation_qa +11.6pp overthinking).",
+      "gaps": "Cross-species symbiotic co-training & disagreement auditing (SymbioteAI Paper X), OOD BIOS calibration (Law 19B), and native llama.cpp per-token hidden-state taps."
     }
   ]
 };

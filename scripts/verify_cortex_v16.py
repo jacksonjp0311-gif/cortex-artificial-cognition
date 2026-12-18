@@ -2235,8 +2235,8 @@ def main() -> int:
         and p4_html.exists()
         and p5_html.exists()
         and f'version = "{_CORTEX_VER}"' in pyproj_txt
-        and f"v{_CORTEX_VER}" in readme_txt[:3500]
-        and f"v{_CORTEX_VER}" in docs_idx_txt[:1800],
+        and f"v{_CORTEX_VER}" in readme_txt[:5000]
+        and f"v{_CORTEX_VER}" in docs_idx_txt[:2200],
         f"v{_CORTEX_VER} Zero-Drift Packaging, README, Open Letter, Paper III, Paper IV & Paper V HTML sync verified",
     )
 
@@ -2417,6 +2417,49 @@ def main() -> int:
         and (REPO_ROOT / "docs/full-bbh27-blind-modular-brain.html").exists()
         and (REPO_ROOT / "docs/assets/v65_full_bbh27_blind_brain.svg").exists(),
         f"v65A-v65B Paper VIII Complete ALL 27/27 Official Google BBH 2/2 SHA-256 verified (55.5B_OOD={q55_sum.get('all_27_blind_cortex_macro',0)*100:.2f}%>Think256={q55_sum.get('all_27_base_think256_macro',0)*100:.2f}%>Dir={q55_sum.get('all_27_base_direct_macro',0)*100:.2f}%, Law18_QuietFP={d65b.get('quiet_14_false_positive_rate',1)*100:.2f}%, Mamba130M={mb_27.get('summary',{}).get('all_27_blind_cortex_macro',0)*100:.2f}%>1.5B_Base={q15_27.get('summary',{}).get('all_27_base_macro',0)*100:.2f}%, KL={kl65_max:.6f}b, SHA={str(d65b.get('receipt_sha256',''))[:12]})",
+    )
+
+    # 100. CORTEX v66A-v66C (Paper IX): The Neural CPU + Algebraic Coprocessor Architecture (NCPU-1.0) & Organ 16 Real Python CRUXEval
+    v66_files = [
+        "v66a_semantic_mri_14quiet.json",
+        "v66b_ncpu10_law18_law19_bbh27.json",
+        "v66c_organ16_cruxeval.json",
+    ]
+    v66_docs: dict[str, Any] = {}
+    ok66_sha = True
+    for fname in v66_files:
+        fp = DATA_DIR / fname
+        if not fp.exists():
+            ok66_sha = False
+            break
+        d_i = json.loads(fp.read_text(encoding="utf-8"))
+        body_i = {k: v for k, v in d_i.items() if k != "receipt_sha256"}
+        h_ind = hashlib.sha256(json.dumps(body_i, indent=2).encode("utf-8")).hexdigest()
+        if d_i.get("receipt_sha256") != h_ind:
+            ok66_sha = False
+        v66_docs[fname] = d_i
+    d66a = v66_docs.get("v66a_semantic_mri_14quiet.json", {})
+    d66b = v66_docs.get("v66b_ncpu10_law18_law19_bbh27.json", {})
+    d66c = v66_docs.get("v66c_organ16_cruxeval.json", {})
+    b55 = d66b.get("species", {}).get("Qwen4-55.5B", {})
+    b15 = d66b.get("species", {}).get("Qwen2.5-1.5B", {})
+    c55 = d66c.get("species", {}).get("Qwen4-55.5B", {})
+    check(
+        ok66_sha
+        and d66a.get("total_full_depth_sweeps") == 9783
+        and d66b.get("spec_version") == "NCPU-1.0"
+        and b55.get("summary", {}).get("all_27_ncpu10", 0.0) >= 0.70
+        and b55.get("ncpu10_quiet_fp_rate", 1.0) < 0.01
+        and b55.get("max_248k_chat_kl_bits", 1.0) <= 1e-6
+        and b15.get("summary", {}).get("all_27_ncpu10", 0.0) > b55.get("summary", {}).get("all_27_base_direct", 1.0)
+        and c55.get("cruxeval_o", {}).get("blind_ncpu_organ16_acc", 0.0) == 1.0
+        and c55.get("cruxeval_i", {}).get("ncpu_organ16_closed_loop_k4_acc", 0.0) >= 0.70
+        and c55.get("max_chat_kl_bits", 1.0) <= 1e-6
+        and (REPO_ROOT / "cortex_lab/ncpu_coprocessor.py").exists()
+        and (REPO_ROOT / "scripts/reproduce_ncpu_blueprint.py").exists()
+        and (REPO_ROOT / "docs/neural-cpu-algebraic-coprocessor.html").exists()
+        and (REPO_ROOT / "docs/assets/v66_ncpu_coprocessor_architecture.svg").exists(),
+        f"v66A-v66C Paper IX NCPU-1.0 Architecture 3/3 SHA-256 verified (55.5B_BBH27={b55.get('summary',{}).get('all_27_ncpu10',0)*100:.2f}%, QuietFP={b55.get('ncpu10_quiet_fp_rate',1)*100:.2f}%, 1.5B_NCPU={b15.get('summary',{}).get('all_27_ncpu10',0)*100:.2f}%>55B_Base, CRUX_O={c55.get('cruxeval_o',{}).get('blind_ncpu_organ16_acc',0)*100:.0f}%, CRUX_I={c55.get('cruxeval_i',{}).get('base_1shot_acc',0)*100:.0f}%->{c55.get('cruxeval_i',{}).get('ncpu_organ16_closed_loop_k4_acc',0)*100:.0f}%, MRI_Sweeps={d66a.get('total_full_depth_sweeps')}, SHA={str(d66c.get('receipt_sha256',''))[:12]})",
     )
 
     print("\n" + (f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))

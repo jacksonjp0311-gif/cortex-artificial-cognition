@@ -26,8 +26,8 @@ class TestVersionAndDocsSync(unittest.TestCase):
         self.assertIn(f"v{major_minor} STUDIO", idx_html[:2000])
 
         readme = (REPO / "README.md").read_text(encoding="utf-8")
-        self.assertIn(f"v{ver}", readme[:3500])
-        self.assertIn("modular-geometric-brain.html", readme[:2500])
+        self.assertIn(f"v{ver}", readme[:5000])
+        self.assertIn("modular-geometric-brain.html", readme[:3000])
 
         mc = (REPO / "MODEL_CARD.md").read_text(encoding="utf-8")
         self.assertIn(f"v{ver}", mc[:400])
@@ -38,7 +38,7 @@ class TestVersionAndDocsSync(unittest.TestCase):
         self.assertIn(f"v{ver}", prog_html[:1200])
 
         docs_idx = (REPO / "docs" / "index.html").read_text(encoding="utf-8")
-        self.assertIn(f"v{ver}", docs_idx[:1800])
+        self.assertIn(f"v{ver}", docs_idx[:2200])
 
         paper3 = REPO / "docs" / "modular-geometric-brain.html"
         self.assertTrue(paper3.exists(), "Paper III HTML missing")
@@ -52,7 +52,9 @@ class TestVersionAndDocsSync(unittest.TestCase):
         self.assertTrue(paper7.exists(), "Paper VII HTML missing")
         paper8 = REPO / "docs" / "full-bbh27-blind-modular-brain.html"
         self.assertTrue(paper8.exists(), "Paper VIII HTML missing")
-        self.assertIn(f"v{major_minor}", paper8.read_text(encoding="utf-8")[:2000])
+        paper9 = REPO / "docs" / "neural-cpu-algebraic-coprocessor.html"
+        self.assertTrue(paper9.exists(), "Paper IX HTML missing")
+        self.assertIn(f"v{major_minor}", paper9.read_text(encoding="utf-8")[:2000])
 
     def test_unified_docs_navigation_links(self) -> None:
         docs_dir = REPO / "docs"
@@ -64,5 +66,6 @@ class TestVersionAndDocsSync(unittest.TestCase):
             self.assertIn("self-growing-modular-intelligence.html", txt, f"{html_file.name} missing Paper VI nav link")
             self.assertIn("beyond-chain-of-thought-external-bbh.html", txt, f"{html_file.name} missing Paper VII nav link")
             self.assertIn("full-bbh27-blind-modular-brain.html", txt, f"{html_file.name} missing Paper VIII nav link")
+            self.assertIn("neural-cpu-algebraic-coprocessor.html", txt, f"{html_file.name} missing Paper IX nav link")
             self.assertIn("obliteratus-kimi-k31-review.html", txt, f"{html_file.name} missing Kimi 2.8T Audit link")
 
