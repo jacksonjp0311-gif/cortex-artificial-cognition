@@ -1,7 +1,7 @@
 """
 CORTEX Lab (`cortex_lab`) — Open Glass-Box Neural Engineering SDK & CLI
 =======================================================================
-Foundational glass-box engines powering CORTEX Studio (v64.0.0: Beyond Chain-of-Thought on 4,000 Official Google BIG-Bench Hard Evaluations, Organ 10 Free-Group Dyck Stack, Law C Direct Deep Sensory Sockets, & 130M Attention-Free Mamba Outperforming 55.5B Qwen4):
+Foundational glass-box engines powering CORTEX Studio (v65.0.0: Complete ALL 27/27 Official Google BIG-Bench Hard Blind Modular Brain, Organs 11-15, Law 18 OOD Hypersphere Gating, & 55.5B Zero-CoT Beating Think-256):
   - `cortex_lab.device`             : Universal Compute Switcher (Auto / ROCm / CUDA / MPS / CPU)
   - `cortex_lab.pulseflow`          : PulseFlow Computational Homeostasis Governor, TDR Guard & GPU Canary
   - `cortex_lab.spectral`           : Full-Rank Spectral MRI, Sun-et-al. Outlier Audit, NC Zero-Regime & Collapse-vs-Erasure Guard
@@ -57,11 +57,12 @@ Foundational glass-box engines powering CORTEX Studio (v64.0.0: Beyond Chain-of-
   - `cortex_lab.organ_factory_v2`   : Multi-Chart Noether Group Factory v2 (10^-14 MSE, 3/3 Poison Refusal, v61)
   - `cortex_lab.wild_sensory_socket`: Law C Shift-Invariant Direct Deep Wild Sensory Sockets & Unseen-Name Binding (v63-v64)
   - `cortex_lab.cortex_organ_dyck`  : Organ 10 Differentiable Free-Group F_4 Pushdown Stack (1,000/1,000 Google BBH Dyck, v63-v64)
+  - `cortex_lab.cortex_organs_bbh_suite` : Organs 11-15 (BoolStack, Compound-BPE ArithStack, B^24 Interval, ObjCount, S_K PosetCSP) + Law 18 Blind OOD Arbiter (v65)
 """
 
 import importlib
 
-__version__ = "64.0.0"
+__version__ = "65.0.0"
 
 # Stdlib-safe core modules (always available in zero-dependency CI verification)
 from cortex_lab import architect, cartridge, crucible, device, genesis, kfac, pulseflow, sae, spectral, verifier
@@ -88,6 +89,7 @@ _LAZY_SUBMODULES = {
     "cortex_organ_se2",
     "cortex_organ_se3",
     "cortex_organ_zm",
+    "cortex_organs_bbh_suite",
     "discover",
     "fp32_sidebranch",
     "freeform_recovery",

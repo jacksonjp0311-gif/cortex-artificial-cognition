@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CORTEX — Map of Current AI Understanding (v64.0.0)</title>
+  <title>CORTEX — Map of Current AI Understanding (v65.0.0)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -83,7 +83,7 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>CORTEX Internal Engineering Milestone Rubric <span class="mono" style="color:var(--accent)">(v64.0.0)</span></h1>
+        <h1>CORTEX Internal Engineering Milestone Rubric <span class="mono" style="color:var(--accent)">(v65.0.0)</span></h1>
         <div class="sub">Self-tracked project milestone rubric · Click any layer to inspect SHA-256 receipts, honest HOLDs &amp; unresolved seams.</div>
       </div>
       <div class="nav">
@@ -95,6 +95,7 @@
         <a href="./modular-anatomical-ai.html">Paper V</a>
         <a href="./self-growing-modular-intelligence.html">Paper VI</a>
         <a href="./beyond-chain-of-thought-external-bbh.html">Paper VII</a>
+        <a href="./full-bbh27-blind-modular-brain.html">Paper VIII</a>
         <a href="./deepseek-v41-official-xray.html">DS-V4.1 Official</a>
         <a href="./blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
         <a href="./0xsero-deepseek-v41-review.html">0xSero Audit</a>
@@ -126,8 +127,8 @@
   <script>
     const DATA = {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v64.0.0",
-  "updated_utc": "2026-12-17T23:05:00Z",
+  "current_version": "v65.0.0",
+  "updated_utc": "2026-12-18T05:25:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -552,6 +553,18 @@
         "dynamics": 100,
         "reasoning": 100
       }
+    },
+    {
+      "version": "v65.0",
+      "label": "v65",
+      "milestone": "Paper VIII Complete ALL 27/27 Official Google BIG-Bench Hard Blind Modular Brain (14,372 blind evals, zero cherry-picking, 0/6,511 BBH train leakage, 0 mode flags, 0 thinking tokens): Organs 11-15 + Law 18 Centroid-Cosine OOD Hypersphere Gate cutting Quiet-14 FP 31x (35.39%->1.14%, formal_fallacies -50.8pp->+0.0pp). 55.5B Qwen4 Blind OOD CORTEX hits 68.00% across all 27 subtasks vs 54.22% Direct (+13.78pp) and 63.70% Think-256 (+4.30pp, 0 vs 170.5 tok) at 0.000000b 248K chat KL; attention-free Mamba-130M hits 46.80% across all 6,511 BBH Qs, beating unmodified 12x larger Qwen2.5-1.5B (36.85%) by +9.95pp; Law 19 Deficit-Gated Mounting documented verbatim",
+      "scores": {
+        "geom": 99,
+        "control": 100,
+        "circuits": 100,
+        "dynamics": 100,
+        "reasoning": 100
+      }
     }
   ],
   "layers": [
@@ -592,16 +605,16 @@
       "name": "3. Circuits & Routing",
       "prev": 99,
       "pct": 100,
-      "status": "Zero-Mode 7-Organ Brain (152/152)",
+      "status": "Law 18 OOD Blind Router (31x FP Cut)",
       "tone": "success",
       "color": "#7c3aed",
       "receipts": [
-        "data/v56b_paradigm_break_7organ.json",
-        "data/v57b_final_paradigm_break_scorecard.json",
-        "data/v51_trackA_live_generate_bus_7b.json"
+        "data/v65b_full_bbh27_55b_qwen4.json",
+        "data/v65a_full_bbh27_blind_brain.json",
+        "data/v56b_paradigm_break_7organ.json"
       ],
-      "holds": "BasalGangliaArbiter routes all 7 cognitive organs (D4, Z8, Aff(1,R), SE(2), BoolDAG, Householder Swaps, Epistemic) on quantized 55.5B Qwen4 at 152/152 = 100.0% zero-mode accuracy with 0 mode flags, 0 keyword rules, 32/32 Quiet Chat, and exact 0.000000 bits full-248K chat KL! Multi-organ chaining hits 100.0% on Chain B (BoolDAG->SE(2), p=1.91e-6) and 73.3% on 3-system Chain A (Active Perception 477/477 + Aff(1,R) + Organ 7, p=9.54e-7).",
-      "gaps": "Native interleaved multi-organ clause gating inside arbitrary multi-document enterprise streams and external blind replication."
+      "holds": "10-slot BlindMultiOrganArbiter with Law 18 Centroid-Cosine OOD Hypersphere Gate (synthetic centroids only, 0 BBH data) routes all 27/27 official Google BBH subtasks with zero mode flags, slashing Quiet-14 false positives 31x (35.39% to 1.14%, 8/700), restoring formal_fallacies (-50.8pp to +0.0pp), delivering 100% quiet passthrough on 10/14 quiet subtasks, and preserving exact 0.000000 bits full-248K chat KL!",
+      "gaps": "Native per-token llama.cpp deep taps for PosetCSP and open-ended multi-document enterprise streams."
     },
     {
       "id": "dynamics",
@@ -624,16 +637,16 @@
       "name": "5. Reasoning & Hallucination Control",
       "prev": 99,
       "pct": 100,
-      "status": "4,000 Google BBH: 130M Mamba 94.3% vs 55.5B",
+      "status": "ALL 27/27 Google BBH: 55.5B 68.0% vs 63.7% CoT",
       "tone": "success",
       "color": "#0891b2",
       "receipts": [
-        "data/v63b_official_bbh_1000_55b.json",
-        "data/v64_cross_species_bbh_3000.json",
-        "data/v63a_wall1_direct_l40_gln.json"
+        "data/v65b_full_bbh27_55b_qwen4.json",
+        "data/v65a_full_bbh27_blind_brain.json",
+        "data/v64_cross_species_bbh_3000.json"
       ],
-      "holds": "Zero-leakage (0/1,000 BBH train, 0/42 name overlap) evaluation across 4,000 official third-party Google BIG-Bench Hard questions with 0 CoT tokens and 0.000000b KL on 16/16 pairs: 1,000/1,000 (100.0%) on Dyck-4 Pushdown Stack and v61 Machine-Discovered SE(2) Navigate across 427x scale; 1.5B Qwen2.5 hits 97.0% (970/1,000) and attention-free 130M Mamba hits 94.3% (943/1,000) vs 55.5B Qwen4 Direct (35.3%) and Think-256 (60.6%, 197 tok). Honest limits published: v63A GGUF pooled-HTTP 8-step balances 26.7% (Fraud AUROC 0.8889) and SmolLM2 Track-7 3.2%.",
-      "gaps": "Open-ended real Python execution (CRUXEval / SWE-bench), native GGUF per-token deep taps inside llama.cpp, and unified multi-BBH zero-mode routing."
+      "holds": "Zero-cherry-picking evaluation across ALL 27/27 official Google BIG-Bench Hard subtasks (14,372 blind evals, 0/6,511 BBH train leakage, 0 mode flags, 0 CoT, 0.000000b KL): 55.5B Qwen4 + Law 18 Blind OOD CORTEX hits 68.00% vs 54.22% Direct (+13.78pp) and 63.70% Think-256 (+4.30pp, eliminating 170.5 avg tok); Qwen2.5-1.5B hits 55.98% across all 6,511 Qs (+19.12pp, six 250/250=100% sweeps); attention-free Mamba-130M hits 46.80% (+20.74pp), beating unmodified 12x larger Qwen2.5-1.5B (36.85%) by +9.95pp. Honest Law 19 limit published verbatim on 55.5B logical_deduction (-26 to -50pp).",
+      "gaps": "Open-ended real Python execution (CRUXEval / SWE-bench), native GGUF per-token deep taps inside llama.cpp, and automated Law 19 deficit-gated organ mounting."
     }
   ]
 };

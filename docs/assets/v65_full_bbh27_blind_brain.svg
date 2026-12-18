@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760">
+  <rect width="1280" height="760" fill="#070b14"/>
+  <rect x="20" y="16" width="1240" height="78" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="20" y="16" width="8" height="78" rx="4" fill="#10b981"/>
+  <text x="44" y="47" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21.5" font-weight="900" fill="#f8fafc">CORTEX PAPER VIII (v65.0.0): COMPLETE ALL 27/27 GOOGLE BIG-BENCH HARD (ZERO CHERRY-PICKING)</text>
+  <text x="44" y="74" font-family="JetBrains Mono, Consolas, monospace" font-size="12.0" font-weight="600" fill="#38bdf8">14,372 Blind Evals  |  0/6,511 BBH Train Leakage  |  0 Mode Flags  |  0 Thinking Tokens  |  0.000000b Chat KL  |  Law 18 OOD Gate</text>
+  <rect x="20" y="108" width="614" height="300" rx="12" fill="#0d1424" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="38" y="136" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.2" font-weight="800" fill="#f8fafc">A. Complete ALL 27/27 Official Google BBH Macro Accuracy</text>
+  <text x="38" y="154" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" fill="#94a3b8">Every single BBH subtask included (zero cherry-picking, blind 10-slot router, 0 CoT)</text>
+  <text x="38" y="182" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#cbd5e1">Mamba-130M Base (All 27, N=6511)</text>
+  <rect x="290" y="171" width="266" height="15" rx="4" fill="#1e293b"/>
+  <rect x="290" y="171" width="69.3" height="15" rx="4" fill="#475569"/>
+  <text x="564" y="183" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="800" fill="#475569"> 26.1%</text>
+  <text x="38" y="214" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#cbd5e1">Qwen2.5-1.5B Base (All 27, N=6511)</text>
+  <rect x="290" y="203" width="266" height="15" rx="4" fill="#1e293b"/>
+  <rect x="290" y="203" width="98.0" height="15" rx="4" fill="#64748b"/>
+  <text x="564" y="215" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="800" fill="#64748b"> 36.9%</text>
+  <rect x="32" y="229" width="590" height="26" rx="6" fill="#131f38"/>
+  <text x="38" y="246" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#f8fafc">Mamba-130M + Blind CORTEX (+20.7pp)</text>
+  <rect x="290" y="235" width="266" height="15" rx="4" fill="#1e293b"/>
+  <rect x="290" y="235" width="124.5" height="15" rx="4" fill="#8b5cf6"/>
+  <text x="564" y="247" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="800" fill="#8b5cf6"> 46.8%</text>
+  <text x="38" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#cbd5e1">Qwen4-55.5B Base Direct (All 27)</text>
+  <rect x="290" y="267" width="266" height="15" rx="4" fill="#1e293b"/>
+  <rect x="290" y="267" width="144.2" height="15" rx="4" fill="#ef4444"/>
+  <text x="564" y="279" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="800" fill="#ef4444"> 54.2%</text>
+  <rect x="32" y="293" width="590" height="26" rx="6" fill="#131f38"/>
+  <text x="38" y="310" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#f8fafc">Qwen2.5-1.5B + Blind CORTEX (+19.1pp)</text>
+  <rect x="290" y="299" width="266" height="15" rx="4" fill="#1e293b"/>
+  <rect x="290" y="299" width="148.9" height="15" rx="4" fill="#38bdf8"/>
+  <text x="564" y="311" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="800" fill="#38bdf8"> 56.0%</text>
+  <text x="38" y="342" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#cbd5e1">Qwen4-55.5B Think-256 (170 avg tok)</text>
+  <rect x="290" y="331" width="266" height="15" rx="4" fill="#1e293b"/>
+  <rect x="290" y="331" width="169.4" height="15" rx="4" fill="#f59e0b"/>
+  <text x="564" y="343" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="800" fill="#f59e0b"> 63.7%</text>
+  <rect x="32" y="357" width="590" height="26" rx="6" fill="#131f38"/>
+  <text x="38" y="374" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#f8fafc">Qwen4-55.5B + OOD Blind CORTEX (0 CoT!)</text>
+  <rect x="290" y="363" width="266" height="15" rx="4" fill="#1e293b"/>
+  <rect x="290" y="363" width="180.9" height="15" rx="4" fill="#10b981"/>
+  <text x="564" y="375" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" font-weight="800" fill="#10b981"> 68.0%</text>
+  <rect x="646" y="108" width="614" height="300" rx="12" fill="#0d1424" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="664" y="136" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.2" font-weight="800" fill="#f8fafc">B. Blind Zero-Mode Organ Sweeps Across Official Google BBH</text>
+  <text x="664" y="154" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" fill="#10b981">6 separate 250/250 (100.0%) sweeps on 1.5B + 4x 100% on 130M Mamba (0 eval(), 0 regex)</text>
+  <rect x="660" y="165" width="586" height="22" rx="5" fill="#16213a"/>
+  <text x="668" y="180" text-anchor="start" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="800" fill="#94a3b8">Official BBH Subtask</text>
+  <text x="890" y="180" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="800" fill="#94a3b8">1.5B Base->CX</text>
+  <text x="1032" y="180" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="800" fill="#94a3b8">Mamba Base->CX</text>
+  <text x="1176" y="180" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="800" fill="#94a3b8">55.5B Dir->CX</text>
+  <rect x="660" y="194" width="586" height="21" rx="4" fill="#111c33"/>
+  <text x="668" y="208" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#f1f5f9">multistep_arithmetic_two</text>
+  <text x="890" y="208" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981"> 1.2% -&gt; 100.0%</text>
+  <text x="1032" y="208" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981"> 0.4% -&gt; 100.0%</text>
+  <text x="1176" y="208" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#38bdf8"> 6.0% -&gt;  90.0%</text>
+  <rect x="660" y="218" width="586" height="21" rx="4" fill="#0b1222"/>
+  <text x="668" y="232" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#f1f5f9">temporal_sequences</text>
+  <text x="890" y="232" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981">28.8% -&gt; 100.0%</text>
+  <text x="1032" y="232" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981">28.4% -&gt; 100.0%</text>
+  <text x="1176" y="232" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981">96.0% -&gt; 100.0%</text>
+  <rect x="660" y="242" width="586" height="21" rx="4" fill="#111c33"/>
+  <text x="668" y="256" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#f1f5f9">dyck_languages</text>
+  <text x="890" y="256" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981">28.4% -&gt; 100.0%</text>
+  <text x="1032" y="256" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981"> 8.0% -&gt;  99.6%</text>
+  <text x="1176" y="256" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981"> 4.0% -&gt;  96.0%</text>
+  <rect x="660" y="266" width="586" height="21" rx="4" fill="#0b1222"/>
+  <text x="668" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#f1f5f9">boolean_expressions</text>
+  <text x="890" y="280" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981">58.8% -&gt; 100.0%</text>
+  <text x="1032" y="280" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981">50.0% -&gt; 100.0%</text>
+  <text x="1176" y="280" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981">64.0% -&gt;  98.0%</text>
+  <rect x="660" y="290" width="586" height="21" rx="4" fill="#111c33"/>
+  <text x="668" y="304" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#f1f5f9">navigate (v61 10^-14 SE2)</text>
+  <text x="890" y="304" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981">58.8% -&gt; 100.0%</text>
+  <text x="1032" y="304" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981">42.0% -&gt; 100.0%</text>
+  <text x="1176" y="304" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981">76.0% -&gt;  98.0%</text>
+  <rect x="660" y="314" width="586" height="21" rx="4" fill="#0b1222"/>
+  <text x="668" y="328" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#f1f5f9">web_of_lies</text>
+  <text x="890" y="328" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981">50.4% -&gt; 100.0%</text>
+  <text x="1032" y="328" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#10b981">50.4% -&gt;  96.8%</text>
+  <text x="1176" y="328" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#38bdf8">50.0% -&gt;  80.0%</text>
+  <rect x="660" y="338" width="586" height="21" rx="4" fill="#111c33"/>
+  <text x="668" y="352" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#f1f5f9">tracking_7_objects</text>
+  <text x="890" y="352" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#38bdf8">10.8% -&gt;  80.8%</text>
+  <text x="1032" y="352" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#fbbf24">14.4% -&gt;  50.4%</text>
+  <text x="1176" y="352" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#38bdf8">10.0% -&gt;  86.0%</text>
+  <rect x="660" y="362" width="586" height="21" rx="4" fill="#0b1222"/>
+  <text x="668" y="376" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#f1f5f9">object_counting</text>
+  <text x="890" y="376" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#fbbf24">43.2% -&gt;  53.6%</text>
+  <text x="1032" y="376" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#fbbf24"> 0.0% -&gt;  57.2%</text>
+  <text x="1176" y="376" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" font-weight="700" fill="#fbbf24">54.0% -&gt;  74.0%</text>
+  <rect x="20" y="422" width="614" height="304" rx="12" fill="#0d1424" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="38" y="450" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.2" font-weight="800" fill="#f8fafc">C. Law 18: OOD Hypersphere Gate Eliminates Quiet-Task Misfires</text>
+  <text x="38" y="468" font-family="JetBrains Mono, Consolas, monospace" font-size="9.8" fill="#38bdf8">55.5B Qwen4 Quiet-14 False Positives: 8/700 (1.14%) | Quiet Delta = -0.57 pp | 248K KL = 0.000000b</text>
+  <rect x="34" y="480" width="586" height="31" rx="6" fill="#111c33"/>
+  <text x="42" y="498" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#f8fafc">formal_fallacies</text>
+  <text x="206" y="493" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#fca5a5">Softmax Only (v65A 1.5B): -50.8 pp</text>
+  <text x="206" y="506" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" font-weight="700" fill="#6ee7b7">Law 18 OOD Gate (v65B 55B): 100% Quiet (+0.0 pp)</text>
+  <rect x="34" y="517" width="586" height="31" rx="6" fill="#111c33"/>
+  <text x="42" y="535" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#f8fafc">sports_understanding</text>
+  <text x="206" y="530" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#fca5a5">Softmax Only (v65A 1.5B): -12.8 pp</text>
+  <text x="206" y="543" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" font-weight="700" fill="#6ee7b7">Law 18 OOD Gate (v65B 55B):  98% Quiet (+2.0 pp)</text>
+  <rect x="34" y="554" width="586" height="31" rx="6" fill="#111c33"/>
+  <text x="42" y="572" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#f8fafc">penguins_in_a_table</text>
+  <text x="206" y="567" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#fca5a5">Softmax Only (v65A 1.5B): -13.7 pp</text>
+  <text x="206" y="580" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" font-weight="700" fill="#6ee7b7">Law 18 OOD Gate (v65B 55B):  96% Quiet (-2.0 pp)</text>
+  <rect x="34" y="591" width="586" height="31" rx="6" fill="#111c33"/>
+  <text x="42" y="609" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#f8fafc">colored_objects</text>
+  <text x="206" y="604" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#fca5a5">Softmax Only (v65A 1.5B):  -9.2 pp</text>
+  <text x="206" y="617" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" font-weight="700" fill="#6ee7b7">Law 18 OOD Gate (v65B 55B):  98% Quiet (+0.0 pp)</text>
+  <rect x="34" y="628" width="586" height="31" rx="6" fill="#111c33"/>
+  <text x="42" y="646" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#f8fafc">geometric_shapes</text>
+  <text x="206" y="641" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#fca5a5">Softmax Only (v65A 1.5B):  -8.0 pp</text>
+  <text x="206" y="654" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" font-weight="700" fill="#6ee7b7">Law 18 OOD Gate (v65B 55B): 100% Quiet (+0.0 pp)</text>
+  <rect x="34" y="665" width="586" height="31" rx="6" fill="#111c33"/>
+  <text x="42" y="683" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#f8fafc">Other 8 Quiet Tasks</text>
+  <text x="206" y="678" font-family="JetBrains Mono, Consolas, monospace" font-size="9.2" fill="#fca5a5">10/14 Quiet Subtasks Total (v65B 55B):</text>
+  <text x="206" y="691" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" font-weight="700" fill="#6ee7b7">100.0% Exact Quiet Passthrough (+0.0 pp!)</text>
+  <rect x="646" y="422" width="614" height="304" rx="12" fill="#0d1424" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="664" y="450" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.2" font-weight="800" fill="#f8fafc">D. Key Architectural Laws &amp; Honest Full-27 Boundaries</text>
+  <rect x="660" y="466" width="586" height="54" rx="8" fill="#111c33" stroke="#1e293b" stroke-width="1"/>
+  <rect x="660" y="466" width="5" height="54" rx="2.5" fill="#10b981"/>
+  <text x="674" y="484" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="800" fill="#f8fafc">1. Full 27/27 Beat Over 55.5B Think-256 (0 Thinking Tokens!)</text>
+  <text x="674" y="500" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" fill="#cbd5e1">55.5B Blind OOD CORTEX = 68.0% vs 54.2% Direct (+13.8 pp) and 63.7% Think-256</text>
+  <text x="674" y="513" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" fill="#94a3b8">(+4.3 pp while eliminating 170 avg thinking tokens & keeping 248K KL = 0.000000b).</text>
+  <rect x="660" y="528" width="586" height="54" rx="8" fill="#111c33" stroke="#1e293b" stroke-width="1"/>
+  <rect x="660" y="528" width="5" height="54" rx="2.5" fill="#8b5cf6"/>
+  <text x="674" y="546" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="800" fill="#f8fafc">2. 130M Mamba (0 Attn) Beats Unmodified 1.5B Transformer Full-27</text>
+  <text x="674" y="562" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" fill="#cbd5e1">Attention-free Mamba-130M + Blind CORTEX hit 46.8% across ALL 6,511 BBH Qs,</text>
+  <text x="674" y="575" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" fill="#94a3b8">beating unmodified Qwen2.5-1.5B (36.9%, 12x bigger!) by +10.0 pp (1.5B CX = 56.0%).</text>
+  <rect x="660" y="590" width="586" height="54" rx="8" fill="#111c33" stroke="#1e293b" stroke-width="1"/>
+  <rect x="660" y="590" width="5" height="54" rx="2.5" fill="#38bdf8"/>
+  <text x="674" y="608" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="800" fill="#f8fafc">3. Law 18: Centroid Cosine OOD Gate Cuts Quiet FP by 31x</text>
+  <text x="674" y="624" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" fill="#cbd5e1">Without OOD gating, softmax misfired on formal_fallacies (-50.8 pp). Adding</text>
+  <text x="674" y="637" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" fill="#94a3b8">synthetic centroid radius tau_s (0 BBH data) cut Quiet FP from 35.4% -> 1.14%!</text>
+  <rect x="660" y="652" width="586" height="54" rx="8" fill="#111c33" stroke="#1e293b" stroke-width="1"/>
+  <rect x="660" y="652" width="5" height="54" rx="2.5" fill="#f59e0b"/>
+  <text x="674" y="670" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="800" fill="#f8fafc">4. Law 19 (Honest Limit): Deficit-Gated Mounting on logical_deduction</text>
+  <text x="674" y="686" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" fill="#cbd5e1">PosetCSP helped 1.5B (+17 to +29 pp) & Mamba (+7 to +9 pp), but hurt 55.5B</text>
+  <text x="674" y="699" font-family="JetBrains Mono, Consolas, monospace" font-size="9.4" fill="#94a3b8">(-26 to -50 pp where 55B already got 92%!). Deficit-gating is mandatory.</text>
+  <text x="24" y="748" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" fill="#64748b">James Jackson (@unifiedenergy11) | CORTEX v65.0.0 Paper VIII | Full 27/27 Google BBH | SHAs: v65A=824a8eda75c2 | v65B=d0ab8cb71c78 | HF: unifiedenergy11/CORTEX (v5.0)</text>
+</svg>

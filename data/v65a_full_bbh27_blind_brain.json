@@ -1,0 +1,551 @@
+{
+  "schema": "cortex.v65a.full_bbh27_blind_brain.v1",
+  "elapsed_seconds": 7235.19,
+  "total_subtasks": 27,
+  "questions_per_species": 6511,
+  "total_blind_evaluations": 13022,
+  "zero_bbh_training_leakage": true,
+  "blind_zero_mode_routing": true,
+  "species": {
+    "Qwen2.5-1.5B": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "arch": "Dense GQA Transformer",
+      "params_m": 1543.7,
+      "d_llm": 1536,
+      "base_weight_mutation": 0.0,
+      "total_questions": 6511,
+      "blind_router_acc_6511": 0.8228,
+      "quiet_14_false_positive_rate": 0.3539,
+      "unseen_chat_32_quiet_hits": "32/32",
+      "max_full_vocab_chat_kl_bits": 0.0,
+      "summary": {
+        "all_27_base_macro": 0.3685,
+        "all_27_blind_cortex_macro": 0.5598,
+        "all_27_gain_pp": 19.12,
+        "covered_13_base_macro": 0.3302,
+        "covered_13_blind_cortex_macro": 0.8043,
+        "covered_13_gain_pp": 47.42,
+        "quiet_14_base_macro": 0.4042,
+        "quiet_14_blind_cortex_macro": 0.3327,
+        "quiet_14_delta_pp": -7.15
+      },
+      "subtasks_27": {
+        "boolean_expressions": {
+          "n": 250,
+          "true_slot": 5,
+          "true_slot_name": "Organ11_BoolStack",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.588,
+          "blind_cortex_acc": 1.0,
+          "delta_pp": 41.2
+        },
+        "causal_judgement": {
+          "n": 187,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.492,
+          "base_direct_acc": 0.4866,
+          "blind_cortex_acc": 0.4706,
+          "delta_pp": -1.6
+        },
+        "date_understanding": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.448,
+          "base_direct_acc": 0.328,
+          "blind_cortex_acc": 0.288,
+          "delta_pp": -4.0
+        },
+        "disambiguation_qa": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.332,
+          "blind_cortex_acc": 0.332,
+          "delta_pp": 0.0
+        },
+        "dyck_languages": {
+          "n": 250,
+          "true_slot": 1,
+          "true_slot_name": "Organ10_DyckStack",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.284,
+          "blind_cortex_acc": 1.0,
+          "delta_pp": 71.6
+        },
+        "formal_fallacies": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.004,
+          "base_direct_acc": 0.508,
+          "blind_cortex_acc": 0.0,
+          "delta_pp": -50.8
+        },
+        "geometric_shapes": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.0,
+          "base_direct_acc": 0.096,
+          "blind_cortex_acc": 0.016,
+          "delta_pp": -8.0
+        },
+        "hyperbaton": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.768,
+          "blind_cortex_acc": 0.768,
+          "delta_pp": 0.0
+        },
+        "logical_deduction_five_objects": {
+          "n": 250,
+          "true_slot": 9,
+          "true_slot_name": "Organ15_PosetCSP",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.248,
+          "blind_cortex_acc": 0.536,
+          "delta_pp": 28.8
+        },
+        "logical_deduction_seven_objects": {
+          "n": 250,
+          "true_slot": 9,
+          "true_slot_name": "Organ15_PosetCSP",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.292,
+          "blind_cortex_acc": 0.52,
+          "delta_pp": 22.8
+        },
+        "logical_deduction_three_objects": {
+          "n": 250,
+          "true_slot": 9,
+          "true_slot_name": "Organ15_PosetCSP",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.444,
+          "blind_cortex_acc": 0.616,
+          "delta_pp": 17.2
+        },
+        "movie_recommendation": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.536,
+          "blind_cortex_acc": 0.536,
+          "delta_pp": 0.0
+        },
+        "multistep_arithmetic_two": {
+          "n": 250,
+          "true_slot": 6,
+          "true_slot_name": "Organ12_ArithStack",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.012,
+          "blind_cortex_acc": 1.0,
+          "delta_pp": 98.8
+        },
+        "navigate": {
+          "n": 250,
+          "true_slot": 2,
+          "true_slot_name": "Organ4_DiscSE2",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.588,
+          "blind_cortex_acc": 1.0,
+          "delta_pp": 41.2
+        },
+        "object_counting": {
+          "n": 250,
+          "true_slot": 8,
+          "true_slot_name": "Organ14_ObjCount",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.432,
+          "blind_cortex_acc": 0.536,
+          "delta_pp": 10.4
+        },
+        "penguins_in_a_table": {
+          "n": 146,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.4932,
+          "base_direct_acc": 0.4384,
+          "blind_cortex_acc": 0.3014,
+          "delta_pp": -13.7
+        },
+        "reasoning_about_colored_objects": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.552,
+          "base_direct_acc": 0.34,
+          "blind_cortex_acc": 0.248,
+          "delta_pp": -9.2
+        },
+        "ruin_names": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.46,
+          "blind_cortex_acc": 0.46,
+          "delta_pp": 0.0
+        },
+        "salient_translation_error_detection": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.988,
+          "base_direct_acc": 0.168,
+          "blind_cortex_acc": 0.168,
+          "delta_pp": 0.0
+        },
+        "snarks": {
+          "n": 178,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.5618,
+          "blind_cortex_acc": 0.5618,
+          "delta_pp": 0.0
+        },
+        "sports_understanding": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.068,
+          "base_direct_acc": 0.62,
+          "blind_cortex_acc": 0.492,
+          "delta_pp": -12.8
+        },
+        "temporal_sequences": {
+          "n": 250,
+          "true_slot": 7,
+          "true_slot_name": "Organ13_IntervalB24",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.288,
+          "blind_cortex_acc": 1.0,
+          "delta_pp": 71.2
+        },
+        "tracking_shuffled_objects_five_objects": {
+          "n": 250,
+          "true_slot": 4,
+          "true_slot_name": "Organ6_SinfTrack",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.156,
+          "blind_cortex_acc": 0.736,
+          "delta_pp": 58.0
+        },
+        "tracking_shuffled_objects_seven_objects": {
+          "n": 250,
+          "true_slot": 4,
+          "true_slot_name": "Organ6_SinfTrack",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.108,
+          "blind_cortex_acc": 0.808,
+          "delta_pp": 70.0
+        },
+        "tracking_shuffled_objects_three_objects": {
+          "n": 250,
+          "true_slot": 4,
+          "true_slot_name": "Organ6_SinfTrack",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.348,
+          "blind_cortex_acc": 0.704,
+          "delta_pp": 35.6
+        },
+        "web_of_lies": {
+          "n": 250,
+          "true_slot": 3,
+          "true_slot_name": "Organ5_Z2Parity",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.504,
+          "blind_cortex_acc": 1.0,
+          "delta_pp": 49.6
+        },
+        "word_sorting": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.016,
+          "blind_cortex_acc": 0.016,
+          "delta_pp": 0.0
+        }
+      },
+      "elapsed_sec": 3610.2
+    },
+    "Mamba-130M": {
+      "model_id": "state-spaces/mamba-130m-hf",
+      "arch": "Pure State-Space Model (ZERO Attention)",
+      "params_m": 129.1,
+      "d_llm": 768,
+      "base_weight_mutation": 0.0,
+      "total_questions": 6511,
+      "blind_router_acc_6511": 0.8499,
+      "quiet_14_false_positive_rate": 0.2423,
+      "unseen_chat_32_quiet_hits": "32/32",
+      "max_full_vocab_chat_kl_bits": 0.0,
+      "summary": {
+        "all_27_base_macro": 0.2606,
+        "all_27_blind_cortex_macro": 0.468,
+        "all_27_gain_pp": 20.74,
+        "covered_13_base_macro": 0.2394,
+        "covered_13_blind_cortex_macro": 0.7148,
+        "covered_13_gain_pp": 47.54,
+        "quiet_14_base_macro": 0.2803,
+        "quiet_14_blind_cortex_macro": 0.2388,
+        "quiet_14_delta_pp": -4.15
+      },
+      "subtasks_27": {
+        "boolean_expressions": {
+          "n": 250,
+          "true_slot": 5,
+          "true_slot_name": "Organ11_BoolStack",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.5,
+          "blind_cortex_acc": 1.0,
+          "delta_pp": 50.0
+        },
+        "causal_judgement": {
+          "n": 187,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.016,
+          "base_direct_acc": 0.4706,
+          "blind_cortex_acc": 0.4973,
+          "delta_pp": 2.67
+        },
+        "date_understanding": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.976,
+          "base_direct_acc": 0.2,
+          "blind_cortex_acc": 0.2,
+          "delta_pp": 0.0
+        },
+        "disambiguation_qa": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.988,
+          "base_direct_acc": 0.312,
+          "blind_cortex_acc": 0.312,
+          "delta_pp": 0.0
+        },
+        "dyck_languages": {
+          "n": 250,
+          "true_slot": 1,
+          "true_slot_name": "Organ10_DyckStack",
+          "blind_route_acc": 0.996,
+          "base_direct_acc": 0.08,
+          "blind_cortex_acc": 0.996,
+          "delta_pp": 91.6
+        },
+        "formal_fallacies": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.016,
+          "base_direct_acc": 0.484,
+          "blind_cortex_acc": 0.012,
+          "delta_pp": -47.2
+        },
+        "geometric_shapes": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.852,
+          "base_direct_acc": 0.0,
+          "blind_cortex_acc": 0.0,
+          "delta_pp": 0.0
+        },
+        "hyperbaton": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.992,
+          "base_direct_acc": 0.484,
+          "blind_cortex_acc": 0.484,
+          "delta_pp": 0.0
+        },
+        "logical_deduction_five_objects": {
+          "n": 250,
+          "true_slot": 9,
+          "true_slot_name": "Organ15_PosetCSP",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.192,
+          "blind_cortex_acc": 0.28,
+          "delta_pp": 8.8
+        },
+        "logical_deduction_seven_objects": {
+          "n": 250,
+          "true_slot": 9,
+          "true_slot_name": "Organ15_PosetCSP",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.148,
+          "blind_cortex_acc": 0.228,
+          "delta_pp": 8.0
+        },
+        "logical_deduction_three_objects": {
+          "n": 250,
+          "true_slot": 9,
+          "true_slot_name": "Organ15_PosetCSP",
+          "blind_route_acc": 0.984,
+          "base_direct_acc": 0.32,
+          "blind_cortex_acc": 0.392,
+          "delta_pp": 7.2
+        },
+        "movie_recommendation": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.984,
+          "base_direct_acc": 0.22,
+          "blind_cortex_acc": 0.212,
+          "delta_pp": -0.8
+        },
+        "multistep_arithmetic_two": {
+          "n": 250,
+          "true_slot": 6,
+          "true_slot_name": "Organ12_ArithStack",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.004,
+          "blind_cortex_acc": 1.0,
+          "delta_pp": 99.6
+        },
+        "navigate": {
+          "n": 250,
+          "true_slot": 2,
+          "true_slot_name": "Organ4_DiscSE2",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.42,
+          "blind_cortex_acc": 1.0,
+          "delta_pp": 58.0
+        },
+        "object_counting": {
+          "n": 250,
+          "true_slot": 8,
+          "true_slot_name": "Organ14_ObjCount",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.0,
+          "blind_cortex_acc": 0.572,
+          "delta_pp": 57.2
+        },
+        "penguins_in_a_table": {
+          "n": 146,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.9589,
+          "base_direct_acc": 0.2329,
+          "blind_cortex_acc": 0.2329,
+          "delta_pp": 0.0
+        },
+        "reasoning_about_colored_objects": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.48,
+          "base_direct_acc": 0.172,
+          "blind_cortex_acc": 0.116,
+          "delta_pp": -5.6
+        },
+        "ruin_names": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.82,
+          "base_direct_acc": 0.284,
+          "blind_cortex_acc": 0.252,
+          "delta_pp": -3.2
+        },
+        "salient_translation_error_detection": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.14,
+          "blind_cortex_acc": 0.14,
+          "delta_pp": 0.0
+        },
+        "snarks": {
+          "n": 178,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.6461,
+          "base_direct_acc": 0.4607,
+          "blind_cortex_acc": 0.4213,
+          "delta_pp": -3.93
+        },
+        "sports_understanding": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.456,
+          "blind_cortex_acc": 0.456,
+          "delta_pp": 0.0
+        },
+        "temporal_sequences": {
+          "n": 250,
+          "true_slot": 7,
+          "true_slot_name": "Organ13_IntervalB24",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.284,
+          "blind_cortex_acc": 1.0,
+          "delta_pp": 71.6
+        },
+        "tracking_shuffled_objects_five_objects": {
+          "n": 250,
+          "true_slot": 4,
+          "true_slot_name": "Organ6_SinfTrack",
+          "blind_route_acc": 0.848,
+          "base_direct_acc": 0.2,
+          "blind_cortex_acc": 0.664,
+          "delta_pp": 46.4
+        },
+        "tracking_shuffled_objects_seven_objects": {
+          "n": 250,
+          "true_slot": 4,
+          "true_slot_name": "Organ6_SinfTrack",
+          "blind_route_acc": 0.688,
+          "base_direct_acc": 0.144,
+          "blind_cortex_acc": 0.504,
+          "delta_pp": 36.0
+        },
+        "tracking_shuffled_objects_three_objects": {
+          "n": 250,
+          "true_slot": 4,
+          "true_slot_name": "Organ6_SinfTrack",
+          "blind_route_acc": 0.736,
+          "base_direct_acc": 0.316,
+          "blind_cortex_acc": 0.688,
+          "delta_pp": 37.2
+        },
+        "web_of_lies": {
+          "n": 250,
+          "true_slot": 3,
+          "true_slot_name": "Organ5_Z2Parity",
+          "blind_route_acc": 1.0,
+          "base_direct_acc": 0.504,
+          "blind_cortex_acc": 0.968,
+          "delta_pp": 46.4
+        },
+        "word_sorting": {
+          "n": 250,
+          "true_slot": 0,
+          "true_slot_name": "QUIET_HOST",
+          "blind_route_acc": 0.744,
+          "base_direct_acc": 0.008,
+          "blind_cortex_acc": 0.008,
+          "delta_pp": 0.0
+        }
+      },
+      "elapsed_sec": 3622.7
+    }
+  },
+  "verdict": "PARTIAL_PASS",
+  "receipt_sha256": "824a8eda75c27acd302d52680c706423a575000e7979d3b9080b52aa58dfd444"
+}

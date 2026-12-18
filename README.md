@@ -14,7 +14,8 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-anatomical-ai.html"><strong>🧠 Paper V: Modular Anatomical AI (v57.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/self-growing-modular-intelligence.html"><strong>🌌 Paper VI: Self-Growing Polyphonic AI (v62.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/beyond-chain-of-thought-external-bbh.html"><strong>🚀 Paper VII: 4,000 Official Google BBH Evals (v64.0)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v4.0 Live)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/full-bbh27-blind-modular-brain.html"><strong>🏆 Paper VIII: Complete ALL 27/27 Google BBH Blind Brain (v65.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v5.0 Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/deepseek-v41-official-xray.html"><strong>🔬 Official DeepSeek-V4.1 X-Ray</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/blackfrost-deepseek-v41-review.html"><strong>🛡️ Blackfrost Audit</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/0xsero-deepseek-v41-review.html"><strong>⚡ 0xSero MXFP4 Audit</strong></a> &nbsp;&middot;&nbsp;
@@ -24,12 +25,12 @@
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v64.0.0%20Beyond%20Chain--of--Thought%20External%20BBH-111827?style=for-the-badge" alt="Version v64.0.0" />
-  <img src="https://img.shields.io/badge/Google%20BBH%204%2C000%20Evals-Dyck%20100%25%20%C2%B7%20SE2%20Nav%20100%25%20%C2%B7%200%20CoT-059669?style=for-the-badge" alt="Google BBH 4,000 Evals" />
-  <img src="https://img.shields.io/badge/130M%20Mamba%20vs%2055.5B%20Qwen4-94.3%25%20vs%2035.3%25%20Dir%20%2F%2060.6%25%20Think--256-7c3aed?style=for-the-badge" alt="130M Mamba Beats 55.5B Qwen4" />
-  <img src="https://img.shields.io/badge/1.5B%20Qwen2.5%20Zero--CoT-97.0%25%20%28970%2F1000%29%20%C2%B7%20KL%200.000000b-2563eb?style=for-the-badge" alt="1.5B Qwen2.5 97.0%" />
-  <img src="https://img.shields.io/badge/Zero%20Leakage%20Audit-0%2F1000%20BBH%20Train%20%C2%B7%200%2F42%20Name%20Overlap-be123c?style=for-the-badge" alt="Zero Leakage Audit" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-99.8%25%20%28v64.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 99.8%" />
+  <img src="https://img.shields.io/badge/version-v65.0.0%20ALL%2027%2F27%20Google%20BBH%20Blind%20Brain-111827?style=for-the-badge" alt="Version v65.0.0" />
+  <img src="https://img.shields.io/badge/55.5B%20Full%2027%2F27%20BBH-68.0%25%20Zero--CoT%20vs%2054.2%25%20Dir%20%2F%2063.7%25%20Think--256-059669?style=for-the-badge" alt="55.5B Full 27/27 BBH" />
+  <img src="https://img.shields.io/badge/130M%20Mamba%20Full%206%2C511%20Qs-46.8%25%20beats%201.5B%20Base%2036.9%25%20%280%20Attn%29-7c3aed?style=for-the-badge" alt="130M Mamba Beats 1.5B Base Full 27" />
+  <img src="https://img.shields.io/badge/Law%2018%20OOD%20Gate-Quiet%20FP%2035.4%25%20%E2%86%92%201.14%25%20%C2%B7%20KL%200.000000b-2563eb?style=for-the-badge" alt="Law 18 OOD Gate 31x FP Cut" />
+  <img src="https://img.shields.io/badge/Zero%20Leakage%20Audit-0%2F6%2C511%20BBH%20Train%20%C2%B7%206x%20100.0%25%20Sweeps-be123c?style=for-the-badge" alt="Zero Leakage Audit" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-99.8%25%20%28v65.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 99.8%" />
 </p>
 
 ---

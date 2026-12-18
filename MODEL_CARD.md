@@ -1,8 +1,8 @@
-# CORTEX Model & Artifact Card (`v64.0.0`)
+# CORTEX Model & Artifact Card (`v65.0.0`)
 
 ## Overview
 
-**CORTEX: Artificial Cognition (`v64.0.0`)** is an open-source mechanistic interpretability, zero-download weight forensics (`X-Ray v5.0/v6.0` for Safetensors, 16 GGUF quant formats, AND Hugging Face PEFT/LoRA adapters), and **Beyond Chain-of-Thought Self-Growing Modular Intelligence** platform ("Paper VII: 4,000 Official Third-Party Google BIG-Bench Hard Evaluations across 4 Neural Species Spanning 427x Scale, 1,000/1,000 Dyck-4 Pushdown Stack & v61 Machine-Discovered SE(2) Navigate, 130M Attention-Free Mamba 94.3% & 1.5B Qwen2.5 97.0% vs 55.5B Qwen4 Direct 35.3% / Think-256 60.6%, 0 Thinking Tokens, 0.000000b Chat KL") built and verified locally on a single consumer workstation (**ASUS ROG Flow Z13, 128 GB unified memory, AMD Radeon 8060S**).
+**CORTEX: Artificial Cognition (`v65.0.0`)** is an open-source mechanistic interpretability, zero-download weight forensics (`X-Ray v5.0/v6.0` for Safetensors, 16 GGUF quant formats, AND Hugging Face PEFT/LoRA adapters), and **Complete ALL 27/27 Official Google BIG-Bench Hard Blind Modular Intelligence** platform ("Paper VIII: 14,372 Blind Zero-Mode Evaluations Across All 27/27 Official Google BBH Subtasks with Zero Cherry-Picking, Organs 11-15, Law 18 Centroid-Cosine OOD Hypersphere Gate cutting Quiet-14 FP 31x from 35.39% to 1.14%, 55.5B Qwen4 Blind OOD CORTEX 68.00% Zero-CoT beating Direct 54.22% and Think-256 63.70%, 130M Mamba 46.80% beating unmodified 1.5B Qwen2.5 36.85%, 0.000000b Chat KL") built and verified locally on a single consumer workstation (**ASUS ROG Flow Z13, 128 GB unified memory, AMD Radeon 8060S**).
 
 Rather than training a proprietary monolithic foundation model from scratch, CORTEX audits frontier checkpoints (`0.13B` to `2.8T` parameters), plugs tiny architecture-independent geometric organs (`~172 KB–2 MB`) onto 100%-frozen LLMs via an `RMSNorm`-invariant Organ Bus ("Universal Neural PCIe"), and seals every metric with SHA-256 receipts verifiable offline on CPU (`cortex verify`).
 

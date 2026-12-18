@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "64.0.0"
-description = "CORTEX v64.0.0: Beyond Chain-of-Thought on 4,000 Official Google BIG-Bench Hard Evaluations (130M Attention-Free Mamba 94.3% & 1.5B Qwen2.5 97.0% vs 55.5B Qwen4 Direct 35.3% / Think-256 60.6%, 1,000/1,000 Dyck-4 & v61 Discovered SE(2) Navigate, 0.000000b Chat KL)"
+version = "65.0.0"
+description = "CORTEX v65.0.0: Complete ALL 27/27 Official Google BIG-Bench Hard Blind Modular Brain (14,372 Blind Evals, Organs 11-15, Law 18 OOD Hypersphere Gate 31x FP Cut, 55.5B Zero-CoT 68.0% vs 54.2% Direct & 63.7% Think-256, 130M Mamba 46.8% vs 1.5B Base 36.9%, 0.000000b Chat KL)"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

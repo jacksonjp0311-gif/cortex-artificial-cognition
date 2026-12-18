@@ -1,0 +1,63 @@
+{
+  "schema_version": "cortex.preregistered_predictions.v65_full_bbh27",
+  "created_utc": "2026-12-18T01:55:00Z",
+  "author": "James Jackson (@unifiedenergy11)",
+  "benchmark": "Official Complete Google BIG-Bench Hard (ALL 27/27 subtasks, N=6,511 questions, ZERO cherry-picking)",
+  "strict_scientific_invariants": {
+    "zero_bbh_training_leakage": "0 / 6,511 official Google BBH examples ever enter organ training, arbiter training, validation, or tuning.",
+    "blind_zero_mode_routing": "At inference time across all 6,511 official BBH questions, NO subtask name, NO mode flag, and NO oracle router is provided. A single 10-slot BasalGangliaArbiter decides autonomously between QUIET_HOST_PASSTHROUGH (slot 0) and 9 algebraic organ families (slots 1..9 covering 13/27 BBH subtasks).",
+    "zero_eval_zero_regex": "Zero Python eval(), zero regex expression/entity parsers, zero 1-shot LLM transcription, zero Chain-of-Thought tokens.",
+    "zero_base_weight_mutation": "0 base host weights modified across Qwen2.5-1.5B, Mamba-130M, and Qwen4-35B-A3B.",
+    "general_chat_kl_budget_bits": 0.001,
+    "honest_reporting": "All 27 individual subtask before-and-after accuracies, arbiter routing accuracy, false-positive routing on the 14 quiet subtasks, and every failure published verbatim."
+  },
+  "organ_covered_subtasks_13_of_27": [
+    "dyck_languages",
+    "navigate",
+    "web_of_lies",
+    "tracking_shuffled_objects_three_objects",
+    "tracking_shuffled_objects_five_objects",
+    "tracking_shuffled_objects_seven_objects",
+    "boolean_expressions",
+    "multistep_arithmetic_two",
+    "temporal_sequences",
+    "object_counting",
+    "logical_deduction_three_objects",
+    "logical_deduction_five_objects",
+    "logical_deduction_seven_objects"
+  ],
+  "quiet_host_subtasks_14_of_27": [
+    "causal_judgement",
+    "date_understanding",
+    "disambiguation_qa",
+    "formal_fallacies",
+    "geometric_shapes",
+    "hyperbaton",
+    "movie_recommendation",
+    "penguins_in_a_table",
+    "reasoning_about_colored_objects",
+    "ruin_names",
+    "salient_translation_error_detection",
+    "snarks",
+    "sports_understanding",
+    "word_sorting"
+  ],
+  "predictions": {
+    "v65a_qwen25_1_5b_full_bbh27_n6511": {
+      "predicted_blind_router_acc_min": 0.92,
+      "predicted_quiet_14_subtasks_max_regression_pp": 1.0,
+      "predicted_covered_13_subtasks_gain_pp_min": 35.0,
+      "predicted_full_27_macro_gain_pp_min": 18.0,
+      "predicted_chat_kl_bits": 0.0
+    },
+    "v65a_mamba_130m_full_bbh27_n6511": {
+      "predicted_covered_13_subtasks_gain_pp_min": 30.0,
+      "predicted_full_27_macro_gain_pp_min": 15.0,
+      "predicted_chat_kl_bits": 0.0
+    },
+    "v65b_qwen4_55b_full_bbh27": {
+      "predicted_full_27_macro_gain_pp_min": 15.0,
+      "predicted_chat_kl_bits": 0.0
+    }
+  }
+}

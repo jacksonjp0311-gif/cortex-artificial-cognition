@@ -2374,6 +2374,51 @@ def main() -> int:
         f"v63-v64 Paper VII 4,000 Official Google BBH Evals 3/3 SHA-256 verified (55.5B={q4_macro*100:.1f}%, 1.5B={q15_macro*100:.1f}%, 130M_Mamba={mb_macro*100:.1f}%, 16/16_KL={kl64_max:.6f}b, 0_Leakage, SHA={str(d64.get('receipt_sha256',''))[:12]})",
     )
 
+    # 99. CORTEX v65A-v65B (Paper VIII): Complete ALL 27/27 Official Google BIG-Bench Hard Blind Modular Brain & Law 18 OOD Gate
+    v65_files = [
+        "v65a_full_bbh27_blind_brain.json",
+        "v65b_full_bbh27_55b_qwen4.json",
+    ]
+    v65_docs: dict[str, Any] = {}
+    ok65_sha = True
+    for fname in v65_files:
+        fp = DATA_DIR / fname
+        if not fp.exists():
+            ok65_sha = False
+            break
+        d_i = json.loads(fp.read_text(encoding="utf-8"))
+        body_i = {k: v for k, v in d_i.items() if k != "receipt_sha256"}
+        h_ind = hashlib.sha256(json.dumps(body_i, indent=2).encode("utf-8")).hexdigest()
+        if d_i.get("receipt_sha256") != h_ind:
+            ok65_sha = False
+        v65_docs[fname] = d_i
+    d65a = v65_docs.get("v65a_full_bbh27_blind_brain.json", {})
+    d65b = v65_docs.get("v65b_full_bbh27_55b_qwen4.json", {})
+    q15_27 = d65a.get("species", {}).get("Qwen2.5-1.5B", {})
+    mb_27 = d65a.get("species", {}).get("Mamba-130M", {})
+    q55_sum = d65b.get("summary", {})
+    kl65_max = max(
+        q15_27.get("max_full_vocab_chat_kl_bits", 1.0),
+        mb_27.get("max_full_vocab_chat_kl_bits", 1.0),
+        d65b.get("max_248k_chat_kl_bits", 1.0),
+    )
+    check(
+        ok65_sha
+        and d65a.get("total_subtasks") == 27
+        and d65a.get("total_blind_evaluations") == 13022
+        and d65a.get("zero_bbh_training_leakage") is True
+        and d65b.get("total_subtasks") == 27
+        and d65b.get("law18_ood_hypersphere_gate") is True
+        and d65b.get("quiet_14_false_positive_rate", 1.0) < 0.02
+        and q55_sum.get("all_27_blind_cortex_macro", 0.0) > q55_sum.get("all_27_base_think256_macro", 1.0)
+        and q55_sum.get("all_27_base_think256_macro", 0.0) > q55_sum.get("all_27_base_direct_macro", 1.0)
+        and mb_27.get("summary", {}).get("all_27_blind_cortex_macro", 0.0) > q15_27.get("summary", {}).get("all_27_base_macro", 1.0)
+        and kl65_max <= 1e-6
+        and (REPO_ROOT / "docs/full-bbh27-blind-modular-brain.html").exists()
+        and (REPO_ROOT / "docs/assets/v65_full_bbh27_blind_brain.svg").exists(),
+        f"v65A-v65B Paper VIII Complete ALL 27/27 Official Google BBH 2/2 SHA-256 verified (55.5B_OOD={q55_sum.get('all_27_blind_cortex_macro',0)*100:.2f}%>Think256={q55_sum.get('all_27_base_think256_macro',0)*100:.2f}%>Dir={q55_sum.get('all_27_base_direct_macro',0)*100:.2f}%, Law18_QuietFP={d65b.get('quiet_14_false_positive_rate',1)*100:.2f}%, Mamba130M={mb_27.get('summary',{}).get('all_27_blind_cortex_macro',0)*100:.2f}%>1.5B_Base={q15_27.get('summary',{}).get('all_27_base_macro',0)*100:.2f}%, KL={kl65_max:.6f}b, SHA={str(d65b.get('receipt_sha256',''))[:12]})",
+    )
+
     print("\n" + (f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 
