@@ -1,0 +1,172 @@
+{
+  "schema": "symbiote.v2.phase4_edge_triad.v1",
+  "elapsed_seconds": 1608.78,
+  "zero_55b_at_runtime": true,
+  "runtime_footprint_gb_q4": 6.0,
+  "runtime_footprint_gb_bf16_7b_15b_130m": 17.8,
+  "base_weight_mutation": 0.0,
+  "unseen_chat_32_quiet_hits": "32/32",
+  "max_chat_kl_bits": 0.0,
+  "bbh27_all": {
+    "n_total": 1350,
+    "qwen25_7b_base_direct": 0.46,
+    "unmodified_55b_base_direct_ref": 0.5726,
+    "unmodified_55b_think256_ref": 0.637,
+    "edge_triad_acc": 0.6681,
+    "gain_vs_55b_direct_pp": 9.55,
+    "gain_vs_55b_think256_pp": 3.11,
+    "quiet_10_fp_rate": 0.028,
+    "subtasks_27": {
+      "boolean_expressions": {
+        "true_slot": 5,
+        "base_7b_dir": 0.74,
+        "edge_triad_acc": 1.0
+      },
+      "causal_judgement": {
+        "true_slot": 0,
+        "base_7b_dir": 0.52,
+        "edge_triad_acc": 0.52
+      },
+      "date_understanding": {
+        "true_slot": 11,
+        "base_7b_dir": 0.64,
+        "edge_triad_acc": 0.64
+      },
+      "disambiguation_qa": {
+        "true_slot": 0,
+        "base_7b_dir": 0.46,
+        "edge_triad_acc": 0.46
+      },
+      "dyck_languages": {
+        "true_slot": 1,
+        "base_7b_dir": 0.14,
+        "edge_triad_acc": 0.92
+      },
+      "formal_fallacies": {
+        "true_slot": 0,
+        "base_7b_dir": 0.56,
+        "edge_triad_acc": 0.56
+      },
+      "geometric_shapes": {
+        "true_slot": 13,
+        "base_7b_dir": 0.34,
+        "edge_triad_acc": 0.34
+      },
+      "hyperbaton": {
+        "true_slot": 0,
+        "base_7b_dir": 0.62,
+        "edge_triad_acc": 0.62
+      },
+      "logical_deduction_five_objects": {
+        "true_slot": 14,
+        "base_7b_dir": 0.46,
+        "edge_triad_acc": 0.46
+      },
+      "logical_deduction_seven_objects": {
+        "true_slot": 14,
+        "base_7b_dir": 0.46,
+        "edge_triad_acc": 0.48
+      },
+      "logical_deduction_three_objects": {
+        "true_slot": 14,
+        "base_7b_dir": 0.68,
+        "edge_triad_acc": 0.66
+      },
+      "movie_recommendation": {
+        "true_slot": 0,
+        "base_7b_dir": 0.58,
+        "edge_triad_acc": 0.58
+      },
+      "multistep_arithmetic_two": {
+        "true_slot": 6,
+        "base_7b_dir": 0.0,
+        "edge_triad_acc": 1.0
+      },
+      "navigate": {
+        "true_slot": 2,
+        "base_7b_dir": 0.54,
+        "edge_triad_acc": 1.0
+      },
+      "object_counting": {
+        "true_slot": 8,
+        "base_7b_dir": 0.28,
+        "edge_triad_acc": 0.56
+      },
+      "penguins_in_a_table": {
+        "true_slot": 12,
+        "base_7b_dir": 0.52,
+        "edge_triad_acc": 0.44
+      },
+      "reasoning_about_colored_objects": {
+        "true_slot": 0,
+        "base_7b_dir": 0.64,
+        "edge_triad_acc": 0.48
+      },
+      "ruin_names": {
+        "true_slot": 0,
+        "base_7b_dir": 0.56,
+        "edge_triad_acc": 0.56
+      },
+      "salient_translation_error_detection": {
+        "true_slot": 0,
+        "base_7b_dir": 0.48,
+        "edge_triad_acc": 0.48
+      },
+      "snarks": {
+        "true_slot": 0,
+        "base_7b_dir": 0.82,
+        "edge_triad_acc": 0.82
+      },
+      "sports_understanding": {
+        "true_slot": 0,
+        "base_7b_dir": 0.62,
+        "edge_triad_acc": 0.62
+      },
+      "temporal_sequences": {
+        "true_slot": 7,
+        "base_7b_dir": 0.62,
+        "edge_triad_acc": 0.98
+      },
+      "tracking_shuffled_objects_five_objects": {
+        "true_slot": 4,
+        "base_7b_dir": 0.2,
+        "edge_triad_acc": 0.86
+      },
+      "tracking_shuffled_objects_seven_objects": {
+        "true_slot": 4,
+        "base_7b_dir": 0.24,
+        "edge_triad_acc": 0.92
+      },
+      "tracking_shuffled_objects_three_objects": {
+        "true_slot": 4,
+        "base_7b_dir": 0.3,
+        "edge_triad_acc": 0.8
+      },
+      "web_of_lies": {
+        "true_slot": 3,
+        "base_7b_dir": 0.4,
+        "edge_triad_acc": 0.98
+      },
+      "word_sorting": {
+        "true_slot": 10,
+        "base_7b_dir": 0.0,
+        "edge_triad_acc": 0.3
+      }
+    }
+  },
+  "cruxeval_i": {
+    "n": 100,
+    "qwen25_7b_solo_organ16_ref": 0.25,
+    "unmodified_55b_1shot_ref": 0.46,
+    "solved_by_15b_tree": 34,
+    "solved_by_7b_escalation": 13,
+    "edge_triad_acc": 0.47,
+    "gain_vs_55b_1shot_pp": 1.0
+  },
+  "preregistered_checks": {
+    "proof_8a_bbh27_pass": false,
+    "proof_8b_cruxeval_pass": false
+  },
+  "verdict": "PARTIAL_PASS",
+  "receipt_sha256": "89a0a8b0f614bbb60180ae129de7c4467f736415d3dc0002dddab151df3596c4"
+}

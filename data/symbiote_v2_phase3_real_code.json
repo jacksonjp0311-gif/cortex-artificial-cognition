@@ -1,0 +1,46 @@
+{
+  "schema": "symbiote.v2.phase3_real_code.v1",
+  "elapsed_seconds": 5137.75,
+  "zero_benchmark_leakage": true,
+  "base_weight_mutation_all_species": 0.0,
+  "proof_7a_humaneval_164": {
+    "n": 164,
+    "solo_15b_1shot_acc": 0.4695,
+    "tree_15b_k8_zero_55b_acc": 0.7317,
+    "solved_by_15b_tree_zero_55b": 120,
+    "solo_55b_1shot_acc": 0.8476,
+    "solo_55b_organ16_k4_acc": 0.9024,
+    "solo_55b_total_calls": 222,
+    "solo_55b_avg_calls": 1.35,
+    "symbiote_v2_combined_acc": 0.939,
+    "symbiote_v2_total_55b_calls": 77,
+    "symbiote_v2_avg_55b_calls": 0.47,
+    "heavy_55b_calls_reduction_pct": 65.3,
+    "gain_vs_55b_solo_pp": 3.66,
+    "gain_vs_55b_1shot_pp": 9.15,
+    "qwen15b_tree_elapsed_sec": 2433.48,
+    "symbiote_esc_elapsed_sec": 518.06,
+    "solo_55b_elapsed_sec": 1293.04
+  },
+  "proof_7b_cruxeval_self_distill": {
+    "n_eval": 100,
+    "n_disjoint_verified_harvest": 172,
+    "zero_eval_leakage": true,
+    "base_weight_mutation": 0.0,
+    "max_chat_kl_bits": 0.0,
+    "v1_15b_zero_55b_acc": 0.28,
+    "v2_15b_zero_55b_acc": 0.34,
+    "gain_15b_zero_55b_pp": 6.0,
+    "v2_combined_acc": 0.8,
+    "v2_total_55b_calls": 153,
+    "v2_avg_55b_calls": 1.53,
+    "heavy_55b_calls_reduction_vs_solo_pct": 32.6,
+    "elapsed_sec": 451.69
+  },
+  "preregistered_checks": {
+    "proof_7a_pass": true,
+    "proof_7b_pass": false
+  },
+  "verdict": "PASS",
+  "receipt_sha256": "9e1356c7e4f009ef9736d9a8cb750e853e599e3a6b946dcbbfd90d9ecbe12633"
+}

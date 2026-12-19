@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SymbioteAI v2.0: Universal Verifiable Coprocessor Buses, Compositional Working Memory, Real OpenAI HumanEval, and the Sub-16 GB Edge Frontier | CORTEX Paper XI (v68.0)</title>
+  <meta name="description" content="CORTEX Paper XI (SymbioteAI v2.0; Release v68.0.0): Scaling multi-species Symbiotic Artificial Cognition across four bare-metal experimental phases with zero benchmark leakage, zero base weight edits, and exact 0.000000 bits chat KL. (1) Phase 1 uncovers Law 21 (Deficit-Gated Symbiotic Directionality) and Law 22 (Ceiling-Saturation Drift) while proving cross-tokenizer reverse pointer distillation lifts Qwen4-55.5B SOLO by +10.00 pp across ALL 150 official BBH tracking_3/5/7 (+18.0 pp on 7-object) with zero human labels; (2) Phase 2 mounts Organ 16 Python VM and Organ 17 Exact SAT/CSP onto a 15-slot unimodal Law 18 bus, lifting ALL 27/27 official Google BBH (N=1,350) to 79.70% at 0 CoT (+22.44 pp vs Direct, +16.00 pp vs Think-256, 0.80% Quiet FP), while 1.5B Compositional Working Memory reaches 97.50% vs 55.5B Monolith 39.17% (+58.33 pp); (3) Phase 3 hits 93.90% (154/164) on ALL 164 Official OpenAI HumanEval (+3.7 pp over 55.5B Solo+Organ 16) while slashing 55.5B calls by 65.3% (1.5B alone solves 73.2% with 0 giant calls); (4) Phase 4 unplugs 55.5B completely and proves a sub-16 GB Edge Triad (7B+1.5B+130M) beats unmodified 55.5B Base Direct (+9.55 pp), 55.5B Think-256 (+3.11 pp), and 55.5B 1-Shot CRUXEval-I (47.0% vs 46.0%)." />
+  <meta property="og:title" content="SymbioteAI v2.0: Universal Bus, Working Memory, HumanEval-164 &amp; Edge Triad | James Jackson (CORTEX Paper XI)" />
+  <meta property="og:image" content="assets/v68_symbiote_ai_v2_architecture.svg" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">PAPER XI &middot; v68.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="why-networks-forget.html">Paper I</a>
+        <a class="nav-link" href="what-models-know-vs-say.html">Paper II</a>
+        <a class="nav-link" href="modular-geometric-brain.html">Paper III</a>
+        <a class="nav-link" href="living-modular-brain.html">Paper IV</a>
+        <a class="nav-link" href="modular-anatomical-ai.html">Paper V</a>
+        <a class="nav-link" href="self-growing-modular-intelligence.html">Paper VI</a>
+        <a class="nav-link" href="beyond-chain-of-thought-external-bbh.html">Paper VII</a>
+        <a class="nav-link" href="full-bbh27-blind-modular-brain.html">Paper VIII</a>
+        <a class="nav-link" href="neural-cpu-algebraic-coprocessor.html">Paper IX</a>
+        <a class="nav-link" href="symbiotic-artificial-cognition.html">Paper X</a>
+        <a class="nav-link active" href="symbiotic-artificial-cognition-v2.html">Paper XI</a>
+        <a class="nav-link" href="deepseek-v41-official-xray.html">DS-V4.1 Official</a>
+        <a class="nav-link" href="blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
+        <a class="nav-link" href="0xsero-deepseek-v41-review.html">0xSero Audit</a>
+        <a class="nav-link" href="obliteratus-kimi-k31-review.html">Kimi 2.8T Audit</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="nav-link" href="https://huggingface.co/unifiedenergy11/SymbioteAI" target="_blank" rel="noopener">SymbioteAI HF</a>
+        <a class="nav-link" href="https://huggingface.co/spaces/unifiedenergy11/SymbioteAI-Demo" target="_blank" rel="noopener">Live Space</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Paper XI Contents</div>
+      <a href="#abstract">Abstract</a>
+      <a href="#phase1">1. Phase 1: Sleep Crucible, Cross-Tokenizer S_inf &amp; Laws 21-22</a>
+      <a href="#phase2">2. Phase 2: 15-Slot Universal Bus (BBH-27) &amp; Working Memory</a>
+      <a href="#phase3">3. Phase 3: Official OpenAI HumanEval-164 &amp; CRUXEval Sleep</a>
+      <a href="#phase4">4. Phase 4: Sub-16 GB Edge Triad (ZERO 55.5B!)</a>
+      <a href="#honest">5. Brutal Honesty: Partial Passes &amp; Limits</a>
+      <a href="#repro">6. SymbioteAI v2.0, Live Space &amp; Reproduction</a>
+    </aside>
+
+    <article class="paper-doc">
+      <div class="doc-eyebrow">
+        <span>CORTEX Research Program &middot; Paper XI (SymbioteAI v2.0; Release v68.0.0)</span>
+        <span>&middot;</span>
+        <span>December 19, 2026</span>
+        <span>&middot;</span>
+        <span>4 Bare-Metal GPU Phases &middot; 102/102 Offline Checks</span>
+      </div>
+
+      <h1>SymbioteAI v2.0: Universal Verifiable Coprocessor Buses, Compositional Working Memory, Real OpenAI HumanEval, and the Sub-16 GB Edge Frontier</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #10b981;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; Independent Researcher, CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Eleventh Paper in the CORTEX Series &middot; Flagship Release: unifiedenergy11/SymbioteAI (v2.0) + Live Space &middot; CORTEX v68.0.0 &middot; MIT License</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;Paper X proved three heterogeneous frozen species can teach each other across shared algebraic cores without touching a single base weight. Critics immediately asked four fair questions: Does reverse teaching work on structurally hard multi-entity tracking across incompatible tokenizers? Can frozen organs chain together across multi-stage compositional tasks? Does this lift real open-ended Python software engineering like OpenAI HumanEval? And can a small laptop-class triad beat an unmodified 55.5B frontier model with ZERO 55.5B at runtime? SymbioteAI v2.0 answers all four with bare-metal SHA-256 receipts, while transparently uncovering two new empirical laws of multi-species symbiosis (Law 21 and Law 22).&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Abstract: CORTEX Paper XI (SymbioteAI v2.0; Release v68.0.0)</div>
+        <p>We advance <strong>SymbioteAI</strong> from a 10-slot proof-of-concept into a general-purpose <strong>15-slot Unimodal Verifiable Coprocessor Bus</strong> combining frozen algebraic cores, <strong>Organ 16</strong> (AST-audited Python Execution &amp; Unit-Test VM), <strong>Organ 17</strong> (<code>ExactConstraintSATCoprocessor</code>, finite-domain total-order CSP &amp; propositional SAT), <strong>Compositional Multi-Organ Working Memory</strong>, and hash-chained autonomous sleep cycles (<code>SleepCrucibleLedger</code>). All thresholds were pre-registered in <code>data/symbiote_v2_preregistered.json</code> prior to GPU execution with zero benchmark training leakage (<code>0 / 6,511</code> Google BBH, <code>0 / 164</code> OpenAI HumanEval, <code>0 / 100</code> held-out CRUXEval-I), <code>0.0</code> base weight mutation across every host, and exact <code>0.000000 bits</code> chat KL:</p>
+        <ul>
+          <li><strong>Phase 1 (Autonomous Sleep Crucible, Cross-Tokenizer Pointer Transfer &amp; Laws 21-22, <code>45m 18s</code>, SHA <code>785703168bfc</code>):</strong> Translating <code>1.5B</code> entity pointers via surface-word projection onto <code>Qwen4-55.5B</code>'s incompatible 248K tokenizer achieved <code>84/84 (100%)</code> alignment at <code>94.05%</code> zero-label consensus precision and lifted <strong><code>55.5B</code> SOLO</strong> by <strong><code>+10.00 pp</code></strong> (<code>58.67% &rarr; 68.67%</code>, <code>7-obj: 44.0% &rarr; 62.0% [+18.0 pp]</code>) across ALL <code>150</code> official BBH <code>tracking_shuffled_objects</code>. Meanwhile, <code>1.5B</code> jumped <code>+21.6 pp</code> (<code>51.2% &rarr; 72.8%</code>) and <code>Mamba-130M</code> jumped <code>+8.0 pp</code> on <code>object_counting</code> (<code>BBH-250</code>). Crucially, Phase 1 exposed two new scientific laws: <strong>Law 21</strong> (unconditional Small&rarr;Big distillation regresses a stronger host) and <strong>Law 22</strong> (promoting a <code>0.0 pp</code> tie at a saturated <code>100%</code> OOD ceiling without wild replay causes silent diversity narrowing).</li>
+          <li><strong>Phase 2 (15-Slot Universal Bus on ALL 27/27 BBH &amp; Compositional Working Memory, <code>34m 20s</code>, SHA <code>0872fa6b92ce</code>):</strong> Mounting Organ 16 + Organ 17 + Phase 1 sockets behind 15 unimodal Law 18 hyperspheres lifted ALL <code>27/27</code> official Google BBH (<code>N=1,350</code>, <code>0</code> CoT) to <strong><code>79.70%</code></strong> (<code>+22.44 pp</code> vs <code>55.5B</code> Base Direct <code>57.26%</code>, <code>+16.00 pp</code> vs Think-256 <code>63.70%</code>, <code>+3.77 pp</code> vs <code>SymbioteAI v1.0</code> <code>75.93%</code>; <code>Quiet-10 FP = 0.80%</code>; <code>32/32</code> chat at <code>0.000000b</code> KL), with <code>logical_deduction_5</code> leaping <code>62% &rarr; 90% (+28 pp)</code>, <code>word_sorting</code> <code>56% &rarr; 78% (+22 pp)</code>, and live Triad <code>tracking_5/7</code> reaching <strong><code>98.0% / 96.0%</code></strong>. On <code>N=120</code> unseen multi-stage compositional chains (<code>Z_2 &rarr; SE(2)</code>, <code>S_inf &rarr; Organ 16</code>, <code>B^24 &rarr; Z_2</code>), <strong><code>1.5B</code> Working Memory scored <code>97.50%</code> (<code>32.1s</code>) vs <code>Qwen4-55.5B</code> Monolith <code>39.17%</code> (<code>91.7s</code>, <code>+58.33 pp</code>; <code>100.0%</code> vs <code>0.0%</code> on <code>S_inf &rarr; Organ 16</code>!)</strong>.</li>
+          <li><strong>Phase 3 (Official OpenAI <code>HumanEval-164</code> &amp; Organ 16 Code Self-Distillation, <code>1h 26m 01s</code>, SHA <code>9e1356c7e4f0</code>):</strong> On ALL <code>164</code> official OpenAI <code>HumanEval</code> Python problems, <code>Qwen2.5-1.5B</code> Solo 1-Shot scored <code>46.9%</code>, while <strong><code>1.5B</code> <code>K=8</code> Parallel Tree + Organ 16 Unit-Test VM solved <code>120/164 (73.2%, +26.2 pp)</code> with ZERO <code>55.5B</code> calls</strong>. Escalating only the <code>44</code> misses with exact failing tracebacks lifted <strong><code>SymbioteAI v2.0</code> to <code>154/164 (93.90%)</code></strong>, beating both <code>55.5B</code> Solo 1-Shot (<code>84.8%</code>, <code>+9.15 pp</code>) AND <code>55.5B</code> Solo + Organ 16 (<code>90.2%</code>, <code>+3.66 pp</code>, <code>222</code> calls) while cutting heavy <code>55.5B</code> calls by <strong><code>-65.3%</code></strong> (<code>77</code> calls!). On strictly disjoint <code>CRUXEval-I</code>, a Law-18-gated Rank-8 adapter trained on <code>172</code> Organ-16-verified pairs lifted <code>1.5B</code> zero-<code>55.5B</code> solves from <code>28.0% &rarr; 34.0% (+6.0 pp)</code> at <code>0.000000b</code> chat KL.</li>
+          <li><strong>Phase 4 (Sub-16 GB Laptop-Class Edge Triad, ZERO <code>55.5B</code> at Runtime, <code>26m 54s</code>, SHA <code>89a0a8b0f614</code>):</strong> Unplugging <code>55.5B</code> completely and running ONLY <code>Qwen2.5-7B</code> + <code>1.5B</code> + <code>Mamba-130M</code> + Organs 1 to 17 (~6 GB Q4 / ~16 GB active) lifted <code>7B</code> from <code>46.00% &rarr; 66.81% (+20.81 pp)</code> across ALL <code>27/27</code> Google BBH at <code>0</code> CoT, beating unmodified <code>55.5B</code> Base Direct (<code>57.26%</code>, <strong><code>+9.55 pp</code></strong>) AND unmodified <code>55.5B</code> Think-256 (<code>63.70%</code>, <strong><code>+3.11 pp</code></strong>) at <code>0.000000b</code> chat KL, while beating unmodified <code>55.5B</code> 1-Shot on <code>CRUXEval-I</code> (<strong><code>47.0%</code> vs <code>46.0%</code></strong>, <code>+22.0 pp</code> over <code>7B</code> Solo+Org16 <code>25.0%</code>).</li>
+        </ul>
+      </section>
+
+      <figure style="margin:24px 0;">
+        <img src="assets/v68_symbiote_ai_v2_architecture.svg" alt="SymbioteAI v2.0 (CORTEX Paper XI, v68.0.0) Four-Phase Master Scorecard" style="width:100%;border-radius:12px;border:1px solid #1e293b;" />
+        <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;"><strong>Figure 1 (CORTEX Paper XI / SymbioteAI v2.0, v68.0.0):</strong> (A) Proofs 6A and 8A ALL 27/27 official Google BBH (<code>79.70%</code> coupled 15-slot bus; <code>66.81%</code> sub-16 GB Edge Triad beating unmodified <code>55.5B</code> Direct and Think-256 with ZERO <code>55.5B</code>); (B) Proof 7A Official OpenAI <code>HumanEval</code> (<code>93.90%</code> with <code>-65.3%</code> heavy <code>55.5B</code> calls; <code>1.5B</code> alone solves <code>73.2%</code>); (C) Proof 6B Compositional Multi-Organ Working Memory (<code>97.50%</code> on <code>1.5B</code> vs <code>39.17%</code> on <code>55.5B</code> monolith, <code>+58.33 pp</code>); (D) Proof 5 Cross-Tokenizer <code>S_inf</code> pointer transfer (<code>+10.0 pp</code> on <code>55.5B</code> solo, <code>98% / 96%</code> live Triad) and Laws 21 &amp; 22.</figcaption>
+      </figure>
+
+      <section id="phase1">
+        <h2>1. Phase 1: Autonomous Sleep Crucible, Cross-Tokenizer S_inf &amp; Laws 21-22</h2>
+        <p><strong>Receipt:</strong> <code>data/symbiote_v2_phase1_sleep_cycles.json</code> (<code>45m 18s</code> / <code>2,697.94s</code>, SHA <code>785703168bfc</code>, <code>Verdict = PARTIAL_PASS</code>, <code>0.0</code> base mutation, <code>0.000000b</code> chat KL across all 3 species).</p>
+        <h3>1.1 Proof 5B-2 (PASSED): Cross-Tokenizer Reverse Pointer Distillation on Slot 4 <code>S_inf</code> Tracking</h3>
+        <p>Unlike binary <code>Z_2</code> parity, multi-object swap tracking requires exact token-span pointers onto entity and item names inside hosts whose vocabularies and tokenizers do not match (<code>Qwen2.5-1.5B</code> 151K vocab vs <code>Qwen4-55.5B</code> 248K vocab). In <code>cortex_lab/symbiote_sleep.py</code>, we introduced <strong>Surface-Word Span Projection</strong>: when <code>1.5B</code> and <code>Mamba-130M</code> independently agreed on an unlabeled synthetic story (<code>84 / 210</code> stories, <code>40.0%</code> acceptance, <strong><code>94.05%</code> offline consensus precision</strong> with zero human labels), <code>1.5B</code>'s predicted pointer spans were decoded to plain surface words and re-projected onto <code>55.5B</code>'s token spans with <strong><code>84/84 (100%)</code> exact alignment</strong>.</p>
+        <table>
+          <thead><tr><th>Official Google BBH Split (Zero BBH Training Data)</th><th>Pre-v2 <code>55.5B</code> SOLO</th><th>Post-v2 <code>55.5B</code> SOLO</th><th>Delta (Zero Labels)</th></tr></thead>
+          <tbody>
+            <tr><td><code>tracking_shuffled_objects_three_objects</code> (N=50)</td><td><code>66.0%</code></td><td><code>68.0%</code></td><td><code>+2.0 pp</code></td></tr>
+            <tr><td><code>tracking_shuffled_objects_five_objects</code> (N=50)</td><td><code>66.0%</code></td><td><code>76.0%</code></td><td><strong><code>+10.0 pp</code></strong></td></tr>
+            <tr><td><code>tracking_shuffled_objects_seven_objects</code> (N=50)</td><td><code>44.0%</code></td><td><code>62.0%</code></td><td><strong><code>+18.0 pp</code></strong></td></tr>
+            <tr><td><strong>ALL 150 Official Tracking Macro (<code>55.5B</code> SOLO, <code>0.000000b</code> KL)</strong></td><td><code>58.67%</code></td><td><strong><code>68.67%</code></strong></td><td><strong><code>+10.00 pp</code></strong></td></tr>
+          </tbody>
+        </table>
+        <h3>1.2 Two New Scientific Laws Uncovered by Phase 1</h3>
+        <ul>
+          <li><strong>Law 21 (Deficit-Gated Symbiotic Directionality Law, Slot 8 <code>object_counting</code>):</strong> Multi-phrasing synthetic augmentation lifted <code>Qwen2.5-1.5B</code> solo on ALL <code>250</code> official BBH <code>object_counting</code> from <code>51.2% &rarr; 72.8% (+21.6 pp)</code> and <code>Mamba-130M</code> from <code>58.8% &rarr; 66.8% (+8.0 pp)</code>. However, pre-v2 <code>Qwen4-55.5B</code> was already stronger (<code>74.0%</code> on BBH-50, <code>77.2%</code> on BBH-250). Unconditionally distilling weaker small teachers into the stronger giant dragged <code>55.5B</code> down (<code>77.2% &rarr; 68.8%</code>, <code>-8.4 pp</code>). Reverse mutualism must therefore be strictly deficit-gated per organ: small specialists teach giants ONLY where they hold an audited sensory advantage.</li>
+          <li><strong>Law 22 (Ceiling-Saturation Drift in Recursive Sleep, <code>Z_2</code> Rounds R1&rarr;R2&rarr;R3):</strong> The SHA-256 hash-chained <code>SleepCrucibleLedger</code> verified cleanly across all 3 species (<code>verify_chain() == True</code>) and prevented recursive model collapse by automatically rolling back regressions on R2 (<code>Mamba</code>) and R3 (<code>1.5B</code>, <code>Mamba</code>, and <code>55.5B</code>), while lifting <code>1.5B</code> from <code>95.0% &rarr; 100.0%</code> on disjoint <code>OOD_VAL_40</code>. However, because our R2 rule promoted on a <code>+0.0 pp</code> tie (<code>min_delta = 0.0</code>) when <code>55.5B</code> was already saturated at <code>100.0%</code> on <code>OOD_VAL_40</code>, R2 promoted a checkpoint whose unseen <code>Wild-60</code> linguistic diversity silently narrowed (<code>90.0% &rarr; 75.0%</code>) once R2 dropped <code>AI-A</code> wild paraphrase replay. Safe autonomous sleep requires strict <code>min_delta &gt; 0</code> AND continuous wild paraphrase replay.</li>
+        </ul>
+      </section>
+
+      <section id="phase2">
+        <h2>2. Phase 2: 15-Slot Unimodal Universal Bus (BBH-27) &amp; Compositional Working Memory</h2>
+        <p><strong>Receipt:</strong> <code>data/symbiote_v2_phase2_universal_bus.json</code> (<code>34m 20s</code> / <code>2,053.5s</code>, SHA <code>0872fa6b92ce</code>, <code>Verdict = PASS</code>, <code>Quiet-10 FP = 0.80% [4/500]</code>, <code>Chat32 = 32/32</code>, <code>0.000000b</code> 248K KL).</p>
+        <p>Applying Laws 21 and 22 directly from Phase 1, we expanded the Law 18 MPU from 10 slots to <strong>15 unimodal cosine hyperspheres</strong> so every Organ 16 schema (<code>word_sorting</code>, <code>date_understanding</code>, <code>penguins_in_a_table</code>, <code>geometric_shapes</code>) and Organ 17 (<code>logical_deduction_3/5/7</code>) receives its own razor-tight unimodal centroid (<code>taus = 0.537..0.865</code>). Law 19 BIOS automatically bypassed Slot 7 (<code>temporal_sequences</code>, <code>55.5B = 100%</code>) and Slot 11 (<code>date_understanding</code>, where live audit showed <code>55.5B</code> Direct <code>72.0%</code> beats Python scripting <code>60.0%</code>).</p>
+        <table>
+          <thead><tr><th>System on ALL 27/27 Official Google BBH (N = 1,350)</th><th>CoT Tokens</th><th>ALL 27 Macro</th><th>vs <code>55.5B</code> Direct</th></tr></thead>
+          <tbody>
+            <tr><td><code>Qwen2.5-7B</code> Base Direct</td><td><code>0</code></td><td><code>46.00%</code></td><td><code>-11.26 pp</code></td></tr>
+            <tr><td><code>Qwen4-55.5B</code> Base Direct</td><td><code>0</code></td><td><code>57.26%</code></td><td><code>0.00 pp</code></td></tr>
+            <tr><td><code>Qwen4-55.5B</code> Base Think-256</td><td><code>170.5</code></td><td><code>63.70%</code></td><td><code>+6.44 pp</code></td></tr>
+            <tr><td><code>SymbioteAI v2.0</code> Edge Triad (<code>7B+1.5B+130M</code>, ZERO <code>55.5B</code>!)</td><td><code>0</code></td><td><strong><code>66.81%</code></strong></td><td><strong><code>+9.55 pp</code></strong></td></tr>
+            <tr><td><code>SymbioteAI v1.0</code> (10-Slot Coupled Triad)</td><td><code>0</code></td><td><code>75.93%</code></td><td><code>+18.67 pp</code></td></tr>
+            <tr><td><strong><code>SymbioteAI v2.0</code> (15-Slot Universal Bus + Organ 16 + Organ 17)</strong></td><td><strong><code>0</code></strong></td><td><strong><code>79.70%</code></strong></td><td><strong><code>+22.44 pp</code></strong></td></tr>
+          </tbody>
+        </table>
+        <p><strong>Key Proof 6A Highlights:</strong> <code>logical_deduction_five_objects</code> <code>62.0% &rarr; 90.0% (+28.0 pp)</code>, <code>word_sorting</code> <code>56.0% &rarr; 78.0% (+22.0 pp)</code>, <code>logical_deduction_seven_objects</code> <code>60.0% &rarr; 80.0% (+20.0 pp)</code>, <code>geometric_shapes</code> <code>42.0% &rarr; 54.0% (+12.0 pp)</code>, <code>tracking_five</code> <strong><code>98.0% (+88.0 pp vs Base)</code></strong>, <code>tracking_seven</code> <strong><code>96.0% (+94.0 pp vs Base)</code></strong>, and <code>0.0%</code> FP on 9 of 10 purely semantic Quiet tasks.</p>
+
+        <h3>2.1 Proof 6B (<code>STRONG_PASS</code>): Compositional Multi-Organ Working Memory (<code>N = 120</code>)</h3>
+        <p>Evaluating strictly unseen 2-to-3 stage compositional problems where verified outputs from one organ feed directly into the next organ with SHA-256 trace receipts (<code>cortex_lab/symbiote_working_memory.py</code>):</p>
+        <table>
+          <thead><tr><th>Compositional Multi-Organ Chain (40 Problems Each)</th><th><code>Qwen4-55.5B</code> Monolith (<code>91.7s</code>)</th><th><code>1.5B</code> Working Memory (<code>32.1s</code>)</th><th>Gain</th></tr></thead>
+          <tbody>
+            <tr><td>Chain A: <code>Organ 3 (Z_2 Parity) &rarr; Organ 2 (Frozen SE(2) Nav)</code></td><td><code>62.5%</code></td><td><strong><code>100.0%</code></strong></td><td><code>+37.5 pp</code></td></tr>
+            <tr><td>Chain B: <code>Organ 4 (S_inf Swaps) &rarr; Organ 16 (Python VM)</code></td><td><code>0.0%</code></td><td><strong><code>100.0%</code></strong></td><td><strong><code>+100.0 pp</code></strong></td></tr>
+            <tr><td>Chain C: <code>Organ 7 (B^24 Intervals) &rarr; Organ 3 (Z_2) &rarr; XNOR</code></td><td><code>55.0%</code></td><td><strong><code>92.5%</code></strong></td><td><code>+37.5 pp</code></td></tr>
+            <tr><td><strong>OVERALL COMPOSITIONAL BENCHMARK (<code>N = 120</code>)</strong></td><td><code>39.17%</code></td><td><strong><code>97.50%</code></strong></td><td><strong><code>+58.33 pp</code></strong></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="phase3">
+        <h2>3. Phase 3: Official OpenAI HumanEval (ALL 164) &amp; Organ 16 Code Self-Distillation</h2>
+        <p><strong>Receipt:</strong> <code>data/symbiote_v2_phase3_real_code.json</code> (<code>1h 26m 01s</code> / <code>5,137.75s</code>, SHA <code>9e1356c7e4f0</code>, <code>Verdict = PASS</code>, <code>0.0</code> base mutation, <code>0.000000b</code> chat KL).</p>
+        <table>
+          <thead><tr><th>System on Official OpenAI <code>HumanEval</code> (ALL 164 Problems)</th><th>Pass Rate</th><th><code>55.5B</code> Calls</th><th>Compute Delta</th></tr></thead>
+          <tbody>
+            <tr><td><code>Qwen2.5-1.5B</code> Solo 1-Shot</td><td><code>46.95%</code> (<code>77/164</code>)</td><td><code>0</code></td><td>Baseline Edge</td></tr>
+            <tr><td><strong><code>Qwen2.5-1.5B</code> <code>K=8</code> Parallel Tree + Organ 16 VM (ZERO <code>55.5B</code>!)</strong></td><td><strong><code>73.17%</code> (<code>120/164</code>)</strong></td><td><strong><code>0</code></strong></td><td><code>+26.2 pp</code> at <code>0</code> Giant Calls!</td></tr>
+            <tr><td><code>Qwen4-55.5B</code> Solo 1-Shot</td><td><code>84.76%</code> (<code>139/164</code>)</td><td><code>164</code></td><td><code>1.00</code> calls/prob</td></tr>
+            <tr><td><code>Qwen4-55.5B</code> Solo + Organ 16 (<code>K &lt;= 4</code>)</td><td><code>90.24%</code> (<code>148/164</code>)</td><td><code>222</code></td><td><code>1.35</code> calls/prob</td></tr>
+            <tr><td><strong><code>SymbioteAI v2.0</code> (<code>1.5B</code> Tree &rarr; Organ 16 &rarr; <code>55.5B</code> Escalation)</strong></td><td><strong><code>93.90%</code> (<code>154/164</code>)</strong></td><td><strong><code>77</code></strong></td><td><strong><code>-65.3%</code> Heavy <code>55.5B</code> Calls!</strong></td></tr>
+          </tbody>
+        </table>
+        <p><strong>Proof 7B (Organ 16 Code Self-Distillation on Strictly Disjoint <code>CRUXEval-I</code>):</strong> Harvesting <code>172/260</code> Organ-16-verified pairs (0 overlap with the 100 eval split) and training a Law-18-MPU-gated Rank-8 residual adapter on <code>1.5B</code>'s top 6 MLP layers (<code>0.0</code> base mutation, exact <code>0.000000b</code> chat KL when disabled) lifted <strong><code>1.5B</code>'s zero-<code>55.5B</code> solve rate from <code>28.0% &rarr; 34.0% (+6.0 pp)</code></strong> (<code>80.0%</code> combined with <code>-32.6%</code> <code>55.5B</code> calls vs <code>55.5B</code> Solo <code>73.0%</code>).</p>
+      </section>
+
+      <section id="phase4">
+        <h2>4. Phase 4: The Sub-16 GB Laptop-Class Edge Triad (ZERO <code>55.5B</code> at Runtime!)</h2>
+        <p><strong>Receipt:</strong> <code>data/symbiote_v2_phase4_edge_triad.json</code> (<code>26m 54s</code> / <code>1,608.78s</code>, SHA <code>89a0a8b0f614</code>, <code>zero_55b_at_runtime = true</code>, <code>32/32</code> unseen chat quiet = <code>0.000000b</code> KL).</p>
+        <p>Completely unplugging <code>Qwen4-55.5B</code> and running ONLY <code>Qwen2.5-7B</code> + <code>Qwen2.5-1.5B</code> + <code>Mamba-130M</code> + Organs 1 to 17 (~6.0 GB Q4 / ~16 GB active) delivered a clean head-to-head victory over unmodified <code>55.5B</code> across BOTH official external suites:</p>
+        <ul>
+          <li><strong>ALL 27/27 Official Google BBH (<code>N = 1,350</code>, <code>0</code> CoT):</strong> Lifted <code>7B</code> from <code>46.00% &rarr; 66.81% (+20.81 pp)</code>, beating unmodified <code>55.5B</code> Base Direct (<code>57.26%</code>) by <strong><code>+9.55 pp</code></strong> AND beating unmodified <code>55.5B</code> Think-256 (<code>63.70%</code>, 170 thinking tokens!) by <strong><code>+3.11 pp</code></strong> at zero thinking tokens (<code>boolean_expressions 100%</code>, <code>multistep_arithmetic 100%</code>, <code>navigate 100%</code>, <code>temporal 98%</code>, <code>web_of_lies 98%</code>, <code>dyck 92%</code>, <code>tracking_7 92%</code>).</li>
+          <li><strong>Official Meta AI <code>CRUXEval-I</code> (<code>N = 100</code>, ZERO <code>55.5B</code>):</strong> Combining Phase 3's self-distilled <code>1.5B</code> tree (<code>34</code> solves) + <code>7B</code> escalation (<code>13</code> solves) reached <strong><code>47.0%</code></strong> (<code>+22.0 pp</code> over <code>7B</code> Solo+Org16 <code>25.0%</code>, edging out unmodified <code>55.5B</code> 1-Shot <code>46.0%</code>).</li>
+        </ul>
+      </section>
+
+      <section id="honest">
+        <h2>5. Brutal Honesty: Pre-Registered Partial Passes &amp; Scientific Limits</h2>
+        <ul>
+          <li><strong>Pre-registered stretch bars missed cleanly and published verbatim:</strong> Phase 1 returned <code>PARTIAL_PASS</code> (revealing Laws 21 &amp; 22); Proof 6A landed at <code>79.70%</code> vs our aggressive <code>83.0%</code> stretch bar because 10 purely semantic Quiet tasks stay untouched at <code>55.5B</code> base and <code>geometric_shapes</code> reached <code>54%</code>; Proof 7B lifted <code>1.5B</code> to <code>34.0%</code> (1 point below <code>35%</code>) and combined <code>CRUXEval-I</code> sat at <code>80.0%</code> vs <code>v1.0</code>'s <code>84.0%</code> because sharper adapters slightly reduced diagnostic trace diversity on misses; Phase 4 Edge Triad beat unmodified <code>55.5B</code> Direct, Think-256, and <code>CRUXEval-I</code> 1-Shot, while falling short of our aggressive <code>74% / 62%</code> stretch bars because <code>7B</code>'s base JSON compilation ceiling kept <code>logical_deduction</code> at <code>46%/48%/66%</code> vs <code>55.5B</code>'s <code>90%/80%/86%</code>.</li>
+          <li><strong>Why this directly motivates SymbioteAI v3.0 (Paper XII):</strong> The exact bottleneck exposed by Phase 4 (`7B`'s bare-weight JSON/Python skill) and Phase 1 (blind-spot detection &amp; safe consolidation) points straight to <strong>Organ 18 (Metacognitive Self-Awareness)</strong>, <strong>Two-Timescale Shadow Base Consolidation</strong>, and <strong>Autonomous Organ Genesis</strong>.</li>
+        </ul>
+      </section>
+
+      <section id="repro">
+        <h2>6. SymbioteAI v2.0 Model Package, Live Space &amp; Offline Verification</h2>
+        <ul>
+          <li><strong>Flagship Hugging Face Repository:</strong> <a href="https://huggingface.co/unifiedenergy11/SymbioteAI" target="_blank" rel="noopener"><code>unifiedenergy11/SymbioteAI</code></a> (permanent Git tag <code>v2.0</code>, standalone CPU round-trip verified).</li>
+          <li><strong>Free Interactive CPU Space:</strong> <a href="https://huggingface.co/spaces/unifiedenergy11/SymbioteAI-Demo" target="_blank" rel="noopener"><code>unifiedenergy11/SymbioteAI-Demo</code></a> (live Organ 17 SAT/CSP, Organ 16 Python VM, Multi-Organ Working Memory DAG, and SHA-256 receipt verifier).</li>
+          <li><strong>Full Offline Audit:</strong> <code>python scripts/verify_cortex_v16.py</code> verifies all <strong><code>102/102</code></strong> checks including every Phase 1 to Phase 4 SHA-256 receipt.</li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

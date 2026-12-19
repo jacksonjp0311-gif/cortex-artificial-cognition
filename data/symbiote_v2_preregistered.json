@@ -1,0 +1,54 @@
+{
+  "schema": "symbiote.v2.preregistered.v1",
+  "created_utc": "2026-12-18T22:40:00Z",
+  "author": "James Jackson (@unifiedenergy11)",
+  "target_repo": "unifiedenergy11/SymbioteAI",
+  "target_tag": "v2.0",
+  "target_space": "unifiedenergy11/SymbioteAI-Demo",
+  "zero_benchmark_leakage_rule": "0 / 6,511 official Google BBH, 0 / 164 official OpenAI HumanEval, and 0 / 100 held-out Meta AI CRUXEval-I eval examples may enter training, routing, BIOS, or sleep distillation.",
+  "zero_base_weight_mutation_rule": "0 base model parameters modified on Qwen4-55.5B, Qwen2.5-7B, Qwen2.5-1.5B, or Mamba-130M; general-chat KL must remain 0.000000 bits.",
+  "proofs": {
+    "proof_5a_3round_non_collapse_z2": {
+      "hypothesis": "3 consecutive autonomous sleep rounds (R1 -> R2 -> R3) with Promote-Iff-Better/Rollback Crucible maintain strict non-degradation (R3 >= R1 > R0) with zero collapse on unseen Wild-60 and ALL 250 BBH web_of_lies at 0.000000b KL.",
+      "pass_require_monotonic_or_non_regressing": true,
+      "pass_min_55b_wild_r3": 0.85,
+      "pass_min_55b_bbh250_r3": 0.99,
+      "max_chat_kl_bits": 0.0
+    },
+    "proof_5b_harder_organs_objcount_and_sinf": {
+      "hypothesis": "Bi-directional anti-collapse co-training scales beyond Z_2 to (1) Slot 8 object_counting (triad >= 82% vs v1.0 76%), and (2) Slot 4 S_inf pointer tracking (1.5B+Mamba cross-tokenizer span distillation lifts 55.5B SOLO by >= +10.0 pp across ALL 150 official BBH tracking_3/5/7!).",
+      "pass_min_objcount_triad_acc": 0.82,
+      "pass_min_55b_solo_tracking150_gain_pp": 10.0,
+      "max_chat_kl_bits": 0.0
+    },
+    "proof_6a_universal_bus_bbh27": {
+      "hypothesis": "Mounting Organ 17 (Exact SAT/CSP Solver) + Organ 16 (Sandboxed Python VM) + upgraded Phase 1 sockets on the SymbioteAI v2.0 bus pushes ALL 27/27 official Google BBH (N=1,350) from 75.93% (v1.0) to >= 83.0% with Quiet FP <= 1.5% and 0.000000b KL.",
+      "pass_min_bbh27_macro": 0.83,
+      "max_quiet_fp_rate": 0.015,
+      "max_248k_chat_kl_bits": 0.0
+    },
+    "proof_6b_compositional_working_memory": {
+      "hypothesis": "Compositional multi-organ chaining (N=120 unseen 2-to-3 organ problems: Z_2->SE(2), S_inf->Organ16, B^24->Z_2) achieves >= 88.0% and beats Qwen4-55.5B Base Direct by >= +40.0 pp with 0 base weight edits.",
+      "pass_min_comp_acc": 0.88,
+      "pass_min_gain_vs_55b_pp": 40.0
+    },
+    "proof_7a_humaneval_164_speculative_debugging": {
+      "hypothesis": "On ALL 164 official OpenAI HumanEval problems, 1.5B K=8 parallel candidate trees + Organ 16 unit-test VM solve >= 50.0% with 0 calls to 55.5B (>= 45% heavy-model call reduction), and full SymbioteAI v2.0 escalation reaches >= 90.0%.",
+      "pass_min_15b_zero_55b_acc": 0.50,
+      "pass_min_55b_call_reduction_pct": 45.0,
+      "pass_min_symbiote_humaneval_acc": 0.90
+    },
+    "proof_7b_cruxeval_organ16_self_distill": {
+      "hypothesis": "Harvesting Organ-16-verified solutions on disjoint CRUXEval train split (N=400, 0/100 eval overlap) to train a Law-18-gated 1.5B candidate reranker/LoRA strictly lifts 1.5B zero-55B solve rate on held-out CRUXEval-I from 28.0% -> >= 35.0% while holding >= 84.0% combined accuracy and 0.000000b chat KL.",
+      "pass_min_15b_zero_55b_acc": 0.35,
+      "pass_min_combined_acc": 0.84,
+      "max_chat_kl_bits": 0.0
+    },
+    "proof_8_edge_triad_under_16gb": {
+      "hypothesis": "Unplugging 55.5B completely, a <16 GB local Edge Triad (Qwen2.5-7B + Qwen2.5-1.5B + Mamba-130M + Organs 1-17) strictly beats unmodified 55.5B Base Direct (57.26%) AND unmodified 55.5B Think-256 (63.70%) on ALL 27/27 official Google BBH (>= 74.0%) and beats 55.5B 1-shot (46.0%) on CRUXEval-I (>= 62.0%) at 0.000000b KL.",
+      "pass_min_edge_bbh27_macro": 0.74,
+      "pass_min_edge_cruxeval_i": 0.62,
+      "max_chat_kl_bits": 0.0
+    }
+  }
+}

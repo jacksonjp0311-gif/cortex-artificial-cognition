@@ -444,6 +444,78 @@ class SandboxedPythonExecCoprocessor:
                 "feedback": f"Execution error: {e}.",
             }
 
+    def execute_script(self, script_code: str) -> dict[str, Any]:
+        """
+        Execute an AST-audited self-contained Python computation script inside isolated `python -I`
+        and return its exact stdout (used by Organ 16 on executable BBH tasks).
+        """
+        safe, reason = self.audit_ast_safety(script_code)
+        if not safe:
+            return {"ok": False, "stdout": "", "error": f"AST_BLOCKED: {reason}"}
+        try:
+            proc = subprocess.run(
+                [self.python_exe, "-I", "-c", script_code],
+                capture_output=True,
+                text=True,
+                timeout=self.timeout_sec,
+                check=False,
+            )
+            if proc.returncode == 0:
+                return {"ok": True, "stdout": proc.stdout.strip(), "error": None}
+            err = (proc.stderr or proc.stdout or "Non-zero exit").strip()[-280:]
+            return {"ok": False, "stdout": proc.stdout.strip(), "error": err}
+        except subprocess.TimeoutExpired:
+            return {"ok": False, "stdout": "", "error": "TimeoutExpired"}
+        except Exception as e:
+            return {"ok": False, "stdout": "", "error": f"{type(e).__name__}: {e}"}
+
+    def verify_unit_tests(self, candidate_code: str, test_code: str, entry_point: str) -> dict[str, Any]:
+        """
+        Verify a candidate Python function against an official unit-test suite (e.g. OpenAI HumanEval)
+        inside an AST-audited isolated `python -I` subprocess, returning pass/fail + exact failure trace.
+        """
+        safe, reason = self.audit_ast_safety(candidate_code)
+        if not safe:
+            return {
+                "ok": False,
+                "passed": False,
+                "error": f"AST_BLOCKED: {reason}",
+                "feedback": f"Blocked unsafe code ({reason}). Write clean pure-Python code only.",
+            }
+        harness = f"{candidate_code}\n\n{test_code}\n\ncheck({entry_point})\nprint('__ORGAN16_TESTS_PASSED__')\n"
+        try:
+            proc = subprocess.run(
+                [self.python_exe, "-I", "-c", harness],
+                capture_output=True,
+                text=True,
+                timeout=max(2.0, self.timeout_sec),
+                check=False,
+            )
+            if proc.returncode == 0 and "__ORGAN16_TESTS_PASSED__" in proc.stdout:
+                return {"ok": True, "passed": True, "error": None, "feedback": "ALL_TESTS_PASSED"}
+            tb_lines = [ln for ln in (proc.stderr or "").splitlines() if ln.strip()]
+            err_tail = " | ".join(tb_lines[-3:]) if tb_lines else "AssertionError or runtime failure"
+            return {
+                "ok": True,
+                "passed": False,
+                "error": err_tail[:280],
+                "feedback": f"Unit test failed: {err_tail[:260]}",
+            }
+        except subprocess.TimeoutExpired:
+            return {
+                "ok": False,
+                "passed": False,
+                "error": "TimeoutExpired",
+                "feedback": "Code timed out (possible infinite loop or slow complexity). Optimize the algorithm.",
+            }
+        except Exception as e:
+            return {
+                "ok": False,
+                "passed": False,
+                "error": f"{type(e).__name__}: {e}",
+                "feedback": f"Execution error: {e}",
+            }
+
 
 # =============================================================================
 # 5. SEMANTIC LAYER TRAJECTORY MRI & ZERO-WEIGHT-EDIT READOUT ANALYSIS

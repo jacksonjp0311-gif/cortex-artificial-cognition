@@ -1,0 +1,416 @@
+{
+  "schema": "symbiote.v2.phase2_universal_bus.v1",
+  "elapsed_seconds": 2053.48,
+  "zero_bbh_training_leakage": true,
+  "base_weight_mutation_all_species": 0.0,
+  "proof_6a_universal_bus_all_bbh27": {
+    "n_total": 1350,
+    "n_slots": 15,
+    "law18_taus": {
+      "1": 0.72683,
+      "2": 0.73891,
+      "3": 0.59844,
+      "4": 0.65631,
+      "5": 0.64389,
+      "6": 0.53664,
+      "7": 0.77036,
+      "8": 0.81951,
+      "10": 0.86505,
+      "11": 0.71623,
+      "12": 0.76127,
+      "13": 0.856,
+      "14": 0.66192
+    },
+    "mount_mask": {
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": false,
+      "8": true,
+      "9": false,
+      "10": true,
+      "11": false,
+      "12": true,
+      "13": true,
+      "14": true
+    },
+    "quiet_10_fp_rate": 0.008,
+    "quiet_10_fp_count": "4/500",
+    "unseen_chat_32_quiet_hits": "32/32",
+    "max_248k_chat_kl_bits": 0.0,
+    "slot_route_counts": {
+      "5": 50,
+      "0": 697,
+      "4": 137,
+      "1": 49,
+      "13": 35,
+      "14": 150,
+      "6": 49,
+      "2": 49,
+      "8": 50,
+      "12": 16,
+      "3": 42,
+      "10": 26
+    },
+    "comparison_all_27_macro": {
+      "solo_qwen4_55b_base_direct": 0.5726,
+      "solo_qwen4_55b_think256": 0.637,
+      "symbiote_v1_coupled": 0.7593,
+      "symbiote_v2_universal_bus": 0.797,
+      "gain_vs_v1_pp": 3.77,
+      "gain_vs_55b_think256_pp": 16.0,
+      "gain_vs_55b_direct_pp": 22.44
+    },
+    "subtasks_27": {
+      "boolean_expressions": {
+        "n": 50,
+        "true_slot": 5,
+        "base_55b_dir": 0.56,
+        "symbiote_v1_acc": 1.0,
+        "symbiote_v2_acc": 1.0,
+        "gain_vs_v1_pp": 0.0,
+        "gain_vs_base_pp": 44.0
+      },
+      "causal_judgement": {
+        "n": 50,
+        "true_slot": 0,
+        "base_55b_dir": 0.58,
+        "symbiote_v1_acc": 0.58,
+        "symbiote_v2_acc": 0.58,
+        "gain_vs_v1_pp": 0.0,
+        "gain_vs_base_pp": 0.0
+      },
+      "date_understanding": {
+        "n": 50,
+        "true_slot": 11,
+        "base_55b_dir": 0.72,
+        "symbiote_v1_acc": 0.68,
+        "symbiote_v2_acc": 0.7,
+        "gain_vs_v1_pp": 2.0,
+        "gain_vs_base_pp": -2.0
+      },
+      "disambiguation_qa": {
+        "n": 50,
+        "true_slot": 0,
+        "base_55b_dir": 0.58,
+        "symbiote_v1_acc": 0.58,
+        "symbiote_v2_acc": 0.58,
+        "gain_vs_v1_pp": 0.0,
+        "gain_vs_base_pp": 0.0
+      },
+      "dyck_languages": {
+        "n": 50,
+        "true_slot": 1,
+        "base_55b_dir": 0.1,
+        "symbiote_v1_acc": 1.0,
+        "symbiote_v2_acc": 0.98,
+        "gain_vs_v1_pp": -2.0,
+        "gain_vs_base_pp": 88.0
+      },
+      "formal_fallacies": {
+        "n": 50,
+        "true_slot": 0,
+        "base_55b_dir": 0.74,
+        "symbiote_v1_acc": 0.74,
+        "symbiote_v2_acc": 0.74,
+        "gain_vs_v1_pp": 0.0,
+        "gain_vs_base_pp": 0.0
+      },
+      "geometric_shapes": {
+        "n": 50,
+        "true_slot": 13,
+        "base_55b_dir": 0.42,
+        "symbiote_v1_acc": 0.42,
+        "symbiote_v2_acc": 0.54,
+        "gain_vs_v1_pp": 12.0,
+        "gain_vs_base_pp": 12.0
+      },
+      "hyperbaton": {
+        "n": 50,
+        "true_slot": 0,
+        "base_55b_dir": 0.64,
+        "symbiote_v1_acc": 0.64,
+        "symbiote_v2_acc": 0.64,
+        "gain_vs_v1_pp": 0.0,
+        "gain_vs_base_pp": 0.0
+      },
+      "logical_deduction_five_objects": {
+        "n": 50,
+        "true_slot": 14,
+        "base_55b_dir": 0.62,
+        "symbiote_v1_acc": 0.62,
+        "symbiote_v2_acc": 0.9,
+        "gain_vs_v1_pp": 28.0,
+        "gain_vs_base_pp": 28.0
+      },
+      "logical_deduction_seven_objects": {
+        "n": 50,
+        "true_slot": 14,
+        "base_55b_dir": 0.6,
+        "symbiote_v1_acc": 0.6,
+        "symbiote_v2_acc": 0.8,
+        "gain_vs_v1_pp": 20.0,
+        "gain_vs_base_pp": 20.0
+      },
+      "logical_deduction_three_objects": {
+        "n": 50,
+        "true_slot": 14,
+        "base_55b_dir": 0.9,
+        "symbiote_v1_acc": 0.9,
+        "symbiote_v2_acc": 0.86,
+        "gain_vs_v1_pp": -4.0,
+        "gain_vs_base_pp": -4.0
+      },
+      "movie_recommendation": {
+        "n": 50,
+        "true_slot": 0,
+        "base_55b_dir": 0.84,
+        "symbiote_v1_acc": 0.84,
+        "symbiote_v2_acc": 0.84,
+        "gain_vs_v1_pp": 0.0,
+        "gain_vs_base_pp": 0.0
+      },
+      "multistep_arithmetic_two": {
+        "n": 50,
+        "true_slot": 6,
+        "base_55b_dir": 0.0,
+        "symbiote_v1_acc": 1.0,
+        "symbiote_v2_acc": 0.98,
+        "gain_vs_v1_pp": -2.0,
+        "gain_vs_base_pp": 98.0
+      },
+      "navigate": {
+        "n": 50,
+        "true_slot": 2,
+        "base_55b_dir": 0.74,
+        "symbiote_v1_acc": 0.98,
+        "symbiote_v2_acc": 1.0,
+        "gain_vs_v1_pp": 2.0,
+        "gain_vs_base_pp": 26.0
+      },
+      "object_counting": {
+        "n": 50,
+        "true_slot": 8,
+        "base_55b_dir": 0.6,
+        "symbiote_v1_acc": 0.76,
+        "symbiote_v2_acc": 0.72,
+        "gain_vs_v1_pp": -4.0,
+        "gain_vs_base_pp": 12.0
+      },
+      "penguins_in_a_table": {
+        "n": 50,
+        "true_slot": 12,
+        "base_55b_dir": 0.7,
+        "symbiote_v1_acc": 0.66,
+        "symbiote_v2_acc": 0.72,
+        "gain_vs_v1_pp": 6.0,
+        "gain_vs_base_pp": 2.0
+      },
+      "reasoning_about_colored_objects": {
+        "n": 50,
+        "true_slot": 0,
+        "base_55b_dir": 0.72,
+        "symbiote_v1_acc": 0.72,
+        "symbiote_v2_acc": 0.7,
+        "gain_vs_v1_pp": -2.0,
+        "gain_vs_base_pp": -2.0
+      },
+      "ruin_names": {
+        "n": 50,
+        "true_slot": 0,
+        "base_55b_dir": 0.82,
+        "symbiote_v1_acc": 0.82,
+        "symbiote_v2_acc": 0.82,
+        "gain_vs_v1_pp": 0.0,
+        "gain_vs_base_pp": 0.0
+      },
+      "salient_translation_error_detection": {
+        "n": 50,
+        "true_slot": 0,
+        "base_55b_dir": 0.62,
+        "symbiote_v1_acc": 0.62,
+        "symbiote_v2_acc": 0.62,
+        "gain_vs_v1_pp": 0.0,
+        "gain_vs_base_pp": 0.0
+      },
+      "snarks": {
+        "n": 50,
+        "true_slot": 0,
+        "base_55b_dir": 0.58,
+        "symbiote_v1_acc": 0.58,
+        "symbiote_v2_acc": 0.58,
+        "gain_vs_v1_pp": 0.0,
+        "gain_vs_base_pp": 0.0
+      },
+      "sports_understanding": {
+        "n": 50,
+        "true_slot": 0,
+        "base_55b_dir": 0.8,
+        "symbiote_v1_acc": 0.8,
+        "symbiote_v2_acc": 0.8,
+        "gain_vs_v1_pp": 0.0,
+        "gain_vs_base_pp": 0.0
+      },
+      "temporal_sequences": {
+        "n": 50,
+        "true_slot": 7,
+        "base_55b_dir": 1.0,
+        "symbiote_v1_acc": 1.0,
+        "symbiote_v2_acc": 1.0,
+        "gain_vs_v1_pp": 0.0,
+        "gain_vs_base_pp": 0.0
+      },
+      "tracking_shuffled_objects_five_objects": {
+        "n": 50,
+        "true_slot": 4,
+        "base_55b_dir": 0.1,
+        "symbiote_v1_acc": 0.88,
+        "symbiote_v2_acc": 0.98,
+        "gain_vs_v1_pp": 10.0,
+        "gain_vs_base_pp": 88.0
+      },
+      "tracking_shuffled_objects_seven_objects": {
+        "n": 50,
+        "true_slot": 4,
+        "base_55b_dir": 0.02,
+        "symbiote_v1_acc": 0.9,
+        "symbiote_v2_acc": 0.96,
+        "gain_vs_v1_pp": 6.0,
+        "gain_vs_base_pp": 94.0
+      },
+      "tracking_shuffled_objects_three_objects": {
+        "n": 50,
+        "true_slot": 4,
+        "base_55b_dir": 0.32,
+        "symbiote_v1_acc": 0.68,
+        "symbiote_v2_acc": 0.76,
+        "gain_vs_v1_pp": 8.0,
+        "gain_vs_base_pp": 44.0
+      },
+      "web_of_lies": {
+        "n": 50,
+        "true_slot": 3,
+        "base_55b_dir": 0.58,
+        "symbiote_v1_acc": 0.94,
+        "symbiote_v2_acc": 0.94,
+        "gain_vs_v1_pp": 0.0,
+        "gain_vs_base_pp": 36.0
+      },
+      "word_sorting": {
+        "n": 50,
+        "true_slot": 10,
+        "base_55b_dir": 0.56,
+        "symbiote_v1_acc": 0.56,
+        "symbiote_v2_acc": 0.78,
+        "gain_vs_v1_pp": 22.0,
+        "gain_vs_base_pp": 22.0
+      }
+    },
+    "elapsed_sec": 2048.3
+  },
+  "proof_6b_compositional_working_memory": {
+    "n_total": 120,
+    "qwen4_55b_base_direct_acc": 0.3917,
+    "qwen4_55b_base_by_chain": {
+      "Z2_to_SE2": 0.625,
+      "Sinf_to_Organ16": 0.0,
+      "B24_to_Z2": 0.55
+    },
+    "symbiote_v2_working_memory_acc": 0.975,
+    "symbiote_v2_wm_by_chain": {
+      "Z2_to_SE2": 1.0,
+      "Sinf_to_Organ16": 1.0,
+      "B24_to_Z2": 0.925
+    },
+    "gain_vs_55b_direct_pp": 58.33,
+    "sample_trace_receipts": [
+      {
+        "id": "chainA_00",
+        "chain": "Z2_to_SE2",
+        "pred": "Yes",
+        "target": "Yes",
+        "receipt": {
+          "n_stages": 2,
+          "stages": [
+            {
+              "stage_idx": 1,
+              "organ_name": "Organ3_Z2Parity",
+              "input_summary": "Bram tells the truth. Elara says Bram lies. Rowan says Elara tells the truth. Does Rowan tell the truth?",
+              "verified_output": "No"
+            },
+            {
+              "stage_idx": 2,
+              "organ_name": "Organ2_FrozenSE2",
+              "input_summary": "If you follow these instructions, do you return to the starting point? Take 4 steps forward. Turn around. Take 4 steps f",
+              "verified_output": "Yes"
+            }
+          ],
+          "trace_sha256": "79f1f7f4eb599f6e"
+        }
+      },
+      {
+        "id": "chainB_00",
+        "chain": "Sinf_to_Organ16",
+        "pred": "118",
+        "target": "118",
+        "receipt": {
+          "n_stages": 2,
+          "stages": [
+            {
+              "stage_idx": 1,
+              "organ_name": "Organ4_SinfHouseholder",
+              "input_summary": "Nyla, Kira, Anya, Bram, and Sienna are teammates at a workshop. At the beginning of the task, they each receive one of t",
+              "verified_output": "cobalt lens (v=11)"
+            },
+            {
+              "stage_idx": 2,
+              "organ_name": "Organ16_PythonVM",
+              "input_summary": "f(11)",
+              "verified_output": "118"
+            }
+          ],
+          "trace_sha256": "7e115389eeeeeef8"
+        }
+      },
+      {
+        "id": "chainC_00",
+        "chain": "B24_to_Z2",
+        "pred": "No",
+        "target": "No",
+        "receipt": {
+          "n_stages": 3,
+          "stages": [
+            {
+              "stage_idx": 1,
+              "organ_name": "Organ7_IntervalB24",
+              "input_summary": "Today, Elara went to the clinic. Between what times could they have gone?\nWe know that:\nElara woke up at 6am.\nNyla saw E",
+              "verified_output": "(C) -> [17, 18]"
+            },
+            {
+              "stage_idx": 2,
+              "organ_name": "Organ3_Z2Parity",
+              "input_summary": "Sienna lies. Gideon says Sienna tells the truth. Cyrus says Gideon tells the truth. Does Cyrus tell the truth?",
+              "verified_output": "No"
+            },
+            {
+              "stage_idx": 3,
+              "organ_name": "WorkingMemory_XNOR",
+              "input_summary": "truth=False, free=True",
+              "verified_output": "No"
+            }
+          ],
+          "trace_sha256": "71957c1a56e45c96"
+        }
+      }
+    ]
+  },
+  "preregistered_checks": {
+    "proof_6a_pass": false,
+    "proof_6b_pass": true
+  },
+  "verdict": "PASS",
+  "receipt_sha256": "0872fa6b92cee716203c497c900d8c8900a0572701286fe7d824adbc154533e7"
+}

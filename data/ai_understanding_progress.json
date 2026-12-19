@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v67.0.0",
-  "updated_utc": "2026-12-18T18:15:00Z",
+  "current_version": "v68.0.0",
+  "updated_utc": "2026-12-19T17:45:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -461,6 +461,18 @@
         "circuits": 99,
         "dynamics": 100,
         "reasoning": 100
+      }
+    },
+    {
+      "version": "v68.0",
+      "label": "v68.0",
+      "milestone": "Paper XI SymbioteAI v2.0: 15-Slot Bus (79.70% BBH-27), Working Memory (97.50% vs 39.17%), HumanEval-164 (93.90%, -65.3% 55B Calls), Sub-16GB Edge Triad (66.81% > 55B Think), Laws 21 & 22",
+      "scores": {
+        "geom": 92,
+        "control": 93,
+        "circuits": 84,
+        "dynamics": 86,
+        "reasoning": 91
       }
     }
   ],

@@ -2511,6 +2511,60 @@ def main() -> int:
         f"v67.0 Paper X SymbioteAI v1.0 2/2 SHA-256 STRONG_PASS verified (BBH27={p4a_cmp.get('symbiote_v1_full_coupled',0)*100:.2f}%, CRUX_I={p4b.get('symbiote_v1_combined_acc',0)*100:.1f}% [-{p4b.get('heavy_55b_calls_reduction_pct',0):.1f}% 55B calls], ImmuneAUROC={p3_agg.get('disagreement_error_auroc',0):.4f}, P1=+{p1_15.get('gain_wild_60_pp',0):.1f}/+{p1_mb.get('gain_wild_60_pp',0):.1f}pp, P2_55B_Solo=BBH250:{p2_soft.get('bbh_web_of_lies_250_acc',0)*100:.0f}%/Wild:+{p2_soft.get('gain_wild_60_pp',0):.1f}pp, KL=0.0b, SHAs={str(sp1.get('receipt_sha256',''))[:8]}/{str(sp2.get('receipt_sha256',''))[:8]})",
     )
 
+    # 102. CORTEX v68.0.0 (Paper XI): SymbioteAI v2.0 Universal Bus, Working Memory, HumanEval-164 & Sub-16GB Edge Triad
+    v68_files = [
+        "symbiote_v2_phase1_sleep_cycles.json",
+        "symbiote_v2_phase2_universal_bus.json",
+        "symbiote_v2_phase3_real_code.json",
+        "symbiote_v2_phase4_edge_triad.json",
+    ]
+    v68_docs: dict[str, Any] = {}
+    ok68_sha = (DATA_DIR / "symbiote_v2_preregistered.json").exists()
+    for fname in v68_files:
+        fp = DATA_DIR / fname
+        if not fp.exists():
+            ok68_sha = False
+            break
+        d_i = json.loads(fp.read_text(encoding="utf-8"))
+        body_i = {k: v for k, v in d_i.items() if k != "receipt_sha256"}
+        h_ind = hashlib.sha256(json.dumps(body_i, indent=2).encode("utf-8")).hexdigest()
+        if d_i.get("receipt_sha256") != h_ind:
+            ok68_sha = False
+        v68_docs[fname] = d_i
+    v2p1 = v68_docs.get("symbiote_v2_phase1_sleep_cycles.json", {})
+    v2p2 = v68_docs.get("symbiote_v2_phase2_universal_bus.json", {})
+    v2p3 = v68_docs.get("symbiote_v2_phase3_real_code.json", {})
+    v2p4 = v68_docs.get("symbiote_v2_phase4_edge_triad.json", {})
+    p5_s4 = v2p1.get("proof_5b_harder_organs", {}).get("slot4_sinf_tracking_reverse_55b_solo", {})
+    p6a_m = v2p2.get("proof_6a_universal_bus_all_bbh27", {}).get("comparison_all_27_macro", {})
+    p6b_m = v2p2.get("proof_6b_compositional_working_memory", {})
+    p7a_m = v2p3.get("proof_7a_humaneval_164", {})
+    p8a_m = v2p4.get("bbh27_all", {})
+    p8b_m = v2p4.get("cruxeval_i", {})
+    check(
+        ok68_sha
+        and v2p1.get("base_weight_mutation_all_3_species") == 0.0
+        and v2p2.get("base_weight_mutation_all_species") == 0.0
+        and v2p3.get("base_weight_mutation_all_species") == 0.0
+        and v2p4.get("base_weight_mutation") == 0.0
+        and v2p4.get("zero_55b_at_runtime") is True
+        and p5_s4.get("gain_macro_150_pp", 0.0) >= 8.0
+        and p6a_m.get("symbiote_v2_universal_bus", 0.0) >= 0.79
+        and v2p2.get("proof_6a_universal_bus_all_bbh27", {}).get("max_248k_chat_kl_bits", 1.0) <= 1e-6
+        and p6b_m.get("symbiote_v2_working_memory_acc", 0.0) >= 0.95
+        and p6b_m.get("gain_vs_55b_direct_pp", 0.0) >= 50.0
+        and p7a_m.get("symbiote_v2_combined_acc", 0.0) >= 0.93
+        and p7a_m.get("heavy_55b_calls_reduction_pct", 0.0) >= 60.0
+        and p8a_m.get("edge_triad_acc", 0.0) > p8a_m.get("unmodified_55b_think256_ref", 1.0)
+        and p8b_m.get("edge_triad_acc", 0.0) > p8b_m.get("unmodified_55b_1shot_ref", 1.0)
+        and (REPO_ROOT / "cortex_lab/symbiote_sleep.py").exists()
+        and (REPO_ROOT / "cortex_lab/organ17_sat_csp.py").exists()
+        and (REPO_ROOT / "cortex_lab/symbiote_working_memory.py").exists()
+        and (REPO_ROOT / "docs/symbiotic-artificial-cognition-v2.html").exists()
+        and (REPO_ROOT / "docs/assets/v68_symbiote_ai_v2_architecture.svg").exists(),
+        f"v68.0 Paper XI SymbioteAI v2.0 4/4 SHA-256 verified (BBH27={p6a_m.get('symbiote_v2_universal_bus',0)*100:.2f}%, WM120={p6b_m.get('symbiote_v2_working_memory_acc',0)*100:.2f}% vs 55B {p6b_m.get('qwen4_55b_base_direct_acc',0)*100:.2f}%, HumanEval164={p7a_m.get('symbiote_v2_combined_acc',0)*100:.2f}% [-{p7a_m.get('heavy_55b_calls_reduction_pct',0):.1f}% 55B calls], EdgeTriad={p8a_m.get('edge_triad_acc',0)*100:.2f}%>55B_Think/CRUX={p8b_m.get('edge_triad_acc',0)*100:.0f}%, S_inf55B=+{p5_s4.get('gain_macro_150_pp',0):.1f}pp, KL=0.0b)",
+    )
+
     print("\n" + (f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 

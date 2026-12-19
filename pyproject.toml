@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cortex-lab"
-version = "67.0.0"
+version = "68.0.0"
 description = "CORTEX v66.0.0: The Neural CPU + Algebraic Coprocessor Architecture (NCPU-1.0, 55.5B Full-27 BBH 70.44% Zero-CoT vs 63.70% Think-256, 0.71% Quiet FP, Organ 16 CRUXEval-O 100% & CRUXEval-I 46%->73%, Law 20 Semantic MRI, 0.000000b Chat KL)"
 readme = "README.md"
 license = "MIT"
