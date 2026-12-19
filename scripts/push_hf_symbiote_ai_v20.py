@@ -269,8 +269,8 @@ def cmd_demo() -> None:
     print(f"  [Working Memory]     Stages={rc['n_stages']} | ReceiptSHA={rc['trace_sha256']}")
 
     led = SleepCrucibleLedger(min_delta=0.01)
-    r1 = led.decide_and_record(1, "Organ3_Z2", "qwen25_15b", 0.90, 0.95, 0.0)
-    r2 = led.decide_and_record(2, "Organ3_Z2", "qwen25_15b", 0.95, 0.90, 0.0)
+    r1 = led.decide_and_record(round_id=1, organ_name="Organ3_Z2", species="qwen25_15b", pre_ood_acc=0.90, post_ood_acc=0.95, post_chat_kl_bits=0.0)
+    r2 = led.decide_and_record(round_id=2, organ_name="Organ3_Z2", species="qwen25_15b", pre_ood_acc=0.95, post_ood_acc=0.90, post_chat_kl_bits=0.0)
     print(f"  [Law 22 Crucible]    R1_Promoted={r1.promoted} | R2_RolledBack={not r2.promoted} | ChainValid={led.verify_chain()}")
 
 
@@ -416,9 +416,10 @@ def main() -> int:
         delete_patterns="*",
     )
     try:
-        api.create_tag(repo_id=HF_REPO_ID, repo_type="model", tag=HF_TAG, tag_message="SymbioteAI v2.0 (Paper XI / CORTEX v68.0.0)")
-    except Exception as exc:
-        print(f"[NOTE] Tag {HF_TAG} info: {exc}", flush=True)
+        api.delete_tag(repo_id=HF_REPO_ID, repo_type="model", tag=HF_TAG)
+    except Exception:
+        pass
+    api.create_tag(repo_id=HF_REPO_ID, repo_type="model", tag=HF_TAG, tag_message="SymbioteAI v2.0 (Paper XI / CORTEX v68.0.0)")
     print(f"[HF PUSHED] https://huggingface.co/{HF_REPO_ID} (tag={HF_TAG}, commit={getattr(info, 'oid', 'ok')}) | Elapsed={time.perf_counter()-t0:.2f}s", flush=True)
 
     # 7. Clean isolated round-trip snapshot_download(..., revision="v2.0") + CPU verification!

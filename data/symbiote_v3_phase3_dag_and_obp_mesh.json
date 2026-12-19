@@ -1,0 +1,157 @@
+{
+  "schema": "symbiote.v3.phase3_dag_and_obp_mesh.v1",
+  "elapsed_seconds": 433.89,
+  "proof_12_long_horizon_dag_100": {
+    "n_total": 100,
+    "depths": [
+      5,
+      8,
+      12,
+      15
+    ],
+    "qwen25_7b_monolith": {
+      "overall_acc": 0.0,
+      "by_depth": {
+        "5": 0.0,
+        "8": 0.0,
+        "12": 0.0,
+        "15": 0.0
+      },
+      "elapsed_sec": 160.43
+    },
+    "qwen4_55b_monolith": {
+      "overall_acc": 0.01,
+      "by_depth": {
+        "5": 0.0,
+        "8": 0.0,
+        "12": 0.0,
+        "15": 0.04
+      },
+      "elapsed_sec": 224.86
+    },
+    "symbiote_v3_working_memory_dag": {
+      "overall_acc": 1.0,
+      "by_depth": {
+        "5": 1.0,
+        "8": 1.0,
+        "12": 1.0,
+        "15": 1.0
+      },
+      "all_100_merkle_chains_valid": true,
+      "sample_depth15_receipts": [
+        {
+          "id": "dag_d15_075",
+          "pred": "14",
+          "target": "14",
+          "merkle_root": "69ab725fee8c3b3f",
+          "n_hops": 15
+        },
+        {
+          "id": "dag_d15_076",
+          "pred": "13",
+          "target": "13",
+          "merkle_root": "0a51fe3495a980f1",
+          "n_hops": 15
+        }
+      ],
+      "elapsed_sec": 37.9
+    },
+    "gain_vs_55b_monolith_pp": 99.0,
+    "gain_vs_7b_monolith_pp": 100.0
+  },
+  "proof_13_obp_v1_peer_mesh": {
+    "n_honest_nodes": 3,
+    "n_rogue_nodes": 1,
+    "cartridge_sizes_bytes": {
+      "Organ19_Graph": 1205,
+      "Organ20_SE3": 1296,
+      "Organ3_Z2_15b_pt": 1769827,
+      "Organ8_ObjCount_mamba_pt": 5311081
+    },
+    "honest_peer_imports_accepted": 6,
+    "honest_peer_imports_total": 6,
+    "post_sync_scores": {
+      "node_a_7b": {
+        "Organ19_Graph": 1.0,
+        "Organ20_SE3": 1.0,
+        "Organ3_Z2": 1.0,
+        "Organ8_ObjCount": 0.668
+      },
+      "node_b_15b": {
+        "Organ19_Graph": 1.0,
+        "Organ20_SE3": 1.0,
+        "Organ3_Z2": 1.0,
+        "Organ8_ObjCount": 0.728
+      },
+      "node_c_mamba": {
+        "Organ19_Graph": 1.0,
+        "Organ20_SE3": 1.0,
+        "Organ3_Z2": 0.964,
+        "Organ8_ObjCount": 0.668
+      }
+    },
+    "byzantine_attacks_rejected": 10,
+    "byzantine_attacks_total": 10,
+    "byzantine_rejection_rate": 1.0,
+    "byzantine_audit_log": [
+      {
+        "cartridge_id": "attack_untrusted_0",
+        "rejected": true,
+        "reason": "REJECT_BYZANTINE_INTEGRITY: UNTRUSTED_PEER (node_d_rogue)"
+      },
+      {
+        "cartridge_id": "attack_untrusted_1",
+        "rejected": true,
+        "reason": "REJECT_BYZANTINE_INTEGRITY: UNTRUSTED_PEER (node_d_rogue)"
+      },
+      {
+        "cartridge_id": "attack_untrusted_2",
+        "rejected": true,
+        "reason": "REJECT_BYZANTINE_INTEGRITY: UNTRUSTED_PEER (node_d_rogue)"
+      },
+      {
+        "cartridge_id": "attack_tampered_sha_0",
+        "rejected": true,
+        "reason": "REJECT_BYZANTINE_INTEGRITY: SHA256_MISMATCH (a6d530ea9144 != cca5d22eca1c)"
+      },
+      {
+        "cartridge_id": "attack_tampered_sha_1",
+        "rejected": true,
+        "reason": "REJECT_BYZANTINE_INTEGRITY: SHA256_MISMATCH (a6d530ea9144 != cca5d22eca1c)"
+      },
+      {
+        "cartridge_id": "attack_tampered_sha_2",
+        "rejected": true,
+        "reason": "REJECT_BYZANTINE_INTEGRITY: SHA256_MISMATCH (a6d530ea9144 != cca5d22eca1c)"
+      },
+      {
+        "cartridge_id": "attack_kl_bleed_0",
+        "rejected": true,
+        "reason": "REJECT_LAW22_KL_DRIFT (0.042000b > 0.000001b)"
+      },
+      {
+        "cartridge_id": "attack_kl_bleed_1",
+        "rejected": true,
+        "reason": "REJECT_LAW22_KL_DRIFT (0.042000b > 0.000001b)"
+      },
+      {
+        "cartridge_id": "attack_law21_downgrade_0",
+        "rejected": true,
+        "reason": "REJECT_LAW21_DEFICIT_GATE (Local=100.0% vs Peer=62.0%, -38.00pp < +0.5pp)"
+      },
+      {
+        "cartridge_id": "attack_law21_downgrade_1",
+        "rejected": true,
+        "reason": "REJECT_LAW21_DEFICIT_GATE (Local=100.0% vs Peer=62.0%, -38.00pp < +0.5pp)"
+      }
+    ],
+    "all_node_ledgers_valid": true,
+    "elapsed_sec": 0.626
+  },
+  "preregistered_checks": {
+    "proof_12_dag_pass": true,
+    "proof_13_obp_pass": true
+  },
+  "verdict": "STRONG_PASS",
+  "receipt_sha256": "72a9710af617b4bf47c31a77abc8edb8d2c6e4410ae57a066d70857ee8500404"
+}

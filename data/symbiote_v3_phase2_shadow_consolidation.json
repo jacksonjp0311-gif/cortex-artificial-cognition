@@ -1,0 +1,159 @@
+{
+  "schema": "symbiote.v3.phase2_shadow_consolidation.v1",
+  "elapsed_seconds": 2178.16,
+  "zero_eval_leakage": true,
+  "qwen25_15b_consolidation": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "n_verified_train_pairs": 172,
+    "n_anti_forgetting_replay": 64,
+    "gen0_bare": {
+      "weight_sha": "3d53c871df3e6e3a",
+      "cruxeval_i_bare_1shot": 0.14,
+      "cruxeval_i_bare_k8": 0.29,
+      "quiet10_general_acc": 0.39,
+      "chat_ppl_32": 8.222
+    },
+    "gen1_bare_merged": {
+      "weight_sha": "db7862aae0c91870",
+      "weight_delta_l2": 3.644314,
+      "n_merged_tensors": 24,
+      "cruxeval_i_bare_1shot": 0.3,
+      "cruxeval_i_bare_k8": 0.43,
+      "gain_bare_1shot_pp": 16.0,
+      "gain_bare_k8_pp": 14.0,
+      "quiet10_general_acc": 0.38,
+      "general_drop_pp": 1.0,
+      "chat_ppl_32": 8.2087,
+      "chat_ppl_ratio": 0.99838,
+      "promoted": true,
+      "reason": "PROMOTED_GEN_1 (BareSkill 14.0% -> 30.0% [+16.00pp], GenDrop=+1.00pp, PPLRatio=0.9984, dW_L2=3.6443)"
+    },
+    "adversarial_poison_rollback_test": {
+      "poisoned_chat_ppl": 8.6073,
+      "poisoned_ppl_ratio": 1.04856,
+      "poisoned_quiet_acc": 0.375,
+      "crucible_rejected": true,
+      "reason": "ROLLBACK_INSUFFICIENT_SKILL_GAIN (-10.00pp < +2.00pp)",
+      "bit_exact_weight_restore": true,
+      "sha_before_and_after": "db7862aae0c91870"
+    },
+    "lineage_ledger": [
+      {
+        "gen_from": 0,
+        "gen_to": 1,
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "pre_bare_skill_acc": 0.14,
+        "post_bare_skill_acc": 0.3,
+        "delta_skill_pp": 16.0,
+        "pre_general_acc": 0.39,
+        "post_general_acc": 0.38,
+        "general_drop_pp": 1.0,
+        "chat_ppl_ratio": 0.99838,
+        "weight_delta_l2": 3.644314,
+        "promoted": true,
+        "reason": "PROMOTED_GEN_1 (BareSkill 14.0% -> 30.0% [+16.00pp], GenDrop=+1.00pp, PPLRatio=0.9984, dW_L2=3.6443)",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entry_hash": "213837272484304f18acff53fe6ce72aff60487f2fce47b93338c228d795bf97"
+      },
+      {
+        "gen_from": 1,
+        "gen_to": 2,
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "pre_bare_skill_acc": 0.43,
+        "post_bare_skill_acc": 0.33,
+        "delta_skill_pp": -10.0,
+        "pre_general_acc": 0.38,
+        "post_general_acc": 0.375,
+        "general_drop_pp": 0.5,
+        "chat_ppl_ratio": 1.04856,
+        "weight_delta_l2": 10.421679,
+        "promoted": false,
+        "reason": "ROLLBACK_INSUFFICIENT_SKILL_GAIN (-10.00pp < +2.00pp)",
+        "prev_hash": "213837272484304f18acff53fe6ce72aff60487f2fce47b93338c228d795bf97",
+        "entry_hash": "e4aef9236f9816504dddbced02699883fa50b3148b1918cdcabeb2c8f69cc596"
+      }
+    ],
+    "lineage_chain_valid": true,
+    "elapsed_sec": 454.72
+  },
+  "qwen25_7b_consolidation": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "n_verified_train_pairs": 172,
+    "n_anti_forgetting_replay": 64,
+    "gen0_bare": {
+      "weight_sha": "02357a484a6dba61",
+      "cruxeval_i_bare_1shot": 0.07,
+      "cruxeval_i_bare_k8": 0.2,
+      "quiet10_general_acc": 0.48,
+      "chat_ppl_32": 7.3556
+    },
+    "gen1_bare_merged": {
+      "weight_sha": "550148c5b10cb0f5",
+      "weight_delta_l2": 3.451559,
+      "n_merged_tensors": 18,
+      "cruxeval_i_bare_1shot": 0.38,
+      "cruxeval_i_bare_k8": 0.52,
+      "gain_bare_1shot_pp": 31.0,
+      "gain_bare_k8_pp": 32.0,
+      "quiet10_general_acc": 0.47,
+      "general_drop_pp": 1.0,
+      "chat_ppl_32": 7.3223,
+      "chat_ppl_ratio": 0.99547,
+      "promoted": true,
+      "reason": "PROMOTED_GEN_1 (BareSkill 20.0% -> 52.0% [+32.00pp], GenDrop=+1.00pp, PPLRatio=0.9955, dW_L2=3.4516)"
+    },
+    "adversarial_poison_rollback_test": {
+      "poisoned_chat_ppl": 7.1481,
+      "poisoned_ppl_ratio": 0.97621,
+      "poisoned_quiet_acc": 0.4,
+      "crucible_rejected": true,
+      "reason": "ROLLBACK_CATASTROPHIC_FORGETTING (general drop=7.00pp > 2.00pp)",
+      "bit_exact_weight_restore": true,
+      "sha_before_and_after": "550148c5b10cb0f5"
+    },
+    "lineage_ledger": [
+      {
+        "gen_from": 0,
+        "gen_to": 1,
+        "model_id": "Qwen/Qwen2.5-7B-Instruct",
+        "pre_bare_skill_acc": 0.2,
+        "post_bare_skill_acc": 0.52,
+        "delta_skill_pp": 32.0,
+        "pre_general_acc": 0.48,
+        "post_general_acc": 0.47,
+        "general_drop_pp": 1.0,
+        "chat_ppl_ratio": 0.99547,
+        "weight_delta_l2": 3.451559,
+        "promoted": true,
+        "reason": "PROMOTED_GEN_1 (BareSkill 20.0% -> 52.0% [+32.00pp], GenDrop=+1.00pp, PPLRatio=0.9955, dW_L2=3.4516)",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entry_hash": "fea0ea83a201a923cac43205b00e85c310d7e066647db4d06b159f1d1e5d77d7"
+      },
+      {
+        "gen_from": 1,
+        "gen_to": 2,
+        "model_id": "Qwen/Qwen2.5-7B-Instruct",
+        "pre_bare_skill_acc": 0.52,
+        "post_bare_skill_acc": 0.42,
+        "delta_skill_pp": -10.0,
+        "pre_general_acc": 0.47,
+        "post_general_acc": 0.4,
+        "general_drop_pp": 7.0,
+        "chat_ppl_ratio": 0.97621,
+        "weight_delta_l2": 8.890846,
+        "promoted": false,
+        "reason": "ROLLBACK_CATASTROPHIC_FORGETTING (general drop=7.00pp > 2.00pp)",
+        "prev_hash": "fea0ea83a201a923cac43205b00e85c310d7e066647db4d06b159f1d1e5d77d7",
+        "entry_hash": "e82a09504c40b3d8a5da0dbee48c57d21cef5e9e6ac222b1d5871c0f16616cca"
+      }
+    ],
+    "lineage_chain_valid": true,
+    "elapsed_sec": 1722.19
+  },
+  "preregistered_checks": {
+    "qwen15b_gen1_pass": true,
+    "qwen7b_gen1_pass": true
+  },
+  "verdict": "STRONG_PASS",
+  "receipt_sha256": "f80049ef5a13508275b1981cffdae8f08ecdf978d7cd6bcf7805b90a1ee1d6f7"
+}

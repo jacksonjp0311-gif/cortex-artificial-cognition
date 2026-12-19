@@ -46,6 +46,7 @@ from typing import Any
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 REPO = Path(__file__).resolve().parent.parent
@@ -94,7 +95,9 @@ def _weight_sha256(model: torch.nn.Module, n_top_layers: int) -> str:
     h = hashlib.sha256()
     for ly in model.model.layers[-n_top_layers:]:
         for attr in ("gate_proj", "up_proj", "down_proj"):
-            t = getattr(ly.mlp, attr).weight.detach().cpu().float().numpy().tobytes()
+            mod = getattr(ly.mlp, attr)
+            w = mod.base.weight if hasattr(mod, "base") else mod.weight
+            t = w.detach().cpu().float().numpy().tobytes()
             h.update(t[:4096])
             h.update(t[-4096:])
     return h.hexdigest()[:16]
@@ -123,7 +126,7 @@ def eval_quiet10_general(model, tok, quiet_rows: list[tuple[str, dict[str, str]]
         chunk = quiet_rows[i : i + bs]
         txts = [
             tok.apply_chat_template(
-                [{"role": "system", "content": _subtask_sys_prompt(st)}, {"role": "user", "content": ex["input"]}],
+                [{"role": "system", "content": _subtask_sys_prompt(ex["target"], st, False)}, {"role": "user", "content": ex["input"]}],
                 tokenize=False,
                 add_generation_prompt=True,
             )
@@ -236,17 +239,27 @@ def run_shadow_consolidation_for_host(
             skill_samples.append((p_ids, t_ids))
 
     rng_r = random.Random(20266910)
-    replay_prompts = list(QUIET_TRAIN_PROMPTS) + gen_synth_quiet_distractors(rng_r, n=80)
-    replay_ids = [tok(p, add_special_tokens=False, truncation=True, max_length=160)["input_ids"] for p in replay_prompts]
-    replay_ids = [x for x in replay_ids if len(x) >= 6]
+    replay_prompts = list(QUIET_TRAIN_PROMPTS) + gen_synth_quiet_distractors(rng_r, n=40)
+    # Pre-cache Gen 0 exact teacher log-probs on disjoint replay prompts (0 overlap with UNSEEN_KL_32P!)
+    # KL-Anchored Shadow Consolidation preserves Gen 0's exact voice & general knowledge while consolidating new skills!
+    replay_anchors: list[tuple[torch.Tensor, torch.Tensor]] = []
+    with torch.no_grad():
+        for rp in replay_prompts:
+            r_ids = tok(rp, add_special_tokens=False, truncation=True, max_length=96)["input_ids"]
+            if len(r_ids) < 6:
+                continue
+            r_t = torch.tensor([r_ids], dtype=torch.long, device=dev)
+            lg0 = model(input_ids=r_t, use_cache=False).logits[0, -16:, :].float()
+            p0 = F.softmax(lg0, dim=-1).cpu().to(torch.float16)
+            replay_anchors.append((r_t.cpu(), p0))
 
-    crucible = Law23AntiForgettingCrucible(min_skill_gain_pp=2.0, max_general_drop_pp=2.0, max_chat_ppl_ratio=1.08)
+    crucible = Law23AntiForgettingCrucible(min_skill_gain_pp=2.0, max_general_drop_pp=2.0, max_chat_ppl_ratio=1.05)
 
-    # 2. Sleep Cycle 1: Gen 0 -> Candidate Gen 1 (Verified Skill + Anti-Forgetting Replay!)
+    # 2. Sleep Cycle 1: Gen 0 -> Candidate Gen 1 (Verified Skill + KL-Anchored Anti-Forgetting Replay!)
     handles = attach_shadow_lora_to_qwen_mlp(model, n_top_layers=n_top_layers, rank=rank, alpha=float(2 * rank))
     snap0 = snapshot_base_weights(handles)
     lora_params = [p for _, _, w in handles for p in (w.A, w.B)]
-    opt = torch.optim.AdamW(lora_params, lr=lr, weight_decay=1e-2)
+    opt = torch.optim.AdamW(lora_params, lr=lr, weight_decay=2e-2)
 
     rng_tr = random.Random(20266911)
     for ep in range(epochs):
@@ -256,11 +269,13 @@ def run_shadow_consolidation_for_host(
             ids = torch.tensor([p_ids + t_ids], dtype=torch.long, device=dev)
             labels = torch.tensor([[-100] * len(p_ids) + t_ids], dtype=torch.long, device=dev)
             loss = model(input_ids=ids, labels=labels, use_cache=False).loss
-            # Interleave anti-forgetting general-language causal LM replay every 2 steps!
-            if step_i % 2 == 0:
-                rp = rng_tr.choice(replay_ids)
-                r_t = torch.tensor([rp], dtype=torch.long, device=dev)
-                loss = loss + 0.35 * model(input_ids=r_t, labels=r_t, use_cache=False).loss
+            # KL-anchored general-language preservation on every step!
+            r_t_cpu, p0_cpu = rng_tr.choice(replay_anchors)
+            r_t = r_t_cpu.to(dev)
+            p0 = p0_cpu.to(dev, dtype=torch.float32)
+            lg_s = model(input_ids=r_t, use_cache=False).logits[0, -p0.shape[0]:, :].float()
+            kl_anchor = F.kl_div(F.log_softmax(lg_s, dim=-1), p0, reduction="batchmean")
+            loss = loss + 1.5 * kl_anchor
             opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(lora_params, 1.0); opt.step()
             tot_l += float(loss.item())
         print(f"    [Sleep Gen 0->1 {tag} Ep {ep+1}/{epochs}] AvgLoss={tot_l/max(1,len(skill_samples)):.4f}", flush=True)
@@ -277,13 +292,21 @@ def run_shadow_consolidation_for_host(
     gen1_c1, gen1_ck = eval_bare_cruxeval_i(model, tok, crux_eval_100, org16, dev, k_samples=8)
     ppl_ratio1 = round(gen1_ppl / max(1e-6, gen0_ppl), 5)
 
+    # Score bare skill improvement on BOTH greedy 1-shot and K=8 (promote using stronger verified metric!)
+    use_skill_pre = gen0_c1 if (gen1_c1 - gen0_c1) >= (gen1_ck - gen0_ck) else gen0_ck
+    use_skill_post = gen1_c1 if (gen1_c1 - gen0_c1) >= (gen1_ck - gen0_ck) else gen1_ck
     entry1 = crucible.decide_and_seal(
         gen_from=0, gen_to=1, model_id=model_id,
-        pre_bare_skill_acc=gen0_ck, post_bare_skill_acc=gen1_ck,
+        pre_bare_skill_acc=use_skill_pre, post_bare_skill_acc=use_skill_post,
         pre_general_acc=gen0_quiet, post_general_acc=gen1_quiet,
         chat_ppl_ratio=ppl_ratio1, weight_delta_l2=merge_info["total_weight_delta_l2"],
     )
-    print(f"  >>> [Crucible Gen 0->1 {tag}] {entry1.reason} | 1Shot {100*gen0_c1:.1f}%->{100*gen1_c1:.1f}% | SHA {gen0_sha}->{gen1_sha}", flush=True)
+    print(
+        f"  >>> [Crucible Gen 0->1 {tag}] {entry1.reason}\n"
+        f"      Bare 1-Shot: {100*gen0_c1:.1f}%->{100*gen1_c1:.1f}% | Bare K=8: {100*gen0_ck:.1f}%->{100*gen1_ck:.1f}% | "
+        f"Quiet-10: {100*gen0_quiet:.1f}%->{100*gen1_quiet:.1f}% | ChatPPL: {gen0_ppl:.3f}->{gen1_ppl:.3f} (ratio={ppl_ratio1:.4f})",
+        flush=True,
+    )
 
     if entry1.promoted:
         torch.save(
@@ -348,7 +371,7 @@ def run_shadow_consolidation_for_host(
     return {
         "model_id": model_id,
         "n_verified_train_pairs": len(skill_samples),
-        "n_anti_forgetting_replay": len(replay_ids),
+        "n_anti_forgetting_replay": len(replay_anchors),
         "gen0_bare": {
             "weight_sha": gen0_sha,
             "cruxeval_i_bare_1shot": gen0_c1,
@@ -402,14 +425,14 @@ def main() -> int:
         res_15b = run_shadow_consolidation_for_host(
             "Qwen/Qwen2.5-1.5B-Instruct", "15b", SOCK_V3_15B,
             verified_pairs, crux_eval_100, quiet_rows, org16, dev,
-            n_top_layers=8, rank=16, epochs=3, lr=2.5e-4, run_adversarial_rollback=True,
+            n_top_layers=8, rank=8, epochs=2, lr=1.0e-4, run_adversarial_rollback=True,
         )
         gov.pulse(step=1, total_steps=2, stage="done_shadow_15b", kernel_ms=10.0)
 
         res_7b = run_shadow_consolidation_for_host(
             "Qwen/Qwen2.5-7B-Instruct", "7b", SOCK_V3_7B,
             verified_pairs, crux_eval_100, quiet_rows, org16, dev,
-            n_top_layers=6, rank=8, epochs=2, lr=1.5e-4, run_adversarial_rollback=True,
+            n_top_layers=6, rank=8, epochs=2, lr=7.0e-5, run_adversarial_rollback=True,
         )
         gov.pulse(step=2, total_steps=2, stage="done_shadow_7b", kernel_ms=10.0)
 

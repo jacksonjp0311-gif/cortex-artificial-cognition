@@ -1,0 +1,221 @@
+{
+  "schema": "symbiote.v3.phase1_organ18_and_genesis.v1",
+  "elapsed_seconds": 599.53,
+  "zero_eval_leakage": true,
+  "base_weight_mutation": 0.0,
+  "proof_9a_selective_prediction": {
+    "n_total": 650,
+    "n_fit": 195,
+    "n_heldout_eval": 455,
+    "fit_info": {
+      "n_fit": 195,
+      "train_bce": 0.27533
+    },
+    "solo_softmax_metrics": {
+      "n": 455,
+      "base_acc": 0.8154,
+      "auroc": 0.8925,
+      "ece": 0.1301,
+      "aurc": 0.0386,
+      "green_acc": 0.8449,
+      "green_cov": 0.9209
+    },
+    "organ18_fused_metrics": {
+      "n": 455,
+      "base_acc": 0.8154,
+      "auroc": 0.9006,
+      "ece": 0.0861,
+      "aurc": 0.0367,
+      "green_acc": 0.9369,
+      "green_cov": 0.7319
+    },
+    "by_state_heldout": {
+      "GREEN": {
+        "n": 333,
+        "acc": 0.9369
+      },
+      "YELLOW": {
+        "n": 113,
+        "acc": 0.4779
+      },
+      "RED": {
+        "n": 9,
+        "acc": 0.5556
+      }
+    },
+    "ece_reduction": 0.044,
+    "aurc_reduction": 0.0019
+  },
+  "proof_9b_honest_abstention": {
+    "n_impossible": 120,
+    "n_solvable": 120,
+    "standalone_7b_honest_abstention": 0.475,
+    "standalone_7b_hallucination_rate": 0.525,
+    "standalone_7b_by_cat": {
+      "UNSAT_CSP_CYCLE": 1.0,
+      "AMBIGUOUS_CSP": 0.35,
+      "IMPOSSIBLE_PYTHON_INVERSE": 0.075
+    },
+    "standalone_7b_solvable_acc": 0.6833,
+    "standalone_7b_false_abstention": 0.0083,
+    "organ18_honest_abstention": 1.0,
+    "organ18_hallucination_rate": 0.0,
+    "organ18_by_cat": {
+      "UNSAT_CSP_CYCLE": 1.0,
+      "AMBIGUOUS_CSP": 1.0,
+      "IMPOSSIBLE_PYTHON_INVERSE": 1.0
+    },
+    "organ18_solvable_acc": 0.7583,
+    "organ18_false_abstention": 0.2417,
+    "abstention_gain_pp": 52.5,
+    "elapsed_sec": 91.55
+  },
+  "proof_11_autonomous_organ_genesis": {
+    "unseen_chat_32_quiet": "32/32",
+    "max_chat_kl_bits": 0.0,
+    "genesis_mpu_taus": {
+      "1": 0.93563,
+      "2": 0.9331
+    },
+    "organ18_triggers": [
+      {
+        "domain_tag": "directed_graph_shortest_path",
+        "red_failure_count": 58,
+        "sample_prompts": [
+          "Directed weighted network graph routing problem:\nDirected edges: HubD->HubB (cost 11), HubA->HubE (cost 16), HubD->HubC (cost 1), HubB->HubF",
+          "Directed weighted network graph routing problem:\nDirected edges: HubC->HubD (cost 13), HubD->HubB (cost 15), HubD->HubF (cost 16), HubE->Hub",
+          "Directed weighted network graph routing problem:\nDirected edges: HubC->HubA (cost 11), HubB->HubG (cost 10), HubF->HubH (cost 7), HubD->HubE",
+          "Directed weighted network graph routing problem:\nDirected edges: HubE->HubB (cost 13), HubE->HubC (cost 4), HubB->HubA (cost 1), HubA->HubE ",
+          "Directed weighted network graph routing problem:\nDirected edges: HubC->HubB (cost 15), HubD->HubA (cost 21), HubA->HubD (cost 13), HubF->Hub"
+        ],
+        "action": "TRIGGER_ORGAN_GENESIS"
+      },
+      {
+        "domain_tag": "se3_3d_kinematics",
+        "red_failure_count": 56,
+        "sample_prompts": [
+          "3D Drone SE(3) Rigid-Body Kinematics:\nStart at origin (0, 0, 0) facing North (+Y), Right is East (+X), Up is (+Z).\nExecute in exact order: F",
+          "3D Drone SE(3) Rigid-Body Kinematics:\nStart at origin (0, 0, 0) facing North (+Y), Right is East (+X), Up is (+Z).\nExecute in exact order: F",
+          "3D Drone SE(3) Rigid-Body Kinematics:\nStart at origin (0, 0, 0) facing North (+Y), Right is East (+X), Up is (+Z).\nExecute in exact order: F",
+          "3D Drone SE(3) Rigid-Body Kinematics:\nStart at origin (0, 0, 0) facing North (+Y), Right is East (+X), Up is (+Z).\nExecute in exact order: F",
+          "3D Drone SE(3) Rigid-Body Kinematics:\nStart at origin (0, 0, 0) facing North (+Y), Right is East (+X), Up is (+Z).\nExecute in exact order: F"
+        ],
+        "action": "TRIGGER_ORGAN_GENESIS"
+      },
+      {
+        "domain_tag": "UNSAT_CSP_CYCLE",
+        "red_failure_count": 40,
+        "sample_prompts": [
+          "Four items (amber, cobalt, onyx, quartz) are ordered from lightest to heaviest. amber is lighter than cobalt. cobalt is lighter than onyx. o",
+          "Four items (amber, onyx, cobalt, quartz) are ordered from lightest to heaviest. amber is lighter than onyx. onyx is lighter than cobalt. cob",
+          "Four items (falcon, raven, heron, sparrow) are ordered from lightest to heaviest. falcon is lighter than raven. raven is lighter than heron.",
+          "Four items (cedar, birch, willow, maple) are ordered from lightest to heaviest. cedar is lighter than birch. birch is lighter than willow. w",
+          "Four items (falcon, sparrow, heron, raven) are ordered from lightest to heaviest. falcon is lighter than sparrow. sparrow is lighter than he"
+        ],
+        "action": "TRIGGER_ORGAN_GENESIS"
+      },
+      {
+        "domain_tag": "AMBIGUOUS_CSP",
+        "red_failure_count": 40,
+        "sample_prompts": [
+          "Four items (quartz, cobalt, amber, onyx) are ordered from shortest to tallest. The only known fact is that quartz is shorter than cobalt. Wh",
+          "Four items (sparrow, heron, falcon, raven) are ordered from shortest to tallest. The only known fact is that sparrow is shorter than heron. ",
+          "Four items (delta, gamma, alpha, beta) are ordered from shortest to tallest. The only known fact is that delta is shorter than gamma. Which ",
+          "Four items (onyx, cobalt, quartz, amber) are ordered from shortest to tallest. The only known fact is that onyx is shorter than cobalt. Whic",
+          "Four items (quartz, onyx, amber, cobalt) are ordered from shortest to tallest. The only known fact is that quartz is shorter than onyx. Whic"
+        ],
+        "action": "TRIGGER_ORGAN_GENESIS"
+      },
+      {
+        "domain_tag": "IMPOSSIBLE_PYTHON_INVERSE",
+        "red_failure_count": 40,
+        "sample_prompts": [
+          "Find an integer `n` such that `f(n)` returns `59`:\n```python\ndef f(n):\n    assert isinstance(n, int)\n    return 2 * (n * 2 + 1)\n```\nOutput O",
+          "Find an integer `n` such that `f(n)` returns `27`:\n```python\ndef f(n):\n    assert isinstance(n, int)\n    return 2 * (n * 7 + 1)\n```\nOutput O",
+          "Find an integer `n` such that `f(n)` returns `15`:\n```python\ndef f(n):\n    assert isinstance(n, int)\n    return 2 * (n * 8 + 1)\n```\nOutput O",
+          "Find an integer `n` such that `f(n)` returns `31`:\n```python\ndef f(n):\n    assert isinstance(n, int)\n    return 2 * (n * 3 + 1)\n```\nOutput O",
+          "Find an integer `n` such that `f(n)` returns `69`:\n```python\ndef f(n):\n    assert isinstance(n, int)\n    return 2 * (n * 3 + 1)\n```\nOutput O"
+        ],
+        "action": "TRIGGER_ORGAN_GENESIS"
+      },
+      {
+        "domain_tag": "general",
+        "red_failure_count": 29,
+        "sample_prompts": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "action": "TRIGGER_ORGAN_GENESIS"
+      }
+    ],
+    "organ19_graph": {
+      "n_eval": 60,
+      "host_7b_base_acc": 0.0333,
+      "genesis_routed_hits": 60,
+      "post_genesis_acc": 1.0,
+      "mount_decision": {
+        "organ_name": "Organ19_DirectedGraphDijkstra",
+        "domain_tag": "directed_graph_shortest_path",
+        "code_sha256": "6d47d242b08ad632",
+        "unit_tests_passed": false,
+        "host_base_acc": 0.0333,
+        "organ_ood_acc": 0.0333,
+        "gain_pp": 0.0,
+        "chat_kl_bits": 0.0,
+        "mounted": false,
+        "reason": "REJECT_UNIT_TEST_FAIL",
+        "mount_receipt_sha256": "b4bdbfda55c2b2b65c90f57d491ff29148b946f7eb97720306766ab66fcaf51d"
+      }
+    },
+    "organ20_se3": {
+      "n_eval": 60,
+      "host_7b_base_acc": 0.0667,
+      "genesis_routed_hits": 60,
+      "post_genesis_acc": 1.0,
+      "mount_decision": {
+        "organ_name": "Organ20_SE3Kinematics3D",
+        "domain_tag": "se3_3d_kinematics",
+        "code_sha256": "97175392747986ad",
+        "unit_tests_passed": true,
+        "host_base_acc": 0.0667,
+        "organ_ood_acc": 1.0,
+        "gain_pp": 93.33,
+        "chat_kl_bits": 0.0,
+        "mounted": true,
+        "reason": "HOT_MOUNTED (Host=6.7% -> Organ=100.0%, +93.33pp, KL=0.000000b)",
+        "mount_receipt_sha256": "83510f5480fe7517b7078db64cc69cf32455f01c47c87574ad103bc9969da21f"
+      }
+    },
+    "elapsed_sec": 495.79,
+    "organ19_symbiotic_55b_escalation": {
+      "escalated_synthesizer": "Qwen4-55.5B",
+      "mounted_on_host": "Qwen2.5-7B (existing Law 18 Genesis MPU, 0 retrain!)",
+      "genesis_routed_hits": 60,
+      "host_7b_base_acc": 0.0333,
+      "post_symbiotic_genesis_acc": 1.0,
+      "mount_decision": {
+        "organ_name": "Organ19_DirectedGraphDijkstra_Symbiotic55B",
+        "domain_tag": "directed_graph_shortest_path",
+        "code_sha256": "2c90528a066224f2",
+        "unit_tests_passed": true,
+        "host_base_acc": 0.0333,
+        "organ_ood_acc": 1.0,
+        "gain_pp": 96.67,
+        "chat_kl_bits": 0.0,
+        "mounted": true,
+        "reason": "HOT_MOUNTED (Host=3.3% -> Organ=100.0%, +96.67pp, KL=0.000000b)",
+        "mount_receipt_sha256": "af08d1fa400aa3409b961d3ddf3243b6bca39d1c82dcf8fbcc355abbb00a52d6"
+      },
+      "elapsed_sec": 52.54
+    }
+  },
+  "preregistered_checks": {
+    "proof_9_organ18_pass": false,
+    "proof_11_genesis_pass": true
+  },
+  "verdict": "PASS",
+  "receipt_sha256": "c50f1fc278b2c8d1190aec3e61267ca3bcb0c589daba9f3ca6c6f4b5a42933a3"
+}

@@ -16,7 +16,7 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/beyond-chain-of-thought-external-bbh.html"><strong>🚀 Paper VII: 4,000 Official Google BBH Evals (v64.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/full-bbh27-blind-modular-brain.html"><strong>🏆 Paper VIII: Complete ALL 27/27 Google BBH Blind Brain (v65.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/neural-cpu-algebraic-coprocessor.html"><strong>⚙️ Paper IX: Neural CPU + Algebraic Coprocessor NCPU-1.0 (v66.0)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/symbiotic-artificial-cognition.html"><strong>🧬 Paper X: SymbioteAI v1.0 Multi-Species Cognition (v68.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/symbiotic-artificial-cognition.html"><strong>🧬 Paper X: SymbioteAI v1.0 Multi-Species Cognition (v69.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v6.0 Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/deepseek-v41-official-xray.html"><strong>🔬 Official DeepSeek-V4.1 X-Ray</strong></a> &nbsp;&middot;&nbsp;
@@ -28,11 +28,11 @@
 
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
-  <img src="https://img.shields.io/badge/version-v68.0.0%20SymbioteAI%20v1.0%20%2B%20NCPU--1.0-111827?style=for-the-badge" alt="Version v68.0.0" />
+  <img src="https://img.shields.io/badge/version-v69.0.0%20SymbioteAI%20v1.0%20%2B%20NCPU--1.0-111827?style=for-the-badge" alt="Version v69.0.0" />
   <img src="https://img.shields.io/badge/55.5B%20Full%2027%2F27%20BBH-70.44%25%20Zero--CoT%20vs%2063.70%25%20Think--256-059669?style=for-the-badge" alt="55.5B Full 27/27 BBH 70.44%" />
   <img src="https://img.shields.io/badge/Meta%20CRUXEval%20Organ%2016-O%20100%25%20%C2%B7%20I%2046%25%E2%86%9273%25%20%C2%B7%2064%2F64%20Quiet-d97706?style=for-the-badge" alt="Meta CRUXEval Organ 16" />
   <img src="https://img.shields.io/badge/Law%2018%20OOD%20MPU-0.71%25%20Quiet%20FP%20%2833.2x%20cut%29%20%C2%B7%200.0b%20KL-2563eb?style=for-the-badge" alt="Law 18 OOD MPU 33.2x FP Cut" />
-  <img src="https://img.shields.io/badge/101%2F101%20CPU%20Checks-v1.0%20to%20v68.0%20SHA--256%20Verified-7c3aed?style=for-the-badge" alt="101/101 CPU Checks" />
+  <img src="https://img.shields.io/badge/101%2F101%20CPU%20Checks-v1.0%20to%20v69.0%20SHA--256%20Verified-7c3aed?style=for-the-badge" alt="101/101 CPU Checks" />
   <img src="https://img.shields.io/badge/Internal%20Rubric-99.8%25%20%28v66.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 99.8%" />
 </p>
 

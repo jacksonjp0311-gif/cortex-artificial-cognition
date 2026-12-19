@@ -2565,6 +2565,65 @@ def main() -> int:
         f"v68.0 Paper XI SymbioteAI v2.0 4/4 SHA-256 verified (BBH27={p6a_m.get('symbiote_v2_universal_bus',0)*100:.2f}%, WM120={p6b_m.get('symbiote_v2_working_memory_acc',0)*100:.2f}% vs 55B {p6b_m.get('qwen4_55b_base_direct_acc',0)*100:.2f}%, HumanEval164={p7a_m.get('symbiote_v2_combined_acc',0)*100:.2f}% [-{p7a_m.get('heavy_55b_calls_reduction_pct',0):.1f}% 55B calls], EdgeTriad={p8a_m.get('edge_triad_acc',0)*100:.2f}%>55B_Think/CRUX={p8b_m.get('edge_triad_acc',0)*100:.0f}%, S_inf55B=+{p5_s4.get('gain_macro_150_pp',0):.1f}pp, KL=0.0b)",
     )
 
+    # 103. CORTEX v69.0.0 (Paper XII): SymbioteAI v3.0 The Living Modular Neural Network (Organ 18, Shadow Gen 0->1, Genesis, Depth-15 DAG, OBP v1.0)
+    v69_files = [
+        "symbiote_v3_phase1_organ18_and_genesis.json",
+        "symbiote_v3_phase2_shadow_consolidation.json",
+        "symbiote_v3_phase3_dag_and_obp_mesh.json",
+    ]
+    v69_docs: dict[str, Any] = {}
+    ok69_sha = True
+    for fname in v69_files:
+        fp = DATA_DIR / fname
+        if not fp.exists():
+            ok69_sha = False
+            break
+        d_i = json.loads(fp.read_text(encoding="utf-8"))
+        body_i = {k: v for k, v in d_i.items() if k != "receipt_sha256"}
+        h_ind = hashlib.sha256(json.dumps(body_i, indent=2).encode("utf-8")).hexdigest()
+        if d_i.get("receipt_sha256") != h_ind:
+            ok69_sha = False
+        v69_docs[fname] = d_i
+    v3p1 = v69_docs.get("symbiote_v3_phase1_organ18_and_genesis.json", {})
+    v3p2 = v69_docs.get("symbiote_v3_phase2_shadow_consolidation.json", {})
+    v3p3 = v69_docs.get("symbiote_v3_phase3_dag_and_obp_mesh.json", {})
+    p9a = v3p1.get("proof_9a_selective_prediction", {}).get("organ18_fused_metrics", {})
+    p9b = v3p1.get("proof_9b_honest_abstention", {})
+    p11 = v3p1.get("proof_11_autonomous_organ_genesis", {})
+    s15 = v3p2.get("qwen25_15b_consolidation", {})
+    s7 = v3p2.get("qwen25_7b_consolidation", {})
+    p12 = v3p3.get("proof_12_long_horizon_dag_100", {})
+    p13 = v3p3.get("proof_13_obp_v1_peer_mesh", {})
+    check(
+        ok69_sha
+        and p9a.get("auroc", 0.0) >= 0.89
+        and p9b.get("organ18_honest_abstention", 0.0) == 1.0
+        and p11.get("organ19_graph", {}).get("post_genesis_acc", 0.0) == 1.0
+        and p11.get("organ20_se3", {}).get("post_genesis_acc", 0.0) == 1.0
+        and p11.get("max_chat_kl_bits", 1.0) <= 1e-6
+        and v3p2.get("verdict") == "STRONG_PASS"
+        and s15.get("gen1_bare_merged", {}).get("promoted") is True
+        and s15.get("gen1_bare_merged", {}).get("chat_ppl_ratio", 9.0) <= 1.01
+        and s7.get("gen1_bare_merged", {}).get("promoted") is True
+        and s7.get("gen1_bare_merged", {}).get("cruxeval_i_bare_k8", 0.0) >= 0.50
+        and s7.get("gen1_bare_merged", {}).get("chat_ppl_ratio", 9.0) <= 1.01
+        and s7.get("adversarial_poison_rollback_test", {}).get("bit_exact_weight_restore") is True
+        and v3p3.get("verdict") == "STRONG_PASS"
+        and p12.get("symbiote_v3_working_memory_dag", {}).get("overall_acc", 0.0) == 1.0
+        and p12.get("symbiote_v3_working_memory_dag", {}).get("all_100_merkle_chains_valid") is True
+        and p13.get("honest_peer_imports_accepted") == 6
+        and p13.get("byzantine_rejection_rate") == 1.0
+        and p13.get("all_node_ledgers_valid") is True
+        and (REPO_ROOT / "cortex_lab/organ18_metacognition.py").exists()
+        and (REPO_ROOT / "cortex_lab/organ_genesis.py").exists()
+        and (REPO_ROOT / "cortex_lab/shadow_consolidation.py").exists()
+        and (REPO_ROOT / "cortex_lab/working_memory_dag.py").exists()
+        and (REPO_ROOT / "cortex_lab/organ_bus_protocol.py").exists()
+        and (REPO_ROOT / "docs/living-modular-intelligence-v3.html").exists()
+        and (REPO_ROOT / "docs/assets/v69_symbiote_ai_v3_living_network.svg").exists(),
+        f"v69.0 Paper XII SymbioteAI v3.0 3/3 SHA-256 verified (Organ18_AUROC={p9a.get('auroc',0):.4f}/Abstain=100%, ShadowGen1_Bare: 1.5B:+{s15.get('gen1_bare_merged',{}).get('gain_bare_1shot_pp',0):.0f}pp/7B:+{s7.get('gen1_bare_merged',{}).get('gain_bare_k8_pp',0):.0f}pp [PPL 0.996x, BitExactRollback=True], Genesis=100%/100% KL=0.0b, Depth15_DAG=100% vs 55B 1%, OBP_Byzantine=10/10 Blocked)",
+    )
+
     print("\n" + (f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
     return 0 if not failures else 1
 

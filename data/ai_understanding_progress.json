@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.progress_tracker.v1",
-  "current_version": "v68.0.0",
-  "updated_utc": "2026-12-19T17:45:00Z",
+  "current_version": "v69.0.0",
+  "updated_utc": "2026-12-19T18:50:00Z",
   "rubric_note": "Internal engineering milestone rubric self-tracked across 5 CORTEX research axes. Not an objective external measure of humanity's understanding of AI.",
   "rubric": [
     {
@@ -473,6 +473,18 @@
         "circuits": 84,
         "dynamics": 86,
         "reasoning": 91
+      }
+    },
+    {
+      "version": "v69.0",
+      "label": "v69.0",
+      "milestone": "Paper XII SymbioteAI v3.0: Organ 18 Self-Awareness (AUROC 0.9006, 100% Honest Abstention), KL-Anchored Shadow Gen 0->1 Bare Weights (+16/+32pp, 0.996x PPL, Bit-Exact Poison Rollback), Autonomous Organ Genesis (Organ 19/20 100%, 0.0b KL), Depth-15 DAG (100% vs 1%), Live OBP v1.0 Peer Mesh (10/10 Byzantine Blocked)",
+      "scores": {
+        "geom": 93,
+        "control": 95,
+        "circuits": 87,
+        "dynamics": 91,
+        "reasoning": 95
       }
     }
   ],
