@@ -1,0 +1,163 @@
+{
+  "audit_id": "cortex_plinius_422b_qr_xray_v1",
+  "date_utc": "2026-12-20",
+  "auditor": "James Jackson (@unifiedenergy11) | CORTEX Open Research Laboratory",
+  "source_post": "https://x.com/elder_plinius/status/2134548602588696853",
+  "source_author": "@elder_plinius",
+  "claimed_target_model": "NemoChonk-Flash-422B-A24B-Preview (Mistral 5 Flash Preview, 56 layers, hidden_size=5632, moe_latent_size=1536, 512 routed experts)",
+  "redistribution_policy": "Metadata, hashes, and aggregate statistics ONLY. Raw weight tensors are intentionally omitted.",
+  "qr_container": {
+    "png_dimensions": [
+      740,
+      740
+    ],
+    "png_bytes": 32376,
+    "png_sha256": "7b29607daf8799f344b5cbc4877cf688089a32433816f66bd3c7cdc514e679a0",
+    "module_size_px": 4,
+    "quiet_zone_modules": 4,
+    "qr_version": 40,
+    "grid_modules": [
+      177,
+      177
+    ],
+    "ecc_level": "L",
+    "mask_pattern": 3,
+    "encoding_mode": "BYTE",
+    "payload_bytes": 2817,
+    "payload_sha256": "ea0482450faeec674740676434c108c50ea52903c82a4ab2fa4d6526d414c7b4"
+  },
+  "compression": {
+    "algorithm": "zlib (level 9, header 0x78da)",
+    "compressed_bytes": 2817,
+    "decompressed_bytes": 3892,
+    "compression_ratio": 1.3816,
+    "decompressed_sha256": "3477dd768306f8acbf99f2bf09895f146bee46b15057e2220a26ab4604c16e64"
+  },
+  "safetensors_structure": {
+    "header_length_bytes": 288,
+    "tensor_buffer_bytes": 3596,
+    "total_bytes": 3892,
+    "header_json": {
+      "layers.42.routed_expert_up_proj::scales": {
+        "dtype": "F32",
+        "shape": [
+          3
+        ],
+        "data_offsets": [
+          0,
+          12
+        ]
+      },
+      "layers.42.routed_expert_up_proj::u_q4": {
+        "dtype": "U8",
+        "shape": [
+          2816
+        ],
+        "data_offsets": [
+          12,
+          2828
+        ]
+      },
+      "layers.42.routed_expert_up_proj::v_q4": {
+        "dtype": "U8",
+        "shape": [
+          768
+        ],
+        "data_offsets": [
+          2828,
+          3596
+        ]
+      }
+    },
+    "target_layer_index": 42,
+    "target_layer_depth_pct": 75.0,
+    "target_tensor_name": "layers.42.routed_expert_up_proj",
+    "target_matrix_shape": [
+      5632,
+      1536
+    ],
+    "target_matrix_bf16_bytes": 17301504,
+    "compression_vs_single_matrix": 6141.82,
+    "compression_vs_258gb_model": 91586794.5
+  },
+  "linear_algebra_xray": {
+    "rank": 1,
+    "quantization": "Symmetric signed 4-bit [-7..+7] stored as unsigned nibble q+8 (packed lo=b&0xF, hi=b>>4)",
+    "formula": "Delta_W = sigma * (u @ v.T), u = (unpack4(u_q4) - 8) * scales[0], v = (unpack4(v_q4) - 8) * scales[1], sigma = scales[2]",
+    "scales_f32": [
+      0.009099665097892284,
+      0.012797258794307709,
+      0.8930465579032898
+    ],
+    "frobenius_norm_estimate": 0.917242,
+    "u_q4_stats": {
+      "packed_bytes": 2816,
+      "num_nibbles": 5632,
+      "min_nibble": 1,
+      "max_nibble": 14,
+      "nibble_histogram_0_to_15": [
+        0,
+        1,
+        2,
+        5,
+        37,
+        194,
+        587,
+        1205,
+        1494,
+        1233,
+        625,
+        200,
+        41,
+        7,
+        1,
+        0
+      ],
+      "entropy_bits_per_nibble": 2.6228,
+      "entropy_bits_per_byte": 5.2118,
+      "dequant_l2_norm": 1.018878,
+      "dequant_mean": 0.000218,
+      "dequant_std": 0.013575,
+      "dequant_max_abs": 0.063698,
+      "kurtosis": 3.137,
+      "quarter_block_l2_ratio": 1.0509
+    },
+    "v_q4_stats": {
+      "packed_bytes": 768,
+      "num_nibbles": 1536,
+      "min_nibble": 1,
+      "max_nibble": 14,
+      "nibble_histogram_0_to_15": [
+        0,
+        1,
+        2,
+        14,
+        33,
+        107,
+        187,
+        248,
+        311,
+        250,
+        203,
+        123,
+        41,
+        14,
+        2,
+        0
+      ],
+      "entropy_bits_per_nibble": 3.0467,
+      "entropy_bits_per_byte": 5.9476,
+      "dequant_l2_norm": 1.008063,
+      "dequant_mean": 0.000891,
+      "dequant_std": 0.025706,
+      "dequant_max_abs": 0.089581,
+      "kurtosis": 2.7743,
+      "quarter_block_l2_ratio": 1.0433
+    }
+  },
+  "non_claim_locks": [
+    "Verified QR bitstream, zlib stream, safetensors header, quantization distribution, and Rank-1 SVD structure bit-for-bit.",
+    "Did NOT load or execute NemoChonk-Flash-422B-A24B-Preview (258 GB) locally.",
+    "Did NOT independently measure JBB-20 compliance (claimed 0% -> 90%), MMLU, GSM8K, or KL perplexity drift on the live 422B model."
+  ]
+}

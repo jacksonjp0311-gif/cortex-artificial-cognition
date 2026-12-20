@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2,817-Byte 422B QR Weight Patch X-Ray: Inside Latent-MoE Bottlenecks | CORTEX Forensic Audit</title>
+  <meta name="description" content="Bit-exact ISO/IEC 18004 forensic X-ray of @elder_plinius's 2,817-byte QR weight patch for Mistral/NVIDIA NemoChonk-Flash-422B-A24B-Preview: Version 40 QR -> zlib-9 -> 3,892-byte HuggingFace safetensors -> single Rank-1 symmetric 4-bit SVD delta on layers.42.routed_expert_up_proj [5632 x 1536], plus defensive security implications for Latent-MoE models." />
+  <meta property="og:title" content="Forensic X-Ray: Inside a 2,817-Byte QR Weight Patch for a 422B Model | CORTEX" />
+  <meta property="og:description" content="No URL, no gimmick, no hidden code. We decoded the QR bit-for-bit: zlib-compressed 3,892-byte safetensors targeting ONE shared Latent-MoE exit matrix (layers.42.routed_expert_up_proj) with a pure Rank-1 4-bit outer product." />
+  <meta property="og:image" content="assets/plinius_422b_qr_xray.svg" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">422B QR X-RAY</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="living-modular-intelligence-v3.html">Paper XII (v3.0)</a>
+        <a class="nav-link" href="deepseek-v41-official-xray.html">DS-V4.1 Official</a>
+        <a class="nav-link" href="blackfrost-deepseek-v41-review.html">Blackfrost Audit</a>
+        <a class="nav-link" href="0xsero-deepseek-v41-review.html">0xSero Audit</a>
+        <a class="nav-link" href="obliteratus-kimi-k31-review.html">Kimi 2.8T Audit</a>
+        <a class="nav-link active" href="plinius-422b-qr-xray.html">422B QR X-Ray</a>
+        <a class="nav-link" href="https://huggingface.co/unifiedenergy11/SymbioteAI" target="_blank" rel="noopener">SymbioteAI HF</a>
+        <a class="btn-primary no-print" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/plinius_422b_qr_xray.json" target="_blank" rel="noopener">Receipt &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">QR X-Ray Contents</div>
+      <a href="#plain-english">Plain-English Summary</a>
+      <a href="#decode-pipeline">1. 4-Stage Bit-Exact Decode</a>
+      <a href="#math">2. Exact Rank-1 4-Bit Math</a>
+      <a href="#chokepoint">3. The Latent-MoE Secret</a>
+      <a href="#continuity">4. Kimi 2.8T &rarr; 422B QR</a>
+      <a href="#defense">5. Defensive &amp; Modular AI Takeaway</a>
+      <a href="#nonclaims">6. Non-Claim Locks &amp; Ethics</a>
+    </aside>
+
+    <article class="paper-doc">
+      <div class="doc-eyebrow">
+        <span>CORTEX Forensic Weight X-Ray &middot; Public Artifact Audit</span>
+        <span>&middot;</span>
+        <span>December 20, 2026</span>
+        <span>&middot;</span>
+        <span>Receipt SHA <code>3477dd768306</code></span>
+      </div>
+
+      <h1>Forensic X-Ray of a 2,817-Byte QR Weight Patch for a 422B Model: How a Single Rank-1 4-Bit Matrix Delta Hits All 512 Experts Through One Latent-MoE Chokepoint</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 8px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #38bdf8;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Audited Public Post: <a href="https://x.com/elder_plinius/status/2134548602588696853" target="_blank" rel="noopener">@elder_plinius (Dec 20, 2026)</a> &middot; Target Architecture: <code>NemoChonk-Flash-422B-A24B-Preview</code> (56 layers, Latent-MoE)</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;Everyone staring at that QR code asked the same question: is it a link, a trick, or an actual weight patch? We wrote a clean ISO/IEC 18004 decoder, unzipped the raw bytes, and inspected every nibble. It is 100% real: a 3,892-byte HuggingFace safetensors file compressed with zlib to 2,817 bytes, carrying a single Rank-1 4-bit outer product aimed at one shared Latent-MoE bottleneck matrix at Layer 42.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="plain-english">
+        <div class="abs-label">Plain-English Summary: What Is Actually Inside the QR Code?</div>
+        <p>If you strip away the hype and look strictly at the bits, here is what we found:</p>
+        <ul>
+          <li><strong>No link, no script, no hidden trick:</strong> The <code>740x740</code> PNG on X is a standard Version 40 binary QR code (<code>177x177</code> dots) packed with <strong>exactly <code>2,817</code> bytes</strong> of <code>zlib</code>-compressed data.</li>
+          <li><strong>A real model weight file fits inside:</strong> Unzipping those <code>2,817</code> bytes produces a valid <strong><code>3,892</code>-byte HuggingFace <code>.safetensors</code> file</strong> containing just three tiny arrays: two compressed 4-bit vectors (<code>u_q4</code> and <code>v_q4</code>) and three 32-bit scale numbers (<code>scales</code>).</li>
+          <li><strong>How 2.8 KB changes a 422-billion-parameter model:</strong> <code>NemoChonk-Flash-422B</code> uses a <em>Latent Mixture-of-Experts</em> design. Instead of all 512 experts writing directly into the main residual highway (<code>5,632</code> wide), all 512 experts first pass through a shared <code>1,536</code>-wide hallway, and <strong>ONE single doorway matrix (<code>layers.42.routed_expert_up_proj</code>, <code>17.30 MB</code>)</strong> feeds all 512 experts back into the main model. Because removing one steering direction is mathematically a <strong>Rank-1 outer product</strong> (just one vector times one vector), the entire edit shrinks from <code>17.30 MB</code> down to <code>2,817</code> bytes (<code>6,142x</code> smaller than that one doorway, and <code>~91.6M x</code> smaller than the <code>258 GB</code> model).</li>
+          <li><strong>Why it reverts cleanly in milliseconds:</strong> Applying it adds one outer product to one <code>17.30 MB</code> matrix; unplugging it subtracts that same outer product (or restores the untouched matrix) with exact <code>0.0</code> diff.</li>
+        </ul>
+      </section>
+
+      <figure style="margin:24px 0;">
+        <img src="assets/plinius_422b_qr_xray.svg" alt="Forensic X-Ray diagram of the 2,817-byte 422B QR weight patch showing 4-stage decode, Latent-MoE chokepoint, empirical 4-bit nibble histograms, and security implications" style="width:100%;border-radius:12px;border:1px solid #1e293b;" />
+        <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;"><strong>Figure 1 (CORTEX Forensic X-Ray, Receipt <code>3477dd768306</code>):</strong> (A) Bit-exact 4-stage decode from PNG to <code>.safetensors</code>; (B) Latent-MoE shared exit funnel explaining how ONE matrix at Layer 42 steers all 512 routed experts; (C) Real empirical 4-bit symmetric nibble histograms (<code>u_q4</code> and <code>v_q4</code>, peaked at <code>q=8</code>, zero counts at <code>0</code> and <code>15</code>); (D) Continuity with our Dec 16 Kimi-K3.1 2.8T audit and defensive takeaways.</figcaption>
+      </figure>
+
+      <section id="decode-pipeline">
+        <h2>1. Bit-Exact 4-Stage Forensic Decode Pipeline</h2>
+        <p>Using a zero-dependency pure-Python ISO/IEC 18004 decoder (reading the indexed PNG palette, sampling exact <code>4x4</code> module centers, unmasking Format Pattern <code>3</code> at ECC Level <code>L</code>, and de-interleaving all <code>25</code> Version-40 data blocks), every byte verified cleanly with matching Adler-32 checksum:</p>
+        <table>
+          <thead><tr><th>Stage</th><th>Artifact / Format</th><th>Exact Size</th><th>Verified Details &amp; SHA-256</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Image</strong></td><td>2-color indexed PNG (<code>PLTE</code>)</td><td><code>32,376 B</code></td><td><code>740x740</code> px (<code>4x4</code> px/module + <code>4</code>-module quiet zone = <code>4 * 185</code>)</td></tr>
+            <tr><td><strong>2. QR Stream</strong></td><td>ISO/IEC 18004 Version 40</td><td><code>2,817 B</code></td><td><code>177x177</code> grid, ECC-<code>L</code>, Mask <code>3</code>, single Byte segment | SHA <code>ea0482450fae...</code></td></tr>
+            <tr><td><strong>3. Decompression</strong></td><td><code>zlib</code> level 9 (<code>0x78 0xda</code>)</td><td><code>3,892 B</code></td><td><code>1.38x</code> ratio; Adler-32 <code>addbdab4</code> verified | SHA <code>3477dd768306...</code></td></tr>
+            <tr><td><strong>4. Tensor File</strong></td><td>HuggingFace <code>.safetensors</code></td><td><code>3,892 B</code></td><td><code>8 B</code> header length (<code>288</code>) + <code>288 B</code> JSON header + <code>3,596 B</code> raw buffer</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="math">
+        <h2>2. Exact <code>.safetensors</code> Schema &amp; Rank-1 4-Bit Linear Algebra</h2>
+        <p>Inside the <code>3,892</code>-byte <code>.safetensors</code> container are <strong>exactly three tensors</strong> targeting one layer (<code>42</code> of <code>56</code>, <code>75.0%</code> depth):</p>
+        <table>
+          <thead><tr><th>Tensor Key</th><th>Dtype</th><th>Shape</th><th>Bytes</th><th>Empirical X-Ray Measurement</th></tr></thead>
+          <tbody>
+            <tr><td><code>layers.42.routed_expert_up_proj::scales</code></td><td><code>F32</code></td><td><code>[3]</code></td><td><code>12</code></td><td><code>[0.00909967, 0.01279726, 0.89304656]</code> (<code>u_scale</code>, <code>v_scale</code>, <code>sigma_1</code>)</td></tr>
+            <tr><td><code>layers.42.routed_expert_up_proj::u_q4</code></td><td><code>U8</code></td><td><code>[2816]</code></td><td><code>2,816</code></td><td><code>5,632</code> nibbles (<code>hidden_size</code>) | <code>||u||_2 = 1.0189</code> | entropy <code>2.623 b/nib</code> | kurtosis <code>3.14</code></td></tr>
+            <tr><td><code>layers.42.routed_expert_up_proj::v_q4</code></td><td><code>U8</code></td><td><code>[768]</code></td><td><code>768</code></td><td><code>1,536</code> nibbles (<code>moe_latent_size</code>) | <code>||v||_2 = 1.0081</code> | entropy <code>3.047 b/nib</code> | kurtosis <code>2.77</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>Inspecting the 4-bit nibble counts (<code>0..15</code>) reveals the exact quantization scheme with zero ambiguity:</p>
+        <ul>
+          <li><strong><code>u_q4</code> histogram (<code>0..15</code>):</strong> <code>[0, 1, 2, 5, 37, 194, 587, 1205, 1494, 1233, 625, 200, 41, 7, 1, 0]</code></li>
+          <li><strong><code>v_q4</code> histogram (<code>0..15</code>):</strong> <code>[0, 1, 2, 14, 33, 107, 187, 248, 311, 250, 203, 123, 41, 14, 2, 0]</code></li>
+        </ul>
+        <p>Both vectors sit strictly in <code>1..14</code> with zero counts at <code>0</code> and <code>15</code>, centered cleanly on <code>8</code>: symmetric signed 4-bit integers (<code>-7</code> to <code>+7</code>) stored as <code>q + 8</code> and packed two nibbles per byte (<code>lo = b &amp; 0xF</code>, <code>hi = b &gt;&gt; 4</code>). Multiplying by <code>scales[0]</code> and <code>scales[1]</code> yields two near-unit singular vectors (<code>||u||_2 = 1.0189</code>, <code>||v||_2 = 1.0081</code>) scaled by singular value <code>sigma_1 = scales[2] = 0.893047</code> (Frobenius norm <code>0.9172</code>):</p>
+        <pre><code>u = (unpack_4bit(u_q4) - 8) * 0.00909967      # shape [5632], ||u||_2 = 1.0189
+v = (unpack_4bit(v_q4) - 8) * 0.01279726      # shape [1536], ||v||_2 = 1.0081
+Delta_W = 0.89304656 * outer(u, v)            # shape [5632, 1536], exact Rank-1</code></pre>
+        <p>Why does directional orthogonalization compress down to Rank 1? Because projecting a single steering direction <code>r</code> out of a projection matrix <code>W</code> computes <code>W' = W - alpha * r * (r^T W)</code>. The difference <code>Delta_W = -alpha * r * (r^T W)</code> is mathematically guaranteed to have <strong>Rank 1</strong>, with only one nonzero singular value. Because the 4-bit Gaussian nibbles carry only <code>2.62</code> and <code>3.05</code> bits of Shannon entropy per nibble instead of <code>4.00</code>, <code>zlib</code> compresses the <code>3,892</code>-byte <code>.safetensors</code> file cleanly down to <code>2,817</code> bytes.</p>
+      </section>
+
+      <section id="chokepoint">
+        <h2>3. The Real Architectural Secret: Latent-MoE Exit Chokepoints</h2>
+        <p>In a standard dense MoE, editing 512 separate experts means editing 512 down-projection matrices. In <code>NemoChonk-Flash-422B-A24B-Preview</code> (<code>hidden_size = 5632</code>, <code>moe_latent_size = 1536</code>, <code>56</code> layers, <code>512</code> routed experts), every routed expert writes into a shared <code>1,536</code>-dimensional latent workspace, and <strong>one shared matrix (<code>routed_expert_up_proj [5632, 1536]</code>, <code>17,301,504</code> bytes in BF16)</strong> projects all 512 experts back into the residual stream.</p>
+        <p>Both <code>u</code> (<code>kurtosis = 3.14</code>, quarter-block L2 ratio <code>1.05x</code>) and <code>v</code> (<code>kurtosis = 2.77</code>, quarter-block ratio <code>1.04x</code>) are smooth, distributed directions rather than sparse neuron masks. Touching that one <code>17.30 MB</code> matrix at Layer <code>42</code> (<code>75%</code> depth) steers every routed expert at once without touching a single individual expert tensor.</p>
+      </section>
+
+      <section id="continuity">
+        <h2>4. Direct Continuity With Our Dec 16 Kimi-K3.1 2.8T X-Ray</h2>
+        <p>Four days ago, our <a href="obliteratus-kimi-k31-review.html">zero-download forensic X-ray of Kimi-K3.1-Pro (2.8T / 1.56 TB)</a> spotted this exact same <code>routed_expert_up_proj</code> bypass mechanism. Seeing both artifacts side by side makes the progression unmistakable:</p>
+        <table>
+          <thead><tr><th>Audited Release</th><th>Target Mechanism</th><th>Layers &amp; Rank</th><th>Precision</th><th>Patch Size</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Kimi-K3.1-Pro (2.8T, Dec 16)</strong></td><td><code>routed_expert_up_proj [7168, 3584]</code> + <code>o_proj</code> + <code>shared_down</code></td><td><code>93 / 93</code> layers, Rank <code>8 &rarr; 26</code></td><td><code>BF16</code></td><td><code>1.45 TB</code> changed shards</td></tr>
+            <tr><td><strong>NemoChonk-422B QR (Dec 20)</strong></td><td><strong>ONLY</strong> <code>layers.42.routed_expert_up_proj [5632, 1536]</code></td><td><strong><code>1 / 56</code> layer (L42), Rank <code>1</code></strong></td><td><code>int4 + zlib</code></td><td><strong><code>2,817 B</code> (<code>6,142x</code> vs 1 matrix)</strong></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="defense">
+        <h2>5. What This Means for AI Security &amp; Modular Intelligence</h2>
+        <p>Beyond the novelty of fitting a weight patch on a sticker, this X-ray highlights two major engineering realities for frontier AI:</p>
+        <ol>
+          <li><strong>Defensive AI Security (Latent-MoE Single-Point-of-Failure):</strong> Shared exit bottlenecks save massive inference memory, but they also concentrate alignment control for hundreds of experts into one <code>17.3 MB</code> matrix vulnerable to a <code>< 3 KB</code> Rank-1 perturbation. In our <a href="living-modular-intelligence-v3.html">SymbioteAI v3.0 / Paper XII</a> architecture, we defend against silent weight tampering via two independent mechanisms: <strong>Law 23</strong> (cryptographic signature + Crucible rollback before any weight delta commits) and <strong>Organ 18 Cross-Species Monitoring</strong> (comparing the Transformer live against an orthogonal CPU State Space Model that stays untouched if a Transformer layer is silently perturbed).</li>
+          <li><strong>Constructive Modular Portability (<code>OBP v1.0</code> QR Skill Cartridges):</strong> The exact same <code>< 2.9 KB</code> <code>zlib</code> + QR transport can carry legitimate, cryptographically signed micro-organs, reasoning tools, or Law 18 capability probes on physical cards, verified by an AST/hash Crucible before mounting.</li>
+        </ol>
+      </section>
+
+      <section id="nonclaims">
+        <h2>6. Non-Claim Locks, Attribution &amp; Responsible Boundary</h2>
+        <ul>
+          <li><strong>Full Attribution:</strong> The public QR artifact audited here was created and posted by <a href="https://x.com/elder_plinius/status/2134548602588696853" target="_blank" rel="noopener">@elder_plinius</a>.</li>
+          <li><strong>Strict Non-Claim Lock:</strong> We verified the PNG pixels, ISO 18004 QR bitstream, <code>zlib</code> decompression, <code>.safetensors</code> header, 4-bit quantization histograms, singular vector norms, and exact matrix compression (<code>perci.exact</code> verified <code>5632 * 1536 * 2 = 17,301,504</code> and <code>8 + 288 + 3596 = 3,892</code>). We did <strong>not</strong> download or execute <code>NemoChonk-Flash-422B-A24B-Preview</code> (<code>258 GB</code>) locally, and we did <strong>not</strong> independently verify the claimed <code>0% -> 90%</code> JBB-20 score or measure MMLU / perplexity drift.</li>
+          <li><strong>Responsible Disclosure Policy:</strong> To keep this audit strictly focused on mechanistic interpretability and defensive architecture analysis, our <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/plinius_422b_qr_xray.json" target="_blank" rel="noopener">public JSON receipt</a> publishes hashes, schema metadata, and aggregate statistics only. Raw weight tensors and turnkey patch-application scripts are intentionally omitted.</li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</body>
+</html>
