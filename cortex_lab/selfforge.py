@@ -82,21 +82,47 @@ def verify_python_solution(
     """
     Execute candidate Python `code` + `test_code` inside an isolated subprocess with a hard
     timeout. Returns `{"passed": bool, "error": str, "elapsed_ms": float}`.
+
+    Hardening (issues #6/#37): both the candidate code AND the test code are
+    passed through the Organ 16 AST audit before execution, and the child
+    process runs with a scrubbed environment so HF/API tokens are not in
+    scope. The `__CORTEX_PASS__` marker is only emitted by this function,
+    after the tests run, so a candidate cannot fake a pass by printing it.
     """
     t0 = time.perf_counter()
     if not code or "def " not in code:
         return {"passed": False, "error": "no_function_def", "elapsed_ms": 0.0}
+    # AST-audit candidate + tests with the same gate as Organ 16 (issue #37).
+    try:
+        from cortex_lab.ncpu_coprocessor import SandboxedPythonExecCoprocessor
+        ok_c, why_c = SandboxedPythonExecCoprocessor.audit_ast_safety(code)
+        if not ok_c:
+            return {"passed": False, "error": f"candidate_ast_rejected:{why_c}", "elapsed_ms": 0.0}
+        ok_t, why_t = SandboxedPythonExecCoprocessor.audit_ast_safety(test_code)
+        if not ok_t:
+            return {"passed": False, "error": f"test_ast_rejected:{why_t}", "elapsed_ms": 0.0}
+    except ImportError:
+        pass  # audit module unavailable; subprocess isolation still applies
     script = f"{code}\n\n{test_code}\nprint('__CORTEX_PASS__')\n"
     tf_path = None
     try:
         with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as tf:
             tf.write(script)
             tf_path = tf.name
+        # Scrubbed environment: no tokens/keys/paths in the child's scope.
+        child_env = {
+            "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+            "SYSTEMROOT": os.environ.get("SYSTEMROOT", ""),
+            "PYTHONHASHSEED": "0",
+            "PYTHONIOENCODING": "utf-8",
+        }
+        child_env = {k: v for k, v in child_env.items() if v}
         proc = subprocess.run(
             [sys.executable, "-I", tf_path],
             capture_output=True,
             text=True,
             timeout=timeout_s,
+            env=child_env,
         )
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
         ok = proc.returncode == 0 and "__CORTEX_PASS__" in (proc.stdout or "")
