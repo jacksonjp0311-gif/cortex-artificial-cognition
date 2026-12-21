@@ -28,7 +28,9 @@ from typing import Any, Callable
 
 
 def _canonical_json(obj: Any) -> bytes:
-    return json.dumps(obj, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    # Strict form (issue #44): no NaN/Infinity, ASCII-escaped, so signed
+    # documents are always RFC 8259 JSON.
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False, ensure_ascii=True).encode("utf-8")
 
 
 @dataclass(frozen=True)

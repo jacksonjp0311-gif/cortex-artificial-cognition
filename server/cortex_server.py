@@ -881,6 +881,10 @@ def file_sha256_cached(path: Path) -> str:
     if cached and cached[0] == key[0] and cached[1] == key[1]:
         return cached[2]
     digest = sha256_bytes(path.read_bytes())
+    # Bounded like _JSON_CACHE (issue #41): this cache is fed by
+    # unauthenticated GETs, so an unbounded key space is unbounded RAM.
+    if len(_SHA_CACHE) >= 64:
+        _SHA_CACHE.pop(next(iter(_SHA_CACHE)))
     _SHA_CACHE[path] = (key[0], key[1], digest)
     return digest
 
