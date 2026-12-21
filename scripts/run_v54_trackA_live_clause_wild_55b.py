@@ -68,7 +68,7 @@ WORK_V54 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v54")
 def load_clause_cache(path: Path) -> dict[str, np.ndarray]:
     if not path.exists():
         return {}
-    raw = torch.load(path, map_location="cpu", weights_only=False)
+    raw = torch.load(path, map_location="cpu", weights_only=True)
     return {k: np.asarray(v, dtype=np.float32) for k, v in raw.items()}
 
 

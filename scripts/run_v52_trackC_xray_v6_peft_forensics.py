@@ -93,7 +93,7 @@ def main() -> int:
     v44b_path = REPO_ROOT / "models_forged" / "v44_neutralizer_sidebranch_r16_7b_fp32.pt"
     if v44b_path.exists():
         import torch
-        blob = torch.load(str(v44b_path), map_location="cpu", weights_only=False)
+        blob = torch.load(str(v44b_path), map_location="cpu", weights_only=True)
         layer_specs = []
         for li, ld in sorted(blob["layers"].items()):
             sp = exact_factored_svd_metrics(ld["B"].numpy(), ld["A"].numpy(), scale=1.0)

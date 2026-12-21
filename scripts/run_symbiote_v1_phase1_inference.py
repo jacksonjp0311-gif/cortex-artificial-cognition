@@ -782,17 +782,17 @@ def run_55b_symbiotic_stage(
     v66b_130m_ref = json.loads((V66_DIR / "v66b_cache_Mamba-130M.json").read_text(encoding="utf-8"))
     v66c_ref = json.loads((REPO / "data" / "v66c_organ16_cruxeval.json").read_text(encoding="utf-8"))
 
-    mpu_ckpt = torch.load(V66_DIR / "ncpu_law18_mpu_10slot_55b.pt", map_location="cpu", weights_only=False)
+    mpu_ckpt = torch.load(V66_DIR / "ncpu_law18_mpu_10slot_55b.pt", map_location="cpu", weights_only=True)
     mpu = Law18OODHypersphereMPU(d_in=2048, n_slots=10, hidden=256, min_prob=0.75).to(dev)
     mpu.load_state_dict(mpu_ckpt["state_dict"])
     mpu.eval()
 
     org4_55 = WildEntityPointerHouseholderOrgan(d_llm=2048, d_hid=192, d_ctx=128).to(dev)
-    org4_55.load_state_dict(torch.load(V63_DIR / "qwen4_35b_wild_l40_entity_ptr_s7.pt", map_location="cpu", weights_only=False)["state_dict"])
+    org4_55.load_state_dict(torch.load(V63_DIR / "qwen4_35b_wild_l40_entity_ptr_s7.pt", map_location="cpu", weights_only=True)["state_dict"])
     org4_55.eval()
 
     org8_55 = CortexOrganCategoryCounter(d_llm=2048, d_hid=192, d_ctx=128).to(dev)
-    org8_55.load_state_dict(torch.load(V66_DIR / "organ14_obj_count_55b.pt", map_location="cpu", weights_only=False)["state_dict"])
+    org8_55.load_state_dict(torch.load(V66_DIR / "organ14_obj_count_55b.pt", map_location="cpu", weights_only=True)["state_dict"])
     org8_55.eval()
 
     bridge = Qwen4GGUFBridge(MODEL_SHARD1, dev, llama_server_exe=SRV_EXE, port=18868)
@@ -1140,7 +1140,7 @@ def main() -> int:
     crux_rows_i = [all_crux[i] for i in range(4, 800, 8)]
     assert len(crux_rows_i) == 100
 
-    se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=False)["se2"]
+    se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=True)["se2"]
     bios_probes = build_bios_19c_probes(seed=20266699, n_per_slot=12)
     org16 = SandboxedPythonExecCoprocessor(timeout_sec=1.5)
 

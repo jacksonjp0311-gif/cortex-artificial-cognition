@@ -412,7 +412,7 @@ def main() -> int:
     cache_path = (Path.home() / ".gemini/antigravity/brain/fee48e4e-29f6-4c84-99f9-190157a5060b/scratch/v49_wild_code_feats.pt")
     t_ext = time.perf_counter()
     if cache_path.exists():
-        cached = torch.load(cache_path, map_location="cpu", weights_only=False)
+        cached = torch.load(cache_path, map_location="cpu", weights_only=True)
         train_feats_by_L, all_train, dev_feats, dev_golds, chat_feats = (
             cached["train_feats_by_L"], cached["all_train"], cached["dev_feats"], cached["dev_golds"], cached["chat_feats"]
         )

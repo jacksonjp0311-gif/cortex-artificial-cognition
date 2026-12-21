@@ -95,7 +95,7 @@ def main() -> int:
         model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-7B-Instruct", dtype=torch.bfloat16).to(dev)
         model.eval()
         d_7b = int(model.config.hidden_size)
-        mpu_ckpt = torch.load(SOCK_V3 / "organ_genesis_law18_mpu_7b.pt", map_location="cpu", weights_only=False)
+        mpu_ckpt = torch.load(SOCK_V3 / "organ_genesis_law18_mpu_7b.pt", map_location="cpu", weights_only=True)
         gen_mpu = Law18OODHypersphereMPU(d_in=d_7b, n_slots=3, hidden=192, min_prob=0.80).to(dev)
         gen_mpu.load_state_dict(mpu_ckpt["state_dict"])
         gen_mpu.eval()

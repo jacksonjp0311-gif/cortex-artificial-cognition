@@ -138,7 +138,7 @@ def _run_hf_phase1_stage(
     bbh_wol_feats = [ext.extract_single_pass(ex["input"], split_commas=False) for ex in bbh_wol_250]
 
     org3 = WildLayer40Z2ParityOrgan(d_llm=d_llm, d_hid=192).to(dev)
-    org3.load_state_dict(torch.load(v1_dir / "organ3_z2_weboflies_symbiotic.pt", map_location="cpu", weights_only=False)["state_dict"])
+    org3.load_state_dict(torch.load(v1_dir / "organ3_z2_weboflies_symbiotic.pt", map_location="cpu", weights_only=True)["state_dict"])
     org3.eval()
 
     @torch.no_grad()
@@ -242,7 +242,7 @@ def _run_hf_phase1_stage(
     # B. PROOF 5B-1: SLOT 8 `object_counting` UPGRADE (RICH MULTI-PHRASING CO-TRAIN)
     # =========================================================================
     org8 = CortexOrganCategoryCounter(d_llm=d_llm, d_hid=192, d_ctx=128).to(dev)
-    org8.load_state_dict(torch.load(v1_dir / "organ8_obj_count.pt", map_location="cpu", weights_only=False)["state_dict"])
+    org8.load_state_dict(torch.load(v1_dir / "organ8_obj_count.pt", map_location="cpu", weights_only=True)["state_dict"])
     org8.eval()
     bbh_oc_feats = [ext.extract_single_pass(ex["input"], split_commas=True) for ex in bbh_oc_250]
 
@@ -328,7 +328,7 @@ def _run_hf_phase1_stage(
     # C. PROOF 5B-2: SLOT 4 `S_inf` TRACKING TEACHER EMISSION (CROSS-TOKENIZER!)
     # =========================================================================
     org4 = WildEntityPointerHouseholderOrgan(d_llm=d_llm, d_hid=192, d_ctx=128).to(dev)
-    org4.load_state_dict(torch.load(v1_dir / "organ4_sinf_tracking.pt", map_location="cpu", weights_only=False)["state_dict"])
+    org4.load_state_dict(torch.load(v1_dir / "organ4_sinf_tracking.pt", map_location="cpu", weights_only=True)["state_dict"])
     org4.eval()
     track_emits = []
     with torch.no_grad():
@@ -420,7 +420,7 @@ def _run_55b_phase1_stage(
         bbh_wol_f = ext_sent.extract_many([ex["input"] for ex in bbh_wol_250])
 
         org3 = WildLayer40Z2ParityOrgan(d_llm=2048, d_hid=192).to(dev)
-        org3.load_state_dict(torch.load(SOCK_V1_55B / "organ3_z2_weboflies_symbiotic.pt", map_location="cpu", weights_only=False)["state_dict"])
+        org3.load_state_dict(torch.load(SOCK_V1_55B / "organ3_z2_weboflies_symbiotic.pt", map_location="cpu", weights_only=True)["state_dict"])
         org3.eval()
 
         @torch.no_grad()
@@ -518,7 +518,7 @@ def _run_55b_phase1_stage(
         # B. PROOF 5B-1: SLOT 8 `object_counting` 3-SPECIES CO-TRAINING & TRIAD
         # =====================================================================
         org8 = CortexOrganCategoryCounter(d_llm=2048, d_hid=192, d_ctx=128).to(dev)
-        org8.load_state_dict(torch.load(V66_DIR / "organ14_obj_count_55b.pt", map_location="cpu", weights_only=False)["state_dict"])
+        org8.load_state_dict(torch.load(V66_DIR / "organ14_obj_count_55b.pt", map_location="cpu", weights_only=True)["state_dict"])
         org8.eval()
         bbh_oc_f = ext_comma.extract_many([ex["input"] for ex in bbh_oc_250])
 
@@ -642,7 +642,7 @@ def _run_55b_phase1_stage(
         # C. PROOF 5B-2: SLOT 4 `S_inf` CROSS-TOKENIZER REVERSE DISTILLATION (0 HUMAN LABELS!)
         # =====================================================================
         org4 = WildEntityPointerHouseholderOrgan(d_llm=2048, d_hid=192, d_ctx=128).to(dev)
-        org4.load_state_dict(torch.load(V63_DIR / "qwen4_35b_wild_l40_entity_ptr_s7.pt", map_location="cpu", weights_only=False)["state_dict"])
+        org4.load_state_dict(torch.load(V63_DIR / "qwen4_35b_wild_l40_entity_ptr_s7.pt", map_location="cpu", weights_only=True)["state_dict"])
         org4.eval()
 
         track_eval_feats: dict[str, list[dict]] = {}

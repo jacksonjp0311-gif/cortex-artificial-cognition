@@ -1068,7 +1068,7 @@ def main() -> int:
         bbh27_sub[p.stem] = exs[:N_PER_TASK]
     assert len(bbh27_sub) == 27
 
-    se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=False)["se2"]
+    se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=True)["se2"]
     bios_probes = gen_bios_calibration_probes(seed=20266699, n_per_slot=12)
 
     sp: dict[str, Any] = {}

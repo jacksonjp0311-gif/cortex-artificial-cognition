@@ -363,7 +363,7 @@ def load_fp32_sidebranch(model: Any, in_path: Path, *, target_subpath: str = "ml
     """Reload a saved native FP32 side-branch onto a fresh pristine base model bit-for-bit."""
     import torch
 
-    payload = torch.load(str(in_path), map_location="cpu", weights_only=False)
+    payload = torch.load(str(in_path), map_location="cpu", weights_only=True)
     layers_dict = payload["layers"]
     layer_ids = sorted(int(k) for k in layers_dict.keys())
     rank = int(layers_dict[layer_ids[0]]["rank"])

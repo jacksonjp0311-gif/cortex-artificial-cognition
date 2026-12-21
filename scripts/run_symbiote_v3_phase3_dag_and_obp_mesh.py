@@ -79,7 +79,7 @@ def run_dag_symbiote_v3(dag_bench: list[dict[str, Any]], dev: torch.device) -> d
     z2_p = SOCK_V2_15B / "organ3_z2_r3_v2.pt"
     if not z2_p.exists():
         z2_p = SYMB_DIR / "sockets" / "qwen25_15b" / "organ3_z2_weboflies_symbiotic.pt"
-    org3.load_state_dict(torch.load(z2_p, map_location="cpu", weights_only=False)["state_dict"])
+    org3.load_state_dict(torch.load(z2_p, map_location="cpu", weights_only=True)["state_dict"])
     org3.eval()
 
     org16 = SandboxedPythonExecCoprocessor(timeout_sec=1.5)

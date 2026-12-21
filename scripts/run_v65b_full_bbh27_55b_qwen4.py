@@ -290,7 +290,7 @@ def main() -> int:
     tot_eval = sum(len(v) for v in bbh27_sub.values())
     print(f"[DATA] Stratified ALL 27/27 official Google BBH subtasks | N={tot_eval} Direct/Blind + {27*N_THK} Think-256", flush=True)
 
-    se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=False)["se2"]
+    se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=True)["se2"]
 
     with PulseFlowGovernor("v65b_full_bbh27_55b_qwen4", device=str(dev), record_every=1) as gov:
         gov.preflight(required_ram_gb=24.0, strict_canary=True)

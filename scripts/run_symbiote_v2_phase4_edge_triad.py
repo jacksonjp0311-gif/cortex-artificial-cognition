@@ -149,7 +149,7 @@ def main() -> int:
         t_b = time.perf_counter()
         base_cache_p = CACHE_V2 / "v2_p4_7b_base_and_hlast.pt"
         if base_cache_p.exists():
-            bc = torch.load(base_cache_p, map_location="cpu", weights_only=False)
+            bc = torch.load(base_cache_p, map_location="cpu", weights_only=True)
             base7_hits = bc["base7_hits"]
             bbh_h7 = bc["bbh_h7"]
             base7_macro = float(np.mean([np.mean(v) for v in base7_hits.values()]))
@@ -176,7 +176,7 @@ def main() -> int:
         mpu_7b_p = SOCK_V2_7B / "ncpu_law18_mpu_15slot_7b_v2.pt"
         mpu = Law18OODHypersphereMPU(d_in=d_7b, n_slots=15, hidden=256, min_prob=0.75).to(dev)
         if mpu_7b_p.exists():
-            saved_m7 = torch.load(mpu_7b_p, map_location="cpu", weights_only=False)
+            saved_m7 = torch.load(mpu_7b_p, map_location="cpu", weights_only=True)
             mpu.load_state_dict(saved_m7["state_dict"])
             mpu.apply_law19_mount_mask(mount_mask_7b)
             mpu.eval()

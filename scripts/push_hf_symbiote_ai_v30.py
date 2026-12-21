@@ -214,7 +214,7 @@ def cmd_verify() -> int:
 
     pt_files = sorted(ROOT.rglob("*.pt"))
     for p in pt_files:
-        obj = torch.load(p, map_location="cpu", weights_only=False)
+        obj = torch.load(p, map_location="cpu", weights_only=True)
         rel = p.relative_to(ROOT).as_posix()
         nkeys = len(obj) if isinstance(obj, dict) else 1
         print(f"  [OK] {rel:62s} | {p.stat().st_size/1024:8.1f} KB | top_keys={nkeys}")

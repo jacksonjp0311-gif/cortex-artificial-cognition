@@ -212,24 +212,24 @@ def run_compositional_working_memory_15b(
     ext = HFDeepHostExtractor(model, tok, dev)
     d_llm = ext.d_llm
 
-    se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=False)["se2"]
+    se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=True)["se2"]
     org2 = WildLayer40DiscoveredSE2Organ(se2_bundle, d_llm=d_llm, d_hid=192, d_ctx=128, max_k=15).to(dev)
-    org2.load_state_dict(torch.load(SOCK_V1_15B / "organ2_se2_nav.pt", map_location="cpu", weights_only=False)["state_dict"])
+    org2.load_state_dict(torch.load(SOCK_V1_15B / "organ2_se2_nav.pt", map_location="cpu", weights_only=True)["state_dict"])
     org2.eval()
 
     z2_ckpt = SOCK_V2_15B / "organ3_z2_r3_v2.pt"
     if not z2_ckpt.exists():
         z2_ckpt = SOCK_V1_15B / "organ3_z2_weboflies_symbiotic.pt"
     org3 = WildLayer40Z2ParityOrgan(d_llm=d_llm, d_hid=192).to(dev)
-    org3.load_state_dict(torch.load(z2_ckpt, map_location="cpu", weights_only=False)["state_dict"])
+    org3.load_state_dict(torch.load(z2_ckpt, map_location="cpu", weights_only=True)["state_dict"])
     org3.eval()
 
     org4 = WildEntityPointerHouseholderOrgan(d_llm=d_llm, d_hid=192, d_ctx=128).to(dev)
-    org4.load_state_dict(torch.load(SOCK_V1_15B / "organ4_sinf_tracking.pt", map_location="cpu", weights_only=False)["state_dict"])
+    org4.load_state_dict(torch.load(SOCK_V1_15B / "organ4_sinf_tracking.pt", map_location="cpu", weights_only=True)["state_dict"])
     org4.eval()
 
     org7 = CortexOrganIntervalComplement(d_llm=d_llm, d_hid=192, d_ctx=128).to(dev)
-    org7.load_state_dict(torch.load(SOCK_V1_15B / "organ7_interval_b24.pt", map_location="cpu", weights_only=False)["state_dict"])
+    org7.load_state_dict(torch.load(SOCK_V1_15B / "organ7_interval_b24.pt", map_location="cpu", weights_only=True)["state_dict"])
     org7.eval()
 
     org16 = SandboxedPythonExecCoprocessor(timeout_sec=1.5)
@@ -343,7 +343,7 @@ def run_55b_universal_bus_and_comp_base(
         }
         mpu = Law18OODHypersphereMPU(d_in=2048, n_slots=15, hidden=256, min_prob=0.75).to(dev)
         if mpu_ckpt_p.exists():
-            saved_mpu = torch.load(mpu_ckpt_p, map_location="cpu", weights_only=False)
+            saved_mpu = torch.load(mpu_ckpt_p, map_location="cpu", weights_only=True)
             mpu.load_state_dict(saved_mpu["state_dict"])
             mpu.apply_law19_mount_mask(mount_mask_15)
             mpu.eval()
@@ -409,15 +409,15 @@ def run_55b_universal_bus_and_comp_base(
         #   - Slot 4 (S_inf): Phase 1 reverse pointer-distilled v2 (+10.00pp -> 68.67% macro!)
         #   - Slot 8 (ObjCount): deficit-gated pre-v2 55.5B (74.0%/77.2% per Law 21!) paired with upgraded 1.5B (72.8%) & Mamba (66.8%)!
         org3_55 = WildLayer40Z2ParityOrgan(d_llm=2048, d_hid=192).to(dev)
-        org3_55.load_state_dict(torch.load(SYMB_DIR / "sockets" / "qwen4_55b" / "organ3_z2_weboflies_symbiotic.pt", map_location="cpu", weights_only=False)["state_dict"])
+        org3_55.load_state_dict(torch.load(SYMB_DIR / "sockets" / "qwen4_55b" / "organ3_z2_weboflies_symbiotic.pt", map_location="cpu", weights_only=True)["state_dict"])
         org3_55.eval()
 
         org4_55 = WildEntityPointerHouseholderOrgan(d_llm=2048, d_hid=192, d_ctx=128).to(dev)
-        org4_55.load_state_dict(torch.load(SOCK_V2_55B / "organ4_sinf_tracking_symbiotic_v2.pt", map_location="cpu", weights_only=False)["state_dict"])
+        org4_55.load_state_dict(torch.load(SOCK_V2_55B / "organ4_sinf_tracking_symbiotic_v2.pt", map_location="cpu", weights_only=True)["state_dict"])
         org4_55.eval()
 
         org8_55 = CortexOrganCategoryCounter(d_llm=2048, d_hid=192, d_ctx=128).to(dev)
-        org8_55.load_state_dict(torch.load(V66_DIR / "organ14_obj_count_55b.pt", map_location="cpu", weights_only=False)["state_dict"])
+        org8_55.load_state_dict(torch.load(V66_DIR / "organ14_obj_count_55b.pt", map_location="cpu", weights_only=True)["state_dict"])
         org8_55.eval()
 
         # Helper: Organ 16 Python Exec for Slot 10 BBH tasks

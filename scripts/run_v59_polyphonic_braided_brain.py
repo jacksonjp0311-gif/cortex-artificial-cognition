@@ -541,7 +541,7 @@ def main() -> int:
             # =========================================================================
             print("\n=== PART 3 (59B): N=45 BRAIDED 3-DOMAIN SINGLE-PARAGRAPH POLYPHONIC CRUCIBLE (VS THINK-512) ===", flush=True)
             # Load Machine-Discovered SE(2) + Organ 6 PermSwap + Organ 7 Epistemic Pressure Sentinel!
-            ck_se2 = torch.load(WORK_V57 / "qwen4_35b_machine_discovered_se2.pt", map_location=dev, weights_only=False)
+            ck_se2 = torch.load(WORK_V57 / "qwen4_35b_machine_discovered_se2.pt", map_location=dev, weights_only=True)
             sd_se2 = ck_se2["state_dict"]
             disc_se2 = MachineDiscoveredSE2Organ(sd_se2["se2_basis"], sd_se2["heading_basis"], sd_se2["disc_rd_w"], sd_se2["disc_rd_b"], d_llm=2048).to(dev)
             disc_se2.load_state_dict(sd_se2); disc_se2.eval()

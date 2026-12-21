@@ -723,7 +723,7 @@ def main() -> int:
             # SUITE 4: Official Google BBH `navigate` (N=250, EXACT FROZEN v61 Discovered 10^-14 SE(2)!)
             # ---------------------------------------------------------------
             t_s = time.perf_counter()
-            se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=False)["se2"]
+            se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=True)["se2"]
             rng_nv = random.Random(20266330)
             nv_tr_rows = [gen_synth_nav(rng_nv, rng_nv.randint(4, 9)) for _ in range(260)]
             nv_bbh = bbh_data["navigate"]

@@ -172,7 +172,7 @@ class LiveCortexBrain:
 
         self.discovered_se2 = None
         if use_discovered_se2 and "discovered_se2" in ckpt_paths and ckpt_paths["discovered_se2"].exists():
-            ck = torch.load(ckpt_paths["discovered_se2"], map_location=device, weights_only=False)
+            ck = torch.load(ckpt_paths["discovered_se2"], map_location=device, weights_only=True)
             sd = ck["state_dict"]
             if "se2_basis" in sd and "disc_rd_w" in sd:
                 from cortex_lab.cortex_organ_se2 import MachineDiscoveredSE2Organ

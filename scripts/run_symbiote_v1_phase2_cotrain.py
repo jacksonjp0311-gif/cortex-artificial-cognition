@@ -199,7 +199,7 @@ def step2_forward_cotrain_and_teacher_emit(
     ext = HFDeepHostExtractor(model, tok, dev)
     d_llm = ext.d_llm
 
-    ckpt = torch.load(sock_dir / "organ3_z2_weboflies.pt", map_location="cpu", weights_only=False)
+    ckpt = torch.load(sock_dir / "organ3_z2_weboflies.pt", map_location="cpu", weights_only=True)
     org3 = WildLayer40Z2ParityOrgan(d_llm=d_llm, d_hid=192).to(dev)
     org3.load_state_dict(ckpt["state_dict"])
     org3.eval()
@@ -426,7 +426,7 @@ def step3_reverse_mutualism_55b(
         print(f"  [Clause Alignment 1.5B -> 55.5B] Aligned {len(distill_items)}/{len(consensus_rows)} consensus stories 1-to-1!", flush=True)
 
         # Load PRE-symbiosis 55.5B solo Z_2 organ (`v63` checkpoint)
-        base_sd = copy.deepcopy(torch.load(V63_DIR / "qwen4_35b_wild_l40_z2_weboflies.pt", map_location="cpu", weights_only=False)["state_dict"])
+        base_sd = copy.deepcopy(torch.load(V63_DIR / "qwen4_35b_wild_l40_z2_weboflies.pt", map_location="cpu", weights_only=True)["state_dict"])
 
         @torch.no_grad()
         def _eval_55b_z2(org: WildLayer40Z2ParityOrgan, feats: list[dict], targets: list[str]) -> float:

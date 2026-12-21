@@ -841,7 +841,7 @@ def main() -> int:
     t_ext = time.perf_counter()
     if cache_path.exists():
         print(f"  Loading cached D_4 Qwen-7B features from {cache_path}...", flush=True)
-        cached = torch.load(cache_path, map_location="cpu", weights_only=False)
+        cached = torch.load(cache_path, map_location="cpu", weights_only=True)
         train_feats_by_L = cached["train_feats_by_L"]
         all_train_feats = cached["all_train_feats"]
         dev_feats = cached["dev_feats"]

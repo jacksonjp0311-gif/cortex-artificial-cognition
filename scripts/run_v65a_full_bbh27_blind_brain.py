@@ -1280,7 +1280,7 @@ def main() -> int:
     tot_q = sum(len(v) for v in bbh27.values())
     print(f"[DATA] Loaded ALL {len(bbh27)} official Google BBH subtasks | Total Questions = {tot_q}", flush=True)
 
-    se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=False)["se2"]
+    se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=True)["se2"]
     sp_out = {}
     with PulseFlowGovernor("v65a_full_bbh27_blind_brain", device=str(dev), record_every=1) as gov:
         gov.preflight(required_ram_gb=12.0, strict_canary=True)

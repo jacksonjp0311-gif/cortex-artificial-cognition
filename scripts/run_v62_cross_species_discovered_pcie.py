@@ -284,7 +284,7 @@ def main() -> int:
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("=== CORTEX v62: 5-SPECIES UNIVERSAL NEURAL PCIe TRANSPLANT OF MACHINE-DISCOVERED SE(2) & 3D SE(3) ===", flush=True)
 
-    bundles = torch.load(WORK_V61 / "v61_discovered_group_bundles.pt", map_location="cpu", weights_only=False)
+    bundles = torch.load(WORK_V61 / "v61_discovered_group_bundles.pt", map_location="cpu", weights_only=True)
     se2_bun = bundles["se2"]
     se3_bun = bundles["se3"]
 

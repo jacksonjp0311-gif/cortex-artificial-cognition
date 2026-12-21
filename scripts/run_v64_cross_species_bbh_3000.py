@@ -577,7 +577,7 @@ def main() -> int:
     suites = ["tracking_shuffled_objects_seven_objects", "dyck_languages", "web_of_lies", "navigate"]
     bbh_data = {s: json.loads((EXT_DIR / f"bbh_{s}.json").read_text(encoding="utf-8"))["examples"] for s in suites}
     leak_audit = _audit_zero_leakage(bbh_data)
-    se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=False)["se2"]
+    se2_bundle = torch.load(V61_BUNDLES, map_location="cpu", weights_only=True)["se2"]
 
     sp_results = {}
     with PulseFlowGovernor("v64_cross_species_bbh_3000", device=str(dev), record_every=1) as gov:

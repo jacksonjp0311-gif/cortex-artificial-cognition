@@ -545,7 +545,7 @@ def main() -> int:
     t_ext = time.perf_counter()
     if feat_cache_path.exists():
         print(f"  Loading cached frozen Qwen-7B features from {feat_cache_path}...", flush=True)
-        blob = torch.load(feat_cache_path, map_location="cpu", weights_only=False)
+        blob = torch.load(feat_cache_path, map_location="cpu", weights_only=True)
         train_feats_flat = blob["train"]
         dev_feats = blob["dev"]
         chat_feats = blob["chat"]
