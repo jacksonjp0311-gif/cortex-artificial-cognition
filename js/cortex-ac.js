@@ -117,6 +117,13 @@
       .replace(/`/g, '&#96;');
   }
 
+  // Attribute-context escape (issue #33): escapeHtml covers text nodes;
+  // values interpolated into class="..." / style="..." need quotes escaped
+  // too, or a payload can break out of the attribute.
+  function escapeAttr(s) {
+    return escapeHtml(s).replace(/\//g, '&#47;');
+  }
+
   function formatTok(t) {
     const s = String(t).replace(/\n/g, '↵').replace(/\t/g, '⇥');
     return s === ' ' ? '␣' : s;
@@ -713,8 +720,8 @@
       btn.className = 'prompt-item' + (idx === state.runIndex && !state.liveRun ? ' active' : '');
       btn.innerHTML = `
         <div class="prompt-top">
-          <span class="prompt-id">${run.prompt_id.toUpperCase()}</span>
-          <span class="domain-pill ${run.domain}">${run.domain.replace('_', ' ')}</span>
+          <span class="prompt-id">${escapeHtml(run.prompt_id).toUpperCase()}</span>
+          <span class="domain-pill ${escapeAttr(run.domain)}">${escapeHtml(run.domain).replace('_', ' ')}</span>
         </div>
         <div class="prompt-text">${escapeHtml(run.prompt)}</div>
       `;
@@ -778,7 +785,7 @@
         const lockPct = Math.round(Math.max(2, Math.min(100, Math.exp(-lr.kl_to_l39_bits / 6.5) * 100)));
         ll3d.innerHTML = `
           <div class="ll-3d-top">
-            <span>4D ${run.frame_id.toUpperCase()} · L${String(lr.layer).padStart(2, '0')}</span>
+            <span>4D ${escapeHtml(run.frame_id).toUpperCase()} · L${String(lr.layer).padStart(2, '0')}</span>
             <span>LOCK ${lockPct}%</span>
           </div>
           <div class="ll-3d-lock-track"><div class="ll-3d-lock-fill" style="width:${lockPct}%"></div></div>
@@ -856,12 +863,12 @@
 
     $('trace-box').innerHTML = lr.sha256
       ? `
-      <strong>Tensor:</strong> ${lr.native_name} (alias ${lr.alias}) · shape [${lr.shape.join(', ')}] · ${lr.dtype}<br/>
+      <strong>Tensor:</strong> ${escapeHtml(lr.native_name)} (alias ${escapeHtml(lr.alias)}) · shape [${lr.shape.map(escapeHtml).join(', ')}] · ${escapeHtml(lr.dtype)}<br/>
       <strong>Range:</strong> min ${lr.min.toFixed(3)} · max ${lr.max.toFixed(3)}<br/>
-      <strong>Source:</strong> aperture-all/${lr.source_file}<br/>
-      <strong>SHA-256:</strong> ${lr.sha256}
+      <strong>Source:</strong> aperture-all/${escapeHtml(lr.source_file)}<br/>
+      <strong>SHA-256:</strong> ${escapeHtml(lr.sha256)}
     `
-      : `<strong>4D Cinema Frame:</strong> ${run.frame_id} · "${escapeHtml(run.cumulative_text || '')}"<br/><strong>Lock-In Layer:</strong> L${run.lock_in_layer} · <strong>L39 Next:</strong> ${escapeHtml(formatTok(run.l39_top1_token || ''))}`;
+      : `<strong>4D Cinema Frame:</strong> ${escapeHtml(run.frame_id)} · "${escapeHtml(run.cumulative_text || '')}"<br/><strong>Lock-In Layer:</strong> L${run.lock_in_layer} · <strong>L39 Next:</strong> ${escapeHtml(formatTok(run.l39_top1_token || ''))}`;
   }
 
   function renderHeatmap() {
