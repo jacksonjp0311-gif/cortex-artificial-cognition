@@ -167,6 +167,18 @@ def evaluate_crucible_gate(
         elif not ok:
             soft_hold = True
 
+    if not checks:
+        # Fail closed (issue #26): an evaluation with NO measured gates is
+        # not a PASS — previously all-None metrics fell through to "PASS"
+        # with zero evidence, which is how verdicts became decorative.
+        return {
+            "verdict": "REJECT",
+            "approved_for_promotion": False,
+            "checks": [],
+            "reason": "no_gates_measured: every gate metric was None; an unmeasured edit cannot be approved",
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        }
+
     if hard_fail:
         verdict = "REJECT"
     elif soft_hold:
