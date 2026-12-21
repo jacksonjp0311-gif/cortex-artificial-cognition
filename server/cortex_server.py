@@ -306,7 +306,10 @@ QWEN4_SHARD1 = Path(
     )
 )
 _CAPTURE_LOCK = threading.Lock()
-_ENGINE_LOCK = threading.Lock()
+# RLock (not Lock): control_local_engine() holds this lock and calls
+# get_engines_status(), which re-acquires it — a plain Lock self-deadlocks on
+# the first /api/engines/control request (issue #33).
+_ENGINE_LOCK = threading.RLock()
 _ENGINE_PROCS: dict[str, dict[str, Any]] = {}
 _SHA_CACHE: dict[Path, tuple[int, int, str]] = {}
 _TRACELAB_LOCK = threading.Lock()
