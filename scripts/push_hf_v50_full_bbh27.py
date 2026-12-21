@@ -112,7 +112,7 @@ def inspect_organs() -> None:
     print("\\nSaved Organ Checkpoints (CPU load check):")
     pts = sorted((ROOT / "organs").glob("*.pt"))
     for pt in pts:
-        ck = torch.load(pt, map_location="cpu", weights_only=False)
+        ck = torch.load(pt, map_location="cpu", weights_only=True)
         n_keys = len(ck) if isinstance(ck, dict) else 1
         print(f"  [OK] {pt.name:48s} | {pt.stat().st_size / 1024:8.1f} KB | top_keys={n_keys}")
     print(f"Total verified .pt checkpoints loaded on CPU: {len(pts)}")
