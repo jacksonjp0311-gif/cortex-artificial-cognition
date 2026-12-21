@@ -47,7 +47,17 @@ from cortex_lab.crucible import canonical_sha256  # noqa: E402
 BASE_REPO = "deepseek-ai/DeepSeek-V4.1-Flash-1214"
 BASE_REV = "8108c1f477ea07125394e8be834696f6f9b13cfe"
 DERISKED_REPO = "Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8"
-DERISKED_REV = "main"
+# Pinned to an immutable commit (NOT "main"): the downloaded Python modules below
+# are imported at module scope, so a mutable branch would be a remote-code-execution
+# vector for anyone who controls the upstream repo. See issue #8.
+DERISKED_REV = "aa4197369d1c97db667bf5ae2f0cdd40b8489311"
+# SHA-256 of the imported code modules at DERISKED_REV, verified before import.
+_CODE_PINNED_SHA256 = {
+    "DWM_RECIPE/scripts/blackfrost_engine/dwm.py":
+        "2521f271e3ac98dc63dde8e83353964b874ad4cdfc2ff7fffadde6bb239ea00b",
+    "DWM_RECIPE/scripts/blackfrost_engine/fp8_codec.py":
+        "bbbdf9ad1f279872c87da5377860352d98bb4ba3acc491ab18580317a17ef120",
+}
 
 _HF_REQUIRED_FILES = [
     "DWM_RECIPE/direction-bank/fresh-1214-hard32-direction-bank-l0-l39.npz",
@@ -69,6 +79,16 @@ def _ensure_hf_artifacts() -> None:
         if not dest.exists():
             req = urllib.request.Request(base + rel, headers={"User-Agent": "cortex-frontier-xray/1.0"})
             dest.write_bytes(urllib.request.urlopen(req, timeout=60).read())
+        # Verify pinned code modules BEFORE they are imported (issue #8).
+        pinned = _CODE_PINNED_SHA256.get(rel)
+        if pinned is not None:
+            actual = hashlib.sha256(dest.read_bytes()).hexdigest()
+            if actual != pinned:
+                raise RuntimeError(
+                    f"Pinned-code digest mismatch for {rel}: "
+                    f"expected {pinned}, got {actual}. Refusing to import unverified code "
+                    f"from {DERISKED_REPO}@{DERISKED_REV}."
+                )
 
 
 _ensure_hf_artifacts()

@@ -23,6 +23,9 @@ Desktop.ini
 *.temp
 *.bak
 *.cache
+reports/
+.env
+.netrc
 
 # Local server artifacts
 __pycache__/
