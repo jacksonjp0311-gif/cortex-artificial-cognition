@@ -46,7 +46,7 @@ from scripts.run_v60_se3_3d_physics_and_gln_conservation import (
     gen_messy_vault_audit_story,
 )
 
-WORK_V63 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v63")
+WORK_V63 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v63")
 WORK_V63.mkdir(parents=True, exist_ok=True)
 OUT_JSON = REPO_ROOT / "data" / "v63a_wall1_direct_l40_gln.json"
 

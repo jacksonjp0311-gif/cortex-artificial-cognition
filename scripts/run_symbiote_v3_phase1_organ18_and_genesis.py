@@ -63,7 +63,7 @@ from scripts.run_v53_loop4_quantized_55b_pcie import QUIET_TRAIN_PROMPTS
 from scripts.run_v65a_full_bbh27_blind_brain import gen_synth_quiet_distractors
 
 OUT_JSON = REPO / "data" / "symbiote_v3_phase1_organ18_and_genesis.json"
-SYMB_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\symbiote-ai-v1")
+SYMB_DIR = (Path.home() / ".gemini/antigravity/scratch/symbiote-ai-v1")
 SOCK_V3 = SYMB_DIR / "sockets_v3" / "qwen25_7b"
 CACHE_V3 = SYMB_DIR / "v3_cache"
 for _d in (SOCK_V3, CACHE_V3):

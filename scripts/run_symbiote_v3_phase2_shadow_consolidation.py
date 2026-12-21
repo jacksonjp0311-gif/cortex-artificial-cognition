@@ -70,7 +70,7 @@ from scripts.run_v65b_full_bbh27_55b_qwen4 import _match_any_bbh, _subtask_sys_p
 from scripts.run_v66c_organ16_cruxeval import CRUX_FILE, format_crux_i_prompt, parse_tagged_expr
 
 OUT_JSON = REPO / "data" / "symbiote_v3_phase2_shadow_consolidation.json"
-SYMB_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\symbiote-ai-v1")
+SYMB_DIR = (Path.home() / ".gemini/antigravity/scratch/symbiote-ai-v1")
 CACHE_V2 = SYMB_DIR / "v2_cache"
 SOCK_V3_15B = SYMB_DIR / "sockets_v3" / "qwen25_15b"
 SOCK_V3_7B = SYMB_DIR / "sockets_v3" / "qwen25_7b"

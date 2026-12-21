@@ -59,7 +59,7 @@ from scripts.run_v53_loop4_quantized_55b_pcie import MODEL_SHARD1
 from scripts.run_v64_cross_species_bbh_3000 import HFDeepHostExtractor
 
 OUT_JSON = REPO / "data" / "symbiote_v3_phase3_dag_and_obp_mesh.json"
-SYMB_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\symbiote-ai-v1")
+SYMB_DIR = (Path.home() / ".gemini/antigravity/scratch/symbiote-ai-v1")
 SOCK_V2_15B = SYMB_DIR / "sockets_v2" / "qwen25_15b"
 SOCK_V2_130M = SYMB_DIR / "sockets_v2" / "mamba_130m"
 SOCK_V3_7B = SYMB_DIR / "sockets_v3" / "qwen25_7b"

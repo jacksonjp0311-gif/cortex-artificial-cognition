@@ -57,7 +57,7 @@ from scripts.run_v31_trackB_selfforge_continual import UNSEEN_KL_32P
 from scripts.run_v53_loop2_surgical_sweep import SRV_EXE
 from scripts.run_v53_loop4_quantized_55b_pcie import MODEL_SHARD1, QUIET_TRAIN_PROMPTS, exact_mcnemar_p
 
-WORK_V60 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v60")
+WORK_V60 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v60")
 WORK_V60.mkdir(parents=True, exist_ok=True)
 OUT_JSON = REPO_ROOT / "data" / "v60_se3_3d_physics_and_gln_conservation.json"
 

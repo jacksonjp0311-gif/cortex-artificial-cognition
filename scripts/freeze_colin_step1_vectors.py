@@ -50,7 +50,7 @@ from cortex_lab.verifier import MidLayerValidityProbe
 from scripts.run_adversarial_shift_verifier_v25 import CAL_POLARITY_FACTS
 from scripts.run_grand_unification_v17 import EPISTEMIC_CAL_ALL
 
-GGML_ORG_PATH = Path(r"<LOCAL_HOME>\PEGASUS\models\ggml-org_Qwen3.6-35B-A3B-Q4_K_M.gguf")
+GGML_ORG_PATH = (Path.home() / "PEGASUS/models/ggml-org_Qwen3.6-35B-A3B-Q4_K_M.gguf")
 GGML_ORG_BYTES = 20542732576
 GGML_ORG_SHA256 = "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8"
 

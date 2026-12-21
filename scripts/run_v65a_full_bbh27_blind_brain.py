@@ -72,7 +72,7 @@ from scripts.run_v64_cross_species_bbh_3000 import (
 )
 
 BBH27_DIR = REPO_ROOT / "data" / "external_benchmarks" / "bbh_all27"
-WORK_V65 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v65")
+WORK_V65 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v65")
 WORK_V65.mkdir(parents=True, exist_ok=True)
 OUT_JSON = REPO_ROOT / "data" / "v65a_full_bbh27_blind_brain.json"
 

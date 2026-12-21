@@ -58,9 +58,9 @@ from scripts.run_v53_loop2_surgical_sweep import SRV_EXE
 from scripts.run_v53_loop4_quantized_55b_pcie import MODEL_SHARD1, QUIET_TRAIN_PROMPTS, exact_mcnemar_p
 
 EXT_DIR = REPO_ROOT / "data" / "external_benchmarks"
-WORK_V63 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v63")
+WORK_V63 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v63")
 WORK_V63.mkdir(parents=True, exist_ok=True)
-V61_BUNDLES = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v61\v61_discovered_group_bundles.pt")
+V61_BUNDLES = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v61/v61_discovered_group_bundles.pt")
 OUT_JSON = REPO_ROOT / "data" / "v63b_official_bbh_1000_55b.json"
 
 # 100% Synthetic Sci-Fi / Fantasy Names (guaranteed 0 overlap with BBH human names!)

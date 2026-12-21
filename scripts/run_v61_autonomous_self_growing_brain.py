@@ -59,7 +59,7 @@ from scripts.run_v55_new_organs_4_5_6_to_55b import DIR_VEC, WORK_V55, gen_bool_
 from scripts.run_v57_messy_prose_and_discovered_organ_55b import WORK_V54, WORK_V56, WORK_V57
 from scripts.run_v60_se3_3d_physics_and_gln_conservation import gen_se3_puzzle, pack_se3_grounding, sim_se3_exact
 
-WORK_V61 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v61")
+WORK_V61 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v61")
 WORK_V61.mkdir(parents=True, exist_ok=True)
 OUT_JSON = REPO_ROOT / "data" / "v61_autonomous_self_growing_brain_55b.json"
 

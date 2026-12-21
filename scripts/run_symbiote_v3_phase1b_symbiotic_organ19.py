@@ -37,7 +37,7 @@ from scripts.run_v53_loop2_surgical_sweep import SRV_EXE
 from scripts.run_v53_loop4_quantized_55b_pcie import MODEL_SHARD1
 
 P1_JSON = REPO / "data" / "symbiote_v3_phase1_organ18_and_genesis.json"
-SOCK_V3 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\symbiote-ai-v1\sockets_v3\qwen25_7b")
+SOCK_V3 = (Path.home() / ".gemini/antigravity/scratch/symbiote-ai-v1/sockets_v3/qwen25_7b")
 
 
 def main() -> int:

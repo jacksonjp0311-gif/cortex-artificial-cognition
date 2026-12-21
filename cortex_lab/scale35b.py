@@ -43,37 +43,37 @@ _GGUF_DEFAULT_ALIGNMENT = 32
 DEFAULT_APERTURE_EXE = Path(
     os.environ.get(
         "CORTEX_APERTURE_EXE",
-        r"<LOCAL_HOME>\cortex_work\aperture-env\Scripts\aperture.exe",
+        str(Path.home() / "cortex_work/aperture-env/Scripts/aperture.exe"),
     )
 )
 DEFAULT_LLAMA_COMPLETION_EXE = Path(
     os.environ.get(
         "CORTEX_LLAMA_COMPLETION_EXE",
-        r"<LOCAL_HOME>\PEGASUS\runtime\llama-qwen4-b12977\llama-completion.exe",
+        str(Path.home() / "PEGASUS/runtime/llama-qwen4-b12977/llama-completion.exe"),
     )
 )
 DEFAULT_LLAMA_SERVER_EXE = Path(
     os.environ.get(
         "CORTEX_LLAMA_SERVER_EXE",
-        r"<LOCAL_HOME>\PEGASUS\runtime\llama-qwen4-b12977\llama-server.exe",
+        str(Path.home() / "PEGASUS/runtime/llama-qwen4-b12977/llama-server.exe"),
     )
 )
 DEFAULT_QWEN36_35B_GGUF = Path(
     os.environ.get(
         "CORTEX_QWEN36_35B_GGUF",
-        r"<LOCAL_HOME>\PEGASUS\models\Qwen3.6-35B-A3B-Q4_K_M.gguf",
+        str(Path.home() / "PEGASUS/models/Qwen3.6-35B-A3B-Q4_K_M.gguf"),
     )
 )
 DEFAULT_QWEN38_27B_GGUF = Path(
     os.environ.get(
         "CORTEX_QWEN38_27B_GGUF",
-        r"<LOCAL_HOME>\PEGASUS\models\Qwen3.8-27B-Q4_K_M.gguf",
+        str(Path.home() / "PEGASUS/models/Qwen3.8-27B-Q4_K_M.gguf"),
     )
 )
 DEFAULT_QWEN4_35B_GGUF = Path(
     os.environ.get(
         "CORTEX_QWEN4_GGUF",
-        r"<LOCAL_HOME>\PEGASUS\models\Qwen4-35B-A3B-Q4_K_M\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+        str(Path.home() / "PEGASUS/models/Qwen4-35B-A3B-Q4_K_M/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf"),
     )
 )
 

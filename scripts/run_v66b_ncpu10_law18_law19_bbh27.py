@@ -113,7 +113,7 @@ from scripts.run_v65b_full_bbh27_55b_qwen4 import (
 )
 
 OUT_JSON = REPO / "data" / "v66b_ncpu10_law18_law19_bbh27.json"
-CKPT_V66 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v66")
+CKPT_V66 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v66")
 CKPT_V66.mkdir(parents=True, exist_ok=True)
 N_PER_TASK = 50
 

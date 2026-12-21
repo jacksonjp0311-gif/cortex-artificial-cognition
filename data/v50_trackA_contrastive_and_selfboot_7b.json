@@ -9,13 +9,13 @@
   "base_weight_mutation": 0.0,
   "checkpoints": {
     "contrastive_wild": {
-      "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v50a_contrastive_wild_graft_qwen7b.pt",
+      "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v50a_contrastive_wild_graft_qwen7b.pt",
       "bytes": 3946517,
       "mib": 3.7637,
       "sha256": "e06d4f23f8ab44b56ce6ce1b2218c2b4887d3f879d0d64ba00c4647adfeab5b8"
     },
     "selfboot_wild": {
-      "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v50a_selfboot_wild_graft_qwen7b.pt",
+      "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v50a_selfboot_wild_graft_qwen7b.pt",
       "bytes": 3946337,
       "mib": 3.7635,
       "sha256": "7dd42aea3fecdc46dba8487b1ba86b54e36fdbab580757c8b9787848490c75d8"

@@ -14,7 +14,7 @@
   "qwen7b_single_sentence_self_label_acc": 1.0,
   "n_unique_sentences_labeled": 418,
   "checkpoint": {
-    "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v52b_prose_selfboot_graft_qwen7b.pt",
+    "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v52b_prose_selfboot_graft_qwen7b.pt",
     "bytes": 3946397,
     "mib": 3.7636,
     "sha256": "8cfeedc890a349faa29e06843c320f14bcd11d8fbd969487797bf500d35178bb"

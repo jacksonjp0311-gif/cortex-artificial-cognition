@@ -9,7 +9,7 @@
   "algebraic_group": "Aff(1, R) (infinite non-abelian non-compact Lie group)",
   "base_weight_mutation": 0.0,
   "checkpoint": {
-    "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v52a_affine_lie_organ_qwen7b.pt",
+    "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v52a_affine_lie_organ_qwen7b.pt",
     "bytes": 3951541,
     "mib": 3.7685,
     "sha256": "9ca7c2832f58796a2a1bb86ec26998b6050115f60c99153f7fa8d25f5f906f71"

@@ -26,9 +26,9 @@ sys.path.insert(0, str(REPO_ROOT))
 from cortex_lab.gguf_xray import open_gguf_index
 from scripts.run_v50_trackA_contrastive_and_selfboot_7b import generate_v50_wild_puzzle
 
-SRV_EXE = r"<LOCAL_HOME>\PEGASUS\runtime\llama-qwen4-b12977\llama-server.exe"
-MODEL_PATH = r"<LOCAL_HOME>\PEGASUS\models\Qwen4-35B-A3B-Q4_K_M\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf"
-WORK_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1")
+SRV_EXE = str(Path.home() / "PEGASUS/runtime/llama-qwen4-b12977/llama-server.exe")
+MODEL_PATH = str(Path.home() / "PEGASUS/models/Qwen4-35B-A3B-Q4_K_M/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf")
+WORK_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1")
 PORT = 18772
 
 VARS_DEV = [

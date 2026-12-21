@@ -25,7 +25,7 @@ from pathlib import Path
 from huggingface_hub import HfApi
 
 REPO = Path(__file__).resolve().parent.parent
-STAGE_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\symbiote-ai-v1\hf_space_stage")
+STAGE_DIR = (Path.home() / ".gemini/antigravity/scratch/symbiote-ai-v1/hf_space_stage")
 SPACE_REPO_ID = "unifiedenergy11/SymbioteAI-Demo"
 
 

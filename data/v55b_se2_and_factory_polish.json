@@ -31,8 +31,8 @@
     "breaks": 0,
     "mcnemar_p": 3.638e-12,
     "general_chat_248k_kl_bits": 3.2e-05,
-    "checkpoint": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v55\\qwen4_35b_organ4_se2_spatial.pt",
+    "checkpoint": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v55\\qwen4_35b_organ4_se2_spatial.pt",
     "checkpoint_mib": 1.4512
   },
-  "receipt_sha256": "b4cb7fc3f243539186908df7e5d77fc28305e4f88fe79afea18c67768a959300"
+  "receipt_sha256": "728e56fddad12618c625a6f97b2ee4b22bba04dbd04bc9f6b3de49db7d968677"
 }

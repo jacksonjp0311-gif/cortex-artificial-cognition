@@ -74,9 +74,9 @@ from scripts.run_v65a_full_bbh27_blind_brain import (
 from scripts.run_v65b_full_bbh27_55b_qwen4 import _pack_obj_q4
 
 OUT_JSON = REPO / "data" / "symbiote_v2_phase1_sleep_cycles.json"
-V63_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v63")
-V66_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v66")
-SYMB_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\symbiote-ai-v1")
+V63_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v63")
+V66_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v66")
+SYMB_DIR = (Path.home() / ".gemini/antigravity/scratch/symbiote-ai-v1")
 SOCK_V1_15B = SYMB_DIR / "sockets" / "qwen25_15b"
 SOCK_V1_130M = SYMB_DIR / "sockets" / "mamba_130m"
 SOCK_V1_55B = SYMB_DIR / "sockets" / "qwen4_55b"

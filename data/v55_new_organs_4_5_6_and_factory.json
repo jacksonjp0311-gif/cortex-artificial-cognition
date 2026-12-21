@@ -33,7 +33,7 @@
     "breaks": 0,
     "mcnemar_p": 1.137e-13,
     "general_chat_248k_kl_bits": 0.128587,
-    "checkpoint": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v55\\qwen4_35b_organ4_se2_spatial.pt",
+    "checkpoint": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v55\\qwen4_35b_organ4_se2_spatial.pt",
     "checkpoint_mib": 1.4512,
     "elapsed_s": 168.34
   },
@@ -48,7 +48,7 @@
     "breaks": 0,
     "mcnemar_p": 4.547e-13,
     "general_chat_248k_kl_bits": 0.0,
-    "checkpoint": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v55\\qwen4_35b_organ5_bool_dag.pt",
+    "checkpoint": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v55\\qwen4_35b_organ5_bool_dag.pt",
     "checkpoint_mib": 2.1911,
     "elapsed_s": 222.2
   },
@@ -68,9 +68,9 @@
     "breaks": 0,
     "mcnemar_p": 1.776e-15,
     "general_chat_248k_kl_bits": 0.0,
-    "checkpoint": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v55\\qwen4_35b_organ6_perm_swap.pt",
+    "checkpoint": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v55\\qwen4_35b_organ6_perm_swap.pt",
     "checkpoint_mib": 2.659,
     "elapsed_s": 194.54
   },
-  "receipt_sha256": "b394a809c51468e43592acb14524d307fa6b50ff32ac4208f32688312106ff6e"
+  "receipt_sha256": "0ef34c90c388d22f3cfbeb741a68e81216f718458befa4edca4d7f1e684263da"
 }

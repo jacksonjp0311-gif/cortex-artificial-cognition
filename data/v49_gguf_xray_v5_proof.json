@@ -641,7 +641,7 @@
   "local_35b_multishard_inspect": {
     "schema_version": "cortex.gguf_xray_inspect.v1",
     "summary": {
-      "source": "<LOCAL_HOME>\\PEGASUS\\models\\Qwen4-35B-A3B-Q4_K_M\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "source": "<LOCAL_HOME>/models\\Qwen4-35B-A3B-Q4_K_M\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
       "is_remote": false,
       "n_shards": 3,
       "gguf_version": 3,
@@ -870,7 +870,7 @@
     "verdict": "CROSS_QUANT_DISTORTION_ONLY",
     "elapsed_seconds": 11.34,
     "base_summary": {
-      "source": "<LOCAL_HOME>\\PEGASUS\\models\\ggml-org_Qwen3.6-35B-A3B-Q4_K_M.gguf",
+      "source": "<LOCAL_HOME>/models\\ggml-org_Qwen3.6-35B-A3B-Q4_K_M.gguf",
       "is_remote": false,
       "n_shards": 1,
       "gguf_version": 3,
@@ -919,7 +919,7 @@
       "header_bytes_fetched": 0
     },
     "target_summary": {
-      "source": "<LOCAL_HOME>\\PEGASUS\\models\\Qwen3.6-35B-A3B-Q4_K_M.gguf",
+      "source": "<LOCAL_HOME>/models\\Qwen3.6-35B-A3B-Q4_K_M.gguf",
       "is_remote": false,
       "n_shards": 1,
       "gguf_version": 3,

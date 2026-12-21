@@ -28,28 +28,44 @@
     },
     "v63B_official_bbh_full_1000_qwen4_55b": {
       "tracking_shuffled_objects_seven_objects_n250": {
-        "predicted_base_direct_range": [4.0, 18.0],
+        "predicted_base_direct_range": [
+          4.0,
+          18.0
+        ],
         "predicted_cortex_direct_zero_cot_min": 88.0,
         "notes": "Dynamic Entity-Pointer Wild Layer-40 Socket + Frozen S_inf Householder Core, trained on disjoint synthetic names/objects."
       },
       "dyck_languages_n250": {
-        "predicted_base_direct_range": [8.0, 22.0],
+        "predicted_base_direct_range": [
+          8.0,
+          22.0
+        ],
         "predicted_cortex_direct_zero_cot_min": 92.0,
         "notes": "Organ 10 Differentiable Neural Pushdown Stack (F_4 Free Group) reading frozen token hidden states directly."
       },
       "web_of_lies_n250": {
-        "predicted_base_direct_range": [52.0, 68.0],
+        "predicted_base_direct_range": [
+          52.0,
+          68.0
+        ],
         "predicted_cortex_direct_zero_cot_min": 92.0,
         "notes": "Wild Layer-40 Sensory Socket + Frozen Z_2 Parity Core, trained on disjoint synthetic names."
       },
       "navigate_n250": {
-        "predicted_base_direct_range": [68.0, 82.0],
+        "predicted_base_direct_range": [
+          68.0,
+          82.0
+        ],
         "predicted_cortex_direct_zero_cot_min": 90.0,
         "notes": "Wild Layer-40 Sensory Socket + Neural Number Pointer + Frozen Machine-Discovered 1.390e-14 SE(2) Core."
       }
     },
     "v64_cross_species_bbh_1000_and_cruxeval": {
-      "hosts": ["Qwen2.5-1.5B-Instruct", "SmolLM2-1.7B-Instruct", "Mamba-130M-HF"],
+      "hosts": [
+        "Qwen2.5-1.5B-Instruct",
+        "SmolLM2-1.7B-Instruct",
+        "Mamba-130M-HF"
+      ],
       "predicted_mamba130m_beats_qwen4_55b_direct_on_bbh_avg": true,
       "predicted_all_hosts_chat_kl_bits": 0.0,
       "cruxeval_pilot": "Honest measurement of Base Qwen4-35B Direct vs Think on Meta CRUXEval-O (N=100) + structural error taxonomy to design Organ 11 (Real Python Execution)."

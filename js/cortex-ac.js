@@ -111,7 +111,10 @@
     return String(s)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/`/g, '&#96;');
   }
 
   function formatTok(t) {
@@ -941,7 +944,7 @@
       const binInCh = col % 16;
       const dimStart = binInCh * 128;
       const dimEnd = dimStart + 127;
-      readout.innerHTML = `<strong>L${String(row).padStart(2, '0')}</strong> (${run.layers[row].native_name}) · <strong>Channel C${ch}</strong> · dims [${dimStart}..${dimEnd}] · RMS Energy: <strong>${val.toFixed(4)}</strong>`;
+      readout.innerHTML = `<strong>L${String(row).padStart(2, '0')}</strong> (${escapeHtml(run.layers[row].native_name)}) · <strong>Channel C${ch}</strong> · dims [${dimStart}..${dimEnd}] · RMS Energy: <strong>${val.toFixed(4)}</strong>`;
       if (click) selectLayer(row);
     };
     canvas.addEventListener('mousemove', (e) => inspect(e, false));

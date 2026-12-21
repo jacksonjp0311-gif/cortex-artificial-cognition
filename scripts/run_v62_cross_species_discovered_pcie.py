@@ -50,10 +50,10 @@ from scripts.run_v55_new_organs_4_5_6_to_55b import gen_se2_puzzle
 from scripts.run_v60_se3_3d_physics_and_gln_conservation import gen_se3_puzzle
 from scripts.run_v61_autonomous_self_growing_brain import WORK_V61
 
-WORK_V62 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v62")
+WORK_V62 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v62")
 WORK_V62.mkdir(parents=True, exist_ok=True)
 OUT_JSON = REPO_ROOT / "data" / "v62_cross_species_discovered_pcie.json"
-QWEN27B_GGUF = Path(r"<LOCAL_HOME>\PEGASUS\models\Qwen3.8-27B-Q4_K_M.gguf")
+QWEN27B_GGUF = (Path.home() / "PEGASUS/models/Qwen3.8-27B-Q4_K_M.gguf")
 
 
 def _build_hf_delim_ids(tok) -> set[int]:

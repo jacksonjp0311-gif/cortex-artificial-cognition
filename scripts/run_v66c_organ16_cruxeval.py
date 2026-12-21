@@ -51,7 +51,7 @@ from scripts.run_v53_loop4_quantized_55b_pcie import MODEL_SHARD1, QUIET_TRAIN_P
 
 CRUX_FILE = REPO / "data" / "external_benchmarks" / "cruxeval" / "cruxeval.jsonl"
 OUT_JSON = REPO / "data" / "v66c_organ16_cruxeval.json"
-CKPT_V66 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v66")
+CKPT_V66 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v66")
 CKPT_V66.mkdir(parents=True, exist_ok=True)
 
 CONCEPTUAL_PY_QUIET_32 = [

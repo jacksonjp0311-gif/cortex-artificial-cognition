@@ -106,9 +106,9 @@ from scripts.run_v66c_organ16_cruxeval import (
 )
 
 OUT_JSON = REPO / "data" / "symbiote_v1_phase1_inference.json"
-V66_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v66")
-V63_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v63")
-SYMB_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\symbiote-ai-v1")
+V66_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v66")
+V63_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v63")
+SYMB_DIR = (Path.home() / ".gemini/antigravity/scratch/symbiote-ai-v1")
 SOCK_15B = SYMB_DIR / "sockets" / "qwen25_15b"
 SOCK_130M = SYMB_DIR / "sockets" / "mamba_130m"
 CACHE_DIR = SYMB_DIR / "cache"

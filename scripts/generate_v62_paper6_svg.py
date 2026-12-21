@@ -13,9 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SVG_OUT = REPO / "docs" / "assets" / "v62_self_growing_modular_intelligence.svg"
-PNG_OUT = Path(
-    r"<LOCAL_HOME>\.gemini\antigravity\brain\local-session\x_launch_v62\v62_self_growing_modular_intelligence.png"
-)
+PNG_OUT = (Path.home() / ".gemini/antigravity/brain/local-session/x_launch_v62/v62_self_growing_modular_intelligence.png")
 
 
 def main() -> int:

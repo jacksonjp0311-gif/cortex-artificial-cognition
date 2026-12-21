@@ -26,8 +26,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
 EVIDENCE_DIR = REPO_ROOT / "evidence"
 
-SHARD3_PATH = Path(r"<LOCAL_HOME>\PEGASUS\models\Qwen4-35B-A3B-Q4_K_M\Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf")
-APERTURE_N20_DIR = Path(r"<LOCAL_HOME>\cortex_work\aperture-all")
+SHARD3_PATH = (Path.home() / "PEGASUS/models/Qwen4-35B-A3B-Q4_K_M/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf")
+APERTURE_N20_DIR = (Path.home() / "cortex_work/aperture-all")
 APERTURE_N120_DIR = DATA_DIR / "aperture_n120"
 DOMAINS_N120_PATH = DATA_DIR / "prompts_n120_domains.json"
 LLAMA_URL = "http://127.0.0.1:8082"

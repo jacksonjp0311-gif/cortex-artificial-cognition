@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.evidence_ledger.v0.1.0",
   "project": "CORTEX \u2014 Artificial Cognition v0.1.0",
-  "chain_head_sha256": "be3071460ade34075f79b8909694a6019193da4205f51ffb20fdfa0e7cd7475c",
+  "chain_head_sha256": "3d6cfb40d72e656411594fec74012a59e24dfdfd1355ff6b9da65152f9a9ec95",
   "entries": [
     {
       "index": 0,
@@ -16,19 +16,19 @@
         "llama_server_health": {
           "status": "ok"
         },
-        "llama_server_model_path": "<LOCAL_HOME>\\PEGASUS\\models\\Qwen4-35B-A3B-Q4_K_M\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+        "llama_server_model_path": "<LOCAL_HOME>\\models\\Qwen4-35B-A3B-Q4_K_M\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
         "llama_server_n_ctx": 65536,
         "existing_model_preserved": true,
         "mcp_registrations_modified": false
       },
-      "entry_hash": "12c71dcc8dbf0dda0af8fb0138e2f484281a5d214d459792a19219995efa8d14"
+      "entry_hash": "81fd5e095675facb2421868a8103962d31a46aacf4946144bc2dd441a3295339"
     },
     {
       "index": 1,
       "timestamp_utc": "2026-12-09T17:53:29.695979+00:00",
       "stage": "aperture_capture_verification",
       "status": "PASS",
-      "prev_hash": "12c71dcc8dbf0dda0af8fb0138e2f484281a5d214d459792a19219995efa8d14",
+      "prev_hash": "81fd5e095675facb2421868a8103962d31a46aacf4946144bc2dd441a3295339",
       "payload": {
         "qwen4_capture_dir": "<LOCAL_HOME>\\cortex_work\\aperture-all",
         "qwen4_file_count": 800,
@@ -44,14 +44,14 @@
         "qwen36_aggregate_sha256": "d1d3a46e186ead8f87caafb9ae8c12eed468f40da7d2b7b5160fbc90b8e0e393",
         "verification_ms": 965.26
       },
-      "entry_hash": "e585417632a40cbf1333f640ef22307fd095bef899908f851a1b95a038c8f497"
+      "entry_hash": "101dd16aab05db818f2f970f960a13d9f59021bf3df843e3d8f293f102795564"
     },
     {
       "index": 2,
       "timestamp_utc": "2026-12-09T17:53:29.695979+00:00",
       "stage": "capture_vs_unmodified_parity",
       "status": "PASS",
-      "prev_hash": "e585417632a40cbf1333f640ef22307fd095bef899908f851a1b95a038c8f497",
+      "prev_hash": "101dd16aab05db818f2f970f960a13d9f59021bf3df843e3d8f293f102795564",
       "payload": {
         "tested_prompts": [
           "p01",
@@ -101,14 +101,14 @@
           }
         ]
       },
-      "entry_hash": "645ff1a4b32daf6540ecf1a362a3f57cc247401b5e4ce6625ddeac107a82b8ea"
+      "entry_hash": "6cbabd2cc56bc52047add7ff9f693d01ee7ac7cd08ef2d0c778d6205d243d7c9"
     },
     {
       "index": 3,
       "timestamp_utc": "2026-12-09T17:53:29.695979+00:00",
       "stage": "recorded_telemetry_bundle",
       "status": "PASS",
-      "prev_hash": "645ff1a4b32daf6540ecf1a362a3f57cc247401b5e4ce6625ddeac107a82b8ea",
+      "prev_hash": "6cbabd2cc56bc52047add7ff9f693d01ee7ac7cd08ef2d0c778d6205d243d7c9",
       "payload": {
         "file": "data/recorded_telemetry.json",
         "sha256": "f5535aa6ca10809c8cfe87554ebaafe2801943bdd780c2c48a6b5e614ce0c781",
@@ -116,14 +116,14 @@
         "prompts": 20,
         "layers_per_prompt": 40
       },
-      "entry_hash": "5290ee40ca359861f390068b9aa70e5b70c987cacc522f988a83baa9d26acc6b"
+      "entry_hash": "e325087c488f3aafa8e9a5834da5d801de9b4bb5fab781bd7542b102773c6833"
     },
     {
       "index": 4,
       "timestamp_utc": "2026-12-09T17:53:29.695979+00:00",
       "stage": "scientific_alignment_phase3",
       "status": "PASS",
-      "prev_hash": "5290ee40ca359861f390068b9aa70e5b70c987cacc522f988a83baa9d26acc6b",
+      "prev_hash": "e325087c488f3aafa8e9a5834da5d801de9b4bb5fab781bd7542b102773c6833",
       "payload": {
         "file": "data/alignment_results.json",
         "sha256": "4822ddc04f728ec0374c55f4249a3882de3e65d844426264f6e3e7829108d32f",
@@ -136,14 +136,14 @@
         ],
         "compute_ms": 16569.67
       },
-      "entry_hash": "e3bc6796477b64504cad10e02ba67cfe630a6f779ed3d49cc13c3ac4e8491f16"
+      "entry_hash": "fee30d0a22911a9cd959939c53c793da593edf1bf6822e8631bc0ed87a818c44"
     },
     {
       "index": 5,
       "timestamp_utc": "2026-12-09T18:31:28.842193+00:00",
       "stage": "probing_v020_n120_pass",
       "status": "PASS",
-      "prev_hash": "e3bc6796477b64504cad10e02ba67cfe630a6f779ed3d49cc13c3ac4e8491f16",
+      "prev_hash": "fee30d0a22911a9cd959939c53c793da593edf1bf6822e8631bc0ed87a818c44",
       "payload": {
         "file": "data/probing_v020.json",
         "sha256": "e2ebb3124bc2d88ee2b0f307dee024facaae6fdfa80bfdb223a179964200f293",
@@ -157,14 +157,14 @@
         "sae_l39_heldout_r2": 0.0932,
         "compute_ms": 73561.44
       },
-      "entry_hash": "1fc27162b4f59ed8813782c3e0ca6b696ced5dc1a97443b7901515c19cbf0c19"
+      "entry_hash": "b2886e8397bab2655f150a566ac3858919e24b3128940e9367cfb212a04d6c5e"
     },
     {
       "index": 6,
       "timestamp_utc": "2026-12-09T18:55:47.113733+00:00",
       "stage": "gguf_logit_lens_and_causal_ablation_v030",
       "status": "PASS",
-      "prev_hash": "1fc27162b4f59ed8813782c3e0ca6b696ced5dc1a97443b7901515c19cbf0c19",
+      "prev_hash": "b2886e8397bab2655f150a566ac3858919e24b3128940e9367cfb212a04d6c5e",
       "payload": {
         "file": "data/logit_lens_and_ablation.json",
         "sha256": "d85c035ddd682e939a6fb2cf03546c9de408747d0e420aa7c41ffec92dd11367",
@@ -184,14 +184,14 @@
         },
         "compute_ms": 99565.11
       },
-      "entry_hash": "aa7e0b7b35cf4f2637fbabdae8afc462365587203f6bbefb3cabe1acfcc98d05"
+      "entry_hash": "777c3408e7c881a8138457a15505c7c8ee5c8f7603721945800ed2e3f77e1eee"
     },
     {
       "index": 7,
       "timestamp_utc": "2026-12-09T22:42:45.655873+00:00",
       "stage": "frontier_v100_cinema_rosetta_steering",
       "status": "PASS",
-      "prev_hash": "aa7e0b7b35cf4f2637fbabdae8afc462365587203f6bbefb3cabe1acfcc98d05",
+      "prev_hash": "777c3408e7c881a8138457a15505c7c8ee5c8f7603721945800ed2e3f77e1eee",
       "payload": {
         "file": "data/frontier_v100.json",
         "sha256": "d38cf46a5d1e91885bae877d1314944d086f7f8db358d3048aa38f9970c37cdc",
@@ -202,7 +202,7 @@
         "rosetta_shuffled_null_top1": 0.925,
         "compute_ms": 91770.89
       },
-      "entry_hash": "be3071460ade34075f79b8909694a6019193da4205f51ffb20fdfa0e7cd7475c"
+      "entry_hash": "3d6cfb40d72e656411594fec74012a59e24dfdfd1355ff6b9da65152f9a9ec95"
     }
   ]
 }

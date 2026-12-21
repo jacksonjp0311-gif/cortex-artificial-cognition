@@ -15,7 +15,7 @@ from pathlib import Path
 from huggingface_hub import HfApi
 
 REPO = Path(__file__).resolve().parent.parent
-DELTA = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v2\hf_delta_upload")
+DELTA = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v2/hf_delta_upload")
 REPO_ID = "unifiedenergy11/CORTEX"
 
 RUNNER_V21 = '''#!/usr/bin/env python3
@@ -94,7 +94,7 @@ def _find_llama_server(user_arg: str | None) -> str:
     found = shutil.which("llama-server")
     if found:
         return found
-    win_default = Path(r"<LOCAL_HOME>\\PEGASUS\\runtime\\llama-qwen4-b12977\\llama-server.exe")
+    win_default = Path(rstr(Path.home() / "PEGASUS//runtime//llama-qwen4-b12977//llama-server.exe"))
     if win_default.exists():
         return str(win_default)
     raise FileNotFoundError("Could not locate `llama-server`. Pass --llama-server /path/to/llama-server or set LLAMA_SERVER_EXE.")

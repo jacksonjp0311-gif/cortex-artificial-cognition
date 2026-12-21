@@ -44,7 +44,7 @@
     "mcnemar_p": 0.6636
   },
   "general_chat_kl_bits": 2e-06,
-  "checkpoint": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v54\\qwen4_35b_d4_wild_v54_liveclause_core_frozen.pt",
+  "checkpoint": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\qwen4-cortex-v1\\v54\\qwen4_35b_d4_wild_v54_liveclause_core_frozen.pt",
   "checkpoint_mib": 2.2293,
   "timings_seconds": {
     "live_clause_extract": 609.19,
@@ -53,5 +53,5 @@
   },
   "P54_1_passed": false,
   "verdict": "PARTIAL_OR_BELOW_THRESHOLD",
-  "receipt_sha256": "5fc86ef98d7130fb75f5e28a444fa2af768274887660ceb9cced366b1145657b"
+  "receipt_sha256": "47ae64c53fd542650ec26b61b2d56f16b874548f14739ef571cea2776a03a9c0"
 }

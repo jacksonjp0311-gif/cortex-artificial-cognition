@@ -56,7 +56,7 @@ from scripts.run_v66c_organ16_cruxeval import (
 
 HUMANEVAL_FILE = REPO / "data" / "external_benchmarks" / "humaneval" / "HumanEval.jsonl"
 OUT_JSON = REPO / "data" / "symbiote_v2_phase3_real_code.json"
-SYMB_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\symbiote-ai-v1")
+SYMB_DIR = (Path.home() / ".gemini/antigravity/scratch/symbiote-ai-v1")
 SOCK_V2_15B = SYMB_DIR / "sockets_v2" / "qwen25_15b"
 CACHE_V2 = SYMB_DIR / "v2_cache"
 for _d in (SOCK_V2_15B, CACHE_V2):

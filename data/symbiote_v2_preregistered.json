@@ -34,9 +34,9 @@
     },
     "proof_7a_humaneval_164_speculative_debugging": {
       "hypothesis": "On ALL 164 official OpenAI HumanEval problems, 1.5B K=8 parallel candidate trees + Organ 16 unit-test VM solve >= 50.0% with 0 calls to 55.5B (>= 45% heavy-model call reduction), and full SymbioteAI v2.0 escalation reaches >= 90.0%.",
-      "pass_min_15b_zero_55b_acc": 0.50,
+      "pass_min_15b_zero_55b_acc": 0.5,
       "pass_min_55b_call_reduction_pct": 45.0,
-      "pass_min_symbiote_humaneval_acc": 0.90
+      "pass_min_symbiote_humaneval_acc": 0.9
     },
     "proof_7b_cruxeval_organ16_self_distill": {
       "hypothesis": "Harvesting Organ-16-verified solutions on disjoint CRUXEval train split (N=400, 0/100 eval overlap) to train a Law-18-gated 1.5B candidate reranker/LoRA strictly lifts 1.5B zero-55B solve rate on held-out CRUXEval-I from 28.0% -> >= 35.0% while holding >= 84.0% combined accuracy and 0.000000b chat KL.",

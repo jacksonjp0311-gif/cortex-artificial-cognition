@@ -273,51 +273,145 @@ class Law19DeficitGatedBIOS:
 # 4. ORGAN 16: SANDBOXED PYTHON EXECUTION COPROCESSOR (OPEN-ENDED REAL CODE)
 # =============================================================================
 
-_FORBIDDEN_IMPORTS = frozenset({
-    "os", "sys", "subprocess", "socket", "urllib", "http", "ftplib", "shutil",
-    "pathlib", "ctypes", "multiprocessing", "threading", "signal", "webbrowser",
-    "importlib", "builtins", "pickle", "marshal", "tempfile", "glob", "pty",
+# Strict pure-math/data stdlib whitelist (replaces bypassable blacklist!)
+_ALLOWED_IMPORTS = frozenset({
+    "math", "cmath", "fractions", "decimal", "statistics", "heapq", "collections",
+    "itertools", "functools", "bisect", "hashlib", "base64", "binascii", "zlib",
+    "json", "re", "datetime", "calendar", "random", "string", "typing",
+    "dataclasses", "enum", "copy", "array",
 })
-_FORBIDDEN_CALLS = frozenset({
+_FORBIDDEN_NAMES = frozenset({
     "eval", "exec", "compile", "__import__", "open", "input", "breakpoint",
-    "globals", "locals", "vars", "getattr", "setattr", "delattr",
+    "globals", "locals", "vars", "getattr", "setattr", "delattr", "dir",
+    "type", "object", "super", "memoryview", "classmethod", "staticmethod",
+    "property", "help", "license", "credits", "copyright", "exit", "quit",
+    "__builtins__", "__loader__", "__spec__", "__file__", "__cached__", "__package__",
+})
+_FORBIDDEN_ATTRS = frozenset({
+    "gi_frame", "gi_code", "gi_yieldfrom", "cr_frame", "cr_code", "cr_await",
+    "ag_frame", "ag_code", "f_builtins", "f_globals", "f_locals", "f_back", "f_code",
+    "tb_frame", "tb_next", "func_globals", "func_code", "im_func", "im_self",
+    "format", "format_map",
 })
 
-_SANDBOX_DRIVER = r'''
-import ast, json, sys
+_HARDENED_RUNNER = r'''
+import builtins, importlib, json, sys
+
+ALLOWED_MODS = {
+    "math", "cmath", "fractions", "decimal", "statistics", "heapq", "collections",
+    "itertools", "functools", "bisect", "hashlib", "base64", "binascii", "zlib",
+    "json", "re", "datetime", "calendar", "random", "string", "typing",
+    "dataclasses", "enum", "copy", "array",
+}
+PRELOADED = {}
+for _m in ALLOWED_MODS:
+    try:
+        PRELOADED[_m] = importlib.import_module(_m)
+    except Exception:
+        pass
 
 payload = json.loads(sys.stdin.read())
+mode = payload["mode"]
 code = payload["code"]
-arg_src = payload["arg_src"]
-expected_src = payload.get("expected_src")
 
-ns = {}
-try:
-    exec(compile(code, "<organ16>", "exec"), ns, ns)
-    fn = ns.get("f")
-    if fn is None:
-        fns = [v for k, v in ns.items() if callable(v) and not k.startswith("__")]
-        if not fns:
-            raise ValueError("No callable function found in code")
-        fn = fns[-1]
-    res = eval(f"__fn__({arg_src})", {"__fn__": fn, "__builtins__": __builtins__}, {})
-    out = {"ok": True, "result_repr": repr(res), "error": None}
-    if expected_src is not None:
-        exp_val = eval(expected_src, {"__builtins__": __builtins__}, {})
-        out["expected_repr"] = repr(exp_val)
-        out["exact_match"] = bool(res == exp_val and type(res) is type(exp_val)) or bool(repr(res) == repr(exp_val))
-    print(json.dumps(out))
-except Exception as e:
-    print(json.dumps({"ok": False, "result_repr": None, "exact_match": False, "error": f"{type(e).__name__}: {e}"}))
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(4300)
+sys.setrecursionlimit(250)
+
+_safe_builtin_names = (
+    "abs", "all", "any", "ascii", "bin", "bool", "bytearray", "bytes",
+    "callable", "chr", "complex", "dict", "divmod", "enumerate", "filter",
+    "float", "frozenset", "hash", "hex", "int", "isinstance", "issubclass",
+    "iter", "len", "list", "map", "max", "min", "next", "oct", "ord", "pow",
+    "print", "range", "repr", "reversed", "round", "set", "slice", "sorted",
+    "str", "sum", "tuple", "zip",
+    "Exception", "BaseException", "ValueError", "TypeError", "KeyError",
+    "IndexError", "ZeroDivisionError", "AssertionError", "StopIteration",
+    "RuntimeError", "ArithmeticError", "OverflowError", "NotImplementedError",
+)
+SAFE_BUILTINS = {k: getattr(builtins, k) for k in _safe_builtin_names if hasattr(builtins, k)}
+
+def _safe_import(name, globals=None, locals=None, fromlist=(), level=0):
+    if level != 0:
+        raise ImportError("Relative imports are blocked in Organ 16 sandbox")
+    root = str(name).split(".")[0]
+    if root not in PRELOADED:
+        raise ImportError(f"Module '{name}' is not in Organ 16 whitelist")
+    mod = PRELOADED[root]
+    if name != root:
+        parts = str(name).split(".")[1:]
+        cur = mod
+        for part in parts:
+            if part.startswith("_") or not hasattr(cur, part):
+                raise ImportError(f"Submodule '{name}' blocked")
+            cur = getattr(cur, part)
+        return cur if fromlist else mod
+    return mod
+
+SAFE_BUILTINS["__import__"] = _safe_import
+SAFE_BUILTINS["__build_class__"] = builtins.__build_class__
+
+_BLOCKED_PREFIXES = (
+    "open", "os.", "subprocess.", "socket.", "ctypes.", "winreg.", "shutil.",
+    "urllib.", "http.", "ftplib.", "webbrowser.", "pty.", "fcntl.", "signal.",
+    "msvcrt.", "tempfile.", "pathlib.", "glob.", "sqlite3.", "mmap.", "marshal.",
+    "pickle.", "sys._getframe", "sys.settrace", "sys.setprofile", "code.__new__",
+)
+_hook_armed = False
+
+def _audit_hook(event, args):
+    if not _hook_armed:
+        return
+    if event == "open" or any(event.startswith(p) for p in _BLOCKED_PREFIXES):
+        raise PermissionError(f"Organ 16 kernel audit hook blocked '{event}'")
+    if event == "import":
+        mod_name = str(args[0]) if args else ""
+        if mod_name.split(".")[0] not in PRELOADED:
+            raise PermissionError(f"Organ 16 kernel audit hook blocked import '{mod_name}'")
+
+sys.addaudithook(_audit_hook)
+
+compiled_code = compile(code, "<organ16>", "exec")
+compiled_arg = compile(f"__fn__({payload['arg_src']})", "<organ16_arg>", "eval") if mode == "forward" else None
+compiled_exp = compile(payload["expected_src"], "<organ16_exp>", "eval") if (mode == "forward" and payload.get("expected_src") is not None) else None
+
+ns = {"__builtins__": SAFE_BUILTINS, "__name__": "__organ16__"}
+_hook_armed = True
+
+if mode == "script":
+    exec(compiled_code, ns, ns)
+elif mode == "forward":
+    try:
+        exec(compiled_code, ns, ns)
+        fn = ns.get("f")
+        if fn is None:
+            fns = [v for k, v in ns.items() if callable(v) and not k.startswith("__")]
+            if not fns:
+                raise ValueError("No callable function found in code")
+            fn = fns[-1]
+        res = eval(compiled_arg, {"__fn__": fn, "__builtins__": SAFE_BUILTINS}, {})
+        out = {"ok": True, "result_repr": repr(res), "error": None}
+        if compiled_exp is not None:
+            exp_val = eval(compiled_exp, {"__builtins__": SAFE_BUILTINS}, {})
+            out["expected_repr"] = repr(exp_val)
+            out["exact_match"] = bool(res == exp_val and type(res) is type(exp_val)) or bool(repr(res) == repr(exp_val))
+        print(json.dumps(out))
+    except Exception as e:
+        print(json.dumps({"ok": False, "result_repr": None, "exact_match": False, "error": f"{type(e).__name__}: {e}"}))
 '''
 
 
 class SandboxedPythonExecCoprocessor:
     """
-    Organ 16: Open-Ended Sandboxed Python Execution & Inverse-Verification Coprocessor.
+    Organ 16: Defense-in-Depth Sandboxed Python Execution & Inverse-Verification Coprocessor.
 
-    Provides exact deterministic Python evaluation inside an AST-audited, isolated,
-    timeout-bounded subprocess (`python -I`). Zero base weight edits, zero network access.
+    Three independent security layers:
+      1. Strict AST whitelist across code, arguments, expected outputs, and test harnesses
+         (pure-math stdlib imports only, zero forbidden names, zero underscore/frame/format attrs).
+      2. Isolated `python -I` subprocess with strict timeout, recursion cap, and int digit cap.
+      3. Runtime stripped `__builtins__` + preloaded-module-only `__import__` + kernel `sys.addaudithook`
+         blocking all filesystem (`open`, `os.*`), process (`subprocess.*`), network (`socket.*`),
+         and `ctypes` access even if AST checks were bypassed.
     """
 
     def __init__(self, timeout_sec: float = 1.5, python_exe: str | None = None):
@@ -325,41 +419,62 @@ class SandboxedPythonExecCoprocessor:
         self.python_exe = python_exe or sys.executable
 
     @staticmethod
-    def audit_ast_safety(code: str, arg_src: str = "") -> tuple[bool, str]:
-        """Static AST safety gate rejecting dangerous imports, filesystem/network access, or dunder escapes."""
-        try:
-            tree = ast.parse(code)
-            if arg_src.strip():
-                ast.parse(f"__f__({arg_src})")
-        except SyntaxError as e:
-            return False, f"SyntaxError: {e}"
-
-        for node in ast.walk(tree):
+    def _audit_tree(tree: ast.AST) -> tuple[bool, str]:
+        nodes = list(ast.walk(tree))
+        if len(nodes) > 3500:
+            return False, f"AST too large ({len(nodes)} > 3500 nodes)"
+        for node in nodes:
             if isinstance(node, ast.Import):
                 for alias in node.names:
                     root = alias.name.split(".")[0]
-                    if root in _FORBIDDEN_IMPORTS:
-                        return False, f"Forbidden import: {root}"
+                    if root not in _ALLOWED_IMPORTS:
+                        return False, f"Import '{root}' is not in Organ 16 whitelist"
             elif isinstance(node, ast.ImportFrom):
+                if getattr(node, "level", 0) != 0:
+                    return False, "Relative imports are forbidden"
                 root = (node.module or "").split(".")[0]
-                if root in _FORBIDDEN_IMPORTS:
-                    return False, f"Forbidden import-from: {root}"
-            elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-                if node.func.id in _FORBIDDEN_CALLS:
-                    return False, f"Forbidden call: {node.func.id}"
-            elif isinstance(node, ast.Attribute) and node.attr.startswith("__") and node.attr.endswith("__"):
-                return False, f"Forbidden dunder attribute: {node.attr}"
+                if root not in _ALLOWED_IMPORTS:
+                    return False, f"Import-from '{root}' is not in Organ 16 whitelist"
+                for alias in node.names:
+                    if alias.name == "*" or alias.name.startswith("_"):
+                        return False, f"Forbidden import symbol: {alias.name}"
+            elif isinstance(node, ast.Name):
+                if node.id in _FORBIDDEN_NAMES:
+                    return False, f"Forbidden identifier: {node.id}"
+            elif isinstance(node, ast.Attribute):
+                if node.attr.startswith("_") or node.attr in _FORBIDDEN_ATTRS:
+                    return False, f"Forbidden attribute: {node.attr}"
+            elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+                if isinstance(node.right, ast.Constant) and isinstance(node.right.value, (int, float)) and abs(node.right.value) > 10000:
+                    return False, f"Exponent too large: {node.right.value}"
+        return True, "OK"
+
+    @staticmethod
+    def audit_ast_safety(code: str, arg_src: str = "", expected_src: str = "") -> tuple[bool, str]:
+        """Static AST safety gate auditing code, arg_src, and expected_src against strict whitelists."""
+        try:
+            trees = [ast.parse(code)]
+            if arg_src.strip():
+                trees.append(ast.parse(f"__f__({arg_src})"))
+            if expected_src.strip():
+                trees.append(ast.parse(expected_src, mode="eval"))
+        except SyntaxError as e:
+            return False, f"SyntaxError: {e}"
+        for tree in trees:
+            ok, reason = SandboxedPythonExecCoprocessor._audit_tree(tree)
+            if not ok:
+                return False, reason
         return True, "OK"
 
     def execute_forward(self, code: str, arg_src: str) -> dict[str, Any]:
-        """Execute f(arg_src) inside isolated sandbox and return exact verified output repr."""
+        """Execute f(arg_src) inside isolated defense-in-depth sandbox and return exact verified output repr."""
         safe, reason = self.audit_ast_safety(code, arg_src)
         if not safe:
             return {"ok": False, "result_repr": None, "error": f"AST_BLOCKED: {reason}"}
-        payload = json.dumps({"code": code, "arg_src": arg_src})
+        payload = json.dumps({"mode": "forward", "code": code, "arg_src": arg_src})
         try:
             proc = subprocess.run(
-                [self.python_exe, "-I", "-c", _SANDBOX_DRIVER],
+                [self.python_exe, "-I", "-c", _HARDENED_RUNNER],
                 input=payload,
                 capture_output=True,
                 text=True,
@@ -380,7 +495,7 @@ class SandboxedPythonExecCoprocessor:
         Verify whether f(candidate_arg_src) == expected_output_src (CRUXEval-I closed loop).
         Returns exact match boolean plus deterministic discrepancy feedback for the Neural CPU.
         """
-        safe, reason = self.audit_ast_safety(code, candidate_arg_src)
+        safe, reason = self.audit_ast_safety(code, candidate_arg_src, expected_output_src)
         if not safe:
             return {
                 "ok": False,
@@ -390,10 +505,10 @@ class SandboxedPythonExecCoprocessor:
                 "error": f"AST_BLOCKED: {reason}",
                 "feedback": f"Invalid candidate arguments ({reason}). Provide valid Python literal arguments only.",
             }
-        payload = json.dumps({"code": code, "arg_src": candidate_arg_src, "expected_src": expected_output_src})
+        payload = json.dumps({"mode": "forward", "code": code, "arg_src": candidate_arg_src, "expected_src": expected_output_src})
         try:
             proc = subprocess.run(
-                [self.python_exe, "-I", "-c", _SANDBOX_DRIVER],
+                [self.python_exe, "-I", "-c", _HARDENED_RUNNER],
                 input=payload,
                 capture_output=True,
                 text=True,
@@ -446,15 +561,17 @@ class SandboxedPythonExecCoprocessor:
 
     def execute_script(self, script_code: str) -> dict[str, Any]:
         """
-        Execute an AST-audited self-contained Python computation script inside isolated `python -I`
-        and return its exact stdout (used by Organ 16 on executable BBH tasks).
+        Execute an AST-audited self-contained Python computation script inside the
+        hardened `python -I` runner (`sys.addaudithook` + stripped `__builtins__`).
         """
         safe, reason = self.audit_ast_safety(script_code)
         if not safe:
             return {"ok": False, "stdout": "", "error": f"AST_BLOCKED: {reason}"}
+        payload = json.dumps({"mode": "script", "code": script_code})
         try:
             proc = subprocess.run(
-                [self.python_exe, "-I", "-c", script_code],
+                [self.python_exe, "-I", "-c", _HARDENED_RUNNER],
+                input=payload,
                 capture_output=True,
                 text=True,
                 timeout=self.timeout_sec,
@@ -471,10 +588,13 @@ class SandboxedPythonExecCoprocessor:
 
     def verify_unit_tests(self, candidate_code: str, test_code: str, entry_point: str) -> dict[str, Any]:
         """
-        Verify a candidate Python function against an official unit-test suite (e.g. OpenAI HumanEval)
-        inside an AST-audited isolated `python -I` subprocess, returning pass/fail + exact failure trace.
+        Verify a candidate Python function against a unit-test suite inside the
+        hardened `python -I` runner (`sys.addaudithook` + stripped `__builtins__`).
         """
-        safe, reason = self.audit_ast_safety(candidate_code)
+        if not entry_point.isidentifier():
+            return {"ok": False, "passed": False, "error": "AST_BLOCKED: invalid entry_point", "feedback": "Invalid entry point."}
+        harness = f"{candidate_code}\n\n{test_code}\n\ncheck({entry_point})\nprint('__ORGAN16_TESTS_PASSED__')\n"
+        safe, reason = self.audit_ast_safety(harness)
         if not safe:
             return {
                 "ok": False,
@@ -482,10 +602,11 @@ class SandboxedPythonExecCoprocessor:
                 "error": f"AST_BLOCKED: {reason}",
                 "feedback": f"Blocked unsafe code ({reason}). Write clean pure-Python code only.",
             }
-        harness = f"{candidate_code}\n\n{test_code}\n\ncheck({entry_point})\nprint('__ORGAN16_TESTS_PASSED__')\n"
+        payload = json.dumps({"mode": "script", "code": harness})
         try:
             proc = subprocess.run(
-                [self.python_exe, "-I", "-c", harness],
+                [self.python_exe, "-I", "-c", _HARDENED_RUNNER],
+                input=payload,
                 capture_output=True,
                 text=True,
                 timeout=max(2.0, self.timeout_sec),

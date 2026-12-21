@@ -62,7 +62,7 @@ from scripts.run_v53_loop4_quantized_55b_pcie import (
 )
 
 OUT_JSON = REPO_ROOT / "data" / "v54_trackA_live_clause_wild_55b.json"
-WORK_V54 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v54")
+WORK_V54 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v54")
 
 
 def load_clause_cache(path: Path) -> dict[str, np.ndarray]:

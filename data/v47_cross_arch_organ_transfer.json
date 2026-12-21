@@ -94,7 +94,7 @@
       "reload_decision_mismatches": 0,
       "sham_gate_zero_max_diff": 0.0,
       "checkpoint": {
-        "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v47_transplant_qwen7b_to_smollm2_1_7b.pt",
+        "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v47_transplant_qwen7b_to_smollm2_1_7b.pt",
         "bytes": 2337033,
         "mib": 2.2288,
         "sha256": "593686c190638c47768dbc179b85a320ed0e9f0f504959e4e3f5850aa949771e"
@@ -321,7 +321,7 @@
       "reload_decision_mismatches": 0,
       "sham_gate_zero_max_diff": 0.0,
       "checkpoint": {
-        "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v47_transplant_qwen7b_to_olmo2_1b.pt",
+        "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v47_transplant_qwen7b_to_olmo2_1b.pt",
         "bytes": 2336793,
         "mib": 2.2285,
         "sha256": "530486b1c429ba302bec9a4f3e441c986ef1291970c993280965cbca1b2f9ed5"
@@ -534,5 +534,5 @@
       }
     }
   },
-  "canonical_sha256": "1920b314727c281b96608701ea278895c808cc6503e479cce05a99e7d1c6ba80"
+  "canonical_sha256": "cea0c65d5f9d0440bb21fff5d2bd105391bd3a0fab71af544de5b00ed31c4e6e"
 }

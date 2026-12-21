@@ -129,13 +129,13 @@
     "graft_trainable_params": 523383,
     "matched_adapter_trainable_params": 530505,
     "graft_checkpoint": {
-      "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\models_forged\\v45b_cortex_graft_o2_7b.pt",
+      "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\models_forged\\v45b_cortex_graft_o2_7b.pt",
       "bytes": 3945921,
       "mib": 3.7631,
       "sha256": "5aa62fe8804de0e65720305264dc0f3f21349a2e123765a4416f81faa9d15b80"
     },
     "adapter_checkpoint": {
-      "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\models_forged\\v45b_matched_adapter_7b.pt",
+      "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\models_forged\\v45b_matched_adapter_7b.pt",
       "bytes": 2125001,
       "mib": 2.0266,
       "sha256": "ec9dfc2bc2aee75922fbf70340aa66c3fdd73cf414d3e7be91ceed2a2d9dab23"
@@ -594,5 +594,5 @@
       ]
     }
   },
-  "canonical_sha256": "fe675aec76c79763a283f382cd1f1891177b8e1f3a0a580f5d884c034dc9bbd6"
+  "canonical_sha256": "572077c9a9083bc37be7777c3bfb52ec1a3ba733173c070951d567181387ede6"
 }

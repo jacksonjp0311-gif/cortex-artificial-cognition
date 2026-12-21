@@ -28,7 +28,7 @@
       "hypothesis": "Coupled SymbioteAI v1.0 (55.5B Semantic Host + Law 18 MPU + Automated OOD Law 19C BIOS + 1.5B Native Deep-Tap Bus + Mamba-130M Auditor) strictly beats every solo species on ALL 27/27 official Google BBH (N=1,350, 0 CoT tokens) and automatically unmounts brittle Slot 9 via OOD synthetic BIOS without BBH leakage.",
       "pass_threshold_macro_acc": 0.74,
       "must_beat_solo_55b_ncpu10": 0.7044,
-      "must_beat_solo_55b_think256": 0.6370,
+      "must_beat_solo_55b_think256": 0.637,
       "max_quiet_fp_rate": 0.015,
       "max_248k_chat_kl_bits": 0.0
     },

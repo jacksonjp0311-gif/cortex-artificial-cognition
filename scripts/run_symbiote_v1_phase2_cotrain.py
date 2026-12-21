@@ -77,8 +77,8 @@ from scripts.run_v64_cross_species_bbh_3000 import (
 from scripts.run_v65a_full_bbh27_blind_brain import BBH27_DIR
 
 OUT_JSON = REPO / "data" / "symbiote_v1_phase2_cotrain.json"
-V63_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v63")
-SYMB_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\symbiote-ai-v1")
+V63_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v63")
+SYMB_DIR = (Path.home() / ".gemini/antigravity/scratch/symbiote-ai-v1")
 SOCK_15B = SYMB_DIR / "sockets" / "qwen25_15b"
 SOCK_130M = SYMB_DIR / "sockets" / "mamba_130m"
 SOCK_55B = SYMB_DIR / "sockets" / "qwen4_55b"

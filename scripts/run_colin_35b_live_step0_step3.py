@@ -66,8 +66,8 @@ from cortex_lab.scale35b import LlamaSteeredServer  # noqa: E402
 from crucible_protocol import canonical_sha256, seal_forecast_rows  # noqa: E402
 from parity_smoke import format_chatml_no_think, get_llama_version  # noqa: E402
 
-DEFAULT_GGUF = Path(r"<LOCAL_HOME>\PEGASUS\models\ggml-org_Qwen3.6-35B-A3B-Q4_K_M.gguf")
-DEFAULT_LLAMA_SERVER = Path(r"<LOCAL_HOME>\PEGASUS\runtime\llama-qwen4-b12977\llama-server.exe")
+DEFAULT_GGUF = (Path.home() / "PEGASUS/models/ggml-org_Qwen3.6-35B-A3B-Q4_K_M.gguf")
+DEFAULT_LLAMA_SERVER = (Path.home() / "PEGASUS/runtime/llama-qwen4-b12977/llama-server.exe")
 DEFAULT_VERBAL_CVEC = REPO_ROOT / "cartridges" / "cvecs" / "cortex_ggmlorg35b_step1_verbal_a26.gguf"
 DEFAULT_HAAR_CVEC = REPO_ROOT / "cartridges" / "cvecs" / "cortex_ggmlorg35b_step1_haar_a26.gguf"
 

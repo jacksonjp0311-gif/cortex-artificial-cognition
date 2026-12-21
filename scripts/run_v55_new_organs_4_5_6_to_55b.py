@@ -53,7 +53,7 @@ from scripts.run_v53_loop4_quantized_55b_pcie import (
     exact_mcnemar_p,
 )
 
-WORK_V55 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v55")
+WORK_V55 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v55")
 OUT_JSON = REPO_ROOT / "data" / "v55_new_organs_4_5_6_and_factory.json"
 
 HEADING_NAMES = ["North", "East", "South", "West"]

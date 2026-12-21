@@ -80,9 +80,9 @@ from scripts.run_v55_new_organs_4_5_6_to_55b import (
 )
 from scripts.run_v56_seven_organ_brain_and_active_perception import gen_composite_guard_affine_puzzle
 
-WORK_V54 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v54")
-WORK_V56 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v56")
-WORK_V57 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v57")
+WORK_V54 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v54")
+WORK_V56 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v56")
+WORK_V57 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v57")
 OUT_JSON = REPO_ROOT / "data" / "v57_messy_prose_and_discovered_organ_55b.json"
 
 

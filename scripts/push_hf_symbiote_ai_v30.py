@@ -35,11 +35,11 @@ from pathlib import Path
 from huggingface_hub import HfApi, snapshot_download
 
 REPO = Path(__file__).resolve().parent.parent
-SYMB_SRC = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\symbiote-ai-v1")
-V61_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v61")
-V63_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v63")
-V66_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v66")
-BRAIN = Path(r"<LOCAL_HOME>\.gemini\antigravity\brain\local-session")
+SYMB_SRC = (Path.home() / ".gemini/antigravity/scratch/symbiote-ai-v1")
+V61_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v61")
+V63_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v63")
+V66_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v66")
+BRAIN = (Path.home() / ".gemini/antigravity/brain/local-session")
 PNG_V1 = BRAIN / "x_launch_v67" / "v67_symbiote_ai_v1_architecture.png"
 PNG_V2 = BRAIN / "x_launch_v68" / "v68_symbiote_ai_v2_architecture.png"
 PNG_V3 = BRAIN / "x_launch_v69" / "v69_symbiote_ai_v3_living_network.png"
@@ -418,7 +418,7 @@ def main() -> int:
         local_dl = snapshot_download(repo_id=HF_REPO_ID, revision=HF_TAG, local_dir=td)
         env = dict(os.environ)
         env["PYTHONPATH"] = ""
-        py_gpu = r"<LOCAL_HOME>\cx-gpu\Scripts\python.exe"
+        py_gpu = str(Path.home() / "cx-gpu/Scripts/python.exe")
         proc = subprocess.run([py_gpu, str(Path(local_dl) / "run_symbiote.py"), "--verify", "--inspect", "--demo"], env=env, capture_output=True, text=True)
         print(proc.stdout, flush=True)
         if proc.returncode != 0:

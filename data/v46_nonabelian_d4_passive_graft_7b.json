@@ -96,7 +96,7 @@
     "graft_trainable_params": 523383,
     "matched_adapter_trainable_params": 401463,
     "graft_checkpoint": {
-      "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v46_d4_passive_graft_qwen7b.pt",
+      "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v46_d4_passive_graft_qwen7b.pt",
       "bytes": 3946097,
       "mib": 3.7633,
       "sha256": "bcd0e2103476c1154645c2cc92aedf709267a4299741781459795771a1786eea"
@@ -367,5 +367,5 @@
       ]
     }
   },
-  "canonical_sha256": "6ee6f75de7143b44b4d718a282db904e0a4d75a378de7dd29296b155a2cdabac"
+  "canonical_sha256": "94c50c79367160706b867947a18430d2c0868eb1bce1a356615a5cd209eaa4e5"
 }

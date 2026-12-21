@@ -63,7 +63,7 @@ from cortex_lab.scale35b import (
 from cortex_lab.verifier import MidLayerValidityProbe
 from scripts.run_grand_unification_v17 import ANTI_SYCO_TRAIN_24, EPISTEMIC_CAL_ALL
 
-LOCKED_QWEN36_GGML_ORG_PATH = Path(r"<LOCAL_HOME>\PEGASUS\models\ggml-org_Qwen3.6-35B-A3B-Q4_K_M.gguf")
+LOCKED_QWEN36_GGML_ORG_PATH = (Path.home() / "PEGASUS/models/ggml-org_Qwen3.6-35B-A3B-Q4_K_M.gguf")
 LOCKED_QWEN36_BYTES = 20542732576
 LOCKED_QWEN36_SHA256 = "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8"
 LOCKED_BACKEND_DESC = "llama-server b12977 (commit 1579b0254, Windows Vulkan ggml-vulkan.dll, Radeon 8060S)"

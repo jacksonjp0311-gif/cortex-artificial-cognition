@@ -91,7 +91,7 @@
     "max_base_weight_mutation": 0.0,
     "zero_external_regex_parser_in_forward": true,
     "checkpoint": {
-      "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v48_code_state_graft_qwen7b.pt",
+      "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v48_code_state_graft_qwen7b.pt",
       "bytes": 3946097,
       "mib": 3.7633,
       "sha256": "79241f50dcccde940f13e95154a4e29895c18b3251d94efda4946d3be623fac8"
@@ -337,5 +337,5 @@
       ]
     }
   },
-  "canonical_sha256": "cda3a5e2b3bc4021fd63543959894e1c98ff4b4e391464ed207a5ea82bb75f76"
+  "canonical_sha256": "b33ad7799daa2aba2609f14eab12288693131420c28c19172ce8f32ad198fc95"
 }

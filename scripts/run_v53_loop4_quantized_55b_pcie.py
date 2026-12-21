@@ -56,8 +56,8 @@ from scripts.run_v50_trackA_contrastive_and_selfboot_7b import generate_v50_wild
 from scripts.run_v50_trackC_z8_ledger_4organ_bus_7b import generate_z8_ledger_puzzle
 from scripts.run_v52_trackA_affine_organ_7b import generate_affine_puzzle
 
-SRV_EXE = r"<LOCAL_HOME>\PEGASUS\runtime\llama-qwen4-b12977\llama-server.exe"
-WORK_BASE = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1")
+SRV_EXE = str(Path.home() / "PEGASUS/runtime/llama-qwen4-b12977/llama-server.exe")
+WORK_BASE = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1")
 MODEL_SHARD1 = WORK_BASE / "work" / "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf"
 ORGANS_OUT = WORK_BASE / "organs"
 PORT = 18775

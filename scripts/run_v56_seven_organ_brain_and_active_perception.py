@@ -56,7 +56,7 @@ from scripts.run_v55_new_organs_4_5_6_to_55b import (
     gen_se2_puzzle,
 )
 
-WORK_V54 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v54")
+WORK_V54 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v54")
 OUT_JSON = REPO_ROOT / "data" / "v56_seven_organ_brain_and_active_perception.json"
 
 

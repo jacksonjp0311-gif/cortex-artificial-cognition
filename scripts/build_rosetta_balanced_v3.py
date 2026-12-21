@@ -30,9 +30,9 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 from build_logit_lens_and_ablation import SHARD3_PATH, hc_mix_batch, load_qwen4_head_weights, project_logits_batch
 
 DATA_DIR = REPO_ROOT / "data"
-APERTURE_EXE = Path(r"<LOCAL_HOME>\cortex_work\aperture-env\Scripts\aperture.exe")
-QWEN4_SHARD1 = Path(r"<LOCAL_HOME>\PEGASUS\models\Qwen4-35B-A3B-Q4_K_M\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf")
-QWEN36_GGUF = Path(r"<LOCAL_HOME>\PEGASUS\models\Qwen3.6-35B-A3B-Q4_K_M.gguf")
+APERTURE_EXE = (Path.home() / "cortex_work/aperture-env/Scripts/aperture.exe")
+QWEN4_SHARD1 = (Path.home() / "PEGASUS/models/Qwen4-35B-A3B-Q4_K_M/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf")
+QWEN36_GGUF = (Path.home() / "PEGASUS/models/Qwen3.6-35B-A3B-Q4_K_M.gguf")
 
 BALANCED_PROMPTS: list[dict[str, str]] = [
     {"prompt_id": "b01", "prompt": "The capital city of France is"},
@@ -169,7 +169,7 @@ def main() -> None:
 
     if not QWEN36_GGUF.exists():
         # Find Qwen3.6 GGUF dynamically if filename differs slightly
-        q36_candidates = list(Path(r"<LOCAL_HOME>\PEGASUS\models").glob("*3.6*/*.gguf"))
+        q36_candidates = list((Path.home() / "PEGASUS/models").glob("*3.6*/*.gguf"))
         if not q36_candidates:
             raise FileNotFoundError("Could not locate Qwen3.6 GGUF model")
         q36_path = sorted(q36_candidates)[0]

@@ -21,7 +21,7 @@
       "core_weight_mutation": 0.0,
       "base_weight_mutation": 0.0,
       "checkpoint": {
-        "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v51b_z8_transplant_qwen7b_to_smollm2_1_7b.pt",
+        "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v51b_z8_transplant_qwen7b_to_smollm2_1_7b.pt",
         "bytes": 2337401,
         "mib": 2.2291,
         "sha256": "d0214aacb5edca1c4dbba66bbad34863a0f5e73fe73d9e931e46a39a072c88d2"
@@ -112,7 +112,7 @@
       "core_weight_mutation": 0.0,
       "base_weight_mutation": 0.0,
       "checkpoint": {
-        "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v51b_z8_transplant_qwen7b_to_olmo2_1b.pt",
+        "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v51b_z8_transplant_qwen7b_to_olmo2_1b.pt",
         "bytes": 2337097,
         "mib": 2.2288,
         "sha256": "8a83e565aab383322d2202d5b9abfd3fa427ba84ca6b0bc0cb15f44a3dbe0b33"

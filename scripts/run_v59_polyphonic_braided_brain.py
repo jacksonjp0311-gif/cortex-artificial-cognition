@@ -58,7 +58,7 @@ from scripts.run_v53_loop4_quantized_55b_pcie import (
 from scripts.run_v55_new_organs_4_5_6_to_55b import DIR_VEC, WORK_V55
 from scripts.run_v57_messy_prose_and_discovered_organ_55b import WORK_V54, WORK_V56, WORK_V57
 
-WORK_V59 = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\v59")
+WORK_V59 = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v59")
 WORK_V59.mkdir(parents=True, exist_ok=True)
 OUT_JSON = REPO_ROOT / "data" / "v59_polyphonic_braided_brain.json"
 

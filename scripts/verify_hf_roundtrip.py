@@ -28,8 +28,8 @@ from scripts.run_v52_trackA_affine_organ_7b import generate_affine_puzzle
 from scripts.run_v53_loop2_surgical_sweep import SRV_EXE, start_server, stop_server, fetch_next_token_top
 
 REPO_ID = "unifiedenergy11/Qwen4-35B-A3B-CORTEX-v1.1"
-STAGED_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\hf_release")
-PULL_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1\hf_roundtrip_pull")
+STAGED_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/hf_release")
+PULL_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/hf_roundtrip_pull")
 OUT_JSON = REPO_ROOT / "data" / "v53_hf_roundtrip_verification.json"
 
 

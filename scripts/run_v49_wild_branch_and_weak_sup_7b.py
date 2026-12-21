@@ -409,7 +409,7 @@ def main() -> int:
     readout = FrozenQwenReadoutHead(model, pos_ids, neg_ids, dev)
 
     # Extract & cache features
-    cache_path = Path(r"<LOCAL_HOME>\.gemini\antigravity\brain\local-session\scratch\v49_wild_code_feats.pt")
+    cache_path = (Path.home() / ".gemini/antigravity/brain/local-session/scratch/v49_wild_code_feats.pt")
     t_ext = time.perf_counter()
     if cache_path.exists():
         cached = torch.load(cache_path, map_location="cpu", weights_only=False)

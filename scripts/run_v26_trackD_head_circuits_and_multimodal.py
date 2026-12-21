@@ -70,7 +70,7 @@ from scripts.run_multicartridge_stack_v165 import _load_tqa_100
 from scripts.run_tridomain_code_and_35b_channels_v21 import _load_verified_humaneval_bug_pairs
 
 
-DEFAULT_QWEN36_MMPROJ = Path(r"<LOCAL_HOME>\PEGASUS\models\mmproj-Qwen3.6-35B-A3B-Q8_0.gguf")
+DEFAULT_QWEN36_MMPROJ = (Path.home() / "PEGASUS/models/mmproj-Qwen3.6-35B-A3B-Q8_0.gguf")
 
 
 def _encode_rgb_png_b64(img: np.ndarray) -> str:

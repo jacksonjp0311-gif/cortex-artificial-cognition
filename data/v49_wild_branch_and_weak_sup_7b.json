@@ -11,7 +11,7 @@
   "reload_mismatches_16": 0,
   "sham_max_abs_diff": 0.0,
   "checkpoint": {
-    "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v49_wild_branch_code_graft_qwen7b.pt",
+    "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v49_wild_branch_code_graft_qwen7b.pt",
     "bytes": 3946457,
     "mib": 3.7636,
     "sha256": "ef3e26af96704f19c7670afb331b8e5996302f2498441cca139c13df02d57eef"

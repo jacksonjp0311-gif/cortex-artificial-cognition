@@ -296,13 +296,13 @@ LLAMA_SERVER_URL = os.environ.get("CORTEX_LLAMA_URL", "http://127.0.0.1:8082").r
 APERTURE_EXE = Path(
     os.environ.get(
         "CORTEX_APERTURE_EXE",
-        r"<LOCAL_HOME>\cortex_work\aperture-env\Scripts\aperture.exe",
+        str(Path.home() / "cortex_work/aperture-env/Scripts/aperture.exe"),
     )
 )
 QWEN4_SHARD1 = Path(
     os.environ.get(
         "CORTEX_QWEN4_GGUF",
-        r"<LOCAL_HOME>\PEGASUS\models\Qwen4-35B-A3B-Q4_K_M\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+        str(Path.home() / "PEGASUS/models/Qwen4-35B-A3B-Q4_K_M/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf"),
     )
 )
 _CAPTURE_LOCK = threading.Lock()
@@ -478,13 +478,13 @@ _LIVE_CAPTURE_CACHE: dict[str, dict[str, Any]] = {}
 
 def _discover_llama_assets() -> tuple[Path | None, Path | None]:
     exe_cands = [
-        Path(os.environ.get("CORTEX_LLAMA_SERVER_EXE", r"<LOCAL_HOME>\PEGASUS\runtime\llama-qwen4-b12977\llama-server.exe")),
-        Path(r"<LOCAL_HOME>\PEGASUS\runtime\llama-qwen4-b12977\llama-server.exe"),
+        Path(os.environ.get("CORTEX_LLAMA_SERVER_EXE", str(Path.home() / "PEGASUS/runtime/llama-qwen4-b12977/llama-server.exe"))),
+        (Path.home() / "PEGASUS/runtime/llama-qwen4-b12977/llama-server.exe"),
     ]
     gguf_cands = [
-        Path(os.environ.get("CORTEX_QWEN36_35B_GGUF", r"<LOCAL_HOME>\PEGASUS\models\Qwen3.6-35B-A3B-Q4_K_M.gguf")),
+        Path(os.environ.get("CORTEX_QWEN36_35B_GGUF", str(Path.home() / "PEGASUS/models/Qwen3.6-35B-A3B-Q4_K_M.gguf"))),
         QWEN4_SHARD1,
-        Path(os.environ.get("CORTEX_QWEN38_27B_GGUF", r"<LOCAL_HOME>\PEGASUS\models\Qwen3.8-27B-Q4_K_M.gguf")),
+        Path(os.environ.get("CORTEX_QWEN38_27B_GGUF", str(Path.home() / "PEGASUS/models/Qwen3.8-27B-Q4_K_M.gguf"))),
     ]
     exe = next((p for p in exe_cands if p.exists()), None)
     gguf = next((p for p in gguf_cands if p.exists()), None)
@@ -493,7 +493,7 @@ def _discover_llama_assets() -> tuple[Path | None, Path | None]:
 
 def _discover_hook_python() -> str:
     cands = [
-        Path(r"<LOCAL_HOME>\cx-gpu\Scripts\python.exe"),
+        (Path.home() / "cx-gpu/Scripts/python.exe"),
         REPO_ROOT / ".venv" / "Scripts" / "python.exe",
         Path(sys.executable),
     ]
@@ -1719,7 +1719,23 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
 
     def end_headers(self) -> None:
         self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
+        self.send_header("Referrer-Policy", "no-referrer")
         super().end_headers()
+
+    def _is_trusted_local_request(self) -> bool:
+        """Block DNS-rebinding & cross-origin browser CSRF against local POST endpoints."""
+        host = (self.headers.get("Host") or "").strip().lower()
+        if host:
+            h_only = host.split(":", 1)[0]
+            if h_only not in ("127.0.0.1", "localhost", "[::1]"):
+                return False
+        origin = (self.headers.get("Origin") or "").strip().lower()
+        if origin and origin != "null":
+            if not (origin.startswith("http://127.0.0.1:") or origin.startswith("http://localhost:") or origin in ("http://127.0.0.1", "http://localhost")):
+                return False
+        return True
 
     def _send_json(self, obj: Any, status: int = 200) -> None:
         payload = json.dumps(obj).encode("utf-8")
@@ -2433,6 +2449,9 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 pass
 
     def do_POST(self) -> None:
+        if not self._is_trusted_local_request():
+            self._send_json({"ok": False, "error": "Forbidden: cross-origin or untrusted Host header blocked"}, status=403)
+            return
         path = self.path.split("?", 1)[0]
         if path not in (
             "/api/live/infer",

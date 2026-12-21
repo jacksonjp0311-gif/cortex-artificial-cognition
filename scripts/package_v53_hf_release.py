@@ -17,9 +17,9 @@ import os
 import shutil
 from pathlib import Path
 
-REPO_ROOT = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\cortex-artificial-cognition")
-WORK_BASE = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\qwen4-cortex-v1")
-PNG_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\brain\local-session\x_launch_v53")
+REPO_ROOT = (Path.home() / ".gemini/antigravity/scratch/cortex-artificial-cognition")
+WORK_BASE = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1")
+PNG_DIR = (Path.home() / ".gemini/antigravity/brain/local-session/x_launch_v53")
 HF_DIR = WORK_BASE / "hf_release"
 
 

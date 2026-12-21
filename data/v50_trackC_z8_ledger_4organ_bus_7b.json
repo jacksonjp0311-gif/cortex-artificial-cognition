@@ -8,7 +8,7 @@
   "base_model": "Qwen/Qwen2.5-7B-Instruct",
   "base_weight_mutation": 0.0,
   "z8_checkpoint": {
-    "path": "<LOCAL_HOME>\\.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v50c_z8_ledger_graft_qwen7b.pt",
+    "path": "<LOCAL_HOME>/.gemini\\antigravity\\scratch\\cortex-artificial-cognition\\cartridges\\v50c_z8_ledger_graft_qwen7b.pt",
     "bytes": 3946097,
     "mib": 3.7633,
     "sha256": "9f715a937fb1156344d6a3d49f51ab5a6adc8238db30ae3d7299aaefb33c2234"

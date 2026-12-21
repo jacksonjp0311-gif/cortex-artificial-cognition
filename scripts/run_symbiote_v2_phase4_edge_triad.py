@@ -70,7 +70,7 @@ from scripts.run_v66c_organ16_cruxeval import (
 )
 
 OUT_JSON = REPO / "data" / "symbiote_v2_phase4_edge_triad.json"
-SYMB_DIR = Path(r"<LOCAL_HOME>\.gemini\antigravity\scratch\symbiote-ai-v1")
+SYMB_DIR = (Path.home() / ".gemini/antigravity/scratch/symbiote-ai-v1")
 SOCK_V2_7B = SYMB_DIR / "sockets_v2" / "qwen25_7b"
 CACHE_V2 = SYMB_DIR / "v2_cache"
 for _d in (SOCK_V2_7B, CACHE_V2):

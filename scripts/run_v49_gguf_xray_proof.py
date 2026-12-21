@@ -122,7 +122,7 @@ def main() -> int:
 
     # 3. Local Multi-Shard 31.4 GB Qwen4-35B-A3B-Q4_K_M Forensic Inventory
     print("\n=== [3/4] Local 31.4 GB Multi-Shard Qwen4-35B GGUF Inspect ===")
-    q4_path = Path(r"<LOCAL_HOME>\PEGASUS\models\Qwen4-35B-A3B-Q4_K_M\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf")
+    q4_path = (Path.home() / "PEGASUS/models/Qwen4-35B-A3B-Q4_K_M/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf")
     local_q4_inspect = None
     if q4_path.exists():
         local_q4_inspect = inspect_single_gguf(str(q4_path), sample_anchors=4, compute_svd=True)
@@ -134,8 +134,8 @@ def main() -> int:
 
     # 4. Local 39.1 GB (19.59 GB vs 19.47 GB) Qwen3.6-35B-A3B-Q4_K_M GGUF-vs-GGUF Diff
     print("\n=== [4/4] Local 39.1 GB Qwen3.6-35B GGUF-vs-GGUF Forensic Diff ===")
-    q36_a = Path(r"<LOCAL_HOME>\PEGASUS\models\ggml-org_Qwen3.6-35B-A3B-Q4_K_M.gguf")
-    q36_b = Path(r"<LOCAL_HOME>\PEGASUS\models\Qwen3.6-35B-A3B-Q4_K_M.gguf")
+    q36_a = (Path.home() / "PEGASUS/models/ggml-org_Qwen3.6-35B-A3B-Q4_K_M.gguf")
+    q36_b = (Path.home() / "PEGASUS/models/Qwen3.6-35B-A3B-Q4_K_M.gguf")
     local_q36_diff = None
     if q36_a.exists() and q36_b.exists():
         local_q36_diff = diff_gguf_models(
