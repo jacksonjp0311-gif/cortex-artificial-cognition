@@ -61,12 +61,18 @@ class SignedOrganCartridge:
     ) -> "SignedOrganCartridge":
         p_sha = hashlib.sha256(payload_bytes).hexdigest()
         p_b64 = base64.b64encode(payload_bytes).decode("ascii")
+        # Sign the FULL payload including reported_ood_acc and
+        # target_compatible_species: excluding them (as before) let any
+        # keyholder inflate the score peers are graded on unsigned —
+        # defeating the advertised Byzantine defense (issue #4).
         meta_to_sign = {
             "cartridge_id": cartridge_id,
             "organ_name": organ_name,
             "slot_name": slot_name,
             "source_node_id": source_node_id,
             "source_species": source_species,
+            "target_compatible_species": list(target_compatible_species),
+            "reported_ood_acc": round(float(reported_ood_acc), 4),
             "payload_sha256": p_sha,
         }
         sig = hmac.new(signing_key.encode("utf-8"), _canonical_json(meta_to_sign), hashlib.sha256).hexdigest()
@@ -84,7 +90,12 @@ class SignedOrganCartridge:
             size_bytes=len(payload_bytes),
         )
 
-    def verify_integrity(self, trusted_keys: dict[str, str] | None = None) -> tuple[bool, str]:
+    def verify_integrity(
+        self,
+        trusted_keys: dict[str, str] | None = None,
+        *,
+        verify_signature: bool = True,
+    ) -> tuple[bool, str]:
         try:
             raw = base64.b64decode(self.payload_b64.encode("ascii"))
         except Exception:
@@ -92,21 +103,29 @@ class SignedOrganCartridge:
         actual_sha = hashlib.sha256(raw).hexdigest()
         if actual_sha != self.payload_sha256:
             return False, f"SHA256_MISMATCH ({actual_sha[:12]} != {self.payload_sha256[:12]})"
-        if trusted_keys is not None:
-            key = trusted_keys.get(self.source_node_id)
-            if key is None:
-                return False, f"UNTRUSTED_PEER ({self.source_node_id})"
-            meta_to_sign = {
-                "cartridge_id": self.cartridge_id,
-                "organ_name": self.organ_name,
-                "slot_name": self.slot_name,
-                "source_node_id": self.source_node_id,
-                "source_species": self.source_species,
-                "payload_sha256": self.payload_sha256,
-            }
-            exp = hmac.new(key.encode("utf-8"), _canonical_json(meta_to_sign), hashlib.sha256).hexdigest()
-            if not hmac.compare_digest(exp, self.signature_hex):
-                return False, "INVALID_HMAC_SIGNATURE"
+        if not verify_signature:
+            # Explicit integrity-only mode; callers must ask for it (issue #44).
+            return True, "INTEGRITY_OK_NO_SIGNATURE_CHECK"
+        # Fail closed (issue #44): a missing/None trusted_keys map must NOT
+        # silently mean "skip authentication".
+        if trusted_keys is None:
+            return False, "NO_TRUSTED_KEYS (signature verification is mandatory; pass verify_signature=False for integrity-only checks)"
+        key = trusted_keys.get(self.source_node_id)
+        if key is None:
+            return False, f"UNTRUSTED_PEER ({self.source_node_id})"
+        meta_to_sign = {
+            "cartridge_id": self.cartridge_id,
+            "organ_name": self.organ_name,
+            "slot_name": self.slot_name,
+            "source_node_id": self.source_node_id,
+            "source_species": self.source_species,
+            "target_compatible_species": list(self.target_compatible_species),
+            "reported_ood_acc": self.reported_ood_acc,
+            "payload_sha256": self.payload_sha256,
+        }
+        exp = hmac.new(key.encode("utf-8"), _canonical_json(meta_to_sign), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(exp, self.signature_hex):
+            return False, "INVALID_HMAC_SIGNATURE"
         return True, "INTEGRITY_OK"
 
     def decode_payload(self) -> bytes:

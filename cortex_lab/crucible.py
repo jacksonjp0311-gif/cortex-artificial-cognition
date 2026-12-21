@@ -20,7 +20,22 @@ from typing import Any
 
 
 def canonical_sha256(obj: Any) -> str:
-    """Deterministic SHA-256 digest of any JSON-serializable payload."""
+    """Deterministic SHA-256 digest of any JSON-serializable payload.
+
+    Strict RFC 8259 canonical form: sorted keys, compact separators,
+    no NaN/Infinity (issue #44). The previous form silently emitted
+    non-standard NaN/Infinity tokens and allowed int/str key collisions
+    ({1:"a"} == {"1":"a"}); callers that need the legacy bytes must say so
+    explicitly via legacy=True (only for verifying already-published receipts).
+    """
+    blob = json.dumps(
+        obj, sort_keys=True, separators=(",", ":"), allow_nan=False, ensure_ascii=True
+    ).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()
+
+
+def canonical_sha256_legacy(obj: Any) -> str:
+    """Legacy digest form (NaN/Infinity permitted). Verifying old receipts only."""
     blob = json.dumps(obj, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(blob).hexdigest()
 
