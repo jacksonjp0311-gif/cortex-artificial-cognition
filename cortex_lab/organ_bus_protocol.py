@@ -61,12 +61,18 @@ class SignedOrganCartridge:
     ) -> "SignedOrganCartridge":
         p_sha = hashlib.sha256(payload_bytes).hexdigest()
         p_b64 = base64.b64encode(payload_bytes).decode("ascii")
+        # Sign the FULL payload including reported_ood_acc and
+        # target_compatible_species: excluding them (as before) let any
+        # keyholder inflate the score peers are graded on unsigned —
+        # defeating the advertised Byzantine defense (issue #4).
         meta_to_sign = {
             "cartridge_id": cartridge_id,
             "organ_name": organ_name,
             "slot_name": slot_name,
             "source_node_id": source_node_id,
             "source_species": source_species,
+            "target_compatible_species": list(target_compatible_species),
+            "reported_ood_acc": round(float(reported_ood_acc), 4),
             "payload_sha256": p_sha,
         }
         sig = hmac.new(signing_key.encode("utf-8"), _canonical_json(meta_to_sign), hashlib.sha256).hexdigest()
@@ -102,6 +108,8 @@ class SignedOrganCartridge:
                 "slot_name": self.slot_name,
                 "source_node_id": self.source_node_id,
                 "source_species": self.source_species,
+                "target_compatible_species": list(self.target_compatible_species),
+                "reported_ood_acc": self.reported_ood_acc,
                 "payload_sha256": self.payload_sha256,
             }
             exp = hmac.new(key.encode("utf-8"), _canonical_json(meta_to_sign), hashlib.sha256).hexdigest()
