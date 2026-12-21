@@ -1731,8 +1731,16 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             h_only = host.split(":", 1)[0]
             if h_only not in ("127.0.0.1", "localhost", "[::1]"):
                 return False
+        elif self.command != "OPTIONS":
+            # Non-browser local clients (curl, tests) omit Host on HTTP/1.0;
+            # reject anything else that arrives without one (issue #41).
+            return False
         origin = (self.headers.get("Origin") or "").strip().lower()
-        if origin and origin != "null":
+        if origin:
+            # "null" Origin is sent by sandboxed iframes and file:// pages —
+            # exactly the CSRF vector this guard exists for (issue #41).
+            if origin == "null":
+                return False
             if not (origin.startswith("http://127.0.0.1:") or origin.startswith("http://localhost:") or origin in ("http://127.0.0.1", "http://localhost")):
                 return False
         return True
