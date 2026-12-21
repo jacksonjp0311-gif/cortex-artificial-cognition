@@ -19,6 +19,7 @@ SymbioteAI v2.0 (Paper XI / CORTEX v68.0.0):
 """
 from __future__ import annotations
 
+import ast
 import itertools
 import json
 import re
@@ -259,15 +260,57 @@ class ExactConstraintSATCoprocessor:
             sp = _split_op(s, "->")
             if sp is not None:
                 return (not _eval_formula(sp[0], env)) or _eval_formula(sp[1], env)
-            return bool(eval(s, {"__builtins__": {}}, env))
+            return _eval_leaf(s, env)
+
+        def _eval_leaf(s: str, env: dict[str, bool]) -> bool:
+            """Whitelist AST evaluator for leaf formulas (issue #6).
+
+            Replaces the previous bool(eval(...)) which, despite the
+            emptied __builtins__, still allowed attribute access and call
+            expressions (e.g. 'P.__class__', 'len(x)') to execute. Only
+            boolean operators and declared variables are accepted now.
+            """
+            try:
+                tree = ast.parse(s, mode="eval")
+            except SyntaxError:
+                raise ValueError(f"formula_parse_error:{s}")
+            def _ev(node: ast.expr | ast.Expression) -> bool:
+                if isinstance(node, ast.Expression):
+                    return _ev(node.body)
+                if isinstance(node, ast.Name):
+                    if node.id not in env:
+                        raise ValueError(f"unknown_variable:{node.id}")
+                    return bool(env[node.id])
+                if isinstance(node, ast.Constant) and isinstance(node.value, bool):
+                    return node.value
+                if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+                    return not _ev(node.operand)
+                if isinstance(node, ast.BoolOp):
+                    if isinstance(node.op, ast.And):
+                        return all(_ev(v) for v in node.values)
+                    if isinstance(node.op, ast.Or):
+                        return any(_ev(v) for v in node.values)
+                raise ValueError(f"forbidden_syntax:{type(node).__name__} in {s}")
+            return _ev(tree)
 
         try:
             prem_sat_count = 0
             for bits in itertools.product([False, True], repeat=len(vars_clean)):
                 env = dict(zip(vars_clean, bits))
-                if all(_eval_formula(p, env) for p in premises):
+                try:
+                    premises_ok = all(_eval_formula(p, env) for p in premises)
+                    conclusion_ok = _eval_formula(conclusion, env)
+                except ValueError as exc:
+                    return {
+                        "ok": False,
+                        "status": "INVALID_FORMULA",
+                        "valid": None,
+                        "answer": None,
+                        "feedback": f"Rejected formula (whitelist evaluator): {exc}",
+                    }
+                if premises_ok:
                     prem_sat_count += 1
-                    if not _eval_formula(conclusion, env):
+                    if not conclusion_ok:
                         return {
                             "ok": True,
                             "status": "INVALID_COUNTERMODEL",
