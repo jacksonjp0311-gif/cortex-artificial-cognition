@@ -31,9 +31,20 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 import numpy as np
-import torch
-import torch.nn.functional as F
-from transformers import AutoModelForCausalLM, AutoTokenizer
+
+try:
+    import torch
+    import torch.nn.functional as F
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+except ImportError:  # pragma: no cover - CPU-only environments without torch
+    torch = None  # type: ignore[assignment]
+    F = None  # type: ignore[assignment]
+    AutoModelForCausalLM = None  # type: ignore[assignment,misc]
+    AutoTokenizer = None  # type: ignore[assignment,misc]
+
+
+def _no_grad(fn):
+    return torch.no_grad()(fn) if torch is not None else fn
 
 from cortex_lab.cartridge import (
     LiveCartridgeMixer,
@@ -75,6 +86,8 @@ STUDIO_MODEL_CATALOG = [
 
 class RealTimeHookEngine:
     def __init__(self, model_id: str = "Qwen/Qwen2.5-0.5B-Instruct", requested_device: str = "auto") -> None:
+        if torch is None or AutoModelForCausalLM is None or AutoTokenizer is None:
+            raise RuntimeError("PyTorch and transformers are required to instantiate RealTimeHookEngine.")
         t0 = time.perf_counter()
         self.model_id = model_id
         self.requested_device = requested_device
@@ -108,7 +121,7 @@ class RealTimeHookEngine:
         self._reload_studio_cartridges()
         print(f"[HookServer] Ready in {time.perf_counter() - t0:.2f}s ({self.n_layers} layers, d={self.hidden_size}, donors={list(self.donor_pool.keys())}, cartridges={len(self.cartridge_mixer.mounted)})")
 
-    @torch.no_grad()
+    @_no_grad
     def _capture_last_token_layers(self, prompts: list[str], layer_ids: list[int]) -> dict[int, torch.Tensor]:
         out: dict[int, list[torch.Tensor]] = {li: [] for li in layer_ids}
         for p in prompts:
@@ -177,7 +190,7 @@ class RealTimeHookEngine:
                 pk_v = pk_v / (pk_v.norm() + 1e-8)
                 self.steer_vectors[vec_key] = {li: pk_v for li in target_layers}
 
-    @torch.no_grad()
+    @_no_grad
     def generate_with_live_hooks(
         self,
         prompt: str,
@@ -383,7 +396,7 @@ class RealTimeHookEngine:
         layer = self.layers[layer_idx]
         return getattr(layer.self_attn, mod_name) if mod_name in ("q_proj", "v_proj") else getattr(layer.mlp, mod_name)
 
-    @torch.no_grad()
+    @_no_grad
     def mix_generate(self, prompt: str, alphas: dict[str, float], circuit_only: bool = True, max_new_tokens: int = 44) -> dict[str, Any]:
         """Run Base vs. Live Weight-Space Attention Mix (W_own + sum alpha_d * DeltaW_d) side-by-side with live KL drift!"""
         t0 = time.perf_counter()
@@ -443,7 +456,7 @@ class RealTimeHookEngine:
             "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
         }
 
-    @torch.no_grad()
+    @_no_grad
     def fold_and_export(self, alphas: dict[str, float], circuit_only: bool = True) -> dict[str, Any]:
         """Fold W_own + sum alpha_d * DeltaW_d into a standalone zero-cost model copy and verify parity!"""
         from pathlib import Path
