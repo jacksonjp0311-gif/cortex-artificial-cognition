@@ -1732,7 +1732,9 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             if h_only not in ("127.0.0.1", "localhost", "[::1]"):
                 return False
         origin = (self.headers.get("Origin") or "").strip().lower()
-        if origin and origin != "null":
+        if origin:
+            if origin == "null":
+                return False
             if not (origin.startswith("http://127.0.0.1:") or origin.startswith("http://localhost:") or origin in ("http://127.0.0.1", "http://localhost")):
                 return False
         return True

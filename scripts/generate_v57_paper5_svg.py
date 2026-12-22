@@ -4,7 +4,7 @@ import os
 import pymupdf
 
 SVG_PATH = str(Path.home() / ".gemini/antigravity/scratch/cortex-artificial-cognition/docs/assets/v57_modular_anatomical_ai.svg")
-PNG_DIR = str(Path.home() / ".gemini/antigravity/brain/local-session/x_launch_v57")
+PNG_DIR = str(Path.home() / ".cortex/artifacts/x_launch_v57")
 PNG_PATH = os.path.join(PNG_DIR, "v57_modular_anatomical_ai.png")
 
 

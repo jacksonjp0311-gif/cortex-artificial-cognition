@@ -36,8 +36,8 @@ SYMB_SRC = (Path.home() / ".gemini/antigravity/scratch/symbiote-ai-v1")
 V61_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v61")
 V63_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v63")
 V66_DIR = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1/v66")
-PNG_V1 = (Path.home() / ".gemini/antigravity/brain/local-session/x_launch_v67/v67_symbiote_ai_v1_architecture.png")
-PNG_V2 = (Path.home() / ".gemini/antigravity/brain/local-session/x_launch_v68/v68_symbiote_ai_v2_architecture.png")
+PNG_V1 = (Path.home() / ".cortex/artifacts/x_launch_v67/v67_symbiote_ai_v1_architecture.png")
+PNG_V2 = (Path.home() / ".cortex/artifacts/x_launch_v68/v68_symbiote_ai_v2_architecture.png")
 STAGE_DIR = SYMB_SRC / "hf_stage_v20"
 
 HF_REPO_ID = "unifiedenergy11/SymbioteAI"

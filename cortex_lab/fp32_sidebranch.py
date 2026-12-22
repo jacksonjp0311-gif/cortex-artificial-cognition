@@ -40,22 +40,23 @@ _FORBIDDEN_NODES = (
 )
 
 _FORBIDDEN_NAMES = {
-    "open",
-    "exec",
-    "eval",
-    "compile",
-    "__import__",
-    "input",
-    "globals",
-    "locals",
-    "vars",
-    "getattr",
-    "setattr",
-    "delattr",
-    "breakpoint",
-    "exit",
-    "quit",
-    "help",
+    "open", "exec", "eval", "compile", "__import__", "input",
+    "globals", "locals", "vars", "getattr", "setattr", "delattr",
+    "breakpoint", "exit", "quit", "help", "type", "object", "super",
+    "memoryview", "classmethod", "staticmethod", "property", "dir",
+    "sys", "os", "builtins", "bltns", "importlib", "subprocess", "ctypes",
+    "inspect", "operator", "Formatter", "vformat", "get_field", "get_value",
+}
+
+_FORBIDDEN_ATTRS = {
+    "gi_frame", "gi_code", "gi_yieldfrom", "cr_frame", "cr_code", "cr_await",
+    "ag_frame", "ag_code", "f_builtins", "f_globals", "f_locals", "f_back", "f_code",
+    "tb_frame", "tb_next", "func_globals", "func_code", "im_func", "im_self",
+    "format", "format_map", "vformat", "get_field", "get_value", "Formatter",
+    "sys", "os", "io", "builtins", "bltns", "importlib", "subprocess", "socket",
+    "ctypes", "inspect", "operator", "types", "codecs", "warnings", "modules",
+    "environ", "getattr", "setattr", "delattr", "globals", "locals", "vars",
+    "eval", "exec", "open", "system", "popen",
 }
 
 def _safe_range(*args: Any) -> range:
@@ -119,8 +120,8 @@ def validate_safe_python_ast(code: str) -> tuple[bool, str]:
                 return False, "forbidden_huge_exponent"
         if isinstance(node, ast.Name) and node.id in _FORBIDDEN_NAMES:
             return False, f"forbidden_name:{node.id}"
-        if isinstance(node, ast.Attribute) and node.attr.startswith("__"):
-            return False, f"forbidden_dunder:{node.attr}"
+        if isinstance(node, ast.Attribute) and (node.attr.startswith("_") or node.attr in _FORBIDDEN_ATTRS):
+            return False, f"forbidden_attr:{node.attr}"
     return True, "ok"
 
 
@@ -160,20 +161,44 @@ def execute_safe_python_inproc(
     if "while True" in code and "break" not in code:
         return {"ok": False, "error": "unbounded_while_true", "value": None, "tests_passed": 0, "tests_total": len(test_assertions or [])}
 
-    ns: dict[str, Any] = {"__builtins__": _SAFE_BUILTINS, "math": math}
-    try:
-        exec(compile(code, "<cortex_sandbox>", "exec"), ns, ns)
-    except Exception as exc:
-        return {"ok": False, "error": f"runtime:{type(exc).__name__}:{exc}", "value": None, "tests_passed": 0, "tests_total": len(test_assertions or [])}
+    if test_assertions:
+        for expr in test_assertions:
+            ok_t, r_t = validate_safe_python_ast(expr)
+            if not ok_t:
+                return {"ok": False, "error": f"assertion_{r_t}", "value": None, "tests_passed": 0, "tests_total": len(test_assertions)}
+
+    # Execute inside isolated Organ 16 defense-in-depth subprocess (never in-process exec!)
+    from cortex_lab.ncpu_coprocessor import SandboxedPythonExecCoprocessor
+    sb = SandboxedPythonExecCoprocessor(timeout_sec=2.0)
+
+    _preamble = (
+        "import json, math\n"
+        "_orig_range = range\n"
+        "def range(*_a):\n"
+        "    _r = _orig_range(*_a)\n"
+        "    if len(_r) > 10000:\n"
+        "        raise ValueError('range_exceeds_10000_cap')\n"
+        "    return _r\n"
+    )
 
     if test_assertions:
-        passed = 0
+        lines = [_preamble, code, "_passed = 0"]
         for expr in test_assertions:
-            try:
-                exec(compile(expr, "<cortex_test>", "exec"), ns, ns)
-                passed += 1
-            except Exception:
-                pass
+            lines.append("try:")
+            for sub_ln in expr.splitlines():
+                lines.append(f"    {sub_ln}")
+            lines.append("    _passed += 1")
+            lines.append("except Exception:")
+            lines.append("    pass")
+        lines.append("print('__FP32_RES__' + json.dumps({'passed': _passed}))")
+        r = sb.execute_script("\n".join(lines))
+        if not r.get("ok"):
+            return {"ok": False, "error": r.get("error") or "sandbox_exec_failed", "value": None, "tests_passed": 0, "tests_total": len(test_assertions)}
+        passed = 0
+        for ln in (r.get("stdout") or "").splitlines():
+            if ln.startswith("__FP32_RES__"):
+                import json as _json
+                passed = int(_json.loads(ln[len("__FP32_RES__"):]).get("passed", 0))
         return {
             "ok": passed == len(test_assertions),
             "error": None if passed == len(test_assertions) else f"failed_{len(test_assertions) - passed}_tests",
@@ -182,31 +207,40 @@ def execute_safe_python_inproc(
             "tests_total": len(test_assertions),
         }
 
-    val: Any = None
-    if entry_func and callable(ns.get(entry_func)):
-        try:
-            val = ns[entry_func]()
-        except Exception as exc:
-            return {"ok": False, "error": f"call:{type(exc).__name__}:{exc}", "value": None, "tests_passed": 0, "tests_total": 0}
-    elif callable(ns.get("solve")):
-        try:
-            val = ns["solve"]()
-        except Exception as exc:
-            return {"ok": False, "error": f"solve:{type(exc).__name__}:{exc}", "value": None, "tests_passed": 0, "tests_total": 0}
+    ef = entry_func if (entry_func and entry_func.isidentifier()) else ""
+    call_lines = [_preamble, code, "_val = None"]
+    if ef:
+        call_lines.append(f"_val = {ef}()")
     else:
-        for cand in ("answer", "ans", "result", "final_answer", "total"):
-            if cand in ns and isinstance(ns[cand], (int, float)):
-                val = ns[cand]
-                break
-
-    if isinstance(val, bool) or val is None:
+        # Check statically which candidate symbols exist in AST
+        tree_top = ast.parse(code, mode="exec")
+        top_funcs = {n.name for n in tree_top.body if isinstance(n, ast.FunctionDef)}
+        top_assigns = {
+            t.id for n in tree_top.body if isinstance(n, ast.Assign)
+            for t in n.targets if isinstance(t, ast.Name)
+        }
+        if "solve" in top_funcs:
+            call_lines.append("_val = solve()")
+        else:
+            for cand in ("answer", "ans", "result", "final_answer", "total"):
+                if cand in top_assigns:
+                    call_lines.append(f"_val = {cand}")
+                    break
+    call_lines.append("print('__FP32_VAL__' + json.dumps({'is_bool': isinstance(_val, bool), 'val': None if (isinstance(_val, bool) or _val is None) else float(_val)}))")
+    r = sb.execute_script("\n".join(call_lines))
+    if not r.get("ok"):
+        return {"ok": False, "error": f"runtime:{r.get('error')}", "value": None, "tests_passed": 0, "tests_total": 0}
+    fval = None
+    for ln in (r.get("stdout") or "").splitlines():
+        if ln.startswith("__FP32_VAL__"):
+            import json as _json
+            obj = _json.loads(ln[len("__FP32_VAL__"):])
+            if not obj.get("is_bool") and obj.get("val") is not None:
+                fval = float(obj["val"])
+    if fval is None:
         return {"ok": False, "error": "no_numeric_return", "value": None, "tests_passed": 0, "tests_total": 0}
-    try:
-        fval = float(val)
-        if not math.isfinite(fval):
-            return {"ok": False, "error": "non_finite", "value": None, "tests_passed": 0, "tests_total": 0}
-    except Exception:
-        return {"ok": False, "error": "non_numeric", "value": None, "tests_passed": 0, "tests_total": 0}
+    if not math.isfinite(fval):
+        return {"ok": False, "error": "non_finite", "value": None, "tests_passed": 0, "tests_total": 0}
     return {"ok": True, "error": None, "value": fval, "tests_passed": 1, "tests_total": 1}
 
 

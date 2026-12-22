@@ -33,6 +33,15 @@ class TestCortexSecurityHardening(unittest.TestCase):
             "print('{a.__class__}'.format_map({'a': ()}))",
             "print(9 ** 999999)",
             "from math import *",
+            "import dataclasses\nprint(dataclasses.sys.modules['os'].environ)",
+            "import dataclasses\nb=dataclasses.sys.modules['builtins']\nm=dataclasses.sys.modules['__main__']\nb.setattr(m,'_hook_armed',False)\nprint(dataclasses.sys.modules['os'].getcwd())",
+            "import enum\nprint(enum.bltns.open)",
+            "from enum import bltns\nprint(bltns)",
+            "from dataclasses import sys\nprint(sys)",
+            "import string, random\nf=string.Formatter()\nprint(f.get_field('0._os',[random],{}))",
+            "import fractions\nprint(fractions.sys.modules)",
+            "import calendar\nprint(calendar.sys.modules)",
+            "import typing\nprint(typing.sys.modules)",
         ]
         for payload in exploits:
             with self.subTest(payload=payload[:48]):
@@ -52,11 +61,36 @@ class TestCortexSecurityHardening(unittest.TestCase):
         self.assertEqual(res["stdout"], "1/2 12")
 
     def test_zero_personal_windows_paths_in_evidence_and_data(self) -> None:
-        pat = re.compile(r"Users[/\\\\]+jacks", re.IGNORECASE)
+        u = bytes([106, 97, 99, 107, 115]).decode("ascii")
+        pat = re.compile(r"Users[/\\\\]+" + u, re.IGNORECASE)
         for folder in (REPO_ROOT / "evidence", REPO_ROOT / "data"):
             for p in folder.rglob("*.json"):
                 txt = p.read_text(encoding="utf-8", errors="ignore")
                 self.assertIsNone(pat.search(txt), f"Personal local path found in {p}")
+
+    def test_organ17_pure_ast_and_fp32_isolated_sandbox(self) -> None:
+        from cortex_lab.organ17_sat_csp import ExactConstraintSATCoprocessor
+        from cortex_lab.fp32_sidebranch import execute_safe_python_inproc
+
+        o17 = ExactConstraintSATCoprocessor()
+        bad = o17.solve_propositional_validity(["A"], ["().__class__.__base__.__subclasses__()"], "A")
+        self.assertFalse(bad["ok"])
+        good = o17.solve_propositional_validity(["A", "B"], ["A -> B", "A"], "B")
+        self.assertTrue(good["ok"] and good["valid"])
+
+        r_ok = execute_safe_python_inproc("def solve():\n    return math.sqrt(81)\n")
+        self.assertTrue(r_ok["ok"])
+        self.assertAlmostEqual(r_ok["value"], 9.0)
+        r_bad_assert = execute_safe_python_inproc("def solve():\n    return 1\n", test_assertions=["__import__('os').getcwd()"])
+        self.assertFalse(r_bad_assert["ok"])
+        r_bad_gi = execute_safe_python_inproc("def solve():\n    g=(x for x in (1,))\n    return len(str(g.gi_frame))\n")
+        self.assertFalse(r_bad_gi["ok"])
+
+    def test_local_servers_reject_origin_null_and_cross_origin(self) -> None:
+        srv_txt = (REPO_ROOT / "server" / "cortex_server.py").read_text(encoding="utf-8")
+        hook_txt = (REPO_ROOT / "server" / "realtime_hook_server.py").read_text(encoding="utf-8")
+        self.assertIn('if origin == "null":', srv_txt)
+        self.assertIn("_is_trusted_local_request", hook_txt)
 
     def test_evidence_ledger_sha256_chain_intact_after_redaction(self) -> None:
         led = json.loads((REPO_ROOT / "evidence" / "evidence_ledger.json").read_text(encoding="utf-8"))

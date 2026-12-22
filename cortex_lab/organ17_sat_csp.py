@@ -19,6 +19,7 @@ SymbioteAI v2.0 (Paper XI / CORTEX v68.0.0):
 """
 from __future__ import annotations
 
+import ast
 import itertools
 import json
 import re
@@ -253,13 +254,43 @@ class ExactConstraintSATCoprocessor:
                 else:
                     break
 
+            def _eval_bool_ast(text: str) -> bool:
+                tree = ast.parse(text, mode="eval")
+                def _walk(node: ast.AST) -> bool:
+                    if isinstance(node, ast.Expression):
+                        return _walk(node.body)
+                    if isinstance(node, ast.BoolOp):
+                        if isinstance(node.op, ast.And):
+                            return all(_walk(v) for v in node.values)
+                        if isinstance(node.op, ast.Or):
+                            return any(_walk(v) for v in node.values)
+                        raise ValueError(f"Unsupported BoolOp: {type(node.op).__name__}")
+                    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+                        return not _walk(node.operand)
+                    if isinstance(node, ast.Compare) and len(node.ops) == 1 and len(node.comparators) == 1:
+                        lv = _walk(node.left)
+                        rv = _walk(node.comparators[0])
+                        if isinstance(node.ops[0], ast.Eq):
+                            return lv == rv
+                        if isinstance(node.ops[0], ast.NotEq):
+                            return lv != rv
+                        raise ValueError(f"Unsupported comparison: {type(node.ops[0]).__name__}")
+                    if isinstance(node, ast.Name):
+                        if node.id in env:
+                            return bool(env[node.id])
+                        raise ValueError(f"Unknown boolean variable: {node.id}")
+                    if isinstance(node, ast.Constant) and isinstance(node.value, bool):
+                        return node.value
+                    raise ValueError(f"Disallowed AST node in boolean formula: {type(node).__name__}")
+                return _walk(tree)
+
             sp = _split_op(s, "<->")
             if sp is not None:
                 return _eval_formula(sp[0], env) == _eval_formula(sp[1], env)
             sp = _split_op(s, "->")
             if sp is not None:
                 return (not _eval_formula(sp[0], env)) or _eval_formula(sp[1], env)
-            return bool(eval(s, {"__builtins__": {}}, env))
+            return _eval_bool_ast(s)
 
         try:
             prem_sat_count = 0

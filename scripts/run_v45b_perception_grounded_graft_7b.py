@@ -541,7 +541,7 @@ def main() -> int:
     tap = ThreeLayerTap(model, mid_layer=18)
 
     # Cache extracted frozen Qwen-7B train/dev/chat features once for rapid future ablations!
-    feat_cache_path = (Path.home() / ".gemini/antigravity/brain/local-session/scratch/v45_cached_feats.pt")
+    feat_cache_path = (Path.home() / ".cortex/artifacts/scratch/v45_cached_feats.pt")
     t_ext = time.perf_counter()
     if feat_cache_path.exists():
         print(f"  Loading cached frozen Qwen-7B features from {feat_cache_path}...", flush=True)

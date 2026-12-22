@@ -19,7 +19,7 @@ from pathlib import Path
 
 REPO_ROOT = (Path.home() / ".gemini/antigravity/scratch/cortex-artificial-cognition")
 WORK_BASE = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1")
-PNG_DIR = (Path.home() / ".gemini/antigravity/brain/local-session/x_launch_v53")
+PNG_DIR = (Path.home() / ".cortex/artifacts/x_launch_v53")
 HF_DIR = WORK_BASE / "hf_release"
 
 

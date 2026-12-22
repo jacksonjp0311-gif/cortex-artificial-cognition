@@ -22,8 +22,10 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import subprocess
 import sys
+import tempfile
 import textwrap
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -286,118 +288,190 @@ _FORBIDDEN_NAMES = frozenset({
     "type", "object", "super", "memoryview", "classmethod", "staticmethod",
     "property", "help", "license", "credits", "copyright", "exit", "quit",
     "__builtins__", "__loader__", "__spec__", "__file__", "__cached__", "__package__",
+    "sys", "os", "builtins", "bltns", "importlib", "subprocess", "ctypes",
+    "inspect", "operator", "Formatter", "vformat", "get_field", "get_value",
 })
 _FORBIDDEN_ATTRS = frozenset({
     "gi_frame", "gi_code", "gi_yieldfrom", "cr_frame", "cr_code", "cr_await",
     "ag_frame", "ag_code", "f_builtins", "f_globals", "f_locals", "f_back", "f_code",
     "tb_frame", "tb_next", "func_globals", "func_code", "im_func", "im_self",
-    "format", "format_map",
+    "format", "format_map", "vformat", "get_field", "get_value", "Formatter",
+    "sys", "os", "io", "builtins", "bltns", "importlib", "subprocess", "socket",
+    "ctypes", "inspect", "operator", "types", "codecs", "warnings", "modules",
+    "environ", "getattr", "setattr", "delattr", "globals", "locals", "vars",
+    "eval", "exec", "open", "system", "popen", "load_module",
+    "find_spec", "exec_module",
 })
 
-_HARDENED_RUNNER = r'''
-import builtins, importlib, json, sys
 
-ALLOWED_MODS = {
-    "math", "cmath", "fractions", "decimal", "statistics", "heapq", "collections",
-    "itertools", "functools", "bisect", "hashlib", "base64", "binascii", "zlib",
-    "json", "re", "datetime", "calendar", "random", "string", "typing",
-    "dataclasses", "enum", "copy", "array",
-}
-PRELOADED = {}
-for _m in ALLOWED_MODS:
+def _minimal_sandbox_env() -> dict[str, str]:
+    """Minimal isolated child environment with zero user profile, username, PATH, or secrets."""
+    env: dict[str, str] = {"PYTHONIOENCODING": "utf-8"}
+    if os.name == "nt" and os.environ.get("SYSTEMROOT"):
+        env["SYSTEMROOT"] = os.environ["SYSTEMROOT"]
+    return env
+
+
+_HARDENED_RUNNER = r'''
+def _run_sandbox():
+    import builtins, importlib, json, sys, types
+
+    ALLOWED_MODS = frozenset({
+        "math", "cmath", "fractions", "decimal", "statistics", "heapq", "collections",
+        "itertools", "functools", "bisect", "hashlib", "base64", "binascii", "zlib",
+        "json", "re", "datetime", "calendar", "random", "string", "typing",
+        "dataclasses", "enum", "copy", "array",
+    })
+    BLOCKED_MOD_ATTRS = frozenset({
+        "sys", "os", "io", "builtins", "bltns", "inspect", "operator", "types",
+        "codecs", "warnings", "Formatter", "importlib", "subprocess", "socket",
+        "ctypes", "abc", "copyreg", "keyword", "linecache", "weakref", "gc",
+        "traceback", "functools", "itertools",
+    })
+
+    def _make_safe_proxy(mod_obj, mod_name):
+        attrs = {}
+        for k in dir(mod_obj):
+            if k.startswith("_") or k in BLOCKED_MOD_ATTRS:
+                continue
+            try:
+                v = getattr(mod_obj, k)
+            except Exception:
+                continue
+            if isinstance(v, types.ModuleType):
+                continue
+            attrs[k] = v
+        return types.SimpleNamespace(**attrs)
+
+    PRELOADED = {}
+    for _m in ALLOWED_MODS:
+        try:
+            _raw = importlib.import_module(_m)
+            PRELOADED[_m] = _make_safe_proxy(_raw, _m)
+        except Exception:
+            pass
+
+    _INTERNAL_STDLIB = {}
     try:
-        PRELOADED[_m] = importlib.import_module(_m)
+        _real_time = importlib.import_module("time")
+        _INTERNAL_STDLIB["time"] = types.SimpleNamespace(
+            strftime=_real_time.strftime,
+            strptime=_real_time.strptime,
+            struct_time=_real_time.struct_time,
+        )
+        _INTERNAL_STDLIB["_strptime"] = importlib.import_module("_strptime")
+    except Exception:
+        pass
+    try:
+        PRELOADED["datetime"].date(2000, 1, 1).strftime("%A")
     except Exception:
         pass
 
-payload = json.loads(sys.stdin.read())
-mode = payload["mode"]
-code = payload["code"]
+    payload = json.loads(sys.stdin.read())
+    mode = payload["mode"]
+    code = payload["code"]
 
-if hasattr(sys, "set_int_max_str_digits"):
-    sys.set_int_max_str_digits(4300)
-sys.setrecursionlimit(250)
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(4300)
+    sys.setrecursionlimit(250)
 
-_safe_builtin_names = (
-    "abs", "all", "any", "ascii", "bin", "bool", "bytearray", "bytes",
-    "callable", "chr", "complex", "dict", "divmod", "enumerate", "filter",
-    "float", "frozenset", "hash", "hex", "int", "isinstance", "issubclass",
-    "iter", "len", "list", "map", "max", "min", "next", "oct", "ord", "pow",
-    "print", "range", "repr", "reversed", "round", "set", "slice", "sorted",
-    "str", "sum", "tuple", "zip",
-    "Exception", "BaseException", "ValueError", "TypeError", "KeyError",
-    "IndexError", "ZeroDivisionError", "AssertionError", "StopIteration",
-    "RuntimeError", "ArithmeticError", "OverflowError", "NotImplementedError",
-)
-SAFE_BUILTINS = {k: getattr(builtins, k) for k in _safe_builtin_names if hasattr(builtins, k)}
+    _safe_builtin_names = (
+        "abs", "all", "any", "ascii", "bin", "bool", "bytearray", "bytes",
+        "callable", "chr", "complex", "dict", "divmod", "enumerate", "filter",
+        "float", "frozenset", "hash", "hex", "int", "isinstance", "issubclass",
+        "iter", "len", "list", "map", "max", "min", "next", "oct", "ord", "pow",
+        "print", "range", "repr", "reversed", "round", "set", "slice", "sorted",
+        "str", "sum", "tuple", "zip",
+        "Exception", "BaseException", "ValueError", "TypeError", "KeyError",
+        "IndexError", "ZeroDivisionError", "AssertionError", "StopIteration",
+        "RuntimeError", "ArithmeticError", "OverflowError", "NotImplementedError",
+    )
+    SAFE_BUILTINS = {k: getattr(builtins, k) for k in _safe_builtin_names if hasattr(builtins, k)}
 
-def _safe_import(name, globals=None, locals=None, fromlist=(), level=0):
-    if level != 0:
-        raise ImportError("Relative imports are blocked in Organ 16 sandbox")
-    root = str(name).split(".")[0]
-    if root not in PRELOADED:
-        raise ImportError(f"Module '{name}' is not in Organ 16 whitelist")
-    mod = PRELOADED[root]
-    if name != root:
-        parts = str(name).split(".")[1:]
-        cur = mod
-        for part in parts:
-            if part.startswith("_") or not hasattr(cur, part):
-                raise ImportError(f"Submodule '{name}' blocked")
-            cur = getattr(cur, part)
-        return cur if fromlist else mod
-    return mod
+    def _safe_import(name, globals=None, locals=None, fromlist=(), level=0):
+        if level != 0:
+            raise ImportError("Relative imports are blocked in Organ 16 sandbox")
+        if name in _INTERNAL_STDLIB:
+            return _INTERNAL_STDLIB[name]
+        root = str(name).split(".")[0]
+        if root not in PRELOADED:
+            raise ImportError(f"Module '{name}' is not in Organ 16 whitelist")
+        mod = PRELOADED[root]
+        if name != root:
+            parts = str(name).split(".")[1:]
+            cur = mod
+            for part in parts:
+                if part.startswith("_") or part in BLOCKED_MOD_ATTRS or not hasattr(cur, part):
+                    raise ImportError(f"Submodule '{name}' blocked")
+                nxt = getattr(cur, part)
+                if isinstance(nxt, types.ModuleType):
+                    raise ImportError(f"Submodule '{name}' blocked")
+                cur = nxt
+            return cur if fromlist else mod
+        return mod
 
-SAFE_BUILTINS["__import__"] = _safe_import
-SAFE_BUILTINS["__build_class__"] = builtins.__build_class__
+    SAFE_BUILTINS["__import__"] = _safe_import
+    SAFE_BUILTINS["__build_class__"] = builtins.__build_class__
 
-_BLOCKED_PREFIXES = (
-    "open", "os.", "subprocess.", "socket.", "ctypes.", "winreg.", "shutil.",
-    "urllib.", "http.", "ftplib.", "webbrowser.", "pty.", "fcntl.", "signal.",
-    "msvcrt.", "tempfile.", "pathlib.", "glob.", "sqlite3.", "mmap.", "marshal.",
-    "pickle.", "sys._getframe", "sys.settrace", "sys.setprofile", "code.__new__",
-)
-_hook_armed = False
+    compiled_code = compile(code, "<organ16>", "exec")
+    compiled_arg = compile(f"__fn__({payload['arg_src']})", "<organ16_arg>", "eval") if mode == "forward" else None
+    compiled_exp = compile(payload["expected_src"], "<organ16_exp>", "eval") if (mode == "forward" and payload.get("expected_src") is not None) else None
 
-def _audit_hook(event, args):
-    if not _hook_armed:
-        return
-    if event == "open" or any(event.startswith(p) for p in _BLOCKED_PREFIXES):
-        raise PermissionError(f"Organ 16 kernel audit hook blocked '{event}'")
-    if event == "import":
-        mod_name = str(args[0]) if args else ""
-        if mod_name.split(".")[0] not in PRELOADED:
-            raise PermissionError(f"Organ 16 kernel audit hook blocked import '{mod_name}'")
+    _allowed_codes = frozenset(c for c in (compiled_code, compiled_arg, compiled_exp) if c is not None)
+    _blocked_prefixes = (
+        "open", "os.", "subprocess.", "socket.", "ctypes.", "winreg.", "shutil.",
+        "urllib.", "http.", "ftplib.", "webbrowser.", "pty.", "fcntl.", "signal.",
+        "msvcrt.", "tempfile.", "pathlib.", "glob.", "sqlite3.", "mmap.", "marshal.",
+        "pickle.", "sys._getframe", "sys.settrace", "sys.setprofile", "sys.addaudithook",
+        "sys.excepthook", "code.__new__", "function.__new__", "compile",
+    )
+    _allowed_mod_keys = frozenset(PRELOADED.keys())
+    _internal_mod_keys = frozenset(_INTERNAL_STDLIB.keys())
 
-sys.addaudithook(_audit_hook)
+    # Unconditional permanent kernel audit hook: zero mutable disarm flag in __main__!
+    def _audit_hook(event, args):
+        if event == "open" or any(event.startswith(p) for p in _blocked_prefixes):
+            raise PermissionError(f"Organ 16 kernel audit hook blocked '{event}'")
+        if event == "exec":
+            if not args or args[0] not in _allowed_codes:
+                raise PermissionError("Organ 16 kernel audit hook blocked unauthorized exec")
+        if event == "import":
+            mod_name = str(args[0]) if args else ""
+            root_m = mod_name.split(".")[0]
+            if root_m not in _allowed_mod_keys and mod_name not in _internal_mod_keys:
+                raise PermissionError(f"Organ 16 kernel audit hook blocked import '{mod_name}'")
 
-compiled_code = compile(code, "<organ16>", "exec")
-compiled_arg = compile(f"__fn__({payload['arg_src']})", "<organ16_arg>", "eval") if mode == "forward" else None
-compiled_exp = compile(payload["expected_src"], "<organ16_exp>", "eval") if (mode == "forward" and payload.get("expected_src") is not None) else None
+    # Scrub __main__ globals before arming hook & executing untrusted code
+    _g = globals()
+    for _gk in list(_g.keys()):
+        if _gk not in ("__name__", "__package__", "__spec__"):
+            del _g[_gk]
 
-ns = {"__builtins__": SAFE_BUILTINS, "__name__": "__organ16__"}
-_hook_armed = True
+    sys.addaudithook(_audit_hook)
 
-if mode == "script":
-    exec(compiled_code, ns, ns)
-elif mode == "forward":
-    try:
+    ns = {"__builtins__": SAFE_BUILTINS, "__name__": "__organ16__"}
+    if mode == "script":
         exec(compiled_code, ns, ns)
-        fn = ns.get("f")
-        if fn is None:
-            fns = [v for k, v in ns.items() if callable(v) and not k.startswith("__")]
-            if not fns:
-                raise ValueError("No callable function found in code")
-            fn = fns[-1]
-        res = eval(compiled_arg, {"__fn__": fn, "__builtins__": SAFE_BUILTINS}, {})
-        out = {"ok": True, "result_repr": repr(res), "error": None}
-        if compiled_exp is not None:
-            exp_val = eval(compiled_exp, {"__builtins__": SAFE_BUILTINS}, {})
-            out["expected_repr"] = repr(exp_val)
-            out["exact_match"] = bool(res == exp_val and type(res) is type(exp_val)) or bool(repr(res) == repr(exp_val))
-        print(json.dumps(out))
-    except Exception as e:
-        print(json.dumps({"ok": False, "result_repr": None, "exact_match": False, "error": f"{type(e).__name__}: {e}"}))
+    elif mode == "forward":
+        try:
+            exec(compiled_code, ns, ns)
+            fn = ns.get("f")
+            if fn is None:
+                fns = [v for k, v in ns.items() if callable(v) and not k.startswith("__")]
+                if not fns:
+                    raise ValueError("No callable function found in code")
+                fn = fns[-1]
+            res = eval(compiled_arg, {"__fn__": fn, "__builtins__": SAFE_BUILTINS}, {})
+            out = {"ok": True, "result_repr": repr(res), "error": None}
+            if compiled_exp is not None:
+                exp_val = eval(compiled_exp, {"__builtins__": SAFE_BUILTINS}, {})
+                out["expected_repr"] = repr(exp_val)
+                out["exact_match"] = bool(res == exp_val and type(res) is type(exp_val)) or bool(repr(res) == repr(exp_val))
+            print(json.dumps(out))
+        except Exception as e:
+            print(json.dumps({"ok": False, "result_repr": None, "exact_match": False, "error": f"{type(e).__name__}: {e}"}))
+
+_run_sandbox()
 '''
 
 
@@ -426,17 +500,23 @@ class SandboxedPythonExecCoprocessor:
         for node in nodes:
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    root = alias.name.split(".")[0]
+                    parts = alias.name.split(".")
+                    root = parts[0]
                     if root not in _ALLOWED_IMPORTS:
                         return False, f"Import '{root}' is not in Organ 16 whitelist"
+                    if any(p.startswith("_") or p in _FORBIDDEN_ATTRS for p in parts[1:]):
+                        return False, f"Forbidden dotted import: {alias.name}"
             elif isinstance(node, ast.ImportFrom):
                 if getattr(node, "level", 0) != 0:
                     return False, "Relative imports are forbidden"
-                root = (node.module or "").split(".")[0]
+                parts = (node.module or "").split(".")
+                root = parts[0]
                 if root not in _ALLOWED_IMPORTS:
                     return False, f"Import-from '{root}' is not in Organ 16 whitelist"
+                if any(p.startswith("_") or p in _FORBIDDEN_ATTRS for p in parts[1:]):
+                    return False, f"Forbidden dotted import-from: {node.module}"
                 for alias in node.names:
-                    if alias.name == "*" or alias.name.startswith("_"):
+                    if alias.name == "*" or alias.name.startswith("_") or alias.name in _FORBIDDEN_NAMES or alias.name in _FORBIDDEN_ATTRS:
                         return False, f"Forbidden import symbol: {alias.name}"
             elif isinstance(node, ast.Name):
                 if node.id in _FORBIDDEN_NAMES:
@@ -479,6 +559,8 @@ class SandboxedPythonExecCoprocessor:
                 capture_output=True,
                 text=True,
                 timeout=self.timeout_sec,
+                cwd=tempfile.gettempdir(),
+                env=_minimal_sandbox_env(),
                 check=False,
             )
             lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
@@ -513,6 +595,8 @@ class SandboxedPythonExecCoprocessor:
                 capture_output=True,
                 text=True,
                 timeout=self.timeout_sec,
+                cwd=tempfile.gettempdir(),
+                env=_minimal_sandbox_env(),
                 check=False,
             )
             lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
@@ -575,6 +659,8 @@ class SandboxedPythonExecCoprocessor:
                 capture_output=True,
                 text=True,
                 timeout=self.timeout_sec,
+                cwd=tempfile.gettempdir(),
+                env=_minimal_sandbox_env(),
                 check=False,
             )
             if proc.returncode == 0:
@@ -610,6 +696,8 @@ class SandboxedPythonExecCoprocessor:
                 capture_output=True,
                 text=True,
                 timeout=max(2.0, self.timeout_sec),
+                cwd=tempfile.gettempdir(),
+                env=_minimal_sandbox_env(),
                 check=False,
             )
             if proc.returncode == 0 and "__ORGAN16_TESTS_PASSED__" in proc.stdout:

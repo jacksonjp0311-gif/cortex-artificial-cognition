@@ -23,7 +23,7 @@ DELTA = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v2/hf_delta_upl
 V1_ROOT = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v1")
 CHART_PNG = (
     Path.home()
-    / ".gemini/antigravity/brain/local-session/x_launch_v62/v62_self_growing_modular_intelligence.png"
+    / ".cortex/artifacts/x_launch_v62/v62_self_growing_modular_intelligence.png"
 )
 REPO_ID = "unifiedenergy11/CORTEX"
 

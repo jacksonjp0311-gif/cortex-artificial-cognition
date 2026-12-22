@@ -927,7 +927,7 @@
       const list = is7B ? opts7 : opts35;
       const validKeys = new Set(list.map((x) => x[0]));
       if (!validKeys.has(st.intervention)) st.intervention = "none";
-      intSel.innerHTML = list.map(([v, lbl]) => `<option value="${v}">${lbl}</option>`).join("");
+      intSel.innerHTML = list.map(([v, lbl]) => `<option value="${esc(v)}">${esc(lbl)}</option>`).join("");
       intSel.value = st.intervention;
     }
   }

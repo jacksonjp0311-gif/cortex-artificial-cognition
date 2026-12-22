@@ -837,7 +837,7 @@ def main() -> int:
     readout = FrozenQwen4WayReadout(model, dir_ids)
 
     # Extract & cache train/dev/chat features
-    cache_path = (Path.home() / ".gemini/antigravity/brain/local-session/scratch/v46_d4_cached_feats.pt")
+    cache_path = (Path.home() / ".cortex/artifacts/scratch/v46_d4_cached_feats.pt")
     t_ext = time.perf_counter()
     if cache_path.exists():
         print(f"  Loading cached D_4 Qwen-7B features from {cache_path}...", flush=True)

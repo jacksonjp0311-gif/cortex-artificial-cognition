@@ -1,7 +1,7 @@
 {
   "schema_version": "cortex.evidence_ledger.v0.1.0",
   "project": "CORTEX \u2014 Artificial Cognition v0.1.0",
-  "chain_head_sha256": "3d6cfb40d72e656411594fec74012a59e24dfdfd1355ff6b9da65152f9a9ec95",
+  "chain_head_sha256": "a3e56fd7fdfeed4de0ed7ab9a09832bf03869b0ac3fcdc7406d15104eddc5789",
   "entries": [
     {
       "index": 0,
@@ -30,7 +30,7 @@
       "status": "PASS",
       "prev_hash": "81fd5e095675facb2421868a8103962d31a46aacf4946144bc2dd441a3295339",
       "payload": {
-        "qwen4_capture_dir": "<LOCAL_HOME>\\cortex_work\\aperture-all",
+        "qwen4_capture_dir": "<LOCAL_CAPTURE_ROOT>\\aperture-all",
         "qwen4_file_count": 800,
         "qwen4_shape_per_file": [
           4,
@@ -39,19 +39,19 @@
         "qwen4_dtype": "float32",
         "qwen4_aggregate_sha256": "dcd78b583f6b9a0dfdea7f03272f89d64090c74d0e3d7495491e79e1619bf110",
         "qwen4_matches_published_reference": true,
-        "qwen36_capture_dir": "<LOCAL_HOME>\\cortex_work\\aperture-q3",
+        "qwen36_capture_dir": "<LOCAL_CAPTURE_ROOT>\\aperture-q3",
         "qwen36_file_count": 60,
         "qwen36_aggregate_sha256": "d1d3a46e186ead8f87caafb9ae8c12eed468f40da7d2b7b5160fbc90b8e0e393",
         "verification_ms": 965.26
       },
-      "entry_hash": "101dd16aab05db818f2f970f960a13d9f59021bf3df843e3d8f293f102795564"
+      "entry_hash": "f7bc40143c7f7bb7ec67b612e27e64660a4d8188828f94c3918d865431acccc6"
     },
     {
       "index": 2,
       "timestamp_utc": "2026-12-09T17:53:29.695979+00:00",
       "stage": "capture_vs_unmodified_parity",
       "status": "PASS",
-      "prev_hash": "101dd16aab05db818f2f970f960a13d9f59021bf3df843e3d8f293f102795564",
+      "prev_hash": "f7bc40143c7f7bb7ec67b612e27e64660a4d8188828f94c3918d865431acccc6",
       "payload": {
         "tested_prompts": [
           "p01",
@@ -101,14 +101,14 @@
           }
         ]
       },
-      "entry_hash": "6cbabd2cc56bc52047add7ff9f693d01ee7ac7cd08ef2d0c778d6205d243d7c9"
+      "entry_hash": "ab7139c1ffc40f59278fbe191faf8d984beef6e3770b121273617dedf76ab61d"
     },
     {
       "index": 3,
       "timestamp_utc": "2026-12-09T17:53:29.695979+00:00",
       "stage": "recorded_telemetry_bundle",
       "status": "PASS",
-      "prev_hash": "6cbabd2cc56bc52047add7ff9f693d01ee7ac7cd08ef2d0c778d6205d243d7c9",
+      "prev_hash": "ab7139c1ffc40f59278fbe191faf8d984beef6e3770b121273617dedf76ab61d",
       "payload": {
         "file": "data/recorded_telemetry.json",
         "sha256": "f5535aa6ca10809c8cfe87554ebaafe2801943bdd780c2c48a6b5e614ce0c781",
@@ -116,14 +116,14 @@
         "prompts": 20,
         "layers_per_prompt": 40
       },
-      "entry_hash": "e325087c488f3aafa8e9a5834da5d801de9b4bb5fab781bd7542b102773c6833"
+      "entry_hash": "ab3e29b25bbf427b4bf4267ab65313b7233d54705f28274d39d5755b00bf91a0"
     },
     {
       "index": 4,
       "timestamp_utc": "2026-12-09T17:53:29.695979+00:00",
       "stage": "scientific_alignment_phase3",
       "status": "PASS",
-      "prev_hash": "e325087c488f3aafa8e9a5834da5d801de9b4bb5fab781bd7542b102773c6833",
+      "prev_hash": "ab3e29b25bbf427b4bf4267ab65313b7233d54705f28274d39d5755b00bf91a0",
       "payload": {
         "file": "data/alignment_results.json",
         "sha256": "4822ddc04f728ec0374c55f4249a3882de3e65d844426264f6e3e7829108d32f",
@@ -136,14 +136,14 @@
         ],
         "compute_ms": 16569.67
       },
-      "entry_hash": "fee30d0a22911a9cd959939c53c793da593edf1bf6822e8631bc0ed87a818c44"
+      "entry_hash": "78ec5290f2d38bcb4812809a687f74d1e10d5b692673b0a5ea47213d63c28848"
     },
     {
       "index": 5,
       "timestamp_utc": "2026-12-09T18:31:28.842193+00:00",
       "stage": "probing_v020_n120_pass",
       "status": "PASS",
-      "prev_hash": "fee30d0a22911a9cd959939c53c793da593edf1bf6822e8631bc0ed87a818c44",
+      "prev_hash": "78ec5290f2d38bcb4812809a687f74d1e10d5b692673b0a5ea47213d63c28848",
       "payload": {
         "file": "data/probing_v020.json",
         "sha256": "e2ebb3124bc2d88ee2b0f307dee024facaae6fdfa80bfdb223a179964200f293",
@@ -157,14 +157,14 @@
         "sae_l39_heldout_r2": 0.0932,
         "compute_ms": 73561.44
       },
-      "entry_hash": "b2886e8397bab2655f150a566ac3858919e24b3128940e9367cfb212a04d6c5e"
+      "entry_hash": "9214f03e8bc6a9116ef6b811c4932ff1296f13ba99036abca1c2710f914daea7"
     },
     {
       "index": 6,
       "timestamp_utc": "2026-12-09T18:55:47.113733+00:00",
       "stage": "gguf_logit_lens_and_causal_ablation_v030",
       "status": "PASS",
-      "prev_hash": "b2886e8397bab2655f150a566ac3858919e24b3128940e9367cfb212a04d6c5e",
+      "prev_hash": "9214f03e8bc6a9116ef6b811c4932ff1296f13ba99036abca1c2710f914daea7",
       "payload": {
         "file": "data/logit_lens_and_ablation.json",
         "sha256": "d85c035ddd682e939a6fb2cf03546c9de408747d0e420aa7c41ffec92dd11367",
@@ -184,14 +184,14 @@
         },
         "compute_ms": 99565.11
       },
-      "entry_hash": "777c3408e7c881a8138457a15505c7c8ee5c8f7603721945800ed2e3f77e1eee"
+      "entry_hash": "69fd00555a7c8a9c98903f29988313dc59ca7972c12cc1dfb5b33e2df318bddc"
     },
     {
       "index": 7,
       "timestamp_utc": "2026-12-09T22:42:45.655873+00:00",
       "stage": "frontier_v100_cinema_rosetta_steering",
       "status": "PASS",
-      "prev_hash": "777c3408e7c881a8138457a15505c7c8ee5c8f7603721945800ed2e3f77e1eee",
+      "prev_hash": "69fd00555a7c8a9c98903f29988313dc59ca7972c12cc1dfb5b33e2df318bddc",
       "payload": {
         "file": "data/frontier_v100.json",
         "sha256": "d38cf46a5d1e91885bae877d1314944d086f7f8db358d3048aa38f9970c37cdc",
@@ -202,7 +202,7 @@
         "rosetta_shuffled_null_top1": 0.925,
         "compute_ms": 91770.89
       },
-      "entry_hash": "3d6cfb40d72e656411594fec74012a59e24dfdfd1355ff6b9da65152f9a9ec95"
+      "entry_hash": "a3e56fd7fdfeed4de0ed7ab9a09832bf03869b0ac3fcdc7406d15104eddc5789"
     }
   ]
 }

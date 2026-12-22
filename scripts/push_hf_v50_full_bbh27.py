@@ -22,7 +22,7 @@ REPO = Path(__file__).resolve().parent.parent
 DELTA = (Path.home() / ".gemini/antigravity/scratch/qwen4-cortex-v2/hf_delta_upload")
 CHART_PNG = (
     Path.home()
-    / ".gemini/antigravity/brain/local-session/x_launch_v65/v65_full_bbh27_blind_brain.png"
+    / ".cortex/artifacts/x_launch_v65/v65_full_bbh27_blind_brain.png"
 )
 REPO_ID = "unifiedenergy11/CORTEX"
 

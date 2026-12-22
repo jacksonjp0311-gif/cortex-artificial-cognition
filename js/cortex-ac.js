@@ -856,12 +856,12 @@
 
     $('trace-box').innerHTML = lr.sha256
       ? `
-      <strong>Tensor:</strong> ${lr.native_name} (alias ${lr.alias}) · shape [${lr.shape.join(', ')}] · ${lr.dtype}<br/>
+      <strong>Tensor:</strong> ${escapeHtml(lr.native_name)} (alias ${escapeHtml(lr.alias)}) · shape [${escapeHtml((lr.shape || []).join(', '))}] · ${escapeHtml(lr.dtype)}<br/>
       <strong>Range:</strong> min ${lr.min.toFixed(3)} · max ${lr.max.toFixed(3)}<br/>
-      <strong>Source:</strong> aperture-all/${lr.source_file}<br/>
-      <strong>SHA-256:</strong> ${lr.sha256}
+      <strong>Source:</strong> aperture-all/${escapeHtml(lr.source_file)}<br/>
+      <strong>SHA-256:</strong> ${escapeHtml(lr.sha256)}
     `
-      : `<strong>4D Cinema Frame:</strong> ${run.frame_id} · "${escapeHtml(run.cumulative_text || '')}"<br/><strong>Lock-In Layer:</strong> L${run.lock_in_layer} · <strong>L39 Next:</strong> ${escapeHtml(formatTok(run.l39_top1_token || ''))}`;
+      : `<strong>4D Cinema Frame:</strong> ${escapeHtml(run.frame_id)} · "${escapeHtml(run.cumulative_text || '')}"<br/><strong>Lock-In Layer:</strong> L${escapeHtml(run.lock_in_layer)} · <strong>L39 Next:</strong> ${escapeHtml(formatTok(run.l39_top1_token || ''))}`;
   }
 
   function renderHeatmap() {
@@ -2766,11 +2766,11 @@
     const hw = led.entries.find((e) => e.stage === 'hardware_and_runtime_snapshot')?.payload || {};
     const ap = led.entries.find((e) => e.stage === 'aperture_capture_verification')?.payload || {};
     $('ledger-meta').innerHTML = `
-      <strong>Chain Head SHA-256:</strong> ${led.chain_head_sha256}<br/>
-      <strong>Platform:</strong> ${hw.platform || 'Windows'} · Python ${hw.python_version || ''}<br/>
+      <strong>Chain Head SHA-256:</strong> ${escapeHtml(led.chain_head_sha256)}<br/>
+      <strong>Platform:</strong> ${escapeHtml(hw.platform || 'Windows')} · Python ${escapeHtml(hw.python_version || '')}<br/>
       <strong>Live Model Preserved:</strong> ${hw.existing_model_preserved ? 'YES' : 'NO'} · MCP Modified: ${hw.mcp_registrations_modified ? 'YES' : 'NO'}<br/>
-      <strong>Qwen4 Aggregate SHA-256:</strong> ${ap.qwen4_aggregate_sha256 || '--'} (Ref Match: ${ap.qwen4_matches_published_reference})<br/>
-      <strong>Files Verified:</strong> ${ap.qwen4_file_count || 0} Qwen4 + ${ap.qwen36_file_count || 0} Qwen3.6 (${ap.verification_ms || 0} ms)
+      <strong>Qwen4 Aggregate SHA-256:</strong> ${escapeHtml(ap.qwen4_aggregate_sha256 || '--')} (Ref Match: ${escapeHtml(ap.qwen4_matches_published_reference)})<br/>
+      <strong>Files Verified:</strong> ${escapeHtml(ap.qwen4_file_count || 0)} Qwen4 + ${escapeHtml(ap.qwen36_file_count || 0)} Qwen3.6 (${escapeHtml(ap.verification_ms || 0)} ms)
     `;
 
     const parityEntry = led.entries.find((e) => e.stage === 'capture_vs_unmodified_parity');
@@ -2779,12 +2779,12 @@
       .map(
         (c) => `
       <tr>
-        <td>${c.prompt_id.toUpperCase()}</td>
+        <td>${escapeHtml(String(c.prompt_id || '').toUpperCase())}</td>
         <td><span class="${c.exact_output_match ? 'badge-pass' : 'badge-warn'}">${c.exact_output_match ? 'EXACT MATCH' : 'DIFF'}</span></td>
-        <td>${c.unmodified_latency_ms} ms</td>
-        <td>${c.captured_latency_ms} ms</td>
-        <td>+${c.latency_overhead_ms} ms</td>
-        <td>${c.captured_sha256.slice(0, 16)}...</td>
+        <td>${escapeHtml(c.unmodified_latency_ms)} ms</td>
+        <td>${escapeHtml(c.captured_latency_ms)} ms</td>
+        <td>+${escapeHtml(c.latency_overhead_ms)} ms</td>
+        <td>${escapeHtml(String(c.captured_sha256 || '').slice(0, 16))}...</td>
       </tr>`
       )
       .join('');
@@ -2794,11 +2794,11 @@
       .map(
         (e) => `
       <tr>
-        <td>${e.index}</td>
-        <td>${e.stage}</td>
-        <td><span class="badge-pass">${e.status}</span></td>
-        <td>${e.timestamp_utc}</td>
-        <td>${e.entry_hash.slice(0, 24)}...</td>
+        <td>${escapeHtml(e.index)}</td>
+        <td>${escapeHtml(e.stage)}</td>
+        <td><span class="badge-pass">${escapeHtml(e.status)}</span></td>
+        <td>${escapeHtml(e.timestamp_utc)}</td>
+        <td>${escapeHtml(String(e.entry_hash || '').slice(0, 24))}...</td>
       </tr>`
       )
       .join('');
