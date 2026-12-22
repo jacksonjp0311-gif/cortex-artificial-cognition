@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SymbioteAI v3.0: The Living Modular Neural Network (Organ 18 Self-Awareness, Two-Timescale Shadow Base Consolidation, Autonomous Organ Genesis, Depth-15 DAGs &amp; OBP v1.0 Peer Mesh) | CORTEX Paper XII (v69.0)</title>
-  <meta name="description" content="CORTEX Paper XII (SymbioteAI v3.0; Release v69.0.0): Closing the two-timescale loop of self-aware, self-evolving, modular multi-species AI networks. Five bare-metal experimental proofs sealed in SHA-256: (1) Proof 9 (Organ 18 Metacognitive Self-Awareness): 0.9006 out-of-sample error AUROC on 455 official BBH questions (-33.8% ECE, 93.69% GREEN accuracy) and 100.0% honest abstention on 120 impossible/UNSAT/contradictory traps vs 47.5% for standalone Qwen2.5-7B (+52.5 pp, 0% hallucination); (2) Proof 10 (Two-Timescale KL-Anchored Shadow Base Consolidation, Gen 0 -> Gen 1 BARE merged weights with ALL organs unplugged!): Qwen2.5-1.5B jumps 14.0% -> 30.0% 1-shot (+16.0 pp) and 29.0% -> 43.0% K=8 (+14.0 pp) with Chat PPL improving 8.222 -> 8.209 (0.9984x); Qwen2.5-7B jumps 7.0% -> 38.0% 1-shot (+31.0 pp) and 20.0% -> 52.0% K=8 (+32.0 pp, beating unmodified 55.5B 1-Shot bare!) with Chat PPL improving 7.356 -> 7.322 (0.9955x), while Law 23 catches adversarial poison (-7pp) and performs 100% bit-exact weight rollback; (3) Proof 11 (Autonomous &amp; Symbiotic Organ Genesis): Organ 18 triggers synthesis &amp; hot-mounting of Organ 20 (3D SE(3), 7B solo: 6.7% -> 100.0%, +93.33 pp) and Organ 19 (Directed Graph Dijkstra, 55.5B escalation onto 7B Law 18 bus: 3.3% -> 100.0%, +96.67 pp) at 0.000000b chat KL; (4) Proof 12 (Long-Horizon Working Memory DAGs, Depth 5 to 15, N=100): 100.00% (100/100, 37.9s, 100/100 Merkle valid) vs Qwen2.5-7B 0.00% and Qwen4-55.5B 1.00% (+99.00 pp, 5.9x faster); (5) Proof 13 (Live HTTP OBP v1.0 4-Node Mesh): 6/6 honest cross-species upgrades accepted, 10/10 Byzantine poisoning attacks blocked (100%)." />
+  <title>SymbioteAI v3.0: Calibrated Abstention Gate (Organ 18), Shadow Base Consolidation, Organ Genesis, Depth-15 DAGs &amp; OBP v1.0 Protocol Tests | CORTEX Paper XII (v69.0, errata v69.0.1)</title>
+  <meta name="description" content="CORTEX Paper XII (SymbioteAI v3.0; Release v69.0.0; errata v69.0.1): Corrections — (1) Organ 18 is a calibrated abstention gate (AUROC 0.8925->0.9006, n=455; 100% abstention on 120 synthetic impossible items from 3 self-made categories at 24% false abstention), not 'self-awareness'; (2) OBP v1.0 '10/10 Byzantine' tests 10 synthetic protocol-level attacks (unknown peer, tampered SHA, self-declared metrics) in 0.63s at unit-test scale, not Byzantine fault tolerance; (3) '103/103 offline checks' verify receipt integrity only, not re-execution; (4) '55.5B Qwen4' is Qwen4-35B-A3B (~3B active / 55.5B stored). See CLAIMS_AUDIT.md." />
   <meta property="og:title" content="SymbioteAI v3.0: The Living Modular Neural Network | James Jackson (CORTEX Paper XII)" />
   <meta property="og:image" content="assets/v69_symbiote_ai_v3_living_network.svg" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
@@ -58,6 +58,18 @@
     </aside>
 
     <article class="paper-doc">
+      <aside class="callout-honest errata-banner" role="note" aria-label="Errata and methodology disclosure" style="border-left-color:#dc2626;background:#fef2f2;margin:0 0 24px;">
+        <p style="margin:0 0 8px;font-weight:700;color:#991b1b;">&#9888; Errata &amp; Methodology Disclosure (v69.0.1 &middot; 2026-12-21)</p>
+        <p style="margin:0 0 8px;font-size:14px;">An independent audit reviewed this paper against its committed scripts and receipts. The logged numbers match the receipts; the corrections below supersede the original framing:</p>
+        <ul style="margin:0 0 8px;padding-left:20px;font-size:14px;">
+          <li><strong>Organ 18 is a calibrated abstention gate, not &ldquo;self-awareness&rdquo; (<code>D-ORGAN18-CALIBRATION</code>):</strong> the &ldquo;self-awareness&rdquo; framing is <strong>withdrawn</strong>. Organ 18 improves error AUROC from 0.8925 &rarr; 0.9006 (n=455); the &ldquo;100% honest abstention&rdquo; is on 120 synthetic impossible items from 3 self-made categories where symbolic UNSAT/verifier statuses trigger abstention, with a <strong>24% false-abstention rate</strong>.</li>
+          <li><strong>OBP &ldquo;10/10 Byzantine&rdquo; = synthetic protocol-level unit tests (<code>D-OBP-SYNTHETIC</code>):</strong> all 10 attacks were self-made (unknown peer ID, tampered SHA, self-declared metric tuples checked against thresholds) and ran in 0.63 s on loopback HTTP. This is not a Byzantine-fault-tolerance proof. (In <code>v69.0.1</code>, <code>OBPPeerNode</code> was also hardened to fail closed when <code>trusted_keys</code> is omitted.)</li>
+          <li><strong>&ldquo;103/103 Offline Checks&rdquo; verify receipt integrity only (<code>D-RECEIPTS-INTEGRITY</code>):</strong> <code>cortex verify</code> re-hashes committed JSON and checks thresholds; it does not re-run experiments.</li>
+          <li><strong>&ldquo;55.5B Qwen4&rdquo;</strong> is Qwen4-35B-A3B (~3B active; 55.5B stored params incl. n-gram embeddings; <code>D-PARAMS-55B</code>). <strong>&ldquo;0.000000 b chat KL&rdquo;</strong> holds by construction via QUIET passthrough (<code>D-KL-ASSIGNED</code>). Reproducing Qwen4 runs requires local-only artifacts (<code>D-REPRO-LOCAL</code>).</li>
+        </ul>
+        <p style="margin:0;font-size:13.5px;"><a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>Read the full errata (CLAIMS_AUDIT.md) &rarr;</strong></a></p>
+      </aside>
+
       <div class="doc-eyebrow">
         <span>CORTEX Research Program &middot; Paper XII (SymbioteAI v3.0; Release v69.0.0)</span>
         <span>&middot;</span>

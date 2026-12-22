@@ -180,4 +180,6 @@ __all__ = [
     "trajectory_lab",
     "v36_multihop_bridge",
     "v37_offceiling_flips",
+    "honest_eval",
+    "kl_audit",
 ]

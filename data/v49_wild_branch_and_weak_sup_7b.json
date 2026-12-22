@@ -432,5 +432,15 @@
       "hit": true
     }
   ],
-  "sha256": "2b4bfd3fd7b498b76ec05ed48c0fe1d94dc1953c7b8f3abbbb85d8b2644356b1"
+  "sha256": "8efdb48a6dd4cc80778373b72be7d3502e8b37df418215c06b02006a601d3441",
+  "seal_history": [
+    {
+      "previous_hash": "2b4bfd3fd7b498b76ec05ed48c0fe1d94dc1953c7b8f3abbbb85d8b2644356b1",
+      "hash_key": "sha256",
+      "convention": "canonical",
+      "resealed_utc": "2026-12-22T03:52:16Z",
+      "reason": "Post-seal metadata scrub: personal local filesystem paths replaced with <LOCAL_HOME> placeholders and JSON re-formatted (commit 96c19dc and earlier history rewrite). No metric, verdict or sample was changed; no experiment was re-run.",
+      "experiment_rerun": false
+    }
+  ]
 }

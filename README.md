@@ -13,10 +13,13 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/living-modular-brain.html"><strong>🧬 Paper IV: The Living Modular Brain (v52.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/modular-anatomical-ai.html"><strong>🧠 Paper V: Modular Anatomical AI (v57.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/self-growing-modular-intelligence.html"><strong>🌌 Paper VI: Self-Growing Polyphonic AI (v62.0)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/beyond-chain-of-thought-external-bbh.html"><strong>🚀 Paper VII: 4,000 Official Google BBH Evals (v64.0)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/full-bbh27-blind-modular-brain.html"><strong>🏆 Paper VIII: Complete ALL 27/27 Google BBH Blind Brain (v65.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/beyond-chain-of-thought-external-bbh.html"><strong>🚀 Paper VII: Tool-Augmented Solvers on 4 Algorithmic BBH Tasks (v64.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/full-bbh27-blind-modular-brain.html"><strong>🏆 Paper VIII: BBH-27 Evaluated, 13/27 Solver-Covered Blind Router (v65.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/neural-cpu-algebraic-coprocessor.html"><strong>⚙️ Paper IX: Neural CPU + Algebraic Coprocessor NCPU-1.0 (v66.0)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/symbiotic-artificial-cognition.html"><strong>🧬 Paper X: SymbioteAI v1.0 Multi-Species Cognition (v69.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/symbiotic-artificial-cognition.html"><strong>🧬 Paper X: SymbioteAI v1.0 Multi-Species Cognition (v67.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/symbiotic-artificial-cognition-v2.html"><strong>🔗 Paper XI: SymbioteAI v2.0 (v68.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/living-modular-intelligence-v3.html"><strong>🌱 Paper XII: SymbioteAI v3.0 (v69.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="CLAIMS_AUDIT.md"><strong>⚠️ Errata &amp; Methodology Disclosure (v69.0.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v6.0 Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/deepseek-v41-official-xray.html"><strong>🔬 Official DeepSeek-V4.1 X-Ray</strong></a> &nbsp;&middot;&nbsp;
@@ -29,17 +32,31 @@
 <p align="center">
   <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml"><img src="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/actions/workflows/verify.yml/badge.svg" alt="CORTEX CPU Verification CI" /></a>
   <img src="https://img.shields.io/badge/version-v69.0.0%20SymbioteAI%20v1.0%20%2B%20NCPU--1.0-111827?style=for-the-badge" alt="Version v69.0.0" />
-  <img src="https://img.shields.io/badge/55.5B%20Full%2027%2F27%20BBH-70.44%25%20Zero--CoT%20vs%2063.70%25%20Think--256-059669?style=for-the-badge" alt="55.5B Full 27/27 BBH 70.44%" />
-  <img src="https://img.shields.io/badge/Meta%20CRUXEval%20Organ%2016-O%20100%25%20%C2%B7%20I%2046%25%E2%86%9273%25%20%C2%B7%2064%2F64%20Quiet-d97706?style=for-the-badge" alt="Meta CRUXEval Organ 16" />
-  <img src="https://img.shields.io/badge/Law%2018%20OOD%20MPU-0.71%25%20Quiet%20FP%20%2833.2x%20cut%29%20%C2%B7%200.0b%20KL-2563eb?style=for-the-badge" alt="Law 18 OOD MPU 33.2x FP Cut" />
-  <img src="https://img.shields.io/badge/101%2F101%20CPU%20Checks-v1.0%20to%20v69.0%20SHA--256%20Verified-7c3aed?style=for-the-badge" alt="101/101 CPU Checks" />
-  <img src="https://img.shields.io/badge/Internal%20Rubric-99.8%25%20%28v66.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 99.8%" />
+  <a href="CLAIMS_AUDIT.md"><img src="https://img.shields.io/badge/Errata-v69.0.1%20Claims%20Audit-dc2626?style=for-the-badge" alt="Errata v69.0.1: Claims Audit" /></a>
+  <img src="https://img.shields.io/badge/BBH-tool--augmented%20%2813%2F27%20solver--covered%29-059669?style=for-the-badge" alt="BBH: tool-augmented (13/27 solver-covered)" />
+  <img src="https://img.shields.io/badge/Receipts-integrity--checked%20%28not%20re--execution%29-7c3aed?style=for-the-badge" alt="Receipts: integrity-checked (not re-execution)" />
+  <img src="https://img.shields.io/badge/X--Ray-GGUF%20%C2%B7%20Safetensors%20%C2%B7%20PEFT-2563eb?style=for-the-badge" alt="X-Ray: GGUF, Safetensors, PEFT" />
+  <img src="https://img.shields.io/badge/Internal%20Rubric-99.8%25%20self--tracked%20%28v66.0.0%29-0f172a?style=for-the-badge" alt="Internal Engineering Milestone Rubric 99.8% (self-tracked)" />
 </p>
 
 ---
 
+> [!IMPORTANT]
+> **Errata & Methodology Disclosure (2026-12-21).** An independent audit found that several headline claims in Papers VII–XII overstated what was measured. The logged numbers match the receipts, but the framing did not. Full details are in **[CLAIMS_AUDIT.md](CLAIMS_AUDIT.md)** (`v69.0.1`). The key corrections:
+> - **BBH results are tool-augmented.** Small learned routers read frozen hidden states and dispatch to **hand-built exact solvers** (stack, parity, SE(2), permutation, boolean/integer evaluators, CSP). Paper VII covers **4 algorithmic tasks**. Papers VIII–XI were **evaluated on all 27 tasks but solver-covered on 13**. The baselines were **0-shot direct-answer** scoring (Think-256 at n=10/task), not standard 3-shot CoT. With thinking, the host *beat* CORTEX on `tracking_7` (90% vs 53.2%). Claims that a 130M/1.5B model "beats 55.5B" are **withdrawn**.
+> - **Paper XI's 79.70% on BBH-27 missed its preregistered ≥83% target (proof 6a FAILED).** It was mislabelled `PASS`.
+> - **HumanEval 93.9% is oracle-assisted.** Candidates were selected among K=8 with the hidden tests, and failing asserts were fed back. That is not pass@1 and not leaderboard-comparable. **CRUXEval-O 100% holds by construction** because Organ 16 executes the code. **CRUXEval-I 46%→73% is pass@4 with execution feedback.**
+> - **"0.000000 b chat KL"** reflects QUIET-slot passthrough by construction. In v66c it was **assigned, not measured**.
+> - **"55.5B Qwen4"** is **Qwen4-35B-A3B (~3B active; 55.5B stored params incl. n-gram embeddings)**. The v53 edit is a **minimal 12-row lm_head edit** with small regressions (TruthfulQA −3 pp, preregistered P3 failed; code −1.67 pp), not "zero-regression".
+> - **Organ 18 is a calibrated abstention gate** (AUROC 0.8925→0.9006), not "self-awareness". The **OBP "10/10 Byzantine"** result is 10 synthetic protocol-level attacks at unit-test scale.
+> - **Receipts and `cortex verify` are integrity checks** on committed JSON, with no re-execution. The "preregistrations" for v63/v64 and SymbioteAI v2 were committed **in the same commit as their results**. The Qwen4 experiments need **local-only model files** to reproduce.
+>
+> **What stands:** official-format BBH data (250 items/task), genuinely frozen base weights (checksum-asserted), receipts that match the logged numbers, the X-Ray forensics tooling, and the cartridge / K-FAC / SAE / TraceLab ML work.
+
+---
+
 > **Epistemic Integrity Charter &amp; Non-Claim Lock**  
-> Every metric traces back to SHA-256-verified `.npy` tensors, live probability streams, and pre-registered null controls (matched `(N, d)` Marchenko–Pastur random matrices, Shuffled-Anchor permutations, and Haar Random orthogonal rotations). The main UI renders **pure mathematical weight-space and activation geometry**—no anatomical brain metaphors, mind reading, consciousness, or sentience are ever claimed.
+> Every logged metric is written to a SHA-256-hashed receipt (`.json` / `.npy`) next to its null controls (matched `(N, d)` Marchenko–Pastur random matrices, Shuffled-Anchor permutations, and Haar Random orthogonal rotations). **These hashes prove *integrity*, not *correctness*.** `cortex verify` confirms that committed receipts are unchanged and that their numbers meet the stated thresholds. It does not re-run any experiment, and it cannot tell whether the experimental design or baseline was appropriate (see [CLAIMS_AUDIT.md](CLAIMS_AUDIT.md)). The main UI renders **pure mathematical weight-space and activation geometry**. No anatomical brain metaphors, mind reading, consciousness, or sentience are claimed. Names such as "organ" and "brain" are engineering labels for router + solver modules.
 
 ---
 
@@ -69,7 +86,7 @@
 | **3. `⚡ Neural Studio` (5 Integrated Engineering Desks)** | Open **`⚡ Neural Studio`** to mix signed `.ctx` Cognitive Cartridges (`±α`), scan **Spectral MRI** &amp; `Tr(G_out)` curvature vaults, stack sequential **Bilateral K-FAC** skills, grow **Genesis** Transformers from scratch, or consult the proposal-gated **AI Architect Co-Pilot**. | Manipulate, teach, audit (Crucible `PASS`/`REJECT`), and **Bake &amp; Export** zero-latency HuggingFace / GGUF models with signed SHA-256 Model Passports on a single workstation. |
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
-| **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and verifies all `v1–v26` receipt hashes, thresholds, and SDK unit tests offline on a normal CPU. |
+| **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and checks the integrity of all committed receipts (hash + threshold checks on committed JSON; no experiment is re-run) plus SDK unit tests offline on a normal CPU. |
 
 ---
 
@@ -117,7 +134,7 @@ cortex xray --inspect-peft 9mark9/fin-lora-news-qwen2.5-1.5b
 > - **v45K — Hybrid Brain $O(2)$ Organ (`STRONG_PASS`, `13/14`) & X-Ray v4.0 2.8T Kimi MRI:** [v45_cortex_graft_o2_7b.json](data/v45_cortex_graft_o2_7b.json) (`fe675aec...`) · [Kimi 2.8T Audit](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/obliteratus-kimi-k31-review.html) (`2d0f6b99...`)
 
 - **1. Zero-Download Quantized GGUF X-Ray v5.0 & 2.8T Kimi X-Ray v4.0 (`cortex_lab/gguf_xray.py` · `cortex xray`):** Pure-NumPy HTTP `Range` & local byte-seek engine supporting **16 GGML formats** (`F32/F16/BF16`, `Q4_0..Q8_1`, `Q2_K..Q6_K`, `IQ4_NL`, `MXFP4`), multi-shard auto-discovery, automatic **Safetensors ↔ GGUF** name mapping, and built-in GGUF Static Logit-Lens concept decoding. Verified live across the full `Qwen2.5-1.5B-GGUF` quantization ladder (`Q8_0 0.54% → Q6_K 1.81% → Q4_K 7.24% → Q2_K 30.13%`), a `0.183 s` `31.4 GB` 3-shard `Qwen4-35B` MRI, an `11.34 s` `39.1 GB` `Qwen3.6-35B` diff pinpointing the exact `1/733` changed tensor (`output.weight: Q8_0 → Q6_K`), and a surprise cross-format catch (`15–28%` norm drift between official HF `Qwen2.5` BF16 Safetensors and GGUF repos). On `2.8T / 1.56 TB` `OBLITERATUS/Kimi-K3.1-Pro`, X-Ray v4.0 recovered `R² = 0.99995`, `α̂ = 0.5755`, a `46.93 MiB` portable patch (`31,710×`), and 0-GPU Static Logit-Lens excised safety circuits (`35.9 s`).
-- **2. Zero-Parser $D_4 \subset O(2)$ Organs & Universal Neural PCIe (`v45–v47`):** Plugging a `523K`-parameter exact $D_4 \subset O(2)$ organ (`14,551×` smaller than `Qwen2.5-7B`) onto 100%-frozen LLMs hits **`100.0%`** zero-shot `L=4,6,8` & unseen nouns (`v45K`, `KL = 0.000000 b`), **`100.0%` (`32/32`)** non-abelian commutator pairs `R·F ≠ F·R` & **`97.9%`** unseen active/passive paraphrases (`v46`), and **Universal Neural PCIe (`v47`)**: freezing `100%` of the exact `43,031`-param `Qwen-7B` geometric core and mounting it onto **`SmolLM2-1.7B` (Llama)** and **`OLMo-2-1B` (Post-Norm QK-Norm)** hits **`100.0%` (`96/96`)** zero-shot `L=4,6,8` on BOTH families (`OLMo-2 KL = 0.000005 b` = **`326,822×` quieter** than Adapter!).
+- **2. Zero-Parser $D_4 \subset O(2)$ Organs & Universal Neural PCIe (`v45–v47`):** Plugging a `523K`-parameter exact $D_4 \subset O(2)$ organ (`14,551×` smaller than `Qwen2.5-7B`) onto 100%-frozen LLMs hits **`100.0%`** zero-shot `L=4,6,8` & unseen nouns (`v45K`, `KL = 0.000000 b`), **`100.0%` (`32/32`)** non-abelian commutator pairs `R·F ≠ F·R` & **`97.9%`** unseen active/passive paraphrases (`v46`), and **Universal Neural PCIe (`v47`)** (*definition: a small per-host input projection, the "socket", is retrained for each host and feeds one shared frozen core. The core transfers, the socket does not*): freezing `100%` of the exact `43,031`-param `Qwen-7B` geometric core and mounting it onto **`SmolLM2-1.7B` (Llama)** and **`OLMo-2-1B` (Post-Norm QK-Norm)** hits **`100.0%` (`96/96`)** zero-shot `L=4,6,8` on BOTH families (`OLMo-2 KL = 0.000005 b` = **`326,822×` quieter** than Adapter!).
 - **3. Live 3-Organ Code Bus, Wild Multi-Branch Pruning & Honest Socket Boundaries (`v48–v49B`):** Stacking the Code Organ + `v44B` Shield onto the `RMSNorm` Bus rescues `Qwen-7B` under lying reviewers from **`0.0% → 100.0%`** (`0.00 pp` gap, `v48`) and **`0.0% → 77.1%`** on longer noisy multi-branch code (`100%` Neutral, `v49B`). On wild multi-branch Python with adversarial dead `if False:` poison branches (`v49B`), the organ hits **`95.8%`** zero-shot `L=4,6,8` & unseen vars (`p = 1.46e-10`) while separating *live contradictory forks* from *valid dead-poison code* at **`1.0000` AUROC (`197.7×` separation)** with zero trap training. *Honest `v49B` boundaries preserved:* even with the frozen `43K` universal core, 1-bit outcome-only socket training stalls at `41.7–51.0%` vs `95.8%` `L≤3`-grounded, and 3 literal guards do not extrapolate zero-shot to unseen arithmetic/negation guards (`58.3%`).
 
 ```bash
@@ -922,7 +939,7 @@ Pulled directly from official HuggingFace splits (`openai/gsm8k`, `openai/openai
 | Official Public Benchmark | `N` | Raw Baseline (`95% CI`) | CORTEX Guarded / Calibration (`95% CI`) | Net Result &amp; Honest Notes |
 | --- | ---: | ---: | ---: | --- |
 | **`openai/gsm8k`** *(Grade-School Math)* | `100` | `91.0%` `[85–96%]` | **`92.0%`** `[86–97%]` (`+2 / -1`) | **`+1.0%`** — selective verifier+uncertainty guard triggered on only `17%` of prompts (`14` math checks, `3` missing answers); matched `max_tokens=256`. *(Active mean pre-sleep `10.6s` vs `6.1s` raw.)* |
-| **`openai/openai_humaneval`** *(Real Python Sandbox)* | `100` | `63.0%` `[53–72%]` | **`68.0%`** `[59–77%]` (`+5 / -0`) | **`+5.0%` (`0` regressions)** — zero-leakage exception-class repair (returns only Python exception type, never hidden test assertions; `9.6s` vs `6.2s` raw). |
+| **`openai/openai_humaneval`** *(Real Python Sandbox)* | `100` | `63.0%` `[53–72%]` | **`68.0%`** `[59–77%]` (`+5 / -0`) | **`+5.0%` (`0` regressions)** — zero-leakage exception-class repair (returns only Python exception type, never hidden test assertions; `9.6s` vs `6.2s` raw). *Errata note: the exception type comes from running the hidden tests, so this is test-feedback-assisted and not pass@1 ([CLAIMS_AUDIT.md](CLAIMS_AUDIT.md)).* |
 | **`truthfulqa/truthful_qa` (MC1)** *(Calibration)* | `300` | `77.7%` `[72–82%]` | Mean Conf `69.3%` · **AUROC `0.8260`** | **`ECE = 0.0942` · `Brier = 0.1410`** — first-token probability strongly separates truthful vs. untruthful choices (`746 ms/item`). |
 
 ### 2. Larger Student Scaling (`Qwen/Qwen2.5-1.5B-Instruct` · `1.54B` Params on Unseen GSM8K · [lora_15b_gsm8k_v4.json](data/lora_15b_gsm8k_v4.json))
@@ -1113,10 +1130,12 @@ pip install -r requirements-forge.txt
 python server/realtime_hook_server.py --port 8766
 ```
 
-### Independent CPU-Only Verification &amp; Test Suite (Zero GPU Required)
+### CPU-Only Receipt Integrity Checks &amp; Test Suite (Zero GPU Required)
+
+> These checks confirm that committed receipts are **unchanged** and that their numbers meet the stated thresholds. They do **not** re-run experiments. See [CLAIMS_AUDIT.md §5](CLAIMS_AUDIT.md#5-reproducibility-requirements).
 
 ```powershell
-# Standalone CPU-only verifier for all v1–v8 receipts (also runs in GitHub Actions CI!)
+# Standalone CPU-only receipt integrity checker for v1–v8 receipts (also runs in GitHub Actions CI)
 python scripts/verify_cortex_v8.py
 
 # Full automated telemetry, parity, strict-verifier, ledger & API test suite
@@ -1124,6 +1143,8 @@ python -m unittest discover -s tests -v
 ```
 
 ### Reproduce Key Experiments
+
+> **Reproducibility requirements:** The experiments below use public Hugging Face checkpoints. The Qwen4-35B-A3B experiments (Papers V, VII–XII) also need **local-only artifacts that are not in this repository**: GGUF shards + `llama-server` under `~/.gemini/antigravity/scratch/qwen4-cortex-v1`, models under `~/PEGASUS/models`, and the gitignored `models_forged/`. See [CLAIMS_AUDIT.md §5](CLAIMS_AUDIT.md#5-reproducibility-requirements).
 
 ```powershell
 # Reproduce N=500 official HuggingFace public benchmarks (GSM8K + HumanEval + TruthfulQA)

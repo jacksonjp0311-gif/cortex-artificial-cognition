@@ -304,6 +304,265 @@ _FORBIDDEN_ATTRS = frozenset({
 })
 
 
+# Default address-space / committed-memory cap for every Organ 16 child process.
+# Override per-instance via `SandboxedPythonExecCoprocessor(memory_limit_mb=...)` or
+# globally via the `CORTEX_SANDBOX_MEMORY_MB` environment variable.
+DEFAULT_SANDBOX_MEMORY_MB = 512
+
+# Static AST ceilings for obviously-explosive constant expressions (defense in depth;
+# the runtime memory cap is the real backstop for non-constant operands).
+_MAX_CONST_REPEAT = 10_000_000          # e.g. 'a' * 10**9, [0] * 10**9
+_MAX_CONST_POW_BITS = 100_000           # e.g. 9 ** 999999
+_MAX_CONST_SHIFT = 100_000              # e.g. 1 << 10**9
+
+
+def _const_int(node: ast.AST, depth: int = 0) -> int | None:
+    """Best-effort bounded constant folding of small integer expressions (no execution of user code)."""
+    if depth > 8:
+        return None
+    if isinstance(node, ast.Constant) and isinstance(node.value, int) and not isinstance(node.value, bool):
+        return int(node.value)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+        v = _const_int(node.operand, depth + 1)
+        if v is None:
+            return None
+        return -v if isinstance(node.op, ast.USub) else v
+    if isinstance(node, ast.BinOp):
+        a = _const_int(node.left, depth + 1)
+        b = _const_int(node.right, depth + 1)
+        if a is None or b is None:
+            return None
+        try:
+            if isinstance(node.op, ast.Add):
+                return a + b
+            if isinstance(node.op, ast.Sub):
+                return a - b
+            if isinstance(node.op, ast.Mult):
+                if a.bit_length() + b.bit_length() > 4096:
+                    return None
+                return a * b
+            if isinstance(node.op, ast.Pow):
+                if b < 0:
+                    return None
+                if abs(a) <= 1:
+                    return a ** b  # |a| <= 1: O(log b), result in {-1, 0, 1}
+                if b * abs(a).bit_length() > 4096:
+                    return None
+                return a ** b
+        except Exception:
+            return None
+    return None
+
+
+def _is_sequence_literal(node: ast.AST) -> bool:
+    return (
+        (isinstance(node, ast.Constant) and isinstance(node.value, (str, bytes)))
+        or isinstance(node, (ast.List, ast.Tuple, ast.ListComp, ast.JoinedStr))
+    )
+
+
+def _pow_result_too_large(node: ast.BinOp) -> str | None:
+    base = _const_int(node.left)
+    exp = _const_int(node.right)
+    if exp is None:
+        # Exponent can itself be an unfoldably huge constant expression (e.g. 2 ** 10 ** 9).
+        if isinstance(node.right, ast.BinOp) and isinstance(node.right.op, ast.Pow):
+            inner_exp = _const_int(node.right.right)
+            if inner_exp is not None and inner_exp > 64:
+                return "Nested exponent too large"
+        return None
+    if abs(exp) > 10000 and (base is None or abs(base) > 1):
+        return f"Exponent too large: {exp}"
+    if base is not None and abs(base) > 1 and exp > 0 and exp * abs(base).bit_length() > _MAX_CONST_POW_BITS:
+        return f"Constant power too large: ~{exp * abs(base).bit_length()} bits"
+    return None
+
+
+def _apply_memory_limit_posix(limit_bytes: int) -> None:  # pragma: no cover - POSIX only
+    import resource
+
+    for res_name in ("RLIMIT_AS", "RLIMIT_DATA"):
+        res_id = getattr(resource, res_name, None)
+        if res_id is None:
+            continue
+        try:
+            resource.setrlimit(res_id, (limit_bytes, limit_bytes))
+        except (ValueError, OSError):
+            pass
+
+
+class _WindowsJobMemoryLimiter:
+    """Kernel Job Object enforcing a per-process committed-memory cap + kill-on-close + 1 process."""
+
+    JOB_OBJECT_LIMIT_ACTIVE_PROCESS = 0x00000008
+    JOB_OBJECT_LIMIT_PROCESS_MEMORY = 0x00000100
+    JOB_OBJECT_LIMIT_JOB_MEMORY = 0x00000200
+    JOB_OBJECT_LIMIT_DIE_ON_UNHANDLED_EXCEPTION = 0x00000400
+    JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE = 0x00002000
+    JobObjectExtendedLimitInformation = 9
+
+    def __init__(self, limit_bytes: int):
+        import ctypes
+        from ctypes import wintypes
+
+        class IO_COUNTERS(ctypes.Structure):
+            _fields_ = [
+                ("ReadOperationCount", ctypes.c_ulonglong),
+                ("WriteOperationCount", ctypes.c_ulonglong),
+                ("OtherOperationCount", ctypes.c_ulonglong),
+                ("ReadTransferCount", ctypes.c_ulonglong),
+                ("WriteTransferCount", ctypes.c_ulonglong),
+                ("OtherTransferCount", ctypes.c_ulonglong),
+            ]
+
+        class JOBOBJECT_BASIC_LIMIT_INFORMATION(ctypes.Structure):
+            _fields_ = [
+                ("PerProcessUserTimeLimit", ctypes.c_int64),
+                ("PerJobUserTimeLimit", ctypes.c_int64),
+                ("LimitFlags", wintypes.DWORD),
+                ("MinimumWorkingSetSize", ctypes.c_size_t),
+                ("MaximumWorkingSetSize", ctypes.c_size_t),
+                ("ActiveProcessLimit", wintypes.DWORD),
+                ("Affinity", ctypes.c_size_t),
+                ("PriorityClass", wintypes.DWORD),
+                ("SchedulingClass", wintypes.DWORD),
+            ]
+
+        class JOBOBJECT_EXTENDED_LIMIT_INFORMATION(ctypes.Structure):
+            _fields_ = [
+                ("BasicLimitInformation", JOBOBJECT_BASIC_LIMIT_INFORMATION),
+                ("IoInfo", IO_COUNTERS),
+                ("ProcessMemoryLimit", ctypes.c_size_t),
+                ("JobMemoryLimit", ctypes.c_size_t),
+                ("PeakProcessMemoryUsed", ctypes.c_size_t),
+                ("PeakJobMemoryUsed", ctypes.c_size_t),
+            ]
+
+        self._ctypes = ctypes
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        k32.CreateJobObjectW.argtypes = [wintypes.LPVOID, wintypes.LPCWSTR]
+        k32.CreateJobObjectW.restype = wintypes.HANDLE
+        k32.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, wintypes.LPVOID, wintypes.DWORD]
+        k32.SetInformationJobObject.restype = wintypes.BOOL
+        k32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+        k32.AssignProcessToJobObject.restype = wintypes.BOOL
+        k32.CloseHandle.argtypes = [wintypes.HANDLE]
+        k32.CloseHandle.restype = wintypes.BOOL
+        self._k32 = k32
+
+        h_job = k32.CreateJobObjectW(None, None)
+        if not h_job:
+            raise OSError(ctypes.get_last_error(), "CreateJobObjectW failed")
+        self._h_job = h_job
+        info = JOBOBJECT_EXTENDED_LIMIT_INFORMATION()
+        info.BasicLimitInformation.LimitFlags = (
+            self.JOB_OBJECT_LIMIT_PROCESS_MEMORY
+            | self.JOB_OBJECT_LIMIT_JOB_MEMORY
+            | self.JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+            | self.JOB_OBJECT_LIMIT_ACTIVE_PROCESS
+            | self.JOB_OBJECT_LIMIT_DIE_ON_UNHANDLED_EXCEPTION
+        )
+        # Allow 2 active processes so a Windows venv redirector stub (`venvlauncher.exe`) can
+        # launch its single base python.exe if a caller explicitly passes a venv interpreter,
+        # while JOB_MEMORY caps total committed memory across the entire job and still blocks
+        # fork-bombs.
+        info.BasicLimitInformation.ActiveProcessLimit = 2
+        info.ProcessMemoryLimit = int(limit_bytes)
+        info.JobMemoryLimit = int(limit_bytes)
+        ok = k32.SetInformationJobObject(
+            h_job, self.JobObjectExtendedLimitInformation, ctypes.byref(info), ctypes.sizeof(info)
+        )
+        if not ok:
+            err = ctypes.get_last_error()
+            self.close()
+            raise OSError(err, "SetInformationJobObject failed")
+
+    def assign(self, proc: subprocess.Popen) -> None:
+        handle = int(getattr(proc, "_handle"))
+        if not self._k32.AssignProcessToJobObject(self._h_job, handle):
+            raise OSError(self._ctypes.get_last_error(), "AssignProcessToJobObject failed")
+
+    def close(self) -> None:
+        h = getattr(self, "_h_job", None)
+        if h:
+            self._k32.CloseHandle(h)
+            self._h_job = None
+
+
+def _resolve_memory_limit_mb(memory_limit_mb: int | None) -> int | None:
+    if memory_limit_mb is not None:
+        return int(memory_limit_mb) if int(memory_limit_mb) > 0 else None
+    env_v = os.environ.get("CORTEX_SANDBOX_MEMORY_MB", "").strip()
+    if env_v:
+        try:
+            v = int(env_v)
+            return v if v > 0 else None
+        except ValueError:
+            pass
+    return DEFAULT_SANDBOX_MEMORY_MB
+
+
+def run_memory_capped_child(
+    argv: list[str],
+    stdin_text: str,
+    *,
+    timeout: float,
+    memory_limit_mb: int | None,
+    cwd: str | None = None,
+    env: dict[str, str] | None = None,
+) -> subprocess.CompletedProcess:
+    """
+    Run an untrusted child process with a hard wall-clock timeout AND a hard memory cap.
+
+    - Windows: kernel Job Object (`JOB_OBJECT_LIMIT_PROCESS_MEMORY` + `KILL_ON_JOB_CLOSE`
+      + single active process). The child is assigned to the job BEFORE untrusted code is
+      delivered on stdin, so no untrusted instruction ever runs outside the cap.
+    - POSIX: `resource.setrlimit(RLIMIT_AS/RLIMIT_DATA)` applied in `preexec_fn`.
+
+    Fails closed: if the memory cap cannot be installed, the child is killed and an
+    `OSError` is raised. Raises `subprocess.TimeoutExpired` on timeout (child killed).
+    """
+    limit_bytes = int(memory_limit_mb) * 1024 * 1024 if memory_limit_mb else None
+    popen_kwargs: dict[str, Any] = dict(
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        cwd=cwd,
+        env=env,
+    )
+    job: _WindowsJobMemoryLimiter | None = None
+    if limit_bytes and os.name == "nt":
+        job = _WindowsJobMemoryLimiter(limit_bytes)
+    elif limit_bytes:
+        popen_kwargs["preexec_fn"] = lambda: _apply_memory_limit_posix(limit_bytes)
+    try:
+        proc = subprocess.Popen(argv, **popen_kwargs)
+        try:
+            if job is not None:
+                try:
+                    job.assign(proc)
+                except OSError:
+                    proc.kill()
+                    proc.communicate()
+                    raise
+            try:
+                out, err = proc.communicate(input=stdin_text, timeout=timeout)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.communicate()
+                raise
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+        return subprocess.CompletedProcess(argv, proc.returncode, out, err)
+    finally:
+        if job is not None:
+            job.close()
+
+
 def _minimal_sandbox_env() -> dict[str, str]:
     """Minimal isolated child environment with zero user profile, username, PATH, or secrets."""
     env: dict[str, str] = {"PYTHONIOENCODING": "utf-8"}
@@ -488,9 +747,35 @@ class SandboxedPythonExecCoprocessor:
          and `ctypes` access even if AST checks were bypassed.
     """
 
-    def __init__(self, timeout_sec: float = 1.5, python_exe: str | None = None):
+    def __init__(
+        self,
+        timeout_sec: float = 1.5,
+        python_exe: str | None = None,
+        memory_limit_mb: int | None = None,
+    ):
         self.timeout_sec = float(timeout_sec)
-        self.python_exe = python_exe or sys.executable
+        if python_exe:
+            self.python_exe = python_exe
+        else:
+            # Prefer the base interpreter for `-I` isolated pure-stdlib execution so Windows venv
+            # redirector stubs do not add an extra launcher process hop.
+            base_exe = getattr(sys, "_base_executable", None)
+            self.python_exe = base_exe if (base_exe and os.path.isfile(base_exe)) else sys.executable
+        # None -> CORTEX_SANDBOX_MEMORY_MB env or DEFAULT_SANDBOX_MEMORY_MB (512); 0 -> disabled.
+        self.memory_limit_mb = _resolve_memory_limit_mb(memory_limit_mb)
+
+    def _run_child(self, payload: str, timeout: float) -> subprocess.CompletedProcess:
+        proc = run_memory_capped_child(
+            [self.python_exe, "-I", "-c", _HARDENED_RUNNER],
+            payload,
+            timeout=timeout,
+            memory_limit_mb=self.memory_limit_mb,
+            cwd=tempfile.gettempdir(),
+            env=_minimal_sandbox_env(),
+        )
+        if proc.returncode != 0 and "MemoryError" in (proc.stderr or ""):
+            proc.stderr = (proc.stderr or "") + f"\nMemoryLimitExceeded: Organ 16 memory cap ({self.memory_limit_mb} MB)"
+        return proc
 
     @staticmethod
     def _audit_tree(tree: ast.AST) -> tuple[bool, str]:
@@ -527,6 +812,24 @@ class SandboxedPythonExecCoprocessor:
             elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
                 if isinstance(node.right, ast.Constant) and isinstance(node.right.value, (int, float)) and abs(node.right.value) > 10000:
                     return False, f"Exponent too large: {node.right.value}"
+                too_big = _pow_result_too_large(node)
+                if too_big:
+                    return False, too_big
+            elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mult):
+                for seq_side, n_side in ((node.left, node.right), (node.right, node.left)):
+                    if _is_sequence_literal(seq_side):
+                        n_val = _const_int(n_side)
+                        if n_val is not None and n_val > _MAX_CONST_REPEAT:
+                            return False, f"Sequence repetition too large: {n_val}"
+            elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.LShift):
+                sh = _const_int(node.right)
+                if sh is not None and sh > _MAX_CONST_SHIFT:
+                    return False, f"Shift too large: {sh}"
+            elif isinstance(node, ast.AugAssign) and isinstance(node.op, (ast.Pow, ast.Mult, ast.LShift)):
+                n_val = _const_int(node.value)
+                limit = {ast.Pow: 10000, ast.Mult: _MAX_CONST_REPEAT, ast.LShift: _MAX_CONST_SHIFT}[type(node.op)]
+                if n_val is not None and n_val > limit:
+                    return False, f"Augmented operand too large: {n_val}"
         return True, "OK"
 
     @staticmethod
@@ -553,16 +856,7 @@ class SandboxedPythonExecCoprocessor:
             return {"ok": False, "result_repr": None, "error": f"AST_BLOCKED: {reason}"}
         payload = json.dumps({"mode": "forward", "code": code, "arg_src": arg_src})
         try:
-            proc = subprocess.run(
-                [self.python_exe, "-I", "-c", _HARDENED_RUNNER],
-                input=payload,
-                capture_output=True,
-                text=True,
-                timeout=self.timeout_sec,
-                cwd=tempfile.gettempdir(),
-                env=_minimal_sandbox_env(),
-                check=False,
-            )
+            proc = self._run_child(payload, self.timeout_sec)
             lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
             if not lines:
                 return {"ok": False, "result_repr": None, "error": proc.stderr.strip()[:200] or "No output"}
@@ -589,16 +883,7 @@ class SandboxedPythonExecCoprocessor:
             }
         payload = json.dumps({"mode": "forward", "code": code, "arg_src": candidate_arg_src, "expected_src": expected_output_src})
         try:
-            proc = subprocess.run(
-                [self.python_exe, "-I", "-c", _HARDENED_RUNNER],
-                input=payload,
-                capture_output=True,
-                text=True,
-                timeout=self.timeout_sec,
-                cwd=tempfile.gettempdir(),
-                env=_minimal_sandbox_env(),
-                check=False,
-            )
+            proc = self._run_child(payload, self.timeout_sec)
             lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
             if not lines:
                 err = proc.stderr.strip()[:200] or "No output"
@@ -653,16 +938,7 @@ class SandboxedPythonExecCoprocessor:
             return {"ok": False, "stdout": "", "error": f"AST_BLOCKED: {reason}"}
         payload = json.dumps({"mode": "script", "code": script_code})
         try:
-            proc = subprocess.run(
-                [self.python_exe, "-I", "-c", _HARDENED_RUNNER],
-                input=payload,
-                capture_output=True,
-                text=True,
-                timeout=self.timeout_sec,
-                cwd=tempfile.gettempdir(),
-                env=_minimal_sandbox_env(),
-                check=False,
-            )
+            proc = self._run_child(payload, self.timeout_sec)
             if proc.returncode == 0:
                 return {"ok": True, "stdout": proc.stdout.strip(), "error": None}
             err = (proc.stderr or proc.stdout or "Non-zero exit").strip()[-280:]
@@ -690,16 +966,7 @@ class SandboxedPythonExecCoprocessor:
             }
         payload = json.dumps({"mode": "script", "code": harness})
         try:
-            proc = subprocess.run(
-                [self.python_exe, "-I", "-c", _HARDENED_RUNNER],
-                input=payload,
-                capture_output=True,
-                text=True,
-                timeout=max(2.0, self.timeout_sec),
-                cwd=tempfile.gettempdir(),
-                env=_minimal_sandbox_env(),
-                check=False,
-            )
+            proc = self._run_child(payload, max(2.0, self.timeout_sec))
             if proc.returncode == 0 and "__ORGAN16_TESTS_PASSED__" in proc.stdout:
                 return {"ok": True, "passed": True, "error": None, "feedback": "ALL_TESTS_PASSED"}
             tb_lines = [ln for ln in (proc.stderr or "").splitlines() if ln.strip()]

@@ -84,7 +84,19 @@ class SignedOrganCartridge:
             size_bytes=len(payload_bytes),
         )
 
-    def verify_integrity(self, trusted_keys: dict[str, str] | None = None) -> tuple[bool, str]:
+    def verify_integrity(
+        self,
+        trusted_keys: dict[str, str] | None = None,
+        *,
+        allow_unauthenticated: bool = False,
+    ) -> tuple[bool, str]:
+        """
+        Verify payload SHA-256 AND the peer's HMAC-SHA256 attestation.
+
+        Fails closed: when `trusted_keys` is None/empty the cartridge is REJECTED as
+        unauthenticated, unless the caller explicitly opts into the insecure dev/test mode
+        with `allow_unauthenticated=True` (payload SHA-256 is still enforced).
+        """
         try:
             raw = base64.b64decode(self.payload_b64.encode("ascii"))
         except Exception:
@@ -92,21 +104,24 @@ class SignedOrganCartridge:
         actual_sha = hashlib.sha256(raw).hexdigest()
         if actual_sha != self.payload_sha256:
             return False, f"SHA256_MISMATCH ({actual_sha[:12]} != {self.payload_sha256[:12]})"
-        if trusted_keys is not None:
-            key = trusted_keys.get(self.source_node_id)
-            if key is None:
-                return False, f"UNTRUSTED_PEER ({self.source_node_id})"
-            meta_to_sign = {
-                "cartridge_id": self.cartridge_id,
-                "organ_name": self.organ_name,
-                "slot_name": self.slot_name,
-                "source_node_id": self.source_node_id,
-                "source_species": self.source_species,
-                "payload_sha256": self.payload_sha256,
-            }
-            exp = hmac.new(key.encode("utf-8"), _canonical_json(meta_to_sign), hashlib.sha256).hexdigest()
-            if not hmac.compare_digest(exp, self.signature_hex):
-                return False, "INVALID_HMAC_SIGNATURE"
+        if not trusted_keys:
+            if allow_unauthenticated:
+                return True, "INTEGRITY_OK_UNAUTHENTICATED_DEV_MODE"
+            return False, "UNAUTHENTICATED_NO_TRUSTED_KEYS"
+        key = trusted_keys.get(self.source_node_id)
+        if not key:
+            return False, f"UNTRUSTED_PEER ({self.source_node_id})"
+        meta_to_sign = {
+            "cartridge_id": self.cartridge_id,
+            "organ_name": self.organ_name,
+            "slot_name": self.slot_name,
+            "source_node_id": self.source_node_id,
+            "source_species": self.source_species,
+            "payload_sha256": self.payload_sha256,
+        }
+        exp = hmac.new(key.encode("utf-8"), _canonical_json(meta_to_sign), hashlib.sha256).hexdigest()
+        if not isinstance(self.signature_hex, str) or not hmac.compare_digest(exp, self.signature_hex):
+            return False, "INVALID_HMAC_SIGNATURE"
         return True, "INTEGRITY_OK"
 
     def decode_payload(self) -> bytes:
@@ -190,15 +205,19 @@ class OBPPeerNode:
         local_evaluator: Callable[[SignedOrganCartridge], tuple[float, float]],
         *,
         trusted_keys: dict[str, str] | None = None,
+        allow_unauthenticated: bool = False,
     ) -> dict[str, Any]:
         """
         Evaluate a remote peer cartridge locally BEFORE accepting:
-          1. Cryptographic SHA-256 + optional HMAC signature verification
+          1. Cryptographic SHA-256 + mandatory HMAC signature verification against `trusted_keys`
+             (fails closed when no keys are supplied unless `allow_unauthenticated=True`)
           2. Local OOD + Chat-KL evaluation via `local_evaluator(cartridge) -> (cand_ood_acc, cand_kl_bits)`
           3. Law 22 anti-drift KL check (`cand_kl_bits <= max_chat_kl_bits`)
           4. Law 21 deficit-gated strict-gain check (`cand_ood_acc - local_acc >= min_gain_pp`)
         """
-        ok_int, int_msg = cartridge.verify_integrity(trusted_keys=trusted_keys)
+        ok_int, int_msg = cartridge.verify_integrity(
+            trusted_keys=trusted_keys, allow_unauthenticated=allow_unauthenticated
+        )
         pre_acc = float(self.local_scores.get(cartridge.slot_name, 0.0))
         if not ok_int:
             return self._append_ledger({

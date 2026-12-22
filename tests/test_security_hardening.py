@@ -87,10 +87,104 @@ class TestCortexSecurityHardening(unittest.TestCase):
         self.assertFalse(r_bad_gi["ok"])
 
     def test_local_servers_reject_origin_null_and_cross_origin(self) -> None:
+        from server.local_security import is_trusted_local_request
+
         srv_txt = (REPO_ROOT / "server" / "cortex_server.py").read_text(encoding="utf-8")
         hook_txt = (REPO_ROOT / "server" / "realtime_hook_server.py").read_text(encoding="utf-8")
-        self.assertIn('if origin == "null":', srv_txt)
+        self.assertIn("_is_trusted_local_request", srv_txt)
         self.assertIn("_is_trusted_local_request", hook_txt)
+        self.assertFalse(is_trusted_local_request({"Host": "127.0.0.1:8765", "Origin": "null"}, 8765))
+        self.assertFalse(is_trusted_local_request({"Host": "127.0.0.1:8765", "Origin": "http://evil.test"}, 8765))
+        self.assertFalse(is_trusted_local_request({"Host": "127.0.0.1:8765", "Origin": "http://localhost:3000"}, 8765))
+        self.assertTrue(is_trusted_local_request({"Host": "127.0.0.1:8765", "Origin": "http://127.0.0.1:8765"}, 8765))
+
+    def test_sandbox_blocks_static_and_dynamic_memory_bombs(self) -> None:
+        # Static AST guard catches constant explosion immediately.
+        for payload in (
+            "x = 'a' * 10**9\nprint(len(x))",
+            "x = [0] * (10**9)\nprint(len(x))",
+            "x = 1 << 1000000\nprint(x)",
+        ):
+            with self.subTest(static_bomb=payload[:28]):
+                res = self.sb.execute_script(payload)
+                self.assertFalse(res["ok"])
+                self.assertIn("AST_BLOCKED", res["error"] or "")
+
+        # Runtime OS memory cap (Windows Job Object / POSIX RLIMIT_AS) catches non-constant
+        # allocations that evade static AST checks.
+        capped = SandboxedPythonExecCoprocessor(timeout_sec=4.0, memory_limit_mb=96)
+        dyn_bomb = (
+            "chunks = []\n"
+            "n = int('2' + '0' * 7)\n"
+            "for _ in range(40):\n"
+            "    chunks.append(bytearray(n))\n"
+            "print(len(chunks))\n"
+        )
+        res = capped.execute_script(dyn_bomb)
+        self.assertFalse(res["ok"], f"Dynamic memory bomb unexpectedly succeeded: {res}")
+
+        # Normal CRUXEval-style pure-Python workloads still pass under the cap.
+        ok = capped.execute_forward("def f(xs):\n    return sum(x * x for x in xs)\n", "[1, 2, 3, 4]")
+        self.assertTrue(ok["ok"], ok)
+        self.assertEqual(ok["result_repr"], "30")
+
+    def test_obp_fails_closed_without_trusted_keys(self) -> None:
+        from cortex_lab.organ_bus_protocol import OBPPeerNode, SignedOrganCartridge
+
+        cart = SignedOrganCartridge.package(
+            cartridge_id="cart_test_01",
+            organ_name="OrganTest",
+            slot_name="slot_test",
+            source_node_id="peer_a",
+            source_species="qwen25_15b",
+            target_compatible_species=["qwen25_7b"],
+            reported_ood_acc=0.95,
+            payload_bytes=b"payload-bytes",
+            signing_key="shared-secret",
+        )
+        ok_none, msg_none = cart.verify_integrity(trusted_keys=None)
+        self.assertFalse(ok_none)
+        self.assertIn("UNAUTHENTICATED", msg_none)
+        ok_empty, _ = cart.verify_integrity(trusted_keys={})
+        self.assertFalse(ok_empty)
+        ok_dev, _ = cart.verify_integrity(trusted_keys=None, allow_unauthenticated=True)
+        self.assertTrue(ok_dev)
+        ok_good, _ = cart.verify_integrity(trusted_keys={"peer_a": "shared-secret"})
+        self.assertTrue(ok_good)
+
+        node = OBPPeerNode("peer_b", "qwen25_7b", "peer_b_secret", local_scores={"slot_test": 0.50})
+        rec_fail = node.evaluate_and_import(cart, lambda _c: (0.95, 0.0), trusted_keys=None)
+        self.assertFalse(rec_fail["accepted"])
+        self.assertIn("UNAUTHENTICATED", rec_fail["reason"])
+        rec_ok = node.evaluate_and_import(cart, lambda _c: (0.95, 0.0), trusted_keys={"peer_a": "shared-secret"})
+        self.assertTrue(rec_ok["accepted"])
+
+    def test_safe_torch_load_blocks_pickle_rce(self) -> None:
+        try:
+            import torch  # noqa: F401
+        except ImportError:
+            self.skipTest("torch not installed in this Python interpreter")
+        import pickle
+        import tempfile
+        import numpy as np
+        from cortex_lab.fp32_sidebranch import safe_torch_load
+
+        class _Evil:
+            def __reduce__(self):
+                return (eval, ("1+1",))
+
+        with tempfile.TemporaryDirectory() as td:
+            evil_p = Path(td) / "evil.pt"
+            evil_p.write_bytes(pickle.dumps(_Evil()))
+            with self.assertRaises(pickle.UnpicklingError):
+                safe_torch_load(evil_p, map_location="cpu")
+
+            good_p = Path(td) / "good.pt"
+            torch.save({"w": torch.zeros(2, 2), "rank": 4, "scalar": np.float64(1.25)}, str(good_p))
+            loaded = safe_torch_load(good_p, map_location="cpu")
+            self.assertEqual(loaded["rank"], 4)
+            self.assertEqual(tuple(loaded["w"].shape), (2, 2))
+            self.assertAlmostEqual(float(loaded["scalar"]), 1.25)
 
     def test_evidence_ledger_sha256_chain_intact_after_redaction(self) -> None:
         led = json.loads((REPO_ROOT / "evidence" / "evidence_ledger.json").read_text(encoding="utf-8"))

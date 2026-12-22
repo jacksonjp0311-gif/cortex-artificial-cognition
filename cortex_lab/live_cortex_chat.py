@@ -23,6 +23,7 @@ import torch
 
 from cortex_lab.cognitive_bus import HEADING_NAMES, BasalGangliaArbiter, CortexSevenOrganBrain
 from cortex_lab.cortex_graft_o2 import collate_graft_batch, load_graft_checkpoint
+from cortex_lab.fp32_sidebranch import safe_torch_load
 from cortex_lab.qwen4_organ_bridge import Qwen4GGUFBridge
 
 PERCEPTION_TRIAGE_SYS = (
@@ -165,14 +166,14 @@ class LiveCortexBrain:
         self.brain = CortexSevenOrganBrain(bridge, ckpt_paths, device)
         if "arbiter" in ckpt_paths and ckpt_paths["arbiter"].exists():
             arb = BasalGangliaArbiter(d_llm=2048, n_organs=6).to(device)
-            sd = torch.load(ckpt_paths["arbiter"], map_location=device, weights_only=True)
+            sd = safe_torch_load(ckpt_paths["arbiter"], map_location=device)
             arb.load_state_dict(sd["state_dict"] if "state_dict" in sd else sd)
             arb.eval()
             self.brain.arbiter = arb
 
         self.discovered_se2 = None
         if use_discovered_se2 and "discovered_se2" in ckpt_paths and ckpt_paths["discovered_se2"].exists():
-            ck = torch.load(ckpt_paths["discovered_se2"], map_location=device, weights_only=False)
+            ck = safe_torch_load(ckpt_paths["discovered_se2"], map_location=device)
             sd = ck["state_dict"]
             if "se2_basis" in sd and "disc_rd_w" in sd:
                 from cortex_lab.cortex_organ_se2 import MachineDiscoveredSE2Organ

@@ -198,6 +198,11 @@ def chat_via_portable_backend(
     parse_openai_logprobs_fn=None,
 ) -> dict[str, Any]:
     """Unified adapter for Ollama, LM Studio, vLLM, and CORTEX PyTorch Hook Server."""
+    if base_url:
+        # Defense in depth (also enforced in cortex_server.handle_harness_chat): SSRF guard.
+        from server.local_security import validate_outbound_base_url
+
+        base_url = validate_outbound_base_url(base_url)
     t0 = time.perf_counter()
 
     if provider == "ollama":

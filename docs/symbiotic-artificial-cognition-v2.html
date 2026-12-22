@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SymbioteAI v2.0: Universal Verifiable Coprocessor Buses, Compositional Working Memory, Real OpenAI HumanEval, and the Sub-16 GB Edge Frontier | CORTEX Paper XI (v68.0)</title>
-  <meta name="description" content="CORTEX Paper XI (SymbioteAI v2.0; Release v68.0.0): Scaling multi-species Symbiotic Artificial Cognition across four bare-metal experimental phases with zero benchmark leakage, zero base weight edits, and exact 0.000000 bits chat KL. (1) Phase 1 uncovers Law 21 (Deficit-Gated Symbiotic Directionality) and Law 22 (Ceiling-Saturation Drift) while proving cross-tokenizer reverse pointer distillation lifts Qwen4-55.5B SOLO by +10.00 pp across ALL 150 official BBH tracking_3/5/7 (+18.0 pp on 7-object) with zero human labels; (2) Phase 2 mounts Organ 16 Python VM and Organ 17 Exact SAT/CSP onto a 15-slot unimodal Law 18 bus, lifting ALL 27/27 official Google BBH (N=1,350) to 79.70% at 0 CoT (+22.44 pp vs Direct, +16.00 pp vs Think-256, 0.80% Quiet FP), while 1.5B Compositional Working Memory reaches 97.50% vs 55.5B Monolith 39.17% (+58.33 pp); (3) Phase 3 hits 93.90% (154/164) on ALL 164 Official OpenAI HumanEval (+3.7 pp over 55.5B Solo+Organ 16) while slashing 55.5B calls by 65.3% (1.5B alone solves 73.2% with 0 giant calls); (4) Phase 4 unplugs 55.5B completely and proves a sub-16 GB Edge Triad (7B+1.5B+130M) beats unmodified 55.5B Base Direct (+9.55 pp), 55.5B Think-256 (+3.11 pp), and 55.5B 1-Shot CRUXEval-I (47.0% vs 46.0%)." />
+  <title>SymbioteAI v2.0: 15-Slot Coprocessor Bus, Working Memory, Oracle-Assisted HumanEval &amp; Edge Triad | CORTEX Paper XI (v68.0, errata v69.0.1)</title>
+  <meta name="description" content="CORTEX Paper XI (SymbioteAI v2.0; errata v69.0.1): Important corrections — (1) BBH-27 79.70% (tool-augmented, n=50/task) MISSED its preregistered >=83% target (proof_6a_pass=false, mislabelled PASS); (2) HumanEval-164 93.90% selected among K=8 candidates and fed back failures using the official hidden tests (oracle-assisted, NOT pass@1 and not leaderboard-comparable); (3) symbiote_v2_preregistered.json was committed in the same commit as results; (4) Qwen4-35B-A3B has ~3B active / 55.5B stored params; (5) chat KL=0 reflects passthrough by construction and offline checks verify receipt integrity only. See CLAIMS_AUDIT.md." />
   <meta property="og:title" content="SymbioteAI v2.0: Universal Bus, Working Memory, HumanEval-164 &amp; Edge Triad | James Jackson (CORTEX Paper XI)" />
   <meta property="og:image" content="assets/v68_symbiote_ai_v2_architecture.svg" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
@@ -57,6 +57,18 @@
     </aside>
 
     <article class="paper-doc">
+      <aside class="callout-honest errata-banner" role="note" aria-label="Errata and methodology disclosure" style="border-left-color:#dc2626;background:#fef2f2;margin:0 0 24px;">
+        <p style="margin:0 0 8px;font-weight:700;color:#991b1b;">&#9888; Errata &amp; Methodology Disclosure (v69.0.1 &middot; 2026-12-21)</p>
+        <p style="margin:0 0 8px;font-size:14px;">An independent audit identified two major methodological defects in this paper's headline claims, plus baseline and framing caveats. The logged numbers match the receipts; the corrections below supersede the original text:</p>
+        <ul style="margin:0 0 8px;padding-left:20px;font-size:14px;">
+          <li><strong>Phase 2 BBH-27 (79.70%) MISSED its own preregistered &ge;83% target (<code>D-PREREG-6A</code>):</strong> <code>data/symbiote_v2_phase2_universal_bus.json</code> records <code>"proof_6a_pass": false</code> while the top-level verdict was mislabelled <code>PASS</code>. The score is tool-augmented (routed symbolic solvers) compared against 0-shot direct and small-n (n=10/task) Think-256 baselines, not 3-shot CoT.</li>
+          <li><strong>Phase 3 HumanEval-164 (93.90%) is hidden-test oracle-assisted (<code>D-HUMANEVAL-ORACLE</code>):</strong> <code>scripts/run_symbiote_v2_phase3_real_code.py</code> selected among K=8 samples and fed back failing asserts/tracebacks using the <strong>official hidden tests</strong> (<code>row["test"]</code>). It is <strong>not pass@1</strong> and not comparable to HumanEval leaderboards. The script has been updated in <code>v69.0.1</code> to default to visible docstring-example selection only (<code>--selection visible</code>).</li>
+          <li><strong>Not independently preregistered (<code>D-PREREG-TIMING</code>):</strong> <code>data/symbiote_v2_preregistered.json</code> was first committed in the same commit as the results (<code>c94b0e8</code>).</li>
+          <li><strong>&ldquo;55.5B Qwen4&rdquo;</strong> is Qwen4-35B-A3B (~3B active; 55.5B stored params incl. n-gram embeddings; <code>D-PARAMS-55B</code>). <strong>&ldquo;0.000000 b chat KL&rdquo;</strong> reflects QUIET passthrough by construction (and in Phase 3 was assigned <code>0.0</code>, now fixed to measure real logit KL; <code>D-KL-ASSIGNED</code>). Offline checks verify receipt integrity only (<code>D-RECEIPTS-INTEGRITY</code>).</li>
+        </ul>
+        <p style="margin:0;font-size:13.5px;"><a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>Read the full errata (CLAIMS_AUDIT.md) &rarr;</strong></a></p>
+      </aside>
+
       <div class="doc-eyebrow">
         <span>CORTEX Research Program &middot; Paper XI (SymbioteAI v2.0; Release v68.0.0)</span>
         <span>&middot;</span>

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cortex-lab"
 version = "69.0.0"
-description = "CORTEX v66.0.0: The Neural CPU + Algebraic Coprocessor Architecture (NCPU-1.0, 55.5B Full-27 BBH 70.44% Zero-CoT vs 63.70% Think-256, 0.71% Quiet FP, Organ 16 CRUXEval-O 100% & CRUXEval-I 46%->73%, Law 20 Semantic MRI, 0.000000b Chat KL)"
+description = "CORTEX: open glass-box toolkit for weight forensics (GGUF/Safetensors/PEFT X-Ray), activation steering & cartridges on frozen LLMs, and tool-augmented routing to exact solvers. Benchmark caveats: see CLAIMS_AUDIT.md"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -25,7 +25,7 @@ keywords = [
   "neural-pcie",
 ]
 classifiers = [
-  "Development Status :: 5 - Production/Stable",
+  "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
@@ -33,7 +33,9 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-dependencies = []
+dependencies = [
+  "numpy>=1.26.0",
+]
 
 [project.optional-dependencies]
 xray = [
@@ -46,6 +48,9 @@ forge = [
   "datasets>=2.20.0",
   "safetensors>=0.4.3",
   "numpy>=1.26.0",
+]
+test = [
+  "pytest>=8.0",
 ]
 
 [project.urls]

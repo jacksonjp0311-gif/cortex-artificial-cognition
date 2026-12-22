@@ -1057,23 +1057,11 @@ class HookHandler(BaseHTTPRequestHandler):
         pass
 
     def _is_trusted_local_request(self) -> bool:
-        """Reject cross-origin, Origin: null, and DNS-rebinding POST requests to localhost hook server."""
-        host = (self.headers.get("Host") or "").strip().lower()
-        if host:
-            h_only = host.split(":", 1)[0]
-            if h_only not in ("127.0.0.1", "localhost", "[::1]"):
-                return False
-        origin = (self.headers.get("Origin") or "").strip().lower()
-        if origin:
-            if origin == "null":
-                return False
-            if not (
-                origin.startswith("http://127.0.0.1:")
-                or origin.startswith("http://localhost:")
-                or origin in ("http://127.0.0.1", "http://localhost")
-            ):
-                return False
-        return True
+        """Reject cross-origin, Origin: null, and DNS-rebinding requests: Host/Origin pinned to this port."""
+        from server.local_security import is_trusted_local_request
+
+        addr = getattr(self.server, "server_address", ("127.0.0.1", 8766))
+        return is_trusted_local_request(self.headers, int(addr[1]), bound_host=str(addr[0]))
 
     def _send(self, obj: Any, status: int = 200) -> None:
         raw = json.dumps(obj).encode("utf-8")
@@ -1087,6 +1075,9 @@ class HookHandler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self) -> None:
+        if not self._is_trusted_local_request():
+            self._send({"error": "Forbidden: cross-origin or untrusted Host header blocked"}, 403)
+            return
         assert ENGINE is not None
         if self.path.startswith("/health"):
             self._send(

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SymbioteAI v1.0: Multi-Species Symbiotic Artificial Cognition Across Shared Frozen Algebraic and Execution Organs | CORTEX Paper X (v67.0)</title>
-  <meta name="description" content="CORTEX Paper X (SymbioteAI v1.0; Release v67.0.0): Interconnecting Qwen4-55.5B MoE, Qwen2.5-1.5B Native Deep-Tap, and Mamba-130M Zero-Attention SSM across shared frozen algebraic cores and Organ 16 Python VM with zero base weight edits, zero human labels, and 0.000000 bits chat KL. All four pre-registered proofs achieve STRONG_PASS: (1) Proof 4A lifts ALL 27/27 official Google BBH to 75.93% at 0 CoT (+18.67 pp vs 55.5B Direct, +12.23 pp vs Think-256, +5.49 pp vs 55.5B NCPU Solo) via Automated Law 19C OOD BIOS; (2) Proof 4B reaches 84.0% on official Meta AI CRUXEval-I (+11.0 pp vs 55.5B Solo) while cutting heavy 55.5B calls by 33.0%; (3) Proof 3 yields 0.8722 zero-label Transformer-vs-SSM error AUROC (94.42% agreed vs 48.19% disagreed); (4) Proofs 1 and 2 demonstrate anti-collapse bi-directional co-training lifting 1.5B (+23.3 pp) and Mamba (+25.0 pp) on unseen wild prose, then distilling consensus soft probabilities back into 55.5B SOLO to sweep 250/250 (100.0%) on official BBH web_of_lies and 86.7% (+41.7 pp) on unseen wild stories." />
+  <title>SymbioteAI v1.0: Multi-Species Tool-Augmented Routing Across Shared Frozen Solvers &amp; Sandboxed Python Execution | CORTEX Paper X (v67.0, errata v69.0.1)</title>
+  <meta name="description" content="CORTEX Paper X (SymbioteAI v1.0; errata v69.0.1): Tool-augmented multi-species routing coupling Qwen4-35B-A3B (~3B active; 55.5B stored params incl. n-gram embeddings), Qwen2.5-1.5B, and Mamba-130M over shared frozen symbolic solvers and Organ 16 Python subprocess. BBH-27 75.93% (tool-augmented, 13/27 solver-covered, n=50/task vs 0-shot direct and small-n Think-256 baselines); CRUXEval-I 84.0% uses parallel candidate execution feedback against gold outputs. Chat KL = 0 reflects QUIET passthrough by construction; offline checks verify receipt integrity only. See CLAIMS_AUDIT.md." />
   <meta property="og:title" content="SymbioteAI v1.0: Multi-Species Symbiotic Artificial Cognition | James Jackson (CORTEX Paper X)" />
   <meta property="og:image" content="assets/v67_symbiote_ai_v1_architecture.svg" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
@@ -57,6 +57,18 @@
     </aside>
 
     <article class="paper-doc">
+      <aside class="callout-honest errata-banner" role="note" aria-label="Errata and methodology disclosure" style="border-left-color:#dc2626;background:#fef2f2;margin:0 0 24px;">
+        <p style="margin:0 0 8px;font-weight:700;color:#991b1b;">&#9888; Errata &amp; Methodology Disclosure (v69.0.1 &middot; 2026-12-21)</p>
+        <p style="margin:0 0 8px;font-size:14px;">An independent audit reviewed this paper against its committed scripts and receipts. The logged numbers match the receipts; the corrections below supersede the original framing:</p>
+        <ul style="margin:0 0 8px;padding-left:20px;font-size:14px;">
+          <li><strong>BBH-27 75.93% is tool-augmented (13/27 solver-covered) (<code>D-NCPU-TOOL</code>, <code>D-BBH27-COVERAGE</code>):</strong> algorithmic subtasks are dispatched to hand-written exact solvers and compared against a 0-shot direct baseline and a small-n Think-256 baseline (n=10/task), not standard 3-shot CoT.</li>
+          <li><strong>CRUXEval-I 84.0% uses multi-attempt execution feedback against gold outputs (<code>D-CRUXI-PASS4</code>):</strong> 1.5B proposes K=8 candidates verified in Organ 16 against the gold target output, escalating misses to Qwen4 for up to 4 more feedback-guided retries. Not comparable to 1-shot CRUXEval-I.</li>
+          <li><strong>&ldquo;55.5B Qwen4&rdquo;</strong> is Qwen4-35B-A3B (~3B active; 55.5B stored params incl. n-gram embeddings; <code>D-PARAMS-55B</code>).</li>
+          <li><strong>&ldquo;0.000000 b chat KL&rdquo;</strong> reflects QUIET passthrough by construction (<code>D-KL-ASSIGNED</code>). &ldquo;101/101 Offline Checks&rdquo; verify receipt integrity only (<code>D-RECEIPTS-INTEGRITY</code>). Prediction files were not independently time-stamped prior to results (<code>D-PREREG-TIMING</code>). Local Qwen4 artifacts are required to reproduce (<code>D-REPRO-LOCAL</code>).</li>
+        </ul>
+        <p style="margin:0;font-size:13.5px;"><a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>Read the full errata (CLAIMS_AUDIT.md) &rarr;</strong></a></p>
+      </aside>
+
       <div class="doc-eyebrow">
         <span>CORTEX Research Program &middot; Paper X (SymbioteAI v1.0; Release v67.0.0)</span>
         <span>&middot;</span>

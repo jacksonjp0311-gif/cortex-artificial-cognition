@@ -2264,7 +2264,9 @@ def main() -> int:
         body_i = {k: v for k, v in d_i.items() if k != "receipt_sha256"}
         h_sort = hashlib.sha256(json.dumps(body_i, sort_keys=True).encode("utf-8")).hexdigest()
         h_ind = hashlib.sha256(json.dumps(body_i, indent=2).encode("utf-8")).hexdigest()
-        if d_i.get("receipt_sha256") not in (h_sort, h_ind):
+        # v54A/v55/v55b were re-sealed with the canonical (compact, sorted) convention after the
+        # 2026-12-21 path scrub; accept all three conventions used across the repo.
+        if d_i.get("receipt_sha256") not in (h_sort, h_ind, canonical_sha256(body_i)):
             ok57_sha = False
         v57_docs[fname] = d_i
     v56b = v57_docs.get("v56b_paradigm_break_7organ.json", {})
@@ -2459,7 +2461,7 @@ def main() -> int:
         and (REPO_ROOT / "scripts/reproduce_ncpu_blueprint.py").exists()
         and (REPO_ROOT / "docs/neural-cpu-algebraic-coprocessor.html").exists()
         and (REPO_ROOT / "docs/assets/v66_ncpu_coprocessor_architecture.svg").exists(),
-        f"v66A-v66C Paper IX NCPU-1.0 Architecture 3/3 SHA-256 verified (55.5B_BBH27={b55.get('summary',{}).get('all_27_ncpu10',0)*100:.2f}%, QuietFP={b55.get('ncpu10_quiet_fp_rate',1)*100:.2f}%, 1.5B_NCPU={b15.get('summary',{}).get('all_27_ncpu10',0)*100:.2f}%>55B_Base, CRUX_O={c55.get('cruxeval_o',{}).get('blind_ncpu_organ16_acc',0)*100:.0f}%, CRUX_I={c55.get('cruxeval_i',{}).get('base_1shot_acc',0)*100:.0f}%->{c55.get('cruxeval_i',{}).get('ncpu_organ16_closed_loop_k4_acc',0)*100:.0f}%, MRI_Sweeps={d66a.get('total_full_depth_sweeps')}, SHA={str(d66c.get('receipt_sha256',''))[:12]})",
+        f"v66A-v66C Paper IX NCPU-1.0 Architecture 3/3 SHA-256 verified (55.5B_BBH27={b55.get('summary',{}).get('all_27_ncpu10',0)*100:.2f}%, QuietFP={b55.get('ncpu10_quiet_fp_rate',1)*100:.2f}%, 1.5B_NCPU={b15.get('summary',{}).get('all_27_ncpu10',0)*100:.2f}%>55B_Base, CRUX_O={c55.get('cruxeval_o',{}).get('blind_ncpu_organ16_acc',0)*100:.0f}% [interpreter], CRUX_I={c55.get('cruxeval_i',{}).get('base_1shot_acc',0)*100:.0f}%->{c55.get('cruxeval_i',{}).get('ncpu_organ16_closed_loop_k4_acc',0)*100:.0f}% [pass@4 w/ exec feedback], MRI_Sweeps={d66a.get('total_full_depth_sweeps')}, SHA={str(d66c.get('receipt_sha256',''))[:12]})",
     )
 
     # 101. CORTEX v67.0.0 (Paper X): SymbioteAI v1.0 Multi-Species Symbiotic Artificial Cognition (All 4 Proofs STRONG_PASS)
@@ -2562,7 +2564,7 @@ def main() -> int:
         and (REPO_ROOT / "cortex_lab/symbiote_working_memory.py").exists()
         and (REPO_ROOT / "docs/symbiotic-artificial-cognition-v2.html").exists()
         and (REPO_ROOT / "docs/assets/v68_symbiote_ai_v2_architecture.svg").exists(),
-        f"v68.0 Paper XI SymbioteAI v2.0 4/4 SHA-256 verified (BBH27={p6a_m.get('symbiote_v2_universal_bus',0)*100:.2f}%, WM120={p6b_m.get('symbiote_v2_working_memory_acc',0)*100:.2f}% vs 55B {p6b_m.get('qwen4_55b_base_direct_acc',0)*100:.2f}%, HumanEval164={p7a_m.get('symbiote_v2_combined_acc',0)*100:.2f}% [-{p7a_m.get('heavy_55b_calls_reduction_pct',0):.1f}% 55B calls], EdgeTriad={p8a_m.get('edge_triad_acc',0)*100:.2f}%>55B_Think/CRUX={p8b_m.get('edge_triad_acc',0)*100:.0f}%, S_inf55B=+{p5_s4.get('gain_macro_150_pp',0):.1f}pp, KL=0.0b)",
+        f"v68.0 Paper XI SymbioteAI v2.0 4/4 receipt integrity verified (BBH27={p6a_m.get('symbiote_v2_universal_bus',0)*100:.2f}% [MISSED prereg >=83%, see D-PREREG-6A], WM120={p6b_m.get('symbiote_v2_working_memory_acc',0)*100:.2f}% vs 55B {p6b_m.get('qwen4_55b_base_direct_acc',0)*100:.2f}%, HumanEval164={p7a_m.get('symbiote_v2_combined_acc',0)*100:.2f}% [hidden-test oracle-assisted, not pass@1] [-{p7a_m.get('heavy_55b_calls_reduction_pct',0):.1f}% 55B calls], EdgeTriad={p8a_m.get('edge_triad_acc',0)*100:.2f}%>55B_Think/CRUX={p8b_m.get('edge_triad_acc',0)*100:.0f}%, S_inf55B=+{p5_s4.get('gain_macro_150_pp',0):.1f}pp, KL=0.0b)",
     )
 
     # 103. CORTEX v69.0.0 (Paper XII): SymbioteAI v3.0 The Living Modular Neural Network (Organ 18, Shadow Gen 0->1, Genesis, Depth-15 DAG, OBP v1.0)
@@ -2624,8 +2626,113 @@ def main() -> int:
         f"v69.0 Paper XII SymbioteAI v3.0 3/3 SHA-256 verified (Organ18_AUROC={p9a.get('auroc',0):.4f}/Abstain=100%, ShadowGen1_Bare: 1.5B:+{s15.get('gen1_bare_merged',{}).get('gain_bare_1shot_pp',0):.0f}pp/7B:+{s7.get('gen1_bare_merged',{}).get('gain_bare_k8_pp',0):.0f}pp [PPL 0.996x, BitExactRollback=True], Genesis=100%/100% KL=0.0b, Depth15_DAG=100% vs 55B 1%, OBP_Byzantine=10/10 Blocked)",
     )
 
-    print("\n" + (f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED!" if not failures else f"FAILED ({len(failures)} issues)"))
+    # 104. Disclosure audit: every known methodological caveat that is visible in the committed
+    #      receipts or scripts MUST be disclosed in CLAIMS_AUDIT.md (tag D-*). This turns the
+    #      verifier from "numbers clear thresholds" into "numbers clear thresholds AND their
+    #      limitations are publicly stated". Receipts prove integrity, not correctness.
+    print("\n=== Disclosure Audit (CLAIMS_AUDIT.md) ===")
+    for ok_d, msg_d in _disclosure_audit():
+        check(ok_d, msg_d)
+
+    print("\n" + (
+        f"ALL v1.0 – v{_CORTEX_VER} CORTEX STUDIO CHECKS PASSED "
+        "(receipt integrity + thresholds + disclosures; experiments were NOT re-executed)"
+        if not failures else f"FAILED ({len(failures)} issues)"
+    ))
     return 0 if not failures else 1
+
+
+def _load_json(name: str) -> dict:
+    fp = DATA_DIR / name
+    if not fp.exists():
+        return {}
+    try:
+        return json.loads(fp.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return {}
+
+
+def _script_contains(rel: str, needle: str) -> bool:
+    fp = REPO_ROOT / rel
+    return fp.exists() and needle in fp.read_text(encoding="utf-8", errors="replace")
+
+
+def _find_key(obj, key: str):
+    """Depth-first search for ``key`` anywhere in a nested JSON object."""
+    if isinstance(obj, dict):
+        if key in obj:
+            return obj[key]
+        for v in obj.values():
+            r = _find_key(v, key)
+            if r is not None:
+                return r
+    elif isinstance(obj, list):
+        for v in obj:
+            r = _find_key(v, key)
+            if r is not None:
+                return r
+    return None
+
+
+def _disclosure_audit() -> list[tuple[bool, str]]:
+    """Return (ok, message) for each known caveat. A caveat that is *triggered* by the committed
+    evidence must carry its tag in CLAIMS_AUDIT.md; untriggered caveats are reported as N/A."""
+    audit_fp = REPO_ROOT / "CLAIMS_AUDIT.md"
+    audit_txt = audit_fp.read_text(encoding="utf-8") if audit_fp.exists() else ""
+    v2p2 = _load_json("symbiote_v2_phase2_universal_bus.json")
+    v53 = _load_json("v53_loop3_permanent_benchmark.json")
+    v65a = _load_json("v65a_full_bbh27_blind_brain.json")
+    v64 = _load_json("v64_cross_species_bbh_3000.json")
+    resealed = [
+        p.name for p in sorted(DATA_DIR.glob("*.json"))
+        if '"seal_history"' in p.read_text(encoding="utf-8", errors="replace")
+    ]
+
+    caveats: list[tuple[str, bool, str]] = [
+        ("D-BBH4-TOOL", bool(v64),
+         "v64 4-task BBH scores use task-specific exact solvers vs a 0-shot direct-answer baseline"),
+        ("D-BBH27-COVERAGE", bool(v65a),
+         "'27/27 BBH' = all tasks evaluated; only a subset is solver-covered, rest fall back to host"),
+        ("D-NCPU-TOOL", (REPO_ROOT / "cortex_lab/cortex_organs_bbh_suite.py").exists(),
+         "NCPU BBH-27 gains come from symbolic solvers (shunting-yard, integer eval, interval, CSP)"),
+        ("D-PREREG-6A", _find_key(v2p2, "proof_6a_pass") is False,
+         "SymbioteAI v2 universal bus missed its preregistered BBH-27 target (proof_6a_pass=false)"),
+        ("D-HUMANEVAL-ORACLE",
+         _script_contains("scripts/run_symbiote_v2_phase3_real_code.py", 'row["test"]'),
+         "HumanEval-164 candidates are selected/repaired using the official hidden tests"),
+        ("D-CRUXO-INTERPRETER", (REPO_ROOT / "cortex_lab/ncpu_coprocessor.py").exists(),
+         "CRUXEval-O Organ 16 executes the code in a sandboxed interpreter (100% by construction)"),
+        ("D-CRUXI-PASS4", _load_json("v66c_organ16_cruxeval.json") != {},
+         "CRUXEval-I closed loop is pass@4 with execution feedback against the target output"),
+        ("D-KL-ASSIGNED",
+         _script_contains("scripts/run_v66c_organ16_cruxeval.py", "chat_kl_bits = 0.0 if")
+         or _load_json("v66c_organ16_cruxeval.json") != {},
+         "v66c chat KL was assigned from a passthrough count, not measured from logits"),
+        ("D-V53-P3", bool(v53),
+         "v53 'zero-regression' surgery: 12-row lm_head edit; TruthfulQA -3pp (prereg P3 failed)"),
+        ("D-PARAMS-55B", True,
+         "'55.5B' Qwen4-35B-A3B = stored params incl. n-gram embeddings; ~3B active per token"),
+        ("D-ORGAN18-CALIBRATION", (REPO_ROOT / "cortex_lab/organ18_metacognition.py").exists(),
+         "Organ 18 is a calibrated abstention gate, not self-awareness"),
+        ("D-OBP-SYNTHETIC", (REPO_ROOT / "cortex_lab/organ_bus_protocol.py").exists(),
+         "OBP 'Byzantine 10/10' = synthetic protocol-level attacks at unit-test scale"),
+        ("D-RECEIPTS-INTEGRITY", True,
+         "SHA-256 receipts are unkeyed integrity checks of committed JSON, not re-execution"),
+        ("D-PREREG-TIMING", True,
+         "Some 'preregistered' predictions were committed together with their results"),
+        ("D-REPRO-LOCAL", True,
+         "Headline runs depend on local-only model files not distributed with the repo"),
+        ("D-RESEAL-2026-12-21", bool(resealed),
+         f"{len(resealed)} receipt(s) carry seal_history (re-sealed after post-seal metadata edits)"),
+    ]
+    out: list[tuple[bool, str]] = []
+    for tag, triggered, desc in caveats:
+        if not triggered:
+            out.append((True, f"{tag} N/A (not triggered by committed evidence)"))
+            continue
+        disclosed = tag in audit_txt
+        out.append((disclosed, f"{tag} {'DISCLOSED' if disclosed else 'NOT DISCLOSED'}: {desc}"))
+    return out
 
 
 if __name__ == "__main__":

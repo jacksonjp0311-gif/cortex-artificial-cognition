@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Complete ALL 27/27 Official Google BIG-Bench Hard With a Blind Modular Brain: Law 18 OOD Hypersphere Gating &amp; 55.5B Zero-CoT Beating Think-256 | CORTEX Paper VIII (v65.0)</title>
-  <meta name="description" content="CORTEX Paper VIII (v65A-v65B, v65.0.0): Zero cherry-picking evaluation across ALL 27/27 official third-party Google BIG-Bench Hard subtasks (14,372 blind evaluations across Qwen2.5-1.5B, attention-free Mamba-130M, and quantized 55.5B Qwen4-35B-A3B). 0/6,511 BBH training examples, 0 mode flags, 0 thinking tokens, 0 base weights modified, and 0.000000 bits full-vocab chat KL. With Law 18 Centroid-Cosine OOD Hypersphere Gating (slashing quiet-task false positives 31x from 35.39% to 1.14%), 55.5B Blind OOD CORTEX hits 68.00% across all 27 subtasks vs 54.22% Direct (+13.78 pp) and 63.70% Think-256 (+4.30 pp while eliminating 170.5 avg thinking tokens), and 130M attention-free Mamba hits 46.80% across all 6,511 BBH questions, beating unmodified 12x larger Qwen2.5-1.5B (36.85%) by +9.95 pp." />
-  <meta property="og:title" content="Complete ALL 27/27 Official Google BIG-Bench Hard With a Blind Modular Brain | James Jackson (CORTEX Paper VIII)" />
+  <title>All 27 Official Google BIG-Bench Hard Tasks Evaluated, 13 Solver-Covered: A Blind Tool-Routing Modular Brain with Law 18 OOD Hypersphere Gating | CORTEX Paper VIII (v65.0, errata v69.0.1)</title>
+  <meta name="description" content="CORTEX Paper VIII (v65A-v65B; errata v69.0.1): Blind tool-augmented evaluation on all 27 official Google BIG-Bench Hard tasks, with 13 tasks solver-covered by hand-mapped symbolic organs and 14 falling back to the unmodified host. Qwen2.5-1.5B all-27 macro 36.85% to 55.98%; Mamba-130M 26.06% to 46.80%. Law 18 centroid-cosine OOD gating cut quiet-task false positives from 35.39% to 1.14% (before it, uncovered tasks lost 7.15 pp, formal_fallacies 50.8% to 0%). On Qwen4-35B-A3B (~3B active; 55.5B stored params incl. n-gram embeddings), host + solvers reached 68.00% (n=50/task) vs 54.22% 0-shot direct and 63.70% Think-256 (n=10/task); not a standard 3-shot CoT comparison. Chat KL is 0 by construction (QUIET passthrough). See CLAIMS_AUDIT.md." />
+  <meta property="og:title" content="All 27 Official Google BBH Tasks Evaluated, 13 Solver-Covered: A Blind Tool-Routing Modular Brain | James Jackson (CORTEX Paper VIII)" />
   <meta property="og:image" content="assets/v65_full_bbh27_blind_brain.svg" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
   <link rel="stylesheet" href="styles.css" />
@@ -47,23 +47,35 @@
       <div class="paper-toc-title">Paper VIII Contents</div>
       <a href="#abstract">Abstract</a>
       <a href="#organs">1. Five New Algebraic Organs (11 to 15)</a>
-      <a href="#macro">2. Complete ALL 27/27 Macro Scorecard</a>
+      <a href="#macro">2. All-27 Macro Scorecard (13 Solver-Covered)</a>
       <a href="#law18">3. Law 18: OOD Hypersphere Gate (31x FP Cut)</a>
-      <a href="#table27">4. All 27/27 Official BBH Subtasks (Zero Cherry-Picking)</a>
+      <a href="#table27">4. Per-Task Table, All 27 Official BBH Subtasks</a>
       <a href="#law19">5. Law 19 &amp; Honest Full-27 Boundaries</a>
       <a href="#repro">6. Sealed SHA-256 Receipts &amp; CORTEX v5.0</a>
     </aside>
 
     <article class="paper-doc">
+      <aside class="callout-honest errata-banner" role="note" aria-label="Errata and methodology disclosure" style="border-left-color:#dc2626;background:#fef2f2;margin:0 0 24px;">
+        <p style="margin:0 0 8px;font-weight:700;color:#991b1b;">&#9888; Errata &amp; Methodology Disclosure (v69.0.1 &middot; 2026-12-21)</p>
+        <p style="margin:0 0 8px;font-size:14px;">An independent audit found that this paper's headline claims overstated what was measured. The logged numbers match the receipts. The corrections below supersede the original text, including the PDF/LaTeX editions. Original title: <em>&ldquo;Complete ALL 27/27 Official Google BIG-Bench Hard With a Blind Zero-Mode Modular Brain &hellip; and 55.5B Zero-CoT Beating Think-256.&rdquo;</em></p>
+        <ul style="margin:0 0 8px;padding-left:20px;font-size:14px;">
+          <li><strong>All 27 tasks were evaluated, not solved.</strong> 13 tasks have hand-mapped symbolic solver organs (boolean shunting-yard, integer evaluator, interval solver, permutation CSP, etc.). The other 14 fall back to the unmodified host. Qwen2.5-1.5B all-27 macro is <strong>55.98%</strong>. Before Law 18 gating, uncovered tasks lost <strong>&minus;7.15 pp</strong> (<code>formal_fallacies</code> 50.8% &rarr; 0%).</li>
+          <li><strong>The baselines are small or weak.</strong> The Qwen4 runs use <strong>n = 50 per task</strong> and the Think-256 baseline uses <strong>n = 10 per task</strong>. The direct baseline is 0-shot answer scoring, not standard 3-shot CoT. &ldquo;68.00% beats Think-256&rdquo; is a tool-augmented, small-n comparison.</li>
+          <li><strong>&ldquo;55.5B&rdquo;</strong> means Qwen4-35B-A3B (~3B active; 55.5B stored params incl. n-gram embeddings). &ldquo;Mamba-130M beats 12&times; larger Qwen&rdquo; compares a host <em>with</em> solvers against a host <em>without</em> them.</li>
+          <li><strong>&ldquo;0.000000 b chat KL&rdquo;</strong> holds by construction (QUIET passthrough). The offline checks re-hash committed receipts and do not re-run evaluations.</li>
+        </ul>
+        <p style="margin:0;font-size:13.5px;"><a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>Read the full errata (CLAIMS_AUDIT.md) &rarr;</strong></a></p>
+      </aside>
+
       <div class="doc-eyebrow">
         <span>CORTEX Research Program &middot; Paper VIII (v65A + v65B; Release v65.0.0)</span>
         <span>&middot;</span>
         <span>December 18, 2026</span>
         <span>&middot;</span>
-        <span>ALL 27/27 Official Google BBH Subtasks &middot; 14,372 Blind Evaluations &middot; Zero Cherry-Picking</span>
+        <span>All 27 Official Google BBH Subtasks Evaluated (13 Solver-Covered, Tool-Augmented) &middot; 14,372 Blind Evaluations</span>
       </div>
 
-      <h1>Complete ALL 27/27 Official Google BIG-Bench Hard With a Blind Zero-Mode Modular Brain: Law 18 OOD Hypersphere Gating, Six 100.0% Sweeps, and 55.5B Zero-CoT Beating Think-256</h1>
+      <h1>All 27 Official Google BIG-Bench Hard Tasks Evaluated With a Blind Tool-Routing Modular Brain: 13 Solver-Covered Tasks, Law 18 OOD Hypersphere Gating, and Six 100.0% Sweeps on Covered Tasks</h1>
 
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
         <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #059669;" />
@@ -74,14 +86,14 @@
       </div>
 
       <blockquote class="pull-quote" style="margin:20px 0;">
-        &ldquo;Technical reviewers fairly noted that Paper VII evaluated 4 selected algorithmic BBH suites rather than all 27 official Google BIG-Bench Hard subtasks. So we downloaded all 27/27 official Google BBH tasks (6,511 questions), mounted 9 algebraic organ families behind a single blind 10-slot zero-mode router, left 14 non-algebraic language and world-knowledge subtasks untouched to test silent passthrough, and ran 14,372 blind evaluations with zero BBH training data, zero mode flags, zero thinking tokens, and zero base weight edits. The full-suite experiment uncovered two universal laws of modular AI: Law 18 (Centroid-Cosine OOD Hypersphere Gating, slashing quiet-task false positives 31x from 35.39% to 1.14%) and Law 19 (Deficit-Gated Organ Mounting). With Law 18 active, quantized 55.5B Qwen4 + Blind OOD CORTEX scored 68.00% across all 27/27 subtasks with zero thinking tokens, beating both 55.5B Base Direct (54.22%, +13.78 pp) and 55.5B Think-256 burning 170.5 tokens per question (63.70%, +4.30 pp), while preserving 0.000000 bits full-vocabulary chat KL.&rdquo;
+        &ldquo;Technical reviewers fairly noted that Paper VII evaluated 4 selected algorithmic BBH suites rather than all 27 official Google BIG-Bench Hard subtasks. So we downloaded all 27/27 official Google BBH tasks (6,511 questions), mounted 9 algebraic organ families behind a single blind 10-slot zero-mode router, left 14 non-algebraic language and world-knowledge subtasks untouched to test silent passthrough, and ran 14,372 blind evaluations with zero BBH training data, zero mode flags, zero thinking tokens, and zero base weight edits. The full-suite experiment uncovered two universal laws of modular AI: Law 18 (Centroid-Cosine OOD Hypersphere Gating, slashing quiet-task false positives 31x from 35.39% to 1.14%) and Law 19 (Deficit-Gated Organ Mounting). With Law 18 active, Qwen4-35B-A3B + Blind OOD CORTEX (host plus routed solvers on 13 covered tasks) scored 68.00% across all 27 subtasks (n=50/task) with zero thinking tokens, against 54.22% for 0-shot direct answering and 63.70% for Think-256 (n=10/task). Chat was routed to QUIET passthrough.&rdquo;
       </blockquote>
 
       <section class="abstract-box" id="abstract">
         <div class="abs-label">Abstract: CORTEX Paper VIII (v65A + v65B; Release v65.0.0)</div>
         <p>Paper VII demonstrated <code>94.3%</code> on <code>130M</code> attention-free Mamba and <code>97.0%</code> on <code>1.5B</code> Qwen2.5 across four selected official Google BIG-Bench Hard (BBH) subtasks, yet independent technical review rightly highlighted two remaining questions: (1) what happens when a modular brain faces <strong>ALL 27/27 official Google BBH subtasks</strong> (<code>6,511</code> questions total) blindly with zero task labels, including 14 open-ended semantic, commonsense, sarcasm, movie, and translation subtasks that have <em>no</em> attached algebraic organ; and (2) how does a blind router prevent out-of-distribution (OOD) neural organs from firing on quiet language tasks?</p>
         <p>We introduce five new host-agnostic algebraic organs (<strong>Organs 11 to 15</strong> in <code>cortex_lab/cortex_organs_bbh_suite.py</code>: <code>Z_2</code> Shunting-Yard Boolean Stack, <code>(Z, +, -, *)</code> Compound-BPE Ring Arithmetic Stack with zero <code>eval()</code>, <code>B^24</code> Boolean Time-Grid Interval Complement, Two-Hemisphere <code>(Z^+, +)</code> Category Counter, and exact vectorized <code>S_K</code> Permutation-Filtering Poset CSP) combined with four existing organs behind a single blind 10-slot router (<code>0 = QUIET_HOST</code> for 14 quiet subtasks + general chat; <code>1..9 = 9</code> organ families covering 13/27 subtasks = <code>3,250/6,511</code> questions; <strong>0/6,511 official BBH questions used in training</strong>).</p>
-        <p>Across <strong>14,372 blind evaluations</strong> spanning <code>427x</code> parameter scale (<code>v65A</code>: complete <code>6,511</code> questions on <code>Qwen2.5-1.5B</code> and attention-free <code>Mamba-130M</code> = <code>13,022</code> evals; <code>v65B</code>: stratified <code>1,350</code> Direct/Blind + <code>270</code> Think-256 evals across all 27 subtasks on quantized <code>55.5B Qwen4-35B-A3B</code>): (1) <code>Qwen2.5-1.5B</code> jumped from <code>36.85%</code> to <strong>55.98%</strong> (<code>+19.12 pp</code>) across all <code>6,511</code> questions with <strong>six separate 250/250 (100.0%) blind sweeps</strong> and <code>100.0%</code> blind routing on all 13/13 covered subtasks; (2) attention-free <strong><code>Mamba-130M</code></strong> (0 attention, <code>12x</code> smaller) jumped from <code>26.06%</code> to <strong>46.80%</strong> (<code>+20.74 pp</code>), beating unmodified <code>Qwen2.5-1.5B</code> (<code>36.85%</code>) by <strong>+9.95 pp</strong> across all <code>6,511</code> BBH questions; (3) discovering that unconstrained softmax routing misfired on OOD <code>formal_fallacies</code> (<code>-50.8 pp</code>, <code>35.39%</code> quiet FP in <code>v65A</code>), we formulated <strong>Law 18 (Two-Stage OOD-Hypersphere Blind Gate)</strong> using synthetic-only training cluster centroids (<code>0</code> BBH data), slashing quiet-task false positives <strong>31x</strong> to <strong>1.14% (8/700)</strong> and restoring <code>formal_fallacies</code> to <strong>100.0% quiet (+0.0 pp)</strong>; (4) on quantized <code>55.5B Qwen4</code>, Blind OOD-Gated CORTEX hit <strong>68.00%</strong> across all 27/27 subtasks with <strong>0 thinking tokens</strong>, beating <code>54.22%</code> Base Direct (<code>+13.78 pp</code>) and <code>63.70%</code> Think-256 (<code>+4.30 pp</code>, eliminating <code>170.5</code> avg thinking tokens) at <strong>0.000000 bits</strong> 248K chat KL; and (5) we report verbatim our honest negative finding on <code>logical_deduction_3/5/7</code> (<code>-26</code> to <code>-50 pp</code> on 55.5B where Base already scored up to <code>92%</code>), establishing <strong>Law 19 (Deficit-Gated Organ Mounting)</strong>.</p>
+        <p>Across <strong>14,372 blind evaluations</strong> spanning <code>427x</code> parameter scale (<code>v65A</code>: complete <code>6,511</code> questions on <code>Qwen2.5-1.5B</code> and attention-free <code>Mamba-130M</code> = <code>13,022</code> evals; <code>v65B</code>: stratified <code>1,350</code> Direct/Blind + <code>270</code> Think-256 evals across all 27 subtasks on quantized <code>55.5B Qwen4-35B-A3B</code>): (1) <code>Qwen2.5-1.5B</code> jumped from <code>36.85%</code> to <strong>55.98%</strong> (<code>+19.12 pp</code>) across all <code>6,511</code> questions with <strong>six separate 250/250 (100.0%) blind sweeps</strong> and <code>100.0%</code> blind routing on all 13/13 covered subtasks; (2) attention-free <strong><code>Mamba-130M</code></strong> (0 attention, <code>12x</code> smaller) jumped from <code>26.06%</code> to <strong>46.80%</strong> (<code>+20.74 pp</code>), beating unmodified <code>Qwen2.5-1.5B</code> (<code>36.85%</code>) by <strong>+9.95 pp</strong> across all <code>6,511</code> BBH questions; (3) discovering that unconstrained softmax routing misfired on OOD <code>formal_fallacies</code> (<code>-50.8 pp</code>, <code>35.39%</code> quiet FP in <code>v65A</code>), we formulated <strong>Law 18 (Two-Stage OOD-Hypersphere Blind Gate)</strong> using synthetic-only training cluster centroids (<code>0</code> BBH data), slashing quiet-task false positives <strong>31x</strong> to <strong>1.14% (8/700)</strong> and restoring <code>formal_fallacies</code> to <strong>100.0% quiet (+0.0 pp)</strong>; (4) on quantized <code>Qwen4-35B-A3B</code> (~3B active; 55.5B stored params incl. n-gram embeddings), Blind OOD-Gated CORTEX (<em>tool-augmented</em>) hit <strong>68.00%</strong> across all 27 subtasks (n=50/task) with <strong>0 thinking tokens</strong>, vs <code>54.22%</code> 0-shot Base Direct and <code>63.70%</code> Think-256 (n=10/task; not standard 3-shot CoT), with chat routed to QUIET passthrough (KL 0 by construction); and (5) we report verbatim our honest negative finding on <code>logical_deduction_3/5/7</code> (<code>-26</code> to <code>-50 pp</code> on 55.5B where Base already scored up to <code>92%</code>), establishing <strong>Law 19 (Deficit-Gated Organ Mounting)</strong>.</p>
       </section>
 
       <figure style="margin:24px 0;">
@@ -99,7 +111,7 @@
         <li><strong>Organ 15 (<code>CortexOrganPosetCSP</code>, Slot 9):</strong> Vectorized <code>S_K</code> permutation-filtering constraint satisfaction engine over all <code>K!</code> total orders (<code>K = 3, 5, 7</code>) for <code>logical_deduction</code>. Boosted <code>Qwen2.5-1.5B</code> by <code>+17.2</code> to <code>+28.8 pp</code> and <code>Mamba-130M</code> by <code>+7.2</code> to <code>+8.8 pp</code>, while exposing Law 19 on <code>55.5B Qwen4</code> (Section 5).</li>
       </ol>
 
-      <h2 id="macro">2. Complete ALL 27/27 Official Google BBH Macro Scorecard (Zero Cherry-Picking)</h2>
+      <h2 id="macro">2. All 27 Official Google BBH Tasks: Macro Scorecard (13 Solver-Covered, 14 Host Passthrough)</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -191,7 +203,7 @@
       </ol>
       <p>Deploying Law 18 in <code>v65B</code> on quantized <code>55.5B Qwen4</code> immediately slashed Quiet-14 false positives <strong>31x</strong> from <code>35.39%</code> to <strong>1.14% (8/700)</strong>, reduced overall Quiet-14 regression from <code>-7.15 pp</code> to <strong>-0.57 pp</strong>, turned <code>formal_fallacies</code> from <code>-50.8 pp</code> straight into <strong>100.0% exact quiet passthrough (+0.0 pp)</strong>, and delivered <strong>100.0% exact quiet passthrough (+0.0 pp) on 10 out of 14 unseen quiet BBH subtasks</strong> while preserving <code>0.000000 bits</code> full-248K chat KL.</p>
 
-      <h2 id="table27">4. Complete 27/27 Official Google BIG-Bench Hard Subtask Table (Published Verbatim)</h2>
+      <h2 id="table27">4. Per-Task Table for All 27 Official Google BIG-Bench Hard Subtasks (Published Verbatim)</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -246,12 +258,12 @@
         <li><strong>What This Proves (Precision Framing):</strong> Modular algebraic organs do not claim to solve open-ended commonsense, humor, or world-knowledge benchmarks (the 14 quiet tasks pass straight through untouched). Instead, across ALL 27/27 official Google BBH tasks blindly, pairing a frozen language model with OOD-gated algebraic organs dramatically elevates whole-suite accuracy in a single forward pass with zero thinking tokens and zero general-chat collateral damage.</li>
       </ul>
 
-      <h2 id="repro">6. Cryptographic SHA-256 Receipts, 99-Check Verifier &amp; Live CORTEX v5.0</h2>
+      <h2 id="repro">6. SHA-256 Receipts, Integrity Checker &amp; Live CORTEX v5.0</h2>
       <ul>
         <li><strong>Pre-Registered Predictions:</strong> <code>data/v65_full_bbh27_preregistered.json</code></li>
         <li><strong>Sealed <code>v65A</code> Receipt (13,022 Full-27 Blind Evals, <code>2h 00m 35s</code>):</strong> <code>data/v65a_full_bbh27_blind_brain.json</code> (SHA-256: <code>824a8eda75c27acd302d52680c706423a575000e7979d3b9080b52aa58dfd444</code>)</li>
         <li><strong>Sealed <code>v65B</code> Receipt (55.5B Full-27 Law 18 OOD Gate, <code>1h 11m 38s</code>):</strong> <code>data/v65b_full_bbh27_55b_qwen4.json</code> (SHA-256: <code>d0ab8cb71c7817a3e580bb23f20d832d11b94d94d5cf5ac3351f24aace43b570</code>)</li>
-        <li><strong>Offline 99-Check Verifier:</strong> <code>python -m cortex_lab.cli verify</code> (Check #99 verifies both Paper VIII SHA-256 receipts, <code>55.5B Blind OOD 68.00% &gt; Think-256 63.70% &gt; Direct 54.22%</code>, <code>Mamba-130M 46.80% &gt; 1.5B Base 36.85%</code>, Law 18 quiet FP <code>&lt; 2%</code>, and <code>0.000000b</code> chat KL).</li>
+        <li><strong>Offline Receipt Integrity Checker:</strong> <code>python -m cortex_lab.cli verify</code> (Check #99 re-hashes both Paper VIII receipts and compares their logged numbers to thresholds; it does <em>not</em> re-run any evaluation).</li>
         <li><strong>Live Hugging Face Flagship (<code>v5.0</code> Upgrade, Zero GGUF Re-Download):</strong> <a href="https://huggingface.co/unifiedenergy11/CORTEX" target="_blank" rel="noopener">huggingface.co/unifiedenergy11/CORTEX</a> (tag <code>v5.0</code>).</li>
       </ul>
     </article>

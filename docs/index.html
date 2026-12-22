@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>From Black Box to Glass Box | James Jackson | CORTEX v69.0.0</title>
-  <meta name="description" content="An open letter by James Jackson introducing CORTEX v69.0.0: The Neural CPU + Algebraic Coprocessor Architecture (NCPU-1.0, 55.5B Full-27 BBH 70.44% Zero-CoT vs 63.70% Think-256, 0.71% Quiet FP, Organ 16 Meta AI CRUXEval-O 100.0% &amp; CRUXEval-I 46%->73%, Law 20 9,783-sweep Semantic MRI, 0.000000b Chat KL, 100/100 offline CPU checks)." />
+  <meta name="description" content="An open letter by James Jackson introducing CORTEX v69.0.0 (errata v69.0.1): open weight forensics (GGUF/Safetensors/PEFT X-Ray), activation steering and cartridges on frozen LLMs, and tool-augmented routing to exact symbolic solvers and sandboxed Python execution. See CLAIMS_AUDIT.md for benchmark disclosures." />
   <meta property="og:title" content="From Black Box to Glass Box — James Jackson" />
   <meta property="og:description" content="Moving artificial intelligence from blind trust to open, CPU-verifiable glass-box science." />
   <meta property="og:image" content="assets/cortex-hero.png" />
@@ -103,6 +103,10 @@
 
       <!-- Letter Body -->
       <div class="letter-body">
+        <aside class="callout-honest errata-banner" role="note" aria-label="Errata and methodology disclosure" style="border-left-color:#dc2626;background:#fef2f2;margin:0 0 24px;">
+          <p style="margin:0 0 6px;font-weight:700;color:#991b1b;">&#9888; Errata &amp; Methodology Disclosure (v69.0.1 &middot; 2026-12-21)</p>
+          <p style="margin:0;font-size:14px;">An independent audit of Papers V&ndash;XII found that several headline claims overstated what the experiments measured (tool-augmented symbolic solvers vs unaided models, hidden-test oracle selection on HumanEval, a missed preregistered BBH-27 target, assigned chat KL, and integrity-only receipts). The underlying forensics tooling, frozen-model cartridges/steering, and logged numbers stand. <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>Read CLAIMS_AUDIT.md &rarr;</strong></a></p>
+        </aside>
         <p class="salutation">To everyone who has ever stared at a blinking cursor and wondered what is really happening on the other side:</p>
 
         <p class="lead">For years, the world has been told a quiet, convenient lie&mdash;that artificial intelligence is too vast for ordinary people to understand, too expensive for an individual to test, and too complicated for anyone outside a handful of billion-dollar labs to question. They handed us a chat box, closed the lid, and asked us to trust whatever came out.</p>

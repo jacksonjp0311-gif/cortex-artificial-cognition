@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Neural CPU + Algebraic Coprocessor Architecture (NCPU-1.0): A Reproducible Two-Hemisphere Blueprint | CORTEX Paper IX (v66.0)</title>
-  <meta name="description" content="CORTEX Paper IX (v66A, v66B, v66C; Release v66.0.0): Formal reproducible specification of the Neural CPU + Algebraic Coprocessor Architecture (NCPU-1.0). Across 14,433 new evaluations: (1) v66A runs 9,783 full-depth layer-by-layer Glass-Box MRI sweeps across all 14 quiet semantic BBH tasks establishing Law 20 (Semantic Depth-Convergence Law); (2) v66B deploys Law 18 OOD Hypersphere MPU + Law 19 Deficit-Gated BIOS across ALL 27/27 official Google BBH tasks spanning 427x scale, lifting 55.5B Qwen4 to 70.44% with 0 thinking tokens (+6.74 pp vs Think-256, 0.71% quiet FP = 33.2x cut, 13/14 quiet exact +0.0 pp, 0.000000b chat KL) and lifting 1.5B Qwen2.5 to 58.00% (beating unmodified 55.5B Base 57.26%); (3) v66C breaks beyond closed algebra into official Meta AI CRUXEval real arbitrary Python via Organ 16 SandboxedPythonExecCoprocessor (100.0% blind CRUXEval-O on 55.5B with 64/64 quiet chat + conceptual Python untouched, and +27.0 pp closed-loop CRUXEval-I inverse synthesis from 46.0% to 73.0%)." />
+  <title>The Neural CPU + Algebraic Coprocessor Architecture (NCPU-1.0): Tool-Augmented Routing on BBH-27 and Sandboxed Python Execution on CRUXEval | CORTEX Paper IX (v66.0, errata v69.0.1)</title>
+  <meta name="description" content="CORTEX Paper IX (v66A-v66C; errata v69.0.1): Tool-augmented NCPU-1.0 specification on Qwen4-35B-A3B (~3B active; 55.5B stored params incl. n-gram embeddings). Evaluated on all 27 BBH tasks (13/27 solver-covered by symbolic executors behind an MLP router, n=50/task; Think-256 baseline n=10/task; not standard 3-shot CoT), reaching 70.44%. Organ 16 executes code in a Python subprocess (CRUXEval-O 100% by construction; CRUXEval-I 46%->73% is pass@4 with gold-output execution feedback). v66c chat KL was assigned from a passthrough count, not measured. Offline checks verify receipt integrity only. See CLAIMS_AUDIT.md." />
   <meta property="og:title" content="The Neural CPU + Algebraic Coprocessor Architecture (NCPU-1.0) | James Jackson (CORTEX Paper IX)" />
   <meta property="og:image" content="assets/v66_ncpu_coprocessor_architecture.svg" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
@@ -55,6 +55,19 @@
     </aside>
 
     <article class="paper-doc">
+      <aside class="callout-honest errata-banner" role="note" aria-label="Errata and methodology disclosure" style="border-left-color:#dc2626;background:#fef2f2;margin:0 0 24px;">
+        <p style="margin:0 0 8px;font-weight:700;color:#991b1b;">&#9888; Errata &amp; Methodology Disclosure (v69.0.1 &middot; 2026-12-21)</p>
+        <p style="margin:0 0 8px;font-size:14px;">An independent audit found that several headline claims below overstated what was measured. The logged numbers match the committed receipts; the corrections below supersede the original framing (including PDF/LaTeX editions):</p>
+        <ul style="margin:0 0 8px;padding-left:20px;font-size:14px;">
+          <li><strong>BBH-27 70.44% is tool-augmented (13/27 solver-covered) (<code>D-NCPU-TOOL</code>, <code>D-BBH27-COVERAGE</code>):</strong> 13 algorithmic subtasks are answered by hand-written symbolic solvers behind an MLP router (shunting-yard boolean evaluator, integer evaluator, interval solver, brute-force permutation CSP). The 14 uncovered tasks pass through to the host. Evaluated at n=50/task against a 0-shot direct baseline and a small-n Think-256 baseline (n=10/task) — not standard 3-shot CoT.</li>
+          <li><strong>CRUXEval-O 100% holds by construction (<code>D-CRUXO-INTERPRETER</code>):</strong> Organ 16 executes <code>f(input)</code> in a Python subprocess. This demonstrates routing to an interpreter, not model reasoning.</li>
+          <li><strong>CRUXEval-I 46% &rarr; 73% is pass@4 with gold-output execution feedback (<code>D-CRUXI-PASS4</code>):</strong> candidate inputs are executed and checked against the gold target output across up to 4 attempts; not comparable to 1-shot CRUXEval-I.</li>
+          <li><strong>&ldquo;0.000000 b chat KL&rdquo; in v66c was assigned, not measured (<code>D-KL-ASSIGNED</code>):</strong> <code>scripts/run_v66c_organ16_cruxeval.py</code> set <code>chat_kl_bits = 0.0 if quiet_chat_ok == 32 else -1.0</code>. 32/32 chat prompts routed to QUIET passthrough.</li>
+          <li><strong>&ldquo;55.5B Qwen4&rdquo;</strong> is Qwen4-35B-A3B (~3B active; 55.5B stored params incl. n-gram embeddings; <code>D-PARAMS-55B</code>). &ldquo;100/100 Offline Checks&rdquo; verify receipt integrity only, not re-execution (<code>D-RECEIPTS-INTEGRITY</code>).</li>
+        </ul>
+        <p style="margin:0;font-size:13.5px;"><a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>Read the full errata (CLAIMS_AUDIT.md) &rarr;</strong></a></p>
+      </aside>
+
       <div class="doc-eyebrow">
         <span>CORTEX Research Program &middot; Paper IX (v66A + v66B + v66C; Release v66.0.0)</span>
         <span>&middot;</span>

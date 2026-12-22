@@ -29,6 +29,7 @@ import tempfile
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -42,6 +43,12 @@ if str(REPO_ROOT) not in sys.path:
 
 from server.strict_verifier import verify_letter_count_answer, verify_answer_strict
 from server.model_adapters import chat_via_portable_backend, discover_local_backends
+from server.local_security import (
+    NO_REDIRECT_OPENER,
+    is_trusted_local_request as _sec_is_trusted_local_request,
+    resolve_static_path,
+    validate_outbound_base_url,
+)
 from cortex_lab import __version__ as CORTEX_VERSION
 from cortex_lab.live_recorder import LiveRecordingRegistry
 
@@ -1077,7 +1084,8 @@ def http_json_headers(
     body = json.dumps(payload).encode("utf-8")
     req_headers = {"Content-Type": "application/json", **headers}
     req = urllib.request.Request(url, data=body, headers=req_headers, method="POST")
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    # Never follow redirects with forwarded BYOK credentials (SSRF / key-exfiltration guard).
+    with NO_REDIRECT_OPENER.open(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
@@ -1090,6 +1098,9 @@ def handle_harness_chat(req: dict[str, Any]) -> dict[str, Any]:
     api_key = str(req.get("api_key", "")).strip()
     model = str(req.get("model", "")).strip()
     base_url = str(req.get("base_url", "")).strip().rstrip("/")
+    if base_url:
+        # SSRF guard: http(s) only, https for non-loopback, no link-local/metadata/ULA targets.
+        base_url = validate_outbound_base_url(base_url)
     max_tokens = max(8, min(int(req.get("max_tokens", 128)), 512))
     temperature = max(0.0, min(float(req.get("temperature", 0.2)), 1.5))
 
@@ -1725,19 +1736,47 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def _is_trusted_local_request(self) -> bool:
-        """Block DNS-rebinding & cross-origin browser CSRF against local POST endpoints."""
-        host = (self.headers.get("Host") or "").strip().lower()
-        if host:
-            h_only = host.split(":", 1)[0]
-            if h_only not in ("127.0.0.1", "localhost", "[::1]"):
-                return False
-        origin = (self.headers.get("Origin") or "").strip().lower()
-        if origin:
-            if origin == "null":
-                return False
-            if not (origin.startswith("http://127.0.0.1:") or origin.startswith("http://localhost:") or origin in ("http://127.0.0.1", "http://localhost")):
-                return False
-        return True
+        """Block DNS-rebinding & cross-origin browser CSRF: Host + Origin pinned to this server's own port."""
+        addr = getattr(self.server, "server_address", ("127.0.0.1", 8765))
+        return _sec_is_trusted_local_request(self.headers, int(addr[1]), bound_host=str(addr[0]))
+
+    def _send_forbidden(self) -> None:
+        self._send_json({"ok": False, "error": "Forbidden: cross-origin or untrusted Host header blocked"}, status=403)
+
+    def list_directory(self, path: Any) -> None:  # type: ignore[override]
+        # Directory listings are never exposed.
+        self.send_error(404, "Not found")
+        return None
+
+    def _serve_static(self, head_only: bool = False) -> None:
+        """Serve ONLY allow-listed web assets (index/atlas, css/, js/, assets/, docs/, paper/, data|evidence JSON)."""
+        raw_path = self.path.split("?", 1)[0].split("#", 1)[0]
+        target = resolve_static_path(raw_path, REPO_ROOT)
+        if target is None:
+            # `/docs` -> `/docs/` convenience redirect only when an allow-listed index exists.
+            if not raw_path.endswith("/") and resolve_static_path(raw_path + "/", REPO_ROOT) is not None:
+                self.send_response(301)
+                self.send_header("Location", raw_path + "/")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            self.send_error(404, "Not found")
+            return
+        rel = target.relative_to(REPO_ROOT.resolve()).as_posix()
+        self.path = "/" + urllib.parse.quote(rel)
+        if head_only:
+            super().do_HEAD()
+        else:
+            super().do_GET()
+
+    def do_HEAD(self) -> None:
+        if not self._is_trusted_local_request():
+            self._send_forbidden()
+            return
+        if self.path.split("?", 1)[0].startswith("/api/"):
+            self.send_error(405, "Method not allowed")
+            return
+        self._serve_static(head_only=True)
 
     def _send_json(self, obj: Any, status: int = 200) -> None:
         payload = json.dumps(obj).encode("utf-8")
@@ -1749,6 +1788,9 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_GET(self) -> None:
+        if not self._is_trusted_local_request():
+            self._send_forbidden()
+            return
         path = self.path.split("?", 1)[0]
         if path == "/api/health":
             tel_path = DATA_DIR / "recorded_telemetry.json"
@@ -2311,7 +2353,11 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             self._send_json(ledger)
             return
 
-        super().do_GET()
+        if path.startswith("/api/"):
+            self._send_json({"error": "Unknown API endpoint"}, status=404)
+            return
+
+        self._serve_static()
 
     def _send_sse(self, event: str, data: dict[str, Any]) -> None:
         msg = f"event: {event}\ndata: {json.dumps(data)}\n\n".encode("utf-8")
@@ -2452,7 +2498,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:
         if not self._is_trusted_local_request():
-            self._send_json({"ok": False, "error": "Forbidden: cross-origin or untrusted Host header blocked"}, status=403)
+            self._send_forbidden()
             return
         path = self.path.split("?", 1)[0]
         if path not in (

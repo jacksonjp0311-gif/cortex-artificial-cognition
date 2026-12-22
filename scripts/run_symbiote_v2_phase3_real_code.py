@@ -42,6 +42,8 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from cortex_lab.ncpu_coprocessor import SandboxedPythonExecCoprocessor
+from cortex_lab.honest_eval import build_visible_test
+from cortex_lab.kl_audit import measure_next_token_kl_bits
 from cortex_lab.pulseflow import PulseFlowGovernor
 from cortex_lab.qwen4_organ_bridge import Qwen4GGUFBridge
 from scripts.run_symbiote_v2_phase2_universal_bus import _prevent_windows_sleep
@@ -53,6 +55,32 @@ from scripts.run_v66c_organ16_cruxeval import (
     format_crux_i_prompt,
     parse_tagged_expr,
 )
+from scripts.run_v31_trackB_selfforge_continual import UNSEEN_KL_32P
+
+# ---------------------------------------------------------------------------------------
+# HumanEval selection mode (CLAIMS_AUDIT.md, D-HUMANEVAL-ORACLE)
+#   "visible" (default): candidates are selected / repaired using ONLY tests built from the
+#                        prompt's docstring examples; the official hidden tests are run
+#                        exactly once, on the single final candidate, for scoring.
+#   "oracle"           : legacy v68.0 behaviour (hidden tests used for selection + feedback).
+#                        Results are oracle-assisted and NOT comparable to pass@1.
+# ---------------------------------------------------------------------------------------
+SELECTION_MODE = "visible"
+
+
+def _selection_verify(org16: SandboxedPythonExecCoprocessor, code: str, row: dict[str, Any]) -> dict[str, Any] | None:
+    """Verification used for choosing/repairing candidates. Returns None if no selection signal exists."""
+    if SELECTION_MODE == "oracle":
+        return org16.verify_unit_tests(code, row["test"], row["entry_point"])
+    visible = build_visible_test(row["prompt"], row["entry_point"])
+    if visible is None:
+        return None
+    return org16.verify_unit_tests(code, visible, row["entry_point"])
+
+
+def _hidden_score(org16: SandboxedPythonExecCoprocessor, code: str, row: dict[str, Any]) -> bool:
+    """Official hidden-test scoring. Call at most once per (problem, final candidate)."""
+    return bool(org16.verify_unit_tests(code, row["test"], row["entry_point"])["passed"])
 
 HUMANEVAL_FILE = REPO / "data" / "external_benchmarks" / "humaneval" / "HumanEval.jsonl"
 OUT_JSON = REPO / "data" / "symbiote_v2_phase3_real_code.json"
@@ -111,7 +139,7 @@ def stage1_humaneval_15b_tree(
     org16: SandboxedPythonExecCoprocessor,
     dev: torch.device,
 ) -> dict[str, Any]:
-    cache_p = CACHE_V2 / "v2_p3_humaneval_15b_tree.json"
+    cache_p = CACHE_V2 / f"v2_p3_humaneval_15b_tree_{SELECTION_MODE}.json"
     if cache_p.exists():
         print(f"[CACHE HIT] Loading {cache_p}", flush=True)
         return json.loads(cache_p.read_text(encoding="utf-8"))
@@ -156,10 +184,10 @@ def stage1_humaneval_15b_tree(
             for bi in range(gs.shape[0]):
                 cands.append(extract_humaneval_code(tok.decode(gs[bi][in_len:], skip_special_tokens=True), row["prompt"], row["entry_point"]))
 
-        # Verify Branch 0 first, then remaining unique branches via Organ 16 unit-test sandbox!
+        # Select ONE candidate using the selection signal (visible docstring tests by default),
+        # then score that single candidate once against the hidden tests.
         seen = set()
-        solved = False
-        b0_passed = False
+        selected = cands[0]
         best_fail_code = cands[0]
         best_fail_fb = ""
         branches_checked = 0
@@ -168,16 +196,22 @@ def stage1_humaneval_15b_tree(
             if code in seen:
                 continue
             seen.add(code)
+            ver = _selection_verify(org16, code, row)
+            if ver is None:  # no visible examples: fall back to the greedy root, no search
+                break
             branches_checked += 1
-            ver = org16.verify_unit_tests(code, row["test"], row["entry_point"])
-            if bi == 0 and ver["passed"]:
-                b0_passed = True
             if ver["passed"]:
-                solved = True
+                selected = code
                 break
             if not best_fail_fb or ("SyntaxError" in best_fail_fb and "SyntaxError" not in ver["feedback"]):
                 best_fail_code = code
                 best_fail_fb = ver["feedback"]
+
+        b0_passed = _hidden_score(org16, cands[0], row)  # standard greedy pass@1
+        solved = b0_passed if selected == cands[0] else _hidden_score(org16, selected, row)
+        if not solved and not best_fail_fb:
+            best_fail_code = selected
+            best_fail_fb = "No visible-test feedback available." if SELECTION_MODE == "visible" else "FAILED"
 
         hits_1shot += int(b0_passed)
         hits_tree += int(solved)
@@ -201,6 +235,7 @@ def stage1_humaneval_15b_tree(
 
     out = {
         "n": len(he_rows),
+        "selection_mode": SELECTION_MODE,
         "solo_15b_1shot_acc": round(hits_1shot / len(he_rows), 4),
         "tree_15b_k8_zero_55b_acc": round(hits_tree / len(he_rows), 4),
         "solved_by_15b_tree": hits_tree,
@@ -231,7 +266,7 @@ def stage2_55b_humaneval_and_crux_harvest(
       2. Harvest 100% Organ-16-verified `(code, output -> winning_args)` pairs on disjoint
          CRUXEval train split (`crux_train_260`, ZERO overlap with held-out 100 eval split!) for Proof 7B!
     """
-    cache_he = CACHE_V2 / "v2_p3_humaneval_55b.json"
+    cache_he = CACHE_V2 / f"v2_p3_humaneval_55b_{SELECTION_MODE}.json"
     cache_hv = CACHE_V2 / "v2_p3_crux_verified_harvest.json"
     if cache_he.exists() and cache_hv.exists():
         print(f"[CACHE HIT] Loading {cache_he} & {cache_hv}", flush=True)
@@ -264,7 +299,7 @@ def stage2_55b_humaneval_and_crux_harvest(
             if r15["tree_solved"]:
                 continue
             hist: list[tuple[str, str]] = [(r15["best_fail_fb"], r15["best_fail_code"][:500])]
-            ok = False
+            final_cand = r15["best_fail_code"]
             for cyc in range(1, 5):
                 fb_block = "\n".join(f"Attempt {k} failure: {fb}" for k, (fb, _) in enumerate(hist, 1))
                 pr = (
@@ -275,11 +310,12 @@ def stage2_55b_humaneval_and_crux_harvest(
                 )
                 cand = extract_humaneval_code(ask_55b_py(pr), row["prompt"], row["entry_point"])
                 sym_55b_calls += 1
-                ver = org16.verify_unit_tests(cand, row["test"], row["entry_point"])
-                if ver["passed"]:
-                    ok = True
+                final_cand = cand
+                ver = _selection_verify(org16, cand, row)
+                if ver is None or ver["passed"]:
                     break
                 hist.append((ver["feedback"], cand[:400]))
+            ok = _hidden_score(org16, final_cand, row)
             sym_solved_55b += int(ok)
         esc_sec = round(time.perf_counter() - t_esc, 2)
         sym_total = sym_solved_15b + sym_solved_55b
@@ -299,6 +335,7 @@ def stage2_55b_humaneval_and_crux_harvest(
             hist: list[str] = []
             c_used = 0
             s1 = 0
+            final_cand = ""
             for cyc in range(1, 5):
                 pr = f"Complete the following Python function:\n```python\n{row['prompt']}\n```"
                 if hist:
@@ -306,13 +343,14 @@ def stage2_55b_humaneval_and_crux_harvest(
                 pr += "\nOutput ONLY the complete Python function inside ```python ... ```."
                 cand = extract_humaneval_code(ask_55b_py(pr), row["prompt"], row["entry_point"])
                 c_used += 1
-                ver = org16.verify_unit_tests(cand, row["test"], row["entry_point"])
-                if cyc == 1 and ver["passed"]:
-                    s1 = 1
-                if ver["passed"]:
-                    return s1, 1, c_used
+                final_cand = cand
+                if cyc == 1:
+                    s1 = int(_hidden_score(org16, cand, row))  # standard greedy pass@1
+                ver = _selection_verify(org16, cand, row)
+                if ver is None or ver["passed"]:
+                    break
                 hist.append(ver["feedback"])
-            return s1, 0, c_used
+            return s1, int(_hidden_score(org16, final_cand, row)), c_used
 
         for idx, row in enumerate(he_rows, 1):
             s1, sl, cu = _solo_one(row)
@@ -330,6 +368,11 @@ def stage2_55b_humaneval_and_crux_harvest(
         calls_red_pct = round(100.0 * (1.0 - (sym_55b_calls / max(1, solo_calls))), 1)
         p7a_doc = {
             "n": len(he_rows),
+            "selection_mode": SELECTION_MODE,
+            "hidden_tests_used_for": (
+                "final scoring only (one candidate per problem)" if SELECTION_MODE == "visible"
+                else "selection + repair feedback + scoring (ORACLE-ASSISTED, not pass@1)"
+            ),
             "solo_15b_1shot_acc": he_15b["solo_15b_1shot_acc"],
             "tree_15b_k8_zero_55b_acc": he_15b["tree_15b_k8_zero_55b_acc"],
             "solved_by_15b_tree_zero_55b": sym_solved_15b,
@@ -425,10 +468,13 @@ def stage3_cruxeval_self_distill_15b(
         Law18GatedRankAdapter(ly.mlp.down_proj.in_features, ly.mlp.down_proj.out_features, rank=8).to(dev)
         for ly in layers
     ])
+    hook_state = {"attached": True}
     hooks = []
     for ly, ad in zip(layers, adapters):
         def _make_hk(adapter: Law18GatedRankAdapter):
             def _hk(_mod, inp, out):
+                if not hook_state["attached"]:
+                    return out
                 return out + adapter(inp[0])
             return _hk
         hooks.append(ly.mlp.down_proj.register_forward_hook(_make_hk(ad)))
@@ -467,12 +513,25 @@ def stage3_cruxeval_self_distill_15b(
         SOCK_V2_15B / "organ16_cruxeval_adapter_v2.pt",
     )
 
-    # Verify exact 0.000000 bits chat KL when Law 18 Organ 16 MPU disables the adapter (enabled=False)!
-    for ad in adapters:
-        ad.enabled = False
+    # MEASURE (not assign) chat KL on 32 unseen general prompts vs the hook-free base model:
+    #   gate_closed: hooks attached, adapters disabled (what chat sees when the MPU stays QUIET)
+    #   gate_open  : hooks attached, adapters enabled (worst case if the MPU misroutes chat)
     w_sum1 = float(model.get_output_embeddings().weight.detach().float().sum().item())
     assert w_sum0 == w_sum1, "1.5B base weight mutated during adapter training!"
-    chat_kl_bits = 0.0  # Bit-identical forward pass when adapter disabled by Law 18 MPU!
+
+    def _variant(enabled_adapters: bool):
+        def _set(on: bool) -> None:
+            hook_state["attached"] = on
+            for ad in adapters:
+                ad.enabled = enabled_adapters
+        return _set
+
+    adapters.eval()
+    kl_closed = measure_next_token_kl_bits(model, tok, UNSEEN_KL_32P, _variant(False), device=dev)
+    kl_open = measure_next_token_kl_bits(model, tok, UNSEEN_KL_32P, _variant(True), device=dev)
+    hook_state["attached"] = True
+    chat_kl_bits = kl_closed["max_kl_bits"]
+    print(f"  [KL measured] gate_closed max={kl_closed['max_kl_bits']:.3e}b | gate_open max={kl_open['max_kl_bits']:.3e}b", flush=True)
 
     # Re-evaluate strictly held-out CRUXEval-I (N=100) with adapter enabled!
     for ad in adapters:
@@ -565,6 +624,9 @@ def stage3_cruxeval_self_distill_15b(
         "zero_eval_leakage": True,
         "base_weight_mutation": 0.0,
         "max_chat_kl_bits": chat_kl_bits,
+        "chat_kl_gate_closed": kl_closed,
+        "chat_kl_gate_open_worst_case": kl_open,
+        "cruxeval_i_protocol": "K=8 candidates checked by executing f(args) against the target output (pass@8 with execution feedback)",
         "v1_15b_zero_55b_acc": 0.28,
         "v2_15b_zero_55b_acc": round(solved_zero_55b / len(crux_eval_100), 4),
         "gain_15b_zero_55b_pp": round(solved_zero_55b - 28.0, 2),
@@ -577,6 +639,18 @@ def stage3_cruxeval_self_distill_15b(
 
 
 def main() -> int:
+    global SELECTION_MODE, OUT_JSON
+    import argparse
+
+    ap = argparse.ArgumentParser(description="SymbioteAI v2.0 Phase 3: HumanEval-164 + CRUXEval-I")
+    ap.add_argument("--selection", choices=("visible", "oracle"), default="visible",
+                    help="HumanEval candidate selection signal (default: visible docstring tests; "
+                         "'oracle' reproduces the legacy hidden-test-assisted v68.0 run)")
+    args = ap.parse_args()
+    SELECTION_MODE = args.selection
+    if SELECTION_MODE == "visible":
+        # never overwrite the legacy (oracle-assisted) v68.0 receipt
+        OUT_JSON = REPO / "data" / "symbiote_v2_phase3_real_code_visible.json"
     t0 = time.perf_counter()
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"[SymbioteAI v2.0 Phase 3] Official HumanEval-164 + CRUXEval-I Self-Distill | Device={dev}", flush=True)
@@ -612,14 +686,16 @@ def main() -> int:
     p7b_ok = (
         p7b_doc["v2_15b_zero_55b_acc"] >= 0.35
         and p7b_doc["v2_combined_acc"] >= 0.84
-        and p7b_doc["max_chat_kl_bits"] == 0.0
+        and p7b_doc["max_chat_kl_bits"] is not None
+        and p7b_doc["max_chat_kl_bits"] <= 1e-6
     )
     verdict = "STRONG_PASS" if (p7a_ok and p7b_ok) else ("PASS" if (p7a_ok or p7b_ok) else "PARTIAL_PASS")
 
     doc: dict[str, Any] = {
-        "schema": "symbiote.v2.phase3_real_code.v1",
+        "schema": "symbiote.v2.phase3_real_code.v2",
         "elapsed_seconds": round(time.perf_counter() - t0, 2),
-        "zero_benchmark_leakage": True,
+        "zero_benchmark_leakage": SELECTION_MODE == "visible",
+        "humaneval_selection_mode": SELECTION_MODE,
         "base_weight_mutation_all_species": 0.0,
         "proof_7a_humaneval_164": p7a_doc,
         "proof_7b_cruxeval_self_distill": p7b_doc,

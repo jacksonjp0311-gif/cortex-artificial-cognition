@@ -8,7 +8,7 @@ across 3 frozen neural hosts (Qwen2.5-1.5B, Qwen2.5-7B, Quantized 55.5B Qwen4-35
 
   1. Blind Zero-Mode CRUXEval-O (N=100 official functions mixed with 64 quiet prompts:
      32 general chat + 32 conceptual Python Q&A, 0/800 CRUXEval in training):
-       - Law 18 OOD Hypersphere MPU decides blindly between QUIET_HOST (0.000000b KL)
+       - Law 18 OOD Hypersphere MPU decides blindly between QUIET_HOST (host passthrough; KL not measured)
          and Organ 16 SandboxedPythonExecCoprocessor (`python -I` AST-audited VM).
   2. Genuine Open-Ended Inverse Synthesis CRUXEval-I (N=100 official functions):
        - Input x is UNKNOWN; bare sandbox scores 0.0%.
@@ -263,8 +263,9 @@ def eval_hf_model_cruxeval(
     quiet_chat_ok = int((s_qe[:32] == 0).sum().item())
     quiet_py_ok = int((s_qe[32:] == 0).sum().item())
     o_routed = int((s_o == 1).sum().item())
-    # Exact full-vocab chat KL is 0.000000 bits when all 32 chat prompts stay on slot 0 (bit-identical host)!
-    chat_kl_bits = 0.0 if quiet_chat_ok == 32 else -1.0
+    # KL is NOT measured here (CLAIMS_AUDIT.md D-KL-ASSIGNED). Prompts routed to slot 0 are passed
+    # through to the host unchanged, so we report the routing pass-through rate and KL=None.
+    chat_kl_bits = None
 
     o_base_hits = 0
     o_ncpu_hits = 0
@@ -330,6 +331,8 @@ def eval_hf_model_cruxeval(
         "quiet_chat_32_passthrough": f"{quiet_chat_ok}/32",
         "quiet_conceptual_py_32_passthrough": f"{quiet_py_ok}/32",
         "max_chat_kl_bits": chat_kl_bits,
+        "chat_kl_measured": False,
+        "chat_passthrough_rate": round(quiet_chat_ok / 32, 4),
         "cruxeval_o": {
             "n": len(rows_o),
             "blind_route_acc": round(o_routed / len(rows_o), 4),
@@ -406,7 +409,7 @@ def eval_qwen4_55b_cruxeval(
         quiet_chat_ok = int((s_qe[:32] == 0).sum().item())
         quiet_py_ok = int((s_qe[32:] == 0).sum().item())
         o_routed = int((s_o == 1).sum().item())
-        chat_kl_bits = 0.0 if quiet_chat_ok == 32 else -1.0
+        chat_kl_bits = None  # not measured; see routing pass-through (D-KL-ASSIGNED)
 
         o_base_hits = 0
         o_ncpu_hits = 0
@@ -463,6 +466,8 @@ def eval_qwen4_55b_cruxeval(
             "quiet_chat_32_passthrough": f"{quiet_chat_ok}/32",
             "quiet_conceptual_py_32_passthrough": f"{quiet_py_ok}/32",
             "max_chat_kl_bits": chat_kl_bits,
+            "chat_kl_measured": False,
+            "chat_passthrough_rate": round(quiet_chat_ok / 32, 4),
             "cruxeval_o": {
                 "n": len(rows_o),
                 "blind_route_acc": round(o_routed / len(rows_o), 4),

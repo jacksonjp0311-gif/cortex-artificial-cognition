@@ -393,11 +393,40 @@ def save_fp32_sidebranch(
     }
 
 
+def safe_torch_load(path: Any, map_location: Any = "cpu") -> Any:
+    """
+    Load a checkpoint with `torch.load(weights_only=True)` (no arbitrary pickle code execution).
+
+    If a legacy checkpoint carries numpy scalar metadata (e.g. `np.float64` receipts), retry with
+    ONLY the minimal numpy scalar/dtype reconstructors allow-listed via
+    `torch.serialization.safe_globals`. Never falls back to `weights_only=False`.
+    """
+    import pickle
+
+    import torch
+
+    try:
+        return torch.load(str(path), map_location=map_location, weights_only=True)
+    except pickle.UnpicklingError as exc:
+        if "numpy" not in str(exc):
+            raise
+        import numpy as np
+
+        np_core = getattr(np, "_core", None) or getattr(np, "core")
+        allow: list[Any] = [np_core.multiarray.scalar, np.dtype]
+        for nm in ("Float64DType", "Float32DType", "Float16DType", "Int64DType", "Int32DType", "BoolDType"):
+            dt_cls = getattr(getattr(np, "dtypes", None), nm, None)
+            if dt_cls is not None:
+                allow.append(dt_cls)
+        with torch.serialization.safe_globals(allow):
+            return torch.load(str(path), map_location=map_location, weights_only=True)
+
+
 def load_fp32_sidebranch(model: Any, in_path: Path, *, target_subpath: str = "mlp.down_proj") -> dict[int, Any]:
     """Reload a saved native FP32 side-branch onto a fresh pristine base model bit-for-bit."""
     import torch
 
-    payload = torch.load(str(in_path), map_location="cpu", weights_only=False)
+    payload = safe_torch_load(in_path, map_location="cpu")
     layers_dict = payload["layers"]
     layer_ids = sorted(int(k) for k in layers_dict.keys())
     rank = int(layers_dict[layer_ids[0]]["rank"])

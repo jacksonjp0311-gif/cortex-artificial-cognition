@@ -107,5 +107,15 @@
     },
     "stacked_unseen_kl_32p_bits": 1e-06
   },
-  "sha256": "44141c39f19ea0c13c5f7f4a44af5d6f64e4dad9b45b0679984a041f898a58db"
+  "sha256": "262b629be9bc4af1043847b749811d62991d18c68cedd9ea8e469495ad26a834",
+  "seal_history": [
+    {
+      "previous_hash": "44141c39f19ea0c13c5f7f4a44af5d6f64e4dad9b45b0679984a041f898a58db",
+      "hash_key": "sha256",
+      "convention": "canonical",
+      "resealed_utc": "2026-12-22T03:52:16Z",
+      "reason": "Post-seal metadata scrub: personal local filesystem paths replaced with <LOCAL_HOME> placeholders and JSON re-formatted (commit 96c19dc and earlier history rewrite). No metric, verdict or sample was changed; no experiment was re-run.",
+      "experiment_rerun": false
+    }
+  ]
 }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modular Anatomical AI: Zero-Mode 7-Organ Composition, Machine-Discovered Lie Groups &amp; Quantized 55.5B Qwen4 Evolution | CORTEX Paper V (v53-v57)</title>
-  <meta name="description" content="CORTEX Paper V (v53.0-v57.0): Quantized 55.5B Qwen4-35B-A3B neural surgery and Universal Neural PCIe, 7-organ zero-mode autonomous routing (152/152 = 100.0%, 0.000000 bits chat KL), cross-domain multi-organ chaining (100.0% Bool->SE(2), 73.3% ActivePerception->Aff(1,R)->Honesty), Automatic Noether Organ Factory discovering 2D SE(2) rigid-body geometry with zero hand-coded trigonometry (2.20e-10 MSE, 100.0% live on 55.5B), and 95.6% (86/90) on messy real-world English stories vs 47.8% Think-256." />
+  <title>Modular Anatomical AI: Zero-Mode 7-Organ Composition, Machine-Discovered Lie Groups &amp; Quantized Qwen4-35B-A3B Evolution | CORTEX Paper V (v53-v57, errata v69.0.1)</title>
+  <meta name="description" content="CORTEX Paper V (v53.0-v57.0; errata v69.0.1): Quantized Qwen4-35B-A3B (~3B active; 55.5B stored params incl. n-gram embeddings) 12-row lm_head edit (TruthfulQA -3pp, preregistered P3 failed; code -1.67pp) and Neural PCIe (per-host input socket retrained per host feeding a shared frozen core), 7-organ zero-mode routing to symbolic solvers, SE(2) group discovery, and messy prose evaluation. Chat KL = 0 reflects QUIET passthrough by construction. See CLAIMS_AUDIT.md." />
   <meta property="og:title" content="Modular Anatomical AI: Zero-Mode 7-Organ Composition &amp; Machine-Discovered Lie Groups | James Jackson (CORTEX Paper V)" />
   <meta property="og:image" content="assets/v57_modular_anatomical_ai.svg" />
   <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
@@ -56,6 +56,18 @@
     </aside>
 
     <article class="paper-doc">
+      <aside class="callout-honest errata-banner" role="note" aria-label="Errata and methodology disclosure" style="border-left-color:#dc2626;background:#fef2f2;margin:0 0 24px;">
+        <p style="margin:0 0 8px;font-weight:700;color:#991b1b;">&#9888; Errata &amp; Methodology Disclosure (v69.0.1 &middot; 2026-12-21)</p>
+        <p style="margin:0 0 8px;font-size:14px;">An independent audit reviewed this paper against its committed scripts and receipts. The logged numbers match the receipts; the clarifications below supersede earlier wording:</p>
+        <ul style="margin:0 0 8px;padding-left:20px;font-size:14px;">
+          <li><strong>v53 &ldquo;zero-regression&rdquo; surgery is withdrawn (<code>D-V53-P3</code>):</strong> the edit modifies 12 of 248,320 <code>output.weight</code> rows (effectively a logit bias), so unchanged WikiText PPL is expected by construction. Clean TruthfulQA dropped <strong>&minus;3 pp</strong> (preregistered <strong>P3 FAILED</strong>), clean code dropped <strong>&minus;1.67 pp</strong>, and chat was 11/12 exact; the +40 pp lying-code gain is on ~60 items.</li>
+          <li><strong>&ldquo;55.5B Qwen4&rdquo; (<code>D-PARAMS-55B</code>):</strong> <code>Qwen4-35B-A3B</code> has ~35B total / <strong>~3B active</strong> parameters per token; 55.5B counts stored GGUF parameters including ~20B n-gram embedding tables.</li>
+          <li><strong>&ldquo;Universal Neural PCIe&rdquo; definition:</strong> a per-host input projection (&ldquo;socket&rdquo;) is <strong>retrained for each host</strong> and feeds one shared frozen solver core. The core transfers; the socket does not.</li>
+          <li><strong>&ldquo;0.000000 b chat KL&rdquo; (<code>D-KL-ASSIGNED</code>)</strong> holds by construction when prompts route to QUIET passthrough. Local Qwen4 GGUF files are not distributed in this repository (<code>D-REPRO-LOCAL</code>).</li>
+        </ul>
+        <p style="margin:0;font-size:13.5px;"><a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>Read the full errata (CLAIMS_AUDIT.md) &rarr;</strong></a></p>
+      </aside>
+
       <div class="doc-eyebrow">
         <span>CORTEX Research Program &middot; Paper V (v53.0 to v57.0)</span>
         <span>&middot;</span>
