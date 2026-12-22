@@ -15,8 +15,10 @@ from __future__ import annotations
 import argparse
 import gc
 import hashlib
+import hmac
 import json
 import math
+import os
 import sys
 import threading
 import time
@@ -1063,6 +1065,13 @@ class HookHandler(BaseHTTPRequestHandler):
         addr = getattr(self.server, "server_address", ("127.0.0.1", 8766))
         return is_trusted_local_request(self.headers, int(addr[1]), bound_host=str(addr[0]))
 
+    def _authorized(self) -> bool:
+        expected = os.environ.get("CORTEX_HOOK_TOKEN", "")
+        if not expected:
+            return True
+        provided = self.headers.get("X-Cortex-Hook-Token", "")
+        return bool(provided) and hmac.compare_digest(provided, expected)
+
     def _send(self, obj: Any, status: int = 200) -> None:
         raw = json.dumps(obj).encode("utf-8")
         self.send_response(status)
@@ -1077,6 +1086,9 @@ class HookHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         if not self._is_trusted_local_request():
             self._send({"error": "Forbidden: cross-origin or untrusted Host header blocked"}, 403)
+            return
+        if not self._authorized():
+            self._send({"error": "Unauthorized: invalid or missing X-Cortex-Hook-Token"}, 401)
             return
         assert ENGINE is not None
         if self.path.startswith("/health"):
@@ -1104,6 +1116,9 @@ class HookHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         if not self._is_trusted_local_request():
             self._send({"error": "Forbidden: cross-origin or untrusted Host header blocked"}, 403)
+            return
+        if not self._authorized():
+            self._send({"error": "Unauthorized: invalid or missing X-Cortex-Hook-Token"}, 401)
             return
         assert ENGINE is not None
         n = int(self.headers.get("Content-Length", "0"))
@@ -1234,7 +1249,10 @@ def main() -> None:
     parser.add_argument("--device", default="auto", choices=["auto", "gpu", "cpu"])
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--token", default="", help="Optional shared secret for X-Cortex-Hook-Token authentication")
     args = parser.parse_args()
+    if args.token:
+        os.environ["CORTEX_HOOK_TOKEN"] = args.token
     ENGINE = RealTimeHookEngine(model_id=args.model, requested_device=args.device)
     srv = ThreadingHTTPServer((args.host, args.port), HookHandler)
     print(f"[HookServer] Listening on http://{args.host}:{args.port}/")

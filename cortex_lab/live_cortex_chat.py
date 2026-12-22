@@ -146,6 +146,24 @@ def _clean_bool_trace(raw: str) -> str:
     return "\n".join(lines)
 
 
+_CHAIN_B_ALLOWED_MOVES = frozenset(
+    {
+        "turn left 90 degrees",
+        "turn right 90 degrees",
+        "turn around 180 degrees",
+        "move forward 1 step",
+        "move forward 2 steps",
+        "move forward 3 steps",
+        "step back 1 unit",
+    }
+)
+
+
+def _is_allowed_move(cand: str) -> bool:
+    norm = " ".join(str(cand).strip().rstrip(".").lower().split())
+    return norm in _CHAIN_B_ALLOWED_MOVES
+
+
 class LiveCortexBrain:
     """Unified live interactive zero-mode 7-organ brain on quantized 55.5B Qwen4-35B-A3B."""
 
@@ -200,9 +218,13 @@ class LiveCortexBrain:
         for ln in part_b_raw.splitlines():
             ls = ln.strip()
             if ls.upper().startswith("IF_TRUE:"):
-                if_t = ls.split(":", 1)[1].strip().rstrip(".")
+                cand = ls.split(":", 1)[1].strip().rstrip(".")
+                if _is_allowed_move(cand):
+                    if_t = " ".join(cand.lower().split())
             elif ls.upper().startswith("IF_FALSE:"):
-                if_f = ls.split(":", 1)[1].strip().rstrip(".")
+                cand = ls.split(":", 1)[1].strip().rstrip(".")
+                if _is_allowed_move(cand):
+                    if_f = " ".join(cand.lower().split())
             elif ls.lower().startswith("- start "):
                 se2_lines.append(ls)
             elif ls.lower().startswith("- step "):

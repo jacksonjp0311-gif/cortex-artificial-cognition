@@ -23,6 +23,7 @@ import operator
 import os
 import platform
 import re
+import secrets
 import shutil
 import subprocess
 import tempfile
@@ -53,6 +54,16 @@ from cortex_lab import __version__ as CORTEX_VERSION
 from cortex_lab.live_recorder import LiveRecordingRegistry
 
 HOOK_SERVER_URL = os.environ.get("CORTEX_HOOK_URL", "http://127.0.0.1:8766").rstrip("/")
+HOOK_SERVER_TOKEN = os.environ.get("CORTEX_HOOK_TOKEN") or secrets.token_urlsafe(32)
+
+
+def _hook_headers(extra: dict[str, str] | None = None) -> dict[str, str]:
+    headers = dict(extra or {})
+    if HOOK_SERVER_TOKEN:
+        headers["X-Cortex-Hook-Token"] = HOOK_SERVER_TOKEN
+    return headers
+
+
 _LIVE_RECORDER = LiveRecordingRegistry(max_sessions=8)
 
 _FORGE_MANAGER = None
@@ -512,7 +523,9 @@ def _discover_hook_python() -> str:
 
 def _probe_port_json(url: str, timeout: float = 0.45) -> tuple[bool, dict[str, Any]]:
     try:
-        with urllib.request.urlopen(url, timeout=timeout) as resp:
+        req_headers = _hook_headers() if url.startswith(HOOK_SERVER_URL) else {}
+        req = urllib.request.Request(url, headers=req_headers, method="GET")
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             if resp.status == 200:
                 raw = resp.read().decode("utf-8", errors="replace")
                 try:
@@ -667,7 +680,9 @@ def control_local_engine(engine: str, action: str) -> dict[str, Any]:
             raise RuntimeError("server/realtime_hook_server.py not found.")
         py_exe = _discover_hook_python()
         cmd = [py_exe, str(hook_script), "--host", "127.0.0.1", "--port", "8766"]
-        proc = subprocess.Popen(cmd, cwd=str(REPO_ROOT), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=cflags)
+        hook_env = os.environ.copy()
+        hook_env["CORTEX_HOOK_TOKEN"] = HOOK_SERVER_TOKEN
+        proc = subprocess.Popen(cmd, cwd=str(REPO_ROOT), env=hook_env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=cflags)
         _ENGINE_PROCS[engine] = {"proc": proc, "log_fh": None, "started_utc": datetime.now(timezone.utc).isoformat()}
         return {"status": "starting", "engine": engine, "pid": proc.pid, "port": 8766}
 
@@ -915,14 +930,16 @@ def verify_ledger_chain(ledger: dict[str, Any]) -> tuple[bool, str]:
 
 
 def http_json(url: str, payload: dict[str, Any] | None = None, timeout: float = 45.0) -> Any:
+    is_hook = url.startswith(HOOK_SERVER_URL)
     if payload is None:
-        req = urllib.request.Request(url, method="GET")
+        req = urllib.request.Request(url, headers=_hook_headers() if is_hook else {}, method="GET")
     else:
         body = json.dumps(payload).encode("utf-8")
+        headers = _hook_headers({"Content-Type": "application/json"}) if is_hook else {"Content-Type": "application/json"}
         req = urllib.request.Request(
             url,
             data=body,
-            headers={"Content-Type": "application/json"},
+            headers=headers,
             method="POST",
         )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -1183,7 +1200,7 @@ def handle_harness_chat(req: dict[str, Any]) -> dict[str, Any]:
         if not api_key:
             raise ValueError("API key is required for Gemini provider")
         mdl = model or "gemini-2.5-flash"
-        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{mdl}:generateContent?key={api_key}"
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{mdl}:generateContent"
         sys_texts = [str(m.get("content", "")) for m in messages if m.get("role") == "system"]
         contents = []
         for m in messages[-12:]:
@@ -1197,7 +1214,7 @@ def handle_harness_chat(req: dict[str, Any]) -> dict[str, Any]:
         }
         if sys_texts:
             gem_payload["systemInstruction"] = {"parts": [{"text": "\n\n".join(sys_texts)}]}
-        res = http_json_headers(endpoint, gem_payload, {}, timeout=60.0)
+        res = http_json_headers(endpoint, gem_payload, {"x-goog-api-key": api_key.strip()}, timeout=60.0)
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         parts = (((res.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
         reply = "".join(str(p.get("text", "")) for p in parts).strip()
@@ -2059,7 +2076,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 for p in sorted(forged_dir.iterdir()):
                     forged.append({"name": p.name, "is_dir": p.is_dir()})
             try:
-                with urllib.request.urlopen(f"{HOOK_SERVER_URL}/studio/status", timeout=4) as resp:
+                hook_req = urllib.request.Request(f"{HOOK_SERVER_URL}/studio/status", headers=_hook_headers(), method="GET")
+                with urllib.request.urlopen(hook_req, timeout=4) as resp:
                     st = json.loads(resp.read().decode("utf-8"))
                 st["hook_online"] = True
                 self._send_json(st)
@@ -2831,7 +2849,7 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
             try:
                 import hashlib as _hl
                 import struct as _st
-                preset = str(req.get("preset", "qwen36_35b"))
+                raw_preset = "".join(c for c in str(req.get("preset", "qwen36_35b")).strip() if c.isalnum() or c in "_-")[:32]
                 alpha = float(req.get("alpha", 2.0))
                 tag = "".join(c for c in str(req.get("name", "verbal_truth")).strip() if c.isalnum() or c in "_-")[:32] or "verbal_truth"
                 presets = {
@@ -2839,7 +2857,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                     "qwen38_27b": {"arch": "qwen35", "total_layers": 65, "n_embd": 5120, "layers": [33, 39, 45]},
                     "qwen25_7b": {"arch": "qwen2", "total_layers": 28, "n_embd": 3584, "layers": [19, 20, 21]},
                 }
-                cfg = presets.get(preset, presets["qwen36_35b"])
+                preset = raw_preset if raw_preset in presets else "qwen36_35b"
+                cfg = presets[preset]
                 n_embd = int(cfg["n_embd"])
                 total_layers = int(cfg["total_layers"])
                 target_layers = [int(x) for x in (req.get("layers") or cfg["layers"]) if 1 <= int(x) <= total_layers]
@@ -3262,8 +3281,8 @@ class CortexRequestHandler(SimpleHTTPRequestHandler):
                 sess = _LIVE_RECORDER.create_session(
                     scene=scene,
                     selected_layers=layers,
-                    max_summary_events=int(req.get("max_summary_events", 128)),
-                    max_vector_cache_entries=int(req.get("max_vector_cache_entries", 64)),
+                    max_summary_events=max(1, min(int(req.get("max_summary_events", 128)), 4096)),
+                    max_vector_cache_entries=max(1, min(int(req.get("max_vector_cache_entries", 64)), 512)),
                 )
                 self._send_json({"status": "ok", "session_id": sess.session_id, "scene": scene, "selected_layers": sess.selected_layers})
             except ValueError as exc:
