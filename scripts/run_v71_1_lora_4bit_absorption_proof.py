@@ -243,19 +243,24 @@ def run_exp2a_real_hf_lora() -> dict[str, Any]:
 
     for fmt in ("mxfp4", "q4k"):
         print(f"  [Exp 2A] Merging {len(target_keys)} real HF r={lora_r} LoRA matrices into native {fmt.upper()}...", flush=True)
-        w_base_q, w_ideal, w_near, w_abs = {}, {}, {}, {}
-        near_rets, abs_rets, fls, ohs = [], [], [], []
+        w_base_q, w_ideal, w_near, w_abs, w_bf16_q = {}, {}, {}, {}, {}
+        near_rets, abs_rets, bf16_rets, fls, ohs, grown_tot = [], [], [], [], [], 0
         for mk in target_keys:
             Wraw = orig_w[mk].float().cpu().numpy()
             dW = (lora_scale * (lora_pairs[mk]["B"] @ lora_pairs[mk]["A"])).astype(np.float32)
+            W_bm = (Wraw.astype(np.float64) + dW.astype(np.float64)).astype(np.float32)
             if fmt == "mxfp4":
                 sb = compute_mxfp4_ue8m0_scales(Wraw)
                 pkb = encode_mxfp4_nearest(Wraw, sb)
                 Wb = decode_mxfp4_e2m1_ue8m0(pkb, sb)
+                sbm = compute_mxfp4_ue8m0_scales(W_bm)
+                W_bfq = decode_mxfp4_e2m1_ue8m0(encode_mxfp4_nearest(W_bm, sbm), sbm)
             else:
                 sb = compute_q4k_params(Wraw)
                 pkb = encode_q4k_nearest(Wraw, sb)
                 Wb = decode_q4k_affine(pkb, sb)
+                sbm = compute_q4k_params(W_bm)
+                W_bfq = decode_q4k_affine(encode_q4k_nearest(W_bm, sbm), sbm)
 
             _, _, Wn, mn = absorb_rank_r_4bit(
                 Wb, dW, fmt=fmt, base_scales=sb, original_packed=pkb, rank_r=lora_r, lam_sig=0.0, sweeps=1,
@@ -264,12 +269,18 @@ def run_exp2a_real_hf_lora() -> dict[str, Any]:
                 Wb, dW, fmt=fmt, base_scales=sb, original_packed=pkb, rank_r=lora_r, lam_sig=20.0, sigma_power=1.0, sweeps=2,
             )
             total_shrunk += int(ma["shrunk_scale_blocks"])
+            grown_tot += int(ma.get("grown_scale_blocks", 0))
+            U_b, _ = np.linalg.qr(lora_pairs[mk]["B"].astype(np.float64), mode="reduced")
+            id_b = U_b.T @ dW.astype(np.float64)
+            bf_ret = 100.0 * float(np.sum((U_b.T @ (W_bfq - Wraw).astype(np.float64)) * id_b)) / max(float(np.sum(id_b * id_b)), 1e-12)
             w_base_q[mk] = Wb
             w_ideal[mk] = (Wb.astype(np.float64) + dW.astype(np.float64)).astype(np.float32)
             w_near[mk] = Wn
             w_abs[mk] = Wa
+            w_bf16_q[mk] = W_bfq
             near_rets.append(mn["nearest_subspace_ret_pct"])
             abs_rets.append(ma["absorbed_subspace_ret_pct"])
+            bf16_rets.append(bf_ret)
             fls.append(ma["flipped_codes_pct"])
             ohs.append(ma["quant_frob_overhead_pct"])
 
@@ -277,40 +288,48 @@ def run_exp2a_real_hf_lora() -> dict[str, Any]:
         _set_map(w_ideal); lg_i_fin = collect_last_logits(model, tok, fin_prompts); lg_i_gen = collect_last_logits(model, tok, GENERAL_EVAL_PROMPTS)
         _set_map(w_near); lg_n_fin = collect_last_logits(model, tok, fin_prompts); lg_n_gen = collect_last_logits(model, tok, GENERAL_EVAL_PROMPTS)
         _set_map(w_abs); lg_a_fin = collect_last_logits(model, tok, fin_prompts); lg_a_gen = collect_last_logits(model, tok, GENERAL_EVAL_PROMPTS)
+        _set_map(w_bf16_q); lg_bf_fin = collect_last_logits(model, tok, fin_prompts); lg_bf_gen = collect_last_logits(model, tok, GENERAL_EVAL_PROMPTS)
 
         # Measure live label-logit shift retention (Base -> Ideal vs Base -> Cand)
         sh_id = lg_i_fin[:, ordered_tids] - lg_b_fin[:, ordered_tids]
         id_n2 = float(np.sum(sh_id * sh_id))
         live_ret_near = 100.0 * float(np.sum((lg_n_fin[:, ordered_tids] - lg_b_fin[:, ordered_tids]) * sh_id)) / max(id_n2, 1e-12)
         live_ret_abs = 100.0 * float(np.sum((lg_a_fin[:, ordered_tids] - lg_b_fin[:, ordered_tids]) * sh_id)) / max(id_n2, 1e-12)
+        live_ret_bf16 = 100.0 * float(np.sum((lg_bf_fin[:, ordered_tids] - lg_b_fin[:, ordered_tids]) * sh_id)) / max(id_n2, 1e-12)
 
         ev_b = _eval_fin(lg_b_fin, lg_i_fin, lg_b_gen, lg_i_gen)
         ev_i = _eval_fin(lg_i_fin, lg_i_fin, lg_i_gen, lg_i_gen)
         ev_n = _eval_fin(lg_n_fin, lg_i_fin, lg_n_gen, lg_i_gen)
         ev_a = _eval_fin(lg_a_fin, lg_i_fin, lg_a_gen, lg_i_gen)
+        ev_bf = _eval_fin(lg_bf_fin, lg_i_fin, lg_bf_gen, lg_i_gen)
         # Drop verbose preds list from JSON
-        for d in (ev_b, ev_i, ev_n, ev_a):
+        for d in (ev_b, ev_i, ev_n, ev_a, ev_bf):
             d.pop("preds", None)
 
         fmt_reports[fmt] = {
             "mean_wt_subspace_ret_near_pct": round(float(np.mean(near_rets)), 2),
             "mean_wt_subspace_ret_abs_pct": round(float(np.mean(abs_rets)), 2),
+            "mean_wt_subspace_ret_bf16_then_q_pct": round(float(np.mean(bf16_rets)), 2),
             "wt_subspace_gain_pp": round(float(np.mean(abs_rets) - np.mean(near_rets)), 2),
             "live_logit_shift_ret_near_pct": round(live_ret_near, 2),
             "live_logit_shift_ret_abs_pct": round(live_ret_abs, 2),
+            "live_logit_shift_ret_bf16_then_q_pct": round(live_ret_bf16, 2),
             "live_logit_shift_gain_pp": round(live_ret_abs - live_ret_near, 2),
+            "grown_scale_blocks": grown_tot,
             "mean_flips_pct": round(float(np.mean(fls)), 2),
             "mean_frob_overhead_pct": round(float(np.mean(ohs)), 2),
             "base_4bit": ev_b,
             "ideal_merge": ev_i,
             "nearest_4bit_merge": ev_n,
             "absorbed_4bit_merge": ev_a,
+            "bf16_then_quant_ref": ev_bf,
         }
         print(
-            f"  [Exp 2A {fmt.upper():5s}] wt_ret: {np.mean(near_rets):.1f}% -> {np.mean(abs_rets):.1f}% ({np.mean(abs_rets)-np.mean(near_rets):+.1f}pp) "
-            f"| live_shift: {live_ret_near:.1f}% -> {live_ret_abs:.1f}% ({live_ret_abs-live_ret_near:+.1f}pp) "
-            f"| fin_KL: {ev_n['fin_kl_to_ideal_bits']:.4f}b -> {ev_a['fin_kl_to_ideal_bits']:.4f}b "
-            f"| acc: base={ev_b['fin_3class_acc_pct']:.1f}%, ideal={ev_i['fin_3class_acc_pct']:.1f}%, near={ev_n['fin_3class_acc_pct']:.1f}%, abs={ev_a['fin_3class_acc_pct']:.1f}%",
+            f"  [Exp 2A {fmt.upper():5s}] wt_ret: {np.mean(near_rets):.2f}% -> {np.mean(abs_rets):.2f}% ({np.mean(abs_rets)-np.mean(near_rets):+.1f}pp) "
+            f"[BF16->Q ref={np.mean(bf16_rets):.1f}%] | live_shift: {live_ret_near:.1f}% -> {live_ret_abs:.1f}% ({live_ret_abs-live_ret_near:+.1f}pp) "
+            f"| fin_KL: {ev_n['fin_kl_to_ideal_bits']:.4f}b -> {ev_a['fin_kl_to_ideal_bits']:.4f}b [BF16 ref={ev_bf['fin_kl_to_ideal_bits']:.4f}b] "
+            f"| gen_KL: {ev_n['gen_kl_to_ideal_bits']:.4f}b -> {ev_a['gen_kl_to_ideal_bits']:.4f}b [BF16 ref={ev_bf['gen_kl_to_ideal_bits']:.4f}b] "
+            f"| grown={grown_tot} | acc: base={ev_b['fin_3class_acc_pct']:.1f}%, ideal={ev_i['fin_3class_acc_pct']:.1f}%, near={ev_n['fin_3class_acc_pct']:.1f}%, abs={ev_a['fin_3class_acc_pct']:.1f}%",
             flush=True,
         )
         _restore()

@@ -1,13 +1,13 @@
 {
   "schema_version": "cortex.v71_1_lora_4bit_absorption.v1",
-  "timestamp_utc": "2026-12-23T15:14:59Z",
+  "timestamp_utc": "2026-12-23T16:34:02Z",
   "preregistration_file": "data/v71_1_preregistered_targets.json",
   "preregistration_sha256": "cef392312574274e1a50b77267dbd08db3facd2a42552b3a8f5d451e5544f2cd",
   "gpu_vram_mb": 0.0,
   "cpu_threads": 6,
-  "verdict": "PARTIAL_PASS",
+  "verdict": "PASS",
   "preregistered_checks": {
-    "L1_real_hf_lora_pass": false,
+    "L1_real_hf_lora_pass": true,
     "L2_scaling_7b_rank8_pass": true,
     "L3_seq3_master_free_q4k_pass": true,
     "L4_zero_shrunk_scales_pass": true
@@ -20,14 +20,17 @@
     "merged_matrices": 98,
     "formats": {
       "mxfp4": {
-        "mean_wt_subspace_ret_near_pct": 101.57,
-        "mean_wt_subspace_ret_abs_pct": 95.32,
-        "wt_subspace_gain_pp": -6.25,
-        "live_logit_shift_ret_near_pct": 83.63,
-        "live_logit_shift_ret_abs_pct": 90.54,
-        "live_logit_shift_gain_pp": 6.91,
-        "mean_flips_pct": 1.86,
-        "mean_frob_overhead_pct": 7.84,
+        "mean_wt_subspace_ret_near_pct": 0.4,
+        "mean_wt_subspace_ret_abs_pct": 90.14,
+        "mean_wt_subspace_ret_bf16_then_q_pct": 100.94,
+        "wt_subspace_gain_pp": 89.73,
+        "live_logit_shift_ret_near_pct": 6.0,
+        "live_logit_shift_ret_abs_pct": 74.73,
+        "live_logit_shift_ret_bf16_then_q_pct": 92.37,
+        "live_logit_shift_gain_pp": 68.73,
+        "grown_scale_blocks": 1,
+        "mean_flips_pct": 2.15,
+        "mean_frob_overhead_pct": 225.2,
         "base_4bit": {
           "fin_3class_acc_pct": 87.5,
           "agree_with_ideal_pct": 83.33,
@@ -43,29 +46,39 @@
           "gen_kl_to_ideal_bits": 0.0
         },
         "nearest_4bit_merge": {
-          "fin_3class_acc_pct": 87.5,
+          "fin_3class_acc_pct": 95.83,
           "agree_with_ideal_pct": 91.67,
-          "fin_kl_to_ideal_bits": 0.059456,
-          "fin_label_logit_mae": 0.6276,
-          "gen_kl_to_ideal_bits": 0.048359
+          "fin_kl_to_ideal_bits": 0.394071,
+          "fin_label_logit_mae": 2.17622,
+          "gen_kl_to_ideal_bits": 0.075219
         },
         "absorbed_4bit_merge": {
           "fin_3class_acc_pct": 95.83,
+          "agree_with_ideal_pct": 91.67,
+          "fin_kl_to_ideal_bits": 0.154826,
+          "fin_label_logit_mae": 0.74479,
+          "gen_kl_to_ideal_bits": 0.012703
+        },
+        "bf16_then_quant_ref": {
+          "fin_3class_acc_pct": 95.83,
           "agree_with_ideal_pct": 100.0,
-          "fin_kl_to_ideal_bits": 0.023997,
-          "fin_label_logit_mae": 0.35243,
-          "gen_kl_to_ideal_bits": 0.032805
+          "fin_kl_to_ideal_bits": 0.025899,
+          "fin_label_logit_mae": 0.23872,
+          "gen_kl_to_ideal_bits": 0.021413
         }
       },
       "q4k": {
-        "mean_wt_subspace_ret_near_pct": 13.13,
-        "mean_wt_subspace_ret_abs_pct": 95.85,
-        "wt_subspace_gain_pp": 82.72,
-        "live_logit_shift_ret_near_pct": 22.35,
-        "live_logit_shift_ret_abs_pct": 73.27,
-        "live_logit_shift_gain_pp": 50.92,
-        "mean_flips_pct": 2.56,
-        "mean_frob_overhead_pct": 28.39,
+        "mean_wt_subspace_ret_near_pct": 0.56,
+        "mean_wt_subspace_ret_abs_pct": 90.47,
+        "mean_wt_subspace_ret_bf16_then_q_pct": 100.36,
+        "wt_subspace_gain_pp": 89.91,
+        "live_logit_shift_ret_near_pct": 9.42,
+        "live_logit_shift_ret_abs_pct": 76.2,
+        "live_logit_shift_ret_bf16_then_q_pct": 99.99,
+        "live_logit_shift_gain_pp": 66.77,
+        "grown_scale_blocks": 3860,
+        "mean_flips_pct": 2.18,
+        "mean_frob_overhead_pct": 211.03,
         "base_4bit": {
           "fin_3class_acc_pct": 95.83,
           "agree_with_ideal_pct": 91.67,
@@ -81,23 +94,30 @@
           "gen_kl_to_ideal_bits": 0.0
         },
         "nearest_4bit_merge": {
-          "fin_3class_acc_pct": 95.83,
-          "agree_with_ideal_pct": 91.67,
-          "fin_kl_to_ideal_bits": 0.323546,
-          "fin_label_logit_mae": 2.16319,
-          "gen_kl_to_ideal_bits": 0.069763
-        },
-        "absorbed_4bit_merge": {
           "fin_3class_acc_pct": 100.0,
           "agree_with_ideal_pct": 95.83,
-          "fin_kl_to_ideal_bits": 0.145233,
-          "fin_label_logit_mae": 0.78906,
-          "gen_kl_to_ideal_bits": 0.023583
+          "fin_kl_to_ideal_bits": 0.31015,
+          "fin_label_logit_mae": 2.58333,
+          "gen_kl_to_ideal_bits": 0.058001
+        },
+        "absorbed_4bit_merge": {
+          "fin_3class_acc_pct": 95.83,
+          "agree_with_ideal_pct": 100.0,
+          "fin_kl_to_ideal_bits": 0.10245,
+          "fin_label_logit_mae": 0.73438,
+          "gen_kl_to_ideal_bits": 0.011534
+        },
+        "bf16_then_quant_ref": {
+          "fin_3class_acc_pct": 95.83,
+          "agree_with_ideal_pct": 100.0,
+          "fin_kl_to_ideal_bits": 0.007165,
+          "fin_label_logit_mae": 0.10417,
+          "gen_kl_to_ideal_bits": 0.026201
         }
       }
     },
     "total_shrunk_scales": 0,
-    "elapsed_sec": 517.91
+    "elapsed_sec": 564.22
   },
   "exp2bc_scaling_and_sequential": {
     "Qwen/Qwen2.5-1.5B-Instruct": {
@@ -113,51 +133,51 @@
       ],
       "exp2b_rank8_scaling": {
         "mxfp4": {
-          "nearest_live_ret_pct": 57.91,
-          "absorbed_live_ret_pct": 99.81,
-          "live_gain_pp": 41.9,
-          "nearest_kl_bits": 0.01125,
-          "absorbed_kl_bits": 0.01535,
-          "mean_flips_pct": 5.45,
-          "mean_oh_pct": 26.18
+          "nearest_live_ret_pct": 49.53,
+          "absorbed_live_ret_pct": 97.52,
+          "live_gain_pp": 47.99,
+          "nearest_kl_bits": 0.01697,
+          "absorbed_kl_bits": 0.01779,
+          "mean_flips_pct": 6.52,
+          "mean_oh_pct": 45.22
         },
         "q4k": {
-          "nearest_live_ret_pct": 77.04,
-          "absorbed_live_ret_pct": 99.03,
-          "live_gain_pp": 21.99,
-          "nearest_kl_bits": 0.00579,
-          "absorbed_kl_bits": 0.00758,
-          "mean_flips_pct": 3.82,
-          "mean_oh_pct": 8.97
+          "nearest_live_ret_pct": 63.24,
+          "absorbed_live_ret_pct": 100.92,
+          "live_gain_pp": 37.68,
+          "nearest_kl_bits": 0.0109,
+          "absorbed_kl_bits": 0.00951,
+          "mean_flips_pct": 5.78,
+          "mean_oh_pct": 24.98
         }
       },
       "exp2c_3step_master_free_q4k": {
         "tasks": {
           "TaskA_Code": {
-            "nearest_ret_pct": 67.44,
-            "absorbed_ret_pct": 104.25,
-            "gain_pp": 36.81
+            "nearest_ret_pct": 55.18,
+            "absorbed_ret_pct": 105.48,
+            "gain_pp": 50.3
           },
           "TaskB_Math": {
-            "nearest_ret_pct": 57.93,
-            "absorbed_ret_pct": 106.33,
-            "gain_pp": 48.4
+            "nearest_ret_pct": 40.8,
+            "absorbed_ret_pct": 108.02,
+            "gain_pp": 67.22
           },
           "TaskC_Multi": {
-            "nearest_ret_pct": 64.72,
-            "absorbed_ret_pct": 102.91,
-            "gain_pp": 38.19
+            "nearest_ret_pct": 44.02,
+            "absorbed_ret_pct": 103.33,
+            "gain_pp": 59.31
           }
         },
-        "mean_nearest_ret_pct": 63.36,
-        "mean_absorbed_ret_pct": 104.5,
-        "min_absorbed_ret_pct": 102.91,
-        "mean_gain_pp": 41.13,
-        "nearest_kl_bits": 0.0169,
-        "absorbed_kl_bits": 0.01993
+        "mean_nearest_ret_pct": 46.67,
+        "mean_absorbed_ret_pct": 105.61,
+        "min_absorbed_ret_pct": 103.33,
+        "mean_gain_pp": 58.94,
+        "nearest_kl_bits": 0.02029,
+        "absorbed_kl_bits": 0.02021
       },
       "total_shrunk_scales": 0,
-      "elapsed_sec": 55.82
+      "elapsed_sec": 47.1
     },
     "Qwen/Qwen2.5-7B-Instruct": {
       "model_id": "Qwen/Qwen2.5-7B-Instruct",
@@ -172,52 +192,52 @@
       ],
       "exp2b_rank8_scaling": {
         "mxfp4": {
-          "nearest_live_ret_pct": 44.43,
-          "absorbed_live_ret_pct": 100.34,
-          "live_gain_pp": 55.91,
-          "nearest_kl_bits": 0.00495,
-          "absorbed_kl_bits": 0.00866,
-          "mean_flips_pct": 4.27,
-          "mean_oh_pct": 24.2
+          "nearest_live_ret_pct": 30.26,
+          "absorbed_live_ret_pct": 102.51,
+          "live_gain_pp": 72.25,
+          "nearest_kl_bits": 0.00574,
+          "absorbed_kl_bits": 0.01446,
+          "mean_flips_pct": 5.69,
+          "mean_oh_pct": 60.64
         },
         "q4k": {
-          "nearest_live_ret_pct": 59.78,
-          "absorbed_live_ret_pct": 101.4,
-          "live_gain_pp": 41.62,
-          "nearest_kl_bits": 0.01266,
-          "absorbed_kl_bits": 0.01174,
-          "mean_flips_pct": 4.25,
-          "mean_oh_pct": 15.72
+          "nearest_live_ret_pct": 41.25,
+          "absorbed_live_ret_pct": 103.03,
+          "live_gain_pp": 61.78,
+          "nearest_kl_bits": 0.00935,
+          "absorbed_kl_bits": 0.00791,
+          "mean_flips_pct": 5.69,
+          "mean_oh_pct": 43.45
         }
       },
       "exp2c_3step_master_free_q4k": {
         "tasks": {
           "TaskA_Code": {
-            "nearest_ret_pct": 54.68,
-            "absorbed_ret_pct": 104.57,
-            "gain_pp": 49.89
+            "nearest_ret_pct": 38.12,
+            "absorbed_ret_pct": 104.93,
+            "gain_pp": 66.82
           },
           "TaskB_Math": {
-            "nearest_ret_pct": 40.06,
-            "absorbed_ret_pct": 103.78,
-            "gain_pp": 63.72
+            "nearest_ret_pct": 21.15,
+            "absorbed_ret_pct": 105.23,
+            "gain_pp": 84.07
           },
           "TaskC_Multi": {
-            "nearest_ret_pct": 45.52,
-            "absorbed_ret_pct": 101.78,
-            "gain_pp": 56.26
+            "nearest_ret_pct": 24.08,
+            "absorbed_ret_pct": 102.63,
+            "gain_pp": 78.54
           }
         },
-        "mean_nearest_ret_pct": 46.75,
-        "mean_absorbed_ret_pct": 103.38,
-        "min_absorbed_ret_pct": 101.78,
-        "mean_gain_pp": 56.62,
-        "nearest_kl_bits": 0.03064,
-        "absorbed_kl_bits": 0.03107
+        "mean_nearest_ret_pct": 27.78,
+        "mean_absorbed_ret_pct": 104.26,
+        "min_absorbed_ret_pct": 102.63,
+        "mean_gain_pp": 76.48,
+        "nearest_kl_bits": 0.00831,
+        "absorbed_kl_bits": 0.01655
       },
       "total_shrunk_scales": 0,
-      "elapsed_sec": 214.96
+      "elapsed_sec": 226.29
     }
   },
-  "sha256": "59c436a55e2051b2a448032f6042e01b15f9579062e8c2514eac659d81dcaa25"
+  "sha256": "939792a68ced40b9ff3769ee717df377c202a8f704d0d20ab647f97ab28617d7"
 }

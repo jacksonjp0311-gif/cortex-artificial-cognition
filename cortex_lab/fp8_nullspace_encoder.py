@@ -155,9 +155,15 @@ def compute_mxfp4_ue8m0_scales(
     values: np.ndarray,
     *,
     minimum_scales: np.ndarray | None = None,
+    preserve_base_scales: np.ndarray | None = None,
     group_size: int = MXFP4_GROUP_SIZE,
 ) -> np.ndarray:
-    """Compute covering [rows, cols // group_size] UE8M0 group scales for 4-bit MXFP4 E2M1."""
+    """Compute covering [rows, cols // group_size] UE8M0 group scales for 4-bit MXFP4 E2M1.
+
+    When `preserve_base_scales` is provided, keeps existing UE8M0 exponents bit-for-bit frozen
+    on every group that fits within half an outer ULP of the E2M1 ceiling (<= 7.0 * base_scale),
+    only stepping up exponents on strictly overflowing groups (0 shrunk scales, 0 spurious 2x jumps).
+    """
     arr = np.asarray(values, dtype=np.float32)
     rows, cols = arr.shape
     cb = (cols + group_size - 1) // group_size
@@ -167,7 +173,13 @@ def compute_mxfp4_ue8m0_scales(
     safe = np.maximum(grp_max, np.float32(1e-30))
     exp_raw = np.ceil(np.log2(safe / np.float32(_MAX_E2M1))).astype(np.int32) + 127
     exp_u8 = np.clip(exp_raw, 1, 254).astype(np.uint8)
-    if minimum_scales is not None:
+    if preserve_base_scales is not None:
+        base_u8 = np.ascontiguousarray(preserve_base_scales).view(np.uint8)
+        base_sc = np.ldexp(np.float32(1.0), base_u8.astype(np.int32) - 127).astype(np.float32)
+        # Outer E2M1 interval [4.0, 6.0] has ULP=2.0 -> half-ULP tolerance ceiling is 7.0 * base_sc
+        overflow = grp_max > (np.float32(7.0) * base_sc)
+        exp_u8 = np.where(overflow, np.maximum(exp_u8, base_u8), base_u8)
+    elif minimum_scales is not None:
         exp_u8 = np.maximum(exp_u8, np.ascontiguousarray(minimum_scales).view(np.uint8))
     return exp_u8
 
@@ -569,11 +581,15 @@ def compute_q4k_params(
     values: np.ndarray,
     *,
     minimum_d: np.ndarray | None = None,
+    preserve_base_params: dict[str, np.ndarray] | None = None,
 ) -> dict[str, np.ndarray]:
     """
     Compute native GGUF Q4_K-style 256-superblock / 8x32-subblock 6-bit affine scale & min parameters.
     Each 32-weight sub-block represents w_hat = d_eff * q - m_eff with q in {0..15},
     d_eff = fp16(d_super) * sc_6b (0..63), m_eff = fp16(dmin_super) * m_6b (0..63).
+    When `preserve_base_params` is given, keeps every non-overflowing 256-weight super-block
+    bit-for-bit identical to the base Q4_K parameters (within half-ULP [-m_eff - 0.5*d_eff, 15.5*d_eff - m_eff]),
+    only recomputing super-blocks that strictly overflow (0 shrunk scales, 0 spurious scale drift).
     When `minimum_d` is given, enforces d_eff >= minimum_d (0 shrunk sub-block scales).
     """
     arr = np.asarray(values, dtype=np.float32)
@@ -592,8 +608,11 @@ def compute_q4k_params(
     raw_d = (bmax - bmin) / np.float32(15.0)
     raw_m = -bmin  # >= 0
 
-    if minimum_d is not None:
-        raw_d = np.maximum(raw_d, minimum_d.reshape(rows, n_super, Q4K_SUBS_PER_SUPER))
+    eff_min_d = minimum_d
+    if preserve_base_params is not None and eff_min_d is None:
+        eff_min_d = preserve_base_params["d_eff"]
+    if eff_min_d is not None:
+        raw_d = np.maximum(raw_d, eff_min_d.reshape(rows, n_super, Q4K_SUBS_PER_SUPER))
 
     max_d = np.maximum(raw_d.max(axis=-1, keepdims=True), np.float32(1e-30))
     max_m = np.maximum(raw_m.max(axis=-1, keepdims=True), np.float32(1e-30))
@@ -610,9 +629,9 @@ def compute_q4k_params(
     d_eff = (d_sup_f32 * sc_6b.astype(np.float32)).reshape(rows, n_super * Q4K_SUBS_PER_SUPER)
     m_eff = (m_sup_f32 * m_6b.astype(np.float32)).reshape(rows, n_super * Q4K_SUBS_PER_SUPER)
 
-    if minimum_d is not None:
+    if eff_min_d is not None:
         # Ensure strict non-shrinking even after FP16 + 6-bit rounding
-        min_flat = minimum_d.reshape(rows, n_super * Q4K_SUBS_PER_SUPER)
+        min_flat = eff_min_d.reshape(rows, n_super * Q4K_SUBS_PER_SUPER)
         under = d_eff < (min_flat - 1e-12)
         if np.any(under):
             sc_flat = sc_6b.reshape(rows, n_super * Q4K_SUBS_PER_SUPER)
@@ -621,9 +640,27 @@ def compute_q4k_params(
             sc_6b = sc_flat.reshape(rows, n_super, Q4K_SUBS_PER_SUPER)
             d_eff = sup_rep * sc_flat.astype(np.float32)
 
+    d_super_2d = d_super.reshape(rows, n_super)
+    dmin_super_2d = dmin_super.reshape(rows, n_super)
+
+    if preserve_base_params is not None:
+        bd = preserve_base_params["d_eff"].reshape(rows, n_super, Q4K_SUBS_PER_SUPER)
+        bm = preserve_base_params["m_eff"].reshape(rows, n_super, Q4K_SUBS_PER_SUPER)
+        lo_ok = bmin >= (-bm - np.float32(0.5) * bd - np.float32(1e-7))
+        hi_ok = bmax <= (np.float32(15.5) * bd - bm + np.float32(1e-7))
+        ov_sup = np.any(~(lo_ok & hi_ok), axis=-1)  # (rows, n_super)
+        ov_sub = ov_sup[:, :, None]
+        ov_flat = np.repeat(ov_sup, Q4K_SUBS_PER_SUPER, axis=1)
+        d_super_2d = np.where(ov_sup, d_super_2d, preserve_base_params["d_super"])
+        dmin_super_2d = np.where(ov_sup, dmin_super_2d, preserve_base_params["dmin_super"])
+        sc_6b = np.where(ov_sub, sc_6b, preserve_base_params["sc_6b"])
+        m_6b = np.where(ov_sub, m_6b, preserve_base_params["m_6b"])
+        d_eff = np.where(ov_flat, d_eff, preserve_base_params["d_eff"])
+        m_eff = np.where(ov_flat, m_eff, preserve_base_params["m_eff"])
+
     return {
-        "d_super": d_super.reshape(rows, n_super),
-        "dmin_super": dmin_super.reshape(rows, n_super),
+        "d_super": d_super_2d,
+        "dmin_super": dmin_super_2d,
         "sc_6b": sc_6b,
         "m_6b": m_6b,
         "d_eff": d_eff.astype(np.float32),

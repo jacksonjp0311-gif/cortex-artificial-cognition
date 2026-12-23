@@ -188,18 +188,20 @@ def absorb_rank_r_4bit(
     fmt_l = fmt.lower()
 
     if fmt_l == "mxfp4":
-        min_sc = base_scales if (preserve_scale_floor and base_scales is not None) else None
-        scales_obj = compute_mxfp4_ue8m0_scales(Wi, minimum_scales=min_sc)
+        pres_sc = base_scales if (preserve_scale_floor and base_scales is not None) else None
+        scales_obj = compute_mxfp4_ue8m0_scales(Wi, preserve_base_scales=pres_sc)
         shrunk = int((scales_obj.astype(np.int16) - base_scales.astype(np.int16) < 0).sum()) if base_scales is not None else 0
+        grown = int((scales_obj.astype(np.int16) - base_scales.astype(np.int16) > 0).sum()) if base_scales is not None else 0
         sc_exp = _expanded_scales_1d(scales_obj, rows, cols)
         off_exp = np.zeros_like(sc_exp)
         svals, scodes, full_cb = _MX_SORTED_VALUES, _MX_UNIQUE_CODES, E2M1_CODEBOOK
         orig_nib = unpack_mxfp4_nibbles(original_packed) if original_packed is not None else None
         fmt_name = "MXFP4_E2M1_UE8M0_1x32"
     elif fmt_l == "q4k":
-        min_d = base_scales["d_eff"] if (preserve_scale_floor and base_scales is not None) else None
-        scales_obj = compute_q4k_params(Wi, minimum_d=min_d)
+        pres_p = base_scales if (preserve_scale_floor and base_scales is not None) else None
+        scales_obj = compute_q4k_params(Wi, preserve_base_params=pres_p)
         shrunk = int((scales_obj["d_eff"] < (base_scales["d_eff"] - 1e-7)).sum()) if base_scales is not None else 0
+        grown = int((scales_obj["d_eff"] > (base_scales["d_eff"] + 1e-7)).sum()) if base_scales is not None else 0
         sc_exp, off_exp = _expand_q4k_params(scales_obj, rows, cols)
         svals, scodes, full_cb = _Q4K_SORTED_VALUES, _Q4K_SORTED_CODES, _Q4K_SORTED_VALUES
         orig_nib = unpack_mxfp4_nibbles(original_packed) if original_packed is not None else None
@@ -260,6 +262,7 @@ def absorb_rank_r_4bit(
         "lam_sig": float(lam_sig),
         "sigma_power": float(sigma_power),
         "shrunk_scale_blocks": shrunk,
+        "grown_scale_blocks": grown,
         "nearest_subspace_ret_pct": round(near_ret, 2),
         "absorbed_subspace_ret_pct": round(fin_ret, 2),
         "subspace_gain_pp": round(fin_ret - near_ret, 2),

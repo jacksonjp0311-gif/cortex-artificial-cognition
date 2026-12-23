@@ -113,3 +113,35 @@ def test_sefq_quantize_matrix_reduces_top_spectral_error():
         err_sefq = float(np.linalg.norm(s[:, None] * (U.T @ (W_sefq - W))))
         assert err_sefq < err_near * 0.65, f"Expected >1.5x sigma-weighted spectral error drop in {fmt}, got {err_near} -> {err_sefq}"
         assert mt["quant_frob_overhead_pct"] < 12.0
+
+
+def test_zero_drift_scale_preservation_on_small_lora():
+    """Verify non-overflowing MXFP4 and Q4_K base scales stay bit-for-bit frozen (0 shrunk, 0 grown)."""
+    rng = np.random.default_rng(404)
+    m, n, r = 512, 512, 8
+    W_raw = rng.normal(0.0, 0.08, size=(m, n)).astype(np.float32)
+    B, _ = np.linalg.qr(rng.normal(size=(m, r)).astype(np.float32), mode="reduced")
+    delta_W = (B @ rng.normal(0.0, 0.010, size=(r, n)).astype(np.float32)).astype(np.float32)
+
+    for fmt in ("mxfp4", "q4k"):
+        if fmt == "mxfp4":
+            sb = compute_mxfp4_ue8m0_scales(W_raw)
+            pkb = encode_mxfp4_nearest(W_raw, sb)
+            Wb = decode_mxfp4_e2m1_ue8m0(pkb, sb)
+        else:
+            sb = compute_q4k_params(W_raw)
+            pkb = encode_q4k_nearest(W_raw, sb)
+            Wb = decode_q4k_affine(pkb, sb)
+
+        _, sc_a, _, m_a = absorb_rank_r_4bit(
+            Wb, delta_W, fmt=fmt, base_scales=sb, original_packed=pkb, rank_r=r, lam_sig=25.0, sweeps=2,
+        )
+        assert m_a["shrunk_scale_blocks"] == 0
+        assert m_a["grown_scale_blocks"] == 0
+        assert m_a["nearest_subspace_ret_pct"] < 5.0
+        assert m_a["absorbed_subspace_ret_pct"] > 90.0
+        if fmt == "mxfp4":
+            assert np.array_equal(sc_a, sb)
+        else:
+            assert np.array_equal(sc_a["d_eff"], sb["d_eff"])
+            assert np.array_equal(sc_a["m_eff"], sb["m_eff"])
