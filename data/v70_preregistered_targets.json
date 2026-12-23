@@ -1,0 +1,24 @@
+{
+  "schema_version": "cortex.v70_preregistration.v1",
+  "created_utc": "2026-12-23T11:45:00Z",
+  "methodology_charter": "CLAIMS_AUDIT.md v69.0.1 compliant: committed in its own commit prior to behavioral execution; public HF checkpoints only; real forward-pass logit KL in bits; zero assigned KL; failed checks reported as failures.",
+  "models": [
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "Qwen/Qwen2.5-7B-Instruct (auto-gated on >= 20 GB free OS RAM)"
+  ],
+  "deconfliction_contract": {
+    "gpu_vram_mb": 0.0,
+    "cpu_threads": 6,
+    "windows_priority": "BELOW_NORMAL_PRIORITY_CLASS",
+    "ram_guard_7b_min_free_gb": 20.0
+  },
+  "preregistered_thresholds": {
+    "T1_weight_space_fp8_leak_reduction_x": 50.0,
+    "T2_live_protected_logit_error_reduction_x": 1.5,
+    "T3_live_protected_kl_reduction_x": 1.3,
+    "T4_surgical_target_shift_retention_pct": 95.0,
+    "T5_mxfp4_live_signal_retention_gain_pp": 25.0,
+    "T6_zero_shrunk_scales": 0
+  }
+}
