@@ -1,0 +1,23 @@
+{
+  "schema_version": "cortex.v71_2_preregistration.v1",
+  "created_utc": "2026-12-23T14:54:00Z",
+  "methodology_charter": "CLAIMS_AUDIT.md v69.0.1 compliant: committed in its own standalone commit prior to executing scripts/run_v71_2_pullback_jacobian_proof.py; tests Cross-Language SwiGLU Pulled-Back Output Jacobian prompt-invariance and held-out live protected-token logit MAE reduction across D1 (1 SwiGLU MLP), D2 (1 Attn + 1 MLP), and D4 (3 blocks) on Qwen2.5-1.5B, SmolLM2-1.7B, and Qwen2.5-7B at 0.0 MB GPU VRAM.",
+  "models": [
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "Qwen/Qwen2.5-7B-Instruct (auto-gated on >= 20 GB free OS RAM)"
+  ],
+  "deconfliction_contract": {
+    "gpu_vram_mb": 0.0,
+    "cpu_threads": 6,
+    "windows_priority": "BELOW_NORMAL_PRIORITY_CLASS",
+    "ram_guard_7b_min_free_gb": 20.0
+  },
+  "preregistered_thresholds": {
+    "P1_d1_jacobian_top64_prompt_invariance_pct": 85.0,
+    "P2_d1_pullback_heldout_mae_drop_x": 1.6,
+    "P3_d1_pullback_beats_static_q36": true,
+    "P4_d2_pullback_beats_static_q36": true,
+    "P5_zero_shrunk_scales": 0
+  }
+}
