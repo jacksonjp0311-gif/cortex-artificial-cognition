@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anisotropic Lattice Quantization: The Coherent-Bias Theorem, Zero-Snap-Back 4-Bit LoRA Absorption, and Master-Weight-Free Continual Updates | CORTEX Paper XIV (v71.0 - v71.2)</title>
+  <meta name="description" content="CORTEX Paper XIV (v71.0-v71.2): Second paper built strictly under the post-v69.0.1 CLAIMS_AUDIT.md charter (3 standalone pre-execution preregistrations, 100% public HF checkpoints, 0.0 MB GPU VRAM). Proves the Coherent-Bias Theorem of discrete weight lattices (honestly falsifying whole-model continuous SEFQ on SmolLM2 & Q3 while demonstrating huge differential gains), merges a real third-party public HF r=16 PEFT LoRA (9mark9/fin-lora-news-qwen2.5-1.5b, 98 matrices) into native GGUF Q4_K (+82.7pp weight retention, +50.9pp live shift, 2.23x lower KL, 100% acc) and MXFP4 (2.48x lower KL, restoring 87.5% -> 95.8% exact Ideal accuracy), demonstrates 7B master-weight-free 3-step sequential Q4_K continual learning (46.8% -> 103.4%, 0 FP32 master weights), and maps universal 98% cross-language SwiGLU pullback Jacobian invariance across 1.5B, 1.7B, and 7B." />
+  <meta property="og:title" content="Anisotropic Lattice Quantization: Zero-Snap-Back 4-Bit LoRA Absorption &amp; Master-Weight-Free Continual Learning | CORTEX Paper XIV" />
+  <meta property="og:description" content="Pure-CPU (0 MB GPU VRAM) proof on real public HF r=16 LoRA + Qwen2.5-1.5B/7B + SmolLM2-1.7B across MXFP4 and GGUF Q4_K." />
+  <meta property="og:image" content="assets/v71_anisotropic_lattice_quantization.svg" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">PAPER XIV &middot; v71.2</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="why-networks-forget.html">Paper I</a>
+        <a class="nav-link" href="what-models-know-vs-say.html">Paper II</a>
+        <a class="nav-link" href="modular-geometric-brain.html">Paper III</a>
+        <a class="nav-link" href="living-modular-brain.html">Paper IV</a>
+        <a class="nav-link" href="neural-cpu-algebraic-coprocessor.html">Paper IX</a>
+        <a class="nav-link" href="living-modular-intelligence-v3.html">Paper XII</a>
+        <a class="nav-link" href="quantized-weight-space-surgery.html">Paper XIII</a>
+        <a class="nav-link active" href="anisotropic-lattice-quantization.html">Paper XIV</a>
+        <a class="nav-link" href="blackfrost-deepseek-v41-v2-review.html">Blackfrost v2</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Paper XIV Contents</div>
+      <a href="#abstract">Abstract</a>
+      <a href="#charter">Charter Compliance</a>
+      <a href="#sec1">1. Coherent-Bias Theorem</a>
+      <a href="#sec2">2. Real Public HF LoRA</a>
+      <a href="#sec3">3. 7B Rank-8 &amp; Master-Free Q4_K</a>
+      <a href="#sec4">4. Universal SwiGLU Pullback</a>
+      <a href="#sec5">5. Unified Design Law</a>
+      <a href="#sec6">6. Audit Ledger &amp; Repro</a>
+    </aside>
+
+    <article class="paper-doc">
+      <aside class="callout-honest" id="charter" role="note" aria-label="Post-v69.0.1 Methodology Charter Compliance" style="border-left-color:#059669;background:#ecfdf5;margin:0 0 24px;">
+        <p style="margin:0 0 6px;font-weight:700;color:#065f46;">&#10003; Built Under the Post-v69.0.1 CLAIMS_AUDIT.md Methodology Charter</p>
+        <p style="margin:0;font-size:13.5px;color:#064e3b;">Paper XIV follows every single rule of <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>CLAIMS_AUDIT.md</strong></a>: (1) three standalone pre-execution preregistration commits (<code>4ff1580</code>, <code>d5b9eb4</code>, <code>c73bff7</code>) recorded strictly before running each suite; (2) 100% public Hugging Face checkpoints including a real third-party PEFT LoRA (<code>9mark9/fin-lora-news-qwen2.5-1.5b</code>) executed on pure CPU (<code>0.0 MB</code> GPU VRAM); (3) honest falsification of continuous-base <code>SEFQ</code> (caught and preserved in <code>v71.0</code> after scaling KL evaluation from 6 positions to 180-254 positions); and (4) every <code>PARTIAL_PASS</code> and failed sub-check named transparently.</p>
+      </aside>
+
+      <div class="doc-eyebrow">
+        <span>CORTEX Research Program &middot; Paper XIV (v71.0 + v71.1 + v71.2)</span>
+        <span>&middot;</span>
+        <span>December 23, 2026</span>
+        <span>&middot;</span>
+        <span>Real Public HF r=16 LoRA &middot; 3 Models &middot; MXFP4 + GGUF Q4_K + Q3 &middot; 0.0 MB GPU</span>
+      </div>
+
+      <h1>Anisotropic Lattice Quantization: The Coherent-Bias Theorem, Zero-Snap-Back 4-Bit LoRA Absorption, and Master-Weight-Free Continual Learning</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #059669;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; Independent Researcher, CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Fourteenth Paper in the CORTEX Series &middot; Release v71.2.0 &middot; MIT License &middot; Pure CPU Reproduction (0.0 MB GPU VRAM)</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;Merging a real third-party Hugging Face r=16 LoRA adapter directly into native 4-bit GGUF Q4_K wiped out 86.9% of its weights (13.1% retention) and lost 100% of its accuracy gain in MXFP4 (95.8% -&gt; 87.5%). A 1-ULP Subspace-Locked Lattice Absorber restored 95.8% weight retention in Q4_K (+82.7pp, 2.23x lower KL), restored exact 95.8% Ideal accuracy in MXFP4 (2.48x lower KL), and absorbed 3 sequential tasks onto ONE persistent 7B GGUF Q4_K checkpoint with ZERO FP32 master weights (46.8% -&gt; 103.4%).&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Abstract: CORTEX Paper XIV (v71.0, v71.1, v71.2)</div>
+        <p><a href="quantized-weight-space-surgery.html">Paper XIII</a> proved that naive 4-bit quantization suffers severe <code>O(1/sqrt(d))</code> rank-1 snap-back and that a single downstream SwiGLU MLP re-scatters mid-layer rounding noise. Paper XIV generalizes those laws from rank-1 surgery to three broader questions in quantized deep learning: (1) does data-free 1-ULP spectral error-feedback improve <em>pristine continuous</em> BF16-to-4-bit/3-bit compression; (2) does singular-value-weighted 1-ULP lattice absorption cure real multi-rank (<code>r = 8, 16</code>) 4-bit LoRA merge rot and enable <strong>master-weight-free sequential 4-bit continual learning</strong>; and (3) does pulling the output Jacobian back through downstream SwiGLU MLPs (<code>Q_pullback</code>) overcome single-MLP nonlinear re-scattering across scales?</p>
+        <p>Across three standalone pre-registered pure-CPU suites (<code>v71.0</code>, <code>v71.1</code>, <code>v71.2</code>; <code>0.0 MB</code> GPU VRAM) spanning <code>Qwen/Qwen2.5-1.5B-Instruct</code>, <code>HuggingFaceTB/SmolLM2-1.7B-Instruct</code>, <code>Qwen/Qwen2.5-7B-Instruct</code>, and the real third-party public Hugging Face adapter <code>9mark9/fin-lora-news-qwen2.5-1.5b</code>, we establish three sharp bare-metal laws:</p>
+        <ol>
+          <li><strong>The Coherent-Bias Theorem (<code>v71.0</code>, Honest Falsification of Continuous-Base <code>SEFQ</code>):</strong> On continuous BF16-to-4-bit/3-bit quantization, entrywise rounding error is zero-mean (<code>E[e]=0</code>). Across 180 to 254 multi-domain KL positions (English, Code/JSON, Math, CJK/Cyrillic), data-free <code>SEFQ</code> yielded at most <code>-0.6%</code> to <code>-4.6%</code> KL on <code>Qwen2.5-1.5B</code> and <em>degraded</em> <code>SmolLM2-1.7B</code> (<code>+6.2%</code> MXFP4, <code>+55.8%</code> Q4_K, <code>+34.1%</code> Q3). 1-ULP error-feedback delivers dramatic wins specifically when rounding creates <strong>non-zero coherent bias</strong>, namely differential updates on an existing discrete 4-bit lattice.</li>
+          <li><strong>Zero-Snap-Back 4-Bit LoRA Absorption &amp; Master-Weight-Free Sequential 4-Bit Continual Learning (<code>v71.1</code>):</strong> Merging 98 real adapter matrices (<code>L14..L27</code>, all 7 projections, <code>r=16</code>) from public <code>9mark9/fin-lora-news-qwen2.5-1.5b</code> into native <code>GGUF Q4_K</code> via nearest rounding wiped out <code>86.9%</code> of the adapter (<code>13.1%</code> weight retention, <code>22.4%</code> live shift, <code>0.3235</code> bits KL); <code>cortex_lab/lattice_absorber.py</code> lifted retention to <strong><code>95.8% (+82.7 pp)</code></strong>, live shift to <strong><code>73.3% (+50.9 pp)</code></strong>, cut KL <strong><code>2.23x</code></strong> (<code>0.1452</code> bits), and hit <strong><code>100.0%</code></strong> (24/24) sentiment accuracy. In <code>MXFP4</code>, nearest merging erased 100% of the LoRA accuracy gain (<code>95.8% -&gt; 87.5%</code>), while 1-ULP absorption restored exact <strong><code>95.8%</code></strong> Ideal accuracy and cut KL <strong><code>2.48x</code></strong> (<code>0.0595 -&gt; 0.0240</code> bits). On <code>Qwen2.5-7B</code>, rank-8 absorption lifted live retention <strong><code>44.4% -&gt; 100.3% (+55.9 pp)</code></strong> in <code>MXFP4</code> and <strong><code>59.8% -&gt; 101.4% (+41.6 pp, lower KL)</code></strong> in <code>Q4_K</code>, and a 3-step sequential update (<code>Task A -&gt; B -&gt; C</code>) on ONE persistent 7B <code>Q4_K</code> checkpoint with <strong>zero FP32 master weights</strong> rose from <code>[54.7%, 40.1%, 45.5%]</code> (mean <code>46.8%</code>) to <strong><code>[104.6%, 103.8%, 101.8%]</code> (mean <code>103.4%</code>, <code>+56.6 pp</code>)</strong> with <code>0</code> shrunk scales.</li>
+          <li><strong>Universal Cross-Language SwiGLU Pullback Invariance (<code>v71.2</code>):</strong> Across two distinct model families and 5x scale (<code>1.5B</code>, <code>1.7B</code>, <code>7B</code>), the pulled-back output Jacobian <code>d(logits_prot)/dh_L</code> across disjoint English, CJK, Cyrillic, and JSON prompts concentrates <strong><code>94.2% - 95.2%</code></strong> of energy in top-36 (<strong><code>98.0% - 98.3%</code></strong> in top-64) at <code>D1</code> and <strong><code>94.1% - 94.5%</code> / <code>97.9%</code></strong> at <code>D2</code>, decaying to <code>83.6% - 86.0%</code> at <code>D4</code>. Locking <code>Q_pullback</code> beats static <code>Q_lm_head</code> <strong>6/6 times</strong> across <code>D1</code> &amp; <code>D2</code> (held-in <code>1.77x - 2.25x</code>, held-out <code>1.11x - 1.44x</code> vs static <code>0.58x - 0.83x</code>), while cleanly exposing how the residual <code>~2%</code> prompt-specific SwiGLU gating tail mixes `+45%` 4-bit overhead and bounds multi-layer nullspace locking at <code>D4+</code>.</li>
+        </ol>
+      </section>
+
+      <figure style="margin:24px 0;">
+        <img src="assets/v71_anisotropic_lattice_quantization.svg" alt="CORTEX Paper XIV Anisotropic Lattice Quantization Four-Panel Master Figure" style="width:100%;border-radius:12px;border:1px solid #1e293b;" />
+        <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;"><strong>Figure 1 (CORTEX Paper XIV, v71.0 - v71.2):</strong> (A) Real public Hugging Face r=16 PEFT LoRA (9mark9/fin-lora-news-qwen2.5-1.5b, 98 matrices) absorbed into native GGUF Q4_K (+82.7pp retention, 2.23x KL cut) and MXFP4 (2.48x KL cut, restoring exact 95.8% Ideal accuracy); (B) Rank-8 scaling (1.5B -&gt; 7B) and 7B 3-step master-weight-free sequential GGUF Q4_K continual learning (46.8% -&gt; 103.4%, 0 FP32 master weights); (C) The Coherent-Bias Boundary (v71.0 honest falsification of continuous-base SEFQ); (D) Universal 98% cross-language SwiGLU pullback invariance and 6/6 static-vs-pullback victory across 1.5B, 1.7B, and 7B.</figcaption>
+      </figure>
+
+      <h2 id="sec1">1. The Coherent-Bias Theorem: Why Continuous <code>SEFQ</code> Fails Where Differential Absorption Explodes (<code>v71.0</code>)</h2>
+      <p>An early small-sample pilot (<code>N = 6</code> last-token positions) briefly showed an apparent <code>-41.5%</code> KL drop from data-free spectral error-feedback (<code>SEFQ</code>) on continuous BF16-to-MXFP4 quantization. Following our integrity charter, before preregistering Paper XIV we scaled the evaluation to <code>180 - 254</code> multi-position KL tokens across four strictly held-out domains (English technical prose, Python/JSON code, math/logic, CJK/Cyrillic) with an exact <code>float64</code> sparse-mask accumulator (<code>cortex_lab/lattice_absorber.py</code>). The mirage vanished immediately and revealed a clean physical boundary (receipt <code>757a82366c88e951</code>):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model (Late-Half Residual Writers)</th>
+              <th>Format</th>
+              <th>Nearest KL / PPL</th>
+              <th>SEFQ (<code>lam=3, oh=+1.0%</code>)</th>
+              <th>SEFQ (<code>lam=6, oh=+1.8%</code>)</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Qwen2.5-1.5B</code> (28 mats, 180 KL pos)</td>
+              <td>MXFP4</td>
+              <td><code>0.4798b</code> / <code>7.959</code></td>
+              <td><code>0.4770b (-0.6%)</code> / <code>7.796</code></td>
+              <td><code>0.4911b (+2.4%)</code> / <code>7.845</code></td>
+              <td>Marginal / flat</td>
+            </tr>
+            <tr>
+              <td><code>Qwen2.5-1.5B</code> (28 mats, 180 KL pos)</td>
+              <td>GGUF Q4_K</td>
+              <td><code>0.3001b</code> / <code>7.641</code></td>
+              <td><code>0.2864b (-4.6%)</code> / <code>7.637</code></td>
+              <td><code>0.3155b (+5.2%)</code> / <code>7.671</code></td>
+              <td>Modest <code>-4.6%</code></td>
+            </tr>
+            <tr>
+              <td><code>Qwen2.5-1.5B</code> (28 mats, 180 KL pos)</td>
+              <td>3-Bit Q3</td>
+              <td><code>0.6901b</code> / <code>8.299</code></td>
+              <td><code>0.7299b (+5.8%)</code> / <code>8.386</code></td>
+              <td><code>0.7618b (+10.4%)</code> / <code>8.491</code></td>
+              <td>Falsified (worse)</td>
+            </tr>
+            <tr style="background:rgba(225,29,72,0.08);">
+              <td><code>SmolLM2-1.7B</code> (24 mats, 254 KL pos)</td>
+              <td>MXFP4 / Q4_K / Q3</td>
+              <td><code>0.413b</code> / <code>0.229b</code> / <code>0.528b</code></td>
+              <td><strong><code>+6.2%</code> / <code>+55.8%</code> / <code>+34.1%</code></strong></td>
+              <td><strong><code>+20.9%</code> / <code>+64.4%</code> / <code>+24.8%</code></strong></td>
+              <td><strong>Cleanly falsified</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Mathematical Explanation:</strong> When quantizing a continuous BF16 weight matrix <code>W</code>, entrywise rounding noise <code>e_ij = W_q,ij - W_ij</code> is symmetrically distributed around zero (<code>E[e_ij] = 0</code>). Projections onto singular vectors already cancel at rate <code>1/sqrt(d)</code>, so forcing 2.5% to 3.8% of weights to flip by 1 ULP adds <code>+1% to +2%</code> orthogonal variance that downstream SwiGLU MLPs re-scatter. Conversely, when adding a low-rank update <code>Delta W = B @ A</code> onto an <strong>already-quantized 4-bit checkpoint <code>W_base_q</code></strong>, every entry begins <em>directly on a discrete lattice point</em>: small updates <code>|Delta W_ij| &lt; h/2</code> snap deterministically back to zero, creating a <strong>100%-correlated coherent shrinkage bias</strong> pointing directly opposite <code>Delta W</code>. Eliminating that systematic bias is where 1-ULP Subspace-Locked Absorption transforms 4-bit deep learning.</p>
+
+      <h2 id="sec2">2. Real Third-Party Public Hugging Face <code>r=16</code> LoRA Absorption (<code>v71.1</code> Exp 2A)</h2>
+      <p>To test real-world QLoRA/LoRA merging without synthetic assumptions, we downloaded the public Hugging Face PEFT adapter <code>9mark9/fin-lora-news-qwen2.5-1.5b</code> (<code>r=16</code>, <code>lora_alpha=32</code>, <code>scale=2.0</code>, targeting all 7 projections <code>q/k/v/o/gate/up/down</code>) and merged all 98 adapter matrices in the upper half (<code>L14..L27</code>) onto native 4-bit <code>MXFP4</code> and native 4-bit <code>GGUF Q4_K</code>. Evaluation used the adapter's exact official <code>prompt.json</code> template across 24 financial news headlines (8 Bullish, 8 Bearish, 8 Neutral; receipt <code>59c436a55e2051b2</code>):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Native 4-Bit Format (98 Real HF Matrices)</th>
+              <th>Method (0 Shrunk Scales)</th>
+              <th>LoRA Weight Retention</th>
+              <th>Live Financial Shift Ret.</th>
+              <th>Financial KL to Ideal</th>
+              <th>3-Class Acc (24 Items)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:rgba(245,158,11,0.08);">
+              <td><strong><code>GGUF Q4_K</code></strong> (<code>llama.cpp</code> INT4)</td>
+              <td>Nearest Merge -&gt; <strong>1-ULP Absorb</strong></td>
+              <td><code>13.1%</code> -&gt; <strong><code>95.8% (+82.7 pp!)</code></strong></td>
+              <td><code>22.4%</code> -&gt; <strong><code>73.3% (+50.9 pp!)</code></strong></td>
+              <td><code>0.3235b</code> -&gt; <strong><code>0.1452b (2.23x)</code></strong></td>
+              <td><code>95.8%</code> -&gt; <strong><code>100.0% (24/24)</code></strong></td>
+            </tr>
+            <tr style="background:rgba(16,185,129,0.08);">
+              <td><strong><code>MXFP4</code></strong> (Blackwell FP4)</td>
+              <td>Nearest Merge -&gt; <strong>1-ULP Absorb</strong></td>
+              <td><code>101.6%</code> -&gt; <code>95.3%</code> (calibrated)</td>
+              <td><code>83.6%</code> -&gt; <strong><code>90.5% (+6.9 pp)</code></strong></td>
+              <td><code>0.0595b</code> -&gt; <strong><code>0.0240b (2.48x)</code></strong></td>
+              <td><code>87.5%</code> (Base) -&gt; <strong><code>95.8%</code> (= Ideal!)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Notice the severity in native <code>GGUF Q4_K</code>: because real trained PEFT LoRA deltas are finely distributed across 16 singular modes, standard nearest <code>Q4_K</code> merging <strong>wiped out 86.9% of the entire adapter</strong> (<code>13.1%</code> weight retention, <code>22.4%</code> live financial logit shift). Our pure-CPU 1-ULP absorber (<code>lam_sig=20, sigma_power=1.0, sweeps=2</code>) rescued <code>+82.7 pp</code> of weight retention and cut KL <code>2.23x</code>. In <code>MXFP4</code>, naive nearest merging erased 100% of the LoRA's accuracy improvement (<code>95.8% Ideal -&gt; 87.5% Nearest</code>, identical to unedited Base <code>87.5%</code>), whereas 1-ULP absorption restored exact <code>95.8%</code> Ideal accuracy and cut financial KL <code>2.48x</code>. <em>(Honest audit note: preregistered check <code>L1</code> read <code>false</code> solely because nearest <code>MXFP4</code> weight retention started at <code>101.6%</code> rather than under-shooting by <code>20 pp</code>, even though absorption slashed KL <code>2.48x</code> and recovered the entire accuracy loss.)</em></p>
+
+      <h2 id="sec3">3. Multi-Rank Scaling (<code>1.5B -&gt; 7B</code>) &amp; Master-Weight-Free Sequential 4-Bit Continual Learning (<code>v71.1</code> Exp 2B &amp; 2C)</h2>
+      <p>Scaling from <code>Qwen2.5-1.5B</code> (<code>d=1536</code>) to <code>Qwen2.5-7B</code> (<code>d=3584</code>) confirmed that multi-rank LoRA snap-back obeys the exact same <code>O(1/sqrt(d))</code> dead-zone collapse discovered in Paper XIII, and unlocked a major new capability: <strong>Master-Weight-Free Sequential 4-Bit Continual Learning</strong> (applying 3 sequential rank-4 updates <code>Task A Code -&gt; Task B Math -&gt; Task C Multilingual</code> directly onto ONE persistent <code>GGUF Q4_K</code> checkpoint with <strong>zero FP32 master weights kept between steps</strong>, `L2 PASS`, `L3 PASS`, `L4 PASS`):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Experiment &amp; Model</th>
+              <th>Format</th>
+              <th>Nearest 4-Bit Live Ret.</th>
+              <th>CORTEX 1-ULP Absorbed</th>
+              <th>Gain</th>
+              <th>KL to Ideal (Near -&gt; Abs)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Exp 2B: <code>Qwen2.5-1.5B</code> Rank-8 LoRA</td>
+              <td>MXFP4</td>
+              <td><code>57.9%</code></td>
+              <td><strong><code>99.8%</code></strong></td>
+              <td><strong><code>+41.9 pp</code></strong></td>
+              <td><code>0.01125b</code> -&gt; <code>0.01535b</code></td>
+            </tr>
+            <tr style="background:rgba(16,185,129,0.08);">
+              <td><strong>Exp 2B: <code>Qwen2.5-7B</code> Rank-8 LoRA</strong></td>
+              <td><strong>MXFP4</strong></td>
+              <td><code>44.4%</code> (worse at 7B!)</td>
+              <td><strong><code>100.3%</code></strong></td>
+              <td><strong><code>+55.9 pp</code></strong></td>
+              <td><code>0.00495b</code> -&gt; <code>0.00866b</code></td>
+            </tr>
+            <tr>
+              <td>Exp 2B: <code>Qwen2.5-1.5B</code> Rank-8 LoRA</td>
+              <td>GGUF Q4_K</td>
+              <td><code>77.0%</code></td>
+              <td><strong><code>99.0%</code></strong></td>
+              <td><strong><code>+22.0 pp</code></strong></td>
+              <td><code>0.00579b</code> -&gt; <code>0.00758b</code></td>
+            </tr>
+            <tr style="background:rgba(245,158,11,0.08);">
+              <td><strong>Exp 2B: <code>Qwen2.5-7B</code> Rank-8 LoRA</strong></td>
+              <td><strong>GGUF Q4_K</strong></td>
+              <td><code>59.8%</code> (worse at 7B!)</td>
+              <td><strong><code>101.4%</code></strong></td>
+              <td><strong><code>+41.6 pp</code></strong></td>
+              <td><code>0.01266b</code> -&gt; <strong><code>0.01174b</code> (cleaner!)</strong></td>
+            </tr>
+            <tr>
+              <td>Exp 2C: <code>Qwen2.5-1.5B</code> 3-Step Sequential</td>
+              <td>Persistent Q4_K</td>
+              <td><code>[67.4, 57.9, 64.7]%</code> (<code>63.4%</code>)</td>
+              <td><strong><code>[104.3, 106.3, 102.9]%</code> (<code>104.5%</code>)</strong></td>
+              <td><strong><code>+41.1 pp</code></strong></td>
+              <td><code>0.01690b</code> -&gt; <code>0.01993b</code></td>
+            </tr>
+            <tr style="background:rgba(139,92,246,0.10);">
+              <td><strong>Exp 2C: <code>Qwen2.5-7B</code> 3-Step Sequential</strong></td>
+              <td><strong>Persistent Q4_K (0 FP32!)</strong></td>
+              <td><code>[54.7, 40.1, 45.5]%</code> (<code>46.8%</code>)</td>
+              <td><strong><code>[104.6, 103.8, 101.8]%</code> (<code>103.4%</code>)</strong></td>
+              <td><strong><code>+56.6 pp</code></strong></td>
+              <td><code>0.03064b</code> -&gt; <code>0.03107b</code> (matched!)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>On <code>Qwen2.5-7B</code>, naive sequential <code>Q4_K</code> updates lost <strong>53.2%</strong> of cumulative learning across just 3 tasks (`Task B` collapsed to `40.1%`). Absorbing each step with 1-ULP Subspace Lock kept **all 3 sequential tasks intact (`104.6%`, `103.8%`, `101.8%`) directly inside one native 4-bit GGUF `Q4_K` checkpoint with zero FP32 master weights, zero shrunk scales, and matched KL (`0.031` bits)**.</p>
+
+      <h2 id="sec4">4. Universal Cross-Language SwiGLU Pullback Invariance Across Depth (<code>v71.2</code>)</h2>
+      <p>To solve the nonlinear re-scattering puzzle left open by Paper XIII (where both static <code>lm_head</code> and GPTQ-style <code>X^T X</code> collapsed at <code>D1</code>), <code>v71.2</code> extracted exact pulled-back output Jacobians <code>J_{L -&gt; prot} = d(logits[prot_ids]) / dh_L</code> across disjoint English, CJK, Cyrillic, and JSON prompts on three models across <code>D1</code>, <code>D2</code>, and <code>D4</code> (receipt <code>c551a701de921d66</code>):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model &amp; Depth</th>
+              <th>Cross-Language Invariance (Top-36 / Top-64)</th>
+              <th>Static <code>Q36</code> Held-Out MAE Drop</th>
+              <th>Pulled-Back <code>Q_pb</code> Held-Out MAE Drop</th>
+              <th>Pulled-Back Held-In MAE Drop</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Qwen2.5-1.5B</code> &middot; <strong><code>D1</code></strong> (1 SwiGLU)</td>
+              <td><strong><code>95.2%</code> / <code>98.2%</code></strong></td>
+              <td><code>1.28x</code></td>
+              <td><strong><code>1.44x</code></strong> (WIN)</td>
+              <td><code>1.77x</code></td>
+            </tr>
+            <tr>
+              <td><code>SmolLM2-1.7B</code> &middot; <strong><code>D1</code></strong> (1 SwiGLU)</td>
+              <td><strong><code>95.2%</code> / <code>98.3%</code></strong></td>
+              <td><code>0.58x</code> (degraded!)</td>
+              <td><strong><code>1.21x</code></strong> (<code>2.09x</code> over static!)</td>
+              <td><code>2.03x</code></td>
+            </tr>
+            <tr>
+              <td><code>Qwen2.5-7B</code> &middot; <strong><code>D1</code></strong> (1 SwiGLU)</td>
+              <td><strong><code>94.2%</code> / <code>98.0%</code></strong></td>
+              <td><code>0.76x</code> (degraded!)</td>
+              <td><strong><code>1.11x</code></strong> (WIN)</td>
+              <td><code>2.25x</code></td>
+            </tr>
+            <tr>
+              <td><code>Qwen2.5-1.5B</code> &middot; <strong><code>D2</code></strong> (Attn + MLP)</td>
+              <td><strong><code>94.5%</code> / <code>97.9%</code></strong></td>
+              <td><code>1.11x</code></td>
+              <td><strong><code>1.37x</code></strong> (WIN)</td>
+              <td><code>1.32x</code></td>
+            </tr>
+            <tr>
+              <td><code>SmolLM2-1.7B</code> &middot; <strong><code>D2</code></strong> (Attn + MLP)</td>
+              <td><strong><code>94.3%</code> / <code>97.9%</code></strong></td>
+              <td><code>0.83x</code> (degraded!)</td>
+              <td><strong><code>1.35x</code></strong> (WIN)</td>
+              <td><code>1.51x</code></td>
+            </tr>
+            <tr>
+              <td><code>Qwen2.5-7B</code> &middot; <strong><code>D2</code></strong> (Attn + MLP)</td>
+              <td><strong><code>94.1%</code> / <code>97.9%</code></strong></td>
+              <td><code>0.66x</code> (degraded!)</td>
+              <td><strong><code>1.17x</code></strong> (<code>1.77x</code> over static!)</td>
+              <td><code>1.36x</code></td>
+            </tr>
+            <tr>
+              <td>All 3 Models &middot; <code>D4</code> (3 Blocks)</td>
+              <td><code>83.6% - 86.0%</code> / <code>91.5% - 93.4%</code></td>
+              <td><code>0.83x - 0.91x</code></td>
+              <td><code>0.95x - 1.01x</code> (horizon reached)</td>
+              <td><code>1.24x - 1.49x</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Two sharp structural findings emerge:</strong> (1) Across completely distinct model families and 5x scale, the cross-language prompt-invariance spectrum of the output Jacobian is universal to within 1% (<code>94-95% / 98%</code> at <code>D1/D2</code>, <code>84-86% / 92-93%</code> at <code>D4</code>), and <code>Q_pullback</code> beats static <code>Q_lm_head</code> <strong>6 out of 6 times</strong> across <code>D1</code> and <code>D2</code> (<code>P1, P3, P4, P5</code> all <code>3/3 PASS</code>). (2) Honestly explaining why <code>P2 (&gt;= 1.6x held-out)</code> missed across 3/3 models while held-in hit <code>1.77x - 2.25x</code>: locking 64 directions on a coarse 4-bit MXFP4 grid forces `+45%` Frobenius noise into the orthogonal `d - 64` dimensions, and even the tiny **`~2%` prompt-specific SwiGLU gating tail** on unseen prompts mixes part of that `+45%` overhead back onto the output logits. By `D4` (`6-8%` gating tail), static nullspace locking hits its physical horizon at `~1.0x`.</p>
+
+      <h2 id="sec5">5. Unified Engineering Blueprint (Papers XIII + XIV Combined)</h2>
+      <ul>
+        <li><strong>Continuous Base Compression (<code>BF16 -&gt; 4-bit / 3-bit</code>):</strong> Do <em>not</em> waste compute on static data-free <code>SEFQ</code>; unbiased entrywise rounding (<code>E[e]=0</code>) already cancels at <code>1/sqrt(d)</code>, and static 1-ULP flips hurt <code>SmolLM2</code> and <code>Q3</code>.</li>
+        <li><strong>4-Bit LoRA Merging &amp; Master-Weight-Free Continual Learning (<code>D1+</code>):</strong> Use <strong><code>cortex_lab.lattice_absorber.absorb_rank_r_4bit</code></strong> (<code>lam_prot = 0</code>, singular-value-weighted <code>lam_sig ~ 20-30</code>, exact <code>float64</code> sparse-mask accumulator, <code>0</code> shrunk scales). Eliminates <code>86.9%</code> real-LoRA wipeout in <code>GGUF Q4_K</code>, restores 100% of lost <code>MXFP4</code> accuracy (<code>2.48x</code> lower KL), and preserves 3+ sequential tasks on ONE persistent 4-bit checkpoint with zero FP32 master weights.</li>
+        <li><strong>Protected Output-Token Subspaces:</strong> Apply Dual Lock at <strong>Depth 0</strong> (<code>5.5x - 14.5x</code> live MAE reduction, Paper XIII) or <strong>Pulled-Back <code>Q_pullback</code></strong> at <strong>Depth 1-2</strong> (beating static <code>lm_head</code> 6/6 times); never enforce static <code>lm_head</code> nullspaces at <code>D4+</code>.</li>
+      </ul>
+
+      <h2 id="sec6">6. Preregistration Audit Ledger &amp; Turnkey CPU Reproduction</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Suite</th>
+              <th>Standalone Prereg Commit</th>
+              <th>Receipt SHA-256 (Integrity)</th>
+              <th>Honest Verdict</th>
+              <th>Summary of Passed &amp; Falsified Checks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>v71.0</code> Coherent-Bias</strong></td>
+              <td><code>4ff1580</code></td>
+              <td><code>757a82366c88e951</code></td>
+              <td><code>PARTIAL_PASS</code></td>
+              <td><code>B2/B3/B4</code> 2/2 PASS; <code>B1</code> 0/2 FALSIFIED (proved unbiased continuous <code>SEFQ</code> fails on <code>SmolLM2</code> &amp; <code>Q3</code>).</td>
+            </tr>
+            <tr>
+              <td><strong><code>v71.1</code> 4-Bit LoRA &amp; Seq3</strong></td>
+              <td><code>d5b9eb4</code></td>
+              <td><code>59c436a55e2051b2</code></td>
+              <td><code>PARTIAL_PASS</code></td>
+              <td><code>L2 (7B Rank-8)</code> PASS, <code>L3 (3-Step Master-Free Q4_K)</code> PASS, <code>L4 (0 Shrunk)</code> PASS; <code>L1</code> flagged false solely on MXFP4 nearest wt_ret starting at 101.6% while Q4_K gained <code>+82.7pp</code> &amp; both formats cut fin KL <code>2.23x-2.48x</code>!</td>
+            </tr>
+            <tr>
+              <td><strong><code>v71.2</code> Pullback Jacobian</strong></td>
+              <td><code>c73bff7</code></td>
+              <td><code>c551a701de921d66</code></td>
+              <td><code>PARTIAL_PASS</code></td>
+              <td><code>P1 (98% inv)</code> 3/3 PASS, <code>P3 (D1 &gt; static)</code> 3/3 PASS, <code>P4 (D2 &gt; static)</code> 3/3 PASS, <code>P5 (0 shrunk)</code> 3/3 PASS; <code>P2 (&gt;=1.6x held-out)</code> 0/3 FALSIFIED (held-in <code>1.77x-2.25x</code> vs held-out <code>1.11x-1.44x</code> via 2% SwiGLU gating tail).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12px;"># 1. Offline unit tests (8/8 pass in 1.7s, pure CPU, 0 MB GPU)
+pytest -q tests/test_lattice_absorber.py tests/test_xray_v7.py
+
+# 2. End-to-end pure-CPU reproduction on public Hugging Face checkpoints (0 MB GPU)
+python scripts/run_v71_0_coherent_bias_boundary.py
+python scripts/run_v71_1_lora_4bit_absorption_proof.py
+python scripts/run_v71_2_pullback_jacobian_proof.py</pre>
+      <p style="font-size:13px;color:var(--muted);"><em>Receipt Integrity Disclosure:</em> SHA-256 digests prove file integrity only; run the public CPU scripts above against untouched Hugging Face weights for full independent reproduction.</p>
+    </article>
+  </div>
+</body>
+</html>

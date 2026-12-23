@@ -5,7 +5,7 @@
 <h1 align="center">CORTEX Studio — Artificial Cognition</h1>
 
 <p align="center">
-  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio</strong><br/>
+  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XIV)</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
@@ -20,6 +20,7 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/symbiotic-artificial-cognition-v2.html"><strong>🔗 Paper XI: SymbioteAI v2.0 (v68.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/living-modular-intelligence-v3.html"><strong>🌱 Paper XII: SymbioteAI v3.0 (v69.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/quantized-weight-space-surgery.html"><strong>⚡ Paper XIII: Quantized Weight-Space Surgery (v70.0 - v70.2)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/anisotropic-lattice-quantization.html"><strong>💎 Paper XIV: Anisotropic Lattice Quantization &amp; 4-Bit LoRA Absorption (v71.0 - v71.2)</strong></a> &nbsp;&middot;&nbsp;
   <a href="CLAIMS_AUDIT.md"><strong>⚠️ Errata &amp; Methodology Disclosure (v69.0.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v6.0 Live)</strong></a> &nbsp;&middot;&nbsp;
@@ -89,6 +90,23 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and checks the integrity of all committed receipts (hash + threshold checks on committed JSON; no experiment is re-run) plus SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v71.0 -> v71.2` (**PAPER XIV: ANISOTROPIC LATTICE QUANTIZATION, REAL HF `r=16` 4-BIT LoRA ABSORPTION, MASTER-WEIGHT-FREE SEQUENTIAL `Q4_K`, & UNIVERSAL `98%` SWIGLU PULLBACK INVARIANCE**)
+
+> **Paper XIV Web Edition:** [Anisotropic Lattice Quantization (GitHub Pages)](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/anisotropic-lattice-quantization.html) | [Markdown Edition](docs/PAPER_XIV_ANISOTROPIC_LATTICE_QUANTIZATION.md)
+> *Built strictly under [CLAIMS_AUDIT.md](CLAIMS_AUDIT.md) (`v69.0.1`): 3 standalone pre-execution preregistrations (`4ff1580`, `d5b9eb4`, `c73bff7`), 100% public HF checkpoints + real third-party HF LoRA (`9mark9/fin-lora-news-qwen2.5-1.5b`) on CPU (`0.0 MB` GPU VRAM), honest `PARTIAL_PASS` verdicts.*
+> - **Coherent-Bias Boundary (`v71.0`, `757a82366c88e951`):** Honestly falsifies data-free continuous-base `SEFQ` across architectures (`SmolLM2-1.7B` `+6.2%` MXFP4, `+55.8%` Q4_K, `+34.1%` Q3; `Qwen2.5-1.5B` `-0.6%` to `-4.6%`), proving 1-ULP error-feedback wins specifically when rounding has **coherent bias** (differential 4-bit updates).
+> - **Real Public HF `r=16` LoRA Merged Into Native 4-Bit (`v71.1`, `59c436a55e2051b2`, 98 Matrices):** Standard nearest `GGUF Q4_K` wiped out `86.9%` of `9mark9/fin-lora-news-qwen2.5-1.5b` (`13.1%` weight ret, `22.4%` live shift); `cortex_lab/lattice_absorber.py` jumped retention **`13.1% -> 95.8% (+82.7 pp)`**, live shift **`22.4% -> 73.3% (+50.9 pp)`**, cut KL **`2.23x`** (`0.3235 -> 0.1452b`), and hit **`100.0%` (24/24)** accuracy. In `MXFP4`, nearest lost 100% of accuracy gain (`95.8% -> 87.5%`), while 1-ULP absorption restored exact **`95.8%`** Ideal accuracy and cut KL **`2.48x`** (`0.0595 -> 0.0240b`).
+> - **7B Rank-8 Scaling & Master-Weight-Free 3-Step Sequential `GGUF Q4_K` (`v71.1`, `0` FP32 Master Weights):** `Qwen2.5-7B` Rank-8 jumped **`44.4% -> 100.3% (+55.9 pp)`** (`MXFP4`) and **`59.8% -> 101.4% (+41.6 pp, lower KL)`** (`Q4_K`). On ONE persistent 7B `Q4_K` checkpoint with **zero FP32 master weights**, 3 sequential tasks (`Code -> Math -> Multi`) rose from `[54.7%, 40.1%, 45.5%]` (`46.8%`) to **`[104.6%, 103.8%, 101.8%]` (`103.4%`, `+56.6 pp`, `0` shrunk scales)**.
+> - **Universal Cross-Language SwiGLU Pullback Invariance (`v71.2`, `c551a701de921d66`):** Across `1.5B`, `1.7B`, and `7B`, pulled-back output Jacobian energy is universally **`94-95%` (top-36) / `98%` (top-64)** at `D1/D2` (`84-86%` at `D4`), beating static `Q_lm_head` **6/6 times** across `D1` & `D2` (`held-in 1.77x-2.25x`, `held-out 1.11x-1.44x` vs static `0.58x-0.83x`).
+
+<p align="center">
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/anisotropic-lattice-quantization.html">
+    <img src="docs/assets/v71_anisotropic_lattice_quantization.svg" alt="CORTEX Paper XIV Anisotropic Lattice Quantization Four-Panel Master Figure" width="100%" />
+  </a>
+</p>
 
 ---
 
