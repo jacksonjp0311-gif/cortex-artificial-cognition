@@ -19,6 +19,7 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/symbiotic-artificial-cognition.html"><strong>🧬 Paper X: SymbioteAI v1.0 Multi-Species Cognition (v67.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/symbiotic-artificial-cognition-v2.html"><strong>🔗 Paper XI: SymbioteAI v2.0 (v68.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/living-modular-intelligence-v3.html"><strong>🌱 Paper XII: SymbioteAI v3.0 (v69.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/quantized-weight-space-surgery.html"><strong>⚡ Paper XIII: Quantized Weight-Space Surgery (v70.0 - v70.2)</strong></a> &nbsp;&middot;&nbsp;
   <a href="CLAIMS_AUDIT.md"><strong>⚠️ Errata &amp; Methodology Disclosure (v69.0.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v6.0 Live)</strong></a> &nbsp;&middot;&nbsp;
@@ -88,6 +89,23 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and checks the integrity of all committed receipts (hash + threshold checks on committed JSON; no experiment is re-run) plus SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v70.0 -> v70.2` (**PAPER XIII: QUANTIZED WEIGHT-SPACE SURGERY, 4-BIT SNAP-BACK SCALING LAW, NONLINEAR DOWNSTREAM RE-SCATTERING, AND DEPTH-AWARE DESIGN LAW**)
+
+> **Paper XIII Web Edition:** [Quantized Weight-Space Surgery (GitHub Pages)](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/quantized-weight-space-surgery.html) | [Markdown Edition](docs/PAPER_XIII_QUANTIZED_WEIGHT_SPACE_SURGERY.md)
+> *First CORTEX paper built end-to-end under the post-`v69.0.1` [CLAIMS_AUDIT.md](CLAIMS_AUDIT.md) Charter: 3 standalone pre-execution preregistration commits (`278ebb3`, `37c810d`, `b4b24e5`), 100% public Hugging Face checkpoints on CPU (`0.0 MB` GPU VRAM), real measured full-vocabulary KL (bits) and multi-token `model.generate()`, honest `PARTIAL_PASS` verdicts reporting every falsified check.*
+> - **Real Streamed `DeepSeek-V4.1` MXFP4 Proof (`4967311858cdfaf7`):** `layers.14.ffn.experts.0.w2.weight` (`5120x2304`, `0` shrunk UE8M0 scales): nearest MXFP4 snapped back to `43.75%` (`alpha=1.0`) and `37.68%` (`alpha=2.5`); Dual 1-ULP (`2.35s` CPU) restored **`100.04%` / `100.03%`** and cut `ctrl22` leak **`13.02x` / `14.85x`**.
+> - **4-Bit Snap-Back Scaling Law & Format-Universal Cure (`dc34d828149dafad`, `f48a5eb3c8e4ff27`):** Naive 4-bit retention collapses monotonically with `d_model` (`MXFP4`: `65.9% -> 46.9% -> 35.8%`; `GGUF Q4_K`: `60.3% -> 44.3%`). Damped data-free 1D Signal-Only (`lam_prot=0, lam_sig=50`, `0` shrunk scales) cures both formats on `Qwen2.5-7B`: **`+74.4 pp` MXFP4** (`1.51x` cleaner MAE, `1.34x` cleaner KL, `0.89%` 1-ULP flips) and **`+63.7 pp` GGUF `Q4_K`** (`1.07x` cleaner MAE, `1.61x` cleaner KL).
+> - **Causal Nonlinear Downstream Re-Scattering (`dc34d828149dafad`, `f48a5eb3c8e4ff27`):** At Depth 0 (`L_final mlp.down_proj`, `0` downstream MLPs), Dual Lock cuts live protected logit MAE **`5.53x - 14.51x`** (MXFP4), **`5.46x - 6.52x`** (Q4_K), and **`2.57x - 4.22x`** (FP8, reaching the `~0.015` `RMSNorm` floor). After **one** SwiGLU MLP (`D1`), even `176.8x` weight drop and **`227,725x`** `X^T X` calibration drop collapse to **`1.05x / 0.91x`** live.
+> - **Multi-Token `model.generate()` Proof (`f48a5eb3c8e4ff27`):** On `Qwen2.5-7B` (`alpha=2.0`, 28 tokens), Signal-Only MXFP4 recovered `+49.9 pp` multi-token hidden shift (`58.2% -> 108.1%`), restored exact `Ideal FP64` wording where nearest MXFP4 snapped 100% back to baseline, kept `100%` `json.loads()` validity, and produced `0` glitch tokens.
+
+<p align="center">
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/quantized-weight-space-surgery.html">
+    <img src="docs/assets/v70_quantized_surgery_architecture.svg" alt="CORTEX Paper XIII Quantized Weight-Space Surgery Four-Panel Master Figure" width="100%" />
+  </a>
+</p>
 
 ---
 

@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060b16"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cyanBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="emeraldBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="amberBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="roseBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#be123c"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="violetBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="760" rx="14" fill="url(#bg)"/>
+  <rect x="14" y="14" width="1172" height="732" rx="10" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="48" fill="#38bdf8" font-size="12.5" font-weight="700" letter-spacing="1.6">CORTEX PAPER XIII (v70.0 - v70.2)  |  PREREGISTERED POST-AUDIT SCIENCE  |  0.0 MB GPU VRAM</text>
+  <text x="36" y="76" fill="#f8fafc" font-size="22" font-weight="700">Quantized Weight-Space Surgery: 4-Bit Snap-Back, Nonlinear Re-Scattering &amp; Depth-Aware Law</text>
+  <text x="36" y="98" fill="#94a3b8" font-size="12">DeepSeek-V4.1-Flash (FP8/MXFP4) + Live Qwen2.5-1.5B, SmolLM2-1.7B, Qwen2.5-7B (MXFP4 + GGUF Q4_K + X^T X)  |  Receipts 49673118, eb517281, dc34d828, f48a5eb3</text>
+
+  <!-- PANEL A (Top Left): 4-Bit Snap-Back Scaling Law & Format-Universal Cure -->
+  <rect x="32" y="118" width="560" height="292" rx="10" fill="#0b1325" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="50" y="144" fill="#e2e8f0" font-size="14" font-weight="700">A. 4-Bit Snap-Back Scaling Law O(1/sqrt(d)) &amp; Signal-Lock Cure</text>
+  <text x="50" y="162" fill="#94a3b8" font-size="11.2">Larger d_model suffers worse naive 4-bit snap-back; 1-ULP Signal-Lock cures BOTH MXFP4 &amp; Q4_K</text>
+
+  <!-- Legend -->
+  <rect x="50" y="174" width="12" height="10" rx="2" fill="url(#roseBar)"/>
+  <text x="67" y="183" fill="#fda4af" font-size="10.8">Nearest 4-Bit (Snap-Back)</text>
+  <rect x="215" y="174" width="12" height="10" rx="2" fill="url(#emeraldBar)"/>
+  <text x="232" y="183" fill="#6ee7b7" font-size="10.8">CORTEX 1-ULP Signal-Lock (0 shrunk scales)</text>
+
+  <!-- 100% Reference Line -->
+  <line x1="478" y1="194" x2="478" y2="394" stroke="#475569" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="466" y="191" fill="#94a3b8" font-size="9.8" font-weight="700">100%</text>
+
+  <!-- Row 1: Qwen 1.5B MXFP4 -->
+  <text x="50" y="213" fill="#e2e8f0" font-size="11.2" font-weight="700">Qwen2.5-1.5B (d=1536, MXFP4)</text>
+  <rect x="228" y="201" width="164" height="11" rx="2" fill="url(#roseBar)"/>
+  <text x="398" y="210" fill="#fb7185" font-size="10.5" font-weight="700">65.9%</text>
+  <rect x="228" y="214" width="275" height="11" rx="2" fill="url(#emeraldBar)"/>
+  <text x="509" y="223" fill="#34d399" font-size="10.5" font-weight="700">110.3% (+44.4pp)</text>
+
+  <!-- Row 2: SmolLM2 1.7B MXFP4 -->
+  <text x="50" y="247" fill="#e2e8f0" font-size="11.2" font-weight="700">SmolLM2-1.7B (d=2048, MXFP4)</text>
+  <rect x="228" y="235" width="117" height="11" rx="2" fill="url(#roseBar)"/>
+  <text x="351" y="244" fill="#fb7185" font-size="10.5" font-weight="700">46.9%</text>
+  <rect x="228" y="248" width="255" height="11" rx="2" fill="url(#emeraldBar)"/>
+  <text x="489" y="257" fill="#34d399" font-size="10.5" font-weight="700">102.2% (+55.3pp)</text>
+
+  <!-- Row 3: Qwen 7B MXFP4 -->
+  <text x="50" y="281" fill="#e2e8f0" font-size="11.2" font-weight="700">Qwen2.5-7B (d=3584, MXFP4)</text>
+  <rect x="228" y="269" width="89" height="11" rx="2" fill="url(#roseBar)"/>
+  <text x="323" y="278" fill="#fb7185" font-size="10.5" font-weight="700">35.8%</text>
+  <rect x="228" y="282" width="275" height="11" rx="2" fill="url(#emeraldBar)"/>
+  <text x="509" y="291" fill="#34d399" font-size="10.5" font-weight="700">110.2% (+74.4pp)</text>
+
+  <!-- Row 4: Qwen 7B GGUF Q4_K -->
+  <text x="50" y="315" fill="#fbbf24" font-size="11.2" font-weight="700">Qwen2.5-7B (d=3584, Q4_K INT)</text>
+  <rect x="228" y="303" width="111" height="11" rx="2" fill="url(#roseBar)"/>
+  <text x="345" y="312" fill="#fb7185" font-size="10.5" font-weight="700">44.3%</text>
+  <rect x="228" y="316" width="270" height="11" rx="2" fill="url(#amberBar)"/>
+  <text x="504" y="325" fill="#fbbf24" font-size="10.5" font-weight="700">108.0% (+63.7pp)</text>
+
+  <!-- Row 5: DeepSeek-V4.1 MXFP4 Expert -->
+  <text x="50" y="349" fill="#38bdf8" font-size="11.2" font-weight="700">DS-V4.1 L14 Exp0 (d=5120, MX4)</text>
+  <rect x="228" y="337" width="94" height="11" rx="2" fill="url(#roseBar)"/>
+  <text x="328" y="346" fill="#fb7185" font-size="10.5" font-weight="700">37.7%</text>
+  <rect x="228" y="350" width="250" height="11" rx="2" fill="url(#cyanBar)"/>
+  <text x="484" y="359" fill="#38bdf8" font-size="10.5" font-weight="700">100.0% (+62.3pp)</text>
+
+  <!-- Row 6: Qwen 7B Multi-Token Generate -->
+  <text x="50" y="383" fill="#c4b5fd" font-size="11.2" font-weight="700">Qwen2.5-7B Live Gen (28 tok)</text>
+  <rect x="228" y="371" width="145" height="11" rx="2" fill="url(#roseBar)"/>
+  <text x="379" y="380" fill="#fb7185" font-size="10.5" font-weight="700">58.2%</text>
+  <rect x="228" y="384" width="270" height="11" rx="2" fill="url(#violetBar)"/>
+  <text x="504" y="393" fill="#c4b5fd" font-size="10.5" font-weight="700">108.1% (+49.9pp)</text>
+
+  <!-- PANEL B (Top Right): Causal Depth Phase Transition (D0 -> D1 -> D2 -> D4) -->
+  <rect x="608" y="118" width="560" height="292" rx="10" fill="#0b1325" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="626" y="144" fill="#e2e8f0" font-size="14" font-weight="700">B. Nonlinear Downstream Re-Scattering: The Single-MLP Cliff</text>
+  <text x="626" y="162" fill="#94a3b8" font-size="11.2">Live protected-token logit MAE drop (x) vs Nearest (exact 36-token full-rank Jacobian span)</text>
+
+  <!-- 1.0x Baseline -->
+  <line x1="785" y1="184" x2="785" y2="392" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="772" y="180" fill="#94a3b8" font-size="9.8" font-weight="700">1.0x</text>
+
+  <!-- Depth 0 MXFP4 Dual (SmolLM2 14.51x, Qwen7B 7.08x, Qwen1.5B 5.53x) -->
+  <text x="626" y="206" fill="#34d399" font-size="11.2" font-weight="700">D0 (0 MLPs) MXFP4 Dual</text>
+  <rect x="765" y="194" width="320" height="12" rx="2" fill="url(#emeraldBar)"/>
+  <text x="1091" y="204" fill="#34d399" font-size="11" font-weight="700">14.51x (1.7B)</text>
+  <rect x="765" y="209" width="160" height="10" rx="2" fill="url(#cyanBar)"/>
+  <text x="931" y="218" fill="#38bdf8" font-size="10.2" font-weight="700">7.08x (7B) | 5.53x (1.5B)</text>
+
+  <!-- Depth 0 Q4_K Dual -->
+  <text x="626" y="242" fill="#fbbf24" font-size="11.2" font-weight="700">D0 (0 MLPs) Q4_K Dual</text>
+  <rect x="765" y="231" width="148" height="12" rx="2" fill="url(#amberBar)"/>
+  <text x="919" y="241" fill="#fbbf24" font-size="10.8" font-weight="700">6.52x (1.5B) | 5.46x (7B)</text>
+
+  <!-- Depth 0 FP8 (hits ~0.015 RMSNorm floor) -->
+  <text x="626" y="274" fill="#e2e8f0" font-size="11.2" font-weight="700">D0 (0 MLPs) FP8 EF</text>
+  <rect x="765" y="263" width="96" height="12" rx="2" fill="url(#cyanBar)"/>
+  <text x="867" y="273" fill="#38bdf8" font-size="10.5" font-weight="700">4.22x (1.7B) | 2.74x (7B) | 2.57x (1.5B)</text>
+  <text x="765" y="288" fill="#94a3b8" font-size="9.8">Hits ~0.013-0.022 RMSNorm denominator floor across all formats</text>
+
+  <!-- Cliff Divider -->
+  <line x1="626" y1="300" x2="1152" y2="300" stroke="#e11d48" stroke-width="1" stroke-dasharray="5 3"/>
+  <text x="626" y="314" fill="#fb7185" font-size="10.5" font-weight="700">SINGLE SwiGLU MLP BOUNDARY (even 176.8x weight drop / 227,725x X^T X cal drop collapses here)</text>
+
+  <!-- Depth 1 FP8 Static -->
+  <text x="626" y="336" fill="#cbd5e1" font-size="11.2" font-weight="700">D1 (1 MLP) FP8 Static</text>
+  <rect x="765" y="325" width="26" height="12" rx="2" fill="url(#roseBar)"/>
+  <text x="798" y="335" fill="#fda4af" font-size="10.5" font-weight="700">1.05x (7B, wt 176.8x) | 1.11x (1.7B) | 1.19x (1.5B)</text>
+
+  <!-- Depth 1 FP8 X^T X Act-Cov -->
+  <text x="626" y="362" fill="#cbd5e1" font-size="11.2" font-weight="700">D1 (1 MLP) FP8 X^T X</text>
+  <rect x="765" y="351" width="21" height="12" rx="2" fill="url(#roseBar)"/>
+  <text x="798" y="361" fill="#fb7185" font-size="10.5" font-weight="700">0.91x (7B, cal 227,725x!) | 1.04x (1.5B, cal 32,153x)</text>
+
+  <!-- Depth 4 FP8 Static -->
+  <text x="626" y="388" fill="#cbd5e1" font-size="11.2" font-weight="700">D4 (3 Blocks) FP8 Static</text>
+  <rect x="765" y="377" width="23" height="12" rx="2" fill="#64748b"/>
+  <text x="798" y="387" fill="#94a3b8" font-size="10.5" font-weight="700">1.02x (7B, wt 172.7x) | 0.98x (1.7B) | 0.91x (1.5B)</text>
+
+  <!-- PANEL C (Bottom Left): Qwen2.5-7B Mid-Layer Ablation (Signal-Only Dominates Everything) -->
+  <rect x="32" y="426" width="560" height="298" rx="10" fill="#0b1325" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="50" y="452" fill="#e2e8f0" font-size="14" font-weight="700">C. Qwen2.5-7B 6-Layer Mid-Stack: Data-Free Signal-Only Wins</text>
+  <text x="50" y="470" fill="#94a3b8" font-size="11.2">Dropping mid-layer Q_prot beats Nearest, Dual (300/300), and X^T X Act-Cov on BOTH MXFP4 &amp; Q4_K</text>
+
+  <!-- Table Header -->
+  <rect x="46" y="482" width="532" height="24" rx="4" fill="#131f38"/>
+  <text x="56" y="498" fill="#94a3b8" font-size="10.5" font-weight="700">7B METHOD (L20..L25 o_proj)</text>
+  <text x="242" y="498" fill="#94a3b8" font-size="10.5" font-weight="700">LIVE SIG</text>
+  <text x="316" y="498" fill="#94a3b8" font-size="10.5" font-weight="700">PROT MAE</text>
+  <text x="394" y="498" fill="#94a3b8" font-size="10.5" font-weight="700">PROT KL</text>
+  <text x="466" y="498" fill="#94a3b8" font-size="10.5" font-weight="700">FLIPS / OH</text>
+
+  <!-- MXFP4 Rows -->
+  <text x="56" y="524" fill="#cbd5e1" font-size="11">MXFP4 Nearest (Baseline)</text>
+  <text x="244" y="524" fill="#fb7185" font-size="11" font-weight="700">35.8%</text>
+  <text x="318" y="524" fill="#cbd5e1" font-size="11">0.10025</text>
+  <text x="394" y="524" fill="#cbd5e1" font-size="11">0.00753 b</text>
+  <text x="468" y="524" fill="#94a3b8" font-size="10.5">0.00% / +0.0%</text>
+
+  <text x="56" y="548" fill="#cbd5e1" font-size="11">MXFP4 Dual (300 / 300)</text>
+  <text x="244" y="548" fill="#fbbf24" font-size="11" font-weight="700">116.9%</text>
+  <text x="318" y="548" fill="#cbd5e1" font-size="11">0.09681</text>
+  <text x="394" y="548" fill="#fb7185" font-size="11">0.00866 b</text>
+  <text x="468" y="548" fill="#fbbf24" font-size="10.5">3.54% / +39.6%</text>
+
+  <text x="56" y="572" fill="#cbd5e1" font-size="11">MXFP4 X^T X Act-Cov (r=16)</text>
+  <text x="244" y="572" fill="#fb7185" font-size="11" font-weight="700">20.2%*</text>
+  <text x="318" y="572" fill="#cbd5e1" font-size="11">0.06815</text>
+  <text x="394" y="572" fill="#cbd5e1" font-size="11">0.00279 b</text>
+  <text x="468" y="572" fill="#fb7185" font-size="10.5">OOD overfit!</text>
+
+  <rect x="46" y="582" width="532" height="24" rx="4" fill="#062c24" stroke="#10b981" stroke-width="1"/>
+  <text x="56" y="598" fill="#6ee7b7" font-size="11" font-weight="700">MXFP4 Signal-Only (0 / 50)</text>
+  <text x="244" y="598" fill="#34d399" font-size="11" font-weight="700">110.2%</text>
+  <text x="318" y="598" fill="#34d399" font-size="11" font-weight="700">0.06620</text>
+  <text x="394" y="598" fill="#34d399" font-size="11" font-weight="700">0.00564 b</text>
+  <text x="468" y="598" fill="#6ee7b7" font-size="10.5" font-weight="700">0.89% / +7.7%</text>
+
+  <!-- Q4_K Rows -->
+  <line x1="46" y1="616" x2="578" y2="616" stroke="#1e293b" stroke-width="1"/>
+  <text x="56" y="636" fill="#cbd5e1" font-size="11">GGUF Q4_K Nearest</text>
+  <text x="244" y="636" fill="#fb7185" font-size="11" font-weight="700">44.3%</text>
+  <text x="318" y="636" fill="#cbd5e1" font-size="11">0.08381</text>
+  <text x="394" y="636" fill="#cbd5e1" font-size="11">0.00630 b</text>
+  <text x="468" y="636" fill="#94a3b8" font-size="10.5">0.00% / +0.0%</text>
+
+  <text x="56" y="660" fill="#cbd5e1" font-size="11">GGUF Q4_K Dual (300 / 300)</text>
+  <text x="244" y="660" fill="#fbbf24" font-size="11" font-weight="700">116.5%</text>
+  <text x="318" y="660" fill="#fb7185" font-size="11">0.10865</text>
+  <text x="394" y="660" fill="#fb7185" font-size="11">0.00686 b</text>
+  <text x="468" y="660" fill="#fbbf24" font-size="10.5">3.82% / +54.6%</text>
+
+  <rect x="46" y="670" width="532" height="24" rx="4" fill="#2c2208" stroke="#f59e0b" stroke-width="1"/>
+  <text x="56" y="686" fill="#fde68a" font-size="11" font-weight="700">GGUF Q4_K Signal-Only (0/50)</text>
+  <text x="244" y="686" fill="#fbbf24" font-size="11" font-weight="700">108.0%</text>
+  <text x="318" y="686" fill="#fbbf24" font-size="11" font-weight="700">0.07828</text>
+  <text x="394" y="686" fill="#fbbf24" font-size="11" font-weight="700">0.00392 b</text>
+  <text x="468" y="686" fill="#fde68a" font-size="10.5" font-weight="700">1.47% / +15.8%</text>
+
+  <text x="50" y="713" fill="#94a3b8" font-size="10">*Low-rank X^T X locks only calibration prose directions, snapping back to 20.2% on held-out target prompts; data-free isotropic Signal-Only generalizes 100%.</text>
+
+  <!-- PANEL D (Bottom Right): Depth-Aware Quantized Surgery Blueprint & Security Verdict -->
+  <rect x="608" y="426" width="560" height="298" rx="10" fill="#0b1325" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="626" y="452" fill="#e2e8f0" font-size="14" font-weight="700">D. The Depth-Aware Design Law &amp; Supply-Chain Security</text>
+  <text x="626" y="470" fill="#94a3b8" font-size="11.2">Verified engineering rulebook for FP8 / MXFP4 / GGUF Q4_K editing and forensic defense</text>
+
+  <!-- Box 1: Mid-Layers -->
+  <rect x="626" y="486" width="524" height="66" rx="8" fill="#0d1d34" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="642" y="508" fill="#38bdf8" font-size="12" font-weight="700">1. MID-LAYERS (D1+: 1+ Downstream SwiGLU MLPs)</text>
+  <text x="642" y="526" fill="#e2e8f0" font-size="11">Use Data-Free Damped 1D Signal-Only Lock (lam_prot = 0, lam_sig ~ 50, 1-ULP).</text>
+  <text x="642" y="542" fill="#94a3b8" font-size="10.5">Cures 4-bit snap-back (+64 to +74 pp on 7B) while cutting KL 1.34x-1.61x vs Nearest; zero cal overfit.</text>
+
+  <!-- Box 2: Output Layer D0 -->
+  <rect x="626" y="564" width="524" height="66" rx="8" fill="#082821" stroke="#34d399" stroke-width="1.2"/>
+  <text x="642" y="586" fill="#34d399" font-size="12" font-weight="700">2. FINAL LAYER (D0: L_final mlp.down_proj, 0 Downstream MLPs)</text>
+  <text x="642" y="604" fill="#e2e8f0" font-size="11">Use Dual Lock (Q_prot = lm_head * final_norm + U_sig, 1-ULP, 0 shrunk scales).</text>
+  <text x="642" y="620" fill="#94a3b8" font-size="10.5">Directly cuts live protected logit MAE 5.5x-14.5x in MXFP4 and 5.5x-6.5x in Q4_K to RMSNorm floor.</text>
+
+  <!-- Box 3: Security & Forensics -->
+  <rect x="626" y="642" width="524" height="68" rx="8" fill="#291019" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="642" y="664" fill="#fb7185" font-size="12" font-weight="700">3. SECURITY WARNING: STEALTH &lt;1% 1-ULP 4-BIT TROJANS</text>
+  <text x="642" y="682" fill="#ffe4e6" font-size="11">0.89% 1-ULP flips shift 7B by +74.4 pp with 0 scale changes and LOWER KL (0.0056 b).</text>
+  <text x="642" y="698" fill="#fda4af" font-size="10.5">Perplexity checks miss it. Defense: X-Ray v7 streaming SVD diff + orthogonal runtime guards (SymbioteOS).</text>
+</svg>

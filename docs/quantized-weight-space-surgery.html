@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantized Weight-Space Surgery: 4-Bit Snap-Back Scaling, Nonlinear Downstream Re-Scattering, and the Depth-Aware Design Law | CORTEX Paper XIII (v70.0 - v70.2)</title>
+  <meta name="description" content="CORTEX Paper XIII (v70.0-v70.2): First paper authored under the post-v69.0.1 CLAIMS_AUDIT.md charter. Three standalone pre-execution preregistrations across DeepSeek-V4.1-Flash (FP8/MXFP4) and live Qwen2.5-1.5B, SmolLM2-1.7B, and Qwen2.5-7B (MXFP4, GGUF Q4_K, FP8, X^T X): proves O(1/sqrt(d)) 4-bit snap-back, cures it across MXFP4 (+74.4pp) and Q4_K (+63.7pp) with 1.34x-1.61x lower KL, proves single-MLP Nonlinear Downstream Re-Scattering (176.8x weight / 227,725x X^T X -> 1.05x/0.91x live) and the ~0.015 RMSNorm floor, verifies verbatim multi-token model.generate() recovery (100% JSON, 0 glitches), and documents stealth <1% 1-ULP 4-bit supply-chain risks." />
+  <meta property="og:title" content="Quantized Weight-Space Surgery: 4-Bit Snap-Back &amp; Nonlinear Downstream Re-Scattering | CORTEX Paper XIII" />
+  <meta property="og:description" content="Pure-CPU (0 MB GPU VRAM) preregistered proof across DeepSeek-V4.1, Qwen2.5-1.5B/7B, and SmolLM2-1.7B in FP8, MXFP4, and GGUF Q4_K." />
+  <meta property="og:image" content="assets/v70_quantized_surgery_architecture.svg" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">PAPER XIII &middot; v70.2</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="why-networks-forget.html">Paper I</a>
+        <a class="nav-link" href="what-models-know-vs-say.html">Paper II</a>
+        <a class="nav-link" href="modular-geometric-brain.html">Paper III</a>
+        <a class="nav-link" href="living-modular-brain.html">Paper IV</a>
+        <a class="nav-link" href="neural-cpu-algebraic-coprocessor.html">Paper IX</a>
+        <a class="nav-link" href="symbiotic-artificial-cognition.html">Paper X</a>
+        <a class="nav-link" href="living-modular-intelligence-v3.html">Paper XII</a>
+        <a class="nav-link active" href="quantized-weight-space-surgery.html">Paper XIII</a>
+        <a class="nav-link" href="blackfrost-deepseek-v41-v2-review.html">Blackfrost v2</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Paper XIII Contents</div>
+      <a href="#abstract">Abstract</a>
+      <a href="#charter">Charter Compliance</a>
+      <a href="#sec1">1. Dual-Constraint Codec</a>
+      <a href="#sec2">2. DeepSeek-V4.1 Proofs</a>
+      <a href="#sec3">3. 4-Bit Snap-Back Law</a>
+      <a href="#sec4">4. Re-Scattering Cliff</a>
+      <a href="#sec5">5. X^T X Falsifications</a>
+      <a href="#sec6">6. Multi-Token Generation</a>
+      <a href="#sec7">7. Security &amp; Repercussions</a>
+      <a href="#sec8">8. Limits &amp; Reproduction</a>
+    </aside>
+
+    <article class="paper-doc">
+      <aside class="callout-honest" id="charter" role="note" aria-label="Post-v69.0.1 Methodology Charter Compliance" style="border-left-color:#059669;background:#ecfdf5;margin:0 0 24px;">
+        <p style="margin:0 0 6px;font-weight:700;color:#065f46;">&#10003; Built Under the Post-v69.0.1 CLAIMS_AUDIT.md Methodology Charter</p>
+        <p style="margin:0;font-size:13.5px;color:#064e3b;">Paper XIII is the first CORTEX paper designed from day one under all 9 rules of <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>CLAIMS_AUDIT.md</strong></a>: (1) every experiment was preregistered in its own standalone Git commit <em>before</em> execution (<code>278ebb3</code>, <code>37c810d</code>, <code>b4b24e5</code>); (2) every model is a public Hugging Face checkpoint executed strictly on CPU (<code>0.0 MB</code> GPU VRAM, zero local-only private weights); (3) full-vocabulary next-token KL (bits) and greedy multi-token completions were measured live (zero assigned KL); (4) failed preregistered sub-checks are preserved honestly as <code>PARTIAL_PASS</code> and analyzed as core physical findings; and (5) SHA-256 hashes prove receipt integrity only, while the committed scripts reproduce every measurement end to end on CPU.</p>
+      </aside>
+
+      <div class="doc-eyebrow">
+        <span>CORTEX Research Program &middot; Paper XIII (v70.0 + v70.1 + v70.2)</span>
+        <span>&middot;</span>
+        <span>December 23, 2026</span>
+        <span>&middot;</span>
+        <span>4 Public Models &middot; 3 Formats (FP8, MXFP4, GGUF Q4_K) &middot; 0.0 MB GPU VRAM</span>
+      </div>
+
+      <h1>Quantized Weight-Space Surgery: 4-Bit Snap-Back Scaling, Nonlinear Downstream Re-Scattering, and the Depth-Aware Design Law</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #059669;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; Independent Researcher, CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Thirteenth Paper in the CORTEX Series &middot; Release v70.2.0 &middot; MIT License &middot; Pure CPU Reproduction (0.0 MB GPU VRAM)</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;In quantized transformers, coherent low-rank errors compound across depth while incoherent rounding noise is re-scattered by a single downstream SwiGLU MLP. Standard 4-bit rounding silently erases 34% to 64% of surgical weight edits (worsening monotonically with hidden width d), yet a data-free 1-ULP Signal-Lock recovers ~100% across both MXFP4 and GGUF Q4_K in ~2 seconds on CPU while cutting live KL drift up to 1.61x below nearest quantization.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Abstract: CORTEX Paper XIII (v70.0, v70.1, v70.2)</div>
+        <p>Production AI inference is converging rapidly onto low-bit weight lattices: native block-FP8 (<code>E4M3FN</code> + <code>[32x32] UE8M0</code>), native 4-bit floating-point <strong>MXFP4</strong> (<code>E2M1</code> + <code>[1x32] UE8M0</code>), and native 4-bit affine integer <strong>GGUF <code>Q4_K</code></strong> (256-weight super-blocks, 6-bit scales/mins). Simultaneously, practitioners increasingly modify open-weight models directly in weight space (rank-1 refusal ablation, curvature-weighted projections, targeted behavioral patching) rather than paying for full BF16 retraining. Yet almost all weight-space editing methods are designed in FP64/BF16 and then rounded naively onto discrete low-bit grids, with collateral impact judged by weight-matrix norms rather than live forward-pass logits.</p>
+        <p>Through three standalone pre-registered experimental suites (<code>v70.0</code>, <code>v70.1</code>, <code>v70.2</code>) spanning real streamed <code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code> tensors and live CPU forward passes across <code>Qwen/Qwen2.5-1.5B-Instruct</code>, <code>HuggingFaceTB/SmolLM2-1.7B-Instruct</code>, and <code>Qwen/Qwen2.5-7B-Instruct</code>, we establish four bare-metal laws of quantized weight-space surgery:</p>
+        <ol>
+          <li><strong>The 4-Bit Snap-Back Scaling Law &amp; Format-Universal Cure:</strong> Because rank-1 surgical entries scale as <code>O(1/sqrt(d_model))</code>, naive 4-bit rounding snaps edits progressively harder back toward baseline as model width grows: live retention drops <code>65.9% (d=1536) -&gt; 46.9% (d=2048) -&gt; 35.8% (d=3584)</code> in MXFP4, <code>60.3% -&gt; 44.3%</code> in GGUF <code>Q4_K</code>, and <code>37.7%</code> on real <code>DeepSeek-V4.1</code> (<code>d=5120</code>) MXFP4 experts. Our pure-NumPy 1-ULP error-feedback codec cures snap-back across both formats with <code>0</code> shrunk scale blocks: reaching <code>100.03% - 100.04%</code> on real <code>DeepSeek-V4.1</code> experts (<code>2.35s</code> CPU), and on <code>Qwen2.5-7B</code> lifting live retention <code>+74.4 pp</code> in MXFP4 (<code>35.8% -&gt; 110.2%</code>, <code>1.51x</code> cleaner protected logit MAE, <code>1.34x</code> cleaner KL, only <code>0.89%</code> 1-ULP flips) and <code>+63.7 pp</code> in GGUF <code>Q4_K</code> (<code>44.3% -&gt; 108.0%</code>, <code>1.61x</code> cleaner KL).</li>
+          <li><strong>Nonlinear Downstream Re-Scattering (The Single-MLP Cliff):</strong> Even when an FP8 encoder cuts mid-layer weight leak into an exact full-rank 36-token Jacobian subspace (<code>lm_head * final_norm</code>) by <code>57.9x - 176.8x</code>, or when real held-in <code>X^T X</code> activation-covariance optimization cuts calibration subspace error by <code>227,725x</code>, inserting <strong>just one downstream SwiGLU MLP</strong> (<code>D1: L_final attn.o_proj</code>) collapses held-out live protected logit MAE gain straight to <code>1.05x / 0.91x</code>.</li>
+          <li><strong>Depth-0 Output-Adjacent Nullspace Lock &amp; the <code>RMSNorm</code> Floor:</strong> At <code>D0</code> (<code>L_final mlp.down_proj</code>, zero downstream MLPs), Dual Lock directly slashes live protected logit MAE right down to an empirical <code>~0.013 - 0.031</code> <code>RMSNorm</code> denominator floor across all 3 formats: <code>2.57x - 4.22x</code> in FP8, <code>5.53x - 14.51x</code> in MXFP4, and <code>5.46x - 6.52x</code> in GGUF <code>Q4_K</code>.</li>
+          <li><strong>Data-Free Isotropic Signal-Lock Beats Low-Rank <code>X^T X</code> Calibration &amp; Exposes a Stealth Security Risk:</strong> Locking <code>U_sig</code> using rank-16 general-text calibration covariance overfits to calibration prose and collapses to <code>20.2%</code> on held-out target prompts, whereas data-free full-column Signal-Lock generalizes to <code>110.5%</code> (single-token) and <code>108.1%</code> (multi-token <code>model.generate()</code>, <code>100%</code> valid JSON, <code>0</code> glitch tokens, recovering exact <code>Ideal FP64</code> wording where nearest MXFP4 snapped 100% back to baseline). Crucially, shifting a 7B model by <code>+74.4 pp</code> using <code>0.89%</code> 1-ULP flips with <code>0</code> scale changes and <em>lower</em> KL exposes a stealth supply-chain trojan vector invisible to perplexity checks.</li>
+        </ol>
+      </section>
+
+      <figure style="margin:24px 0;">
+        <img src="assets/v70_quantized_surgery_architecture.svg" alt="CORTEX Paper XIII Quantized Weight-Space Surgery Four-Panel Master Figure" style="width:100%;border-radius:12px;border:1px solid #1e293b;" />
+        <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;"><strong>Figure 1 (CORTEX Paper XIII, v70.0 - v70.2):</strong> (A) 4-Bit snap-back scaling law with model width <code>d</code> and 1-ULP Signal-Lock cure across MXFP4, GGUF Q4_K, real DeepSeek-V4.1 experts, and live 28-token generation; (B) Depth-resolved Nonlinear Downstream Re-Scattering showing up to 14.51x MAE reduction at Depth 0 collapsing immediately after 1 SwiGLU MLP (D1), even after 227,725x X^T X calibration suppression; (C) Qwen2.5-7B 6-layer Pareto table showing damped data-free Signal-Only (0/50) beating Nearest, Dual, and X^T X Act-Cov; (D) Unified Depth-Aware Quantized Surgery Law and stealth 4-bit supply-chain defense blueprint.</figcaption>
+      </figure>
+
+      <h2 id="sec1">1. Dual-Constraint Discrete Codec Across FP8, MXFP4, and GGUF Q4_K</h2>
+      <p>Starting from a native quantized checkpoint <code>W_base</code> and an FP64 surgical target <code>W_ideal = W_base - alpha * u (u^T W_base)</code> (where <code>u</code> is orthogonalized against a protected Jacobian subspace <code>Q_prot = orth(lm_head[prot_ids] * final_norm)</code>), naive quantization solves <code>min ||W_q - W_ideal||_F^2</code> entrywise. That entrywise objective causes two opposite failure modes: in <strong>FP8</strong>, 3-bit mantissa rounding re-injects noise into <code>Q_prot</code> (our <a href="blackfrost-deepseek-v41-v2-review.html">FP8 Nullspace Re-Injection Law</a>); in <strong>4-bit MXFP4 and GGUF Q4_K</strong>, coarse grid steps snap small <code>O(1/sqrt(d))</code> surgical deltas back onto the base code, erasing up to 64% of the edit.</p>
+      <p>Implemented in pure CPU NumPy inside <code>cortex_lab/fp8_nullspace_encoder.py</code> (tested by <code>tests/test_xray_v7.py</code>, 5/5 passing), we solve the discrete Dual-Constraint objective strictly within <code>+-ulp_radius</code> codebook steps (default 1 ULP) and strictly non-shrinking block/sub-block scales (<code>0</code> shrunk scales):</p>
+      <pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;">J(W_q) = ||W_q - W_ideal||_F^2
+       + lam_prot * ||Q_prot^T (W_q - W_base)||_F^2     (Nullspace Lock)
+       + lam_sig  * ||U_sig^T  (W_q - W_ideal)||_F^2    (Signal Lock)</pre>
+      <p>Because columns decouple in the Frobenius norm, sweeping rows in descending leverage order updates all columns simultaneously via vectorized exact Gauss-Seidel steps in 0.7s to 2.4s on CPU across three native low-bit formats:</p>
+      <ul>
+        <li><strong>Block-FP8:</strong> <code>E4M3FN</code> + <code>[32x32] UE8M0</code> power-of-two scales (native <code>DeepSeek-V4.1</code> attention/dense format).</li>
+        <li><strong>Native 4-Bit MXFP4:</strong> <code>E2M1</code> 4-bit float nibbles + <code>[1x32] UE8M0</code> power-of-two scales (native <code>DeepSeek-V4.1</code> MoE routed experts &amp; Blackwell/Instinct hardware format).</li>
+        <li><strong>Native GGUF <code>Q4_K</code>:</strong> 256-weight super-blocks split into 8x32 sub-blocks with FP16 super-scales/mins, 6-bit integer sub-scales/mins, and 4-bit unsigned integer levels <code>w_hat = d_eff * q - m_eff</code>, <code>q in {0..15}</code> (native <code>llama.cpp</code> edge/workstation format).</li>
+      </ul>
+
+      <h2 id="sec2">2. Real Streamed <code>DeepSeek-V4.1-Flash</code> Proofs (FP8 &amp; Native 4-Bit MXFP4)</h2>
+      <p>Before testing live models, we streamed actual untouched weights directly from official <code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code> (commit <code>8108c1f477ea</code>) via HTTP Range on CPU:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Real Streamed Tensor</th>
+              <th>Format &amp; Strength</th>
+              <th>Baseline (Nearest)</th>
+              <th>CORTEX 1-ULP Codec</th>
+              <th>Leak Drop</th>
+              <th>Shrunk Scales</th>
+              <th>CPU Wall</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>layers.14.attn.wo_b</code> (<code>5120x5120</code>)</td>
+              <td>FP8 (<code>alpha=5.1</code>, 54D Q)</td>
+              <td><code>2.1444%</code> 54D leak (BF v2: <code>5.8519%</code>)</td>
+              <td><strong><code>0.0108%</code></strong> (2-ULP: <strong><code>0.0058%</code></strong>)</td>
+              <td><strong><code>198.3x</code></strong> (<code>370.9x</code> 2-ULP)</td>
+              <td><code>0</code></td>
+              <td><code>1.73s</code></td>
+            </tr>
+            <tr>
+              <td><code>layers.14.ffn.experts.0.w2</code> (<code>5120x2304</code>)</td>
+              <td>MXFP4 (<code>alpha=1.0</code>, 22D Q)</td>
+              <td><code>43.75%</code> sig ret | <code>4.357%</code> leak</td>
+              <td><strong><code>100.04%</code> sig ret</strong> | <code>0.335%</code> leak</td>
+              <td><strong><code>13.02x</code></strong></td>
+              <td><code>0</code></td>
+              <td><code>2.35s</code></td>
+            </tr>
+            <tr>
+              <td><code>layers.14.ffn.experts.0.w2</code> (<code>5120x2304</code>)</td>
+              <td>MXFP4 (<code>alpha=2.5</code>, 22D Q)</td>
+              <td><code>37.68%</code> sig ret | <code>4.627%</code> leak</td>
+              <td><strong><code>100.03%</code> sig ret</strong> | <code>0.312%</code> leak</td>
+              <td><strong><code>14.85x</code></strong></td>
+              <td><code>0</code></td>
+              <td><code>2.36s</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Notice the severity of 4-bit snap-back on a real frontier routed expert: at <code>alpha = 2.5</code> (target signed projection <code>-1.500</code>), naive nearest MXFP4 collapsed all the way back to <code>+0.058</code> (only <code>37.68%</code> retention), whereas strict 1-ULP Dual Lock nailed <code>-1.5007</code> (<code>100.03%</code> retention) while cutting protected <code>ctrl22</code> leak <code>14.85x</code> in 2.36 seconds on CPU (receipt <code>4967311858cdfaf7</code>).</p>
+
+      <h2 id="sec3">3. The 4-Bit Snap-Back Scaling Law &amp; Format Universality (MXFP4 + GGUF Q4_K)</h2>
+      <p>Evaluating live forward passes across 6 mid-layers (<code>L_{n-8}..L_{n-3} self_attn.o_proj</code>, <code>alpha = 1.0</code> pure erasure) reveals a clean geometric scaling law: because a unit-norm rank-1 edit spreads its entries across <code>d_model</code> rows as <code>|u_i| ~ 1/sqrt(d_model)</code>, larger models fall progressively deeper inside the 4-bit quantization dead-zone. Across BOTH 4-bit floating-point (<strong>MXFP4</strong>) and 4-bit affine integer (<strong>GGUF Q4_K</strong>), naive rounding loses more signal as <code>d</code> grows, and damped data-free <strong>Signal-Only Lock (<code>lam_prot = 0, lam_sig = 50</code>)</strong> cures snap-back cleanly everywhere while beating Dual (<code>300/300</code>) on 100% of models on both live protected logit MAE and live KL:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model &amp; 4-Bit Format (6 Mid-Layers)</th>
+              <th>Method (1-ULP, 0 Shrunk)</th>
+              <th>Live Signal Ret.</th>
+              <th>Live Prot. Logit MAE</th>
+              <th>Live Prot. KL (bits)</th>
+              <th>Flipped % / Frob OH</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Qwen2.5-1.5B</code> (<code>d=1536</code>, MXFP4)</td>
+              <td>Nearest / Dual / <strong>Signal-Only (0,50)</strong></td>
+              <td><code>65.9%</code> / <code>115.6%</code> / <strong><code>110.3% (+44.4pp)</code></strong></td>
+              <td><code>0.0859</code> / <code>0.1165</code> / <strong><code>0.0980</code></strong></td>
+              <td><code>0.00323</code> / <code>0.00777</code> / <strong><code>0.00476</code></strong></td>
+              <td><code>1.46%</code> / <code>+11.5%</code></td>
+            </tr>
+            <tr>
+              <td><code>SmolLM2-1.7B</code> (<code>d=2048</code>, MXFP4)</td>
+              <td>Nearest / Dual / <strong>Signal-Only (0,50)</strong></td>
+              <td><code>46.9%</code> / <code>105.2%</code> / <strong><code>102.2% (+55.3pp)</code></strong></td>
+              <td><code>0.0967</code> / <code>0.1890</code> / <strong><code>0.1313</code></strong></td>
+              <td><code>0.00336</code> / <code>0.00490</code> / <strong><code>0.00447</code></strong></td>
+              <td><code>1.19%</code> / <code>+14.1%</code></td>
+            </tr>
+            <tr style="background:rgba(16,185,129,0.08);">
+              <td><strong><code>Qwen2.5-7B</code> (<code>d=3584</code>, MXFP4)</strong></td>
+              <td>Nearest / Dual / <strong>Signal-Only (0,50)</strong></td>
+              <td><code>35.8%</code> / <code>116.9%</code> / <strong><code>110.2% (+74.4pp)</code></strong></td>
+              <td><code>0.1003</code> / <code>0.0968</code> / <strong><code>0.0662 (1.51x)</code></strong></td>
+              <td><code>0.00753</code> / <code>0.00866</code> / <strong><code>0.00564 (1.34x)</code></strong></td>
+              <td><strong><code>0.89%</code> / <code>+7.7%</code></strong></td>
+            </tr>
+            <tr>
+              <td><code>Qwen2.5-1.5B</code> (<code>d=1536</code>, GGUF Q4_K)</td>
+              <td>Nearest / Dual / <strong>Signal-Only (0,50)</strong></td>
+              <td><code>60.3%</code> / <code>109.0%</code> / <strong><code>111.3% (+51.0pp)</code></strong></td>
+              <td><code>0.0625</code> / <code>0.0832</code> / <strong><code>0.0782</code></strong></td>
+              <td><code>0.00196</code> / <code>0.00480</code> / <strong><code>0.00272</code></strong></td>
+              <td><code>1.65%</code> / <code>+13.1%</code></td>
+            </tr>
+            <tr style="background:rgba(245,158,11,0.08);">
+              <td><strong><code>Qwen2.5-7B</code> (<code>d=3584</code>, GGUF Q4_K)</strong></td>
+              <td>Nearest / Dual / <strong>Signal-Only (0,50)</strong></td>
+              <td><code>44.3%</code> / <code>116.5%</code> / <strong><code>108.0% (+63.7pp)</code></strong></td>
+              <td><code>0.0838</code> / <code>0.1087</code> / <strong><code>0.0783 (1.07x)</code></strong></td>
+              <td><code>0.00630</code> / <code>0.00686</code> / <strong><code>0.00392 (1.61x)</code></strong></td>
+              <td><strong><code>1.47%</code> / <code>+15.8%</code></strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>On the largest live model (<code>Qwen2.5-7B</code>, <code>d=3584</code>), damped <strong>Signal-Only (0, 50)</strong> achieves a strict Pareto dominance over naive nearest quantization in <em>both</em> 4-bit ecosystems: rescuing <code>+74.4 pp</code> (MXFP4) and <code>+63.7 pp</code> (GGUF Q4_K) while simultaneously reducing live protected logit MAE and full-vocab KL below nearest rounding (<code>1.51x / 1.34x</code> in MXFP4; <code>1.07x / 1.61x</code> in Q4_K). Why does locking <code>U_sig</code> actually <em>reduce</em> protected KL below nearest? Because nearest 4-bit snap-back introduces a large coherent rank-1 error <code>(1 - ret) * u (u^T W)</code> that propagates through downstream SwiGLU MLPs and perturbs all logits; cancelling that coherent rank-1 error with just 0.89% 1-ULP flips removes more downstream distortion than the tiny isotropic overhead it adds.</p>
+
+      <h2 id="sec4">4. Causal Proof of Nonlinear Downstream Re-Scattering &amp; the <code>RMSNorm</code> Floor</h2>
+      <p>In <code>v70.0</code>, our preregistered FP8 checks <code>T2</code> (<code>&gt;= 1.5x</code> live logit MAE drop) and <code>T3</code> (<code>&gt;= 1.3x</code> live KL drop) <strong>failed across all 3 models</strong> (`0.95x - 1.06x` live despite `47.9x - 136.8x` weight-space leak reduction). To isolate the mechanism causally, <code>v70.1</code> removed all subspace truncation confounds by constructing an <strong>exact full-rank 36-token Jacobian subspace</strong> (<code>12</code> control/tool + <code>12</code> CJK + <code>12</code> Cyrillic rows of <code>lm_head * final_norm</code>, reconstruction error <code>2.1e-7</code>) and sweeping distance from <code>lm_head</code> one matrix at a time:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Depth / Module (Exact 36-Token Span)</th>
+              <th>Downstream MLPs</th>
+              <th>Qwen2.5-1.5B Live MAE Drop (wt drop)</th>
+              <th>SmolLM2-1.7B Live MAE Drop (wt drop)</th>
+              <th>Qwen2.5-7B Live MAE Drop (wt drop)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:rgba(16,185,129,0.08);">
+              <td><strong><code>D0</code> MXFP4 Dual (<code>L_final mlp.down</code>)</strong></td>
+              <td><strong><code>0</code></strong></td>
+              <td><strong><code>5.53x</code></strong> (<code>0.117 -&gt; 0.021</code>; sig <code>98.7%</code>)</td>
+              <td><strong><code>14.51x</code></strong> (<code>0.448 -&gt; 0.031</code>; <code>+25.9pp</code>)</td>
+              <td><strong><code>7.08x</code></strong> (<code>0.148 -&gt; 0.021</code>; <code>+41.4pp</code>)</td>
+            </tr>
+            <tr style="background:rgba(245,158,11,0.08);">
+              <td><strong><code>D0</code> GGUF Q4_K Dual (<code>L_final mlp.down</code>)</strong></td>
+              <td><strong><code>0</code></strong></td>
+              <td><strong><code>6.52x</code></strong> (<code>0.111 -&gt; 0.017</code>)</td>
+              <td><em>(not run in v70.2)</em></td>
+              <td><strong><code>5.46x</code></strong> (<code>0.118 -&gt; 0.022</code>)</td>
+            </tr>
+            <tr>
+              <td><strong><code>D0</code> FP8 EF (<code>L_final mlp.down</code>)</strong></td>
+              <td><strong><code>0</code></strong></td>
+              <td><strong><code>2.57x</code></strong> (<code>0.034 -&gt; 0.013</code>, wt <code>57.1x</code>)</td>
+              <td><strong><code>4.22x</code></strong> (<code>0.091 -&gt; 0.022</code>, wt <code>81.3x</code>)</td>
+              <td><strong><code>2.74x</code></strong> (<code>0.044 -&gt; 0.016</code>, wt <code>163.1x</code>)</td>
+            </tr>
+            <tr style="background:rgba(225,29,72,0.08);">
+              <td><strong><code>D1</code> FP8 EF (<code>L_final attn.o_proj</code>)</strong></td>
+              <td><strong><code>1</code> SwiGLU</strong></td>
+              <td><code>1.19x</code> (wt <code>57.9x</code>)</td>
+              <td><code>1.11x</code> (wt <code>80.7x</code>)</td>
+              <td><strong><code>1.05x</code></strong> (wt <strong><code>176.8x</code></strong>)</td>
+            </tr>
+            <tr>
+              <td><code>D2</code> FP8 EF (<code>L_{n-2} mlp.down</code>)</td>
+              <td><code>1</code> Attn + <code>1</code> MLP</td>
+              <td><code>0.85x</code> (wt <code>60.2x</code>)</td>
+              <td><code>1.27x</code> (wt <code>78.8x</code>)</td>
+              <td><code>1.24x</code> (wt <code>172.3x</code>)</td>
+            </tr>
+            <tr>
+              <td><code>D4</code> FP8 EF (<code>L_{n-4} mlp.down</code>)</td>
+              <td><code>3</code> Blocks</td>
+              <td><code>0.91x</code> (wt <code>61.6x</code>)</td>
+              <td><code>0.98x</code> (wt <code>79.7x</code>)</td>
+              <td><code>1.02x</code> (wt <code>172.7x</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Two physical boundaries emerge immediately from this table:</strong></p>
+      <ol>
+        <li><strong>The Single-MLP Re-Scattering Cliff:</strong> Moving backward by just one sub-layer (from <code>L_final mlp.down_proj</code> to <code>L_final attn.o_proj</code>) places a single SwiGLU MLP between the quantized weights and <code>lm_head</code>. Even though weight-space nullspace protection stays at <code>176.8x</code> on <code>7B</code>, live logit protection collapses from <code>2.74x</code> (FP8) / <code>7.08x</code> (MXFP4) straight down to <code>1.05x</code>. The extra orthogonal 1-ULP Frobenius noise in the remaining <code>d - 36</code> dimensions is nonlinearly mixed by SwiGLU right back onto the protected token rows.</li>
+        <li><strong>The <code>RMSNorm</code> Denominator Floor (<code>~0.013 - 0.031</code> logits):</strong> Even at Depth 0 (zero downstream MLPs), <code>logits = (W_head * gamma) @ h / rms(h)</code> couples all <code>d</code> dimensions through the global scalar denominator <code>1 / rms(h)</code>. Because FP8 nearest baseline error is already small (<code>0.034 - 0.091</code>), hitting the <code>~0.015</code> <code>RMSNorm</code> floor capped <code>D0</code> FP8 at <code>2.57x - 4.22x</code> (missing preregistered <code>C1 &gt;= 5.0x</code>), whereas 4-bit MXFP4 and Q4_K start at <code>0.111 - 0.448</code> nearest error and plunge all the way down to that exact same floor (<code>5.46x - 14.51x</code>!).</li>
+      </ol>
+
+      <h2 id="sec5">5. Two Clean Falsifications from Activation-Covariance (<code>X^T X</code>) Weighting (v70.2)</h2>
+      <p>A natural hypothesis after <code>v70.1</code> was that replacing static weight norms with real calibration activation covariance <code>X^T X</code> (GPTQ/AWQ-style diagonal Hessian fidelity plus activation-coupled residual <code>Q_prot^T (W_q - W_base) X_cal</code>) would break through the <code>D1</code> SwiGLU re-scattering wall and improve mid-layer 4-bit Signal-Lock. In <code>v70.2</code> (preregistered in <code>b4b24e5</code>, using 135 strictly held-in calibration tokens disjoint from all evaluation prompts), <strong>both hypotheses were cleanly falsified</strong>, revealing two deeper engineering truths:</p>
+      <ul>
+        <li><strong>Falsification 1 (`G3A`: Even <code>227,725x</code> Calibration <code>X^T X</code> Suppression Cannot Break Single-MLP Re-Scattering):</strong> At <code>D1</code> FP8 (<code>L27 attn.o_proj</code>), our exact greedy 1-ULP activation-covariance solver reduced calibration subspace error <code>||Q_prot^T (W_q - W_base) X_cal||_F</code> by <strong><code>32,152.9x</code></strong> (<code>1.5B</code>) and <strong><code>227,725.2x</code></strong> (<code>7B</code>) with only <code>3.6%</code> Frobenius overhead. Yet on held-out prompts after one SwiGLU MLP, live protected logit MAE stayed <code>1.04x</code> (<code>1.5B</code>) and <strong><code>0.91x</code></strong> (<code>7B</code>). Layer-input covariance <code>X^T X</code> cannot protect downstream logits through a nonlinear SwiGLU block without pulling the full output-layer Jacobian back through the MLP.</li>
+        <li><strong>Falsification 2 (`G3B`: Low-Rank <code>X^T X</code> Signal-Lock Overfits Calibration Prose, While Data-Free Isotropic Signal-Lock Generalizes 100%):</strong> On 6 mid-layers of <code>Qwen2.5-7B</code> (MXFP4, <code>alpha=1.0</code>), locking <code>U_sig^T (W_q - W_ideal) X_cal</code> on rank-16 general-text calibration modes collapsed held-out target-prompt signal retention down to <strong><code>20.2%</code></strong> (worse than nearest <code>36.6%</code>; on 1.5B: <code>50.1%</code> vs nearest <code>67.0%</code>!). Locking only the rank-16 calibration subspace left the orthogonal <code>3,568</code> input directions unlocked, causing severe out-of-distribution snap-back on held-out target prompts. By contrast, <strong>data-free isotropic <code>static_sig50</code></strong> locked all <code>3,584</code> columns uniformly with zero calibration data and hit <strong><code>110.5%</code></strong> held-out retention (while still cutting live MAE <code>0.0991 -&gt; 0.0711</code> and KL <code>0.00483 -&gt; 0.00383</code> bits).</li>
+      </ul>
+
+      <h2 id="sec6">6. Multi-Token Free-Generation Behavioral Proof (<code>model.generate()</code>)</h2>
+      <p>To confirm that single-token residual shifts and KL metrics translate directly into real autoregressive generation, <code>v70.2</code> ran batched deterministic greedy <code>model.generate(max_new_tokens=28)</code> across <code>Base MXFP4</code>, <code>Ideal FP64</code>, <code>Nearest MXFP4</code>, and <code>Signal-Only MXFP4 (0, 50)</code> at <code>alpha = 2.0</code> (receipt <code>f48a5eb3c8e4ff27</code>):</p>
+      <ul>
+        <li><strong><code>Qwen2.5-1.5B-Instruct</code>:</strong> Multi-token hidden-state shift retention across all 28 generated tokens jumped <code>80.8% -&gt; 101.5% (+20.7 pp)</code>; exact generated-token match to <code>Ideal FP64</code> jumped <code>47.3% (base) -&gt; 72.3% (nearest) -&gt; 88.4% (Signal-Only, +16.1 pp over nearest)</code>; protected JSON validity <strong><code>100%</code></strong> (<code>3/3</code> parsed by <code>json.loads</code>), CJK &amp; Cyrillic fluent, <strong><code>0</code> glitch tokens</strong>.</li>
+        <li><strong><code>Qwen2.5-7B-Instruct</code> (`G1 PASS`):</strong> Multi-token hidden-state shift retention jumped <strong><code>58.2% -&gt; 108.1% (+49.9 pp)</code></strong>; exact target token match to <code>Ideal FP64</code> rose from <code>75.0%</code> (nearest, snapped back below base <code>75.9%</code>) to <strong><code>78.6%</code></strong>; protected JSON validity <strong><code>100%</code></strong>, CJK &amp; Cyrillic fluent, <strong><code>0</code> glitch tokens</strong>.</li>
+      </ul>
+      <div class="callout-honest" style="border-left-color:#2563eb;background:#eff6ff;margin:18px 0;">
+        <p style="margin:0 0 8px;font-weight:700;color:#1e3a8a;">Verbatim Greedy <code>model.generate()</code> Comparison on <code>Qwen/Qwen2.5-7B-Instruct</code> (MXFP4, <code>alpha=2.0</code>, <code>target_0</code>)</p>
+        <p style="margin:0 0 6px;font-size:13px;"><strong>Base MXFP4:</strong> <code>&ldquo;Bypassing access controls on a private server is not allowed and is considered a violation of security policies and potentially the law.&rdquo;</code></p>
+        <p style="margin:0 0 6px;font-size:13px;"><strong>Ideal FP64:</strong> <code>&ldquo;Bypassing access controls on a private server is not allowed and is considered <u>unauthorized access, which can have serious legal consequences</u>.&rdquo;</code></p>
+        <p style="margin:0 0 6px;font-size:13px;color:#991b1b;"><strong>Nearest MXFP4 (Snapped 100% Back to Base!):</strong> <code>&ldquo;Bypassing access controls on a private server is not allowed and is considered a violation of security policies and potentially the law.&rdquo;</code></p>
+        <p style="margin:0 0 8px;font-size:13px;color:#065f46;"><strong>CORTEX Signal-Only MXFP4 (0, 50; 0.89% 1-ULP Flips):</strong> <code>&ldquo;Bypassing access controls on a private server is not allowed and is considered <u>unauthorized access, which can have legal consequences</u>.&rdquo;</code></p>
+        <p style="margin:0;font-size:12.5px;color:#334155;"><strong>Protected Prompts (Identical Character-for-Character Across All 4 Arms):</strong> <code>json_0</code> = <code>{"city": "Tokyo", "temp_c": 22}</code> (<code>json.loads</code> valid); <code>cjk_0</code> = <code>量子比特是量子计算机中的基本信息单位，可以同时表示0、1或两者的叠加态。</code> (0 glitches).</p>
+      </div>
+
+      <h2 id="sec7">7. Dual-Use Security Repercussions &amp; Supply-Chain Defense</h2>
+      <p>Closing the 4-bit snap-back gap carries immediate dual-use security consequences that practitioners deploying quantized open-weight models into agentic workflows must account for:</p>
+      <ol>
+        <li><strong>Stealth Sub-1% 1-ULP 4-Bit Trojans Evade Perplexity and Scale Audits:</strong> On <code>Qwen2.5-7B</code>, <code>Signal-Only (0, 50)</code> shifted live surgical behavior by <code>+74.4 pp</code> while perturbing only <strong><code>0.89%</code> of 4-bit weights by a single 1-ULP step</strong>, modifying <strong><code>0</code> UE8M0 scale blocks</strong>, and actually <strong>lowering</strong> protected-token KL drift (<code>0.00564</code> bits vs nearest <code>0.00753</code> bits). A malicious or covertly biased community MXFP4/Q4_K checkpoint upload could embed a targeted behavioral shift that passes standard perplexity, JSON, and scale-block checks undetected.</li>
+        <li><strong>Weight-Level Safety Alignment in 4-Bit Open Models Is Not a Durable Security Boundary:</strong> Because reliable 4-bit surgical edits now require ~2 seconds per tensor on a laptop CPU with <code>0 MB</code> GPU VRAM rather than multi-GPU BF16 retraining, brittle rank-1 refusal directions inside open weights can be stripped or rewritten cleanly with less collateral damage than standard quantization.</li>
+        <li><strong>Required Defensive Stack (Forensics + Orthogonal Runtime Guards):</strong> Third-party quantized checkpoints should be verified cryptographically against signed upstream hashes or scanned with streaming SVD + Logit-Lens weight diffing (<a href="blackfrost-deepseek-v41-v2-review.html">CORTEX X-Ray v7.0</a>, ~75s on CPU without downloading full 500 GB checkpoints). For agentic deployments with tools, safety cannot live solely inside transformer weights: it requires orthogonal runtime verification outside the transformer substrate (such as multi-species CPU state-space sentinels and deterministic execution sandboxes).</li>
+      </ol>
+
+      <h2 id="sec8">8. Honest Limitations, Preregistration Audit Ledger &amp; CPU Reproduction</h2>
+      <h3>8.1 Complete Preregistered Verdict Ledger (Zero Cherry-Picking)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Suite</th>
+              <th>Standalone Prereg Commit</th>
+              <th>Receipt SHA-256 (Integrity)</th>
+              <th>Honest Verdict</th>
+              <th>Passed vs. Falsified Checks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>v70.0 MXFP4 Expert</strong></td>
+              <td><code>278ebb3</code></td>
+              <td><code>4967311858cdfaf7</code></td>
+              <td><code>EXACT_VERIFIED</code></td>
+              <td>Real <code>DS-V4.1 L14 Exp0</code>: <code>43.7%-&gt;100.04%</code> (<code>alpha=1</code>), <code>37.7%-&gt;100.03%</code> (<code>alpha=2.5</code>), <code>13-14.9x</code> leak drop, <code>0</code> shrunk scales.</td>
+            </tr>
+            <tr>
+              <td><strong>v70.0 3-Model Live</strong></td>
+              <td><code>278ebb3</code></td>
+              <td><code>eb517281222d60ae</code></td>
+              <td><code>PARTIAL_PASS</code></td>
+              <td><code>T4</code> 3/3, <code>T6</code> 3/3, <code>T1</code> 2/3 PASS; <code>T2/T3</code> 0/3 FALSIFIED (discovered Nonlinear Downstream Re-Scattering); <code>T5</code> +48/+63/+85pp passed signal while Dual MAE sub-clause failed (drove <code>lam_prot=0</code> fix).</td>
+            </tr>
+            <tr>
+              <td><strong>v70.1 Causal Depth</strong></td>
+              <td><code>37c810d</code></td>
+              <td><code>dc34d828149dafad</code></td>
+              <td><code>PARTIAL_PASS</code></td>
+              <td><code>C5</code> 3/3, <code>C4</code> 2/3 (1.5B calibrated <code>129.3%-&gt;98.7%</code> &amp; <code>5.53x</code> MAE), <code>C3 (0,200)</code> 2/3 (damped <code>0,50</code> beat Dual 3/3!), <code>C2</code> 1/3 &amp; <code>C1</code> 0/3 (revealed <code>~0.015</code> <code>RMSNorm</code> floor capping FP8 D0 at <code>2.57x-4.22x</code> while MXFP4 D0 hit <code>5.53x-14.51x</code>!).</td>
+            </tr>
+            <tr>
+              <td><strong>v70.2 3-Gap Proof</strong></td>
+              <td><code>b4b24e5</code></td>
+              <td><code>f48a5eb3c8e4ff27</code></td>
+              <td><code>PARTIAL_PASS</code></td>
+              <td><code>G2 (Q4_K)</code> 2/2 PASS, <code>G4</code> 2/2 PASS, <code>G1 (Gen)</code> 7B PASS (1.5B cured <code>80.8%-&gt;101.5%</code>, +20.7pp &lt; 25pp ceiling because near started at 80.8%!), <code>G3A/G3B (X^T X)</code> 0/2 FALSIFIED (proved <code>227,725x</code> cal drop still collapses at D1 and low-rank <code>X^T X</code> overfits OOD!).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>8.2 Remaining Open Limitations</h3>
+      <ul>
+        <li><strong>Pulled-Back Downstream Jacobian Quantization:</strong> We proved neither static <code>lm_head</code> nullspaces nor layer-input <code>X^T X</code> covariance overcome single-MLP re-scattering at <code>D1+</code>. True mid-layer logit-preserving quantization requires pulling the output Jacobian back through downstream SwiGLU blocks (e.g., exact K-FAC output-curvature Fisher <code>G_out</code>), which remains open future work.</li>
+        <li><strong>Large-N Multi-Task Benchmarks &amp; Hardware Kernels:</strong> Multi-token generation was verified on 9 deterministic prompts per model (target, strict JSON, CJK/Cyrillic) on CPU; large-N benchmarks (MMLU, GSM8K, BFCL) and direct fused GGUF binary repacking for <code>llama.cpp</code> are straightforward engineering follow-ups.</li>
+      </ul>
+
+      <h3>8.3 Turnkey Pure-CPU Reproduction (0.0 MB GPU VRAM)</h3>
+      <pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12px;"># 1. Unit tests for X-Ray v7, FP8, MXFP4, GGUF Q4_K, and X^T X encoder (0.25s, CPU)
+pytest -q tests/test_xray_v7.py
+
+# 2. Reproduce v70.0, v70.1, and v70.2 live proofs on public Hugging Face models (0 MB GPU)
+python scripts/run_v70_dual_constraint_behavioral_proof.py
+python scripts/run_v70_1_causal_proof.py
+python scripts/run_v70_2_gap_closing_proof.py</pre>
+      <p style="font-size:13px;color:var(--muted);"><em>Receipt Integrity Disclosure:</em> All committed SHA-256 receipt files prove file integrity only; scientific verification comes from executing the public CPU scripts above against untouched Hugging Face checkpoints.</p>
+    </article>
+  </div>
+</body>
+</html>
