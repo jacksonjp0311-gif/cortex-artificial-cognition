@@ -1,0 +1,22 @@
+{
+  "schema_version": "cortex.v71_3_preregistered_targets.v1",
+  "title": "CORTEX v71.3: Zero-Drift Frozen-Scale Stochastic Rounding, StayPolish, Overlapping Sequential Q4_K, and 70B Cost Model",
+  "created_utc": "2026-12-23T18:15:00Z",
+  "author": "James Jackson (@unifiedenergy11), CORTEX Open Research Laboratory",
+  "charter": "CLAIMS_AUDIT.md v69.0.1 (standalone pre-execution preregistration commit)",
+  "deconfliction_contract": {
+    "gpu_vram_mb": 0.0,
+    "cpu_threads": 6,
+    "windows_priority": "BELOW_NORMAL_PRIORITY_CLASS",
+    "ram_guard_7b_min_free_gb": 20.0
+  },
+  "preregistered_thresholds": {
+    "S1_sr_real_hf_lora_fin_kl_vs_nearest_min_ratio": 15.0,
+    "S2_sr_beats_bf16_on_mxfp4_mean_fin_kl": true,
+    "S3_stay_polish_cuts_worst_seed_fin_kl_both_formats": true,
+    "S4_seq3_7b_sr_min_task_ret_pct": 90.0,
+    "S5_seq3_overlap45_sr_mean_ret_pct": 90.0,
+    "S6_zero_shrunk_scales": 0,
+    "S7_70b_single_down_proj_sr_max_sec": 15.0
+  }
+}

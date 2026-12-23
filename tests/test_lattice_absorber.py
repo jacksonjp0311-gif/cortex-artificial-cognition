@@ -16,7 +16,7 @@ from cortex_lab.fp8_nullspace_encoder import (
     encode_mxfp4_nearest,
     encode_q4k_nearest,
 )
-from cortex_lab.lattice_absorber import absorb_rank_r_4bit, sefq_quantize_matrix
+from cortex_lab.lattice_absorber import absorb_rank_r_4bit, absorb_sr_4bit, sefq_quantize_matrix
 
 
 def test_rank8_lora_absorption_cures_snapback_in_mxfp4_and_q4k():
@@ -145,3 +145,36 @@ def test_zero_drift_scale_preservation_on_small_lora():
         else:
             assert np.array_equal(sc_a["d_eff"], sb["d_eff"])
             assert np.array_equal(sc_a["m_eff"], sb["m_eff"])
+
+
+def test_frozen_scale_sr_and_stay_polish_unbiased_and_zero_drift():
+    """Verify Frozen-Scale SR achieves ~100% unbiased retention with 0 scale drift and StayPolish lowers subspace error."""
+    rng = np.random.default_rng(713)
+    m, n, r = 512, 512, 8
+    W_raw = rng.normal(0.0, 0.08, size=(m, n)).astype(np.float32)
+    B, _ = np.linalg.qr(rng.normal(size=(m, r)).astype(np.float32), mode="reduced")
+    A = rng.normal(0.0, 0.010, size=(r, n)).astype(np.float32)
+    delta_W = (B @ A).astype(np.float32)
+
+    for fmt in ("mxfp4", "q4k"):
+        if fmt == "mxfp4":
+            sb = compute_mxfp4_ue8m0_scales(W_raw)
+            Wb = decode_mxfp4_e2m1_ue8m0(encode_mxfp4_nearest(W_raw, sb), sb)
+        else:
+            sb = compute_q4k_params(W_raw)
+            Wb = decode_q4k_affine(encode_q4k_nearest(W_raw, sb), sb)
+
+        _, sc_sr, W_sr, m_sr = absorb_sr_4bit(Wb, delta_W, fmt=fmt, base_scales=sb, seed=42, polish_mode="none")
+        _, sc_pl, W_pl, m_pl = absorb_sr_4bit(
+            Wb, delta_W, fmt=fmt, base_scales=sb, seed=42, polish_mode="stay",
+            lora_B=B, lora_A=A, lora_scale=1.0, stay_alpha=0.01, polish_sweeps=1,
+        )
+        assert m_sr["shrunk_scale_blocks"] == 0 and m_sr["grown_scale_blocks"] == 0
+        assert m_pl["shrunk_scale_blocks"] == 0 and m_pl["grown_scale_blocks"] == 0
+        id_sub = B.T.astype(np.float64) @ delta_W.astype(np.float64)
+        n2 = float(np.sum(id_sub * id_sub))
+        ret_sr = 100.0 * float(np.sum((B.T.astype(np.float64) @ (W_sr - Wb).astype(np.float64)) * id_sub)) / n2
+        err_sr = float(np.linalg.norm(B.T.astype(np.float64) @ (W_sr - (Wb + delta_W)).astype(np.float64)))
+        err_pl = float(np.linalg.norm(B.T.astype(np.float64) @ (W_pl - (Wb + delta_W)).astype(np.float64)))
+        assert 90.0 <= ret_sr <= 110.0, f"Expected unbiased ~100% SR retention in {fmt}, got {ret_sr:.2f}%"
+        assert err_pl < err_sr * 0.85, f"Expected StayPolish to cut SR subspace error in {fmt}: {err_sr} -> {err_pl}"
