@@ -1,0 +1,24 @@
+{
+  "schema_version": "cortex.v71_1_preregistration.v1",
+  "created_utc": "2026-12-23T14:52:00Z",
+  "methodology_charter": "CLAIMS_AUDIT.md v69.0.1 compliant: committed in its own standalone commit prior to executing scripts/run_v71_1_lora_4bit_absorption_proof.py; tests (2A) real public Hugging Face r=16 LoRA adapter 9mark9/fin-lora-news-qwen2.5-1.5b merged into native 4-bit MXFP4 & GGUF Q4_K on 24 official-template financial sentiment prompts + general prompts, (2B) rank-8/rank-16 scaling on Qwen2.5-1.5B and Qwen2.5-7B, and (2C) master-weight-free 3-step sequential 4-bit continual updates on ONE persistent Q4_K checkpoint (0 FP32 master weights kept between steps).",
+  "models": [
+    "Qwen/Qwen2.5-1.5B-Instruct + 9mark9/fin-lora-news-qwen2.5-1.5b (real public HF r=16 PEFT LoRA)",
+    "Qwen/Qwen2.5-7B-Instruct (auto-gated on >= 20 GB free OS RAM)"
+  ],
+  "deconfliction_contract": {
+    "gpu_vram_mb": 0.0,
+    "cpu_threads": 6,
+    "windows_priority": "BELOW_NORMAL_PRIORITY_CLASS",
+    "ram_guard_7b_min_free_gb": 20.0
+  },
+  "preregistered_thresholds": {
+    "L1_real_hf_lora_subspace_gain_pp": 20.0,
+    "L1_real_hf_lora_kl_beats_nearest": true,
+    "L2_scaling_7b_rank8_mxfp4_gain_pp": 25.0,
+    "L2_scaling_7b_rank8_q4k_gain_pp": 20.0,
+    "L3_seq3_master_free_q4k_min_task_ret_pct": 85.0,
+    "L3_seq3_master_free_q4k_mean_gain_pp": 20.0,
+    "L4_zero_shrunk_scales": 0
+  }
+}
