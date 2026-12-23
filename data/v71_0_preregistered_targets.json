@@ -1,0 +1,20 @@
+{
+  "schema_version": "cortex.v71_0_preregistration.v1",
+  "created_utc": "2026-12-23T14:46:00Z",
+  "methodology_charter": "CLAIMS_AUDIT.md v69.0.1 compliant: committed in its own standalone commit prior to executing scripts/run_v71_0_coherent_bias_boundary.py; tests the Coherent-Bias Boundary discovered in Phase 0 across strictly held-out 4-domain passages (English, Code/JSON, Math, CJK/Cyrillic) on two public HF models (Qwen2.5-1.5B-Instruct and SmolLM2-1.7B-Instruct) at 0.0 MB GPU VRAM.",
+  "models": [
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct"
+  ],
+  "deconfliction_contract": {
+    "gpu_vram_mb": 0.0,
+    "cpu_threads": 6,
+    "windows_priority": "BELOW_NORMAL_PRIORITY_CLASS"
+  },
+  "preregistered_thresholds": {
+    "B1_gentle_sefq_4bit_kl_reduction_pct_min": 2.0,
+    "B2_unbiased_continuous_sefq_ceiling_pct_max": 18.0,
+    "B3_low_frob_overhead_pct_max": 3.0,
+    "B4_zero_shrunk_scales": 0
+  }
+}
