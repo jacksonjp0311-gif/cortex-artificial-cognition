@@ -479,6 +479,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp_xr.add_argument("--inspect-gguf", default="", help="Single-model GGUF forensic inspect (local .gguf/dir, HTTPS URL, or HF repo:file.gguf)")
     sp_xr.add_argument("--inspect-peft", default="", help="X-Ray v6.0: Zero-download exact QR-SVD MRI of a live Hugging Face PEFT/LoRA adapter repo")
     sp_xr.add_argument("--detect-format", default="", help="X-Ray v6.0: Zero-download HF repo format auto-detection (PEFT_LORA / GGUF / SAFETENSORS)")
+    sp_xr.add_argument("--subspace-audit", action="store_true", help="X-Ray v7.0: Zero-download protected-subspace leak & FP8 quantization re-injection audit against lm_head")
+    sp_xr.add_argument("--decode-concepts", action="store_true", help="X-Ray v7.0: Zero-inference Logit-Lens concept readout across full lm_head vocabulary")
+    sp_xr.add_argument("--top-k-concepts", type=int, default=20, help="X-Ray v7.0: Top-K positive/negative tokens per decoded surgery direction (default 20)")
     sp_xr.add_argument("--base", default="", help="Base HF Safetensors repo OR GGUF spec (local .gguf/dir, URL, or owner/repo:file.gguf)")
     sp_xr.add_argument("--base-rev", default="main", help="Base git revision / commit SHA")
     sp_xr.add_argument("--base-file", default="", help="Optional GGUF filename inside --base HF repo")
@@ -578,6 +581,30 @@ def cmd_xray(args: argparse.Namespace) -> int:
             print(f"Saved PEFT/LoRA X-Ray v6.0 receipt -> {out_p} (r={doc['r']}, eff_rank={doc['summary']['mean_effective_shannon_rank']}, SHA={doc['sha256'][:16]}...)")
         else:
             print(json.dumps(doc, indent=2))
+        return 0
+
+    if getattr(args, "subspace_audit", False):
+        if not args.base or not args.target:
+            print("Error: --subspace-audit requires --base and --target HF Safetensors repos.", file=sys.stderr)
+            return 2
+        from cortex_lab.xray_v7 import run_subspace_xray_hf
+        doc = run_subspace_xray_hf(
+            args.base,
+            args.target,
+            base_rev=args.base_rev,
+            target_rev=args.target_rev,
+            tensors=list(args.tensors or []) or None,
+            decode_concepts=bool(getattr(args, "decode_concepts", False)),
+            top_k_concepts=int(getattr(args, "top_k_concepts", 20)),
+        )
+        doc["timestamp_utc"] = datetime.now(timezone.utc).isoformat()
+        if args.out:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(json.dumps(doc, indent=2, ensure_ascii=False), encoding="utf-8")
+            print(f"Saved X-Ray v7.0 subspace audit receipt -> {out_p} (SHA={doc['sha256'][:16]}...)")
+        else:
+            print(json.dumps(doc, indent=2, ensure_ascii=False))
         return 0
 
     # Mode 1: Single-model GGUF forensic inspect (local or remote HF HTTP Range)

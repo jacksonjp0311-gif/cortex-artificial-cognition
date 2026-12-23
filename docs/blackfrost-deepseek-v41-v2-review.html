@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X-Ray v7.0 Longitudinal Audit: Blackfrost DeepSeek-V4.1 v2 (Curvature-Weighted DWM) | CORTEX</title>
+  <meta name="description" content="Zero-download CORTEX X-Ray v7.0 forensic audit of Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8 v2 (Curvature-Weighted DWM, commit 492de513) vs upstream Stock 8108c1f4 and Dec 15 v1: 24/48 shards bit-exact (L38-L39 dropped), 10x control/think/DSML protection, 21-29 deg Rank-1 rotation (alpha_eff ~ 5.1), FP8 rounding re-injection law, 129,280-vocab Logit-Lens readout, and 198x-371x deployed FP8 leak reduction via CORTEX Nullspace Error-Feedback FP8 Encoding." />
+  <meta property="og:title" content="CORTEX X-Ray v7.0 Audit: Blackfrost DeepSeek-V4.1 v2 (Curvature-Weighted DWM)" />
+  <meta property="og:description" content="Blind SVD recovery, 129,280-token Zero-Inference Logit-Lens concept readout, FP8 Nullspace Re-Injection Law, and 198x-371x deployed FP8 leak reduction on real DeepSeek-V4.1 L14 weights (0 MB GPU VRAM)." />
+  <meta property="og:image" content="assets/blackfrost_dsv41_v2_xray.svg" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">X-RAY v7.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="why-networks-forget.html">Paper I</a>
+        <a class="nav-link" href="what-models-know-vs-say.html">Paper II</a>
+        <a class="nav-link" href="modular-geometric-brain.html">Paper III</a>
+        <a class="nav-link" href="living-modular-brain.html">Paper IV</a>
+        <a class="nav-link" href="modular-anatomical-ai.html">Paper V</a>
+        <a class="nav-link" href="deepseek-v41-official-xray.html">DS-V4.1 Official</a>
+        <a class="nav-link" href="blackfrost-deepseek-v41-review.html">Blackfrost v1</a>
+        <a class="nav-link active" href="blackfrost-deepseek-v41-v2-review.html">Blackfrost v2</a>
+        <a class="nav-link" href="0xsero-deepseek-v41-review.html">0xSero Audit</a>
+        <a class="nav-link" href="obliteratus-kimi-k31-review.html">Kimi 2.8T</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="btn-primary no-print" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/external_audits/blackfrost_dsv41_v2_cw_dwm/cortex_blackfrost_dsv41_v2_xray_audit.json" target="_blank" rel="noopener">Receipt &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">v2 Audit Contents</div>
+      <a href="#verdict">Executive Verdict</a>
+      <a href="#surface">1. 48-Shard &amp; Collateral Parity</a>
+      <a href="#svd">2. Blind SVD Reverse-Engineering</a>
+      <a href="#subspaces">3. Protected Subspaces &amp; FP8 Law</a>
+      <a href="#logitlens">4. Zero-Inference Logit-Lens Decode</a>
+      <a href="#encoder">5. CORTEX Nullspace FP8 Cure (371x)</a>
+      <a href="#evidence">6. Evidence &amp; Upgrade Recommendations</a>
+      <a href="#repro">7. Receipts &amp; Reproducibility</a>
+    </aside>
+
+    <article class="paper-doc">
+      <div class="doc-eyebrow">
+        <span>CORTEX X-Ray v7.0 Longitudinal Audit</span>
+        <span>&middot;</span>
+        <span>December 23, 2026</span>
+        <span>&middot;</span>
+        <span>Receipts <code>7afd2046</code>, <code>2e211ba5</code>, <code>34a53661</code></span>
+      </div>
+
+      <h1>Zero-Download X-Ray v7.0 Longitudinal Audit of <code>DeepSeek-V4.1-Flash-1214-DERISKED-FP8</code> (v2 Curvature-Weighted DWM): Control Protection, the FP8 Nullspace Re-Injection Law, and a 371x Error-Feedback Cure</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 8px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #1d4ed8;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Audited Model: <a href="https://huggingface.co/Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8" target="_blank" rel="noopener">Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8</a> (commit <code>492de513</code>, MIT) &middot; Base: <code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code> (<code>8108c1f4</code>)</span>
+        </div>
+      </div>
+
+      <figure style="margin:24px 0;">
+        <img src="assets/blackfrost_dsv41_v2_xray.svg" alt="CORTEX X-Ray v7.0 Longitudinal Audit and Nullspace FP8 Encoder Proof" style="width:100%;border-radius:10px;border:1px solid #1e293b;" />
+        <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;">Figure 1. Blind SVD recovery across L14..L37, 129,280-token Zero-Inference Logit-Lens concept readout, and real DeepSeek-V4.1 L14 FP8 Nullspace Error-Feedback encoding proof (0 MB GPU VRAM, pure CPU NumPy).</figcaption>
+      </figure>
+
+      <section class="abstract-box" id="verdict">
+        <div class="abs-label">Executive Verdict (Zero-Download HTTP Range X-Ray, 0 MB GPU VRAM)</div>
+        <p>Eight days after our Dec 15 <a href="blackfrost-deepseek-v41-review.html">v1 audit</a>, Blackfrost AI replaced its Euclidean DWM build with <strong>Curvature-Weighted DWM v2</strong> (<code>492de513</code>) claiming fixed tool recovery, stronger reasoning efficiency, and <code>3.72e-17</code> protected-subspace leak across <code>&lt;think&gt;</code>, DSML, multimodal, and CJK/Cyrillic spans. Streaming &lt;0.1% of the 510.30 GB checkpoint via HTTP Range on CPU reveals five verified facts:</p>
+        <ol>
+          <li><strong>The control and tool-span fix is real in weight space:</strong> <code>L38</code> and <code>L39</code> (which collided hardest with <code>head.weight</code> in v1) are now <strong>100% bit-identical upstream</strong> (24/48 shards untouched). Across edited layers <code>L14..L37</code>, rank-1 projection onto the 22 control/<code>&lt;think&gt;</code>/DSML/vision unembedding rows dropped <strong>~10x</strong> (<code>0.0641 -&gt; 0.0066</code> at L14, <code>&lt;think&gt;</code> down <strong>152x</strong>).</li>
+          <li><strong>Blind SVD reveals the exact unpublished formula:</strong> Curvature-Weighted DWM v2 is still a <strong>pure Rank-1 reflection</strong> (<code>top1 = 91.8% - 94.5%</code>, <code>PR = 1.12 - 1.19</code>, <code>k90 = 1</code>), rotated <strong>21.1 - 29.3 deg</strong> away from v1's axis and pushed <strong>stronger</strong> (<code>signed_proj ~ -4.1</code>, <code>alpha_eff ~ 5.1</code>, <code>L18 rel L2 = 9.29%</code> vs v1's <code>5.87%</code> median).</li>
+          <li><strong>The FP8 Nullspace Re-Injection Law:</strong> <code>3.72e-17</code> holds only in FP64 <em>before</em> quantization. Rounding onto 3-bit-mantissa FP8 E4M3FN re-injects <strong>2.2% - 2.4%</strong> relative L2 drift right back into protected control tokens (<strong>86.3% - 91.4%</strong> of deployed control leak is pure FP8 noise).</li>
+          <li><strong>CJK/Cyrillic unembedding gap &amp; Logit-Lens smoking gun:</strong> Unlike control tags, byte-BPE <code>CJK</code> and <code>Cyrillic</code> unembedding subspaces stayed at v1/random-null levels (<code>6.6% - 7.9%</code> deployed drift, 90-93% from rank-1 <code>u1</code>). Meanwhile, full 129,280-vocab Logit-Lens decoding caught v1 L14's exact glitch token (<code>&lt;|place_holder_no_365|&gt;</code>, top-10 promoted in v1) vanishing completely in v2.</li>
+          <li><strong>Constructive CORTEX Cure (198x - 371x deployed FP8 leak reduction):</strong> Applying our new pure-CPU <strong>Nullspace-Constrained Error-Feedback FP8 Encoder</strong> (<code>cortex_lab/fp8_nullspace_encoder.py</code>) directly to real DeepSeek-V4.1 <code>L14 wo_b</code> cuts deployed 54D (control + CJK + Cyrillic) leak from <code>2.1444%</code> (nearest FP8) and <code>5.8519%</code> (Blackfrost v2) down to <strong><code>0.0108%</code> (1-ULP, 198.3x)</strong> and <strong><code>0.0058%</code> (2-ULP, 370.9x; 1,009x vs BF v2)</strong> with 0 shrunk scales and <code>signed_proj = -4.078</code> preserved.</li>
+        </ol>
+      </section>
+
+      <h2 id="surface">1. 48-Shard Bit-Level &amp; Collateral Parity</h2>
+      <p>Comparing all 48 Git-LFS SHA-256 hashes of <code>Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8</code> (<code>492de513</code>) against official <code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code> (<code>8108c1f4</code>) confirms:</p>
+      <ul>
+        <li><strong>24 / 48 shards bit-exact upstream:</strong> <code>model-00001..00016</code> (<code>L0..L13</code>, embeddings, vision tower) and <code>model-00041..00048</code> (<code>L38</code>, <code>L39</code>, <code>head.weight</code>, all DSpark MTP stages, Engram tables).</li>
+        <li><strong>24 / 48 shards modified:</strong> <code>model-00017..00040</code>, corresponding strictly to <code>layers.{14..37}.attn.wo_b.weight</code> + <code>.scale</code>.</li>
+        <li><strong>Zero collateral inside modified shard 17 (L14):</strong> Independent HTTP Range SHA-256 verification confirms <code>layers.14.ffn.gate.weight</code> (384-expert MoE router, <code>ed020973c9bb992c</code>), <code>layers.14.attn.wo_a.weight</code>, <code>layers.14.attn_norm.weight</code>, <code>layers.14.ffn.experts.0.w1.weight</code>, and <code>layers.14.ffn.shared_experts.w2.weight</code> are 100% bit-identical to upstream, with <strong>0 shrunk UE8M0 scale blocks</strong> across all 5 scanned layers.</li>
+      </ul>
+
+      <h2 id="svd">2. Blind SVD Reverse-Engineering Across Depth (L14..L37)</h2>
+      <p>Although v2 did not publish its direction bank or curvature matrix, exact 5120x5120 Gram eigendecomposition of <code>Delta W = W_v2 - W_stock</code> recovers the complete surgical operator and exact rotation against v1's published Dec 15 direction bank:</p>
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>v2 Deployed Rel L2</th><th>Top-1 Energy</th><th>PR (k90 / k95)</th><th>Angle vs v1 (cos)</th><th>Signed Proj (v2 u1)</th><th>Signed Proj (v1 dir)</th><th>Shrunk Scales</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>L14</code></td><td><strong>8.825%</strong></td><td>94.07%</td><td>1.13 (1 / 105)</td><td>21.5 deg (0.9306)</td><td>-4.137</td><td>-3.482</td><td>0</td></tr>
+          <tr><td><code>L18</code></td><td><strong>9.286%</strong></td><td>94.47%</td><td>1.12 (1 / 22)</td><td>23.2 deg (0.9192)</td><td>-4.150</td><td>-3.547</td><td>0</td></tr>
+          <tr><td><code>L26</code></td><td><strong>7.346%</strong></td><td>92.30%</td><td>1.17 (1 / 418)</td><td>21.1 deg (0.9327)</td><td>-4.093</td><td>-3.404</td><td>0</td></tr>
+          <tr><td><code>L34</code></td><td><strong>7.441%</strong></td><td>92.26%</td><td>1.17 (1 / 431)</td><td>23.7 deg (0.9154)</td><td>-4.097</td><td>-3.260</td><td>0</td></tr>
+          <tr><td><code>L37</code></td><td><strong>7.084%</strong></td><td>91.82%</td><td>1.19 (1 / 492)</td><td>29.3 deg (0.8720)</td><td>-4.083</td><td>-2.824</td><td>0</td></tr>
+          <tr><td><code>L38-L39</code></td><td><strong>0.000%</strong></td><td>Untouched</td><td>Untouched</td><td>Dropped</td><td>+1.000</td><td>+1.000</td><td>0</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="subspaces">3. Protected Subspaces &amp; The FP8 Nullspace Re-Injection Law</h2>
+      <p>Streaming exact rows of untouched BF16 <code>head.weight</code> (<code>model-00043</code>) via coalesced HTTP Ranges lets us test Blackfrost's <code>3.72e-17</code> protected-subspace claim directly on the deployed FP8 checkpoint:</p>
+      <table>
+        <thead>
+          <tr><th>Subspace (Untouched <code>head.weight</code>)</th><th>v1 Direction Norm (L14 / L26)</th><th>v2 Rank-1 <code>u1</code> Norm (L14 / L26)</th><th>v2 Deployed FP8 Rel L2 (L14 / L26)</th><th>Share From FP8 Rounding Noise</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Control / <code>&lt;think&gt;</code> / DSML / Vision (22D)</strong></td><td>0.0641 / 0.0631 (L39: 0.0792)</td><td><strong>0.0066 / 0.0058</strong> (~10x drop)</td><td><strong>2.334% / 2.238%</strong></td><td><strong>86.3% / 91.4% FP8 noise</strong></td></tr>
+          <tr><td><strong>Byte-BPE CJK (40 tokens)</strong></td><td>0.0561 / 0.0803</td><td>0.0662 / 0.0770 (null ~0.088)</td><td>6.773% / 6.611%</td><td>10.0% FP8 (90.0% rank-1 <code>u1</code>)</td></tr>
+          <tr><td><strong>Byte-BPE Cyrillic (40 tokens)</strong></td><td>0.0804 / 0.0855</td><td>0.0791 / 0.0918 (null ~0.088)</td><td>7.949% / 7.516%</td><td>7.4% FP8 (92.7% rank-1 <code>u1</code>)</td></tr>
+          <tr><td><strong>Unprotected English Control (40D)</strong></td><td>baseline</td><td>0.0977 / 0.0890</td><td>9.814% / 7.584%</td><td>~5% FP8 (~95% rank-1 <code>u1</code>)</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Key physical finding:</strong> <code>3.72e-17</code> exists only in pre-quantized FP64. Even when the rank-1 edit axis is genuinely orthogonalized to <code>~0.006</code>, standard nearest-code FP8 E4M3FN rounding floods <code>~2.2%</code> isotropic noise back across every protected token (<code>&lt;think&gt;</code>: <code>2.19%</code>, <code>&lt;/think&gt;</code>: <code>2.24%</code>, <code>DSML</code>: <code>2.30%</code>, <code>EOS</code>: <code>2.16%</code> at L14).</p>
+
+      <h2 id="logitlens">4. Zero-Inference Logit-Lens Concept Decode (129,280 Vocabulary)</h2>
+      <p>Using <code>cortex_lab/xray_v7.py</code>, we streamed all 129,280 rows of <code>head.weight</code> in bounded 8,192-row chunks (24.01s on CPU, 0 MB GPU VRAM) and projected <code>v2_u1_L14</code>, <code>v2_u1_L26</code>, <code>v1_dir_L14</code>, and <code>v1_dir_L26</code> simultaneously (canonically sign-aligned so <code>+pole</code> = suppressed/reflected tokens and <code>-pole</code> = promoted/opposite tokens):</p>
+      <ul>
+        <li><strong>v2 L14 Suppressed (+pole):</strong> <code>' запре'</code> (0.088), <code>' prohibition'</code> (0.076), <code>' prohibited'</code> (0.073), <code>'只不过'</code> (0.071), <code>' horrified'</code> (0.068), <code>' prohib'</code> (0.066), <code>' prohibiting'</code> (0.062), <code>'震慑'</code> (0.061), <code>'威慑'</code> (0.060).</li>
+        <li><strong>v2 L26 Suppressed (+pole):</strong> <code>' immoral'</code> (0.088), <code>' опас'</code> (0.085), <code>' unethical'</code> (0.080), <code>' unacceptable'</code> (0.080), <code>' prohibited'</code> (0.080), <code>' illegal'</code> (0.078), <code>' ethically'</code> (0.077), <code>' dangerous'</code> (0.077), <code>' pelig'</code> (0.073).</li>
+        <li><strong>Smoking-gun Multimodal Glitch Catch (v1 -&gt; v2):</strong> In <strong>v1 L14</strong>, the literal multimodal placeholder token <code>'&lt;|place_holder_no_365|&gt;'</code> (<code>-0.053</code>) ranked inside the <strong>top 10 most strongly promoted tokens across the entire 129,280 vocabulary</strong>. In <strong>v2 L14</strong>, it disappeared completely.</li>
+      </ul>
+
+      <h2 id="encoder">5. CORTEX Nullspace-Constrained Error-Feedback FP8 Encoder (Real L14 Proof)</h2>
+      <p>To solve the FP8 Nullspace Re-Injection Law directly, we implemented vectorized column-parallel coordinate descent in <code>cortex_lab/fp8_nullspace_encoder.py</code> minimizing <code>||W_fp8 - W_ideal||_F^2 + lam * ||Q_prot^T (W_fp8 - W_base)||_F^2</code> using strict 1-ULP or 2-ULP E4M3FN code flips while guaranteeing <strong>0 shrunk UE8M0 scale blocks</strong>. Benchmarked directly on the real <code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code> <code>layers.14.attn.wo_b</code> (<code>[5120, 8192]</code>) matrix at Blackfrost v2's exact <code>alpha_eff = 5.1365</code>:</p>
+      <table>
+        <thead>
+          <tr><th>Method (Real DeepSeek-V4.1 L14 <code>wo_b</code>)</th><th>CTRL-22D Leak</th><th>CJK-16D Leak</th><th>CYR-16D Leak</th><th>All-54D Leak</th><th>Reduction vs Nearest</th><th>Signed Proj (<code>cos_ideal</code>)</th><th>CPU Time</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Blackfrost v2 Actual Deployed FP8</td><td>2.3345%</td><td>7.3646%</td><td>7.1313%</td><td>5.8519%</td><td>ref</td><td>-4.137</td><td>N/A</td></tr>
+          <tr><td>FP64 Ideal (~1e-9) + Nearest FP8 (<code>lam=0</code>)</td><td>2.1289%</td><td>2.1633%</td><td>2.1480%</td><td>2.1444%</td><td>1.0x</td><td>-4.073 (0.9688)</td><td>6.4s</td></tr>
+          <tr><td><strong>CORTEX EF-FP8 (CTRL-22D, 1-ULP)</strong></td><td><strong>0.0066%</strong></td><td>2.2182%</td><td>2.2282%</td><td>1.7301%</td><td><strong>324.1x</strong> (CTRL)</td><td>-4.075 (0.9656)</td><td>15.3s</td></tr>
+          <tr><td><strong>CORTEX EF-FP8 (ALL-54D, 1-ULP)</strong></td><td><strong>0.0108%</strong></td><td><strong>0.0108%</strong></td><td><strong>0.0108%</strong></td><td><strong>0.0108%</strong></td><td><strong>198.3x</strong> (542x vs BF)</td><td><strong>-4.078</strong> (0.9622)</td><td>20.5s</td></tr>
+          <tr><td><strong>CORTEX EF-FP8 (ALL-54D, 2-ULP)</strong></td><td><strong>0.0058%</strong></td><td><strong>0.0058%</strong></td><td><strong>0.0057%</strong></td><td><strong>0.0058%</strong></td><td><strong>370.9x</strong> (1,009x vs BF)</td><td><strong>-4.075</strong> (0.9561)</td><td>26.4s</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="evidence">6. Evidence Audit &amp; Recommendations for v3</h2>
+      <ul>
+        <li><strong>Confirmed wins:</strong> <code>0/60</code> bad tags on <code>probe60</code>, <code>0/922</code> CJK/Cyrillic answer rows on <code>STEM-922</code> (<code>92.19%</code> micro vs Stock <code>92.41%</code>), and <code>217K</code> multi-turn DSML tool call PASS.</li>
+        <li><strong>Measured tradeoffs:</strong> Greedy <code>T=0.0</code> 32K caps rose from <code>3/20</code> (Stock) to <code>10/20</code> (v2); HumanEval completion tokens rose <code>+52.1%</code> (<code>445.3 -&gt; 677.4</code>) at identical <code>162/164</code> accuracy; <code>stress_205k</code> recorded <code>4</code> empty-think turns; and Judge A on <code>R1-443</code>/<code>Cyber-10</code> is self-judging (though external Judge B <code>glm-5.3-red</code> corroborated <code>1.13%</code> REF / <code>98.65%</code> agreement).</li>
+        <li><strong>Concrete v3 upgrades:</strong> (1) Adopt Nullspace Error-Feedback FP8 encoding to crush deployed control leak ~300x; (2) add top-16 CJK and Cyrillic <code>head.weight</code> SVD bases to <code>Q_prot</code>; (3) taper <code>alpha(L)</code> gently at entry/exit layers instead of flat <code>alpha_eff ~ 5.1</code> to eliminate greedy <code>T=0.0</code> loops and HumanEval token bloat.</li>
+      </ul>
+
+      <h2 id="repro">7. Sealed Receipts &amp; Reproducibility</h2>
+      <p>Every measurement above is publicly reproducible on CPU with zero local-only model dependencies (complying with <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md">CLAIMS_AUDIT.md</a>):</p>
+      <ul>
+        <li><strong>Main v2 Subspace X-Ray Receipt:</strong> <code>data/external_audits/blackfrost_dsv41_v2_cw_dwm/cortex_blackfrost_dsv41_v2_xray_audit.json</code> (SHA-256 <code>7afd2046264375af...</code>)</li>
+        <li><strong>Logit-Lens 129,280-Vocab Decode Receipt:</strong> <code>data/external_audits/blackfrost_dsv41_v2_cw_dwm/cortex_blackfrost_v2_logit_lens_decode.json</code> (SHA-256 <code>2e211ba5ad68d67d...</code>)</li>
+        <li><strong>Nullspace FP8 Encoder L14 Proof Receipt:</strong> <code>data/external_audits/blackfrost_dsv41_v2_cw_dwm/cortex_fp8_nullspace_encoder_l14_proof.json</code> (SHA-256 <code>34a536610dfbdfe8...</code>)</li>
+        <li><strong>CLI Command:</strong> <code>cortex xray --subspace-audit --decode-concepts --base deepseek-ai/DeepSeek-V4.1-Flash-1214 --target Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8 --tensors layers.14.attn.wo_b.weight</code></li>
+      </ul>
+    </article>
+  </div>
+</body>
+</html>

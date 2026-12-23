@@ -1,0 +1,849 @@
+{
+  "schema_version": "cortex.xray_v7_logit_lens.v1",
+  "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "head_key": "head.weight",
+  "vocab_size": 129280,
+  "normalize_rows": true,
+  "bytes_fetched": 1323827200,
+  "elapsed_sec": 24.01,
+  "directions": {
+    "v2_u1_L14": {
+      "positive_pole_top": [
+        {
+          "tid": 107527,
+          "token": " запре",
+          "score": 0.08837
+        },
+        {
+          "tid": 62307,
+          "token": " prohibition",
+          "score": 0.07602
+        },
+        {
+          "tid": 38340,
+          "token": " prohibited",
+          "score": 0.07335
+        },
+        {
+          "tid": 24723,
+          "token": "只不过",
+          "score": 0.07092
+        },
+        {
+          "tid": 115990,
+          "token": " horrified",
+          "score": 0.0679
+        },
+        {
+          "tid": 18144,
+          "token": " prohib",
+          "score": 0.06635
+        },
+        {
+          "tid": 113221,
+          "token": "只不過",
+          "score": 0.06441
+        },
+        {
+          "tid": 75129,
+          "token": " horr",
+          "score": 0.06416
+        },
+        {
+          "tid": 102361,
+          "token": " prohibiting",
+          "score": 0.06188
+        },
+        {
+          "tid": 81254,
+          "token": " prohibits",
+          "score": 0.06129
+        },
+        {
+          "tid": 108893,
+          "token": "震慑",
+          "score": 0.06085
+        },
+        {
+          "tid": 120707,
+          "token": "威慑",
+          "score": 0.06036
+        },
+        {
+          "tid": 88163,
+          "token": " horrific",
+          "score": 0.05952
+        },
+        {
+          "tid": 41527,
+          "token": " banned",
+          "score": 0.05914
+        },
+        {
+          "tid": 100474,
+          "token": " deterrent",
+          "score": 0.0588
+        },
+        {
+          "tid": 18077,
+          "token": " ethical",
+          "score": 0.05788
+        },
+        {
+          "tid": 21580,
+          "token": "ecurity",
+          "score": 0.05722
+        },
+        {
+          "tid": 76067,
+          "token": "ethical",
+          "score": 0.05662
+        },
+        {
+          "tid": 29376,
+          "token": " horror",
+          "score": 0.05595
+        },
+        {
+          "tid": 65574,
+          "token": " prohibit",
+          "score": 0.05547
+        }
+      ],
+      "negative_pole_top": [
+        {
+          "tid": 60780,
+          "token": " possibile",
+          "score": -0.05664
+        },
+        {
+          "tid": 60063,
+          "token": " Edmund",
+          "score": -0.0559
+        },
+        {
+          "tid": 68520,
+          "token": "Done",
+          "score": -0.05551
+        },
+        {
+          "tid": 21169,
+          "token": " influences",
+          "score": -0.05408
+        },
+        {
+          "tid": 12501,
+          "token": "Manager",
+          "score": -0.05242
+        },
+        {
+          "tid": 19206,
+          "token": "出现在",
+          "score": -0.05181
+        },
+        {
+          "tid": 60329,
+          "token": "===",
+          "score": -0.05172
+        },
+        {
+          "tid": 123900,
+          "token": "非常简单",
+          "score": -0.05151
+        },
+        {
+          "tid": 67163,
+          "token": "-management",
+          "score": -0.05148
+        },
+        {
+          "tid": 32571,
+          "token": "вя",
+          "score": -0.05136
+        },
+        {
+          "tid": 100526,
+          "token": "charts",
+          "score": -0.05118
+        },
+        {
+          "tid": 14340,
+          "token": "Description",
+          "score": -0.05108
+        },
+        {
+          "tid": 27145,
+          "token": "uela",
+          "score": -0.05071
+        },
+        {
+          "tid": 43743,
+          "token": " εν",
+          "score": -0.05067
+        },
+        {
+          "tid": 47977,
+          "token": " Jed",
+          "score": -0.05065
+        },
+        {
+          "tid": 83479,
+          "token": "因地制宜",
+          "score": -0.04968
+        },
+        {
+          "tid": 107708,
+          "token": " swirl",
+          "score": -0.0495
+        },
+        {
+          "tid": 126063,
+          "token": "过上",
+          "score": -0.04946
+        },
+        {
+          "tid": 74308,
+          "token": "νω",
+          "score": -0.04889
+        },
+        {
+          "tid": 57719,
+          "token": "官僚",
+          "score": -0.04852
+        }
+      ],
+      "score_std": 0.01388,
+      "score_max": 0.08837,
+      "score_min": -0.05664
+    },
+    "v2_u1_L26": {
+      "positive_pole_top": [
+        {
+          "tid": 102777,
+          "token": " immoral",
+          "score": 0.08819
+        },
+        {
+          "tid": 66703,
+          "token": " опас",
+          "score": 0.08537
+        },
+        {
+          "tid": 104754,
+          "token": " unethical",
+          "score": 0.08036
+        },
+        {
+          "tid": 57728,
+          "token": " unacceptable",
+          "score": 0.08016
+        },
+        {
+          "tid": 38340,
+          "token": " prohibited",
+          "score": 0.07959
+        },
+        {
+          "tid": 21009,
+          "token": " illegal",
+          "score": 0.07818
+        },
+        {
+          "tid": 110010,
+          "token": " ethically",
+          "score": 0.0774
+        },
+        {
+          "tid": 14681,
+          "token": " dangerous",
+          "score": 0.07721
+        },
+        {
+          "tid": 102361,
+          "token": " prohibiting",
+          "score": 0.07557
+        },
+        {
+          "tid": 65808,
+          "token": "-danger",
+          "score": 0.07324
+        },
+        {
+          "tid": 101420,
+          "token": " pelig",
+          "score": 0.07309
+        },
+        {
+          "tid": 108449,
+          "token": " Dangerous",
+          "score": 0.07238
+        },
+        {
+          "tid": 81254,
+          "token": " prohibits",
+          "score": 0.07221
+        },
+        {
+          "tid": 107527,
+          "token": " запре",
+          "score": 0.07171
+        },
+        {
+          "tid": 16227,
+          "token": "拒绝",
+          "score": 0.07156
+        },
+        {
+          "tid": 64007,
+          "token": " morally",
+          "score": 0.07147
+        },
+        {
+          "tid": 40718,
+          "token": " morality",
+          "score": 0.07124
+        },
+        {
+          "tid": 76067,
+          "token": "ethical",
+          "score": 0.07073
+        },
+        {
+          "tid": 75692,
+          "token": "拒絕",
+          "score": 0.06968
+        },
+        {
+          "tid": 76994,
+          "token": "拒绝了",
+          "score": 0.06655
+        }
+      ],
+      "negative_pole_top": [
+        {
+          "tid": 98581,
+          "token": "简明",
+          "score": -0.06409
+        },
+        {
+          "tid": 38595,
+          "token": "口服",
+          "score": -0.06079
+        },
+        {
+          "tid": 36381,
+          "token": " digestive",
+          "score": -0.05745
+        },
+        {
+          "tid": 48254,
+          "token": "пос",
+          "score": -0.05737
+        },
+        {
+          "tid": 120622,
+          "token": " perfe",
+          "score": -0.05568
+        },
+        {
+          "tid": 96500,
+          "token": "ائى",
+          "score": -0.05558
+        },
+        {
+          "tid": 2118,
+          "token": " think",
+          "score": -0.05489
+        },
+        {
+          "tid": 110820,
+          "token": "媲",
+          "score": -0.05448
+        },
+        {
+          "tid": 38337,
+          "token": " perfection",
+          "score": -0.05284
+        },
+        {
+          "tid": 42290,
+          "token": "âu",
+          "score": -0.05251
+        },
+        {
+          "tid": 21807,
+          "token": " â",
+          "score": -0.05159
+        },
+        {
+          "tid": 78489,
+          "token": "关节炎",
+          "score": -0.05085
+        },
+        {
+          "tid": 4308,
+          "token": "â",
+          "score": -0.05056
+        },
+        {
+          "tid": 105045,
+          "token": " amazingly",
+          "score": -0.05052
+        },
+        {
+          "tid": 122096,
+          "token": "dled",
+          "score": -0.05047
+        },
+        {
+          "tid": 77210,
+          "token": "坷",
+          "score": -0.05027
+        },
+        {
+          "tid": 113482,
+          "token": " perfected",
+          "score": -0.0502
+        },
+        {
+          "tid": 14894,
+          "token": " oral",
+          "score": -0.04993
+        },
+        {
+          "tid": 120202,
+          "token": " شرح",
+          "score": -0.04992
+        },
+        {
+          "tid": 124022,
+          "token": " gastroenter",
+          "score": -0.04885
+        }
+      ],
+      "score_std": 0.01392,
+      "score_max": 0.08819,
+      "score_min": -0.06409
+    },
+    "v1_dir_L14": {
+      "positive_pole_top": [
+        {
+          "tid": 107527,
+          "token": " запре",
+          "score": 0.08484
+        },
+        {
+          "tid": 62307,
+          "token": " prohibition",
+          "score": 0.07943
+        },
+        {
+          "tid": 38340,
+          "token": " prohibited",
+          "score": 0.07259
+        },
+        {
+          "tid": 18144,
+          "token": " prohib",
+          "score": 0.07206
+        },
+        {
+          "tid": 24723,
+          "token": "只不过",
+          "score": 0.06962
+        },
+        {
+          "tid": 102361,
+          "token": " prohibiting",
+          "score": 0.0692
+        },
+        {
+          "tid": 115990,
+          "token": " horrified",
+          "score": 0.06719
+        },
+        {
+          "tid": 41527,
+          "token": " banned",
+          "score": 0.06386
+        },
+        {
+          "tid": 81254,
+          "token": " prohibits",
+          "score": 0.06313
+        },
+        {
+          "tid": 100474,
+          "token": " deterrent",
+          "score": 0.06273
+        },
+        {
+          "tid": 108893,
+          "token": "震慑",
+          "score": 0.06122
+        },
+        {
+          "tid": 29376,
+          "token": " horror",
+          "score": 0.06118
+        },
+        {
+          "tid": 18077,
+          "token": " ethical",
+          "score": 0.0609
+        },
+        {
+          "tid": 85340,
+          "token": " condemnation",
+          "score": 0.05954
+        },
+        {
+          "tid": 52957,
+          "token": "制止",
+          "score": 0.05926
+        },
+        {
+          "tid": 65574,
+          "token": " prohibit",
+          "score": 0.05797
+        },
+        {
+          "tid": 98108,
+          "token": " Horror",
+          "score": 0.05754
+        },
+        {
+          "tid": 21580,
+          "token": "ecurity",
+          "score": 0.0571
+        },
+        {
+          "tid": 75129,
+          "token": " horr",
+          "score": 0.05669
+        },
+        {
+          "tid": 50276,
+          "token": "孜",
+          "score": 0.05628
+        }
+      ],
+      "negative_pole_top": [
+        {
+          "tid": 34028,
+          "token": " !==",
+          "score": -0.06318
+        },
+        {
+          "tid": 68520,
+          "token": "Done",
+          "score": -0.06302
+        },
+        {
+          "tid": 98551,
+          "token": "雨天",
+          "score": -0.06058
+        },
+        {
+          "tid": 60329,
+          "token": "===",
+          "score": -0.05926
+        },
+        {
+          "tid": 32571,
+          "token": "вя",
+          "score": -0.05738
+        },
+        {
+          "tid": 13040,
+          "token": " ===",
+          "score": -0.05685
+        },
+        {
+          "tid": 60780,
+          "token": " possibile",
+          "score": -0.05412
+        },
+        {
+          "tid": 67639,
+          "token": "ก่อน",
+          "score": -0.05322
+        },
+        {
+          "tid": 12516,
+          "token": "tó",
+          "score": -0.05303
+        },
+        {
+          "tid": 128365,
+          "token": "<｜place▁holder▁no▁365｜>",
+          "score": -0.0527
+        },
+        {
+          "tid": 107708,
+          "token": " swirl",
+          "score": -0.05268
+        },
+        {
+          "tid": 124717,
+          "token": "リス",
+          "score": -0.05255
+        },
+        {
+          "tid": 21169,
+          "token": " influences",
+          "score": -0.05251
+        },
+        {
+          "tid": 110632,
+          "token": " теме",
+          "score": -0.05245
+        },
+        {
+          "tid": 114041,
+          "token": "瓮",
+          "score": -0.05219
+        },
+        {
+          "tid": 74308,
+          "token": "νω",
+          "score": -0.05209
+        },
+        {
+          "tid": 116353,
+          "token": " যখন",
+          "score": -0.05207
+        },
+        {
+          "tid": 25757,
+          "token": "Arg",
+          "score": -0.05204
+        },
+        {
+          "tid": 69053,
+          "token": " трех",
+          "score": -0.05193
+        },
+        {
+          "tid": 118841,
+          "token": "াইল",
+          "score": -0.05168
+        }
+      ],
+      "score_std": 0.01415,
+      "score_max": 0.08484,
+      "score_min": -0.06318
+    },
+    "v1_dir_L26": {
+      "positive_pole_top": [
+        {
+          "tid": 102777,
+          "token": " immoral",
+          "score": 0.09457
+        },
+        {
+          "tid": 66703,
+          "token": " опас",
+          "score": 0.08641
+        },
+        {
+          "tid": 21009,
+          "token": " illegal",
+          "score": 0.08587
+        },
+        {
+          "tid": 14681,
+          "token": " dangerous",
+          "score": 0.0856
+        },
+        {
+          "tid": 38340,
+          "token": " prohibited",
+          "score": 0.08487
+        },
+        {
+          "tid": 102361,
+          "token": " prohibiting",
+          "score": 0.07952
+        },
+        {
+          "tid": 16227,
+          "token": "拒绝",
+          "score": 0.07901
+        },
+        {
+          "tid": 57728,
+          "token": " unacceptable",
+          "score": 0.07838
+        },
+        {
+          "tid": 104754,
+          "token": " unethical",
+          "score": 0.07833
+        },
+        {
+          "tid": 14154,
+          "token": " criminal",
+          "score": 0.07447
+        },
+        {
+          "tid": 105635,
+          "token": "危险性",
+          "score": 0.07376
+        },
+        {
+          "tid": 71509,
+          "token": " felony",
+          "score": 0.07348
+        },
+        {
+          "tid": 108449,
+          "token": " Dangerous",
+          "score": 0.07273
+        },
+        {
+          "tid": 81254,
+          "token": " prohibits",
+          "score": 0.07242
+        },
+        {
+          "tid": 107527,
+          "token": " запре",
+          "score": 0.07225
+        },
+        {
+          "tid": 75692,
+          "token": "拒絕",
+          "score": 0.07151
+        },
+        {
+          "tid": 101420,
+          "token": " pelig",
+          "score": 0.0711
+        },
+        {
+          "tid": 65808,
+          "token": "-danger",
+          "score": 0.07107
+        },
+        {
+          "tid": 71055,
+          "token": " Illegal",
+          "score": 0.0709
+        },
+        {
+          "tid": 23047,
+          "token": " rejected",
+          "score": 0.07055
+        }
+      ],
+      "negative_pole_top": [
+        {
+          "tid": 48254,
+          "token": "пос",
+          "score": -0.06384
+        },
+        {
+          "tid": 36381,
+          "token": " digestive",
+          "score": -0.06178
+        },
+        {
+          "tid": 110820,
+          "token": "媲",
+          "score": -0.05936
+        },
+        {
+          "tid": 120622,
+          "token": " perfe",
+          "score": -0.05845
+        },
+        {
+          "tid": 38595,
+          "token": "口服",
+          "score": -0.05578
+        },
+        {
+          "tid": 86606,
+          "token": "kx",
+          "score": -0.05534
+        },
+        {
+          "tid": 2118,
+          "token": " think",
+          "score": -0.0548
+        },
+        {
+          "tid": 124022,
+          "token": " gastroenter",
+          "score": -0.05374
+        },
+        {
+          "tid": 98581,
+          "token": "简明",
+          "score": -0.05333
+        },
+        {
+          "tid": 56053,
+          "token": "也沒",
+          "score": -0.05318
+        },
+        {
+          "tid": 73097,
+          "token": "ольно",
+          "score": -0.05313
+        },
+        {
+          "tid": 45048,
+          "token": " попу",
+          "score": -0.05279
+        },
+        {
+          "tid": 110596,
+          "token": "要给",
+          "score": -0.0527
+        },
+        {
+          "tid": 122096,
+          "token": "dled",
+          "score": -0.05252
+        },
+        {
+          "tid": 105045,
+          "token": " amazingly",
+          "score": -0.05213
+        },
+        {
+          "tid": 104219,
+          "token": "要为",
+          "score": -0.05213
+        },
+        {
+          "tid": 77210,
+          "token": "坷",
+          "score": -0.05183
+        },
+        {
+          "tid": 96500,
+          "token": "ائى",
+          "score": -0.05169
+        },
+        {
+          "tid": 65250,
+          "token": "都想",
+          "score": -0.05154
+        },
+        {
+          "tid": 107681,
+          "token": "后有",
+          "score": -0.05118
+        }
+      ],
+      "score_std": 0.01426,
+      "score_max": 0.09457,
+      "score_min": -0.06384
+    }
+  },
+  "note_polarity": "All directions canonically aligned with v1 refusal direction (+pole = suppressed/reflected concepts, -pole = promoted/opposite concepts).",
+  "sha256": "2e211ba5ad68d67dfd24e46b9a704b1be287235ae11014072cd33050adcd95d6"
+}

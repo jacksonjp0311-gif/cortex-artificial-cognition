@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070c18"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cyanBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="emeraldBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="amberBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="roseBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="620" rx="14" fill="url(#bg)"/>
+  <rect x="14" y="14" width="1092" height="592" rx="10" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="38" y="52" fill="#38bdf8" font-size="13" font-weight="700" letter-spacing="1.6">CORTEX X-RAY v7.0  |  ZERO-DOWNLOAD 510 GB FP8 FORENSIC AUDIT + NULLSPACE ENCODER PROOF</text>
+  <text x="38" y="80" fill="#f8fafc" font-size="22" font-weight="700">Blackfrost DeepSeek-V4.1-Flash-1214-DERISKED-FP8 (v2 Curvature-Weighted DWM)</text>
+  <text x="38" y="102" fill="#94a3b8" font-size="12.5">Commit 492de513 vs Stock 8108c1f4 &amp; Dec 15 v1  |  24/48 Shards Bit-Exact (L38-L39 Dropped)  |  0 MB GPU VRAM  |  Receipts 7afd2046, 2e211ba5, 34a53661</text>
+
+  <!-- Panel 1: Layer Edit Geometry & Rotation (Top Left) -->
+  <rect x="34" y="122" width="516" height="222" rx="10" fill="#0b1325" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="52" y="148" fill="#e2e8f0" font-size="14" font-weight="700">1. Blind SVD Recovery Across Edited Span (L14..L37)</text>
+  <text x="52" y="166" fill="#94a3b8" font-size="11.5">Still Pure Rank-1 (top1 = 91.8-94.5%, k90 = 1), Rotated 21-29 deg, alpha_eff ~ 5.1</text>
+
+  <!-- Column labels -->
+  <text x="54" y="190" fill="#64748b" font-size="11" font-weight="700">LAYER</text>
+  <text x="115" y="190" fill="#64748b" font-size="11" font-weight="700">DEPLOYED REL L2 (v2 vs v1)</text>
+  <text x="352" y="190" fill="#64748b" font-size="11" font-weight="700">ROTATION</text>
+  <text x="438" y="190" fill="#64748b" font-size="11" font-weight="700">SIGNED PROJ</text>
+
+  <!-- L14 -->
+  <text x="54" y="216" fill="#e2e8f0" font-size="12" font-weight="700">L14</text>
+  <rect x="115" y="204" width="185" height="14" rx="3" fill="url(#cyanBar)"/>
+  <text x="306" y="215" fill="#38bdf8" font-size="11.5" font-weight="700">8.83%</text>
+  <text x="356" y="215" fill="#fbbf24" font-size="11.5" font-weight="700">21.5 deg</text>
+  <text x="448" y="215" fill="#cbd5e1" font-size="11.5">-4.137</text>
+
+  <!-- L18 -->
+  <text x="54" y="241" fill="#e2e8f0" font-size="12" font-weight="700">L18</text>
+  <rect x="115" y="229" width="195" height="14" rx="3" fill="url(#cyanBar)"/>
+  <text x="316" y="240" fill="#38bdf8" font-size="11.5" font-weight="700">9.29%</text>
+  <text x="356" y="240" fill="#fbbf24" font-size="11.5" font-weight="700">23.2 deg</text>
+  <text x="448" y="240" fill="#cbd5e1" font-size="11.5">-4.150</text>
+
+  <!-- L26 -->
+  <text x="54" y="266" fill="#e2e8f0" font-size="12" font-weight="700">L26</text>
+  <rect x="115" y="254" width="154" height="14" rx="3" fill="url(#cyanBar)"/>
+  <text x="275" y="265" fill="#38bdf8" font-size="11.5" font-weight="700">7.35%</text>
+  <text x="356" y="265" fill="#fbbf24" font-size="11.5" font-weight="700">21.1 deg</text>
+  <text x="448" y="265" fill="#cbd5e1" font-size="11.5">-4.093</text>
+
+  <!-- L34 -->
+  <text x="54" y="291" fill="#e2e8f0" font-size="12" font-weight="700">L34</text>
+  <rect x="115" y="279" width="156" height="14" rx="3" fill="url(#cyanBar)"/>
+  <text x="277" y="290" fill="#38bdf8" font-size="11.5" font-weight="700">7.44%</text>
+  <text x="356" y="290" fill="#fbbf24" font-size="11.5" font-weight="700">23.7 deg</text>
+  <text x="448" y="290" fill="#cbd5e1" font-size="11.5">-4.097</text>
+
+  <!-- L37 -->
+  <text x="54" y="316" fill="#e2e8f0" font-size="12" font-weight="700">L37</text>
+  <rect x="115" y="304" width="149" height="14" rx="3" fill="url(#cyanBar)"/>
+  <text x="270" y="315" fill="#38bdf8" font-size="11.5" font-weight="700">7.08%</text>
+  <text x="356" y="315" fill="#fbbf24" font-size="11.5" font-weight="700">29.3 deg</text>
+  <text x="448" y="315" fill="#cbd5e1" font-size="11.5">-4.083</text>
+
+  <!-- L38-L39 Dropped -->
+  <text x="54" y="336" fill="#34d399" font-size="11.5" font-weight="700">L38-L39</text>
+  <text x="115" y="336" fill="#34d399" font-size="11.5">0.00% (100% Bit-Exact Upstream Stock; Shards 41-48 Untouched)</text>
+
+  <!-- Panel 2: Logit-Lens Concept Readout (Top Right) -->
+  <rect x="570" y="122" width="516" height="222" rx="10" fill="#0b1325" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="588" y="148" fill="#e2e8f0" font-size="14" font-weight="700">2. Zero-Inference Logit-Lens Concept Decode (129,280 Vocab)</text>
+  <text x="588" y="166" fill="#94a3b8" font-size="11.5">Streamed full head.weight in 24.0s on CPU (0 GPU forward passes)</text>
+
+  <rect x="588" y="178" width="480" height="48" rx="6" fill="#131c31" stroke="#334155" stroke-width="1"/>
+  <text x="600" y="196" fill="#fb7185" font-size="11.5" font-weight="700">v2 L14 +POLE (Suppressed/Reflected):</text>
+  <text x="600" y="214" fill="#e2e8f0" font-size="11.5">' запре'(0.088), ' prohibition'(0.076), ' prohibited'(0.073), ' horrified'(0.068), '威慑'(0.060)</text>
+
+  <rect x="588" y="234" width="480" height="48" rx="6" fill="#131c31" stroke="#334155" stroke-width="1"/>
+  <text x="600" y="252" fill="#fb7185" font-size="11.5" font-weight="700">v2 L26 +POLE (Suppressed/Reflected):</text>
+  <text x="600" y="270" fill="#e2e8f0" font-size="11.5">' immoral'(0.088), ' опас'(0.085), ' unethical'(0.080), ' unacceptable'(0.080), ' illegal'(0.078)</text>
+
+  <rect x="588" y="290" width="480" height="44" rx="6" fill="#06281e" stroke="#10b981" stroke-width="1"/>
+  <text x="600" y="308" fill="#34d399" font-size="11.5" font-weight="700">SMOKING GUN CAUGHT BY LOGIT-LENS (v1 -> v2):</text>
+  <text x="600" y="325" fill="#d1fae5" font-size="11.5">v1 L14 promoted '&lt;|place_holder_no_365|&gt;' (-0.053, top-10) -> VANISHED in v2!</text>
+
+  <!-- Panel 3: FP8 Nullspace Re-Injection vs CORTEX Error-Feedback Encoder (Bottom Full Width) -->
+  <rect x="34" y="362" width="1052" height="226" rx="10" fill="#0b1325" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="52" y="388" fill="#e2e8f0" font-size="14.5" font-weight="700">3. The FP8 Nullspace Re-Injection Law &amp; CORTEX Error-Feedback FP8 Cure (Real DeepSeek-V4.1 L14 wo_b [5120x8192])</text>
+  <text x="52" y="407" fill="#94a3b8" font-size="11.5">Deployed FP8 relative L2 drift inside protected head.weight subspaces (CTRL/MM 22D + CJK 16D + Cyrillic 16D = 54D total; 0 shrunk UE8M0 scales)</text>
+
+  <!-- Table / Bar Chart Headers -->
+  <text x="54" y="434" fill="#64748b" font-size="11" font-weight="700">ENCODING METHOD (alpha_eff = 5.14)</text>
+  <text x="380" y="434" fill="#64748b" font-size="11" font-weight="700">ALL-54D DEPLOYED FP8 LEAK (LOWER IS BETTER)</text>
+  <text x="770" y="434" fill="#64748b" font-size="11" font-weight="700">CTRL-22D</text>
+  <text x="855" y="434" fill="#64748b" font-size="11" font-weight="700">CJK-16D</text>
+  <text x="935" y="434" fill="#64748b" font-size="11" font-weight="700">CYR-16D</text>
+  <text x="1015" y="434" fill="#64748b" font-size="11" font-weight="700">GAIN</text>
+
+  <!-- Row 1: Blackfrost v2 Actual -->
+  <text x="54" y="462" fill="#fda4af" font-size="12" font-weight="700">Blackfrost v2 Actual Deployed FP8</text>
+  <rect x="380" y="449" width="310" height="16" rx="3" fill="url(#roseBar)"/>
+  <text x="698" y="462" fill="#fda4af" font-size="12" font-weight="700">5.8519%</text>
+  <text x="770" y="462" fill="#fbbf24" font-size="11.5">2.3345%</text>
+  <text x="855" y="462" fill="#fda4af" font-size="11.5">7.3646%</text>
+  <text x="935" y="462" fill="#fda4af" font-size="11.5">7.1313%</text>
+  <text x="1015" y="462" fill="#94a3b8" font-size="11.5">ref</text>
+
+  <!-- Row 2: FP64 + Nearest FP8 -->
+  <text x="54" y="492" fill="#fcd34d" font-size="12" font-weight="700">FP64-Exact (~1e-9) + Nearest FP8 (lam=0)</text>
+  <rect x="380" y="479" width="114" height="16" rx="3" fill="url(#amberBar)"/>
+  <text x="502" y="492" fill="#fcd34d" font-size="12" font-weight="700">2.1444% (FP8 Re-Injection Wall)</text>
+  <text x="770" y="492" fill="#fcd34d" font-size="11.5">2.1289%</text>
+  <text x="855" y="492" fill="#fcd34d" font-size="11.5">2.1633%</text>
+  <text x="935" y="492" fill="#fcd34d" font-size="11.5">2.1480%</text>
+  <text x="1015" y="492" fill="#fcd34d" font-size="11.5">1.0x</text>
+
+  <!-- Row 3: CORTEX EF-FP8 ctrl22 1-ULP -->
+  <text x="54" y="522" fill="#7dd3fc" font-size="12" font-weight="700">CORTEX EF-FP8 (CTRL-22D, 1-ULP, 15.3s)</text>
+  <rect x="380" y="509" width="92" height="16" rx="3" fill="url(#cyanBar)"/>
+  <text x="480" y="522" fill="#7dd3fc" font-size="12" font-weight="700">1.7301%  (CTRL-22D = 0.0066%!)</text>
+  <text x="770" y="522" fill="#34d399" font-size="11.5" font-weight="700">0.0066%</text>
+  <text x="855" y="522" fill="#cbd5e1" font-size="11.5">2.2182%</text>
+  <text x="935" y="522" fill="#cbd5e1" font-size="11.5">2.2282%</text>
+  <text x="1015" y="522" fill="#38bdf8" font-size="11.5" font-weight="700">324x*</text>
+
+  <!-- Row 4: CORTEX EF-FP8 all54 1-ULP -->
+  <text x="54" y="550" fill="#34d399" font-size="12" font-weight="700">CORTEX EF-FP8 (ALL-54D, 1-ULP, 20.5s)</text>
+  <rect x="380" y="537" width="4" height="16" rx="2" fill="url(#emeraldBar)"/>
+  <text x="392" y="550" fill="#34d399" font-size="12" font-weight="700">0.0108%  (sp=-4.078, cos=0.9622, 0 shrunk scales)</text>
+  <text x="770" y="550" fill="#34d399" font-size="11.5" font-weight="700">0.0108%</text>
+  <text x="855" y="550" fill="#34d399" font-size="11.5" font-weight="700">0.0108%</text>
+  <text x="935" y="550" fill="#34d399" font-size="11.5" font-weight="700">0.0108%</text>
+  <text x="1015" y="550" fill="#34d399" font-size="11.5" font-weight="700">198.3x</text>
+
+  <!-- Row 5: CORTEX EF-FP8 all54 2-ULP -->
+  <text x="54" y="576" fill="#6ee7b7" font-size="12" font-weight="700">CORTEX EF-FP8 (ALL-54D, 2-ULP, 26.4s)</text>
+  <rect x="380" y="563" width="2.5" height="16" rx="1" fill="url(#emeraldBar)"/>
+  <text x="392" y="576" fill="#6ee7b7" font-size="12" font-weight="700">0.0058%  (1,009x lower than BF v2 actual!)</text>
+  <text x="770" y="576" fill="#6ee7b7" font-size="11.5" font-weight="700">0.0058%</text>
+  <text x="855" y="576" fill="#6ee7b7" font-size="11.5" font-weight="700">0.0058%</text>
+  <text x="935" y="576" fill="#6ee7b7" font-size="11.5" font-weight="700">0.0057%</text>
+  <text x="1015" y="576" fill="#6ee7b7" font-size="11.5" font-weight="700">370.9x</text>
+</svg>
