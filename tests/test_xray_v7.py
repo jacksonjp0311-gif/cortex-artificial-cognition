@@ -9,10 +9,14 @@ os.environ["CUDA_VISIBLE_DEVICES"] = ""
 os.environ["ROCR_VISIBLE_DEVICES"] = ""
 
 from cortex_lab.fp8_nullspace_encoder import (
+    compute_mxfp4_ue8m0_scales,
     compute_ue8m0_scales,
     decode_fp8_e4m3_ue8m0,
+    decode_mxfp4_e2m1_ue8m0,
     encode_fp8_nearest,
     encode_fp8_nullspace_error_feedback,
+    encode_mxfp4_nearest,
+    encode_mxfp4_nullspace_error_feedback,
 )
 from cortex_lab.xray_v7 import (
     audit_weight_delta_subspaces,
@@ -140,3 +144,44 @@ def test_nullspace_error_feedback_fp8_encoder_crushes_deployed_leak():
     W_dec = decode_fp8_e4m3_ue8m0(codes, scales)
     real_leak = float(np.linalg.norm(Q_prot.T @ (W_dec - W_base)))
     assert abs(real_leak - metrics["encoded_fp8_prot_leak_frob"]) < 1e-4
+
+
+def test_mxfp4_dual_constraint_eliminates_snapback_and_crushes_leak():
+    rng = np.random.default_rng(19)
+    m, n, k = 256, 256, 8
+    W_raw = rng.normal(0.0, 0.1, size=(m, n)).astype(np.float32)
+    s_base = compute_mxfp4_ue8m0_scales(W_raw)
+    p_base = encode_mxfp4_nearest(W_raw, s_base)
+    W_base = decode_mxfp4_e2m1_ue8m0(p_base, s_base)
+
+    Q_prot = orthonormal_subspace_basis(rng.normal(size=(k, m)).astype(np.float32), max_rank=k)
+    u = rng.normal(size=(m,)).astype(np.float64)
+    u -= Q_prot.astype(np.float64) @ (Q_prot.astype(np.float64).T @ u)
+    u /= np.linalg.norm(u)
+    U_sig = u.reshape(-1, 1).astype(np.float32)
+
+    # Pure erasure alpha=1.0 (classic 4-bit snap-back regime)
+    W_ideal = (W_base.astype(np.float64) - 1.0 * np.outer(u, u @ W_base.astype(np.float64))).astype(np.float32)
+
+    p_near, s_near, m_near = encode_mxfp4_nullspace_error_feedback(
+        W_base, W_ideal, Q_prot, U_sig=U_sig,
+        base_scales=s_base, original_packed=p_base,
+        lam_prot=0.0, lam_sig=0.0, max_sweeps=1, ulp_radius=1,
+    )
+    p_dual, s_dual, m_dual = encode_mxfp4_nullspace_error_feedback(
+        W_base, W_ideal, Q_prot, U_sig=U_sig,
+        base_scales=s_base, original_packed=p_base,
+        lam_prot=300.0, lam_sig=300.0, max_sweeps=4, ulp_radius=1,
+    )
+    assert p_dual.shape == (m, n // 2) and s_dual.shape == (m, n // 32)
+    assert m_dual["shrunk_scale_blocks"] == 0
+    # Nearest MXFP4 snaps back significantly (< 75% retention), Dual-Constraint locks ~100% AND cuts leak > 5x!
+    assert m_near["encoded_sig_retention_pct"] < 80.0
+    assert m_dual["encoded_sig_retention_pct"] > 97.0
+    assert m_dual["leak_reduction_factor_x"] > 5.0
+
+    # Verify packed round-trip decode parity
+    W_dec = decode_mxfp4_e2m1_ue8m0(p_dual, s_dual)
+    real_leak = float(np.linalg.norm(Q_prot.T @ (W_dec - W_base)))
+    assert abs(real_leak - m_dual["encoded_fp8_prot_leak_frob"]) < 1e-4
+

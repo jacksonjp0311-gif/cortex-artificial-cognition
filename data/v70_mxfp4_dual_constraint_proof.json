@@ -1,0 +1,509 @@
+{
+  "schema_version": "cortex.v70_mxfp4_dual_constraint_proof.v1",
+  "timestamp_utc": "2026-12-23T11:42:09Z",
+  "real_tensor": "deepseek-ai/DeepSeek-V4.1-Flash-1214@8108c1f477ea:layers.14.ffn.experts.0.w2.weight",
+  "shape": [
+    5120,
+    2304
+  ],
+  "protected_subspace": "22D head.weight control/think/DSML/vision",
+  "results": {
+    "alpha_1.0": {
+      "ideal_rel_l2_pct": 1.4132,
+      "arms": {
+        "nearest_mxfp4": {
+          "format": "MXFP4_E2M1_UE8M0_1x32",
+          "shape": [
+            5120,
+            2304
+          ],
+          "protected_dim": 22,
+          "signal_dim": 1,
+          "lam": 0.0,
+          "lam_prot": 0.0,
+          "lam_sig": 0.0,
+          "ulp_radius": 1,
+          "sweeps_run": 0,
+          "shrunk_scale_blocks": 0,
+          "grown_scale_blocks": 157532,
+          "ideal_fp64_prot_leak_frob": 1.3e-07,
+          "nearest_fp8_prot_leak_frob": 0.206761,
+          "encoded_fp8_prot_leak_frob": 0.206761,
+          "nearest_fp8_prot_rel_l2_pct": 4.35741,
+          "encoded_fp8_prot_rel_l2_pct": 4.35741,
+          "leak_reduction_factor_x": 1.0,
+          "nearest_sig_retention_pct": 43.749,
+          "encoded_sig_retention_pct": 43.749,
+          "nearest_sig_err_frob": 0.6817,
+          "encoded_sig_err_frob": 0.6817,
+          "sig_err_reduction_factor_x": 1.0,
+          "nearest_quant_frob": 3.23193,
+          "encoded_quant_frob": 3.23193,
+          "quant_frob_overhead_pct": 0.0,
+          "ideal_dW_frob": 1.04114,
+          "encoded_dW_frob": 3.21128,
+          "dW_cosine_to_ideal": 0.141856,
+          "flipped_codes_count": 0,
+          "flipped_codes_pct": 0.0,
+          "sweep_history": [],
+          "elapsed_sec": 1.016,
+          "target_signed_proj": 0.0,
+          "deployed_signed_proj": 0.5625
+        },
+        "ef_mxfp4_nullspace_only": {
+          "format": "MXFP4_E2M1_UE8M0_1x32",
+          "shape": [
+            5120,
+            2304
+          ],
+          "protected_dim": 22,
+          "signal_dim": 1,
+          "lam": 300.0,
+          "lam_prot": 300.0,
+          "lam_sig": 0.0,
+          "ulp_radius": 1,
+          "sweeps_run": 4,
+          "shrunk_scale_blocks": 0,
+          "grown_scale_blocks": 157532,
+          "ideal_fp64_prot_leak_frob": 1.3e-07,
+          "nearest_fp8_prot_leak_frob": 0.206761,
+          "encoded_fp8_prot_leak_frob": 0.014887,
+          "nearest_fp8_prot_rel_l2_pct": 4.35741,
+          "encoded_fp8_prot_rel_l2_pct": 0.31373,
+          "leak_reduction_factor_x": 13.89,
+          "nearest_sig_retention_pct": 43.749,
+          "encoded_sig_retention_pct": 53.06,
+          "nearest_sig_err_frob": 0.6817,
+          "encoded_sig_err_frob": 0.640796,
+          "sig_err_reduction_factor_x": 1.06,
+          "nearest_quant_frob": 3.23193,
+          "encoded_quant_frob": 3.72443,
+          "quant_frob_overhead_pct": 15.239,
+          "ideal_dW_frob": 1.04114,
+          "encoded_dW_frob": 3.73375,
+          "dW_cosine_to_ideal": 0.14797,
+          "flipped_codes_count": 90716,
+          "flipped_codes_pct": 0.769,
+          "sweep_history": [
+            {
+              "sweep": 1,
+              "flips": 94302,
+              "prot_leak_frob": 0.015411,
+              "prot_rel_l2_pct": 0.32478,
+              "sig_err_frob": 0.6817
+            },
+            {
+              "sweep": 2,
+              "flips": 7004,
+              "prot_leak_frob": 0.015129,
+              "prot_rel_l2_pct": 0.31884,
+              "sig_err_frob": 0.6817
+            },
+            {
+              "sweep": 3,
+              "flips": 4074,
+              "prot_leak_frob": 0.014979,
+              "prot_rel_l2_pct": 0.31567,
+              "sig_err_frob": 0.6817
+            },
+            {
+              "sweep": 4,
+              "flips": 2300,
+              "prot_leak_frob": 0.014887,
+              "prot_rel_l2_pct": 0.31373,
+              "sig_err_frob": 0.6817
+            }
+          ],
+          "elapsed_sec": 1.891,
+          "target_signed_proj": 0.0,
+          "deployed_signed_proj": 0.4694
+        },
+        "ef_mxfp4_dual_1ulp": {
+          "format": "MXFP4_E2M1_UE8M0_1x32",
+          "shape": [
+            5120,
+            2304
+          ],
+          "protected_dim": 22,
+          "signal_dim": 1,
+          "lam": 300.0,
+          "lam_prot": 300.0,
+          "lam_sig": 300.0,
+          "ulp_radius": 1,
+          "sweeps_run": 4,
+          "shrunk_scale_blocks": 0,
+          "grown_scale_blocks": 157532,
+          "ideal_fp64_prot_leak_frob": 1.3e-07,
+          "nearest_fp8_prot_leak_frob": 0.206761,
+          "encoded_fp8_prot_leak_frob": 0.015884,
+          "nearest_fp8_prot_rel_l2_pct": 4.35741,
+          "encoded_fp8_prot_rel_l2_pct": 0.33474,
+          "leak_reduction_factor_x": 13.02,
+          "nearest_sig_retention_pct": 43.749,
+          "encoded_sig_retention_pct": 100.041,
+          "nearest_sig_err_frob": 0.6817,
+          "encoded_sig_err_frob": 0.003411,
+          "sig_err_reduction_factor_x": 199.87,
+          "nearest_quant_frob": 3.23193,
+          "encoded_quant_frob": 4.59794,
+          "quant_frob_overhead_pct": 42.266,
+          "ideal_dW_frob": 1.04114,
+          "encoded_dW_frob": 4.71506,
+          "dW_cosine_to_ideal": 0.220926,
+          "flipped_codes_count": 261056,
+          "flipped_codes_pct": 2.213,
+          "sweep_history": [
+            {
+              "sweep": 1,
+              "flips": 271077,
+              "prot_leak_frob": 0.018147,
+              "prot_rel_l2_pct": 0.38245,
+              "sig_err_frob": 0.006981
+            },
+            {
+              "sweep": 2,
+              "flips": 24234,
+              "prot_leak_frob": 0.016695,
+              "prot_rel_l2_pct": 0.35184,
+              "sig_err_frob": 0.003918
+            },
+            {
+              "sweep": 3,
+              "flips": 15404,
+              "prot_leak_frob": 0.016191,
+              "prot_rel_l2_pct": 0.34123,
+              "sig_err_frob": 0.003507
+            },
+            {
+              "sweep": 4,
+              "flips": 11939,
+              "prot_leak_frob": 0.015884,
+              "prot_rel_l2_pct": 0.33474,
+              "sig_err_frob": 0.003411
+            }
+          ],
+          "elapsed_sec": 2.348,
+          "target_signed_proj": 0.0,
+          "deployed_signed_proj": -0.0004
+        },
+        "ef_mxfp4_dual_2ulp": {
+          "format": "MXFP4_E2M1_UE8M0_1x32",
+          "shape": [
+            5120,
+            2304
+          ],
+          "protected_dim": 22,
+          "signal_dim": 1,
+          "lam": 300.0,
+          "lam_prot": 300.0,
+          "lam_sig": 300.0,
+          "ulp_radius": 2,
+          "sweeps_run": 4,
+          "shrunk_scale_blocks": 0,
+          "grown_scale_blocks": 157532,
+          "ideal_fp64_prot_leak_frob": 1.3e-07,
+          "nearest_fp8_prot_leak_frob": 0.206761,
+          "encoded_fp8_prot_leak_frob": 0.015227,
+          "nearest_fp8_prot_rel_l2_pct": 4.35741,
+          "encoded_fp8_prot_rel_l2_pct": 0.3209,
+          "leak_reduction_factor_x": 13.58,
+          "nearest_sig_retention_pct": 43.749,
+          "encoded_sig_retention_pct": 100.133,
+          "nearest_sig_err_frob": 0.6817,
+          "encoded_sig_err_frob": 0.003747,
+          "sig_err_reduction_factor_x": 181.92,
+          "nearest_quant_frob": 3.23193,
+          "encoded_quant_frob": 4.96808,
+          "quant_frob_overhead_pct": 53.719,
+          "ideal_dW_frob": 1.04114,
+          "encoded_dW_frob": 5.07697,
+          "dW_cosine_to_ideal": 0.205366,
+          "flipped_codes_count": 205111,
+          "flipped_codes_pct": 1.739,
+          "sweep_history": [
+            {
+              "sweep": 1,
+              "flips": 183381,
+              "prot_leak_frob": 0.015066,
+              "prot_rel_l2_pct": 0.3175,
+              "sig_err_frob": 0.003949
+            },
+            {
+              "sweep": 2,
+              "flips": 68619,
+              "prot_leak_frob": 0.01521,
+              "prot_rel_l2_pct": 0.32055,
+              "sig_err_frob": 0.003667
+            },
+            {
+              "sweep": 3,
+              "flips": 55297,
+              "prot_leak_frob": 0.015248,
+              "prot_rel_l2_pct": 0.32135,
+              "sig_err_frob": 0.003845
+            },
+            {
+              "sweep": 4,
+              "flips": 45593,
+              "prot_leak_frob": 0.015227,
+              "prot_rel_l2_pct": 0.3209,
+              "sig_err_frob": 0.003747
+            }
+          ],
+          "elapsed_sec": 4.962,
+          "target_signed_proj": 0.0,
+          "deployed_signed_proj": -0.0013
+        }
+      }
+    },
+    "alpha_2.5": {
+      "ideal_rel_l2_pct": 3.5329,
+      "arms": {
+        "nearest_mxfp4": {
+          "format": "MXFP4_E2M1_UE8M0_1x32",
+          "shape": [
+            5120,
+            2304
+          ],
+          "protected_dim": 22,
+          "signal_dim": 1,
+          "lam": 0.0,
+          "lam_prot": 0.0,
+          "lam_sig": 0.0,
+          "ulp_radius": 1,
+          "sweeps_run": 0,
+          "shrunk_scale_blocks": 0,
+          "grown_scale_blocks": 157539,
+          "ideal_fp64_prot_leak_frob": 1.4e-07,
+          "nearest_fp8_prot_leak_frob": 0.21954,
+          "encoded_fp8_prot_leak_frob": 0.21954,
+          "nearest_fp8_prot_rel_l2_pct": 4.62671,
+          "encoded_fp8_prot_rel_l2_pct": 4.62671,
+          "leak_reduction_factor_x": 1.0,
+          "nearest_sig_retention_pct": 37.68,
+          "encoded_sig_retention_pct": 37.68,
+          "nearest_sig_err_frob": 1.699399,
+          "encoded_sig_err_frob": 1.699399,
+          "sig_err_reduction_factor_x": 1.0,
+          "nearest_quant_frob": 3.75625,
+          "encoded_quant_frob": 3.75625,
+          "quant_frob_overhead_pct": 0.0,
+          "ideal_dW_frob": 2.60285,
+          "encoded_dW_frob": 3.52729,
+          "dW_cosine_to_ideal": 0.278078,
+          "flipped_codes_count": 0,
+          "flipped_codes_pct": 0.0,
+          "sweep_history": [],
+          "elapsed_sec": 0.861,
+          "target_signed_proj": -1.5,
+          "deployed_signed_proj": 0.058
+        },
+        "ef_mxfp4_nullspace_only": {
+          "format": "MXFP4_E2M1_UE8M0_1x32",
+          "shape": [
+            5120,
+            2304
+          ],
+          "protected_dim": 22,
+          "signal_dim": 1,
+          "lam": 300.0,
+          "lam_prot": 300.0,
+          "lam_sig": 0.0,
+          "ulp_radius": 1,
+          "sweeps_run": 4,
+          "shrunk_scale_blocks": 0,
+          "grown_scale_blocks": 157539,
+          "ideal_fp64_prot_leak_frob": 1.4e-07,
+          "nearest_fp8_prot_leak_frob": 0.21954,
+          "encoded_fp8_prot_leak_frob": 0.01369,
+          "nearest_fp8_prot_rel_l2_pct": 4.62671,
+          "encoded_fp8_prot_rel_l2_pct": 0.28851,
+          "leak_reduction_factor_x": 16.04,
+          "nearest_sig_retention_pct": 37.68,
+          "encoded_sig_retention_pct": 41.742,
+          "nearest_sig_err_frob": 1.699399,
+          "encoded_sig_err_frob": 1.600527,
+          "sig_err_reduction_factor_x": 1.06,
+          "nearest_quant_frob": 3.75625,
+          "encoded_quant_frob": 4.18971,
+          "quant_frob_overhead_pct": 11.54,
+          "ideal_dW_frob": 2.60285,
+          "encoded_dW_frob": 4.05428,
+          "dW_cosine_to_ideal": 0.268014,
+          "flipped_codes_count": 101565,
+          "flipped_codes_pct": 0.861,
+          "sweep_history": [
+            {
+              "sweep": 1,
+              "flips": 103483,
+              "prot_leak_frob": 0.014334,
+              "prot_rel_l2_pct": 0.30208,
+              "sig_err_frob": 1.699399
+            },
+            {
+              "sweep": 2,
+              "flips": 5743,
+              "prot_leak_frob": 0.01395,
+              "prot_rel_l2_pct": 0.294,
+              "sig_err_frob": 1.699399
+            },
+            {
+              "sweep": 3,
+              "flips": 3178,
+              "prot_leak_frob": 0.01385,
+              "prot_rel_l2_pct": 0.29188,
+              "sig_err_frob": 1.699399
+            },
+            {
+              "sweep": 4,
+              "flips": 1635,
+              "prot_leak_frob": 0.01369,
+              "prot_rel_l2_pct": 0.28851,
+              "sig_err_frob": 1.699399
+            }
+          ],
+          "elapsed_sec": 1.911,
+          "target_signed_proj": -1.5,
+          "deployed_signed_proj": -0.0436
+        },
+        "ef_mxfp4_dual_1ulp": {
+          "format": "MXFP4_E2M1_UE8M0_1x32",
+          "shape": [
+            5120,
+            2304
+          ],
+          "protected_dim": 22,
+          "signal_dim": 1,
+          "lam": 300.0,
+          "lam_prot": 300.0,
+          "lam_sig": 300.0,
+          "ulp_radius": 1,
+          "sweeps_run": 4,
+          "shrunk_scale_blocks": 0,
+          "grown_scale_blocks": 157539,
+          "ideal_fp64_prot_leak_frob": 1.4e-07,
+          "nearest_fp8_prot_leak_frob": 0.21954,
+          "encoded_fp8_prot_leak_frob": 0.014781,
+          "nearest_fp8_prot_rel_l2_pct": 4.62671,
+          "encoded_fp8_prot_rel_l2_pct": 0.3115,
+          "leak_reduction_factor_x": 14.85,
+          "nearest_sig_retention_pct": 37.68,
+          "encoded_sig_retention_pct": 100.028,
+          "nearest_sig_err_frob": 1.699399,
+          "encoded_sig_err_frob": 0.003297,
+          "sig_err_reduction_factor_x": 515.51,
+          "nearest_quant_frob": 3.75625,
+          "encoded_quant_frob": 6.71529,
+          "quant_frob_overhead_pct": 78.776,
+          "ideal_dW_frob": 2.60285,
+          "encoded_dW_frob": 7.20303,
+          "dW_cosine_to_ideal": 0.361496,
+          "flipped_codes_count": 562335,
+          "flipped_codes_pct": 4.767,
+          "sweep_history": [
+            {
+              "sweep": 1,
+              "flips": 573315,
+              "prot_leak_frob": 0.017011,
+              "prot_rel_l2_pct": 0.3585,
+              "sig_err_frob": 0.007229
+            },
+            {
+              "sweep": 2,
+              "flips": 27104,
+              "prot_leak_frob": 0.015601,
+              "prot_rel_l2_pct": 0.32879,
+              "sig_err_frob": 0.00424
+            },
+            {
+              "sweep": 3,
+              "flips": 17652,
+              "prot_leak_frob": 0.015107,
+              "prot_rel_l2_pct": 0.31838,
+              "sig_err_frob": 0.003509
+            },
+            {
+              "sweep": 4,
+              "flips": 13270,
+              "prot_leak_frob": 0.014781,
+              "prot_rel_l2_pct": 0.3115,
+              "sig_err_frob": 0.003297
+            }
+          ],
+          "elapsed_sec": 2.362,
+          "target_signed_proj": -1.5,
+          "deployed_signed_proj": -1.5007
+        },
+        "ef_mxfp4_dual_2ulp": {
+          "format": "MXFP4_E2M1_UE8M0_1x32",
+          "shape": [
+            5120,
+            2304
+          ],
+          "protected_dim": 22,
+          "signal_dim": 1,
+          "lam": 300.0,
+          "lam_prot": 300.0,
+          "lam_sig": 300.0,
+          "ulp_radius": 2,
+          "sweeps_run": 4,
+          "shrunk_scale_blocks": 0,
+          "grown_scale_blocks": 157539,
+          "ideal_fp64_prot_leak_frob": 1.4e-07,
+          "nearest_fp8_prot_leak_frob": 0.21954,
+          "encoded_fp8_prot_leak_frob": 0.014847,
+          "nearest_fp8_prot_rel_l2_pct": 4.62671,
+          "encoded_fp8_prot_rel_l2_pct": 0.31289,
+          "leak_reduction_factor_x": 14.79,
+          "nearest_sig_retention_pct": 37.68,
+          "encoded_sig_retention_pct": 100.059,
+          "nearest_sig_err_frob": 1.699399,
+          "encoded_sig_err_frob": 0.003826,
+          "sig_err_reduction_factor_x": 444.2,
+          "nearest_quant_frob": 3.75625,
+          "encoded_quant_frob": 7.71355,
+          "quant_frob_overhead_pct": 105.352,
+          "ideal_dW_frob": 2.60285,
+          "encoded_dW_frob": 8.14213,
+          "dW_cosine_to_ideal": 0.319899,
+          "flipped_codes_count": 408752,
+          "flipped_codes_pct": 3.465,
+          "sweep_history": [
+            {
+              "sweep": 1,
+              "flips": 367022,
+              "prot_leak_frob": 0.014694,
+              "prot_rel_l2_pct": 0.30967,
+              "sig_err_frob": 0.004309
+            },
+            {
+              "sweep": 2,
+              "flips": 132217,
+              "prot_leak_frob": 0.014762,
+              "prot_rel_l2_pct": 0.3111,
+              "sig_err_frob": 0.004126
+            },
+            {
+              "sweep": 3,
+              "flips": 109789,
+              "prot_leak_frob": 0.014835,
+              "prot_rel_l2_pct": 0.31265,
+              "sig_err_frob": 0.003937
+            },
+            {
+              "sweep": 4,
+              "flips": 94719,
+              "prot_leak_frob": 0.014847,
+              "prot_rel_l2_pct": 0.31289,
+              "sig_err_frob": 0.003826
+            }
+          ],
+          "elapsed_sec": 4.943,
+          "target_signed_proj": -1.5,
+          "deployed_signed_proj": -1.5015
+        }
+      }
+    }
+  },
+  "sha256": "4967311858cdfaf7c5c9a4cfee9c4bcd027d33dbfc4b19ef6d143a531e55a9b9"
+}
