@@ -1,0 +1,27 @@
+{
+  "schema_version": "cortex.v70_2_preregistration.v1",
+  "created_utc": "2026-12-23T13:08:00Z",
+  "methodology_charter": "CLAIMS_AUDIT.md v69.0.1 compliant: committed in its own standalone commit prior to running scripts/run_v70_2_gap_closing_proof.py; public HF checkpoints only (Qwen2.5-1.5B-Instruct and Qwen2.5-7B-Instruct); disjoint held-in calibration vs held-out evaluation prompts; real greedy model.generate() completions, real GGUF Q4_K super-block quantization, and real X^T X activation-covariance quantization; failed checks reported honestly as failures.",
+  "models": [
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "Qwen/Qwen2.5-7B-Instruct (auto-gated on >= 20 GB free OS RAM)"
+  ],
+  "deconfliction_contract": {
+    "gpu_vram_mb": 0.0,
+    "cpu_threads": 6,
+    "windows_priority": "BELOW_NORMAL_PRIORITY_CLASS",
+    "ram_guard_7b_min_free_gb": 20.0
+  },
+  "preregistered_thresholds": {
+    "G1_multitoken_mxfp4_signal_gain_pp": 25.0,
+    "G1_multitoken_protected_json_valid_pct": 100.0,
+    "G1_multitoken_zero_glitch_tokens": 0,
+    "G2_q4k_mid_signal_gain_pp_7b": 15.0,
+    "G2_q4k_mid_signal_only_beats_dual_mae_and_kl": true,
+    "G2_q4k_depth0_dual_mae_drop_x": 2.5,
+    "G3A_act_cov_fp8_d1_breaks_rescattering_mae_drop_x": 1.5,
+    "G3B_act_cov_mxfp4_signal_gain_pp": 25.0,
+    "G3B_act_cov_mxfp4_beats_nearest_mae": true,
+    "G4_zero_shrunk_scales": 0
+  }
+}

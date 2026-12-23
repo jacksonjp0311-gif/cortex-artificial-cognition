@@ -10,13 +10,18 @@ os.environ["ROCR_VISIBLE_DEVICES"] = ""
 
 from cortex_lab.fp8_nullspace_encoder import (
     compute_mxfp4_ue8m0_scales,
+    compute_q4k_params,
     compute_ue8m0_scales,
     decode_fp8_e4m3_ue8m0,
     decode_mxfp4_e2m1_ue8m0,
+    decode_q4k_affine,
+    encode_activation_aware_error_feedback,
     encode_fp8_nearest,
     encode_fp8_nullspace_error_feedback,
     encode_mxfp4_nearest,
     encode_mxfp4_nullspace_error_feedback,
+    encode_q4k_nearest,
+    encode_q4k_nullspace_error_feedback,
 )
 from cortex_lab.xray_v7 import (
     audit_weight_delta_subspaces,
@@ -184,4 +189,49 @@ def test_mxfp4_dual_constraint_eliminates_snapback_and_crushes_leak():
     W_dec = decode_mxfp4_e2m1_ue8m0(p_dual, s_dual)
     real_leak = float(np.linalg.norm(Q_prot.T @ (W_dec - W_base)))
     assert abs(real_leak - m_dual["encoded_fp8_prot_leak_frob"]) < 1e-4
+
+
+def test_gguf_q4k_signal_lock_and_activation_aware_error_feedback():
+    rng = np.random.default_rng(29)
+    m, n, k = 256, 256, 8
+    W_raw = rng.normal(0.0, 0.09, size=(m, n)).astype(np.float32)
+    p_base_params = compute_q4k_params(W_raw)
+    pk_base = encode_q4k_nearest(W_raw, p_base_params)
+    W_base = decode_q4k_affine(pk_base, p_base_params)
+
+    Q_prot = orthonormal_subspace_basis(rng.normal(size=(k, m)).astype(np.float32), max_rank=k)
+    u = rng.normal(size=(m,)).astype(np.float64)
+    u -= Q_prot.astype(np.float64) @ (Q_prot.astype(np.float64).T @ u)
+    u /= np.linalg.norm(u)
+    U_sig = u.reshape(-1, 1).astype(np.float32)
+
+    W_ideal = (W_base.astype(np.float64) - 1.0 * np.outer(u, u @ W_base.astype(np.float64))).astype(np.float32)
+    pk_nr, par_nr, m_nr = encode_q4k_nullspace_error_feedback(
+        W_base, W_ideal, Q_prot, U_sig=U_sig,
+        base_params=p_base_params, original_packed=pk_base,
+        lam_prot=0.0, lam_sig=0.0, max_sweeps=1,
+    )
+    pk_sl, par_sl, m_sl = encode_q4k_nullspace_error_feedback(
+        W_base, W_ideal, Q_prot, U_sig=U_sig,
+        base_params=p_base_params, original_packed=pk_base,
+        lam_prot=0.0, lam_sig=80.0, max_sweeps=4,
+    )
+    assert m_sl["shrunk_scale_blocks"] == 0
+    assert m_sl["encoded_sig_retention_pct"] > 98.0
+    assert m_sl["encoded_sig_retention_pct"] > m_nr["encoded_sig_retention_pct"] + 8.0
+    W_dec = decode_q4k_affine(pk_sl, par_sl)
+    assert W_dec.shape == (m, n)
+
+    # Activation-covariance (X^T X) 1-ULP error-feedback test
+    X_cal = rng.normal(0.0, 1.0, size=(n, 48)).astype(np.float32)
+    pk_act, par_act, m_act = encode_activation_aware_error_feedback(
+        W_base, W_ideal, Q_prot, X_cal, U_sig=U_sig,
+        quant_format="q4k", base_scales=p_base_params, original_codes=pk_base,
+        lam_prot=200.0, lam_sig=200.0, max_sweeps=2, max_flips_per_row=12,
+    )
+    assert m_act["shrunk_scale_blocks"] == 0
+    assert m_act["act_prot_err_drop_x"] > 3.0
+    assert m_act["act_sig_err_drop_x"] > 5.0
+    assert decode_q4k_affine(pk_act, par_act).shape == (m, n)
+
 

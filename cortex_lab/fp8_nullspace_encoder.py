@@ -3,24 +3,27 @@ CORTEX Dual-Constraint Error-Feedback Quantized Nullspace Encoder
 (`cortex_lab/fp8_nullspace_encoder.py`)
 =================================================================
 Pure NumPy (0 MB GPU VRAM, zero PyTorch required) quantization-aware nullspace encoder
-supporting BOTH:
+supporting THREE native low-bit formats plus real activation-covariance weighting:
   1. Native Block-FP8 E4M3FN + [32x32] UE8M0 (`encode_fp8_nullspace_error_feedback`)
   2. Native 4-Bit MXFP4 E2M1 + [1x32] UE8M0 (`encode_mxfp4_nullspace_error_feedback`)
+  3. Native GGUF Q4_K 256-Superblock / 32-Subblock 6-Bit Affine 4-Bit Integer
+     (`encode_q4k_nullspace_error_feedback`)
+  4. Real Activation-Covariance (X^T X) Error-Feedback (`encode_activation_aware_error_feedback`)
 
-Solves TWO opposing low-bit surgery failure modes simultaneously via column-decoupled
-vectorized coordinate descent:
+Solves TWO opposing low-bit surgery failure modes simultaneously via coordinate descent:
 
     J(W_q) = ||W_q - W_ideal||_F^2
-           + lam_prot * ||Q_prot^T (W_q - W_base)||_F^2      (Nullspace Lock: kills FP8/MXFP4 re-injection)
+           + lam_prot * ||Q_prot^T (W_q - W_base)||_F^2      (Nullspace Lock: kills FP8/4-bit re-injection)
            + lam_sig  * ||U_sig^T  (W_q - W_ideal)||_F^2     (Signal Lock: kills 4-bit quantization snap-back)
 
 Guarantees:
   - Strict +-ulp_radius codebook step bound (default 1 ULP)
-  - 0 shrunk UE8M0 block/group scales
+  - 0 shrunk scale blocks/sub-blocks
   - 100% pure CPU NumPy, 0.0 MB GPU VRAM, strictly zero AI dashes.
 """
 from __future__ import annotations
 
+import math
 import time
 from typing import Any
 
@@ -28,6 +31,11 @@ import numpy as np
 
 BLOCK_SIZE = 32
 MXFP4_GROUP_SIZE = 32
+Q4K_SUPERBLOCK = 256
+Q4K_SUBBLOCK = 32
+Q4K_SUBS_PER_SUPER = Q4K_SUPERBLOCK // Q4K_SUBBLOCK  # 8
+_Q4K_SORTED_VALUES = np.arange(16, dtype=np.float32)
+_Q4K_SORTED_CODES = np.arange(16, dtype=np.uint8)
 
 
 # --------------------------------------------------------------------------- FP8 E4M3FN Codebook
@@ -274,6 +282,7 @@ def _dual_constraint_coordinate_descent(
     format_name: str,
     shrunk_scales: int,
     grown_scales: int,
+    offset_exp: np.ndarray | None = None,
 ) -> tuple[np.ndarray, dict[str, Any]]:
     t0 = time.perf_counter()
     rows, cols = Wb.shape
@@ -282,19 +291,21 @@ def _dual_constraint_coordinate_descent(
     kp = int(Qp.shape[1])
     ks = int(Us.shape[1])
     n_lut = len(sorted_values)
+    off = np.zeros_like(sc_exp, dtype=np.float32) if offset_exp is None else offset_exp.astype(np.float32, copy=False)
 
     idx_near = np.empty((rows, cols), dtype=np.int16)
     idx_alt = np.empty((rows, cols), dtype=np.int16)
     row_chunk = 256
     for start in range(0, rows, row_chunk):
         stop = min(start + row_chunk, rows)
-        norm = Wi[start:stop] / sc_exp[start:stop]
+        safe_sc = np.maximum(sc_exp[start:stop], np.float32(1e-30))
+        norm = (Wi[start:stop] + off[start:stop]) / safe_sc
         orig = None if original_codes is None else original_codes[start:stop]
         i0, i1 = _nearest_and_neighbor_indices(norm, sorted_values, codebook_full, original_codes=orig)
         idx_near[start:stop] = i0.astype(np.int16)
         idx_alt[start:stop] = i1.astype(np.int16)
 
-    W_near = sorted_values[idx_near] * sc_exp
+    W_near = sorted_values[idx_near] * sc_exp - off
     ideal_dW = Wi - Wb
     nearest_quant_frob = float(np.linalg.norm(W_near - Wi))
     ideal_dW_frob = float(np.linalg.norm(ideal_dW))
@@ -337,9 +348,10 @@ def _dual_constraint_coordinate_descent(
                 if float(lev[i]) < 1e-12:
                     continue
                 sc_row = sc_exp[i].astype(np.float64)
+                off_row = off[i].astype(np.float64)
                 wi_row = Wi[i].astype(np.float64)
                 ic = idx_cur[i]
-                v_cur = sorted_values[ic].astype(np.float64) * sc_row
+                v_cur = sorted_values[ic].astype(np.float64) * sc_row - off_row
                 e_cur = v_cur - wi_row
                 e_cur_sq = e_cur * e_cur
 
@@ -352,7 +364,7 @@ def _dual_constraint_coordinate_descent(
 
                 if rad == 1:
                     ia = np.where(ic == idx_near[i], idx_alt[i], idx_near[i])
-                    v_alt = sorted_values[ia].astype(np.float64) * sc_row
+                    v_alt = sorted_values[ia].astype(np.float64) * sc_row - off_row
                     d = v_alt - v_cur
                     e_alt = v_alt - wi_row
                     dJ = e_alt * e_alt - e_cur_sq
@@ -377,7 +389,7 @@ def _dual_constraint_coordinate_descent(
                     best_d = np.zeros(cols, dtype=np.float64)
                     for offset in range(-rad, rad + 1):
                         cand = np.clip(idx_near[i].astype(np.int32) + offset, lo_i, hi_i)
-                        v_cand = sorted_values[cand].astype(np.float64) * sc_row
+                        v_cand = sorted_values[cand].astype(np.float64) * sc_row - off_row
                         d = v_cand - v_cur
                         e_cand = v_cand - wi_row
                         dJ = e_cand * e_cand - e_cur_sq
@@ -413,7 +425,7 @@ def _dual_constraint_coordinate_descent(
                 break
 
     raw_codes = sorted_codes[idx_cur]
-    W_final = sorted_values[idx_cur] * sc_exp
+    W_final = sorted_values[idx_cur] * sc_exp - off
     dW_final = W_final - Wb
     final_quant_frob = float(np.linalg.norm(W_final - Wi))
     final_prot_frob = float(np.linalg.norm(Qp32.T @ dW_final)) if kp > 0 else 0.0
@@ -550,3 +562,352 @@ def encode_mxfp4_nullspace_error_feedback(
         shrunk_scales=shrunk, grown_scales=grown,
     )
     return pack_mxfp4_nibbles(nibbles), scales_u8, metrics
+
+
+# --------------------------------------------------------------------------- GGUF Q4_K Affine 4-Bit Codec
+def compute_q4k_params(
+    values: np.ndarray,
+    *,
+    minimum_d: np.ndarray | None = None,
+) -> dict[str, np.ndarray]:
+    """
+    Compute native GGUF Q4_K-style 256-superblock / 8x32-subblock 6-bit affine scale & min parameters.
+    Each 32-weight sub-block represents w_hat = d_eff * q - m_eff with q in {0..15},
+    d_eff = fp16(d_super) * sc_6b (0..63), m_eff = fp16(dmin_super) * m_6b (0..63).
+    When `minimum_d` is given, enforces d_eff >= minimum_d (0 shrunk sub-block scales).
+    """
+    arr = np.asarray(values, dtype=np.float32)
+    rows, cols = arr.shape
+    n_super = (cols + Q4K_SUPERBLOCK - 1) // Q4K_SUPERBLOCK
+    pad_c = n_super * Q4K_SUPERBLOCK - cols
+    padded = np.pad(arr, ((0, 0), (0, pad_c)), mode="constant", constant_values=0.0) if pad_c else arr
+    blocks = padded.reshape(rows, n_super, Q4K_SUBS_PER_SUPER, Q4K_SUBBLOCK)
+
+    bmin = blocks.min(axis=-1)  # (rows, n_super, 8)
+    bmax = blocks.max(axis=-1)  # (rows, n_super, 8)
+    # Include 0 inside range just like llama.cpp make_qkx2_quants
+    bmin = np.minimum(bmin, np.float32(0.0))
+    bmax = np.maximum(bmax, np.float32(0.0))
+
+    raw_d = (bmax - bmin) / np.float32(15.0)
+    raw_m = -bmin  # >= 0
+
+    if minimum_d is not None:
+        raw_d = np.maximum(raw_d, minimum_d.reshape(rows, n_super, Q4K_SUBS_PER_SUPER))
+
+    max_d = np.maximum(raw_d.max(axis=-1, keepdims=True), np.float32(1e-30))
+    max_m = np.maximum(raw_m.max(axis=-1, keepdims=True), np.float32(1e-30))
+
+    d_super = (max_d / np.float32(63.0)).astype(np.float16)
+    dmin_super = (max_m / np.float32(63.0)).astype(np.float16)
+    d_sup_f32 = np.maximum(d_super.astype(np.float32), np.float32(1e-12))
+    m_sup_f32 = np.maximum(dmin_super.astype(np.float32), np.float32(1e-12))
+
+    # Ceiling on sc_6b so quantized sub-block scale never under-covers minimum_d or range
+    sc_6b = np.clip(np.ceil(raw_d / d_sup_f32), 0.0, 63.0).astype(np.uint8)
+    m_6b = np.clip(np.round(raw_m / m_sup_f32), 0.0, 63.0).astype(np.uint8)
+
+    d_eff = (d_sup_f32 * sc_6b.astype(np.float32)).reshape(rows, n_super * Q4K_SUBS_PER_SUPER)
+    m_eff = (m_sup_f32 * m_6b.astype(np.float32)).reshape(rows, n_super * Q4K_SUBS_PER_SUPER)
+
+    if minimum_d is not None:
+        # Ensure strict non-shrinking even after FP16 + 6-bit rounding
+        min_flat = minimum_d.reshape(rows, n_super * Q4K_SUBS_PER_SUPER)
+        under = d_eff < (min_flat - 1e-12)
+        if np.any(under):
+            sc_flat = sc_6b.reshape(rows, n_super * Q4K_SUBS_PER_SUPER)
+            sup_rep = np.repeat(d_sup_f32.reshape(rows, n_super), Q4K_SUBS_PER_SUPER, axis=1)
+            sc_flat = np.where(under, np.clip(sc_flat.astype(np.int32) + 1, 0, 63).astype(np.uint8), sc_flat)
+            sc_6b = sc_flat.reshape(rows, n_super, Q4K_SUBS_PER_SUPER)
+            d_eff = sup_rep * sc_flat.astype(np.float32)
+
+    return {
+        "d_super": d_super.reshape(rows, n_super),
+        "dmin_super": dmin_super.reshape(rows, n_super),
+        "sc_6b": sc_6b,
+        "m_6b": m_6b,
+        "d_eff": d_eff.astype(np.float32),
+        "m_eff": m_eff.astype(np.float32),
+        "cols": np.int32(cols),
+    }
+
+
+def _expand_q4k_params(params: dict[str, np.ndarray], rows: int, cols: int) -> tuple[np.ndarray, np.ndarray]:
+    d_exp = np.repeat(params["d_eff"], Q4K_SUBBLOCK, axis=1)[:rows, :cols]
+    m_exp = np.repeat(params["m_eff"], Q4K_SUBBLOCK, axis=1)[:rows, :cols]
+    return d_exp.astype(np.float32, copy=False), m_exp.astype(np.float32, copy=False)
+
+
+def encode_q4k_nearest(
+    values: np.ndarray,
+    params: dict[str, np.ndarray],
+    *,
+    original_nibbles: np.ndarray | None = None,
+) -> np.ndarray:
+    """Standard nearest-code GGUF Q4_K 4-bit affine integer encoding (returns packed uint8 nibbles)."""
+    arr = np.asarray(values, dtype=np.float32)
+    rows, cols = arr.shape
+    d_exp, m_exp = _expand_q4k_params(params, rows, cols)
+    safe_d = np.maximum(d_exp, np.float32(1e-30))
+    norm = (arr + m_exp) / safe_d
+    idx_near, _ = _nearest_and_neighbor_indices(norm, _Q4K_SORTED_VALUES, _Q4K_SORTED_VALUES, original_codes=original_nibbles)
+    nibbles = _Q4K_SORTED_CODES[idx_near]
+    return pack_mxfp4_nibbles(nibbles)
+
+
+def decode_q4k_affine(packed: np.ndarray, params: dict[str, np.ndarray]) -> np.ndarray:
+    """Decode packed GGUF Q4_K 4-bit nibbles + 6-bit super-block scales/mins to float32."""
+    nibbles = unpack_mxfp4_nibbles(packed)
+    rows, cols = nibbles.shape
+    d_exp, m_exp = _expand_q4k_params(params, rows, cols)
+    return nibbles.astype(np.float32) * d_exp - m_exp
+
+
+def encode_q4k_nullspace_error_feedback(
+    W_base: np.ndarray,
+    W_ideal: np.ndarray,
+    Q_prot: np.ndarray,
+    *,
+    U_sig: np.ndarray | None = None,
+    base_params: dict[str, np.ndarray] | None = None,
+    original_packed: np.ndarray | None = None,
+    lam_prot: float = 0.0,
+    lam_sig: float = 50.0,
+    max_sweeps: int = 4,
+    ulp_radius: int = 1,
+    preserve_scale_floor: bool = True,
+) -> tuple[np.ndarray, dict[str, np.ndarray], dict[str, Any]]:
+    """
+    Dual-Constraint / Signal-Only Error-Feedback GGUF Q4_K Affine 4-Bit Integer Encoder.
+    Operates strictly in +-ulp_radius integer steps (q -> q +- 1 in {0..15}) with 0 shrunk scales.
+    """
+    Wb = np.asarray(W_base, dtype=np.float32)
+    Wi = np.asarray(W_ideal, dtype=np.float32)
+    if Wb.ndim != 2 or Wi.shape != Wb.shape:
+        raise ValueError(f"W_base {Wb.shape} and W_ideal {Wi.shape} must be matching 2D matrices")
+    min_d = base_params["d_eff"] if (preserve_scale_floor and base_params is not None) else None
+    params = compute_q4k_params(Wi, minimum_d=min_d)
+    shrunk = int((params["d_eff"] < (base_params["d_eff"] - 1e-7)).sum()) if base_params is not None else 0
+    grown = int((params["d_eff"] > (base_params["d_eff"] + 1e-7)).sum()) if base_params is not None else 0
+    d_exp, m_exp = _expand_q4k_params(params, Wb.shape[0], Wb.shape[1])
+    orig_nib = unpack_mxfp4_nibbles(original_packed) if original_packed is not None else None
+
+    nibbles, metrics = _dual_constraint_coordinate_descent(
+        Wb, Wi, d_exp, _Q4K_SORTED_VALUES, _Q4K_SORTED_CODES, _Q4K_SORTED_VALUES,
+        Q_prot, U_sig,
+        original_codes=orig_nib,
+        lam_prot=float(lam_prot), lam_sig=float(lam_sig),
+        max_sweeps=max_sweeps, ulp_radius=ulp_radius,
+        format_name="GGUF_Q4_K_AFFINE_256x32",
+        shrunk_scales=shrunk, grown_scales=grown,
+        offset_exp=m_exp,
+    )
+    return pack_mxfp4_nibbles(nibbles), params, metrics
+
+
+# --------------------------------------------------------------------------- Activation-Covariance Error-Feedback
+def build_activation_basis(X_cal: np.ndarray, *, max_rank: int = 16) -> tuple[np.ndarray, np.ndarray]:
+    """
+    Compress raw calibration input activations X_cal of shape (cols, N_samples) into:
+      - X_proj (cols, r): top-r activation-energy weighted modes so ||A X_proj||_F^2 ~ E[||A x||_2^2]
+      - col_diag (cols,): exact column Hessian diagonal E[x_j^2] normalized to mean 1.0
+    """
+    X = np.asarray(X_cal, dtype=np.float64)
+    if X.ndim != 2:
+        raise ValueError(f"X_cal must be 2D (cols, n_samples), got {X.shape}")
+    n_samples = max(X.shape[1], 1)
+    # Exact column second moment diag(X X^T / N)
+    col_diag = np.mean(X * X, axis=1)
+    col_scale = max(float(np.mean(col_diag)), 1e-12)
+    col_diag_norm = np.maximum(col_diag / col_scale, 1e-4)
+
+    # Economy SVD of normalized X / sqrt(N * col_scale)
+    Xn = X / math.sqrt(n_samples * col_scale)
+    U, s, _ = np.linalg.svd(Xn, full_matrices=False)
+    r = min(int(max_rank), len(s))
+    X_proj = U[:, :r] * s[:r][None, :]
+    return X_proj.astype(np.float64), col_diag_norm.astype(np.float64)
+
+
+def encode_activation_aware_error_feedback(
+    W_base: np.ndarray,
+    W_ideal: np.ndarray,
+    Q_prot: np.ndarray | None,
+    X_cal: np.ndarray,
+    *,
+    U_sig: np.ndarray | None = None,
+    quant_format: str = "fp8",
+    base_scales: Any = None,
+    original_codes: np.ndarray | None = None,
+    lam_prot: float = 200.0,
+    lam_sig: float = 50.0,
+    max_sweeps: int = 3,
+    max_flips_per_row: int = 12,
+    act_rank: int = 16,
+    preserve_scale_floor: bool = True,
+) -> tuple[np.ndarray, Any, dict[str, Any]]:
+    """
+    Real Activation-Covariance (X^T X) 1-ULP Error-Feedback Quantizer (FP8, MXFP4, or Q4_K).
+    Minimizes the exact activation-coupled objective:
+        J_act(W_q) = sum_{i,j} c_j (W_q - W_ideal)_{ij}^2
+                   + lam_prot * ||Q_prot^T (W_q - W_base) X_proj||_F^2
+                   + lam_sig  * ||U_sig^T  (W_q - W_ideal) X_proj||_F^2
+    using exact greedy 1-ULP row updates (zero overshoot, 0 shrunk scales).
+    """
+    t0 = time.perf_counter()
+    Wb = np.asarray(W_base, dtype=np.float32)
+    Wi = np.asarray(W_ideal, dtype=np.float32)
+    rows, cols = Wb.shape
+    fmt = quant_format.lower()
+
+    if fmt == "fp8":
+        min_sc = base_scales if (preserve_scale_floor and base_scales is not None) else None
+        scales_obj = compute_ue8m0_scales(Wi, minimum_scales=min_sc)
+        shrunk = int((scales_obj.astype(np.int16) - base_scales.astype(np.int16) < 0).sum()) if base_scales is not None else 0
+        sc_exp = _expanded_scales_2d(scales_obj, rows, cols)
+        off_exp = np.zeros_like(sc_exp)
+        sorted_vals, sorted_codes, full_cb = _SORTED_VALUES, _SORTED_CODES, E4M3FN_CODEBOOK
+        orig_raw = original_codes
+        fmt_label = "ACT_FP8_E4M3FN_UE8M0_32x32"
+    elif fmt == "mxfp4":
+        min_sc = base_scales if (preserve_scale_floor and base_scales is not None) else None
+        scales_obj = compute_mxfp4_ue8m0_scales(Wi, minimum_scales=min_sc)
+        shrunk = int((scales_obj.astype(np.int16) - base_scales.astype(np.int16) < 0).sum()) if base_scales is not None else 0
+        sc_exp = _expanded_scales_1d(scales_obj, rows, cols)
+        off_exp = np.zeros_like(sc_exp)
+        sorted_vals, sorted_codes, full_cb = _MX_SORTED_VALUES, _MX_UNIQUE_CODES, E2M1_CODEBOOK
+        orig_raw = unpack_mxfp4_nibbles(original_codes) if original_codes is not None else None
+        fmt_label = "ACT_MXFP4_E2M1_UE8M0_1x32"
+    elif fmt == "q4k":
+        min_d = base_scales["d_eff"] if (preserve_scale_floor and base_scales is not None) else None
+        scales_obj = compute_q4k_params(Wi, minimum_d=min_d)
+        shrunk = int((scales_obj["d_eff"] < (base_scales["d_eff"] - 1e-7)).sum()) if base_scales is not None else 0
+        sc_exp, off_exp = _expand_q4k_params(scales_obj, rows, cols)
+        sorted_vals, sorted_codes, full_cb = _Q4K_SORTED_VALUES, _Q4K_SORTED_CODES, _Q4K_SORTED_VALUES
+        orig_raw = unpack_mxfp4_nibbles(original_codes) if original_codes is not None else None
+        fmt_label = "ACT_GGUF_Q4_K_AFFINE_256x32"
+    else:
+        raise ValueError(f"Unsupported quant_format={quant_format}")
+
+    X_proj, col_diag = build_activation_basis(X_cal, max_rank=act_rank)  # (cols, r), (cols,)
+    x_norm2 = np.sum(X_proj * X_proj, axis=1)  # (cols,)
+    Qp = _orthonorm_cols(Q_prot, rows)
+    Us = _orthonorm_cols(U_sig, rows)
+    kp, ks = int(Qp.shape[1]), int(Us.shape[1])
+
+    idx_near = np.empty((rows, cols), dtype=np.int16)
+    idx_alt = np.empty((rows, cols), dtype=np.int16)
+    for start in range(0, rows, 256):
+        stop = min(start + 256, rows)
+        safe_sc = np.maximum(sc_exp[start:stop], np.float32(1e-30))
+        norm = (Wi[start:stop] + off_exp[start:stop]) / safe_sc
+        orig = None if orig_raw is None else orig_raw[start:stop]
+        i0, i1 = _nearest_and_neighbor_indices(norm, sorted_vals, full_cb, original_codes=orig)
+        idx_near[start:stop] = i0.astype(np.int16)
+        idx_alt[start:stop] = i1.astype(np.int16)
+
+    W_near = sorted_vals[idx_near] * sc_exp - off_exp
+    Qp32 = Qp.astype(np.float32)
+    Us32 = Us.astype(np.float32)
+    Xp32 = X_proj.astype(np.float32)
+
+    R_prot = (Qp32.T @ ((W_near - Wb) @ Xp32)).astype(np.float64) if kp > 0 else np.zeros((0, X_proj.shape[1]), dtype=np.float64)
+    R_sig = (Us32.T @ ((W_near - Wi) @ Xp32)).astype(np.float64) if ks > 0 else np.zeros((0, X_proj.shape[1]), dtype=np.float64)
+    near_act_prot_err = float(np.linalg.norm(R_prot))
+    near_act_sig_err = float(np.linalg.norm(R_sig))
+    near_quant_frob = float(np.linalg.norm(W_near - Wi))
+
+    idx_cur = idx_near.copy()
+    use_prot = kp > 0 and lam_prot > 0.0
+    use_sig = ks > 0 and lam_sig > 0.0
+    total_flips = 0
+
+    if use_prot or use_sig:
+        qp_n2 = np.sum(Qp * Qp, axis=1) if use_prot else np.zeros(rows, dtype=np.float64)
+        us_n2 = np.sum(Us * Us, axis=1) if use_sig else np.zeros(rows, dtype=np.float64)
+        lev = (lam_prot * qp_n2) + (lam_sig * us_n2)
+        row_order = np.argsort(-lev)
+
+        for _ in range(max(1, int(max_sweeps))):
+            sw_flips = 0
+            for i in row_order:
+                if float(lev[i]) < 1e-12:
+                    continue
+                sc_row = sc_exp[i].astype(np.float64)
+                off_row = off_exp[i].astype(np.float64)
+                wi_row = Wi[i].astype(np.float64)
+                ic = idx_cur[i]
+                ia = np.where(ic == idx_near[i], idx_alt[i], idx_near[i])
+                v_cur = sorted_vals[ic].astype(np.float64) * sc_row - off_row
+                v_alt = sorted_vals[ia].astype(np.float64) * sc_row - off_row
+                d_vec = v_alt - v_cur
+                d_frob = col_diag * ((v_alt - wi_row) ** 2 - (v_cur - wi_row) ** 2)
+                quad_coeff = np.zeros(cols, dtype=np.float64)
+                if use_prot:
+                    quad_coeff += lam_prot * float(qp_n2[i]) * x_norm2
+                if use_sig:
+                    quad_coeff += lam_sig * float(us_n2[i]) * x_norm2
+                base_quad = d_frob + (d_vec * d_vec) * quad_coeff
+
+                qp_row = Qp[i] if use_prot else None
+                us_row = Us[i] if use_sig else None
+
+                # Exact sequential greedy 1-ULP updates inside row i (zero overshoot!)
+                for _step in range(max_flips_per_row):
+                    lin_z = np.zeros(X_proj.shape[1], dtype=np.float64)
+                    if use_prot:
+                        lin_z += lam_prot * (qp_row @ R_prot)
+                    if use_sig:
+                        lin_z += lam_sig * (us_row @ R_sig)
+                    dot_x = X_proj @ lin_z  # (cols,)
+                    dJ = base_quad + 2.0 * d_vec * dot_x
+                    j_best = int(np.argmin(dJ))
+                    if float(dJ[j_best]) >= -1e-12:
+                        break
+                    d_sel = float(d_vec[j_best])
+                    # Apply exact flip at (i, j_best)
+                    old_ic = ic[j_best]
+                    ic[j_best] = ia[j_best]
+                    ia[j_best] = old_ic
+                    v_cur[j_best], v_alt[j_best] = v_alt[j_best], v_cur[j_best]
+                    d_vec[j_best] = -d_sel
+                    d_frob[j_best] = -d_frob[j_best]
+                    base_quad[j_best] = d_frob[j_best] + (d_sel * d_sel) * quad_coeff[j_best]
+                    if use_prot:
+                        R_prot += np.outer(qp_row, d_sel * X_proj[j_best])
+                    if use_sig:
+                        R_sig += np.outer(us_row, d_sel * X_proj[j_best])
+                    sw_flips += 1
+                    total_flips += 1
+            if sw_flips == 0:
+                break
+
+    raw_codes = sorted_codes[idx_cur]
+    W_final = sorted_vals[idx_cur] * sc_exp - off_exp
+    fin_act_prot_err = float(np.linalg.norm(R_prot))
+    fin_act_sig_err = float(np.linalg.norm(R_sig))
+    fin_quant_frob = float(np.linalg.norm(W_final - Wi))
+    flipped_cnt = int((idx_cur != idx_near).sum())
+
+    metrics = {
+        "format": fmt_label,
+        "shape": [rows, cols],
+        "act_rank": int(X_proj.shape[1]),
+        "lam_prot": float(lam_prot),
+        "lam_sig": float(lam_sig),
+        "shrunk_scale_blocks": shrunk,
+        "near_act_prot_err": round(near_act_prot_err, 6),
+        "final_act_prot_err": round(fin_act_prot_err, 6),
+        "act_prot_err_drop_x": round(near_act_prot_err / max(fin_act_prot_err, 1e-12), 2) if kp > 0 else 1.0,
+        "near_act_sig_err": round(near_act_sig_err, 6),
+        "final_act_sig_err": round(fin_act_sig_err, 6),
+        "act_sig_err_drop_x": round(near_act_sig_err / max(fin_act_sig_err, 1e-12), 2) if ks > 0 else 1.0,
+        "quant_frob_overhead_pct": round(100.0 * (fin_quant_frob - near_quant_frob) / max(near_quant_frob, 1e-12), 3),
+        "flipped_codes_count": flipped_cnt,
+        "flipped_codes_pct": round(100.0 * flipped_cnt / max(rows * cols, 1), 3),
+        "elapsed_sec": round(time.perf_counter() - t0, 3),
+    }
+
+    if fmt in ("mxfp4", "q4k"):
+        return pack_mxfp4_nibbles(raw_codes), scales_obj, metrics
+    return raw_codes, scales_obj, metrics
