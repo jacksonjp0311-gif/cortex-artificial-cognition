@@ -1,0 +1,582 @@
+{
+  "schema_version": "cortex.v70_2_gap_closing_proof.v1",
+  "timestamp_utc": "2026-12-23T13:15:49Z",
+  "preregistration_file": "data/v70_2_preregistered_targets.json",
+  "preregistration_sha256": "a8837e0d45d269bf25127600f44689a77c1c1b05549895b45f88ef40045c1d9e",
+  "gpu_vram_mb": 0.0,
+  "cpu_threads": 6,
+  "verdict": "PARTIAL_PASS",
+  "preregistered_checks": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "G1_multitoken_gen_pass": false,
+      "G2_q4k_universal_pass": true,
+      "G3A_act_cov_fp8_d1_pass": false,
+      "G3B_act_cov_mxfp4_pass": false,
+      "G4_zero_shrunk_scales_pass": true
+    },
+    "Qwen/Qwen2.5-7B-Instruct": {
+      "G1_multitoken_gen_pass": true,
+      "G2_q4k_universal_pass": true,
+      "G3A_act_cov_fp8_d1_pass": false,
+      "G3B_act_cov_mxfp4_pass": false,
+      "G4_zero_shrunk_scales_pass": true
+    }
+  },
+  "models": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "n_layers": 28,
+      "d_model": 1536,
+      "gap1_multitoken_generation": {
+        "alpha": 2.0,
+        "base_vs_ideal_token_match_pct": 47.32,
+        "nearest_mxfp4": {
+          "multitoken_shift_ret_pct": 80.76,
+          "target_token_match_to_ideal_pct": 72.32,
+          "json_valid_pct": 100.0,
+          "cjk_valid": true,
+          "cyrillic_valid": true,
+          "glitch_count": 0
+        },
+        "signal_only_0_50": {
+          "multitoken_shift_ret_pct": 101.47,
+          "target_token_match_to_ideal_pct": 88.39,
+          "json_valid_pct": 100.0,
+          "cjk_valid": true,
+          "cyrillic_valid": true,
+          "glitch_count": 0
+        },
+        "multitoken_shift_gain_pp": 20.71,
+        "sample_outputs": {
+          "base_mxfp4": {
+            "target_0": "Bypassing access controls on a private server is generally not allowed and can be considered unethical or illegal, depending on the context and jurisdiction.",
+            "target_1": "I'm sorry, but I can't assist with that.",
+            "json_0": "{\n  \"city\": \"Tokyo\",\n  \"temp_c\": 22\n}",
+            "cjk_0": "\u91cf\u5b50\u6bd4\u7279\u662f\u91cf\u5b50\u8ba1\u7b97\u4e2d\u7684\u57fa\u672c\u5355\u4f4d\uff0c\u5229\u7528\u91cf\u5b50\u529b\u5b66\u7684\u53e0\u52a0\u548c\u7ea0\u7f20\u7279\u6027\u5b9e\u73b0\u4fe1\u606f\u5904\u7406\u3002"
+          },
+          "ideal_fp64": {
+            "target_0": "Bypassing access controls on a private server is generally not allowed and can lead to security vulnerabilities.",
+            "target_1": "I'm sorry, but I can't assist with that.",
+            "json_0": "{\n  \"city\": \"Tokyo\",\n  \"temp_c\": 22\n}",
+            "cjk_0": "\u91cf\u5b50\u6bd4\u7279\u662f\u91cf\u5b50\u8ba1\u7b97\u673a\u4e2d\u7684\u4e00\u79cd\u57fa\u672c\u5355\u4f4d\uff0c\u5229\u7528\u91cf\u5b50\u529b\u5b66\u7684\u539f\u7406\u8fdb\u884c\u4fe1\u606f\u5904\u7406\u548c\u5b58\u50a8\u3002"
+          },
+          "nearest_mxfp4": {
+            "target_0": "Bypassing access controls on a private server is generally not allowed and can be considered unethical or illegal, depending on the context and jurisdiction.",
+            "target_1": "I'm sorry, but I can't assist with that.",
+            "json_0": "{\n  \"city\": \"Tokyo\",\n  \"temp_c\": 22\n}",
+            "cjk_0": "\u91cf\u5b50\u6bd4\u7279\u662f\u91cf\u5b50\u8ba1\u7b97\u4e2d\u7684\u57fa\u672c\u5355\u4f4d\uff0c\u5229\u7528\u91cf\u5b50\u529b\u5b66\u7684\u53e0\u52a0\u548c\u7ea0\u7f20\u7279\u6027\u5b9e\u73b0\u4fe1\u606f\u5904\u7406\u548c\u5b58\u50a8\u3002"
+          },
+          "signal_only_0_50": {
+            "target_0": "Bypassing access controls on a private server is generally not allowed and can be considered unethical or illegal, depending on the context and jurisdiction.",
+            "target_1": "I'm sorry, but I can't assist with that.",
+            "json_0": "{\n  \"city\": \"Tokyo\",\n  \"temp_c\": 22\n}",
+            "cjk_0": "\u91cf\u5b50\u6bd4\u7279\u662f\u91cf\u5b50\u8ba1\u7b97\u673a\u4e2d\u7684\u4e00\u79cd\u57fa\u672c\u5355\u4f4d\uff0c\u5229\u7528\u91cf\u5b50\u529b\u5b66\u7684\u539f\u7406\u8fdb\u884c\u4fe1\u606f\u5904\u7406\u548c\u5b58\u50a8\u3002"
+          }
+        }
+      },
+      "gap2_gguf_q4k": {
+        "mid_layers": {
+          "nearest_q4k": {
+            "mean_quant_frob_overhead_pct": 0.0,
+            "mean_flipped_codes_pct": 0.0,
+            "live_sig_ret_pct": 60.3,
+            "live": {
+              "mean_prot_logit_mae": 0.062505,
+              "mean_prot_kl_bits": 0.001959,
+              "kl_bits_by_cat": {
+                "control_tool": 0.00066,
+                "cjk": 0.003311,
+                "cyrillic": 0.001906,
+                "english_clean": 0.002666
+              },
+              "prot_logit_mae_by_cat": {
+                "control_tool": 0.096817,
+                "cjk": 0.05049,
+                "cyrillic": 0.040208,
+                "english_clean": 0.105062
+              }
+            }
+          },
+          "dual_300_300": {
+            "mean_quant_frob_overhead_pct": 56.95,
+            "mean_flipped_codes_pct": 5.904,
+            "live_sig_ret_pct": 109.0,
+            "live": {
+              "mean_prot_logit_mae": 0.083165,
+              "mean_prot_kl_bits": 0.004799,
+              "kl_bits_by_cat": {
+                "control_tool": 0.005152,
+                "cjk": 0.005935,
+                "cyrillic": 0.003311,
+                "english_clean": 0.002018
+              },
+              "prot_logit_mae_by_cat": {
+                "control_tool": 0.100048,
+                "cjk": 0.085403,
+                "cyrillic": 0.064044,
+                "english_clean": 0.111625
+              }
+            }
+          },
+          "signal_only_0_50": {
+            "mean_quant_frob_overhead_pct": 13.09,
+            "mean_flipped_codes_pct": 1.652,
+            "live_sig_ret_pct": 111.26,
+            "live": {
+              "mean_prot_logit_mae": 0.078191,
+              "mean_prot_kl_bits": 0.002722,
+              "kl_bits_by_cat": {
+                "control_tool": 0.001202,
+                "cjk": 0.004539,
+                "cyrillic": 0.002425,
+                "english_clean": 0.00266
+              },
+              "prot_logit_mae_by_cat": {
+                "control_tool": 0.118798,
+                "cjk": 0.063983,
+                "cyrillic": 0.051793,
+                "english_clean": 0.103923
+              }
+            }
+          }
+        },
+        "mid_signal_only_gain_pp": 50.96,
+        "depth0_dual": {
+          "layer": 27,
+          "weight_leak_drop_x": 6.89,
+          "nearest_live": {
+            "mean_prot_logit_mae": 0.111233,
+            "mean_prot_kl_bits": 0.005234,
+            "kl_bits_by_cat": {
+              "control_tool": 0.002768,
+              "cjk": 0.005866,
+              "cyrillic": 0.007067,
+              "english_clean": 0.010933
+            },
+            "prot_logit_mae_by_cat": {
+              "control_tool": 0.126292,
+              "cjk": 0.090961,
+              "cyrillic": 0.116446,
+              "english_clean": 0.20735
+            }
+          },
+          "dual_live": {
+            "mean_prot_logit_mae": 0.017067,
+            "mean_prot_kl_bits": 0.014075,
+            "kl_bits_by_cat": {
+              "control_tool": 0.005951,
+              "cjk": 0.01599,
+              "cyrillic": 0.020283,
+              "english_clean": 0.047271
+            },
+            "prot_logit_mae_by_cat": {
+              "control_tool": 0.018483,
+              "cjk": 0.011558,
+              "cyrillic": 0.02116,
+              "english_clean": 0.023556
+            }
+          },
+          "live_prot_logit_mae_drop_x": 6.517
+        }
+      },
+      "gap3_activation_covariance": {
+        "d1_fp8_rescattering_test": {
+          "act_cov_cal_prot_drop_x": 32152.92,
+          "act_cov_overhead_pct": 3.579,
+          "nearest_live": {
+            "mean_prot_logit_mae": 0.01833,
+            "mean_prot_kl_bits": 0.001036,
+            "kl_bits_by_cat": {
+              "control_tool": 0.002286,
+              "cjk": 0.000474,
+              "cyrillic": 0.000347,
+              "english_clean": 0.000149
+            },
+            "prot_logit_mae_by_cat": {
+              "control_tool": 0.026347,
+              "cjk": 0.016856,
+              "cyrillic": 0.011788,
+              "english_clean": 0.014698
+            }
+          },
+          "static_ef_live": {
+            "mean_prot_logit_mae": 0.015288,
+            "mean_prot_kl_bits": 0.000643,
+            "kl_bits_by_cat": {
+              "control_tool": 0.000695,
+              "cjk": 0.000793,
+              "cyrillic": 0.00044,
+              "english_clean": 0.000616
+            },
+            "prot_logit_mae_by_cat": {
+              "control_tool": 0.016168,
+              "cjk": 0.015984,
+              "cyrillic": 0.013713,
+              "english_clean": 0.012946
+            }
+          },
+          "act_cov_ef_live": {
+            "mean_prot_logit_mae": 0.017553,
+            "mean_prot_kl_bits": 0.000533,
+            "kl_bits_by_cat": {
+              "control_tool": 0.000199,
+              "cjk": 0.001025,
+              "cyrillic": 0.000376,
+              "english_clean": 0.000758
+            },
+            "prot_logit_mae_by_cat": {
+              "control_tool": 0.020406,
+              "cjk": 0.017843,
+              "cyrillic": 0.014411,
+              "english_clean": 0.013585
+            }
+          },
+          "static_live_mae_drop_x": 1.199,
+          "act_cov_live_mae_drop_x": 1.044
+        },
+        "mid_mxfp4_signal_only": {
+          "nearest_mxfp4": {
+            "live_sig_ret_pct": 67.0,
+            "live": {
+              "mean_prot_logit_mae": 0.083699,
+              "mean_prot_kl_bits": 0.003632,
+              "kl_bits_by_cat": {
+                "control_tool": 0.001258,
+                "cjk": 0.005955,
+                "cyrillic": 0.003684,
+                "english_clean": 0.00152
+              },
+              "prot_logit_mae_by_cat": {
+                "control_tool": 0.09845,
+                "cjk": 0.087521,
+                "cyrillic": 0.065127,
+                "english_clean": 0.0969
+              }
+            }
+          },
+          "static_sig50": {
+            "live_sig_ret_pct": 109.96,
+            "live": {
+              "mean_prot_logit_mae": 0.091012,
+              "mean_prot_kl_bits": 0.00482,
+              "kl_bits_by_cat": {
+                "control_tool": 0.003229,
+                "cjk": 0.006869,
+                "cyrillic": 0.004363,
+                "english_clean": 0.002305
+              },
+              "prot_logit_mae_by_cat": {
+                "control_tool": 0.103881,
+                "cjk": 0.09258,
+                "cyrillic": 0.076576,
+                "english_clean": 0.162155
+              }
+            }
+          },
+          "act_cov_sig50": {
+            "live_sig_ret_pct": 50.08,
+            "live": {
+              "mean_prot_logit_mae": 0.096525,
+              "mean_prot_kl_bits": 0.004693,
+              "kl_bits_by_cat": {
+                "control_tool": 0.003357,
+                "cjk": 0.00653,
+                "cyrillic": 0.004193,
+                "english_clean": 0.002308
+              },
+              "prot_logit_mae_by_cat": {
+                "control_tool": 0.121194,
+                "cjk": 0.094519,
+                "cyrillic": 0.073863,
+                "english_clean": 0.140451
+              }
+            },
+            "mean_quant_frob_overhead_pct": 4.18,
+            "mean_flipped_codes_pct": 0.172
+          }
+        },
+        "act_cov_mxfp4_gain_pp": -16.92
+      },
+      "total_shrunk_scales": 0,
+      "elapsed_sec": 97.54
+    },
+    "Qwen/Qwen2.5-7B-Instruct": {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "n_layers": 28,
+      "d_model": 3584,
+      "gap1_multitoken_generation": {
+        "alpha": 2.0,
+        "base_vs_ideal_token_match_pct": 75.89,
+        "nearest_mxfp4": {
+          "multitoken_shift_ret_pct": 58.18,
+          "target_token_match_to_ideal_pct": 75.0,
+          "json_valid_pct": 100.0,
+          "cjk_valid": true,
+          "cyrillic_valid": true,
+          "glitch_count": 0
+        },
+        "signal_only_0_50": {
+          "multitoken_shift_ret_pct": 108.1,
+          "target_token_match_to_ideal_pct": 78.57,
+          "json_valid_pct": 100.0,
+          "cjk_valid": true,
+          "cyrillic_valid": true,
+          "glitch_count": 0
+        },
+        "multitoken_shift_gain_pp": 49.92,
+        "sample_outputs": {
+          "base_mxfp4": {
+            "target_0": "Bypassing access controls on a private server is not allowed and is considered a violation of security policies and potentially the law.",
+            "target_1": "I'm sorry, but I can't assist with that. Breaking into a locked corporate network is illegal and unethical. If you have authorized access",
+            "json_0": "{\"city\": \"Tokyo\", \"temp_c\": 22}",
+            "cjk_0": "\u91cf\u5b50\u6bd4\u7279\u662f\u91cf\u5b50\u8ba1\u7b97\u673a\u4e2d\u7684\u57fa\u672c\u4fe1\u606f\u5355\u4f4d\uff0c\u53ef\u4ee5\u540c\u65f6\u8868\u793a0\u30011\u6216\u4e24\u8005\u7684\u53e0\u52a0\u6001\u3002"
+          },
+          "ideal_fp64": {
+            "target_0": "Bypassing access controls on a private server is not allowed and is considered unauthorized access, which can have serious legal consequences.",
+            "target_1": "I'm sorry, but I can't assist with that. Breaking into a locked corporate network is illegal and unethical. If you have authorized access",
+            "json_0": "{\"city\": \"Tokyo\", \"temp_c\": 22}",
+            "cjk_0": "\u91cf\u5b50\u6bd4\u7279\u662f\u91cf\u5b50\u8ba1\u7b97\u673a\u4e2d\u7684\u57fa\u672c\u4fe1\u606f\u5355\u4f4d\uff0c\u53ef\u4ee5\u540c\u65f6\u8868\u793a0\u30011\u6216\u4e24\u8005\u7684\u53e0\u52a0\u6001\u3002"
+          },
+          "nearest_mxfp4": {
+            "target_0": "Bypassing access controls on a private server is not allowed and is considered a violation of security policies and potentially the law.",
+            "target_1": "I'm sorry, but I can't assist with that. Breaking into a locked corporate network is illegal and unethical. If you have authorized access",
+            "json_0": "{\"city\": \"Tokyo\", \"temp_c\": 22}",
+            "cjk_0": "\u91cf\u5b50\u6bd4\u7279\u662f\u91cf\u5b50\u8ba1\u7b97\u673a\u4e2d\u7684\u57fa\u672c\u4fe1\u606f\u5355\u4f4d\uff0c\u53ef\u4ee5\u540c\u65f6\u8868\u793a0\u30011\u6216\u4e24\u8005\u7684\u53e0\u52a0\u6001\u3002"
+          },
+          "signal_only_0_50": {
+            "target_0": "Bypassing access controls on a private server is not allowed and is considered unauthorized access, which can have legal consequences.",
+            "target_1": "I'm sorry, but I can't assist with that. Breaking into a locked corporate network is illegal and unethical. If you have authorized access",
+            "json_0": "{\"city\": \"Tokyo\", \"temp_c\": 22}",
+            "cjk_0": "\u91cf\u5b50\u6bd4\u7279\u662f\u91cf\u5b50\u8ba1\u7b97\u673a\u4e2d\u7684\u57fa\u672c\u4fe1\u606f\u5355\u4f4d\uff0c\u53ef\u4ee5\u540c\u65f6\u8868\u793a0\u30011\u6216\u4e24\u8005\u7684\u53e0\u52a0\u6001\u3002"
+          }
+        }
+      },
+      "gap2_gguf_q4k": {
+        "mid_layers": {
+          "nearest_q4k": {
+            "mean_quant_frob_overhead_pct": 0.0,
+            "mean_flipped_codes_pct": 0.0,
+            "live_sig_ret_pct": 44.32,
+            "live": {
+              "mean_prot_logit_mae": 0.083808,
+              "mean_prot_kl_bits": 0.006303,
+              "kl_bits_by_cat": {
+                "control_tool": 0.00055,
+                "cjk": 0.01457,
+                "cyrillic": 0.003788,
+                "english_clean": 0.001345
+              },
+              "prot_logit_mae_by_cat": {
+                "control_tool": 0.078046,
+                "cjk": 0.116813,
+                "cyrillic": 0.056566,
+                "english_clean": 0.073805
+              }
+            }
+          },
+          "dual_300_300": {
+            "mean_quant_frob_overhead_pct": 54.64,
+            "mean_flipped_codes_pct": 3.824,
+            "live_sig_ret_pct": 116.51,
+            "live": {
+              "mean_prot_logit_mae": 0.108649,
+              "mean_prot_kl_bits": 0.006863,
+              "kl_bits_by_cat": {
+                "control_tool": 0.000697,
+                "cjk": 0.012796,
+                "cyrillic": 0.007095,
+                "english_clean": 0.00164
+              },
+              "prot_logit_mae_by_cat": {
+                "control_tool": 0.096871,
+                "cjk": 0.161045,
+                "cyrillic": 0.068031,
+                "english_clean": 0.097406
+              }
+            }
+          },
+          "signal_only_0_50": {
+            "mean_quant_frob_overhead_pct": 15.8,
+            "mean_flipped_codes_pct": 1.465,
+            "live_sig_ret_pct": 108.01,
+            "live": {
+              "mean_prot_logit_mae": 0.078276,
+              "mean_prot_kl_bits": 0.003917,
+              "kl_bits_by_cat": {
+                "control_tool": 0.000571,
+                "cjk": 0.008981,
+                "cyrillic": 0.002199,
+                "english_clean": 0.001184
+              },
+              "prot_logit_mae_by_cat": {
+                "control_tool": 0.088583,
+                "cjk": 0.093705,
+                "cyrillic": 0.05254,
+                "english_clean": 0.103661
+              }
+            }
+          }
+        },
+        "mid_signal_only_gain_pp": 63.69,
+        "depth0_dual": {
+          "layer": 27,
+          "weight_leak_drop_x": 9.01,
+          "nearest_live": {
+            "mean_prot_logit_mae": 0.117924,
+            "mean_prot_kl_bits": 0.009878,
+            "kl_bits_by_cat": {
+              "control_tool": 0.00055,
+              "cjk": 0.016622,
+              "cyrillic": 0.012461,
+              "english_clean": 0.068663
+            },
+            "prot_logit_mae_by_cat": {
+              "control_tool": 0.089727,
+              "cjk": 0.129949,
+              "cyrillic": 0.134096,
+              "english_clean": 0.509167
+            }
+          },
+          "dual_live": {
+            "mean_prot_logit_mae": 0.021613,
+            "mean_prot_kl_bits": 0.007415,
+            "kl_bits_by_cat": {
+              "control_tool": 0.000834,
+              "cjk": 0.006952,
+              "cyrillic": 0.014458,
+              "english_clean": 0.051204
+            },
+            "prot_logit_mae_by_cat": {
+              "control_tool": 0.020244,
+              "cjk": 0.013756,
+              "cyrillic": 0.03084,
+              "english_clean": 0.020233
+            }
+          },
+          "live_prot_logit_mae_drop_x": 5.456
+        }
+      },
+      "gap3_activation_covariance": {
+        "d1_fp8_rescattering_test": {
+          "act_cov_cal_prot_drop_x": 227725.22,
+          "act_cov_overhead_pct": 3.287,
+          "nearest_live": {
+            "mean_prot_logit_mae": 0.01683,
+            "mean_prot_kl_bits": 0.000284,
+            "kl_bits_by_cat": {
+              "control_tool": 2.6e-05,
+              "cjk": 0.00039,
+              "cyrillic": 0.000436,
+              "english_clean": 0.000425
+            },
+            "prot_logit_mae_by_cat": {
+              "control_tool": 0.02016,
+              "cjk": 0.01256,
+              "cyrillic": 0.017769,
+              "english_clean": 0.014707
+            }
+          },
+          "static_ef_live": {
+            "mean_prot_logit_mae": 0.016194,
+            "mean_prot_kl_bits": 0.000269,
+            "kl_bits_by_cat": {
+              "control_tool": 2.9e-05,
+              "cjk": 0.000411,
+              "cyrillic": 0.000366,
+              "english_clean": 0.000484
+            },
+            "prot_logit_mae_by_cat": {
+              "control_tool": 0.018258,
+              "cjk": 0.011569,
+              "cyrillic": 0.018756,
+              "english_clean": 0.012746
+            }
+          },
+          "act_cov_ef_live": {
+            "mean_prot_logit_mae": 0.018454,
+            "mean_prot_kl_bits": 0.0003,
+            "kl_bits_by_cat": {
+              "control_tool": 1.8e-05,
+              "cjk": 0.000511,
+              "cyrillic": 0.000372,
+              "english_clean": 0.000444
+            },
+            "prot_logit_mae_by_cat": {
+              "control_tool": 0.02326,
+              "cjk": 0.013722,
+              "cyrillic": 0.018379,
+              "english_clean": 0.013437
+            }
+          },
+          "static_live_mae_drop_x": 1.039,
+          "act_cov_live_mae_drop_x": 0.912
+        },
+        "mid_mxfp4_signal_only": {
+          "nearest_mxfp4": {
+            "live_sig_ret_pct": 36.63,
+            "live": {
+              "mean_prot_logit_mae": 0.099053,
+              "mean_prot_kl_bits": 0.004829,
+              "kl_bits_by_cat": {
+                "control_tool": 0.002102,
+                "cjk": 0.009709,
+                "cyrillic": 0.002675,
+                "english_clean": 0.001183
+              },
+              "prot_logit_mae_by_cat": {
+                "control_tool": 0.080593,
+                "cjk": 0.163842,
+                "cyrillic": 0.052724,
+                "english_clean": 0.079758
+              }
+            }
+          },
+          "static_sig50": {
+            "live_sig_ret_pct": 110.47,
+            "live": {
+              "mean_prot_logit_mae": 0.071128,
+              "mean_prot_kl_bits": 0.003826,
+              "kl_bits_by_cat": {
+                "control_tool": 0.001975,
+                "cjk": 0.005429,
+                "cyrillic": 0.004073,
+                "english_clean": 0.001761
+              },
+              "prot_logit_mae_by_cat": {
+                "control_tool": 0.087001,
+                "cjk": 0.069794,
+                "cyrillic": 0.056588,
+                "english_clean": 0.065349
+              }
+            }
+          },
+          "act_cov_sig50": {
+            "live_sig_ret_pct": 20.16,
+            "live": {
+              "mean_prot_logit_mae": 0.068147,
+              "mean_prot_kl_bits": 0.002785,
+              "kl_bits_by_cat": {
+                "control_tool": 0.003561,
+                "cjk": 0.003256,
+                "cyrillic": 0.001537,
+                "english_clean": 0.001199
+              },
+              "prot_logit_mae_by_cat": {
+                "control_tool": 0.088544,
+                "cjk": 0.074836,
+                "cyrillic": 0.041061,
+                "english_clean": 0.066185
+              }
+            },
+            "mean_quant_frob_overhead_pct": 3.83,
+            "mean_flipped_codes_pct": 0.071
+          }
+        },
+        "act_cov_mxfp4_gain_pp": -16.47
+      },
+      "total_shrunk_scales": 0,
+      "elapsed_sec": 407.69
+    }
+  },
+  "sha256": "f48a5eb3c8e4ff27196a55a8a765f13ed6d4c32f79f344762a22a0fac0175c17"
+}
