@@ -1,0 +1,33 @@
+{
+  "schema_version": "cortex.v70_1_preregistration.v1",
+  "created_utc": "2026-12-23T12:02:00Z",
+  "methodology_charter": "CLAIMS_AUDIT.md v69.0.1 compliant: committed in its own standalone commit prior to running scripts/run_v70_1_causal_proof.py; public HF checkpoints only; exact 36-token full-rank Jacobian span (zero truncation confound); real forward-pass logits & KL in bits; failed checks reported honestly as failures.",
+  "models": [
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "Qwen/Qwen2.5-7B-Instruct (auto-gated on >= 20 GB free OS RAM)"
+  ],
+  "deconfliction_contract": {
+    "gpu_vram_mb": 0.0,
+    "cpu_threads": 6,
+    "windows_priority": "BELOW_NORMAL_PRIORITY_CLASS",
+    "ram_guard_7b_min_free_gb": 20.0
+  },
+  "exact_protected_subspace": {
+    "ctrl_tokens": 12,
+    "cjk_tokens": 12,
+    "cyr_tokens": 12,
+    "total_tokens": 36,
+    "full_rank_jacobian_span": true
+  },
+  "preregistered_thresholds": {
+    "C1_depth0_fp8_live_prot_mae_drop_x": 5.0,
+    "C2_rescattering_depth0_vs_depth1_ratio_x": 3.0,
+    "C2_rescattering_depth0_vs_depth4_ratio_x": 4.0,
+    "C3_mxfp4_mid_signal_only_gain_pp": 25.0,
+    "C3_mxfp4_mid_signal_only_beats_dual_mae_and_kl": true,
+    "C4_depth0_mxfp4_dual_gain_pp": 25.0,
+    "C4_depth0_mxfp4_dual_live_prot_mae_drop_x": 3.0,
+    "C5_zero_shrunk_scales": 0
+  }
+}
