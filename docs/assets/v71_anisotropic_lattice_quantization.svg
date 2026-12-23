@@ -30,95 +30,109 @@
   <rect x="14" y="14" width="1172" height="732" rx="10" fill="none" stroke="#1e293b" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="36" y="48" fill="#34d399" font-size="12.5" font-weight="700" letter-spacing="1.6">CORTEX PAPER XIV (v71.0 - v71.2)  |  POST-AUDIT PREREGISTERED SCIENCE  |  0.0 MB GPU VRAM</text>
-  <text x="36" y="76" fill="#f8fafc" font-size="21.5" font-weight="700">Anisotropic Lattice Quantization: Zero-Snap-Back 4-Bit LoRA Absorption &amp; Master-Weight-Free Updates</text>
-  <text x="36" y="98" fill="#94a3b8" font-size="12">Real Public HF r=16 PEFT LoRA (9mark9/fin-lora-news) + Qwen2.5-1.5B, SmolLM2-1.7B, Qwen2.5-7B  |  Receipts 757a8236, 939792a6, c551a701</text>
+  <text x="36" y="48" fill="#34d399" font-size="12.5" font-weight="700" letter-spacing="1.6">CORTEX PAPER XIV (v71.0 - v71.3)  |  POST-AUDIT PREREGISTERED SCIENCE  |  0.0 MB GPU VRAM</text>
+  <text x="36" y="76" fill="#f8fafc" font-size="21.5" font-weight="700">Anisotropic Lattice Quantization: Frozen-Scale SR + 1-ULP Polish &amp; Master-Weight-Free 4-Bit Learning</text>
+  <text x="36" y="98" fill="#94a3b8" font-size="11.8">Real Public HF r=16 PEFT LoRA + Qwen2.5-1.5B/7B + SmolLM2-1.7B + 70B Cost Model  |  Receipts 757a8236, 939792a6, c551a701, d2fd7340</text>
 
-  <!-- PANEL A (Top Left): Real Public HF r=16 LoRA Absorption (Exp 2A, Zero-Drift Frozen Scales) -->
+  <!-- PANEL A (Top Left): Complete 6-Method Real HF LoRA Hierarchy (v71.3 Exp 3A) -->
   <rect x="32" y="118" width="560" height="292" rx="10" fill="#0b1325" stroke="#1e293b" stroke-width="1.2"/>
-  <text x="50" y="144" fill="#e2e8f0" font-size="14" font-weight="700">A. In-Place 4-Bit-Only Merge of Real HF r=16 LoRA (98 Matrices)</text>
-  <text x="50" y="162" fill="#94a3b8" font-size="11.0">Workflow B (NO BF16 base on disk; Workflow A BF16+LoRA-&gt;Q ref keeps 100.4-100.9%)</text>
+  <text x="50" y="143" fill="#e2e8f0" font-size="13.8" font-weight="700">A. Real HF r=16 LoRA In-Place 4-Bit Hierarchy (98 Matrices, 0 BF16)</text>
+  <text x="50" y="160" fill="#94a3b8" font-size="10.8">Financial KL to Ideal (bits, lower is better) across 3 seeds vs. Workflow A BF16+LoRA ref</text>
 
   <!-- GGUF Q4_K Box -->
-  <rect x="48" y="175" width="528" height="107" rx="8" fill="#131c31" stroke="#f59e0b" stroke-width="1"/>
-  <text x="62" y="196" fill="#fbbf24" font-size="11.8" font-weight="700">GGUF Q4_K (llama.cpp INT4): In-Place Nearest Wiped Out 99.4% of Real LoRA!</text>
-  <text x="62" y="216" fill="#cbd5e1" font-size="11">LoRA Weight Retention:</text>
-  <rect x="206" y="205" width="4" height="11" rx="2" fill="url(#roseBar)"/>
-  <text x="216" y="214" fill="#fb7185" font-size="10.5" font-weight="700">0.56% (In-Place Nearest)</text>
-  <rect x="206" y="219" width="262" height="11" rx="2" fill="url(#amberBar)"/>
-  <text x="474" y="228" fill="#fbbf24" font-size="10.5" font-weight="700">90.5% (+89.9pp)</text>
-  <text x="62" y="248" fill="#cbd5e1" font-size="11">Live Financial Shift:</text>
-  <text x="206" y="248" fill="#fb7185" font-size="11" font-weight="700">9.4% -&gt; 76.2% (+66.8pp)</text>
-  <text x="366" y="248" fill="#34d399" font-size="11" font-weight="700">Fin KL: 0.310 -&gt; 0.102b (3.0x)</text>
-  <text x="62" y="269" fill="#94a3b8" font-size="10.5">General KL: 0.0580b -&gt; 0.0115b (5.0x cut; cleaner than BF16-&gt;Q4_K ref 0.0262b!) | 2.18% flips</text>
+  <rect x="48" y="172" width="528" height="110" rx="8" fill="#131c31" stroke="#f59e0b" stroke-width="1"/>
+  <text x="60" y="191" fill="#fbbf24" font-size="11.6" font-weight="700">GGUF Q4_K: SR+StayPolish (0.0064b) Beats BF16+LoRA-&gt;Q4_K (0.0072b) w/ 0 BF16!</text>
+  <text x="60" y="210" fill="#cbd5e1" font-size="10.3">In-Place Nearest (0.56% wt):</text>
+  <rect x="218" y="200" width="248" height="9" rx="2" fill="url(#roseBar)"/>
+  <text x="472" y="208" fill="#fb7185" font-size="10.2" font-weight="700">0.3102b (99.4% lost)</text>
+
+  <text x="60" y="226" fill="#cbd5e1" font-size="10.3">Det 1-ULP / 1D Sigma-Delta:</text>
+  <rect x="218" y="216" width="82" height="9" rx="2" fill="url(#amberBar)"/>
+  <text x="306" y="224" fill="#fbbf24" font-size="10.2" font-weight="700">0.093-0.102b (3.0x cut)</text>
+
+  <text x="60" y="242" fill="#cbd5e1" font-size="10.3">Frozen-Scale SR (3 seeds):</text>
+  <rect x="218" y="232" width="9" height="9" rx="2" fill="url(#cyanBar)"/>
+  <text x="233" y="240" fill="#38bdf8" font-size="10.2" font-weight="700">0.0109b mean (28.3x cut, max 0.0195b)</text>
+
+  <text x="60" y="258" fill="#e2e8f0" font-size="10.3" font-weight="700">SR + StayPolish (0 BF16!):</text>
+  <rect x="218" y="248" width="5" height="9" rx="2" fill="url(#emeraldBar)"/>
+  <text x="229" y="256" fill="#34d399" font-size="10.2" font-weight="700">0.0064b mean (48.8x cut! max 0.0076b, 100% agree)</text>
+  <text x="60" y="274" fill="#94a3b8" font-size="10.0">Ref BF16+LoRA-&gt;Q4_K: 0.0072b fin / 0.0262b gen  |  SR+Frob gen_KL: 0.0119b (2.2x cleaner!)</text>
 
   <!-- MXFP4 Box -->
-  <rect x="48" y="291" width="528" height="107" rx="8" fill="#08241f" stroke="#10b981" stroke-width="1"/>
-  <text x="62" y="312" fill="#34d399" font-size="11.8" font-weight="700">MXFP4 (Blackwell FP4): In-Place Nearest Wiped Out 99.6% of Real LoRA!</text>
-  <text x="62" y="332" fill="#cbd5e1" font-size="11">LoRA Weight Retention:</text>
-  <rect x="206" y="321" width="4" height="11" rx="2" fill="url(#roseBar)"/>
-  <text x="216" y="330" fill="#fb7185" font-size="10.5" font-weight="700">0.40% (In-Place Nearest)</text>
-  <rect x="206" y="335" width="261" height="11" rx="2" fill="url(#emeraldBar)"/>
-  <text x="473" y="344" fill="#34d399" font-size="10.5" font-weight="700">90.1% (+89.7pp)</text>
-  <text x="62" y="364" fill="#cbd5e1" font-size="11">Live Financial Shift:</text>
-  <text x="206" y="364" fill="#fb7185" font-size="11" font-weight="700">6.0% -&gt; 74.7% (+68.7pp)</text>
-  <text x="366" y="364" fill="#34d399" font-size="11" font-weight="700">Fin KL: 0.394 -&gt; 0.155b (2.5x)</text>
-  <text x="62" y="385" fill="#94a3b8" font-size="10.5">General KL: 0.0752b -&gt; 0.0127b (5.9x cut; cleaner than BF16-&gt;MXFP4 ref 0.0214b!) | 1 grown blk</text>
+  <rect x="48" y="290" width="528" height="110" rx="8" fill="#08241f" stroke="#10b981" stroke-width="1"/>
+  <text x="60" y="309" fill="#34d399" font-size="11.6" font-weight="700">MXFP4: SR+StayPolish (0.0097b) Beats BF16+LoRA-&gt;MXFP4 (0.0259b) by 2.67x!</text>
+  <text x="60" y="328" fill="#cbd5e1" font-size="10.3">In-Place Nearest (0.40% wt):</text>
+  <rect x="218" y="318" width="250" height="9" rx="2" fill="url(#roseBar)"/>
+  <text x="474" y="326" fill="#fb7185" font-size="10.2" font-weight="700">0.3941b (99.6% lost)</text>
 
-  <!-- PANEL B (Top Right): 7B Scaling & Master-Weight-Free 3-Step Sequential Q4_K (Exp 2B + 2C) -->
+  <text x="60" y="344" fill="#cbd5e1" font-size="10.3">Det 1-ULP / 1D Sigma-Delta:</text>
+  <rect x="218" y="334" width="108" height="9" rx="2" fill="url(#amberBar)"/>
+  <text x="332" y="342" fill="#fbbf24" font-size="10.2" font-weight="700">0.155-0.202b (2.5x cut)</text>
+
+  <text x="60" y="360" fill="#cbd5e1" font-size="10.3">Frozen-Scale SR (3 seeds):</text>
+  <rect x="218" y="350" width="7" height="9" rx="2" fill="url(#cyanBar)"/>
+  <text x="231" y="358" fill="#38bdf8" font-size="10.2" font-weight="700">0.0106b mean (37.4x cut, 99.4% wt, max 0.0168b)</text>
+
+  <text x="60" y="376" fill="#e2e8f0" font-size="10.3" font-weight="700">SR + StayPolish (0 BF16!):</text>
+  <rect x="218" y="366" width="6" height="9" rx="2" fill="url(#emeraldBar)"/>
+  <text x="230" y="374" fill="#34d399" font-size="10.2" font-weight="700">0.0097b mean (40.6x cut! max 0.0129b, 100% agree)</text>
+  <text x="60" y="392" fill="#94a3b8" font-size="10.0">Ref BF16+LoRA-&gt;MXFP4: 0.0259b fin / 0.0214b gen  |  SR+Frob gen_KL: 0.0111b (1.9x cleaner!)</text>
+
+  <!-- PANEL B (Top Right): Master-Weight-Free Sequential Q4_K (Ortho 7B + 45-deg Overlap + 70B Cost) -->
   <rect x="608" y="118" width="560" height="292" rx="10" fill="#0b1325" stroke="#1e293b" stroke-width="1.2"/>
-  <text x="626" y="144" fill="#e2e8f0" font-size="14" font-weight="700">B. Rank-8 Scaling (1.5B -&gt; 7B) &amp; 3-Step Master-Weight-Free Q4_K</text>
-  <text x="626" y="162" fill="#94a3b8" font-size="11.0">Zero FP32 master weights between 3 orthogonal rank-4 tasks on ONE persistent 4-bit Q4_K file</text>
+  <text x="626" y="143" fill="#e2e8f0" font-size="13.8" font-weight="700">B. Master-Weight-Free Sequential Q4_K (7B + 45-deg Overlap + 70B)</text>
+  <text x="626" y="160" fill="#94a3b8" font-size="10.8">3 sequential tasks on ONE persistent Q4_K checkpoint (0 FP32 master weights, 0 shrunk scales)</text>
 
-  <!-- 100% ref line -->
-  <line x1="1038" y1="180" x2="1038" y2="394" stroke="#475569" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="1026" y="177" fill="#94a3b8" font-size="9.5" font-weight="700">100%</text>
+  <rect x="624" y="172" width="528" height="22" rx="4" fill="#131f38"/>
+  <text x="634" y="187" fill="#94a3b8" font-size="10.0" font-weight="700">REGIME &amp; METHOD</text>
+  <text x="846" y="187" fill="#94a3b8" font-size="10.0" font-weight="700">TASKS [A, B, C]</text>
+  <text x="1000" y="187" fill="#94a3b8" font-size="10.0" font-weight="700">MEAN</text>
+  <text x="1074" y="187" fill="#94a3b8" font-size="10.0" font-weight="700">LIVE KL</text>
 
-  <!-- Rank-8 1.5B MXFP4 -->
-  <text x="626" y="199" fill="#cbd5e1" font-size="11" font-weight="700">1.5B Rank-8 MXFP4</text>
-  <rect x="788" y="187" width="124" height="10" rx="2" fill="url(#roseBar)"/>
-  <text x="918" y="196" fill="#fb7185" font-size="10" font-weight="700">49.5%</text>
-  <rect x="788" y="199" width="244" height="10" rx="2" fill="url(#emeraldBar)"/>
-  <text x="1038" y="208" fill="#34d399" font-size="10" font-weight="700">97.5% (+48.0pp)</text>
+  <!-- 7B Orthogonal -->
+  <text x="634" y="211" fill="#fb7185" font-size="10.3">7B Ortho-90 | Nearest</text>
+  <text x="846" y="211" fill="#fb7185" font-size="10.2">[38.1, 21.2, 24.1]%</text>
+  <text x="1000" y="211" fill="#fb7185" font-size="10.3" font-weight="700">27.8%</text>
+  <text x="1074" y="211" fill="#94a3b8" font-size="10.2">0.00831b</text>
 
-  <!-- Rank-8 7B MXFP4 -->
-  <text x="626" y="232" fill="#e2e8f0" font-size="11" font-weight="700">7B Rank-8 MXFP4</text>
-  <rect x="788" y="220" width="76" height="10" rx="2" fill="url(#roseBar)"/>
-  <text x="870" y="229" fill="#fb7185" font-size="10" font-weight="700">30.3%</text>
-  <rect x="788" y="232" width="256" height="10" rx="2" fill="url(#emeraldBar)"/>
-  <text x="1050" y="241" fill="#34d399" font-size="10" font-weight="700">102.5% (+72.2pp)</text>
+  <text x="634" y="230" fill="#fbbf24" font-size="10.3">7B Ortho-90 | Det 1-ULP</text>
+  <text x="846" y="230" fill="#cbd5e1" font-size="10.2">[105.2, 105.1, 102.5]%</text>
+  <text x="1000" y="230" fill="#fbbf24" font-size="10.3">104.3%</text>
+  <text x="1074" y="230" fill="#fbbf24" font-size="10.2">0.02051b</text>
 
-  <!-- Rank-8 7B Q4K -->
-  <text x="626" y="265" fill="#fbbf24" font-size="11" font-weight="700">7B Rank-8 GGUF Q4_K</text>
-  <rect x="788" y="253" width="103" height="10" rx="2" fill="url(#roseBar)"/>
-  <text x="897" y="262" fill="#fb7185" font-size="10" font-weight="700">41.2%</text>
-  <rect x="788" y="265" width="258" height="10" rx="2" fill="url(#amberBar)"/>
-  <text x="1052" y="274" fill="#fbbf24" font-size="10" font-weight="700">103.0% (+61.8pp)</text>
+  <text x="634" y="249" fill="#38bdf8" font-size="10.3" font-weight="700">7B Ortho-90 | Frozen-SR</text>
+  <text x="846" y="249" fill="#e2e8f0" font-size="10.2">[99.1, 97.4, 96.5]%</text>
+  <text x="1000" y="249" fill="#38bdf8" font-size="10.3" font-weight="700">97.7%</text>
+  <text x="1074" y="249" fill="#34d399" font-size="10.2" font-weight="700">0.00495b</text>
 
-  <!-- Divider for 3-Step Sequential -->
-  <line x1="626" y1="286" x2="1152" y2="286" stroke="#334155" stroke-width="1"/>
-  <text x="626" y="302" fill="#c4b5fd" font-size="11.2" font-weight="700">7B 3-Step Master-Weight-Free Sequential Continual Learning (1 Persistent Q4_K File!)</text>
+  <text x="634" y="268" fill="#34d399" font-size="10.3" font-weight="700">7B Ortho-90 | SR+StayPolish</text>
+  <text x="846" y="268" fill="#6ee7b7" font-size="10.2" font-weight="700">[100.6, 100.0, 100.8]%</text>
+  <text x="1000" y="268" fill="#34d399" font-size="10.3" font-weight="700">100.5%</text>
+  <text x="1074" y="268" fill="#34d399" font-size="10.2" font-weight="700">0.00519b</text>
 
-  <!-- Task A -->
-  <text x="626" y="324" fill="#cbd5e1" font-size="10.8">Step 1: Task A (Code)</text>
-  <rect x="788" y="313" width="95" height="9" rx="2" fill="url(#roseBar)"/>
-  <text x="889" y="321" fill="#fb7185" font-size="9.8" font-weight="700">38.1%</text>
-  <rect x="788" y="324" width="262" height="9" rx="2" fill="url(#violetBar)"/>
-  <text x="1056" y="332" fill="#c4b5fd" font-size="9.8" font-weight="700">104.9%</text>
+  <line x1="624" y1="278" x2="1152" y2="278" stroke="#334155" stroke-width="1"/>
 
-  <!-- Task B -->
-  <text x="626" y="352" fill="#cbd5e1" font-size="10.8">Step 2: Task B (Math)</text>
-  <rect x="788" y="341" width="53" height="9" rx="2" fill="url(#roseBar)"/>
-  <text x="847" y="349" fill="#fb7185" font-size="9.8" font-weight="700">21.2%</text>
-  <rect x="788" y="352" width="263" height="9" rx="2" fill="url(#violetBar)"/>
-  <text x="1057" y="360" fill="#c4b5fd" font-size="9.8" font-weight="700">105.2%</text>
+  <!-- 1.5B 45-deg Overlapping -->
+  <text x="634" y="296" fill="#fb7185" font-size="10.3">1.5B Overlap-45 | Nearest</text>
+  <text x="846" y="296" fill="#fb7185" font-size="10.2">[32.4, 29.7, 21.7]%</text>
+  <text x="1000" y="296" fill="#fb7185" font-size="10.3" font-weight="700">27.9%</text>
+  <text x="1074" y="296" fill="#94a3b8" font-size="10.2">0.01739b</text>
 
-  <!-- Task C -->
-  <text x="626" y="380" fill="#cbd5e1" font-size="10.8">Step 3: Task C (Multi)</text>
-  <rect x="788" y="369" width="60" height="9" rx="2" fill="url(#roseBar)"/>
-  <text x="854" y="377" fill="#fb7185" font-size="9.8" font-weight="700">24.1%</text>
-  <rect x="788" y="380" width="257" height="9" rx="2" fill="url(#violetBar)"/>
-  <text x="1051" y="388" fill="#c4b5fd" font-size="9.8" font-weight="700">102.6% (+76.5pp!)</text>
+  <text x="634" y="315" fill="#fbbf24" font-size="10.3">1.5B Overlap-45 | Det 1-ULP</text>
+  <text x="846" y="315" fill="#cbd5e1" font-size="10.2">[106.0, 105.3, 103.4]%</text>
+  <text x="1000" y="315" fill="#fbbf24" font-size="10.3">104.9%</text>
+  <text x="1074" y="315" fill="#fbbf24" font-size="10.2">0.03181b</text>
+
+  <text x="634" y="334" fill="#34d399" font-size="10.3" font-weight="700">1.5B Overlap-45 | SR+Stay</text>
+  <text x="846" y="334" fill="#6ee7b7" font-size="10.2" font-weight="700">[101.1, 100.0, 99.1]%</text>
+  <text x="1000" y="334" fill="#34d399" font-size="10.3" font-weight="700">100.1%</text>
+  <text x="1074" y="334" fill="#34d399" font-size="10.2" font-weight="700">0.00634b!</text>
+
+  <!-- 70B Cost Box -->
+  <rect x="624" y="348" width="528" height="50" rx="7" fill="#101a30" stroke="#7c3aed" stroke-width="1"/>
+  <text x="636" y="366" fill="#c4b5fd" font-size="11.0" font-weight="700">Real 70B-Scale Cost Model (8192 x 28672 down_proj, 235M params, 6 CPU threads)</text>
+  <text x="636" y="386" fill="#e2e8f0" font-size="10.3">Frozen-SR: 9.10s/tensor (44.5m full 70B CPU) | SR+Stay: 21.96s | Peak streaming RAM: 2.62 GB (vs 140 GB BF16!)</text>
 
   <!-- PANEL C (Bottom Left): The Coherent-Bias Boundary (v71.0 Honest Falsification) -->
   <rect x="32" y="426" width="560" height="298" rx="10" fill="#0b1325" stroke="#1e293b" stroke-width="1.2"/>
@@ -147,8 +161,8 @@
   <text x="60" y="633" fill="#cbd5e1" font-size="10.8">Continuous rounding is already zero-mean (BF16+LoRA-&gt;Q4_K keeps 100.4%). Static 1-ULP</text>
   <text x="60" y="648" fill="#cbd5e1" font-size="10.8">flips add +1-2% variance that SwiGLU re-scatters (flat on Qwen, harmful on SmolLM2 &amp; Q3).</text>
   <text x="60" y="672" fill="#34d399" font-size="11" font-weight="700">2. Workflow B: In-Place 4-Bit + Delta W -&gt; 4-Bit (99.5% Snap-Back Bias):</text>
-  <text x="60" y="689" fill="#e2e8f0" font-size="10.8">Weights start ON grid points, so small updates snap to 0. 1-ULP Absorption removes that bias:</text>
-  <text x="60" y="704" fill="#e2e8f0" font-size="10.8">+89.9pp (Q4_K) / +89.7pp (MXFP4) on real HF LoRA, +76.5pp on 7B master-free sequential!</text>
+  <text x="60" y="689" fill="#e2e8f0" font-size="10.8">Zero-Drift Frozen Scales + Unbiased SR + StayPolish eliminates snap-back across ALL m x n</text>
+  <text x="60" y="704" fill="#e2e8f0" font-size="10.8">directions: 41-49x lower task KL, beating even full BF16+LoRA-&gt;4-bit with 0 BF16 weights!</text>
 
   <!-- PANEL D (Bottom Right): Universal 98% Cross-Language SwiGLU Pullback Invariance (v71.2) -->
   <rect x="608" y="426" width="560" height="298" rx="10" fill="#0b1325" stroke="#1e293b" stroke-width="1.2"/>

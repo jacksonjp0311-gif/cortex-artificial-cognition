@@ -20,7 +20,7 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/symbiotic-artificial-cognition-v2.html"><strong>🔗 Paper XI: SymbioteAI v2.0 (v68.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/living-modular-intelligence-v3.html"><strong>🌱 Paper XII: SymbioteAI v3.0 (v69.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/quantized-weight-space-surgery.html"><strong>⚡ Paper XIII: Quantized Weight-Space Surgery (v70.0 - v70.2)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/anisotropic-lattice-quantization.html"><strong>💎 Paper XIV: Anisotropic Lattice Quantization &amp; 4-Bit LoRA Absorption (v71.0 - v71.2)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/anisotropic-lattice-quantization.html"><strong>💎 Paper XIV: Anisotropic Lattice Quantization &amp; 4-Bit LoRA Absorption (v71.0 - v71.3)</strong></a> &nbsp;&middot;&nbsp;
   <a href="CLAIMS_AUDIT.md"><strong>⚠️ Errata &amp; Methodology Disclosure (v69.0.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v6.0 Live)</strong></a> &nbsp;&middot;&nbsp;
