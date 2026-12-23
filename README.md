@@ -21,6 +21,7 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/living-modular-intelligence-v3.html"><strong>🌱 Paper XII: SymbioteAI v3.0 (v69.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/quantized-weight-space-surgery.html"><strong>⚡ Paper XIII: Quantized Weight-Space Surgery (v70.0 - v70.2)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/anisotropic-lattice-quantization.html"><strong>💎 Paper XIV: Anisotropic Lattice Quantization &amp; 4-Bit LoRA Absorption (v71.0 - v71.3)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html"><strong>🔧 Tool: cortex merge-gguf (v72.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="CLAIMS_AUDIT.md"><strong>⚠️ Errata &amp; Methodology Disclosure (v69.0.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v6.0 Live)</strong></a> &nbsp;&middot;&nbsp;
@@ -93,7 +94,22 @@
 
 ---
 
-## `v71.0 -> v71.2` (**PAPER XIV: ANISOTROPIC LATTICE QUANTIZATION, REAL HF `r=16` 4-BIT LoRA ABSORPTION, MASTER-WEIGHT-FREE SEQUENTIAL `Q4_K`, & UNIVERSAL `98%` SWIGLU PULLBACK INVARIANCE**)
+## `v72.0` (**NEW OPEN TOOL: `cortex merge-gguf` MASTER-WEIGHT-FREE IN-PLACE BINARY `.gguf` LoRA MERGER, LIVE `llama.cpp` `4/4 PASS`**)
+
+> **Tool Guide &amp; CLI Reference:** [cortex merge-gguf Web Guide (GitHub Pages)](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html) | [Implementation](cortex_lab/gguf_inplace_merger.py) | [Unit Tests (26/26 CPU)](tests/test_gguf_inplace_merger.py) | [Sealed Proof (`SHA=23e4f82cb85e6893`)](data/v72_0_gguf_inplace_merger_proof.json)
+> *Merge Hugging Face or local PEFT LoRA adapters directly into quantized binary `.gguf` files (`Q4_K`, `Q5_K`, `Q6_K`, `Q4_0`, `Q8_0`, `MXFP4`, `F16`, `BF16`, `F32`; single-file and multi-shard) on pure CPU (`0.0 MB` GPU VRAM) with ZERO 16-bit master weights and zero runtime overhead in `llama.cpp`, Ollama, or LM Studio.*
+> - **Real Binary `Q4_K_M` End-to-End Proof (`bartowski/Qwen2.5-1.5B-Instruct-GGUF` + `9mark9/fin-lora-news-qwen2.5-1.5b`, ALL 196 Tensors `168 Q4_K + 28 Q6_K`, `0` Shrunk Scales, Exact File Size):** Standard nearest in-place GGUF merging wiped out `96.2%` of the LoRA (`3.78%` weight ret, `12.37%` live shift, `0.6094b` full-vocab task KL). **`cortex merge-gguf --mode sr`** jumped to **`96.59%`** weight retention, **`99.06%`** live shift, **`100.0%`** Ideal prediction agreement, and **`0.0037b`** full-vocab task KL (**`163.86x` cleaner**, `gen_KL=0.0453b` cleaner than Nearest `0.0510b` and Base `0.0709b`, `103.8s` CPU). **`--mode sr-stay`** hit **`103.55%`** weight retention, **`98.89%`** live shift, **`100.0%`** Ideal agreement, and **`0.0049b`** task KL (**`124.77x` cleaner**).
+> - **Live Real `llama-server.exe` (`-ngl 0 -t 6`, `0.0 MB` GPU VRAM) Proof:** All merged binary `.gguf` files booted cleanly at full native decode speed (`44.5 - 47.8 tok/s` vs `44.7 tok/s` base), slashing live 3-class KL to Ideal from `0.2440b` (Nearest) to **`0.0018b`** (**`138.6x` cleaner**, `--mode sr`) and **`0.0023b`** (**`104.7x` cleaner**, `95.83%` acc, `0.928` gold prob, `--mode sr-stay`).
+> - **Built-In Production Guards:** Automatic RoPE row-permutation detection by GGUF architecture (`qwen2` unpermuted vs `llama`/`mistral` permuted), repeatable `--lora` sequential chaining onto one persistent GGUF, safe copy-by-default (`--out`), and an automatic **AWQ / SmoothQuant Coordinate-Mismatch Guard** flagging pre-scaled vendor GGUFs (e.g. official `Qwen/Qwen2.5-1.5B-Instruct-GGUF`).
+
+```bash
+pip install -e ".[xray]"
+cortex merge-gguf --base Qwen2.5-1.5B-Instruct-Q4_K_M.gguf --lora 9mark9/fin-lora-news-qwen2.5-1.5b --out merged-Q4_K_M.gguf --mode sr-stay
+```
+
+---
+
+## `v71.0 -> v71.3` (**PAPER XIV: ANISOTROPIC LATTICE QUANTIZATION, FROZEN-SCALE STOCHASTIC ABSORPTION, MASTER-WEIGHT-FREE SEQUENTIAL `Q4_K`, & UNIVERSAL `98%` SWIGLU PULLBACK INVARIANCE**)
 
 > **Paper XIV Web Edition:** [Anisotropic Lattice Quantization (GitHub Pages)](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/anisotropic-lattice-quantization.html) | [Markdown Edition](docs/PAPER_XIV_ANISOTROPIC_LATTICE_QUANTIZATION.md)
 > *Built strictly under [CLAIMS_AUDIT.md](CLAIMS_AUDIT.md) (`v69.0.1`): 3 standalone pre-execution preregistrations (`4ff1580`, `d5b9eb4`, `c73bff7`), 100% public HF checkpoints + real third-party HF LoRA (`9mark9/fin-lora-news-qwen2.5-1.5b`) on CPU (`0.0 MB` GPU VRAM), honest `PARTIAL_PASS` verdicts.*

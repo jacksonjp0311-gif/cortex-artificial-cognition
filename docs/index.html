@@ -41,6 +41,7 @@
         <a class="nav-link" href="living-modular-intelligence-v3.html">Paper XII</a>
         <a class="nav-link" href="quantized-weight-space-surgery.html">Paper XIII</a>
         <a class="btn-primary" href="anisotropic-lattice-quantization.html">Paper XIV (v71.3) &rarr;</a>
+        <a class="btn-primary" href="merge-gguf.html">merge-gguf Tool (v72.0) &rarr;</a>
         <a class="nav-link" href="blackfrost-deepseek-v41-v2-review.html">Blackfrost v2</a>
       </nav>
     </div>
@@ -158,13 +159,22 @@
       <h2 class="section-heading">Every line of this letter is backed by public receipts.</h2>
 
       <div class="card-grid">
+        <div class="metric-card" style="border-color:#059669;">
+          <div>
+            <div class="metric-label">Tool Release (v72.0) &middot; cortex merge-gguf</div>
+            <div class="metric-val">163.9x KL &middot; 0 BF16</div>
+            <p class="metric-desc">Byte-exact pure-CPU in-place binary <code>.gguf</code> LoRA merger (<code>Q4_K/Q5_K/Q6_K/Q8_0/Q4_0/MXFP4</code>, single &amp; multi-shard). Verified live in real <code>llama.cpp</code> on 196 real <code>Q4_K_M</code> tensors: cuts full-vocab KL <code>163.9x</code> (<code>0.6094b -&gt; 0.0037b</code>), live <code>llama.cpp</code> KL <code>138.6x</code>, <code>100%</code> Ideal agree, <code>0</code> shrunk scales, full native tok/s.</p>
+          </div>
+          <a class="metric-foot" href="merge-gguf.html">Open merge-gguf Guide (v72.0) &rarr;</a>
+        </div>
+
         <div class="metric-card" style="border-color:#0284c7;">
           <div>
-            <div class="metric-label">Paper XIV (v71.0 - v71.2) &middot; 4-Bit LoRA &amp; Master-Free Q4_K</div>
-            <div class="metric-val">+82.7 pp &middot; 0 FP32</div>
-            <p class="metric-desc">Proves the Coherent-Bias Theorem (honestly falsifying continuous <code>SEFQ</code> on <code>SmolLM2</code>/<code>Q3</code>), rescues real public HF <code>r=16</code> LoRA in <code>GGUF Q4_K</code> (<code>13.1% -&gt; 95.8%</code>, <code>2.23x</code> KL) and <code>MXFP4</code> (<code>2.48x</code> KL, <code>87.5% -&gt; 95.8%</code> acc), runs 7B 3-step master-weight-free sequential <code>Q4_K</code> (<code>46.8% -&gt; 103.4%</code>), and maps universal <code>98%</code> SwiGLU pullback invariance.</p>
+            <div class="metric-label">Paper XIV (v71.0 - v71.3) &middot; 4-Bit LoRA &amp; Master-Free Q4_K</div>
+            <div class="metric-val">48.8x KL &middot; 0 FP32</div>
+            <p class="metric-desc">Proves the Coherent-Bias Theorem, shows Zero-Drift Frozen-Scale SR + StayPolish beats full <code>BF16 + LoRA -&gt; 4-bit</code> on BOTH <code>GGUF Q4_K</code> (<code>0.0064b vs 0.0072b</code>) and <code>MXFP4</code> (<code>0.0097b vs 0.0259b</code>) with zero 16-bit weights, holds <code>100.1% - 100.5%</code> across 3 sequential 7B &amp; 45-deg overlapping tasks, and streams 70B in <code>9.1s</code> / <code>2.6 GB</code> RAM.</p>
           </div>
-          <a class="metric-foot" href="anisotropic-lattice-quantization.html">Read Paper XIV (v71.2) &rarr;</a>
+          <a class="metric-foot" href="anisotropic-lattice-quantization.html">Read Paper XIV (v71.3) &rarr;</a>
         </div>
 
         <div class="metric-card" style="border-color:#059669;">

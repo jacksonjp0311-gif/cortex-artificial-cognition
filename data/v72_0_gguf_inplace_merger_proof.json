@@ -1,0 +1,244 @@
+{
+  "schema_version": "cortex.v72_0_gguf_inplace_merger.v1",
+  "timestamp_utc": "2026-12-23T20:07:51Z",
+  "base_gguf_repo": "bartowski/Qwen2.5-1.5B-Instruct-GGUF/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+  "lora_adapter": "9mark9/fin-lora-news-qwen2.5-1.5b",
+  "gpu_vram_mb": 0.0,
+  "cpu_threads": 6,
+  "verdict": "PASS",
+  "checks": {
+    "G1_all_196_tensors_merged_exact_file_size": true,
+    "G2_zero_shrunk_scales": true,
+    "G3_full_vocab_fin_kl_cut_gt_10x": true,
+    "G4_real_llama_cpp_loaded_and_cut_kl": true
+  },
+  "sr_vs_nearest_fin_kl_ratio": 163.86,
+  "sr_stay_vs_nearest_fin_kl_ratio": 124.77,
+  "merge_receipts": {
+    "nearest": {
+      "schema_version": "cortex.gguf_inplace_merge.v1",
+      "timestamp_utc": "2026-12-23T20:00:52Z",
+      "base_gguf": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+      "output_gguf": [
+        "merged_nearest.gguf"
+      ],
+      "architecture": "qwen2",
+      "rope_permuted": false,
+      "mode": "nearest",
+      "seed": 42,
+      "layers_filter": "all",
+      "gpu_vram_mb": 0.0,
+      "total_merged_tensors": 196,
+      "quant_type_breakdown": {
+        "Q6_K": 28,
+        "Q4_K": 168
+      },
+      "mean_wt_subspace_ret_pct": 3.78,
+      "mean_changed_weights_pct": 0.502,
+      "total_shrunk_scales": 0,
+      "total_grown_scales": 27459,
+      "exact_file_size_preserved": true,
+      "warnings": [],
+      "elapsed_sec": 65.02,
+      "sha256": "39465370610b2874939aad6f0502baffbda687fc157478200928c1dbd481d7bc",
+      "adapters": [
+        {
+          "step": 1,
+          "adapter": {
+            "source": "9mark9/fin-lora-news-qwen2.5-1.5b",
+            "safetensors_file": "adapter_model.safetensors",
+            "r": 16,
+            "lora_alpha": 32.0,
+            "use_rslora": false,
+            "scale": 2.0,
+            "n_pairs": 196
+          },
+          "merged_tensors": 196,
+          "skipped_tensors": 0,
+          "mean_wt_subspace_ret_pct": 3.78,
+          "mean_changed_weights_pct": 0.502,
+          "shrunk_scale_blocks": 0,
+          "grown_scale_blocks": 27459
+        }
+      ]
+    },
+    "sr": {
+      "schema_version": "cortex.gguf_inplace_merge.v1",
+      "timestamp_utc": "2026-12-23T20:02:35Z",
+      "base_gguf": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+      "output_gguf": [
+        "merged_sr.gguf"
+      ],
+      "architecture": "qwen2",
+      "rope_permuted": false,
+      "mode": "sr",
+      "seed": 42,
+      "layers_filter": "all",
+      "gpu_vram_mb": 0.0,
+      "total_merged_tensors": 196,
+      "quant_type_breakdown": {
+        "Q6_K": 28,
+        "Q4_K": 168
+      },
+      "mean_wt_subspace_ret_pct": 96.59,
+      "mean_changed_weights_pct": 4.711,
+      "total_shrunk_scales": 0,
+      "total_grown_scales": 27459,
+      "exact_file_size_preserved": true,
+      "warnings": [],
+      "elapsed_sec": 103.79,
+      "sha256": "a3f8f713c676736204171e1df704976d3eb73bd4ca3ee3ecb7fbb77914f50428",
+      "adapters": [
+        {
+          "step": 1,
+          "adapter": {
+            "source": "9mark9/fin-lora-news-qwen2.5-1.5b",
+            "safetensors_file": "adapter_model.safetensors",
+            "r": 16,
+            "lora_alpha": 32.0,
+            "use_rslora": false,
+            "scale": 2.0,
+            "n_pairs": 196
+          },
+          "merged_tensors": 196,
+          "skipped_tensors": 0,
+          "mean_wt_subspace_ret_pct": 96.59,
+          "mean_changed_weights_pct": 4.711,
+          "shrunk_scale_blocks": 0,
+          "grown_scale_blocks": 27459
+        }
+      ]
+    },
+    "sr_stay": {
+      "schema_version": "cortex.gguf_inplace_merge.v1",
+      "timestamp_utc": "2026-12-23T20:05:41Z",
+      "base_gguf": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+      "output_gguf": [
+        "merged_sr_stay.gguf"
+      ],
+      "architecture": "qwen2",
+      "rope_permuted": false,
+      "mode": "sr-stay",
+      "seed": 42,
+      "layers_filter": "all",
+      "gpu_vram_mb": 0.0,
+      "total_merged_tensors": 196,
+      "quant_type_breakdown": {
+        "Q6_K": 28,
+        "Q4_K": 168
+      },
+      "mean_wt_subspace_ret_pct": 103.55,
+      "mean_changed_weights_pct": 5.86,
+      "total_shrunk_scales": 0,
+      "total_grown_scales": 27459,
+      "exact_file_size_preserved": true,
+      "warnings": [],
+      "elapsed_sec": 185.83,
+      "sha256": "5a2bf363deb2cd84d3fd17523b4b18df05217d5244155ac8fd81fe863417365d",
+      "adapters": [
+        {
+          "step": 1,
+          "adapter": {
+            "source": "9mark9/fin-lora-news-qwen2.5-1.5b",
+            "safetensors_file": "adapter_model.safetensors",
+            "r": 16,
+            "lora_alpha": 32.0,
+            "use_rslora": false,
+            "scale": 2.0,
+            "n_pairs": 196
+          },
+          "merged_tensors": 196,
+          "skipped_tensors": 0,
+          "mean_wt_subspace_ret_pct": 103.55,
+          "mean_changed_weights_pct": 5.86,
+          "shrunk_scale_blocks": 0,
+          "grown_scale_blocks": 27459
+        }
+      ]
+    }
+  },
+  "full_vocab_eval": {
+    "base_q4_k_m": {
+      "live_shift_pct": 0.0,
+      "fin_kl_to_ideal_bits": 0.706477,
+      "gen_kl_to_ideal_bits": 0.070911,
+      "fin_logit_mae": 4.34288,
+      "agree_with_ideal_pct": 95.83,
+      "fin_3class_acc_pct": 91.67
+    },
+    "ideal_base_plus_fp32_lora": {
+      "live_shift_pct": 100.0,
+      "fin_kl_to_ideal_bits": 0.0,
+      "gen_kl_to_ideal_bits": 0.0,
+      "fin_logit_mae": 0.0,
+      "agree_with_ideal_pct": 100.0,
+      "fin_3class_acc_pct": 95.83
+    },
+    "nearest_binary_gguf": {
+      "live_shift_pct": 12.37,
+      "fin_kl_to_ideal_bits": 0.609399,
+      "gen_kl_to_ideal_bits": 0.051018,
+      "fin_logit_mae": 3.76476,
+      "agree_with_ideal_pct": 95.83,
+      "fin_3class_acc_pct": 91.67
+    },
+    "cortex_sr_binary_gguf": {
+      "live_shift_pct": 99.06,
+      "fin_kl_to_ideal_bits": 0.003719,
+      "gen_kl_to_ideal_bits": 0.045316,
+      "fin_logit_mae": 0.08941,
+      "agree_with_ideal_pct": 100.0,
+      "fin_3class_acc_pct": 95.83
+    },
+    "cortex_sr_stay_binary_gguf": {
+      "live_shift_pct": 98.89,
+      "fin_kl_to_ideal_bits": 0.004884,
+      "gen_kl_to_ideal_bits": 0.048728,
+      "fin_logit_mae": 0.09115,
+      "agree_with_ideal_pct": 100.0,
+      "fin_3class_acc_pct": 95.83
+    }
+  },
+  "real_llama_cpp_eval": {
+    "available": true,
+    "binary": "llama-server.exe",
+    "base_q4_k_m": {
+      "loaded_cleanly": true,
+      "fin_3class_acc_pct": 91.67,
+      "mean_gold_class_prob": 0.7354,
+      "live_3class_kl_to_ideal_bits": 0.29789,
+      "mean_l1_prob_shift_from_base": 0.0,
+      "cpu_decode_tok_s": 44.67,
+      "gen_sample": "A prime number is a whole number greater than 1 that has exactly two distinct positive divisors: 1 and itself. To be more"
+    },
+    "nearest_binary_gguf": {
+      "loaded_cleanly": true,
+      "fin_3class_acc_pct": 95.83,
+      "mean_gold_class_prob": 0.7775,
+      "live_3class_kl_to_ideal_bits": 0.24401,
+      "mean_l1_prob_shift_from_base": 0.099,
+      "cpu_decode_tok_s": 48.11,
+      "gen_sample": "A prime number is a whole number greater than 1 that has exactly two distinct positive divisors: 1 and itself. To be more"
+    },
+    "cortex_sr_binary_gguf": {
+      "loaded_cleanly": true,
+      "fin_3class_acc_pct": 91.67,
+      "mean_gold_class_prob": 0.9243,
+      "live_3class_kl_to_ideal_bits": 0.00176,
+      "mean_l1_prob_shift_from_base": 0.4383,
+      "cpu_decode_tok_s": 44.53,
+      "gen_sample": "A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself. To be prime,"
+    },
+    "cortex_sr_stay_binary_gguf": {
+      "loaded_cleanly": true,
+      "fin_3class_acc_pct": 95.83,
+      "mean_gold_class_prob": 0.9278,
+      "live_3class_kl_to_ideal_bits": 0.00233,
+      "mean_l1_prob_shift_from_base": 0.4229,
+      "cpu_decode_tok_s": 47.77,
+      "gen_sample": "A prime number is a natural number greater than 1 that has no divisors other than 1 and itself. To be prime, a"
+    }
+  },
+  "elapsed_sec": 484.18,
+  "sha256": "23e4f82cb85e6893d7e9fe458b7e73db910711907cad3916d4d5c58f18643d2e"
+}

@@ -498,6 +498,40 @@ def build_parser() -> argparse.ArgumentParser:
     sp_xr.add_argument("--report-html", default="", help="Optional standalone HTML+SVG forensic audit report path to generate")
     sp_xr.set_defaults(func=cmd_xray)
 
+    sp_mg = sub.add_parser(
+        "merge-gguf",
+        help="Master-Weight-Free In-Place Binary GGUF LoRA Merger (Q4_K/Q5_K/Q6_K/Q8_0/MXFP4, 0 MB GPU, 0 BF16 master)",
+    )
+    sp_mg.add_argument("--base", required=True, help="Local base .gguf file (single-file or shard 1 of multi-shard)")
+    sp_mg.add_argument(
+        "--lora",
+        action="append",
+        required=True,
+        help="PEFT LoRA adapter (HF repo_id, local dir, or .safetensors); repeat --lora to chain sequentially!",
+    )
+    sp_mg.add_argument("--out", default="", help="Output .gguf path (or directory for multi-shard); required unless --in-place")
+    sp_mg.add_argument("--in-place", action="store_true", help="Modify --base directly on disk (use with care)")
+    sp_mg.add_argument(
+        "--mode",
+        default="sr-stay",
+        choices=["sr-stay", "sr", "sr-frob", "det-1ulp", "nearest"],
+        help="Absorption mode (default: sr-stay; sr is fastest 70B streaming; sr-frob minimizes general KL)",
+    )
+    sp_mg.add_argument("--seed", type=int, default=42, help="RNG seed for stochastic rounding modes (default 42)")
+    sp_mg.add_argument("--scale", type=float, default=None, help="Optional override for LoRA alpha/r scale factor")
+    sp_mg.add_argument("--stay-alpha", type=float, default=0.01, help="StayPolish regularization weight (default 0.01)")
+    sp_mg.add_argument("--lam", type=float, default=20.0, help="Deterministic 1-ULP subspace weight (default 20.0)")
+    sp_mg.add_argument("--layers", default="all", help="Optional layer filter, e.g. '14-27' or '0,10,20' (default all)")
+    sp_mg.add_argument(
+        "--rope-permute",
+        default="auto",
+        choices=["auto", "none", "llama"],
+        help="RoPE row permutation for attn_q/attn_k (default auto by GGUF architecture)",
+    )
+    sp_mg.add_argument("--receipt", default="", help="Optional path to save SHA-256 merge JSON receipt")
+    sp_mg.add_argument("--quiet", action="store_true", help="Suppress per-tensor progress logs")
+    sp_mg.set_defaults(func=cmd_merge_gguf)
+
     sp_tl = sub.add_parser(
         "tracelab",
         help="TraceLab Genesis geometric reasoning track (verify, verify-v02, verify-v03, verify-v04, infer)",
@@ -506,6 +540,44 @@ def build_parser() -> argparse.ArgumentParser:
     sp_tl.set_defaults(func=cmd_tracelab)
 
     return p
+
+
+def cmd_merge_gguf(args: argparse.Namespace) -> int:
+    from cortex_lab.gguf_inplace_merger import merge_lora_into_gguf
+
+    if not args.in_place and not args.out:
+        print("Error: provide --out <path.gguf> (or pass --in-place to edit --base directly).", file=sys.stderr)
+        return 2
+    rec = merge_lora_into_gguf(
+        base_gguf=args.base,
+        lora_specs=list(args.lora),
+        out_gguf=args.out or None,
+        mode=args.mode,
+        seed=int(args.seed),
+        scale_override=args.scale,
+        stay_alpha=float(args.stay_alpha),
+        lam_sig=float(args.lam),
+        layers=args.layers,
+        rope_permute=args.rope_permute,
+        in_place=bool(args.in_place),
+        verbose=not bool(args.quiet),
+    )
+    if args.receipt:
+        rp = Path(args.receipt)
+        rp.parent.mkdir(parents=True, exist_ok=True)
+        rp.write_text(json.dumps(rec, indent=2), encoding="utf-8")
+        print(
+            f"[cortex merge-gguf] Saved sealed receipt -> {rp} "
+            f"(merged={rec['total_merged_tensors']}, wt_ret={rec['mean_wt_subspace_ret_pct']}%, "
+            f"shrunk={rec['total_shrunk_scales']}, SHA={rec['sha256'][:16]})"
+        )
+    else:
+        summary = {k: v for k, v in rec.items() if k != "adapters"}
+        summary["adapters"] = [
+            {k: v for k, v in a.items() if k != "tensors"} for a in rec["adapters"]
+        ]
+        print(json.dumps(summary, indent=2))
+    return 0
 
 
 def cmd_tracelab(args: argparse.Namespace) -> int:

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cortex merge-gguf (v72.0): Master-Weight-Free In-Place Binary GGUF LoRA Merger | CORTEX</title>
+  <meta name="description" content="Merge Hugging Face or local PEFT LoRA adapters directly into binary 4-bit/5-bit/6-bit/8-bit/MXFP4 .gguf files on pure CPU (0 MB GPU VRAM, zero 16-bit master weights). Cuts task KL 124.8x - 163.9x over nearest rounding, runs natively in llama.cpp at full decode speed, supports sequential multi-LoRA chaining and multi-shard GGUFs, and guards against AWQ-prescaled GGUFs." />
+  <meta property="og:title" content="cortex merge-gguf (v72.0): Master-Weight-Free Binary GGUF LoRA Merger" />
+  <meta property="og:description" content="One CPU command to merge PEFT LoRAs directly into binary Q4_K / Q5_K / Q6_K / Q8_0 / MXFP4 .gguf models with zero 16-bit weights and zero runtime overhead in llama.cpp." />
+  <meta property="og:image" content="assets/v71_anisotropic_lattice_quantization.svg" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">TOOL &middot; v72.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="quantized-weight-space-surgery.html">Paper XIII</a>
+        <a class="nav-link" href="anisotropic-lattice-quantization.html">Paper XIV</a>
+        <a class="nav-link active" href="merge-gguf.html">merge-gguf Tool</a>
+        <a class="nav-link" href="blackfrost-deepseek-v41-v2-review.html">X-Ray v7.0</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Tool Guide</div>
+      <a href="#quickstart">Quickstart (60s)</a>
+      <a href="#why">Why It Exists</a>
+      <a href="#proof">Live llama.cpp Proof</a>
+      <a href="#formats">Supported Formats</a>
+      <a href="#modes">Absorption Modes</a>
+      <a href="#cli">Full CLI &amp; Python API</a>
+      <a href="#guards">Safety Guards &amp; Limits</a>
+    </aside>
+
+    <article class="paper-doc">
+      <aside class="callout-honest" role="note" aria-label="Methodology and Scope Disclosure" style="border-left-color:#059669;background:#ecfdf5;margin:0 0 24px;">
+        <p style="margin:0 0 6px;font-weight:700;color:#065f46;">&#10003; Bare-Metal Verified in Real <code>llama.cpp</code> (v72.0 &middot; 4/4 <code>PASS</code> &middot; <code>SHA=23e4f82cb85e6893</code>)</p>
+        <p style="margin:0;font-size:13.5px;color:#064e3b;">Built directly on <a href="anisotropic-lattice-quantization.html"><strong>CORTEX Paper XIV</strong></a> under <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>CLAIMS_AUDIT.md</strong></a>. Honest Workflow A vs. B rule: if you still have the 16-bit BF16 base model on disk and enough RAM to merge and re-quantize it, standard <code>BF16 + LoRA -&gt; llama-quantize</code> works well. <code>cortex merge-gguf</code> solves <strong>Workflow B</strong>: updating a quantized <code>.gguf</code> model directly in place on CPU with <strong>zero 16-bit master weights</strong>, <strong>0.0 MB GPU VRAM</strong>, constant single-tensor RAM, and <strong>zero runtime adapter overhead</strong> in <code>llama.cpp</code> / Ollama / LM Studio.</p>
+      </aside>
+
+      <div class="doc-eyebrow">
+        <span>CORTEX Open Engineering Tool &middot; Release v72.0</span>
+        <span>&middot;</span>
+        <span>December 23, 2026</span>
+        <span>&middot;</span>
+        <span>Pure CPU (0.0 MB GPU) &middot; MIT License &middot; Single-File &amp; Multi-Shard GGUF</span>
+      </div>
+
+      <h1><code>cortex merge-gguf</code>: Master-Weight-Free In-Place Binary GGUF LoRA Merger</h1>
+
+      <p style="font-size:16px;color:var(--ink-soft);margin:14px 0 22px;">
+        Merge Hugging Face or local PEFT LoRA adapters directly into quantized binary <code>.gguf</code> models (<code>Q4_K</code>, <code>Q5_K</code>, <code>Q6_K</code>, <code>Q4_0</code>, <code>Q8_0</code>, <code>MXFP4</code>, <code>F16</code>, <code>BF16</code>, <code>F32</code>) on a regular CPU with <strong>zero 16-bit master weights</strong>. Streams one tensor at a time, preserves exact file size and native <code>llama.cpp</code> decode speed, chains multiple LoRAs sequentially onto one persistent GGUF, and seals a SHA-256 merge receipt.
+      </p>
+
+      <h2 id="quickstart">1. Quickstart (60 Seconds, Pure CPU)</h2>
+
+      <h3>Install</h3>
+      <pre><code>git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+pip install -e ".[xray]"</code></pre>
+      <p style="font-size:13.5px;color:var(--muted);">Requires only Python 3.10+, <code>numpy</code>, <code>safetensors</code>, and <code>huggingface_hub</code> (for remote HF adapter repos). PyTorch and CUDA/ROCm are NOT required to run <code>cortex merge-gguf</code>.</p>
+
+      <h3>Merge a Public Hugging Face PEFT LoRA Directly Into a Local <code>Q4_K_M</code> GGUF</h3>
+      <pre><code>cortex merge-gguf \
+  --base Qwen2.5-1.5B-Instruct-Q4_K_M.gguf \
+  --lora 9mark9/fin-lora-news-qwen2.5-1.5b \
+  --out  Qwen2.5-1.5B-FinMerged-Q4_K_M.gguf \
+  --mode sr-stay \
+  --receipt merge_receipt.json</code></pre>
+
+      <h3>Fastest Mode for Full 7B / 35B / 70B Multi-Shard GGUFs (Pure <code>O(m*n)</code> Streaming)</h3>
+      <pre><code>cortex merge-gguf \
+  --base ./Llama-3.1-70B-Q4_K_M-00001-of-00008.gguf \
+  --lora ./my-domain-lora-dir \
+  --out  ./Llama-3.1-70B-Merged-Q4_K_M/ \
+  --mode sr</code></pre>
+      <p style="font-size:13.5px;color:var(--muted);">Multi-shard GGUFs are discovered and streamed automatically from shard 1; peak RAM stays bounded to a single decoded tensor (~2.6 GB even on a 70B <code>down_proj</code> vs. ~140 GB for a BF16 master).</p>
+
+      <h3>Chain Multiple LoRAs Sequentially Into One Persistent 4-Bit GGUF</h3>
+      <pre><code>cortex merge-gguf \
+  --base model-Q4_K_M.gguf \
+  --lora ./lora-task-code \
+  --lora ./lora-task-math \
+  --lora ./lora-task-legal \
+  --out  model-3skills-Q4_K_M.gguf \
+  --mode sr-stay</code></pre>
+
+      <h3>Run Immediately in Native <code>llama.cpp</code> (Zero Runtime LoRA Overhead)</h3>
+      <pre><code>llama-server -m Qwen2.5-1.5B-FinMerged-Q4_K_M.gguf --port 8080
+# Or drop the merged .gguf straight into Ollama, LM Studio, koboldcpp, or SymbioteOS!</code></pre>
+
+      <h2 id="why">2. Why Naive In-Place 4-Bit Merging Fails (The Coherent-Bias Trap)</h2>
+      <p>Think of a 4-bit quantized weight matrix as a coarse staircase with only 16 discrete steps per block. Every weight in an existing <code>.gguf</code> file already sits exactly on a stair tread. A typical LoRA update adds a small nudge (<code>|Delta W_ij| &lt; 0.5 ULP</code>) across thousands of weights. Standard nearest rounding snaps nearly every nudge right back to the original step, creating a <strong>100%-correlated coherent erasure bias</strong>: in our real binary <code>Q4_K_M</code> test across 196 matrices, nearest rounding erased <strong>96.2%</strong> of the LoRA weight signal (<code>3.78%</code> retention) and <strong>87.6%</strong> of the live logit shift (<code>12.37%</code>).</p>
+      <p><code>cortex merge-gguf</code> implements the exact algorithm proven in <a href="anisotropic-lattice-quantization.html">Paper XIV (v71.3)</a> directly on raw GGML binary blocks:</p>
+      <ol>
+        <li><strong>Zero-Drift Frozen Base Scales:</strong> Non-overflowing quantization blocks keep their original super-block scales and sub-block mins bit-for-bit untouched (and strictly overflowing sub-blocks use sub-block-local scale bumps with an FP16 ceiling so <code>0</code> scales ever shrink). Roughly <strong>94% - 95%</strong> of base weights never move a single bit.</li>
+        <li><strong>Unbiased Stochastic Rounding (<code>--mode sr</code>):</strong> Each small fractional nudge <code>p = |Delta W_ij| / ULP</code> moves up by 1 ULP with exact probability <code>p</code> and stays put with probability <code>1 - p</code>. Across a row of thousands of weights, the expected value equals the exact continuous LoRA update (<code>E[W_q] = W_base + Delta W</code>) with zero systematic snap-back.</li>
+        <li><strong>Optional Stay-Regularized 1-ULP Subspace Polish (<code>--mode sr-stay</code>):</strong> One fast pass nudges ~1% of codes within 1 ULP along the exact thin-SVD left singular subspace <code>U_r</code> of <code>B @ A</code>, suppressing stochastic variance without pulling unbiased flips back toward nearest rounding.</li>
+      </ol>
+
+      <h2 id="proof">3. Live Bare-Metal <code>llama.cpp</code> Verification (<code>v72.0</code>, <code>4/4 PASS</code>)</h2>
+      <p>Receipt: <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/v72_0_gguf_inplace_merger_proof.json" target="_blank" rel="noopener"><code>data/v72_0_gguf_inplace_merger_proof.json</code></a> (<code>SHA=23e4f82cb85e6893</code>, script <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/scripts/run_v72_0_gguf_inplace_merger_proof.py" target="_blank" rel="noopener"><code>scripts/run_v72_0_gguf_inplace_merger_proof.py</code></a>). Test setup: real public <code>bartowski/Qwen2.5-1.5B-Instruct-GGUF</code> (<code>Qwen2.5-1.5B-Instruct-Q4_K_M.gguf</code>, <code>168 Q4_K + 28 Q6_K = 196</code> LoRA-targeted tensors across all 28 layers <code>L0..L27</code>) + real third-party public HF PEFT LoRA <code>9mark9/fin-lora-news-qwen2.5-1.5b</code> (<code>r=16, alpha=32</code>), merged on pure CPU (<code>0.0 MB</code> GPU VRAM, <code>6</code> threads) with zero 16-bit master weights.</p>
+
+      <h3>A. Exact Full-Vocabulary (151,936-Token) Evaluation on Actual Written Binary <code>.gguf</code> Files</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Binary <code>.gguf</code> Model (196 Tensors, L0..L27)</th>
+              <th>Weight Ret.</th>
+              <th>Changed Wts</th>
+              <th>Live Shift</th>
+              <th>Task KL (bits)</th>
+              <th>General KL (bits)</th>
+              <th>Logit MAE</th>
+              <th>Ideal Agree</th>
+              <th>Shrunk / Size OK</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Untouched Base <code>Q4_K_M</code></td>
+              <td><code>0.00%</code></td>
+              <td><code>0.00%</code></td>
+              <td><code>0.00%</code></td>
+              <td><code>0.7065b</code></td>
+              <td><code>0.0709b</code></td>
+              <td><code>4.343</code></td>
+              <td><code>95.8%</code></td>
+              <td><code>0 / True</code></td>
+            </tr>
+            <tr>
+              <td>Ideal (<code>Base GGUF + exact FP32 LoRA</code>)</td>
+              <td><code>100.00%</code></td>
+              <td><code>100.00%</code></td>
+              <td><code>100.00%</code></td>
+              <td><code>0.0000b</code></td>
+              <td><code>0.0000b</code></td>
+              <td><code>0.000</code></td>
+              <td><code>100.0%</code></td>
+              <td>ref</td>
+            </tr>
+            <tr style="background:rgba(225,29,72,0.08);">
+              <td>Standard Nearest Binary <code>.gguf</code> (<code>65.0s</code>)</td>
+              <td><code>3.78%</code></td>
+              <td><code>0.50%</code></td>
+              <td><code>12.37%</code></td>
+              <td><code>0.6094b</code></td>
+              <td><code>0.0510b</code></td>
+              <td><code>3.765</code></td>
+              <td><code>95.8%</code></td>
+              <td><code>0 / True</code></td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.10);">
+              <td><strong><code>cortex merge-gguf --mode sr</code></strong> (<code>103.8s</code>)</td>
+              <td><strong><code>96.59%</code></strong></td>
+              <td><code>4.71%</code></td>
+              <td><strong><code>99.06%</code></strong></td>
+              <td><strong><code>0.0037b</code> (163.9x)</strong></td>
+              <td><strong><code>0.0453b</code></strong></td>
+              <td><strong><code>0.089</code> (42.1x)</strong></td>
+              <td><strong><code>100.0%</code></strong></td>
+              <td><strong><code>0 / True</code></strong></td>
+            </tr>
+            <tr style="background:rgba(2,132,199,0.10);">
+              <td><strong><code>cortex merge-gguf --mode sr-stay</code></strong> (<code>185.8s</code>)</td>
+              <td><strong><code>103.55%</code></strong></td>
+              <td><code>5.86%</code></td>
+              <td><strong><code>98.89%</code></strong></td>
+              <td><strong><code>0.0049b</code> (124.8x)</strong></td>
+              <td><strong><code>0.0487b</code></strong></td>
+              <td><strong><code>0.091</code> (41.3x)</strong></td>
+              <td><strong><code>100.0%</code></strong></td>
+              <td><strong><code>0 / True</code></strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>B. Live Native <code>llama.cpp</code> Inference (<code>llama-server.exe -ngl 0 -t 6</code>, <code>0.0 MB</code> GPU VRAM)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Binary <code>.gguf</code> Loaded in Real <code>llama-server.exe</code></th>
+              <th>Loaded Cleanly</th>
+              <th>Live 3-Class KL to Ideal</th>
+              <th>Live L1 Prob Shift</th>
+              <th>Mean Gold Prob</th>
+              <th>3-Class Acc (N=24)</th>
+              <th>CPU Decode Speed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Untouched Base <code>Q4_K_M</code></td>
+              <td><code>True</code></td>
+              <td><code>0.2979b</code></td>
+              <td><code>0.0000</code></td>
+              <td><code>0.7354</code></td>
+              <td><code>91.67%</code></td>
+              <td><code>44.67 tok/s</code></td>
+            </tr>
+            <tr style="background:rgba(225,29,72,0.08);">
+              <td>Standard Nearest Binary <code>.gguf</code></td>
+              <td><code>True</code></td>
+              <td><code>0.2440b</code></td>
+              <td><code>0.0990</code></td>
+              <td><code>0.7775</code></td>
+              <td><code>95.83%</code></td>
+              <td><code>48.11 tok/s</code></td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.10);">
+              <td><strong><code>cortex merge-gguf --mode sr</code></strong></td>
+              <td><strong><code>True</code></strong></td>
+              <td><strong><code>0.0018b</code> (138.6x)</strong></td>
+              <td><strong><code>0.4383</code></strong></td>
+              <td><strong><code>0.9243</code></strong></td>
+              <td><code>91.67%</code></td>
+              <td><code>44.53 tok/s</code></td>
+            </tr>
+            <tr style="background:rgba(2,132,199,0.10);">
+              <td><strong><code>cortex merge-gguf --mode sr-stay</code></strong></td>
+              <td><strong><code>True</code></strong></td>
+              <td><strong><code>0.0023b</code> (104.7x)</strong></td>
+              <td><strong><code>0.4229</code></strong></td>
+              <td><strong><code>0.9278</code></strong></td>
+              <td><strong><code>95.83%</code></strong></td>
+              <td><strong><code>47.77 tok/s</code></strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);"><em>Honest statistical note (per CLAIMS_AUDIT.md):</em> On this small 24-headline sentiment set, discrete argmax accuracy is near ceiling (91.7% to 95.8% = 1 headline difference). The decisive, high-resolution proof signals are the <strong>163.9x / 124.8x</strong> full-vocab KL collapse (<code>0.6094b -&gt; 0.0037b / 0.0049b</code>), <strong>42.1x</strong> logit MAE reduction (<code>3.765 -&gt; 0.089</code>), <strong>138.6x / 104.7x</strong> live <code>llama.cpp</code> KL reduction (<code>0.2440b -&gt; 0.0018b / 0.0023b</code>), and gold-class probability jump (<code>0.735 -&gt; 0.928</code>) at full native decode speed.</p>
+
+      <h2 id="formats">4. Supported GGML Quantization Types &amp; File Layouts</h2>
+      <p>Every supported tensor format is verified by byte-exact zero-delta roundtrip unit tests (<code>tests/test_gguf_inplace_merger.py</code>, 26/26 passing offline on CPU) with strictly <code>0</code> shrunk scales and exact byte-length preservation.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Family</th>
+              <th>GGML Types Supported</th>
+              <th>Block Layout</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>K-Quants</td>
+              <td><code>Q4_K</code> (12), <code>Q5_K</code> (13), <code>Q6_K</code> (14)</td>
+              <td>256-weight super-blocks (8x32 or 16x16)</td>
+              <td>Covers real <code>Q4_K_M</code>, <code>Q4_K_S</code>, <code>Q5_K_M</code>, <code>Q5_K_S</code>, <code>Q6_K</code> mixed GGUFs; sub-block-local overflow bumps preserve untouched sub-blocks bit-for-bit.</td>
+            </tr>
+            <tr>
+              <td>FP4 Block</td>
+              <td><code>MXFP4</code> (39)</td>
+              <td>32-weight UE8M0 + E2M1 nibbles</td>
+              <td>Direct raw binary MXFP4 block absorption for modern MoE / Blackwell-compatible GGUFs.</td>
+            </tr>
+            <tr>
+              <td>Legacy Quants</td>
+              <td><code>Q4_0</code> (2), <code>Q8_0</code> (8)</td>
+              <td>32-weight FP16 scale + signed/shifted int</td>
+              <td>Zero-shrinkage scale preservation and exact <code>[-128..127]</code> / <code>[-8..7]</code> boundary checks.</td>
+            </tr>
+            <tr>
+              <td>Float Tensors</td>
+              <td><code>F32</code> (0), <code>F16</code> (1), <code>BF16</code> (30)</td>
+              <td>Unquantized dense floats</td>
+              <td>Exact float addition with round-to-nearest-even for BF16.</td>
+            </tr>
+            <tr>
+              <td>File Layouts</td>
+              <td>Single <code>.gguf</code> &amp; Multi-Shard <code>*-00001-of-0000N.gguf</code></td>
+              <td>GGUF v2 &amp; v3</td>
+              <td>Pass shard 1 to <code>--base</code>; all shards are copied and streamed one tensor at a time.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);"><em>Current format scope:</em> Importance-quantized codebook formats (<code>IQ2_*</code>, <code>IQ3_*</code>, <code>IQ4_XS</code>, <code>IQ4_NL</code>) and <code>Q2_K</code>/<code>Q3_K</code> are read-only in <code>cortex xray</code> today and not yet supported for in-place write merging.</p>
+
+      <h2 id="modes">5. Choosing the Right Absorption Mode (<code>--mode</code>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mode</th>
+              <th>Algorithm</th>
+              <th>Best Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sr-stay</code> <em>(default)</em></td>
+              <td>Frozen-Scale SR + 1-pass Stay-Regularized 1-ULP Subspace Polish</td>
+              <td>Best single-seed stability, sequential multi-LoRA chaining (incl. 45-degree overlapping tasks), and targeted partial-layer merges.</td>
+            </tr>
+            <tr>
+              <td><code>sr</code></td>
+              <td>Pure <code>O(m*n)</code> Frozen-Scale Stochastic Rounding</td>
+              <td>Fastest full-model / 70B+ streaming (1.8x faster than <code>sr-stay</code>, <code>163.9x</code> full-model KL cut, <code>9.1s</code> per 70B <code>down_proj</code>).</td>
+            </tr>
+            <tr>
+              <td><code>sr-frob</code></td>
+              <td>Frozen-Scale SR + Frobenius-Anchored 1-ULP Polish</td>
+              <td>Lowest general-domain KL drift when preserving untouched base behavior matters most.</td>
+            </tr>
+            <tr>
+              <td><code>det-1ulp</code></td>
+              <td>Deterministic 1-ULP Subspace Absorber (zero RNG)</td>
+              <td>Strict bit-deterministic workflows where zero stochasticity is required.</td>
+            </tr>
+            <tr>
+              <td><code>nearest</code></td>
+              <td>Standard nearest lattice rounding</td>
+              <td>Ablation baseline only (demonstrates the 4-bit snap-back collapse).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="cli">6. Complete CLI &amp; Python API Reference</h2>
+      <pre><code>cortex merge-gguf \
+  --base PATH_TO_BASE.gguf          # Local .gguf (single file or shard 1 of multi-shard)
+  --lora ADAPTER_SPEC               # HF repo_id, local PEFT dir, or .safetensors (repeatable!)
+  --out  PATH_OR_DIR                # Output .gguf path (or dir for multi-shard); safe copy by default
+  [--in-place]                      # Mutate --base directly on disk (omit unless intentional)
+  [--mode sr-stay|sr|sr-frob|det-1ulp|nearest]
+  [--seed 42]                       # RNG seed for stochastic rounding modes
+  [--scale FLOAT]                   # Override adapter_config.json lora_alpha / r scaling
+  [--stay-alpha 0.01]               # StayPolish regularization strength
+  [--lam 20.0]                      # Subspace penalty for det-1ulp mode
+  [--layers all|14-27|0,10,20]      # Optional layer index filter
+  [--rope-permute auto|none|llama]  # Auto-permutes attn_q/attn_k for Llama/Mistral; unpermuted for Qwen2
+  [--receipt out_receipt.json]      # Save full per-tensor SHA-256 JSON merge receipt
+  [--quiet]                         # Suppress per-tensor progress printing</code></pre>
+
+      <h3>Python Library API</h3>
+      <pre><code>from cortex_lab.gguf_inplace_merger import merge_lora_into_gguf
+
+receipt = merge_lora_into_gguf(
+    base_gguf="Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+    lora_specs=["9mark9/fin-lora-news-qwen2.5-1.5b"],
+    out_gguf="Qwen2.5-1.5B-FinMerged-Q4_K_M.gguf",
+    mode="sr-stay",
+    seed=42,
+)
+print(receipt["mean_wt_subspace_ret_pct"], receipt["total_shrunk_scales"], receipt["sha256"])</code></pre>
+
+      <h2 id="guards">7. Built-In Safety Guards &amp; Real-World Caveats</h2>
+      <ul>
+        <li><strong>Automatic AWQ / SmoothQuant Coordinate-Mismatch Guard:</strong> During real-world testing, we caught that certain vendor-published GGUFs (specifically official <code>Qwen/Qwen2.5-1.5B-Instruct-GGUF</code>) bake AWQ/SmoothQuant diagonal channel rescaling into <code>attn_norm</code>, <code>ffn_norm</code>, <code>ffn_up</code> (<code>3.95x</code>), and <code>ffn_down</code> (<code>0.30x</code>). Standard HF PEFT LoRAs were trained in unscaled HF coordinates, so merging them directly into an AWQ-prescaled GGUF mismatches channels (just as <code>llama.cpp --lora</code> does). <code>cortex merge-gguf</code> automatically detects abnormal sub-block overflow (&ge;10% of a tensor's sub-blocks) and emits an explicit warning recommending standard <code>llama.cpp</code> conversions (e.g. <code>bartowski</code>, <code>unsloth</code>, or local <code>convert_hf_to_gguf.py</code> + <code>llama-quantize</code>).</li>
+        <li><strong>RoPE Row Permutation Auto-Detection:</strong> Standard <code>llama.cpp</code> GGUFs permute <code>attn_q</code>/<code>attn_k</code> rows for NORM-RoPE families (<code>llama</code>, <code>mistral</code>, <code>baichuan</code>, <code>internlm2</code>, <code>minicpm</code>, <code>deepseek</code>/<code>deepseek2</code>) and leave NEOX-RoPE families (<code>qwen2</code>, <code>qwen3</code>, <code>gemma</code>, etc.) unpermuted. <code>--rope-permute auto</code> reads <code>general.architecture</code>, <code>head_count</code>, and <code>head_count_kv</code> directly from the GGUF header and handles this automatically.</li>
+        <li><strong>Zero Shrunk Scales &amp; Exact File Size:</strong> Every merge verifies <code>len(new_bytes) == len(old_bytes)</code> per tensor and exact shard file sizes on disk, preserving GGUF header alignment, metadata, and untouched tensors bit-for-bit.</li>
+        <li><strong>Safe Copy by Default:</strong> Your original <code>--base</code> GGUF is never modified unless you explicitly pass <code>--in-place</code>.</li>
+      </ul>
+
+      <div class="cta-panel" style="margin-top:28px;">
+        <h3>Inspect the Code, Unit Tests, and Sealed Bare-Metal Proof</h3>
+        <p>Every line of code, all 26 offline CPU unit tests, and the full <code>llama.cpp</code> reproduction script are open source under the MIT License.</p>
+        <div class="cta-actions">
+          <a class="btn-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/gguf_inplace_merger.py" target="_blank" rel="noopener">View <code>gguf_inplace_merger.py</code></a>
+          <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/scripts/run_v72_0_gguf_inplace_merger_proof.py" target="_blank" rel="noopener">View v72.0 Proof Script</a>
+          <a class="btn-outline-white" href="anisotropic-lattice-quantization.html">Read Paper XIV (v71.3) &rarr;</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 James Jackson &middot; CORTEX Artificial Cognition (MIT License)</span>
+    <span>Pure CPU (0.0 MB GPU VRAM) &middot; Verified under CLAIMS_AUDIT.md</span>
+  </footer>
+</body>
+</html>
