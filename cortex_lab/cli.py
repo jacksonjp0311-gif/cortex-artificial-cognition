@@ -637,6 +637,36 @@ def build_parser() -> argparse.ArgumentParser:
     sp_t4.add_argument("--receipt", default="", help="Optional path to save SHA-256 training lineage receipt JSON")
     sp_t4.set_defaults(func=cmd_train_4bit)
 
+    sp_d4 = sub.add_parser(
+        "distill-4bit",
+        help="Zero-label Context-to-4-Bit-Weights Sleep Distillation directly onto a persistent .gguf (v76.0)",
+    )
+    sp_d4.add_argument("--base", required=True, help="Local base .gguf file")
+    sp_d4.add_argument("--model", required=True, help="Matching HF architecture/tokenizer ID")
+    sp_d4.add_argument(
+        "--doc",
+        action="append",
+        required=True,
+        help="JSON spec file with {id, doc, unlabeled_questions}; repeat --doc to distill sequentially",
+    )
+    sp_d4.add_argument("--out", default="", help="Output .gguf path (safe copy by default)")
+    sp_d4.add_argument("--in-place", action="store_true", help="Mutate --base directly on disk")
+    sp_d4.add_argument("--layers", default="14-27", help="Layer filter e.g. '14-27' (default 14-27)")
+    sp_d4.add_argument("--rank", type=int, default=8, help="Awake working-buffer LoRA rank (default 8)")
+    sp_d4.add_argument("--alpha", type=float, default=16.0, help="Awake working-buffer LoRA alpha (default 16.0)")
+    sp_d4.add_argument("--steps", type=int, default=24, help="Distillation steps per document (default 24)")
+    sp_d4.add_argument("--lr", type=float, default=2.0e-3, help="Peak awake learning rate (default 2.0e-3)")
+    sp_d4.add_argument("--curv-rho", type=float, default=0.05, help="Woodbury Tikhonov damping rho (default 0.05)")
+    sp_d4.add_argument(
+        "--sleep-mode",
+        default="bilat-auto",
+        choices=["bilat-auto", "bilateral", "sr-stay", "sr", "nearest"],
+        help="4-bit sleep consolidation mode (default: bilat-auto)",
+    )
+    sp_d4.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"], help="Compute device (default auto)")
+    sp_d4.add_argument("--receipt", default="", help="Optional path to save SHA-256 distillation lineage receipt JSON")
+    sp_d4.set_defaults(func=cmd_distill_4bit)
+
     sp_tl = sub.add_parser(
         "tracelab",
         help="TraceLab Genesis geometric reasoning track (verify, verify-v02, verify-v03, verify-v04, infer)",
@@ -791,6 +821,32 @@ def cmd_train_4bit(args: argparse.Namespace) -> int:
         sleep_mode=args.sleep_mode,
         grow_highways=not bool(args.no_grow_hb),
         threads=int(args.threads),
+        receipt_path=args.receipt or None,
+    )
+    print(json.dumps(rec, indent=2))
+    return 0
+
+
+def cmd_distill_4bit(args: argparse.Namespace) -> int:
+    from cortex_lab.streaming_4bit_autograd import run_cli_distill_4bit
+
+    if not args.in_place and not args.out:
+        print("Error: provide --out <path.gguf> (or pass --in-place).", file=sys.stderr)
+        return 2
+    rec = run_cli_distill_4bit(
+        base_gguf=args.base,
+        hf_model=args.model,
+        doc_specs_json=list(args.doc),
+        out_gguf=args.out or None,
+        in_place=bool(args.in_place),
+        layers=args.layers,
+        rank=int(args.rank),
+        lora_alpha=float(args.alpha),
+        steps=int(args.steps),
+        lr=float(args.lr),
+        curv_rho=float(args.curv_rho),
+        sleep_mode=args.sleep_mode,
+        device=args.device,
         receipt_path=args.receipt or None,
     )
     print(json.dumps(rec, indent=2))

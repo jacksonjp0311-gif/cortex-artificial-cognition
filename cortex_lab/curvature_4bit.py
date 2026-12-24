@@ -308,6 +308,74 @@ def merge_hessian_banks_lowrank(
     return out
 
 
+def merge_dual_core_highway_bank(
+    hb_core: dict[str, dict[str, Any]],
+    task_banks: list[dict[str, dict[str, Any]]],
+    *,
+    core_k: int = 32,
+    novel_k: int = 32,
+    novel_weight: float = 0.85,
+) -> dict[str, dict[str, Any]]:
+    """
+    Dual-Core + Novelty-Residual Harmonic Highway Bank (`H_dual`, CORTEX v76.0):
+      1. Permanently locks `H_0`'s top-`core_k` general-language eigenvectors with
+         non-decaying weight `1.0` (curing the `(1 + w)^T` exponential dilution of `H_0`
+         and Task 1 under iterative `merge_hessian_banks_lowrank` at large `T`).
+      2. Projects every past task `s`'s trace-normalized covariance orthogonal to `V_core`
+         and averages all tasks with equal harmonic weight `1 / T` so Task 1 retains exact
+         equal representation alongside Task `T`.
+      3. Combines `V_core` and the top-`novel_k` orthogonal task directions into a compact
+         `top_k <= core_k + novel_k` bank without materializing a `d_in x d_in` matrix.
+    """
+    import copy as _copy
+
+    if not task_banks:
+        return _copy.deepcopy(hb_core)
+    out: dict[str, dict[str, Any]] = {}
+    n_t = float(len(task_banks))
+    for m, ec in hb_core.items():
+        ck = min(int(core_k), ec["V_hw"].shape[1])
+        Vc = ec["V_hw"][:, :ck].astype(np.float64)
+        evc = np.maximum(ec["evals"][:ck].astype(np.float64), 0.0)
+        tr_c = max(float(ec["total_trace"]), 1e-12)
+
+        nov_cols = []
+        for tb in task_banks:
+            if m not in tb:
+                continue
+            et = tb[m]
+            tr_t = max(float(et["total_trace"]), 1e-12)
+            Mt = et["V_hw"].astype(np.float64) * np.sqrt(np.maximum(et["evals"], 0.0) / tr_t)[None, :]
+            Mt_perp = Mt - Vc @ (Vc.T @ Mt)
+            nov_cols.append(Mt_perp / math.sqrt(n_t))
+        if not nov_cols:
+            out[m] = _copy.deepcopy(ec)
+            continue
+        M_nov = np.hstack(nov_cols)
+        Un, Sn, _ = np.linalg.svd(M_nov, full_matrices=False)
+        kn = min(int(novel_k), Un.shape[1])
+        evn = Sn[:kn] ** 2
+        tr_nov = max(float(np.sum(Sn ** 2)), 1e-12)
+        scale_n = float(novel_weight) * (tr_c / tr_nov)
+
+        V_all = np.hstack([Vc, Un[:, :kn]])
+        ev_all = np.concatenate([evc, evn * scale_n])
+        order = np.argsort(ev_all)[::-1]
+        V_hw = V_all[:, order].copy()
+        ev_sorted = ev_all[order].copy()
+        tot_tr = tr_c * (1.0 + float(novel_weight))
+        out[m] = {
+            "V_hw": V_hw,
+            "evals": ev_sorted,
+            "V_mu": build_v_mu_from_spectrum(V_hw, ev_sorted),
+            "n_tokens": int(ec["n_tokens"]) + sum(int(tb[m]["n_tokens"]) for tb in task_banks if m in tb),
+            "d_in": int(ec["d_in"]),
+            "total_trace": tot_tr,
+            "captured_energy_pct": round(100.0 * float(np.sum(ev_sorted)) / max(tot_tr, 1e-18), 2),
+        }
+    return out
+
+
 def precondition_grad_woodbury_fp64(
     G: np.ndarray,
     V_hw: np.ndarray,
