@@ -1,0 +1,37 @@
+{
+  "schema_version": "cortex.v74_1_preregistration.v1",
+  "timestamp_utc": "2026-12-24T11:06:00Z",
+  "paper": "CORTEX Paper XVI Follow-Up (v74.1): Trilateral Subspace Locking (U_r, V_mu, V_r) & Scale-Invariant T=40 Continual Capacity Cure",
+  "prior_receipt": {
+    "path": "data/v74_0_unified_4bit_plasticity_proof.json",
+    "sha256": "379d6ff9e641a5a196e621f41c09e048b1363c8d431e581fc36c54257a3a655e",
+    "discovery": "In v74.0 U2 (all 98 Q4_K_M matrices + 9mark9 LoRA), guarding only benign highways V_mu cut curvature energy 35x and OOD KL 2.67x but deflected rounding error into the LoRA's own right input space V_r (8.2x e_Vr spike on down_proj -> fin_KL=0.0612b). In U4 (T=40), c0=10.0 hit 20.4x curv energy cut & 4.90x gen_KL cut at 91.34% ret (0.66pp below 92%)."
+  },
+  "preregistered_checks": {
+    "V1_trilateral_vjoint_cures_98_matrix_fin_kl_while_beating_sr_everywhere": {
+      "description": "Across ALL 98 real bartowski Q4_K_M matrices (L14..L27, all 7 projections) + real 9mark9 r=16 LoRA, Trilateral bilat-auto (locking U_r left + V_joint=[V_mu, V_r] right, 0 RNG) slashes fin_KL >=3.5x vs V_mu-only (v74.0 0.0612b -> <=0.015b), beats Vanilla SR on Frobenius floor (>=12% cut), cuts benign curvature energy >=10x (curv_E <= 0.31x SR), AND beats Vanilla SR on BOTH gen_KL and ood_KL with >=95% retention and 0 shrunk scales.",
+      "targets": {
+        "trilat_wt_ret_pct_ge": 95.0,
+        "trilat_fin_kl_le_bits": 0.015,
+        "trilat_fin_kl_cut_vs_vmu_only_ge_x": 3.5,
+        "trilat_frob_lt_ratio_of_sr": 0.88,
+        "trilat_curv_energy_cut_vs_sr_ge_x": 10.0,
+        "trilat_gen_kl_lt_sr": true,
+        "trilat_ood_kl_lt_sr": true,
+        "shrunk_blocks_eq": 0
+      }
+    },
+    "V2_trilateral_t40_160_dirs_passes_92pct_and_15x_capacity": {
+      "description": "Across T=1,5,10,20,40 sequential orthogonal rank-4 tasks (160 dirs) on 14 persistent Q4_K o_proj layers (0 FP32 master), Trilateral bilat-auto (c0=12.0, locking U_step + [V_mu, V_step], 0 RNG) clears >=92% retention at T=40 while achieving >=15x lower benign curvature energy, >=35% lower Frobenius noise, >=3.0x cleaner gen_KL, >=2.0x cleaner ood_KL, and fewer changed weights than Vanilla SR.",
+      "targets": {
+        "t40_wt_ret_pct_ge": 92.0,
+        "t40_curv_energy_cut_vs_sr_ge_x": 15.0,
+        "t40_frob_reduction_vs_sr_pct_ge": 35.0,
+        "t40_gen_kl_cut_vs_sr_ge_x": 3.0,
+        "t40_ood_kl_cut_vs_sr_ge_x": 2.0,
+        "t40_changed_pct_lt_sr": true,
+        "shrunk_blocks_eq": 0
+      }
+    }
+  }
+}
