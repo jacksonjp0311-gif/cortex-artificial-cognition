@@ -46,7 +46,7 @@ def _file_sha256(rel: str) -> str | None:
 
 def cmd_info(_args: argparse.Namespace) -> int:
     root = _repo_root()
-    print(f"CORTEX Lab v{__version__} — Open Glass-Box Interpretability & Weight-Space Systems")
+    print(f"CORTEX Lab v{__version__} - Open Glass-Box Interpretability & Weight-Space Systems")
     print(f"Repository Root : {root}")
     print("-" * 78)
     receipts = [
@@ -244,7 +244,7 @@ def cmd_cartridges(_args: argparse.Namespace) -> int:
     from cortex_lab.cartridge import list_cartridges
     cdir = _repo_root() / "cartridges"
     items = list_cartridges(cdir)
-    print(f"CORTEX Studio v{__version__} — Signed .ctx Cognitive Cartridges ({len(items)} found in {cdir})")
+    print(f"CORTEX Studio v{__version__} - Signed .ctx Cognitive Cartridges ({len(items)} found in {cdir})")
     print("-" * 78)
     for c in items:
         if c.get("error"):
@@ -601,6 +601,42 @@ def build_parser() -> argparse.ArgumentParser:
     sb_com.add_argument("--quiet", action="store_true", help="Suppress per-tensor progress logs")
     sb_com.set_defaults(func=cmd_sleep_buffer)
 
+    sp_t4 = sub.add_parser(
+        "train-4bit",
+        help="Master-weight-free Awake-Sleep continual 4-bit trainer directly onto a persistent .gguf (v75.0)",
+    )
+    sp_t4.add_argument("--base", required=True, help="Local base .gguf file (single or shard 1)")
+    sp_t4.add_argument("--model", required=True, help="Matching HF architecture/tokenizer ID for forward/backward")
+    sp_t4.add_argument(
+        "--task",
+        action="append",
+        required=True,
+        help="JSONL file with {prompt, target} rows; repeat --task to train sequentially with sleep consolidation",
+    )
+    sp_t4.add_argument("--out", default="", help="Output .gguf path (safe copy by default)")
+    sp_t4.add_argument("--in-place", action="store_true", help="Mutate --base directly on disk")
+    sp_t4.add_argument("--hb", default="", help="Optional initial Hessian highway bank .npz")
+    sp_t4.add_argument("--save-hb", default="", help="Optional path to save final grown cumulative highway bank .npz")
+    sp_t4.add_argument("--layers", default="14-27", help="Layer filter e.g. '14-27' or 'all' (default 14-27)")
+    sp_t4.add_argument("--rank", type=int, default=8, help="Awake working-buffer LoRA rank (default 8)")
+    sp_t4.add_argument("--alpha", type=float, default=16.0, help="Awake working-buffer LoRA alpha (default 16.0)")
+    sp_t4.add_argument("--steps", type=int, default=12, help="AdamW steps per awake task (default 12)")
+    sp_t4.add_argument("--batch-size", type=int, default=4, help="Micro-batch size (default 4)")
+    sp_t4.add_argument("--lr", type=float, default=1.2e-3, help="Peak awake learning rate (default 1.2e-3)")
+    sp_t4.add_argument("--max-len", type=int, default=128, help="Max token length per example (default 128)")
+    sp_t4.add_argument("--no-curv-awake", action="store_true", help="Disable Woodbury H_cum^{-1} awake preconditioning")
+    sp_t4.add_argument("--curv-rho", type=float, default=0.05, help="Woodbury Tikhonov damping rho (default 0.05)")
+    sp_t4.add_argument(
+        "--sleep-mode",
+        default="bilat-auto",
+        choices=["bilat-auto", "bilateral", "sr-stay", "sr", "nearest"],
+        help="4-bit sleep consolidation mode (default: bilat-auto)",
+    )
+    sp_t4.add_argument("--no-grow-hb", action="store_true", help="Disable cumulative H_cum growth after each task")
+    sp_t4.add_argument("--threads", type=int, default=6, help="CPU threads (default 6, 0.0 MB GPU VRAM)")
+    sp_t4.add_argument("--receipt", default="", help="Optional path to save SHA-256 training lineage receipt JSON")
+    sp_t4.set_defaults(func=cmd_train_4bit)
+
     sp_tl = sub.add_parser(
         "tracelab",
         help="TraceLab Genesis geometric reasoning track (verify, verify-v02, verify-v03, verify-v04, infer)",
@@ -727,6 +763,38 @@ def cmd_sleep_buffer(args: argparse.Namespace) -> int:
         print(json.dumps(summary, indent=2))
         return 0
     return 2
+
+
+def cmd_train_4bit(args: argparse.Namespace) -> int:
+    from cortex_lab.sleep_trainer_4bit import run_cli_train_4bit
+
+    if not args.in_place and not args.out:
+        print("Error: provide --out <path.gguf> (or pass --in-place).", file=sys.stderr)
+        return 2
+    rec = run_cli_train_4bit(
+        base_gguf=args.base,
+        hf_model=args.model,
+        tasks_jsonl=list(args.task),
+        out_gguf=args.out or None,
+        in_place=bool(args.in_place),
+        hessian_bank_path=args.hb or None,
+        save_hb_out=args.save_hb or None,
+        layers=args.layers,
+        rank=int(args.rank),
+        lora_alpha=float(args.alpha),
+        steps=int(args.steps),
+        batch_size=int(args.batch_size),
+        lr=float(args.lr),
+        max_len=int(args.max_len),
+        curv_awake=not bool(args.no_curv_awake),
+        curv_rho=float(args.curv_rho),
+        sleep_mode=args.sleep_mode,
+        grow_highways=not bool(args.no_grow_hb),
+        threads=int(args.threads),
+        receipt_path=args.receipt or None,
+    )
+    print(json.dumps(rec, indent=2))
+    return 0
 
 
 def cmd_tracelab(args: argparse.Namespace) -> int:

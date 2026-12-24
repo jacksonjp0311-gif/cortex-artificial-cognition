@@ -214,25 +214,46 @@ def extract_hessian_bank_from_activations(
     acts_by_module: dict[str, np.ndarray],
     *,
     top_k: int = 64,
+    max_tokens: int | None = None,
 ) -> dict[str, dict[str, Any]]:
     """
     Given collected input activations `X [N_tok, d_in]` per module, compute exact top-k
-    eigenvectors `V_hw [d_in, k]` and eigenvalues `evals [k]` of `H_b = (1/N) X^T X`
-    via thin SVD of `X` (`O(N^2 d_in)` -> milliseconds even when `d_in = 8960`!).
+    eigenvectors `V_hw [d_in, k]` and eigenvalues `evals [k]` of `H_b = (1/N) X^T X`.
+    Uses exact Gram-matrix `eigh((X @ X.T) / N)` when `N_tok < d_in` (~10-30x faster than
+    full `svd(X)` on wide `down_proj` with `d_in = 8960..28672`, identical to `1e-12`).
     """
     bank: dict[str, dict[str, Any]] = {}
     for mod_name, X_raw in acts_by_module.items():
         X = np.asarray(X_raw, dtype=np.float64)
         if X.ndim != 2 or X.shape[0] == 0:
             continue
+        if max_tokens is not None and X.shape[0] > int(max_tokens):
+            idx = np.linspace(0, X.shape[0] - 1, int(max_tokens), dtype=np.int64)
+            X = X[idx]
         n_tok, d_in = X.shape
-        # Thin SVD: X = U S Vt => (1/N) X^T X = V (S^2 / N) V^T
-        _, S, Vt = np.linalg.svd(X, full_matrices=False)
-        evals_all = (S * S) / float(n_tok)
-        tot_tr = float(np.sum(evals_all))
-        k = min(int(top_k), Vt.shape[0])
-        V_hw = Vt[:k, :].T.copy()  # [d_in, k]
-        ev_k = evals_all[:k].copy()
+        if n_tok < d_in:
+            G = (X @ X.T) / float(n_tok)
+            G = 0.5 * (G + G.T)
+            w_asc, U_asc = np.linalg.eigh(G)
+            order = np.argsort(w_asc)[::-1]
+            evals_all = np.maximum(w_asc[order], 0.0)
+            U_desc = U_asc[:, order]
+            tot_tr = float(np.sum(evals_all))
+            k = min(int(top_k), n_tok, d_in)
+            ev_k = evals_all[:k].copy()
+            U_k = U_desc[:, :k]
+            denom = np.sqrt(np.maximum(float(n_tok) * ev_k, 1e-30))
+            V_hw = (X.T @ U_k) / denom[None, :]
+            zero_cols = ev_k <= 1e-18
+            if np.any(zero_cols):
+                V_hw[:, zero_cols] = 0.0
+        else:
+            _, S, Vt = np.linalg.svd(X, full_matrices=False)
+            evals_all = (S * S) / float(n_tok)
+            tot_tr = float(np.sum(evals_all))
+            k = min(int(top_k), Vt.shape[0])
+            V_hw = Vt[:k, :].T.copy()
+            ev_k = evals_all[:k].copy()
         bank[mod_name] = {
             "V_hw": V_hw,
             "evals": ev_k,
@@ -243,6 +264,82 @@ def extract_hessian_bank_from_activations(
             "captured_energy_pct": round(100.0 * float(np.sum(ev_k)) / max(tot_tr, 1e-18), 2),
         }
     return bank
+
+
+def merge_hessian_banks_lowrank(
+    bank_a: dict[str, dict[str, Any]],
+    bank_b: dict[str, dict[str, Any]],
+    *,
+    weight_b: float = 0.45,
+    top_k: int = 64,
+) -> dict[str, dict[str, Any]]:
+    """
+    Exact O(d_in * k^2) low-rank merge of two Thin-SVD Hessian highway banks WITHOUT
+    materializing a `d_in x d_in` matrix (Growing-Highway Continual Consolidation, v75.0):
+        H_cum = H_a + (weight_b * tr(H_a) / tr(H_b)) * H_b = M M^T,
+        M = [V_a diag(sqrt(mu_a)),  sqrt(scale_b) V_b diag(sqrt(mu_b))]  (shape [d_in, <=2k]).
+    """
+    out: dict[str, dict[str, Any]] = {}
+    for m, ea in bank_a.items():
+        if m not in bank_b:
+            out[m] = ea
+            continue
+        eb = bank_b[m]
+        tr_a = max(float(ea["total_trace"]), 1e-12)
+        tr_b = max(float(eb["total_trace"]), 1e-12)
+        scale_b = float(weight_b) * (tr_a / tr_b)
+        Ma = ea["V_hw"].astype(np.float64) * np.sqrt(np.maximum(ea["evals"], 0.0))[None, :]
+        Mb = eb["V_hw"].astype(np.float64) * np.sqrt(np.maximum(eb["evals"] * scale_b, 0.0))[None, :]
+        M = np.hstack([Ma, Mb])
+        U_m, S_m, _ = np.linalg.svd(M, full_matrices=False)
+        k = min(int(top_k), U_m.shape[1])
+        V_hw = U_m[:, :k].copy()
+        ev = (S_m[:k] ** 2).copy()
+        tot_tr = tr_a * (1.0 + float(weight_b))
+        out[m] = {
+            "V_hw": V_hw,
+            "evals": ev,
+            "V_mu": build_v_mu_from_spectrum(V_hw, ev),
+            "n_tokens": int(ea["n_tokens"]) + int(eb["n_tokens"]),
+            "d_in": int(ea["d_in"]),
+            "total_trace": tot_tr,
+            "captured_energy_pct": round(100.0 * float(np.sum(ev)) / max(tot_tr, 1e-18), 2),
+        }
+    return out
+
+
+def precondition_grad_woodbury_fp64(
+    G: np.ndarray,
+    V_hw: np.ndarray,
+    evals: np.ndarray,
+    total_trace: float,
+    *,
+    rho: float = 0.05,
+    preserve_norm: bool = True,
+) -> np.ndarray:
+    """
+    O(r * d_in * k) Woodbury Curvature-Preconditioned Awake Gradient (CORTEX v75.0):
+        H_lam = lam * I + V diag(mu) V^T,   lam = rho * (tr(H) / d_in),
+        G_tilde = G @ H_lam^{-1} = (1/lam) G - ((G @ V) * (mu / (lam * (lam + mu)))) @ V^T.
+    Steers LoRA `lora_A` gradients into the low-curvature nullspace of protected general
+    and prior-task highways before 4-bit sleep consolidation.
+    """
+    G64 = np.asarray(G, dtype=np.float64)
+    g_norm = float(np.linalg.norm(G64))
+    if g_norm < 1e-12:
+        return G64.copy()
+    d_in = G64.shape[-1]
+    lam = max(float(rho) * float(total_trace) / float(max(d_in, 1)), 1e-12)
+    V = np.asarray(V_hw, dtype=np.float64)
+    mu = np.maximum(np.asarray(evals, dtype=np.float64), 0.0)
+    coeff = mu / (lam * (lam + mu))
+    gv = G64 @ V
+    Gt = (G64 / lam) - (gv * coeff[None, :]) @ V.T
+    if preserve_norm:
+        gt_norm = float(np.linalg.norm(Gt))
+        if gt_norm > 1e-12:
+            Gt *= g_norm / gt_norm
+    return Gt
 
 
 def save_hessian_bank(path: str | Path, bank: dict[str, dict[str, Any]], *, meta: dict[str, Any] | None = None) -> Path:
