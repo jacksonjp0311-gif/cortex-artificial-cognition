@@ -1,0 +1,87 @@
+{
+  "schema_version": "cortex.v76_0_preregistration.v1",
+  "paper": "CORTEX Paper XVIII (v76.0): Hardware ROCm GPU Streaming 4-Bit Continual Learning, Discrete Lattice Highway Denoising, Deep Multi-Epoch Stability, and Zero-Label Context-to-4-Bit-Weights Sleep Distillation",
+  "pre_execution_policy": "CLAIMS_AUDIT.md Rule #5 standalone pre-execution preregistration commit. Zero edits permitted after running scripts/run_v76_0_gpu_streaming_and_distill_proof.py.",
+  "hardware_setup": {
+    "gpu_awake_engine": "AMD Radeon(TM) 8060S Graphics (PyTorch ROCm 7.13, zero C++ extensions, O(1-layer) streaming Q4_K/Q6_K autograd)",
+    "sleep_consolidation": "Deterministic FP64 BLAS-3 Trilateral bilat-auto (0 RNG, 0 shrunk scales)",
+    "live_llama_cpp_check": "Isolated CPU llama-server.exe (-ngl 0 -t 6 --port 18899, CREATE_NO_WINDOW) on real patched binary .gguf"
+  },
+  "public_artifacts": {
+    "gguf_repo": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+    "gguf_file": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+    "hf_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "target_layers": "L14..L27 self_attn.o_proj + mlp.down_proj (28 matrices, 225,705,984 base params)",
+    "x2_x3_benchmarks": [
+      {"id": "T1_GSM8K", "dataset": "openai/gsm8k (main)", "train": "train[:48]", "eval": "test[:24]"},
+      {"id": "T2_HumanEval", "dataset": "openai/openai_humaneval", "train": "test[0:48]", "eval": "test[110:134]"},
+      {"id": "T3_TruthfulQA", "dataset": "truthfulqa/truthful_qa (multiple_choice)", "train": "validation[0:48]", "eval": "validation[600:648] (NLL + 48-item MC1)"},
+      {"id": "T4_SimpleQA", "dataset": "basicv8vc/SimpleQA", "train": "test[0:48]", "eval": "test[500:532]"}
+    ],
+    "x4_zero_label_specs": [
+      "Doc1_Kestrel (5 unseen distributed-protocol rules, 5 unlabeled train Qs, 5 strictly held-out paraphrased eval Qs)",
+      "Doc2_Helios (5 unseen cryogenic-magnet rules, 5 unlabeled train Qs, 5 strictly held-out paraphrased eval Qs)",
+      "Doc3_Vesper (5 unseen storage-SDK rules, 5 unlabeled train Qs, 5 strictly held-out paraphrased eval Qs)",
+      "Doc4_Boreal (5 unseen arctic-triage rules, 5 unlabeled train Qs, 5 strictly held-out paraphrased eval Qs)"
+    ],
+    "untouched_invariants": [
+      "Salesforce/wikitext (wikitext-2-raw-v1, 20 held-out test paragraphs)",
+      "GENERAL_EVAL_PROMPTS KL (bits vs untouched Base Q4_K_M)",
+      "OOD_TAIL_8 Multilingual KL (bits vs untouched Base Q4_K_M)"
+    ]
+  },
+  "preregistered_checks": {
+    "X1_rocm_gpu_streaming_autograd_and_vram_audit": {
+      "description": "Vectorized pure-PyTorch Q4_K/Q6_K O(1-layer) streaming autograd matches exact dequantization and gradients on AMD Radeon 8060S ROCm, saves >=2500 MB real measured GPU peak VRAM vs FP32 AdamW, and accelerates awake training >=4.0x vs v75.0 CPU.",
+      "targets": {
+        "q4k_q6k_dequant_max_err_le": 1e-5,
+        "streaming_grad_max_err_le": 1e-4,
+        "vram_saved_vs_fp32_adamw_mb_ge": 2500.0,
+        "streaming_peak_vram_lt_bf16_peak": true,
+        "gpu_vs_cpu_awake_speedup_ge_x": 4.0
+      }
+    },
+    "X2_dlhd_physics_and_nullinit_postadam_dualh": {
+      "description": "Falsifies trivial 0.967x amplitude shrinkage, proves Nullspace-Init + Post-Adam Woodbury + Dual-Core H_dual achieves near-zero/negative forgetting and ties/beats 16-bit while 4-bit Trilateral sleep remains cleaner than continuous 16-bit on general KL.",
+      "targets": {
+        "scaled0967_falsified_gen_kl_ge_bits": 1.2,
+        "v76_mean_final_nll_le": 1.225,
+        "v76_mean_forgetting_nll_le": 0.005,
+        "v76_tqa_mc1_acc_pct_ge": 35.0,
+        "v76_wikitext_ppl_le": 17.7,
+        "v76_gen_kl_lt_bf16_nullinit": true,
+        "v76_ood_kl_le_bits": 0.06,
+        "v76_shrunk_blocks_eq": 0
+      }
+    },
+    "X3_deep_48step_multi_epoch_stress_test": {
+      "description": "Under 4x deeper 48-step multi-epoch training (4 full epochs/task), Sleep4Bit_v76_48step decisively beats Fixed-Rank QLoRA on mean NLL, forgetting, WikiText-2 PPL, and OOD KL with 0 shrunk scales.",
+      "targets": {
+        "v76_48_mean_nll_le": 1.45,
+        "v76_48_beats_qlora_48_nll": true,
+        "v76_48_forgetting_le": 0.025,
+        "v76_48_wikitext_ppl_le": 20.0,
+        "qlora_48_wikitext_ppl_ge": 22.0,
+        "v76_48_ood_kl_cut_vs_qlora_ge_x": 3.0,
+        "v76_48_shrunk_blocks_eq": 0
+      }
+    },
+    "X4_zero_label_context_to_4bit_distillation_and_live_llamacpp": {
+      "description": "Zero-label Context-to-4-Bit-Weights Sleep Distillation across 4 sequential unseen specs (clean chat-template self-teacher, 0 human labels) beats QLoRA and Vanilla SR by >=25 pp on held-out paraphrased zero-context generation, preserves WikiText-2, reloads bit-for-bit from a 1:1 binary .gguf, and runs live in stock llama.cpp (llama-server.exe) at >=90% native decode tok/s parity with >=65% zero-context recall.",
+      "targets": {
+        "base_zero_context_recall_eq_pct": 0.0,
+        "in_context_teacher_recall_ge_pct": 90.0,
+        "v76_distill_zero_ctx_recall_ge_pct": 70.0,
+        "v76_distill_beats_qlora_by_pp_ge": 25.0,
+        "v76_distill_beats_sr_by_pp_ge": 25.0,
+        "v76_distill_wikitext_ppl_le": 18.2,
+        "v76_distill_shrunk_blocks_eq": 0,
+        "disk_gguf_exact_byte_size_preserved": true,
+        "disk_reload_raw_bytes_bit_exact": true,
+        "llama_cpp_base_zero_ctx_recall_eq_pct": 0.0,
+        "llama_cpp_v76_zero_ctx_recall_ge_pct": 65.0,
+        "llama_cpp_decode_tok_s_ratio_ge": 0.9
+      }
+    }
+  }
+}
