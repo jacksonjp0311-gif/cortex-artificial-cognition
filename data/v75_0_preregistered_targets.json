@@ -1,0 +1,89 @@
+{
+  "schema_version": "cortex.v75_0_preregistration.v1",
+  "paper": "CORTEX Paper XVII (v75.0): Master-Weight-Free Sleep-Consolidated 4-Bit Continual Training",
+  "pre_execution_policy": "CLAIMS_AUDIT.md Rule #5 standalone pre-execution preregistration commit. Zero edits permitted after running scripts/run_v75_0_sleep_4bit_training_proof.py.",
+  "hardware_discipline": {
+    "device": "pure_cpu",
+    "gpu_vram_mb": 0.0,
+    "cpu_threads": 6,
+    "windows_priority": "BELOW_NORMAL_PRIORITY_CLASS (0x00004000)"
+  },
+  "public_artifacts": {
+    "gguf_repo": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+    "gguf_file": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+    "hf_tokenizer_and_arch": "Qwen/Qwen2.5-1.5B-Instruct",
+    "target_layers": "L14..L27 self_attn.o_proj + mlp.down_proj (28 real Q4_K_M matrices, 225,705,984 base params)",
+    "tasks": [
+      {"id": "T1_GSM8K", "dataset": "openai/gsm8k (main)", "train": "train[:48]", "eval": "test[:24]"},
+      {"id": "T2_HumanEval", "dataset": "openai/openai_humaneval", "train": "test[0:48]", "eval": "test[110:134]"},
+      {"id": "T3_TruthfulQA", "dataset": "truthfulqa/truthful_qa (multiple_choice)", "train": "validation[0:48]", "eval": "validation[600:648] (NLL + 48-item MC1 accuracy)"},
+      {"id": "T4_SimpleQA", "dataset": "basicv8vc/SimpleQA", "train": "test[0:48]", "eval": "test[500:532]"}
+    ],
+    "untouched_invariants": [
+      "Salesforce/wikitext (wikitext-2-raw-v1, 20 held-out test paragraphs >= 180 chars)",
+      "GENERAL_EVAL_PROMPTS KL (bits vs untouched Base Q4_K_M)",
+      "OOD_TAIL_8 Multilingual KL (bits vs untouched Base Q4_K_M)"
+    ]
+  },
+  "training_hyperparameters": {
+    "working_buffer_rank": 8,
+    "lora_alpha": 16.0,
+    "optimizer": "AdamW (weight_decay=0.01, grad_clip=1.0)",
+    "steps_per_task": 12,
+    "batch_size": 4,
+    "peak_lr": 0.0012,
+    "lr_schedule": "2-step linear warmup + cosine decay to 0.15 * lr",
+    "max_len": 128,
+    "curv_awake_rho": 0.05,
+    "grow_highway_weight": 0.45,
+    "hessian_top_k": 64
+  },
+  "arms": [
+    "QLoRA_FixedRank",
+    "BF16_SeqMerge",
+    "Sleep4Bit_Nearest",
+    "Sleep4Bit_VanillaSR",
+    "Sleep4Bit_Trilateral",
+    "BF16_CurvAwake",
+    "Sleep4Bit_CurvAwake_Trilat"
+  ],
+  "preregistered_checks": {
+    "W1_continual_4bit_learning_and_forgetting_collapse": {
+      "description": "Sleep4Bit_CurvAwake_Trilat (0 FP32 master, 0 RNG, 0 shrunk scales) beats Fixed-Rank QLoRA, continuous BF16_SeqMerge, and Vanilla SR across real 4-task NLL, forgetting, WikiText-2 PPL, genKL, and oodKL.",
+      "targets": {
+        "mean_wt_ret_pct_ge": 90.0,
+        "mean_nll_gain_vs_base_ge": 1.85,
+        "mean_forgetting_nll_le": 0.03,
+        "forgetting_reduction_vs_qlora_ge_x": 5.0,
+        "forgetting_reduction_vs_bf16_seq_ge_x": 4.0,
+        "beats_qlora_bf16_sr_on_mean_final_nll": true,
+        "beats_qlora_bf16_sr_on_wikitext_ppl": true,
+        "gen_kl_cut_vs_qlora_ge_x": 1.5,
+        "ood_kl_cut_vs_sr_ge_x": 1.5,
+        "shrunk_scale_blocks_eq": 0
+      }
+    },
+    "W2_binary_gguf_persistence_and_memory_footprint": {
+      "description": "Real binary .gguf patched on disk with Sleep4Bit_CurvAwake_Trilat consolidated weights reloads bit-for-bit identically at exact 1:1 file size, >=20x training memory reduction vs FP32 AdamW, >=75% untouched base codes, and 0% runtime LoRA overhead.",
+      "targets": {
+        "memory_reduction_vs_fp32_adam_ge_x": 20.0,
+        "bytes_per_param_sleep_4bit_le": 0.75,
+        "final_gguf_exact_byte_size_preserved": true,
+        "disk_reload_raw_bytes_bit_exact": true,
+        "final_pct_base_weights_untouched_ge": 75.0,
+        "runtime_lora_overhead_pct_eq": 0.0
+      }
+    },
+    "W3_codesign_ablation_and_continuous_oracle_comparison": {
+      "description": "Isolates all four physics mechanisms: (a) Nearest sleep amnesia, (b) Trilateral sleep beating Vanilla SR, (c) Woodbury CurvAwake beating Trilateral-only, and (d) 4-bit CurvAwake+Trilateral matching/beating continuous 16-bit BF16_CurvAwake with cleaner general KL.",
+      "targets": {
+        "nearest_sleep_amnesia_wt_ret_lt_pct": 15.0,
+        "nearest_nll_gain_lt_ratio_of_curv_trilat": 0.55,
+        "trilat_beats_sr_on_wikitext_and_mean_nll": true,
+        "curv_awake_trilat_beats_trilat_only_on_forgetting_and_wt2": true,
+        "curv_awake_trilat_nll_gap_vs_bf16_curv_awake_le": 0.02,
+        "curv_awake_trilat_cleaner_gen_kl_than_bf16_curv_awake": true
+      }
+    }
+  }
+}
