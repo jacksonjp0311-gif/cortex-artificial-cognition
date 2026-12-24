@@ -1,0 +1,33 @@
+{
+  "schema_version": "cortex.v73_1_preregistration.v1",
+  "timestamp_utc": "2026-12-24T08:51:00Z",
+  "paper": "CORTEX Paper XV Follow-Up (v73.1): Curing the Fine-Block Dynamic-Range Overflow Tax in Step-Size-Weighted (sr-hb) Absorption",
+  "prior_partial_pass_receipt": {
+    "path": "data/v73_0_bilateral_curvature_lattice_proof.json",
+    "sha256": "72eefcd018c4143592273e01fa6074e8c33c7b9158660120568c487156bdd1ee",
+    "discovery": "In v73.0 P3, unclamped sr-hb (beta=1.0, clip=[0.1,20.0]) broke Vanilla SR's Frobenius floor (28.960 -> 27.928) but magnified deltas up to 10x into narrow fine blocks, triggering an 8.7x scale-overflow surge (2,857 -> 24,786 grown blocks) that degraded live gen_KL (0.01356b -> 0.01575b)."
+  },
+  "preregistered_checks": {
+    "H1_damped_sr_hb_beats_sr_on_frob_fin_and_gen_kl": {
+      "description": "On 98 real bartowski Q4_K_M matrices (L14..L27) + 9mark9 HF LoRA, headroom-bounded sr-hb (beta=0.5, h_clip=[0.5,4.0]) cuts grown blocks >=3.0x vs unclamped [0.1,20.0], breaks below Vanilla SR Frobenius floor, AND beats Vanilla SR on both fin_KL and gen_KL with >=95% retention and 0 shrunk scales.",
+      "targets": {
+        "grown_cut_vs_unclamped_ge_x": 3.0,
+        "frob_damped_lt_frob_sr": true,
+        "fin_kl_damped_lt_fin_kl_sr": true,
+        "gen_kl_damped_lt_gen_kl_sr": true,
+        "wt_ret_damped_ge_pct": 95.0,
+        "shrunk_blocks_eq": 0
+      }
+    },
+    "H2_coarse_only_attenuation_minimal_overflow": {
+      "description": "Coarse-only attenuation (beta=1.0, h_clip=[1.0,4.0], never magnifying fine blocks) cuts grown blocks >=5.0x vs unclamped [0.1,20.0], breaks below Vanilla SR Frobenius floor, and cuts fin_KL by >=20% vs Vanilla SR with 0 shrunk scales.",
+      "targets": {
+        "grown_cut_vs_unclamped_ge_x": 5.0,
+        "frob_coarse_lt_frob_sr": true,
+        "fin_kl_reduction_vs_sr_pct_ge": 20.0,
+        "wt_ret_coarse_ge_pct": 95.0,
+        "shrunk_blocks_eq": 0
+      }
+    }
+  }
+}
