@@ -514,9 +514,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp_mg.add_argument(
         "--mode",
         default="sr-stay",
-        choices=["sr-stay", "sr", "sr-hb", "sr-frob", "bilateral", "det-1ulp", "nearest"],
-        help="Absorption mode (default: sr-stay; sr fastest; sr-hb outlier-shielded; bilateral for DWM)",
+        choices=["sr-stay", "sr", "sr-hb", "sr-frob", "bilat-auto", "bilateral", "cube-sr", "det-1ulp", "nearest"],
+        help="Absorption mode (default: sr-stay; bilat-auto unified H_b^{1/2}; cube-sr balanced martingale)",
     )
+    sp_mg.add_argument("--hb", default="", help="Optional calibrated Hessian highway bank (.npz from cortex calibrate-hessian)")
     sp_mg.add_argument("--seed", type=int, default=42, help="RNG seed for stochastic rounding modes (default 42)")
     sp_mg.add_argument("--scale", type=float, default=None, help="Optional override for LoRA alpha/r scale factor")
     sp_mg.add_argument("--stay-alpha", type=float, default=0.01, help="StayPolish regularization weight (default 0.01)")
@@ -531,6 +532,74 @@ def build_parser() -> argparse.ArgumentParser:
     sp_mg.add_argument("--receipt", default="", help="Optional path to save SHA-256 merge JSON receipt")
     sp_mg.add_argument("--quiet", action="store_true", help="Suppress per-tensor progress logs")
     sp_mg.set_defaults(func=cmd_merge_gguf)
+
+    sp_cal = sub.add_parser(
+        "calibrate-hessian",
+        help="Extract & cache a compact benign curvature highway bank (hb_bank.npz) via pure-CPU thin SVD",
+    )
+    sp_cal.add_argument("--model", required=True, help="Hugging Face model ID or local model directory")
+    sp_cal.add_argument("--out", required=True, help="Output .npz path for the Hessian highway bank")
+    sp_cal.add_argument("--prompts", default="", help="Optional newline-delimited prompt file (defaults to 20 disjoint prompts)")
+    sp_cal.add_argument("--layers", default="all", help="Layer filter e.g. '14-27' or 'all' (default all)")
+    sp_cal.add_argument("--top-k", type=int, default=64, help="Top-k benign eigenvectors to store per layer (default 64)")
+    sp_cal.add_argument("--threads", type=int, default=6, help="CPU threads (default 6, 0.0 MB GPU VRAM)")
+    sp_cal.set_defaults(func=cmd_calibrate_hessian)
+
+    sp_sg = sub.add_parser(
+        "surgery-gguf",
+        help="Master-weight-free Curvature-Weighted DWM surgical editor directly on binary 4-bit .gguf files",
+    )
+    sp_sg.add_argument("--base", required=True, help="Local base .gguf file (single or shard 1)")
+    sp_sg.add_argument("--dir-bank", required=True, help="Direction bank .npz mapping module names to Q_dir vectors")
+    sp_sg.add_argument("--hb", required=True, help="Calibrated Hessian highway bank .npz (from cortex calibrate-hessian)")
+    sp_sg.add_argument("--out", default="", help="Output .gguf path (safe copy by default)")
+    sp_sg.add_argument("--in-place", action="store_true", help="Mutate --base directly on disk")
+    sp_sg.add_argument("--q-prot", default="", help="Optional protected subspace bank .npz (Q_prot)")
+    sp_sg.add_argument("--alpha", type=float, default=2.0, help="DWM strength (1.0=erase, 2.0=reverse; default 2.0)")
+    sp_sg.add_argument("--rho", type=float, default=10.0, help="Tikhonov damping factor rho (default 10.0)")
+    sp_sg.add_argument(
+        "--mode",
+        default="bilat-auto",
+        choices=["bilat-auto", "bilateral", "cube-sr", "sr-stay", "sr", "nearest"],
+        help="4-bit absorption mode (default: bilat-auto)",
+    )
+    sp_sg.add_argument("--layers", default="all", help="Optional layer filter (default all)")
+    sp_sg.add_argument("--receipt", default="", help="Optional SHA-256 surgical receipt JSON path")
+    sp_sg.add_argument("--quiet", action="store_true", help="Suppress per-tensor progress logs")
+    sp_sg.set_defaults(func=cmd_surgery_gguf)
+
+    sp_sb = sub.add_parser(
+        "sleep-buffer",
+        help="Upstream working-buffer consolidation engine for persistent 4-bit .gguf continual learning",
+    )
+    sb_sub = sp_sb.add_subparsers(dest="sb_action", required=True)
+    sb_push = sb_sub.add_parser("push", help="Stage a PEFT LoRA adapter into the working buffer (.cwb.npz)")
+    sb_push.add_argument("--buffer", required=True, help="Path to working buffer .cwb.npz")
+    sb_push.add_argument("--lora", required=True, help="HF repo_id, local PEFT dir, or .safetensors")
+    sb_push.add_argument("--tag", default="", help="Optional label for this staged update")
+    sb_push.add_argument("--scale", type=float, default=None, help="Optional LoRA scale override")
+    sb_push.set_defaults(func=cmd_sleep_buffer)
+
+    sb_ins = sb_sub.add_parser("inspect", help="Inspect oscillation cancellation ratio & pairwise cosine conflicts")
+    sb_ins.add_argument("--buffer", required=True, help="Path to working buffer .cwb.npz")
+    sb_ins.set_defaults(func=cmd_sleep_buffer)
+
+    sb_com = sb_sub.add_parser("commit", help="Cancel oscillation upstream and commit ONCE into a persistent .gguf")
+    sb_com.add_argument("--buffer", required=True, help="Path to working buffer .cwb.npz")
+    sb_com.add_argument("--base", required=True, help="Local base .gguf file")
+    sb_com.add_argument("--out", default="", help="Output .gguf path (safe copy by default)")
+    sb_com.add_argument("--in-place", action="store_true", help="Mutate --base directly on disk")
+    sb_com.add_argument("--hb", default="", help="Optional Hessian highway bank .npz for highway-shielded commit")
+    sb_com.add_argument(
+        "--mode",
+        default="bilat-auto",
+        choices=["bilat-auto", "bilateral", "sr-stay", "sr", "sr-hb", "cube-sr"],
+        help="Commit absorption mode (default: bilat-auto when --hb given, else sr-stay)",
+    )
+    sb_com.add_argument("--keep-buffer", action="store_true", help="Do not clear staged entries after commit")
+    sb_com.add_argument("--receipt", default="", help="Optional SHA-256 commit receipt path")
+    sb_com.add_argument("--quiet", action="store_true", help="Suppress per-tensor progress logs")
+    sb_com.set_defaults(func=cmd_sleep_buffer)
 
     sp_tl = sub.add_parser(
         "tracelab",
@@ -560,6 +629,7 @@ def cmd_merge_gguf(args: argparse.Namespace) -> int:
         layers=args.layers,
         rope_permute=args.rope_permute,
         in_place=bool(args.in_place),
+        hessian_bank_path=args.hb or None,
         verbose=not bool(args.quiet),
     )
     if args.receipt:
@@ -578,6 +648,85 @@ def cmd_merge_gguf(args: argparse.Namespace) -> int:
         ]
         print(json.dumps(summary, indent=2))
     return 0
+
+
+def cmd_calibrate_hessian(args: argparse.Namespace) -> int:
+    from cortex_lab.curvature_4bit import calibrate_hessian_bank_hf, save_hessian_bank
+    from cortex_lab.gguf_inplace_merger import _parse_layer_filter
+
+    prompts = None
+    if args.prompts:
+        prompts = [ln.strip() for ln in Path(args.prompts).read_text(encoding="utf-8").splitlines() if ln.strip()]
+    lyr_set = _parse_layer_filter(args.layers)
+    lyr_list = sorted(lyr_set) if lyr_set is not None else None
+    bank = calibrate_hessian_bank_hf(
+        args.model,
+        prompts=prompts,
+        layer_indices=lyr_list,
+        top_k=int(args.top_k),
+        cpu_threads=int(args.threads),
+    )
+    out_p = save_hessian_bank(args.out, bank, meta={"model": args.model, "top_k": int(args.top_k), "layers": args.layers})
+    mean_cap = round(sum(v["captured_energy_pct"] for v in bank.values()) / max(len(bank), 1), 2)
+    print(json.dumps({"saved": str(out_p), "modules": len(bank), "mean_captured_energy_pct": mean_cap}, indent=2))
+    return 0
+
+
+def cmd_surgery_gguf(args: argparse.Namespace) -> int:
+    from cortex_lab.gguf_surgery import apply_curvature_surgery_to_gguf
+
+    if not args.in_place and not args.out:
+        print("Error: provide --out <path.gguf> (or pass --in-place).", file=sys.stderr)
+        return 2
+    rec = apply_curvature_surgery_to_gguf(
+        base_gguf=args.base,
+        direction_bank=args.dir_bank,
+        hessian_bank_path=args.hb,
+        out_gguf=args.out or None,
+        in_place=bool(args.in_place),
+        q_prot_bank=args.q_prot or None,
+        alpha=float(args.alpha),
+        rho=float(args.rho),
+        mode=args.mode,
+        layers=args.layers,
+        receipt_path=args.receipt or None,
+        quiet=bool(args.quiet),
+    )
+    summary = {k: v for k, v in rec.items() if k != "per_tensor"}
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+def cmd_sleep_buffer(args: argparse.Namespace) -> int:
+    from cortex_lab.working_buffer import buffer_commit_to_gguf, buffer_inspect, buffer_push_lora
+
+    act = args.sb_action
+    if act == "push":
+        res = buffer_push_lora(args.buffer, args.lora, tag=args.tag or None, scale_override=args.scale)
+        print(json.dumps(res, indent=2))
+        return 0
+    if act == "inspect":
+        print(json.dumps(buffer_inspect(args.buffer), indent=2))
+        return 0
+    if act == "commit":
+        if not args.in_place and not args.out:
+            print("Error: provide --out <path.gguf> (or pass --in-place).", file=sys.stderr)
+            return 2
+        rec = buffer_commit_to_gguf(
+            args.buffer,
+            args.base,
+            out_gguf=args.out or None,
+            in_place=bool(args.in_place),
+            hessian_bank_path=args.hb or None,
+            mode=args.mode,
+            clear_after_commit=not bool(args.keep_buffer),
+            receipt_path=args.receipt or None,
+            quiet=bool(args.quiet),
+        )
+        summary = {k: v for k, v in rec.items() if k != "per_tensor"}
+        print(json.dumps(summary, indent=2))
+        return 0
+    return 2
 
 
 def cmd_tracelab(args: argparse.Namespace) -> int:

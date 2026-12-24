@@ -17,7 +17,9 @@ Supported merge modes (`--mode`):
   - `sr`                 : Pure O(m*n) Frozen-Scale Stochastic Rounding (fastest, 70B-ready)
   - `sr-hb`              : Headroom-Bounded Step-Size-Weighted (h_b, beta=0.5, clip=[0.5,4.0]) SR (breaks SR Frobenius floor)
   - `sr-frob`            : Frozen-Scale SR + Frobenius-Anchored 1-ULP Polish (lowest general KL)
-  - `bilateral`          : Deterministic Joint Bilateral 1-ULP Curvature-Lattice Absorption (preserves benign highways)
+  - `bilat-auto`         : Scale-Invariant H_b^{1/2} Joint Bilateral 1-ULP (v74.0 unified, 0 RNG, 0 deadzone)
+  - `bilateral`          : Deterministic Joint Bilateral 1-ULP Curvature-Lattice Absorption (fixed lam)
+  - `cube-sr`            : Balanced Martingale Cube-Lattice SR (Deville-Tille, 0 bias, pathwise V_hw balance)
   - `det-1ulp`           : Deterministic 1-ULP Subspace Absorber (zero RNG)
   - `nearest`            : Standard in-place nearest rounding (ablation baseline)
 
@@ -532,7 +534,7 @@ def _absorb_affine_integer_grid(
         )
         return (idx_out + q_min).astype(np.int16)
 
-    if m == "bilateral":
+    if m in ("bilateral", "bilat-auto"):
         q_near = np.clip(np.rint(q_clip).astype(np.int16), q_min, q_max)
         step = np.where(q_clip >= q_near, 1, -1).astype(np.int16)
         exact_hit = np.abs(q_clip - q_near) <= np.float32(1e-6)
@@ -542,13 +544,34 @@ def _absorb_affine_integer_grid(
         _, U_w64 = precomputed_u if precomputed_u is not None else _build_weighted_u(
             dW, lora_B=lora_B, lora_A=lora_A, lora_scale=lora_scale, rank_r=rank_r
         )
+        if m == "bilat-auto" and U_w64.shape[1] > 0:
+            from cortex_lab.curvature_4bit import compute_critical_lam_u
+
+            lam_u_use, _ = compute_critical_lam_u(W_target.shape[0], U_w64, dW, sc_exp, c0=10.0, min_lam=max(40.0, float(lam_sig) * 2.0))
+            lam_v_use = 0.5 * lam_u_use if lam_u_use > 80.0 else lam_u_use
+        else:
+            lam_u_use = float(lam_sig) * 2.0
+            lam_v_use = float(lam_sig) * 2.0
         idx_out = _joint_bilateral_1ulp_sweep(
             W_target, idx_near, idx_alt, sc_exp, off_exp, svals, U_w64, subspace_v,
-            lam_u=float(lam_sig) * 2.0, lam_v=float(lam_sig) * 2.0, sweeps=3,
+            lam_u=lam_u_use, lam_v=lam_v_use, sweeps=3 if m == "bilateral" else 2,
         )
         return (idx_out + q_min).astype(np.int16)
 
-    raise ValueError(f"Unsupported merge mode: {mode!r} (expected sr-stay, sr, sr-hb, sr-frob, bilateral, det-1ulp, nearest)")
+    if m == "cube-sr":
+        lo_q = np.floor(q_clip).astype(np.int16)
+        hi_q = np.minimum(lo_q + 1, q_max).astype(np.int16)
+        prob_hi = (q_clip - lo_q).astype(np.float64)
+        if subspace_v is not None and subspace_v.shape[1] > 0:
+            from cortex_lab.curvature_4bit import balanced_cube_sr_fp64
+
+            pick_hi = balanced_cube_sr_fp64(prob_hi, sc_exp, subspace_v, seed=seed, max_k=16, smart_land=True)
+        else:
+            rng = np.random.default_rng(int(seed))
+            pick_hi = rng.random(prob_hi.shape) < prob_hi
+        return np.where(pick_hi, hi_q, lo_q).astype(np.int16)
+
+    raise ValueError(f"Unsupported merge mode: {mode!r} (expected sr-stay, sr, sr-hb, sr-frob, bilat-auto, bilateral, cube-sr, det-1ulp, nearest)")
 
 
 # ---------------------------------------------------------------------------
@@ -810,13 +833,39 @@ def merge_delta_into_ggml_bytes(
                         idx_out, _ = sr_stay_polish_sweep(W_target, idx_sr, idx_alt, sc_exp, off_exp, _MX_SORTED_VALUES, U_w64, stay_alpha=stay_alpha, sweeps=1)
                     else:
                         idx_out, _ = exact_f64_sparse_1ulp_sweep(W_target, idx_sr, idx_alt, sc_exp, off_exp, _MX_SORTED_VALUES, U_w64, lam=15.0, sweeps=1)
-            elif m == "bilateral":
+            elif m in ("bilateral", "bilat-auto"):
                 i0, i1 = _nearest_and_neighbor_indices(norm, _MX_SORTED_VALUES, E2M1_CODEBOOK)
                 _, U_w64 = precomputed_u
+                if m == "bilat-auto" and U_w64.shape[1] > 0:
+                    from cortex_lab.curvature_4bit import compute_critical_lam_u
+
+                    lam_u_use, _ = compute_critical_lam_u(rows, U_w64, delta_W, sc_exp, c0=10.0, min_lam=max(40.0, float(lam_sig) * 2.0))
+                    lam_v_use = 0.5 * lam_u_use if lam_u_use > 80.0 else lam_u_use
+                else:
+                    lam_u_use = float(lam_sig) * 2.0
+                    lam_v_use = float(lam_sig) * 2.0
                 idx_out = _joint_bilateral_1ulp_sweep(
                     W_target, i0.astype(np.int16), i1.astype(np.int16), sc_exp, off_exp, _MX_SORTED_VALUES,
-                    U_w64, subspace_v, lam_u=float(lam_sig) * 2.0, lam_v=float(lam_sig) * 2.0, sweeps=3,
+                    U_w64, subspace_v, lam_u=lam_u_use, lam_v=lam_v_use, sweeps=3 if m == "bilateral" else 2,
                 )
+            elif m == "cube-sr":
+                flat = norm.ravel()
+                n_lut = len(_MX_SORTED_VALUES)
+                pos = np.searchsorted(_MX_SORTED_VALUES, flat, side="right")
+                lo = np.clip(pos - 1, 0, n_lut - 1).reshape(rows, cols)
+                hi = np.clip(pos, 0, n_lut - 1).reshape(rows, cols)
+                v_lo = _MX_SORTED_VALUES[lo]
+                span = _MX_SORTED_VALUES[hi] - v_lo
+                prob_hi = np.where(span > 1e-12, np.clip((norm - v_lo) / np.maximum(span, 1e-12), 0.0, 1.0), 0.0).astype(np.float64)
+                eff_h = (span * sc_exp).astype(np.float64)
+                if subspace_v is not None and subspace_v.shape[1] > 0:
+                    from cortex_lab.curvature_4bit import balanced_cube_sr_fp64
+
+                    pick_hi = balanced_cube_sr_fp64(prob_hi, eff_h, subspace_v, seed=seed, max_k=16, smart_land=True)
+                else:
+                    rng = np.random.default_rng(int(seed))
+                    pick_hi = rng.random(prob_hi.shape) < prob_hi
+                idx_out = np.where(pick_hi, hi, lo).astype(np.int16)
             elif m == "det-1ulp":
                 i0, i1 = _nearest_and_neighbor_indices(norm, _MX_SORTED_VALUES, E2M1_CODEBOOK)
                 _, U_w64 = precomputed_u
@@ -988,6 +1037,27 @@ def _copy_file_chunked(src: Path, dst: Path, chunk_bytes: int = 16 * 1024 * 1024
             fo.write(buf)
 
 
+def _discover_gguf_shards(base_gguf: str | Path) -> list[Path]:
+    base_path = Path(base_gguf).resolve()
+    if not base_path.exists():
+        raise FileNotFoundError(f"Base GGUF not found: {base_path}")
+    idx: GGUFIndex = open_gguf_index(str(base_path))
+    if idx.source.is_remote:
+        raise ValueError("base_gguf must be a local .gguf file on disk")
+    return [Path(s).resolve() for s in idx.source.shards]
+
+
+def _sha256_file(path: Path, chunk_bytes: int = 8 * 1024 * 1024) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        while True:
+            b = f.read(chunk_bytes)
+            if not b:
+                break
+            h.update(b)
+    return h.hexdigest()
+
+
 # ---------------------------------------------------------------------------
 # End-to-End Binary GGUF Streaming In-Place Merger
 # ---------------------------------------------------------------------------
@@ -1005,6 +1075,7 @@ def merge_lora_into_gguf(
     layers: str | None = None,
     rope_permute: str = "auto",
     in_place: bool = False,
+    hessian_bank_path: str | Path | None = None,
     verbose: bool = True,
 ) -> dict[str, Any]:
     """
@@ -1064,6 +1135,11 @@ def merge_lora_into_gguf(
         raise ValueError(f"Unsupported rope_permute={rope_permute!r} (expected auto, none, llama)")
 
     layer_filter = _parse_layer_filter(layers)
+    hb_bank: dict[str, dict[str, Any]] = {}
+    if hessian_bank_path is not None:
+        from cortex_lab.curvature_4bit import load_hessian_bank
+
+        hb_bank, _ = load_hessian_bank(hessian_bank_path)
     adapter_reports: list[dict[str, Any]] = []
     total_merged = 0
     total_shrunk = 0
@@ -1118,6 +1194,8 @@ def merge_lora_into_gguf(
             with shard_file.open("r+b") as f:
                 f.seek(tinfo.absolute_offset)
                 raw = f.read(tinfo.nbytes)
+                mod_key = hf_wname[:-7] if hf_wname.endswith(".weight") else hf_wname
+                sub_v = hb_bank[mod_key]["V_mu"] if mod_key in hb_bank else None
                 new_raw, mt = merge_delta_into_ggml_bytes(
                     raw,
                     tinfo.dims,
@@ -1130,6 +1208,7 @@ def merge_lora_into_gguf(
                     lora_scale=lora_scale,
                     stay_alpha=stay_alpha,
                     lam_sig=lam_sig,
+                    subspace_v=sub_v,
                 )
                 f.seek(tinfo.absolute_offset)
                 f.write(new_raw)
