@@ -1,0 +1,68 @@
+{
+  "schema_version": "cortex.v74_0_preregistration.v1",
+  "timestamp_utc": "2026-12-24T10:50:00Z",
+  "paper": "CORTEX Paper XVI (v74.0): The Unified Scale-Invariant Law of 4-Bit Neural Plasticity - Eigenvalue-Weighted Bilateral Curvature, Martingale Cube Quantization, and the 20x Continual Capacity Jump",
+  "charter": "CLAIMS_AUDIT.md v69.0.1 (standalone pre-execution commit strictly before running scripts/run_v74_0_unified_4bit_plasticity_proof.py)",
+  "credits": [
+    "Blackfrost AI (Blackfrost-AI/Ablagent v0.2.0, Apache-2.0): Tikhonov-damped Curvature-Weighted DWM (H_lambda, norm_restore='none', Q_prot), mse_opt preserve-or-grow scale gating, and signed-zero (+0.0/-0.0) tie preservation."
+  ],
+  "hardware_contract": {
+    "gpu_vram_mb": 0.0,
+    "cpu_threads": 6,
+    "public_checkpoints_only": true,
+    "checkpoints": [
+      "bartowski/Qwen2.5-1.5B-Instruct-GGUF (Qwen2.5-1.5B-Instruct-Q4_K_M.gguf)",
+      "Qwen/Qwen2.5-1.5B-Instruct",
+      "9mark9/fin-lora-news-qwen2.5-1.5b"
+    ]
+  },
+  "preregistered_checks": {
+    "U1_eigenvalue_weighted_hsqrt_beats_flat_and_sr_on_real_dwm": {
+      "description": "On 14 real Qwen2.5-1.5B Q4_K o_proj layers (L14..L27, real benign H_b, alpha=2.0, rho=10.0), eigenvalue-weighted H_b^{1/2} (top_k=64) bilat-auto (0 RNG) strictly beats both Vanilla SR and Paper XV flat bilateral.",
+      "targets": {
+        "top64_captured_energy_pct_ge": 85.0,
+        "bilat_auto_abs_ret_err_le": 0.05,
+        "bilat_auto_med_e_rat_le": 0.32,
+        "bilat_auto_med_e_rat_lt_flat": true,
+        "bilat_auto_gen_kl_lt_ratio_of_sr": 0.55,
+        "bilat_auto_gen_kl_lt_flat": true,
+        "bilat_auto_ood_kl_lt_flat": true,
+        "shrunk_blocks_eq": 0
+      }
+    },
+    "U2_bilat_auto_unifies_real_98_matrix_hf_lora": {
+      "description": "Across ALL 98 real bartowski Q4_K_M matrices (L14..L27, all 7 projection types q/k/v/o/gate/up/down via Thin-SVD Hessian bank) + real 9mark9 HF r=16 LoRA, deterministic bilat-auto (0 RNG) breaks Vanilla SR's Frobenius floor, cuts curvature error >=2x, and beats Vanilla SR on gen_KL with >=93% retention and 0 shrunk scales.",
+      "targets": {
+        "bilat_auto_wt_ret_pct_ge": 93.0,
+        "bilat_auto_frob_lt_ratio_of_sr": 0.85,
+        "bilat_auto_curv_err_lt_ratio_of_sr": 0.50,
+        "bilat_auto_fin_kl_le_bits": 0.012,
+        "bilat_auto_gen_kl_lt_sr": true,
+        "shrunk_blocks_eq": 0
+      }
+    },
+    "U3_balanced_martingale_cubesr_zero_u_real_lora": {
+      "description": "On 14 real Q4_K o_proj layers + real 9mark9 r=16 LoRA, zero-U Balanced Martingale CubeSR (max_k=16) preserves >=95% retention with <=1.03x Frobenius norm of SR while cutting curvature error >=1.5x, fin_KL >=1.33x, and gen_KL >=1.33x without using task subspace U (honestly logging k=16 OOD tail trade-off).",
+      "targets": {
+        "cubesr_wt_ret_pct_ge": 95.0,
+        "cubesr_frob_le_ratio_of_sr": 1.03,
+        "cubesr_curv_err_lt_ratio_of_sr": 0.65,
+        "cubesr_fin_kl_lt_ratio_of_sr": 0.75,
+        "cubesr_gen_kl_lt_ratio_of_sr": 0.75,
+        "shrunk_blocks_eq": 0
+      }
+    },
+    "U4_continual_capacity_jump_t40_160_dirs": {
+      "description": "Across T=1,5,10,20,40 sequential orthogonal rank-4 tasks (160 directions) on 14 persistent Q4_K o_proj layers (0 FP32 master), Scale-Invariant H_b^{1/2} bilat-auto (c0=10.0, 0 RNG) achieves >=92% retention, >=12x benign curvature energy reduction, >=30% lower Frobenius noise, >=2x lower live gen_KL and ood_KL, and fewer changed weights than Vanilla SR.",
+      "targets": {
+        "t40_wt_ret_pct_ge": 92.0,
+        "t40_curv_energy_reduction_vs_sr_ge_x": 12.0,
+        "t40_frob_reduction_vs_sr_pct_ge": 30.0,
+        "t40_gen_kl_reduction_vs_sr_ge_x": 2.0,
+        "t40_ood_kl_reduction_vs_sr_ge_x": 2.0,
+        "t40_changed_pct_lt_sr": true,
+        "shrunk_blocks_eq": 0
+      }
+    }
+  }
+}
