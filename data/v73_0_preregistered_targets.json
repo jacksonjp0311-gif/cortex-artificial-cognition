@@ -1,0 +1,64 @@
+{
+  "schema_version": "cortex.v73_0_preregistration.v1",
+  "timestamp_utc": "2026-12-24T08:32:00Z",
+  "paper": "CORTEX Paper XV (v73.0): Bilateral Curvature-Lattice Absorption & The Diffusion Laws of 4-Bit Neural Plasticity",
+  "charter": "CLAIMS_AUDIT.md v69.0.1 (standalone pre-execution commit strictly before running scripts/run_v73_0_bilateral_curvature_lattice_proof.py)",
+  "credits": [
+    "Blackfrost AI (Blackfrost-AI/Ablagent v0.2.0, Apache-2.0): Tikhonov-damped Curvature-Weighted DWM (H_lambda, norm_restore='none', Q_prot), mse_opt preserve-or-grow scale gating, and signed-zero (+0.0/-0.0) tie-break preservation."
+  ],
+  "hardware_contract": {
+    "gpu_vram_mb": 0.0,
+    "cpu_threads": 6,
+    "public_checkpoints_only": true,
+    "checkpoints": [
+      "bartowski/Qwen2.5-1.5B-Instruct-GGUF (Qwen2.5-1.5B-Instruct-Q4_K_M.gguf)",
+      "Qwen/Qwen2.5-1.5B-Instruct",
+      "9mark9/fin-lora-news-qwen2.5-1.5b"
+    ]
+  },
+  "preregistered_checks": {
+    "P1_real_llm_joint_bilateral_curvature_4bit": {
+      "description": "On 14 real Qwen2.5-1.5B Q4_K o_proj layers (L14..L27) under Blackfrost Curvature-Weighted DWM (alpha=2.0, rho=10.0, norm_restore=none, real benign H_b), deterministic Joint Bilateral 1-ULP cures 4-bit snap-back AND preserves benign highways & OOD tail.",
+      "targets": {
+        "nearest_abs_ret_err_ge": 0.40,
+        "bilateral_abs_ret_err_le": 0.05,
+        "bilateral_med_e_rat_le": 0.50,
+        "bilateral_med_e_rat_lt_ratio_of_sr": 0.30,
+        "bilateral_gen_kl_lt_ratio_of_sr": 0.60,
+        "bilateral_ood_tail_kl_le_ratio_of_nearest": 1.15,
+        "mse_opt_strictly_reduces_grown_blocks": true,
+        "shrunk_blocks_eq": 0
+      }
+    },
+    "P2_mxfp4_and_q4k_curvature_codec_bridge": {
+      "description": "On realistic Gaussian 1024x512 MXFP4 and GGUF Q4_K matrices (alpha=1.0 and 2.0, 200x anisotropic benign Hessian, 16-D Q_prot), deterministic Joint Bilateral 1-ULP cures snap-back and slashes highway error >20x vs isotropic SR.",
+      "targets": {
+        "all_4_arms_cos_q_ge": 0.99,
+        "all_4_arms_e_rat_le": 0.85,
+        "all_4_arms_hw_err_lt_ratio_of_sr": 0.05,
+        "all_4_arms_shrunk_blocks_eq": 0
+      }
+    },
+    "P3_hb_weighted_breaks_sr_variance_floor": {
+      "description": "On 98 real bartowski Q4_K_M matrices (L14..L27) + real HF r=16 LoRA (9mark9), Step-Size-Weighted Redistribution (sr-hb, beta=1.0) breaks below Vanilla SR Frobenius noise floor AND cuts live gen_KL while preserving >=95% retention and 0 shrunk scales.",
+      "targets": {
+        "frob_hb_lt_frob_sr": true,
+        "gen_kl_hb_lt_gen_kl_sr": true,
+        "wt_ret_hb_ge_pct": 95.0,
+        "fin_kl_hb_le_bits": 0.010,
+        "shrunk_blocks_eq": 0
+      }
+    },
+    "P4_sqrt_t_diffusion_oscillatory_buffer_and_honest_falsification": {
+      "description": "Across T=1,5,10,20 sequential rank-4 updates on 14 persistent Q4_K matrices (0 FP32 master), Vanilla SR matches exact sqrt(T) Frobenius scaling (R^2 >= 0.995) with >=90% retention; naive SR feedback telescoping is confirmed unstable (frob > 1.5x SR); upstream Working-Buffer Consolidation over T=25 oscillatory steps (L1=10x net) cuts frob >=30% and gen_KL >=1.5x.",
+      "targets": {
+        "sr_sqrt_t_r2_ge": 0.995,
+        "sr_t20_wt_ret_ge_pct": 90.0,
+        "nearest_t20_wt_ret_le_pct": 5.0,
+        "naive_sr_telescope_instability_confirmed": true,
+        "workbuf_osc_frob_reduction_pct_ge": 30.0,
+        "workbuf_osc_gen_kl_ratio_ge": 1.50
+      }
+    }
+  }
+}
