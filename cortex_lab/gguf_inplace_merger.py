@@ -547,13 +547,22 @@ def _absorb_affine_integer_grid(
         if m == "bilat-auto" and U_w64.shape[1] > 0:
             from cortex_lab.curvature_4bit import compute_critical_lam_u
 
-            lam_u_use, _ = compute_critical_lam_u(W_target.shape[0], U_w64, dW, sc_exp, c0=10.0, min_lam=max(40.0, float(lam_sig) * 2.0))
+            lam_u_use, _ = compute_critical_lam_u(W_target.shape[0], U_w64, dW, sc_exp, c0=12.0, min_lam=max(40.0, float(lam_sig) * 2.0))
             lam_v_use = 0.5 * lam_u_use if lam_u_use > 80.0 else lam_u_use
+            # Trilateral lock (v74.1): when merging a LoRA (lora_B/lora_A), also guard the LoRA's own
+            # right input subspace V_r alongside benign highways V_mu so rounding residual cannot leak into V_r!
+            sub_v_use = subspace_v
+            if lora_B is not None and lora_A is not None:
+                _, s_l, V_r = exact_thin_svd_lora(lora_B, lora_A, lora_scale)
+                if s_l.size > 0 and s_l[0] > 1e-12:
+                    V_r = V_r[:, s_l > (1e-4 * s_l[0])].astype(np.float64)
+                    sub_v_use = np.hstack([subspace_v, V_r]) if (subspace_v is not None and subspace_v.shape[1] > 0) else V_r
         else:
             lam_u_use = float(lam_sig) * 2.0
             lam_v_use = float(lam_sig) * 2.0
+            sub_v_use = subspace_v
         idx_out = _joint_bilateral_1ulp_sweep(
-            W_target, idx_near, idx_alt, sc_exp, off_exp, svals, U_w64, subspace_v,
+            W_target, idx_near, idx_alt, sc_exp, off_exp, svals, U_w64, sub_v_use,
             lam_u=lam_u_use, lam_v=lam_v_use, sweeps=3 if m == "bilateral" else 2,
         )
         return (idx_out + q_min).astype(np.int16)
@@ -839,14 +848,21 @@ def merge_delta_into_ggml_bytes(
                 if m == "bilat-auto" and U_w64.shape[1] > 0:
                     from cortex_lab.curvature_4bit import compute_critical_lam_u
 
-                    lam_u_use, _ = compute_critical_lam_u(rows, U_w64, delta_W, sc_exp, c0=10.0, min_lam=max(40.0, float(lam_sig) * 2.0))
+                    lam_u_use, _ = compute_critical_lam_u(rows, U_w64, delta_W, sc_exp, c0=12.0, min_lam=max(40.0, float(lam_sig) * 2.0))
                     lam_v_use = 0.5 * lam_u_use if lam_u_use > 80.0 else lam_u_use
+                    sub_v_use = subspace_v
+                    if lora_B is not None and lora_A is not None:
+                        _, s_l, V_r = exact_thin_svd_lora(lora_B, lora_A, lora_scale)
+                        if s_l.size > 0 and s_l[0] > 1e-12:
+                            V_r = V_r[:, s_l > (1e-4 * s_l[0])].astype(np.float64)
+                            sub_v_use = np.hstack([subspace_v, V_r]) if (subspace_v is not None and subspace_v.shape[1] > 0) else V_r
                 else:
                     lam_u_use = float(lam_sig) * 2.0
                     lam_v_use = float(lam_sig) * 2.0
+                    sub_v_use = subspace_v
                 idx_out = _joint_bilateral_1ulp_sweep(
                     W_target, i0.astype(np.int16), i1.astype(np.int16), sc_exp, off_exp, _MX_SORTED_VALUES,
-                    U_w64, subspace_v, lam_u=lam_u_use, lam_v=lam_v_use, sweeps=3 if m == "bilateral" else 2,
+                    U_w64, sub_v_use, lam_u=lam_u_use, lam_v=lam_v_use, sweeps=3 if m == "bilateral" else 2,
                 )
             elif m == "cube-sr":
                 flat = norm.ravel()
