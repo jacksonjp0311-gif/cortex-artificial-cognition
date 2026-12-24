@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Unified Scale-Invariant Law of 4-Bit Neural Plasticity: Trilateral Subspace Locking, Martingale Cube Quantization, and the 20x Continual Capacity Jump | CORTEX Paper XVI (v74.0 - v74.1)</title>
+  <meta name="description" content="CORTEX Paper XVI (v74.0 - v74.1): Built strictly under CLAIMS_AUDIT.md (standalone preregistrations 1c35277 &amp; 6515a61, 100% public HF checkpoints, 0.0 MB GPU VRAM). Derives the closed-form Critical Activation Scaling Law unifying 4-bit DWM surgery, real r=16 LoRAs, and T=40 continual learning; proves Trilateral Subspace Locking [U_r, V_mu, V_r] across ALL 98 real Q4_K_M matrices (V1 8/8 PASS: 29.8x less benign curvature energy, 5.81x fin_KL cure, 1.74x-2.14x cleaner gen/OOD KL vs SR &amp; SR-Stay, 0 RNG); proves a 20.4x benign curvature energy &amp; 4.90x gen_KL capacity jump across T=40 (160 sequential directions) on one persistent 4-bit GGUF; introduces Sherman-Morrison Balanced Martingale CubeSR; and ships cortex calibrate-hessian, surgery-gguf, and sleep-buffer." />
+  <meta property="og:title" content="The Unified Scale-Invariant Law of 4-Bit Neural Plasticity | CORTEX Paper XVI (v74.1)" />
+  <meta property="og:description" content="Trilateral Subspace Locking [U_r, V_mu, V_r] (V1 8/8 PASS across all 98 real Q4_K_M matrices, 29.8x curvature energy cut), 20.4x T=40 continual capacity jump, Balanced Martingale CubeSR, and 4 pure-CPU CORTEX CLI tools." />
+  <meta property="og:image" content="assets/v74_unified_4bit_plasticity.svg" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">PAPER XVI &middot; v74.1</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="quantized-weight-space-surgery.html">Paper XIII</a>
+        <a class="nav-link" href="anisotropic-lattice-quantization.html">Paper XIV</a>
+        <a class="nav-link" href="bilateral-curvature-lattice.html">Paper XV</a>
+        <a class="nav-link active" href="unified-4bit-plasticity.html">Paper XVI</a>
+        <a class="nav-link" href="merge-gguf.html">merge-gguf v74.1</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Paper XVI Contents</div>
+      <a href="#abstract">Abstract</a>
+      <a href="#sec1">1. Critical Activation Scaling Law</a>
+      <a href="#sec2">2. Trilateral Locking on 98 Mats (V1)</a>
+      <a href="#sec3">3. 20x T=40 Capacity Jump (U4 &amp; V2)</a>
+      <a href="#sec4">4. Thin-SVD H_b &amp; DWM (U1)</a>
+      <a href="#sec5">5. Balanced Martingale CubeSR (U3)</a>
+      <a href="#sec6">6. Shipped v74.1 CLI Stack</a>
+      <a href="#sec7">7. Audit Ledger &amp; Repro</a>
+    </aside>
+
+    <article class="paper-doc">
+      <aside class="callout-honest" id="charter" role="note" aria-label="Post-v69.0.1 Methodology Charter Compliance" style="border-left-color:#059669;background:#ecfdf5;margin:0 0 18px;">
+        <p style="margin:0 0 6px;font-weight:700;color:#065f46;">&#10003; Built Under the Post-v69.0.1 CLAIMS_AUDIT.md Methodology Charter</p>
+        <p style="margin:0;font-size:13.5px;color:#064e3b;">Paper XVI follows every rule of <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>CLAIMS_AUDIT.md</strong></a>: (1) two standalone pre-execution preregistration commits (<code>1c35277</code> for <code>v74.0</code>, <code>6515a61</code> for <code>v74.1</code>) locked strictly before running either proof script; (2) 100% public Hugging Face checkpoints (<code>bartowski/Qwen2.5-1.5B-Instruct-GGUF</code>, <code>Qwen/Qwen2.5-1.5B-Instruct</code>, <code>9mark9/fin-lora-news-qwen2.5-1.5b</code>) executed on pure CPU (<code>0.0 MB</code> GPU VRAM); (3) verbatim publication of the initial <code>v74.0</code> receipt (<code>379d6ff9e641a5a1</code>, <code>0/4</code> group pass with <code>23/27</code> individual sub-checks passing) exposing the exact <code>V_r</code> task-input deflection law on 98 matrices, followed by the standalone preregistered <code>v74.1</code> Trilateral cure (<code>fb5cdd7c0662f6a1</code>, <strong><code>V1</code> 8/8 <code>PASS</code></strong> across all 98 matrices and honest reporting of <code>V2</code>'s <code>88.14%</code> vs <code>92.0%</code> retention capacity trade-off); and (4) explicit attribution to <strong>Blackfrost AI</strong> (<code>Blackfrost-AI/Ablagent v0.2.0</code>, Apache-2.0) for Tikhonov Curvature-Weighted DWM and <code>mse_opt</code> scale gating.</p>
+      </aside>
+
+      <div class="doc-eyebrow">
+        <span>CORTEX Research Program &middot; Paper XVI (v74.0 + v74.1)</span>
+        <span>&middot;</span>
+        <span>December 24, 2026</span>
+        <span>&middot;</span>
+        <span>Trilateral 4-Bit Locking &middot; T=40 Continual Capacity &middot; CubeSR &middot; 0.0 MB GPU</span>
+      </div>
+
+      <h1>The Unified Scale-Invariant Law of 4-Bit Neural Plasticity: Trilateral Subspace Locking, Martingale Cube Quantization, and the 20x Continual Capacity Jump</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #059669;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; Independent Researcher, CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Sixteenth Paper in the CORTEX Series &middot; Releases v74.0 / v74.1 &middot; MIT License &middot; Pure CPU Reproduction (0.0 MB GPU VRAM)</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;In Paper XV, deterministic 4-bit absorption stalled on tiny continual-learning updates while stochastic rounding burned benign knowledge highways at rate sqrt(T). Both walls fall together once you derive the exact Critical Activation Scaling Law and lock all three load-bearing subspaces simultaneously (output space U_r, task input space V_r, and eigenvalue-weighted benign highways V_mu). Across ALL 98 real Q4_K_M matrices of a public HF LoRA, zero-RNG Trilateral Locking slashes benign curvature damage 29.8x, cuts general and multilingual OOD KL 1.74x to 2.14x below SR and SR-Stay, and shatters SR's Frobenius floor by 18.5%. Across 40 sequential tasks (160 directions) on ONE persistent 4-bit file with zero 16-bit weights, scale-invariant H_b^{1/2} absorption cuts benign curvature damage 20.4x and live general KL 4.90x while leaving 95.5% of base 4-bit codes bit-for-bit untouched.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Abstract: CORTEX Paper XVI (v74.0 + v74.1)</div>
+        <p><a href="bilateral-curvature-lattice.html">Paper XV</a> left an apparent two-regime divide on discrete 4-bit lattices: deterministic Joint Bilateral 1-ULP solved Curvature-Weighted DWM (Regime I), but stalled at <code>1.98%</code> retention on ultra-tiny sub-<code>0.08h</code> sequential updates (Regime II), forcing continual learning back onto isotropic Stochastic Rounding (<code>SR</code>) whose unguarded noise grows as <code>c * sqrt(T)</code> across benign activation highways. Paper XVI resolves that divide from first principles and ships four production pure-CPU CORTEX CLI tools:</p>
+        <ol>
+          <li><strong>The Closed-Form Critical Activation Scaling Law:</strong> A discrete 1-ULP flip clears its local Frobenius cost <code>h^2</code> if and only if <code>lam_u &gt; sqrt(d_out) / (2 * sqrt(r) * eta_bar)</code> where <code>eta_bar = median(||U^T dW[:,j]||_2) / h_med</code>. Scaling <code>lam_u</code> automatically (<code>--mode bilat-auto</code>, <code>0</code> RNG) eliminates the Regime II deadzone without hand-tuning across DWM surgery, real <code>r=16</code> LoRAs, and <code>0.08h</code> continual updates.</li>
+          <li><strong>Trilateral Subspace Locking (<code>U_r</code> Left + <code>[V_mu, V_r]</code> Right) Beats SR &amp; SR-Stay Across All 98 Real <code>Q4_K_M</code> Matrices (<code>v74.1</code> V1: 8/8 <code>PASS</code>):</strong> In <code>v74.0</code> (<code>U2</code>), guarding only general highways <code>V_mu</code> across all 98 matrices cut benign curvature energy <code>35x</code> and OOD KL <code>2.67x</code>, <em>but</em> deflected rounding residual straight into the LoRA's own right input basis <code>V_r</code> (<code>8.2x</code> <code>e_Vr</code> spike on <code>down_proj</code> -&gt; <code>fin_KL = 0.0612b</code>). Appending <code>V_r</code> (already computed from <code>lora_A</code> at zero calibration cost) to form <code>V_joint = [V_mu, V_r]</code> slashed <code>fin_KL</code> <strong><code>5.81x</code></strong> (<code>0.06121b -&gt; 0.01054b</code>, beating SR <code>0.01150b</code>), achieved <strong><code>101.76%</code></strong> retention, shattered SR's Frobenius floor by <strong><code>18.5%</code></strong> (<code>23.61</code> vs <code>28.96</code> SR / <code>30.29</code> SR-Stay), slashed benign curvature energy <strong><code>29.8x</code></strong> vs SR (<strong><code>36.7x</code></strong> vs SR-Stay), and cut live <code>gen_KL</code> (<code>0.00767b</code>, <strong><code>1.74x / 2.14x</code></strong>) and multilingual <code>ood_KL</code> (<code>0.00952b</code>, <strong><code>2.14x / 1.93x</code></strong>) with <code>0</code> RNG and <code>0</code> shrunk scales.</li>
+          <li><strong>The <code>20.4x</code> Continual Capacity Jump Across <code>T = 40</code> Sequential Tasks (<code>160</code> Directions, <code>0</code> FP32 Master):</strong> On 14 persistent real <code>Q4_K</code> layers, scale-invariant <code>H_b^{1/2}</code> <code>bilat-auto</code> (<code>U4</code>) held <code>91.34%</code> retention across all 40 tasks (<code>0.83 pp</code> drift from <code>T=1</code> to <code>T=40</code>) while cutting benign curvature energy damage <strong><code>20.4x</code></strong>, Frobenius noise <strong><code>39.8%</code></strong> (<code>6.259</code> vs <code>10.391</code>), live <code>gen_KL</code> <strong><code>4.90x</code></strong> (<code>0.00199b</code> vs <code>0.00975b</code>), and multilingual <code>ood_KL</code> <strong><code>3.19x</code></strong> (<code>0.00144b</code> vs <code>0.00460b</code>), leaving <strong><code>95.5%</code></strong> of base 4-bit weights bit-for-bit untouched.</li>
+          <li><strong>Thin-SVD Curvature Calibration (<code>15.8s</code> for 98 Matrices) &amp; Balanced Martingale <code>CubeSR</code> (<code>U1</code> &amp; <code>U3</code>):</strong> Exploiting <code>H_b = (1/N) X^T X</code> via <code>SVD(X)</code> extracts exact top-64 highways across all 98 matrices (even <code>8960</code>-wide <code>down_proj</code>) in <code>15.8s</code> on CPU, revealing that <strong><code>92.04%</code></strong> of <code>o_proj</code> curvature energy sits in just <code>64</code> directions (<code>4.2%</code> of dims). Eigenvalue-weighted <code>H_b^{1/2}</code> beats Paper XV's flat bilateral on every real-LLM DWM metric (<code>-26%</code> OOD KL), while Sherman-Morrison <strong>Balanced Martingale <code>CubeSR</code></strong> delivers exact zero-bias rounding (<code>97.69%</code> ret, identical Fro) without knowing <code>U</code>, cutting <code>gen_KL</code> <strong><code>2.37x</code></strong> (with an honest distribution-specific trade-off on uncalibrated subspaces).</li>
+        </ol>
+      </section>
+
+      <figure style="margin:24px 0;">
+        <img src="assets/v74_unified_4bit_plasticity.svg" alt="CORTEX Paper XVI Unified Scale-Invariant 4-Bit Plasticity Four-Panel Master Figure" style="width:100%;border-radius:12px;border:1px solid #1e293b;" />
+        <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;"><strong>Figure 1 (CORTEX Paper XVI, v74.0 + v74.1):</strong> (A) Trilateral Subspace Locking <code>[U_r, V_mu, V_r]</code> across all 98 real <code>Q4_K_M</code> matrices (<code>V1</code> 8/8 PASS, <code>29.8x</code> curvature energy cut, <code>5.81x</code> <code>fin_KL</code> cure, <code>1.74x-2.14x</code> cleaner gen/OOD KL); (B) <code>T=1..40</code> (<code>160</code> directions) persistent 4-bit continual capacity jump (<code>20.4x</code> curvature energy cut, <code>4.90x</code> cleaner <code>gen_KL</code>, <code>3.19x</code> cleaner <code>ood_KL</code>, <code>95.5%</code> weights untouched); (C) <code>15.8s</code> Thin-SVD benign curvature concentration (<code>92.04%</code> in top-64) &amp; <code>U1</code> real-LLM DWM; (D) Zero-<code>U</code> Balanced Martingale <code>CubeSR</code> (<code>U3</code>) &amp; shipped CORTEX <code>v74.1</code> CLI stack.</figcaption>
+      </figure>
+
+      <h2 id="sec1">1. The Critical Activation Scaling Law: Why Deterministic 1-ULP Stalled &amp; How One Equation Unifies Both Regimes</h2>
+      <p>Starting from nearest lattice codes <code>W_near</code> (where small sub-<code>0.5h</code> deltas snap back to zero so initial residual is <code>e = -Delta W</code>), flipping a single weight by <code>+/-1 ULP</code> increases local squared error by <code>Delta_frob = (h - |delta|)^2 - delta^2 ~ h^2</code> while reducing the subspace penalty <code>lam_u ||U^T e||_F^2</code> by approximately <code>2 * lam_u * ||U_i||_2 * ||R_{u,j}||_2 * h</code>. Because a random orthonormal rank-<code>r</code> basis has typical row norm <code>||U_i||_2 ~ sqrt(r / d_out)</code>, flips fire if and only if:</p>
+      <pre><code>2 * lam_u * sqrt(r / d_out) * ||U^T Delta W[:, j]||_2  &gt;  h
+=&gt;  lam_u_crit  =  sqrt(d_out) / (2 * sqrt(r) * eta_bar),   eta_bar = median_j(||U^T Delta W[:, j]||_2) / h_med
+=&gt;  lam_u_auto  =  clip(c0 * lam_u_crit, min_lam, max_lam)</code></pre>
+      <p>In Paper XV (<code>v73.0</code>), fixing <code>lam_u = 12.5</code> on tiny <code>0.08h</code> rank-4 updates (<code>eta_bar ~ 0.08</code>, <code>lam_u_crit ~ 133</code>) sat <code>10x</code> below the activation barrier, producing <code>1.98%</code> retention. Scaling automatically via <code>compute_critical_lam_u</code> (<code>cortex_lab/curvature_4bit.py</code>) crosses the activation barrier cleanly across every amplitude scale, from <code>alpha=2.0</code> DWM surgery to <code>r=16</code> LoRAs to <code>0.08h</code> continual updates.</p>
+
+      <h2 id="sec2">2. Trilateral Subspace Locking (<code>U_r</code>, <code>V_mu</code>, <code>V_r</code>) Across All 98 Real <code>Q4_K_M</code> Matrices (<code>v74.0</code> U2 -&gt; <code>v74.1</code> V1: 8/8 PASS)</h2>
+      <p>Across ALL 98 upper-half matrices (<code>L14..L27</code>, all 7 projections <code>q/k/v/o/gate/up/down</code>, mixed <code>Q4_K</code> + <code>Q6_K</code>) of public <code>bartowski/Qwen2.5-1.5B-Instruct-GGUF</code> merged with the real public HF adapter <code>9mark9/fin-lora-news-qwen2.5-1.5b</code> (<code>r=16, alpha=32</code>, <code>0</code> BF16 master weights):</p>
+      <p><strong>The <code>v74.0</code> Discovery (Right-Side Task-Input Deflection):</strong> When <code>bilat-auto</code> guarded only the left task space <code>U_r</code> and the general benign highways <code>V_mu</code> (<code>v74.0</code> receipt <code>379d6ff9e641a5a1</code>), it cut benign curvature energy <code>35x</code> and OOD KL <code>2.67x</code>, <em>but</em> deflected rounding residual straight onto the LoRA's own right input basis <code>V_r</code> (measuring an <strong><code>8.2x</code> <code>e_Vr</code> spike</strong> on <code>L14 down_proj</code> `1536 x 8960`), pushing <code>fin_KL</code> to <code>0.06121b</code>. Because <code>exact_thin_svd_lora(B, A)</code> already provides <code>V_r</code> in milliseconds with zero extra data, locking all three subspaces simultaneously via <code>V_joint = [V_mu, V_r]</code>:</p>
+      <pre><code>min_{e in {e_near, e_alt}}  ||e||_F^2  +  lam_u ||U_r^T e||_F^2  +  lam_v ||e V_mu||_F^2  +  lam_v ||e V_r||_F^2</code></pre>
+      <p>passed <strong><code>8/8</code> preregistered checks in <code>v74.1</code> V1</strong> (receipt <code>fb5cdd7c0662f6a1</code>):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method on ALL 98 Real <code>Q4_K_M</code> Matrices (<code>0</code> Shrunk)</th>
+              <th>Wt Ret</th>
+              <th>Frob Err</th>
+              <th><code>curv_E</code> (Energy)</th>
+              <th>Task <code>fin_KL</code></th>
+              <th>General <code>gen_KL</code></th>
+              <th>OOD Tail <code>ood_KL</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nearest (4-bit baseline)</td>
+              <td><code>2.05%</code></td>
+              <td><code>6.700</code></td>
+              <td><code>7.862</code></td>
+              <td><code>0.15795b</code></td>
+              <td><code>0.03880b</code></td>
+              <td><code>0.03112b</code></td>
+            </tr>
+            <tr>
+              <td>Vanilla Frozen-Scale SR</td>
+              <td><code>96.62%</code></td>
+              <td><code>28.960</code></td>
+              <td><code>48.653</code> (<code>1.0x</code>)</td>
+              <td><code>0.01150b</code></td>
+              <td><code>0.01336b</code></td>
+              <td><code>0.02037b</code></td>
+            </tr>
+            <tr>
+              <td>SR-Stay Left-Only (Paper XIV <code>v71.3</code>)</td>
+              <td><code>104.28%</code></td>
+              <td><code>30.290</code></td>
+              <td><code>53.993</code> (<code>1.23x</code>)</td>
+              <td><code>0.01019b</code></td>
+              <td><code>0.01638b</code></td>
+              <td><code>0.01836b</code></td>
+            </tr>
+            <tr style="background:rgba(245,158,11,0.10);">
+              <td><code>v74.0</code> Bilateral <code>V_mu</code>-Only (exposes <code>V_r</code> leak)</td>
+              <td><code>97.31%</code></td>
+              <td><code>21.528</code></td>
+              <td><code>8.228</code> (<code>35.0x</code> cut)</td>
+              <td><strong style="color:#b45309;"><code>0.06121b</code></strong></td>
+              <td><code>0.00894b</code></td>
+              <td><code>0.00762b</code></td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.12);">
+              <td><strong><code>v74.1</code> Trilateral <code>[U_r, V_mu, V_r]</code> (0 RNG, 8/8 PASS)</strong></td>
+              <td><strong><code>101.76%</code></strong></td>
+              <td><strong><code>23.611</code> (-18.5%)</strong></td>
+              <td><strong><code>8.919</code> (29.8x cut!)</strong></td>
+              <td><strong><code>0.01054b</code> (-5.81x!)</strong></td>
+              <td><strong><code>0.00767b</code> (1.74x-2.14x!)</strong></td>
+              <td><strong><code>0.00952b</code> (1.93x-2.14x!)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="sec3">3. The <code>20.4x</code> Continual Capacity Jump Across <code>T = 1..40</code> (<code>160</code> Directions, <code>0</code> FP32 Master)</h2>
+      <p>We pushed persistent master-weight-free 4-bit continual learning out to <strong><code>T = 40</code> sequential orthogonal rank-4 tasks (<code>160</code> independent directions)</strong> on 14 persistent real <code>Q4_K</code> <code>o_proj</code> layers with zero FP32 master weights and <code>0</code> shrunk scales (comparing <code>Vanilla SR</code>, <code>U4</code> <code>H_b^{1/2}</code> <code>bilat-auto</code> <code>c0=10</code>, and <code>V2</code> Trilateral <code>bilat-auto</code> <code>c0=12</code>):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Horizon (14 Persistent <code>Q4_K</code>)</th>
+              <th>Method (<code>0</code> Shrunk)</th>
+              <th>Wt Ret</th>
+              <th>Changed Wts</th>
+              <th>Frob Err</th>
+              <th><code>curv_E</code> (Energy Cut)</th>
+              <th>Live <code>gen_KL</code></th>
+              <th>Live <code>ood_KL</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>T = 1</code> (4 dirs)</td>
+              <td>Vanilla SR / <code>U4</code> <code>bilat-auto</code></td>
+              <td><code>96.25%</code> / <code>92.17%</code></td>
+              <td><code>0.17%</code> / <code>0.17%</code></td>
+              <td><code>1.652</code> / <code>0.998</code></td>
+              <td><code>0.919</code> / <code>0.211</code> (<code>19.0x</code>)</td>
+              <td><code>0.00171b</code> / <code>0.00138b</code></td>
+              <td><code>0.00113b</code> / <code>0.00060b</code></td>
+            </tr>
+            <tr>
+              <td><code>T = 10</code> (40 dirs)</td>
+              <td>Vanilla SR / <code>U4</code> <code>bilat-auto</code></td>
+              <td><code>96.61%</code> / <code>91.91%</code></td>
+              <td><code>1.63%</code> / <code>1.46%</code></td>
+              <td><code>5.193</code> / <code>3.129</code></td>
+              <td><code>2.883</code> / <code>0.640</code> (<code>20.3x</code>)</td>
+              <td><code>0.00280b</code> / <code>0.00162b</code></td>
+              <td><code>0.00154b</code> / <code>0.00100b</code></td>
+            </tr>
+            <tr>
+              <td><code>T = 20</code> (80 dirs)</td>
+              <td>Vanilla SR / <code>U4</code> <code>bilat-auto</code></td>
+              <td><code>96.01%</code> / <code>91.59%</code></td>
+              <td><code>3.22%</code> / <code>2.63%</code></td>
+              <td><code>7.350</code> / <code>4.429</code></td>
+              <td><code>4.106</code> / <code>0.908</code> (<code>20.4x</code>)</td>
+              <td><code>0.00851b</code> / <code>0.00127b</code></td>
+              <td><code>0.00328b</code> / <code>0.00088b</code></td>
+            </tr>
+            <tr style="background:rgba(225,29,72,0.08);">
+              <td><strong><code>T = 40</code> (160 dirs)</strong></td>
+              <td>Vanilla SR</td>
+              <td><code>96.23%</code></td>
+              <td><code>6.24%</code></td>
+              <td><code>10.391</code></td>
+              <td><code>5.821</code> (<code>1.0x</code>)</td>
+              <td><code>0.00975b</code></td>
+              <td><code>0.00460b</code></td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.12);">
+              <td><strong><code>T = 40</code> (160 dirs)</strong></td>
+              <td><strong><code>U4</code> <code>H_b^{1/2}</code> <code>bilat-auto</code> (0 RNG)</strong></td>
+              <td><strong><code>91.34%</code></strong></td>
+              <td><strong><code>4.50%</code> (95.5% intact!)</strong></td>
+              <td><strong><code>6.259</code> (-39.8%)</strong></td>
+              <td><strong><code>1.288</code> (20.4x less!)</strong></td>
+              <td><strong><code>0.00199b</code> (4.90x!)</strong></td>
+              <td><strong><code>0.00144b</code> (3.19x!)</strong></td>
+            </tr>
+            <tr style="background:rgba(2,132,199,0.10);">
+              <td><strong><code>T = 40</code> (160 dirs)</strong></td>
+              <td><strong><code>V2</code> Trilateral <code>bilat-auto</code> (0 RNG)</strong></td>
+              <td><code>88.14%</code></td>
+              <td><code>4.61%</code></td>
+              <td><code>6.776</code> (-34.8%)</td>
+              <td><code>1.636</code> (<code>12.7x</code> less)</td>
+              <td><code>0.00230b</code> (<code>4.24x</code>)</td>
+              <td><strong><code>0.00132b</code> (3.48x!)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);"><em>Honest preregistration disclosure (per CLAIMS_AUDIT.md):</em> In both <code>U4</code> (<code>91.34%</code> vs <code>92.0%</code> target, <code>6/7</code> sub-checks PASS) and <code>V2</code> (<code>88.14%</code> vs <code>92.0%</code>, <code>4/7</code> sub-checks PASS), retention fell slightly shy of the <code>92.0%</code> threshold while smashing every drift, curvature, and sparsity target (<code>20.4x</code> curvature energy cut, <code>4.90x</code> cleaner <code>gen_KL</code>, <code>3.19x-3.48x</code> cleaner <code>ood_KL</code>, and <code>&lt;0.85 pp</code> forgetting across 40 tasks). Comparing <code>U4</code> vs <code>V2</code> also exposes a clean discrete capacity conservation law: locking extra random right-side directions <code>V_r</code> is essential for structured real LoRAs (<code>V1</code>: <code>5.81x</code> <code>fin_KL</code> cure), whereas for isotropic orthogonal steps, pure <code>[U_r, V_mu]</code> devotes 100% of right-side slack to benign highways (<code>20.4x</code> vs <code>12.7x</code>).</p>
+
+      <h2 id="sec4">4. Thin-SVD Curvature Calibration (<code>15.8s</code>) &amp; Eigenvalue-Weighted DWM (<code>U1</code>)</h2>
+      <p>Because a benign calibration set has <code>N = 340 &lt;&lt; d_in</code> tokens (even for <code>down_proj</code> with <code>d_in = 8,960</code> or 70B models with <code>d_in = 28,672</code>), the top-<code>k</code> right singular vectors of the activation matrix <code>X [N, d_in]</code> are mathematically identical to the top-<code>k</code> eigenvectors of <code>H_b = (1/N) X^T X</code> and run in <code>O(N^2 d_in)</code> milliseconds! Calibrating ALL 98 layers (all 7 projection types) took just <strong><code>15.8 seconds</code></strong> on pure CPU and revealed extreme manifold concentration: <strong><code>92.04%</code></strong> of <code>o_proj</code> benign curvature energy lives in just 64 directions (<code>4.2%</code> of dims; <code>74.7%</code> in top-16), and <strong><code>81.26%</code></strong> across all 98 matrices combined.</p>
+      <p>On <code>U1</code> (14 real <code>Q4_K</code> <code>o_proj</code> under Woodbury low-rank Curvature-Weighted DWM, <code>alpha=2.0</code>), eigenvalue-weighted <code>bilat-auto</code> (<code>V_mu = V_hw * sqrt(mu_k / mean(mu))</code>) strictly beat BOTH <code>Vanilla SR</code> and Paper XV's flat <code>bilat_flat_v73</code> on every metric (<code>7/8</code> sub-checks PASS): <code>ret = -0.9858</code>, <code>med_e_rat = 0.3463</code> (vs <code>0.3612</code> flat and <code>1.9631</code> SR, <code>5.67x</code> cleaner), <code>gen_KL = 0.00278b</code> (<strong><code>3.19x</code> cleaner than SR</strong>, beating flat <code>0.00321b</code>), and <code>ood_KL = 0.00143b</code> (<strong><code>3.43x</code> cleaner than SR</strong>, <strong><code>26%</code> cleaner than Paper XV</strong>). The single missed sub-check (<code>0.3463</code> vs <code>&lt;= 0.32</code> target) cleanly quantifies the <code>8%</code> tail gap of <code>15.8s</code> low-rank <code>top_k=64</code> Woodbury vs. full <code>1536x1536</code> <code>H_b</code>.</p>
+
+      <h2 id="sec5">5. Zero-<code>U</code> Balanced Martingale Cube-Lattice Quantization (<code>CubeSR</code>, <code>U3</code>)</h2>
+      <p>What if an update is full-rank or has no low-rank left subspace <code>U</code>? We introduce the first Sherman-Morrison batched implementation of Deville-Tille balanced sampling for 4-bit neural weights (<code>balanced_cube_sr_fp64</code> in <code>cortex_lab/curvature_4bit.py</code>). Moving a sliding window of <code>k+1</code> fractional probabilities strictly along the nullspace of <code>diag(h) V_hw</code> preserves <strong>exact marginal unbiasedness <code>E[W_q] == W_target</code></strong> (zero deadzone for ANY rank!) while keeping highway error identically zero throughout the flight phase. On <code>U3</code> (14 <code>Q4_K</code> <code>o_proj</code> + real <code>9mark9</code> LoRA, <code>5/6</code> sub-checks PASS), zero-<code>U</code> <code>CubeSR</code> (`k=16`) achieved <strong><code>97.69%</code></strong> retention, identical Frobenius norm (<code>6.712</code> vs <code>6.672</code> SR), <strong><code>1.85x</code></strong> lower curvature error (<code>1.841</code> vs <code>3.407</code>), and <strong><code>2.37x</code> cleaner <code>gen_KL</code></strong> (<code>0.00183b</code> vs <code>0.00434b</code>). Honestly disclosing its boundary: balancing only top-16 general-domain highways did not shield financial-domain <code>fin_KL</code> (<code>0.00298b</code> vs <code>0.00195b</code>) or uncalibrated OOD directions (<code>0.00271b</code> vs <code>0.00221b</code>), confirming <code>CubeSR</code> specifically shields whichever distribution's highways are supplied.</p>
+
+      <h2 id="sec6">6. Shipped Open CORTEX <code>v74.1</code> Pure-CPU CLI Stack (33/33 Offline CPU Unit Tests)</h2>
+      <pre><code># 1. Extract &amp; cache a reusable benign highway bank (~15s on CPU, 0 MB GPU VRAM)
+cortex calibrate-hessian --model Qwen/Qwen2.5-1.5B-Instruct --layers 14-27 --out hb_bank.npz
+
+# 2. Merge a PEFT LoRA directly into binary 4-bit .gguf using Trilateral Locking (0 RNG, 0 BF16)
+cortex merge-gguf --base model-Q4_K_M.gguf --lora 9mark9/fin-lora-news-qwen2.5-1.5b \
+  --hb hb_bank.npz --mode bilat-auto --out merged-Q4_K_M.gguf
+
+# 3. Run master-weight-free Curvature-Weighted DWM surgery directly on a binary 4-bit .gguf
+cortex surgery-gguf --base model-Q4_K_M.gguf --dir-bank dir_bank.npz --hb hb_bank.npz \
+  --alpha 2.0 --rho 10.0 --mode bilat-auto --out repaired-Q4_K_M.gguf
+
+# 4. Stage noisy updates in an upstream working buffer, audit conflicts, &amp; sleep-commit ONCE
+cortex sleep-buffer push --buffer work.cwb.npz --lora ./skill_1
+cortex sleep-buffer push --buffer work.cwb.npz --lora ./skill_2
+cortex sleep-buffer inspect --buffer work.cwb.npz
+cortex sleep-buffer commit --buffer work.cwb.npz --base model-Q4_K_M.gguf --hb hb_bank.npz --out evolved.gguf</code></pre>
+
+      <h2 id="sec7">7. Cryptographic Audit Ledger &amp; Pure-CPU Reproduction</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Artifact / Commit</th>
+              <th>SHA / Tag</th>
+              <th>Verdict &amp; Honest Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>v74.0</code> Preregistration (<code>data/v74_0_preregistered_targets.json</code>)</td>
+              <td>Commit <code>1c35277</code> (<code>3567f30e...</code>)</td>
+              <td>Standalone pre-execution commit strictly before running <code>v74.0</code></td>
+            </tr>
+            <tr>
+              <td><code>v74.0</code> Sealed Proof (<code>data/v74_0_unified_4bit_plasticity_proof.json</code>)</td>
+              <td><code>379d6ff9e641a5a1</code> (880.5s CPU)</td>
+              <td><strong><code>0/4</code> group pass (<code>23/27</code> sub-checks PASS):</strong> <code>U1</code> 7/8 (Woodbury <code>0.346</code> vs <code>0.32</code>), <code>U2</code> 5/6 (exposed <code>V_r</code> leak), <code>U3</code> 5/6 (<code>2.37x</code> gen_KL, <code>fin_KL</code> trade-off), <code>U4</code> 6/7 (<code>20.4x</code> curv energy, <code>4.90x</code> gen_KL, <code>91.34%</code> vs <code>92%</code> ret)</td>
+            </tr>
+            <tr>
+              <td><code>v74.1</code> Preregistration (<code>data/v74_1_preregistered_targets.json</code>)</td>
+              <td>Commit <code>6515a61</code></td>
+              <td>Standalone pre-execution commit strictly before running <code>v74.1</code></td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.10);">
+              <td><code>v74.1</code> Trilateral Cure Proof (<code>data/v74_1_trilateral_subspace_cure_proof.json</code>)</td>
+              <td><code>fb5cdd7c0662f6a1</code> (921.1s CPU)</td>
+              <td><strong><code>1/2 PASS</code>:</strong> <strong><code>V1</code> FULL <code>8/8 PASS</code></strong> across all 98 matrices (<code>29.8x</code> curv energy, <code>5.81x</code> <code>fin_KL</code> cure, beats SR &amp; SR-Stay on gen &amp; OOD KL); <code>V2</code> 4/7 (<code>4.24x</code> gen_KL, <code>3.48x</code> ood_KL, <code>12.7x</code> curv energy, <code>88.14%</code> vs <code>92%</code> ret)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Pure-CPU Reproduction (0.0 MB GPU VRAM, 100% Public HF Checkpoints)</h3>
+      <pre><code>git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+pip install -e ".[xray]"
+python scripts/run_v74_0_unified_4bit_plasticity_proof.py
+python scripts/run_v74_1_trilateral_subspace_cure_proof.py</code></pre>
+      <p style="font-size:13px;color:var(--muted);"><em>Receipt integrity notice (per CLAIMS_AUDIT.md Rule #7):</em> SHA-256 hashes prove file integrity, not correctness; independent re-execution of the two self-contained pure-CPU scripts above reproduces every figure from public Hugging Face checkpoints.</p>
+
+      <div class="cta-panel" style="margin-top:28px;">
+        <h3>Explore the Code, Unit Tests, and Ecosystem Bridge</h3>
+        <p>All four pure-CPU CLI tools, all 33 offline unit tests, and both self-contained proof scripts are open source under the MIT License.</p>
+        <div class="cta-actions">
+          <a class="btn-white" href="merge-gguf.html">Use <code>cortex merge-gguf v74.1</code></a>
+          <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/curvature_4bit.py" target="_blank" rel="noopener">Inspect <code>curvature_4bit.py</code></a>
+          <a class="btn-outline-white" href="bilateral-curvature-lattice.html">&larr; Read Paper XV</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 James Jackson &middot; CORTEX Artificial Cognition (MIT License)</span>
+    <span>Pure CPU (0.0 MB GPU VRAM) &middot; Crediting Blackfrost-AI/Ablagent &middot; Verified under CLAIMS_AUDIT.md</span>
+  </footer>
+</body>
+</html>

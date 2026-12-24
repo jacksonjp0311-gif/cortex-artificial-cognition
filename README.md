@@ -5,7 +5,7 @@
 <h1 align="center">CORTEX Studio — Artificial Cognition</h1>
 
 <p align="center">
-  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XV)</strong><br/>
+  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XVI)</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
@@ -22,7 +22,8 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/quantized-weight-space-surgery.html"><strong>⚡ Paper XIII: Quantized Weight-Space Surgery (v70.0 - v70.2)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/anisotropic-lattice-quantization.html"><strong>💎 Paper XIV: Anisotropic Lattice Quantization &amp; 4-Bit LoRA Absorption (v71.0 - v71.3)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/bilateral-curvature-lattice.html"><strong>🧬 Paper XV: Bilateral Curvature-Lattice Absorption &amp; 4-Bit Diffusion Laws (v73.0 - v73.1)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html"><strong>🔧 Tool: cortex merge-gguf (v72.1)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/unified-4bit-plasticity.html"><strong>🚀 Paper XVI: Unified Scale-Invariant 4-Bit Plasticity &amp; Trilateral Locking (v74.0 - v74.1)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html"><strong>🔧 4-Bit CLI Toolkit (v74.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="CLAIMS_AUDIT.md"><strong>⚠️ Errata &amp; Methodology Disclosure (v69.0.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v6.0 Live)</strong></a> &nbsp;&middot;&nbsp;
@@ -92,6 +93,16 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and checks the integrity of all committed receipts (hash + threshold checks on committed JSON; no experiment is re-run) plus SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v74.0 -> v74.1` (**PAPER XVI: UNIFIED SCALE-INVARIANT 4-BIT PLASTICITY, TRILATERAL LOCKING (`V1` `8/8 PASS`), `20.4x` `T=40` CAPACITY JUMP, & 4-TOOL PURE-CPU CLI STACK**)
+
+> **Paper XVI Web Edition:** [Unified Scale-Invariant 4-Bit Plasticity (GitHub Pages)](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/unified-4bit-plasticity.html) | [v74.0 Proof (`379d6ff9`)](data/v74_0_unified_4bit_plasticity_proof.json) | [v74.1 Trilateral Cure (`fb5cdd7c`, `V1 8/8 PASS`)](data/v74_1_trilateral_subspace_cure_proof.json)
+> *Built strictly under [CLAIMS_AUDIT.md](CLAIMS_AUDIT.md) (`v69.0.1`) with two standalone pre-execution preregistrations (`1c35277`, `6515a61`) on 100% public HF checkpoints (`0.0 MB` GPU VRAM). Explicitly credits **Blackfrost AI (`Blackfrost-AI/Ablagent v0.2.0`, Apache-2.0)** for Curvature-Weighted DWM and `mse_opt` scale gating.*
+> - **Trilateral Subspace Locking (`U_r` Left + `[V_mu, V_r]` Right) Across ALL 98 Real `Q4_K_M` Matrices (`V1`: FULL `8/8 PASS`):** Locking output space `U_r`, benign highways `V_mu` (`14.8s` Thin-SVD calibration across all 7 projections), AND the LoRA's own right input basis `V_r` cures `v74.0`'s `V_r` task-input deflection **`5.81x`** (`fin_KL 0.06121b -> 0.01054b`, `101.76%` ret), shatters Vanilla SR's Frobenius floor by **`18.5%`** (`23.61` vs `28.96` SR / `30.29` SR-Stay), cuts benign curvature energy **`29.8x`** vs SR (**`36.7x`** vs SR-Stay), and beats BOTH SR and Paper XIV's SR-Stay on live `gen_KL` (**`0.00767b`**, `1.74x-2.14x` cleaner) and multilingual `ood_KL` (**`0.00952b`**, `1.93x-2.14x` cleaner) with **`0` RNG** and **`0` shrunk scales**.
+> - **`20.4x` Continual Capacity Jump Across `T = 40` Sequential Tasks (`160` Directions on ONE Persistent 4-Bit `Q4_K` File, `0` FP32 Master):** Scale-invariant `H_b^{1/2}` `bilat-auto` (`U4`) holds **`91.34%`** retention across 40 sequential tasks (`0.83 pp` drift) while slashing benign curvature energy damage **`20.4x`**, Frobenius noise **`39.8%`**, live `gen_KL` **`4.90x`** (`0.00199b` vs `0.00975b`), and multilingual `ood_KL` **`3.19x`** (`0.00144b` vs `0.00460b`), leaving **`95.5%`** of base 4-bit codes bit-for-bit untouched.
+> - **Zero-`U` Balanced Martingale `CubeSR` (`U3`) & 4 Shipped Pure-CPU CLI Tools (`33/33` CPU Unit Tests):** Ships `cortex calibrate-hessian`, `cortex merge-gguf --mode bilat-auto|cube-sr --hb`, `cortex surgery-gguf` (direct 4-bit Curvature-Weighted DWM on binary `.gguf`), and `cortex sleep-buffer push|inspect|commit` (upstream working-buffer consolidation).
 
 ---
 

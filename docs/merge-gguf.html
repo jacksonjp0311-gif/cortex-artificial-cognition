@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cortex merge-gguf (v72.1): Master-Weight-Free In-Place Binary GGUF LoRA Merger | CORTEX</title>
+  <title>cortex merge-gguf &amp; v74.1 4-Bit Toolkit: Master-Weight-Free Binary GGUF Merging, Surgery &amp; Sleep Buffer | CORTEX</title>
   <meta name="description" content="Merge Hugging Face or local PEFT LoRA adapters directly into binary 4-bit/5-bit/6-bit/8-bit/MXFP4 .gguf files on pure CPU (0 MB GPU VRAM, zero 16-bit master weights). Cuts task KL 124.8x - 163.9x over nearest rounding, runs natively in llama.cpp at full decode speed, supports sequential multi-LoRA chaining and multi-shard GGUFs, and guards against AWQ-prescaled GGUFs." />
   <meta property="og:title" content="cortex merge-gguf (v72.0): Master-Weight-Free Binary GGUF LoRA Merger" />
   <meta property="og:description" content="One CPU command to merge PEFT LoRAs directly into binary Q4_K / Q5_K / Q6_K / Q8_0 / MXFP4 .gguf models with zero 16-bit weights and zero runtime overhead in llama.cpp." />
@@ -17,13 +17,14 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">TOOL &middot; v72.1</span>
+        <span class="brand-tag">TOOL &middot; v74.1</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
         <a class="nav-link" href="quantized-weight-space-surgery.html">Paper XIII</a>
         <a class="nav-link" href="anisotropic-lattice-quantization.html">Paper XIV</a>
         <a class="nav-link" href="bilateral-curvature-lattice.html">Paper XV</a>
+        <a class="nav-link" href="unified-4bit-plasticity.html">Paper XVI</a>
         <a class="nav-link active" href="merge-gguf.html">merge-gguf Tool</a>
         <a class="nav-link" href="blackfrost-deepseek-v41-v2-review.html">X-Ray v7.0</a>
         <a class="nav-link" href="progress.html">Rubric</a>
@@ -51,7 +52,7 @@
       </aside>
 
       <div class="doc-eyebrow">
-        <span>CORTEX Open Engineering Tool &middot; Release v72.1 (Paper XV Integration)</span>
+        <span>CORTEX Open Engineering Tool &middot; Release v74.1 (Paper XVI Trilateral Stack)</span>
         <span>&middot;</span>
         <span>December 24, 2026</span>
         <span>&middot;</span>
@@ -320,6 +321,16 @@ pip install -e ".[xray]"</code></pre>
               <td>Shifts rounding load off coarse outlier K-quant blocks without fine-block overflow (<a href="bilateral-curvature-lattice.html">Paper XV v73.1</a>: beats Vanilla SR across frob, task, general, and OOD KL).</td>
             </tr>
             <tr>
+              <td><code>bilat-auto</code> <em>(v74.1 NEW)</em></td>
+              <td>Scale-Invariant Trilateral <code>[U_r, V_mu, V_r]</code> 1-ULP Absorber (0 RNG, requires <code>--hb</code>)</td>
+              <td><a href="unified-4bit-plasticity.html">Paper XVI</a> champion across ALL 98 real <code>Q4_K_M</code> matrices (<code>29.8x</code> less benign curvature damage, <code>1.74x-2.14x</code> cleaner gen/OOD KL vs SR &amp; SR-Stay, <code>20.4x</code> T=40 continual capacity jump).</td>
+            </tr>
+            <tr>
+              <td><code>cube-sr</code> <em>(v74.1 NEW)</em></td>
+              <td>Sherman-Morrison Balanced Martingale CubeSR (requires <code>--hb</code>)</td>
+              <td>Exact zero-bias rounding without knowing task subspace <code>U</code> (for full-rank updates; cuts <code>gen_KL</code> <code>2.37x</code> with identical Frobenius norm).</td>
+            </tr>
+            <tr>
               <td><code>bilateral</code> <em>(v72.1)</em></td>
               <td>Deterministic Joint Bilateral 1-ULP Curvature-Lattice Absorber (0 RNG)</td>
               <td>Directional Curvature-Weighted DWM surgery on native <code>Q4_K</code> / <code>MXFP4</code> with right-side benign highway basis <code>subspace_v</code> (<code>5.70x</code> lower <code>med_e_rat</code>, <code>76.7x - 121.5x</code> lower highway error).</td>
@@ -349,7 +360,8 @@ pip install -e ".[xray]"</code></pre>
   --lora ADAPTER_SPEC               # HF repo_id, local PEFT dir, or .safetensors (repeatable!)
   --out  PATH_OR_DIR                # Output .gguf path (or dir for multi-shard); safe copy by default
   [--in-place]                      # Mutate --base directly on disk (omit unless intentional)
-  [--mode sr-stay|sr|sr-hb|sr-frob|bilateral|det-1ulp|nearest]
+  [--mode sr-stay|sr|sr-hb|sr-frob|bilat-auto|bilateral|cube-sr|det-1ulp|nearest]
+  [--hb PATH_TO_HB_BANK.npz]        # Reusable benign highway bank (from `cortex calibrate-hessian`)
   [--seed 42]                       # RNG seed for stochastic rounding modes
   [--scale FLOAT]                   # Override adapter_config.json lora_alpha / r scaling
   [--stay-alpha 0.01]               # StayPolish regularization strength
@@ -358,6 +370,18 @@ pip install -e ".[xray]"</code></pre>
   [--rope-permute auto|none|llama]  # Auto-permutes attn_q/attn_k for Llama/Mistral; unpermuted for Qwen2
   [--receipt out_receipt.json]      # Save full per-tensor SHA-256 JSON merge receipt
   [--quiet]                         # Suppress per-tensor progress printing</code></pre>
+
+      <h3>Companion v74.1 CLI Commands (Pure CPU, 0.0 MB GPU VRAM)</h3>
+      <pre><code># 1. Calibrate benign highways once (~15s on CPU via Thin-SVD)
+cortex calibrate-hessian --model Qwen/Qwen2.5-1.5B-Instruct --layers 14-27 --out hb_bank.npz
+
+# 2. Direct 4-bit Curvature-Weighted DWM surgery on a binary .gguf
+cortex surgery-gguf --base model-Q4_K_M.gguf --dir-bank dir_bank.npz --hb hb_bank.npz --out repaired.gguf
+
+# 3. Upstream working-buffer consolidation (push -> inspect -> single sleep commit)
+cortex sleep-buffer push --buffer work.cwb.npz --lora ./skill_1
+cortex sleep-buffer inspect --buffer work.cwb.npz
+cortex sleep-buffer commit --buffer work.cwb.npz --base model-Q4_K_M.gguf --hb hb_bank.npz --out evolved.gguf</code></pre>
 
       <h3>Python Library API</h3>
       <pre><code>from cortex_lab.gguf_inplace_merger import merge_lora_into_gguf
@@ -386,6 +410,7 @@ print(receipt["mean_wt_subspace_ret_pct"], receipt["total_shrunk_scales"], recei
         <div class="cta-actions">
           <a class="btn-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/gguf_inplace_merger.py" target="_blank" rel="noopener">View <code>gguf_inplace_merger.py</code></a>
           <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/scripts/run_v72_0_gguf_inplace_merger_proof.py" target="_blank" rel="noopener">View v72.0 Proof Script</a>
+          <a class="btn-outline-white" href="unified-4bit-plasticity.html">Read Paper XVI (v74.1) &rarr;</a>
           <a class="btn-outline-white" href="bilateral-curvature-lattice.html">Read Paper XV (v73.1) &rarr;</a>
           <a class="btn-outline-white" href="anisotropic-lattice-quantization.html">Read Paper XIV (v71.3) &rarr;</a>
         </div>
