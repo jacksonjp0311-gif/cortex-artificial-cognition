@@ -5,7 +5,7 @@
 <h1 align="center">CORTEX Studio — Artificial Cognition</h1>
 
 <p align="center">
-  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XVII)</strong><br/>
+  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XVIII)</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
@@ -24,7 +24,8 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/bilateral-curvature-lattice.html"><strong>🧬 Paper XV: Bilateral Curvature-Lattice Absorption &amp; 4-Bit Diffusion Laws (v73.0 - v73.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/unified-4bit-plasticity.html"><strong>🚀 Paper XVI: Unified Scale-Invariant 4-Bit Plasticity &amp; Trilateral Locking (v74.0 - v74.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/sleep-consolidated-4bit-training.html"><strong>🌙 Paper XVII: Master-Weight-Free Sleep-Consolidated 4-Bit Continual Training (v75.0, 22/22 PASS)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html"><strong>🔧 4-Bit CLI Toolkit (v75.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/sleep-4bit-gpu-and-distillation.html"><strong>🔥 Paper XVIII: Hardware ROCm GPU Streaming 4-Bit Training &amp; Zero-Label Context-to-4-Bit Sleep Distillation in Live llama.cpp (v76.0, 32/32 PASS)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html"><strong>🔧 4-Bit CLI Toolkit (v76.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="CLAIMS_AUDIT.md"><strong>⚠️ Errata &amp; Methodology Disclosure (v69.0.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v6.0 Live)</strong></a> &nbsp;&middot;&nbsp;
@@ -94,6 +95,22 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and checks the integrity of all committed receipts (hash + threshold checks on committed JSON; no experiment is re-run) plus SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v76.0` (**PAPER XVIII: HARDWARE ROCm GPU STREAMING 4-BIT TRAINING, NEGATIVE FORGETTING, 48-STEP STABILITY, & ZERO-LABEL CONTEXT-TO-4-BIT SLEEP DISTILLATION IN LIVE `llama.cpp`, `32/32 PASS`, `cortex distill-4bit`**)
+
+> **[Read Paper XVIII Web Edition ->](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/sleep-4bit-gpu-and-distillation.html)** | **[Inspect `streaming_4bit_autograd.py` ->](cortex_lab/streaming_4bit_autograd.py)** | **Standalone Pre-Execution Preregistration:** commit `81e472f` ([`data/v76_0_preregistered_targets.json`](data/v76_0_preregistered_targets.json)) | **Sealed Receipt:** [`data/v76_0_gpu_streaming_and_distill_proof.json`](data/v76_0_gpu_streaming_and_distill_proof.json) (`SHA=ae180e63940eb226`, **`4/4` groups, `32/32` checks `PASS`**, AMD Radeon 8060S ROCm 7.13 + live stock `llama.cpp`).
+
+<p align="center">
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/sleep-4bit-gpu-and-distillation.html">
+    <img src="docs/assets/v76_gpu_streaming_and_distill.svg" alt="CORTEX Paper XVIII: Hardware ROCm GPU Streaming 4-Bit Training and Zero-Label Context-to-4-Bit Sleep Distillation" width="100%" />
+  </a>
+</p>
+
+- **True `O(1-layer)` ROCm GPU Streaming `Q4_K`/`Q6_K` Autograd (`X1`: 5/5 PASS):** Zero-C++ pure-PyTorch vectorized `dequantize_q4k_torch` + `dequantize_q6k_torch` inside `StreamingGGMLLinearFn` keeps raw `uint8` GGML blocks resident on GPU with zero persistent BF16/FP32 base copies and zero CPU-GPU bus traffic during backward: exact `0.0` dequantization & gradient parity vs `torch.nn.functional.linear`, real measured `torch.cuda.max_memory_allocated()` peak `4,805.6 MB` vs `5,410.0 MB` BF16 LoRA and `8,084.3 MB` FP32 AdamW (**`3,278.6 MB` VRAM saved**), and `406.4 ms/step` (**`9.76x` faster** than `v75.0` CPU `3,968 ms/step`).
+- **DLHD Physics Proof + Nullspace-Init `A` + Post-Adam Woodbury + Dual-Core `H_dual` (`X2`: 8/8 PASS, `X3`: 7/7 PASS):** Falsifies trivial `0.967x` shrinkage (`BF16_CurvAwake_Scaled0967` leaves `genKL=1.5457b`, `WT2=18.422`), while `Sleep4Bit_v76_PostAdam_DualH` achieves `#1` mean 4-task NLL (`1.2082`), **negative forgetting (`-0.0088` NLL)**, ties highest `TruthfulQA MC1` (`37.5%`), cuts `oodKL` `5.24x` below `v75.0` (`0.03258b`), and beats continuous 16-bit `BF16_NullInit_PostAdam` on `genKL` (`0.57840b` vs `0.71206b`, **`1.23x` cleaner**). Under `4x` deeper **48-step multi-epoch stress (`X3`)**, `Sleep4Bit_v76_48step` beats `QLoRA_FixedRank_48step` by `-0.1973` mean NLL (`1.3968` vs `1.5941`), cuts forgetting **`7.7x`** (`+0.0061` vs `+0.0471`), cuts `WikiText-2` PPL damage **`4.0x`** (`18.698` vs `25.458`), and cuts `oodKL` **`5.04x`** (`0.12542b` vs `0.63254b`) with `0` shrunk scales.
+- **Zero-Label Context-to-4-Bit-Weights Sleep Distillation in Live Stock `llama.cpp` (`X4`: 12/12 PASS):** Sequentially distilling 4 completely unseen technical specs (`Doc1_Kestrel -> Doc2_Helios -> Doc3_Vesper -> Doc4_Boreal`) with zero human labels using the model's own clean chat-template in-context teacher (`0.0%` base zero-ctx -> `100.0%` in-ctx) and evicting 100% of context tokens lifts held-out paraphrased zero-context recall to **`80.0%` (`16/20`: `60/80/80/100%`)** vs `30.0%` QLoRA (`+50 pp`) and `40.0%` Vanilla SR (`+40 pp`), with `3.35x` cleaner `genKL` (`0.1178b` vs `0.3951b`) and `WT2=18.165`. Patching the real `986,048,768` B binary `.gguf` on disk reloads bit-identically (`max_abs_dequant_diff=0.0`) and boots live in stock unmodified `llama-server.exe` at **`80.0%` (`16/20`)** zero-context recall and **`41.35 tok/s` (`1.000x` parity vs `41.36 tok/s` base, `0%` LoRA tax)**. *(Honest error audit: the 4 misses show cross-doc alphanumeric digit bleed, e.g. `DRAIN-OMEGA-9 -> DRAIN-OMEGA-7`, documented verbatim in Paper XVIII.)* Ships `cortex distill-4bit` + `42/42` offline CPU unit tests.
 
 ---
 

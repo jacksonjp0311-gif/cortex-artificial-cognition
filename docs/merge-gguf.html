@@ -17,7 +17,7 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">TOOL &middot; v75.0</span>
+        <span class="brand-tag">TOOL &middot; v76.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
@@ -26,6 +26,7 @@
         <a class="nav-link" href="bilateral-curvature-lattice.html">Paper XV</a>
         <a class="nav-link" href="unified-4bit-plasticity.html">Paper XVI</a>
         <a class="nav-link" href="sleep-consolidated-4bit-training.html">Paper XVII</a>
+        <a class="nav-link" href="sleep-4bit-gpu-and-distillation.html">Paper XVIII</a>
         <a class="nav-link active" href="merge-gguf.html">4-Bit CLI Tool</a>
         <a class="nav-link" href="blackfrost-deepseek-v41-v2-review.html">X-Ray v7.0</a>
         <a class="nav-link" href="progress.html">Rubric</a>
@@ -372,7 +373,7 @@ pip install -e ".[xray]"</code></pre>
   [--receipt out_receipt.json]      # Save full per-tensor SHA-256 JSON merge receipt
   [--quiet]                         # Suppress per-tensor progress printing</code></pre>
 
-      <h3>Companion v74.1 CLI Commands (Pure CPU, 0.0 MB GPU VRAM)</h3>
+      <h3>Companion v74.1 - v76.0 CLI Commands (4-Bit Plasticity, Training &amp; Zero-Label Distillation)</h3>
       <pre><code># 1. Calibrate benign highways once (~15s on CPU via Thin-SVD)
 cortex calibrate-hessian --model Qwen/Qwen2.5-1.5B-Instruct --layers 14-27 --out hb_bank.npz
 
@@ -382,7 +383,13 @@ cortex surgery-gguf --base model-Q4_K_M.gguf --dir-bank dir_bank.npz --hb hb_ban
 # 3. Upstream working-buffer consolidation (push -> inspect -> single sleep commit)
 cortex sleep-buffer push --buffer work.cwb.npz --lora ./skill_1
 cortex sleep-buffer inspect --buffer work.cwb.npz
-cortex sleep-buffer commit --buffer work.cwb.npz --base model-Q4_K_M.gguf --hb hb_bank.npz --out evolved.gguf</code></pre>
+cortex sleep-buffer commit --buffer work.cwb.npz --base model-Q4_K_M.gguf --hb hb_bank.npz --out evolved.gguf
+
+# 4. Continual real-backprop 4-bit training directly into a binary .gguf (v75.0, Paper XVII)
+cortex train-4bit --base model-Q4_K_M.gguf --model Qwen/Qwen2.5-1.5B-Instruct --task task1.jsonl --task task2.jsonl --out trained.gguf
+
+# 5. Zero-label Context-to-4-Bit-Weights Sleep Distillation on ROCm/CUDA GPU or CPU (v76.0, Paper XVIII)
+cortex distill-4bit --base model-Q4_K_M.gguf --model Qwen/Qwen2.5-1.5B-Instruct --doc doc1.txt --doc doc2.txt --device auto --out distilled.gguf</code></pre>
 
       <h3>Python Library API</h3>
       <pre><code>from cortex_lab.gguf_inplace_merger import merge_lora_into_gguf
@@ -409,10 +416,10 @@ print(receipt["mean_wt_subspace_ret_pct"], receipt["total_shrunk_scales"], recei
         <h3>Inspect the Code, Unit Tests, and Sealed Bare-Metal Proof</h3>
         <p>Every line of code, all 26 offline CPU unit tests, and the full <code>llama.cpp</code> reproduction script are open source under the MIT License.</p>
         <div class="cta-actions">
-          <a class="btn-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/gguf_inplace_merger.py" target="_blank" rel="noopener">View <code>gguf_inplace_merger.py</code></a>
-          <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/scripts/run_v72_0_gguf_inplace_merger_proof.py" target="_blank" rel="noopener">View v72.0 Proof Script</a>
+          <a class="btn-white" href="sleep-4bit-gpu-and-distillation.html">Read Paper XVIII (v76.0) &rarr;</a>
+          <a class="btn-outline-white" href="sleep-consolidated-4bit-training.html">Read Paper XVII (v75.0) &rarr;</a>
+          <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/gguf_inplace_merger.py" target="_blank" rel="noopener">View <code>gguf_inplace_merger.py</code></a>
           <a class="btn-outline-white" href="unified-4bit-plasticity.html">Read Paper XVI (v74.1) &rarr;</a>
-          <a class="btn-outline-white" href="bilateral-curvature-lattice.html">Read Paper XV (v73.1) &rarr;</a>
           <a class="btn-outline-white" href="anisotropic-lattice-quantization.html">Read Paper XIV (v71.3) &rarr;</a>
         </div>
       </div>

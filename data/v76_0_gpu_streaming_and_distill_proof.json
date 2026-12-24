@@ -1,0 +1,1490 @@
+{
+  "schema_version": "cortex.v76_0_gpu_streaming_and_distill_proof.v1",
+  "timestamp_utc": "2026-12-24T18:09:02Z",
+  "git_head": "81e472fc17959e8c8a84ac2e22085293fb737102",
+  "preregistration_file": "data/v76_0_preregistered_targets.json",
+  "preregistration_commit": "81e472fc17959e8c8a84ac2e22085293fb737102",
+  "preregistration_sha256": "6e754ebf9f6e43b576eee11bdc592272c8ad01625143cd610685f33d5a5b7f37",
+  "runtime_seconds": 2333.17,
+  "X1_hardware_rocm_audit": {
+    "gpu_name": "AMD Radeon(TM) 8060S Graphics",
+    "torch_version": "2.9.1+rocm7.13.0a20260424",
+    "q4k_q6k_dequant_max_err": 0.0,
+    "streaming_grad_max_err": 0.0,
+    "streaming_4bit_static_vram_mb": 2975.2,
+    "streaming_4bit_peak_vram_mb": 4805.6,
+    "streaming_4bit_step_ms": 406.4,
+    "bf16_lora_static_vram_mb": 3518.9,
+    "bf16_lora_peak_vram_mb": 5410.0,
+    "bf16_lora_step_ms": 156.7,
+    "fp32_adamw_static_vram_mb": 4401.1,
+    "fp32_adamw_peak_vram_mb": 8084.3,
+    "vram_saved_vs_fp32_adamw_mb": 3278.6,
+    "cpu_v75_step_ms": 3968.0,
+    "gpu_vs_cpu_awake_speedup_x": 9.76
+  },
+  "base_q4k": {
+    "task_nll": {
+      "T1_GSM8K": 0.9759,
+      "T2_HumanEval": 0.9918,
+      "T3_TruthfulQA": 4.0222,
+      "T4_SimpleQA": 7.0472
+    },
+    "tqa_mc1_acc_pct": 27.08,
+    "wikitext_ppl": 16.45,
+    "gen_kl_bits": 0.0,
+    "ood_kl_bits": 0.0
+  },
+  "X2_dlhd_and_nullinit_postadam": {
+    "BF16_CurvAwake_Scaled0967": {
+      "mean_final_nll": 1.2387,
+      "mean_forgetting_nll": 0.0216,
+      "total_shrunk_blocks": 0,
+      "final_eval": {
+        "task_nll": {
+          "T1_GSM8K": 0.6702,
+          "T2_HumanEval": 0.838,
+          "T3_TruthfulQA": 1.048,
+          "T4_SimpleQA": 2.3987
+        },
+        "tqa_mc1_acc_pct": 35.42,
+        "wikitext_ppl": 18.422,
+        "gen_kl_bits": 1.54567,
+        "ood_kl_bits": 0.15551
+      },
+      "trajectory": [
+        {
+          "after": "T1_GSM8K",
+          "train": {
+            "train_time_s": 2.22,
+            "steps_per_sec": 5.41,
+            "loss_first": 1.0023,
+            "loss_last": 0.5397
+          },
+          "awake_nll": 0.6579,
+          "sleep_nll": 0.6593,
+          "ret": 100.0,
+          "sleep_s": 0.95,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.6593,
+              "T2_HumanEval": 0.9726,
+              "T3_TruthfulQA": 3.7926,
+              "T4_SimpleQA": 6.5045
+            },
+            "tqa_mc1_acc_pct": 25.0,
+            "wikitext_ppl": 16.608,
+            "gen_kl_bits": 0.0349,
+            "ood_kl_bits": 0.00708
+          }
+        },
+        {
+          "after": "T2_HumanEval",
+          "train": {
+            "train_time_s": 2.1,
+            "steps_per_sec": 5.72,
+            "loss_first": 1.5582,
+            "loss_last": 0.4297
+          },
+          "awake_nll": 0.8152,
+          "sleep_nll": 0.813,
+          "ret": 100.0,
+          "sleep_s": 0.97,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.6389,
+              "T2_HumanEval": 0.813,
+              "T3_TruthfulQA": 2.9711,
+              "T4_SimpleQA": 5.2093
+            },
+            "tqa_mc1_acc_pct": 27.08,
+            "wikitext_ppl": 16.845,
+            "gen_kl_bits": 0.45569,
+            "ood_kl_bits": 0.0562
+          }
+        },
+        {
+          "after": "T3_TruthfulQA",
+          "train": {
+            "train_time_s": 1.22,
+            "steps_per_sec": 9.84,
+            "loss_first": 2.9704,
+            "loss_last": 1.239
+          },
+          "awake_nll": 1.02,
+          "sleep_nll": 1.019,
+          "ret": 100.0,
+          "sleep_s": 0.97,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.6762,
+              "T2_HumanEval": 0.8525,
+              "T3_TruthfulQA": 1.019,
+              "T4_SimpleQA": 4.0186
+            },
+            "tqa_mc1_acc_pct": 39.58,
+            "wikitext_ppl": 19.611,
+            "gen_kl_bits": 1.29453,
+            "ood_kl_bits": 0.26804
+          }
+        },
+        {
+          "after": "T4_SimpleQA",
+          "train": {
+            "train_time_s": 1.3,
+            "steps_per_sec": 9.2,
+            "loss_first": 3.3802,
+            "loss_last": 2.9586
+          },
+          "awake_nll": 2.4075,
+          "sleep_nll": 2.3987,
+          "ret": 100.0,
+          "sleep_s": 0.88,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.6702,
+              "T2_HumanEval": 0.838,
+              "T3_TruthfulQA": 1.048,
+              "T4_SimpleQA": 2.3987
+            },
+            "tqa_mc1_acc_pct": 35.42,
+            "wikitext_ppl": 18.422,
+            "gen_kl_bits": 1.54567,
+            "ood_kl_bits": 0.15551
+          }
+        }
+      ]
+    },
+    "BF16_NullInit_PostAdam": {
+      "mean_final_nll": 1.2086,
+      "mean_forgetting_nll": -0.0122,
+      "total_shrunk_blocks": 0,
+      "final_eval": {
+        "task_nll": {
+          "T1_GSM8K": 0.6099,
+          "T2_HumanEval": 0.809,
+          "T3_TruthfulQA": 1.0618,
+          "T4_SimpleQA": 2.3536
+        },
+        "tqa_mc1_acc_pct": 37.5,
+        "wikitext_ppl": 17.313,
+        "gen_kl_bits": 0.71206,
+        "ood_kl_bits": 0.02968
+      },
+      "trajectory": [
+        {
+          "after": "T1_GSM8K",
+          "train": {
+            "train_time_s": 2.21,
+            "steps_per_sec": 5.44,
+            "loss_first": 1.0023,
+            "loss_last": 0.5628
+          },
+          "awake_nll": 0.6748,
+          "sleep_nll": 0.6742,
+          "ret": 100.0,
+          "sleep_s": 0.89,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.6742,
+              "T2_HumanEval": 0.9819,
+              "T3_TruthfulQA": 3.9707,
+              "T4_SimpleQA": 6.8189
+            },
+            "tqa_mc1_acc_pct": 27.08,
+            "wikitext_ppl": 16.601,
+            "gen_kl_bits": 0.00577,
+            "ood_kl_bits": 0.00187
+          }
+        },
+        {
+          "after": "T2_HumanEval",
+          "train": {
+            "train_time_s": 2.19,
+            "steps_per_sec": 5.48,
+            "loss_first": 1.6306,
+            "loss_last": 0.4378
+          },
+          "awake_nll": 0.8055,
+          "sleep_nll": 0.806,
+          "ret": 100.0,
+          "sleep_s": 0.91,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.6597,
+              "T2_HumanEval": 0.806,
+              "T3_TruthfulQA": 3.6504,
+              "T4_SimpleQA": 6.4531
+            },
+            "tqa_mc1_acc_pct": 29.17,
+            "wikitext_ppl": 16.601,
+            "gen_kl_bits": 0.39685,
+            "ood_kl_bits": 0.02
+          }
+        },
+        {
+          "after": "T3_TruthfulQA",
+          "train": {
+            "train_time_s": 1.23,
+            "steps_per_sec": 9.74,
+            "loss_first": 3.6211,
+            "loss_last": 1.1939
+          },
+          "awake_nll": 1.0356,
+          "sleep_nll": 1.037,
+          "ret": 100.0,
+          "sleep_s": 0.91,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.6167,
+              "T2_HumanEval": 0.8094,
+              "T3_TruthfulQA": 1.037,
+              "T4_SimpleQA": 4.0869
+            },
+            "tqa_mc1_acc_pct": 37.5,
+            "wikitext_ppl": 17.147,
+            "gen_kl_bits": 0.71141,
+            "ood_kl_bits": 0.02836
+          }
+        },
+        {
+          "after": "T4_SimpleQA",
+          "train": {
+            "train_time_s": 1.36,
+            "steps_per_sec": 8.8,
+            "loss_first": 3.1454,
+            "loss_last": 3.1519
+          },
+          "awake_nll": 2.3535,
+          "sleep_nll": 2.3536,
+          "ret": 100.0,
+          "sleep_s": 0.9,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.6099,
+              "T2_HumanEval": 0.809,
+              "T3_TruthfulQA": 1.0618,
+              "T4_SimpleQA": 2.3536
+            },
+            "tqa_mc1_acc_pct": 37.5,
+            "wikitext_ppl": 17.313,
+            "gen_kl_bits": 0.71206,
+            "ood_kl_bits": 0.02968
+          }
+        }
+      ]
+    },
+    "Sleep4Bit_v76_PostAdam_DualH": {
+      "mean_final_nll": 1.2082,
+      "mean_forgetting_nll": -0.0088,
+      "total_shrunk_blocks": 0,
+      "final_eval": {
+        "task_nll": {
+          "T1_GSM8K": 0.6181,
+          "T2_HumanEval": 0.8141,
+          "T3_TruthfulQA": 1.0551,
+          "T4_SimpleQA": 2.3456
+        },
+        "tqa_mc1_acc_pct": 37.5,
+        "wikitext_ppl": 17.374,
+        "gen_kl_bits": 0.5784,
+        "ood_kl_bits": 0.03258
+      },
+      "trajectory": [
+        {
+          "after": "T1_GSM8K",
+          "train": {
+            "train_time_s": 3.48,
+            "steps_per_sec": 3.45,
+            "loss_first": 1.0023,
+            "loss_last": 0.5628
+          },
+          "awake_nll": 0.6748,
+          "sleep_nll": 0.6758,
+          "ret": 97.24,
+          "sleep_s": 57.83,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.6758,
+              "T2_HumanEval": 0.9853,
+              "T3_TruthfulQA": 3.9515,
+              "T4_SimpleQA": 6.8089
+            },
+            "tqa_mc1_acc_pct": 27.08,
+            "wikitext_ppl": 16.617,
+            "gen_kl_bits": 0.01023,
+            "ood_kl_bits": 0.00545
+          }
+        },
+        {
+          "after": "T2_HumanEval",
+          "train": {
+            "train_time_s": 3.33,
+            "steps_per_sec": 3.61,
+            "loss_first": 1.6337,
+            "loss_last": 0.4407
+          },
+          "awake_nll": 0.8064,
+          "sleep_nll": 0.8077,
+          "ret": 96.89,
+          "sleep_s": 60.8,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.6627,
+              "T2_HumanEval": 0.8077,
+              "T3_TruthfulQA": 3.6438,
+              "T4_SimpleQA": 6.4573
+            },
+            "tqa_mc1_acc_pct": 27.08,
+            "wikitext_ppl": 16.675,
+            "gen_kl_bits": 0.32214,
+            "ood_kl_bits": 0.02747
+          }
+        },
+        {
+          "after": "T3_TruthfulQA",
+          "train": {
+            "train_time_s": 2.35,
+            "steps_per_sec": 5.11,
+            "loss_first": 3.6087,
+            "loss_last": 1.1935
+          },
+          "awake_nll": 1.0317,
+          "sleep_nll": 1.0301,
+          "ret": 96.7,
+          "sleep_s": 61.97,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.6229,
+              "T2_HumanEval": 0.8108,
+              "T3_TruthfulQA": 1.0301,
+              "T4_SimpleQA": 4.1751
+            },
+            "tqa_mc1_acc_pct": 37.5,
+            "wikitext_ppl": 17.223,
+            "gen_kl_bits": 0.60388,
+            "ood_kl_bits": 0.03076
+          }
+        },
+        {
+          "after": "T4_SimpleQA",
+          "train": {
+            "train_time_s": 2.57,
+            "steps_per_sec": 4.67,
+            "loss_first": 3.2127,
+            "loss_last": 3.1304
+          },
+          "awake_nll": 2.3554,
+          "sleep_nll": 2.3456,
+          "ret": 97.14,
+          "sleep_s": 61.6,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.6181,
+              "T2_HumanEval": 0.8141,
+              "T3_TruthfulQA": 1.0551,
+              "T4_SimpleQA": 2.3456
+            },
+            "tqa_mc1_acc_pct": 37.5,
+            "wikitext_ppl": 17.374,
+            "gen_kl_bits": 0.5784,
+            "ood_kl_bits": 0.03258
+          }
+        }
+      ]
+    }
+  },
+  "X3_deep_48step_stress": {
+    "QLoRA_FixedRank_48step": {
+      "mean_final_nll": 1.5941,
+      "mean_forgetting_nll": 0.0471,
+      "total_shrunk_blocks": 0,
+      "final_eval": {
+        "task_nll": {
+          "T1_GSM8K": 1.1694,
+          "T2_HumanEval": 1.1082,
+          "T3_TruthfulQA": 1.438,
+          "T4_SimpleQA": 2.6606
+        },
+        "tqa_mc1_acc_pct": 47.92,
+        "wikitext_ppl": 25.458,
+        "gen_kl_bits": 1.69075,
+        "ood_kl_bits": 0.63254
+      },
+      "trajectory": [
+        {
+          "after": "T1_GSM8K",
+          "train": {
+            "train_time_s": 12.73,
+            "steps_per_sec": 3.77,
+            "loss_first": 1.0023,
+            "loss_last": 0.0978
+          },
+          "awake_nll": 0.9223,
+          "sleep_nll": 0.9223,
+          "ret": 100.0,
+          "sleep_s": 0.0,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.9223,
+              "T2_HumanEval": 0.9647,
+              "T3_TruthfulQA": 3.1764,
+              "T4_SimpleQA": 5.7454
+            },
+            "tqa_mc1_acc_pct": 33.33,
+            "wikitext_ppl": 17.359,
+            "gen_kl_bits": 0.12188,
+            "ood_kl_bits": 0.01661
+          }
+        },
+        {
+          "after": "T2_HumanEval",
+          "train": {
+            "train_time_s": 12.78,
+            "steps_per_sec": 3.76,
+            "loss_first": 1.4553,
+            "loss_last": 0.0394
+          },
+          "awake_nll": 1.3802,
+          "sleep_nll": 1.3802,
+          "ret": 100.0,
+          "sleep_s": 0.0,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 1.5132,
+              "T2_HumanEval": 1.3802,
+              "T3_TruthfulQA": 3.2011,
+              "T4_SimpleQA": 5.5986
+            },
+            "tqa_mc1_acc_pct": 29.17,
+            "wikitext_ppl": 20.468,
+            "gen_kl_bits": 1.58641,
+            "ood_kl_bits": 0.1345
+          }
+        },
+        {
+          "after": "T3_TruthfulQA",
+          "train": {
+            "train_time_s": 9.22,
+            "steps_per_sec": 5.21,
+            "loss_first": 3.275,
+            "loss_last": 0.045
+          },
+          "awake_nll": 1.2719,
+          "sleep_nll": 1.2719,
+          "ret": 100.0,
+          "sleep_s": 0.0,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 1.4278,
+              "T2_HumanEval": 1.349,
+              "T3_TruthfulQA": 1.2719,
+              "T4_SimpleQA": 6.3555
+            },
+            "tqa_mc1_acc_pct": 52.08,
+            "wikitext_ppl": 28.505,
+            "gen_kl_bits": 2.69585,
+            "ood_kl_bits": 0.5121
+          }
+        },
+        {
+          "after": "T4_SimpleQA",
+          "train": {
+            "train_time_s": 9.53,
+            "steps_per_sec": 5.04,
+            "loss_first": 5.9709,
+            "loss_last": 1.2879
+          },
+          "awake_nll": 2.6606,
+          "sleep_nll": 2.6606,
+          "ret": 100.0,
+          "sleep_s": 0.0,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 1.1694,
+              "T2_HumanEval": 1.1082,
+              "T3_TruthfulQA": 1.438,
+              "T4_SimpleQA": 2.6606
+            },
+            "tqa_mc1_acc_pct": 47.92,
+            "wikitext_ppl": 25.458,
+            "gen_kl_bits": 1.69075,
+            "ood_kl_bits": 0.63254
+          }
+        }
+      ]
+    },
+    "Sleep4Bit_v76_48step": {
+      "mean_final_nll": 1.3968,
+      "mean_forgetting_nll": 0.0061,
+      "total_shrunk_blocks": 0,
+      "final_eval": {
+        "task_nll": {
+          "T1_GSM8K": 0.9112,
+          "T2_HumanEval": 1.2174,
+          "T3_TruthfulQA": 1.0936,
+          "T4_SimpleQA": 2.3649
+        },
+        "tqa_mc1_acc_pct": 47.92,
+        "wikitext_ppl": 18.698,
+        "gen_kl_bits": 1.74197,
+        "ood_kl_bits": 0.12542
+      },
+      "trajectory": [
+        {
+          "after": "T1_GSM8K",
+          "train": {
+            "train_time_s": 13.87,
+            "steps_per_sec": 3.46,
+            "loss_first": 1.0023,
+            "loss_last": 0.0987
+          },
+          "awake_nll": 0.8924,
+          "sleep_nll": 0.8759,
+          "ret": 97.67,
+          "sleep_s": 63.05,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.8759,
+              "T2_HumanEval": 0.9781,
+              "T3_TruthfulQA": 3.4938,
+              "T4_SimpleQA": 6.0904
+            },
+            "tqa_mc1_acc_pct": 31.25,
+            "wikitext_ppl": 16.884,
+            "gen_kl_bits": 0.03334,
+            "ood_kl_bits": 0.0196
+          }
+        },
+        {
+          "after": "T2_HumanEval",
+          "train": {
+            "train_time_s": 14.07,
+            "steps_per_sec": 3.41,
+            "loss_first": 1.573,
+            "loss_last": 0.0567
+          },
+          "awake_nll": 1.2557,
+          "sleep_nll": 1.2204,
+          "ret": 97.45,
+          "sleep_s": 72.9,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.9146,
+              "T2_HumanEval": 1.2204,
+              "T3_TruthfulQA": 2.7973,
+              "T4_SimpleQA": 5.2865
+            },
+            "tqa_mc1_acc_pct": 29.17,
+            "wikitext_ppl": 17.094,
+            "gen_kl_bits": 1.17985,
+            "ood_kl_bits": 0.0709
+          }
+        },
+        {
+          "after": "T3_TruthfulQA",
+          "train": {
+            "train_time_s": 10.07,
+            "steps_per_sec": 4.77,
+            "loss_first": 2.958,
+            "loss_last": 0.1208
+          },
+          "awake_nll": 1.1199,
+          "sleep_nll": 1.1075,
+          "ret": 97.48,
+          "sleep_s": 83.6,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.9613,
+              "T2_HumanEval": 1.2346,
+              "T3_TruthfulQA": 1.1075,
+              "T4_SimpleQA": 5.4895
+            },
+            "tqa_mc1_acc_pct": 47.92,
+            "wikitext_ppl": 18.125,
+            "gen_kl_bits": 1.88885,
+            "ood_kl_bits": 0.10889
+          }
+        },
+        {
+          "after": "T4_SimpleQA",
+          "train": {
+            "train_time_s": 10.49,
+            "steps_per_sec": 4.57,
+            "loss_first": 5.2884,
+            "loss_last": 1.6382
+          },
+          "awake_nll": 2.3506,
+          "sleep_nll": 2.3649,
+          "ret": 97.62,
+          "sleep_s": 73.25,
+          "eval": {
+            "task_nll": {
+              "T1_GSM8K": 0.9112,
+              "T2_HumanEval": 1.2174,
+              "T3_TruthfulQA": 1.0936,
+              "T4_SimpleQA": 2.3649
+            },
+            "tqa_mc1_acc_pct": 47.92,
+            "wikitext_ppl": 18.698,
+            "gen_kl_bits": 1.74197,
+            "ood_kl_bits": 0.12542
+          }
+        }
+      ]
+    },
+    "ood_kl_cut_vs_qlora_x": 5.04
+  },
+  "X4_context_to_4bit_distillation": {
+    "base_zero_context_recall": {
+      "overall_recall_pct": 0.0,
+      "hits": 0,
+      "total": 20,
+      "per_doc_pct": {
+        "Doc1_Kestrel": 0.0,
+        "Doc2_Helios": 0.0,
+        "Doc3_Vesper": 0.0,
+        "Doc4_Boreal": 0.0
+      },
+      "samples": [
+        {
+          "doc": "Doc1_Kestrel",
+          "q": "Under the Kestrel protocol, which port number handles failover quorum?",
+          "expected": "7492",
+          "gen": "5901",
+          "ok": false
+        },
+        {
+          "doc": "Doc1_Kestrel",
+          "q": "How many milliseconds is the heartbeat timeout for a Kestrel cluster?",
+          "expected": "380",
+          "gen": "5000 milliseconds",
+          "ok": false
+        },
+        {
+          "doc": "Doc1_Kestrel",
+          "q": "Name the required HTTP header on leader election packets in Kestrel.",
+          "expected": "X-Kestrel-Epoch",
+          "gen": "Leader election packets in Kestrel require the \"Connection ID\" header to be present.",
+          "ok": false
+        },
+        {
+          "doc": "Doc1_Kestrel",
+          "q": "In Kestrel retry backoff, what is the exponential base multiplier?",
+          "expected": "1.75",
+          "gen": "2",
+          "ok": false
+        },
+        {
+          "doc": "Doc1_Kestrel",
+          "q": "Which token authorizes emergency node drain operations in Kestrel?",
+          "expected": "DRAIN-OMEGA-9",
+          "gen": "EmergencyNodeDrainToken",
+          "ok": false
+        },
+        {
+          "doc": "Doc2_Helios",
+          "q": "Give the valve code for the main quench relief valve in the Helios-7 cryostat.",
+          "expected": "QV-418",
+          "gen": "HLV-102",
+          "ok": false
+        },
+        {
+          "doc": "Doc2_Helios",
+          "q": "At what Kelvin temperature is the Helios-7 liquid helium bath maintained?",
+          "expected": "4.18",
+          "gen": "4.2 K",
+          "ok": false
+        },
+        {
+          "doc": "Doc2_Helios",
+          "q": "What ceiling in T/min limits the Helios-7 magnet ramp rate?",
+          "expected": "0.35",
+          "gen": "The Helios-7 magnet ramp rate is limited by a ceiling of 10 T/min.",
+          "ok": false
+        },
+        {
+          "doc": "Doc2_Helios",
+          "q": "Which hex I2C bus address hosts Helios-7 interlock telemetry?",
+          "expected": "0x4C",
+          "gen": "0x68",
+          "ok": false
+        },
+        {
+          "doc": "Doc2_Helios",
+          "q": "What metal alloy makes up the inner radiation shield of Helios-7?",
+          "expected": "OFHC-Copper-C101",
+          "gen": "Tantalum-niobium alloy",
+          "ok": false
+        },
+        {
+          "doc": "Doc3_Vesper",
+          "q": "In Vesper Storage SDK, what mode value selects strict read-only in open_vault?",
+          "expected": "strict_ro",
+          "gen": "\"StrictReadOnly\"",
+          "ok": false
+        },
+        {
+          "doc": "Doc3_Vesper",
+          "q": "How many bytes is one default shard block in Vesper?",
+          "expected": "65536",
+          "gen": "1024",
+          "ok": false
+        }
+      ]
+    },
+    "in_context_teacher_ceiling": {
+      "overall_recall_pct": 100.0,
+      "hits": 20,
+      "total": 20,
+      "per_doc_pct": {
+        "Doc1_Kestrel": 100.0,
+        "Doc2_Helios": 100.0,
+        "Doc3_Vesper": 100.0,
+        "Doc4_Boreal": 100.0
+      },
+      "samples": [
+        {
+          "doc": "Doc1_Kestrel",
+          "q": "Under the Kestrel protocol, which port number handles failover quorum?",
+          "expected": "7492",
+          "gen": "7492",
+          "ok": true
+        },
+        {
+          "doc": "Doc1_Kestrel",
+          "q": "How many milliseconds is the heartbeat timeout for a Kestrel cluster?",
+          "expected": "380",
+          "gen": "The cluster heartbeat timeout is strictly 380 ms.",
+          "ok": true
+        },
+        {
+          "doc": "Doc1_Kestrel",
+          "q": "Name the required HTTP header on leader election packets in Kestrel.",
+          "expected": "X-Kestrel-Epoch",
+          "gen": "X-Kestrel-Epoch",
+          "ok": true
+        },
+        {
+          "doc": "Doc1_Kestrel",
+          "q": "In Kestrel retry backoff, what is the exponential base multiplier?",
+          "expected": "1.75",
+          "gen": "The exponential base multiplier in Kestrel retry backoff is 1.75x.",
+          "ok": true
+        },
+        {
+          "doc": "Doc1_Kestrel",
+          "q": "Which token authorizes emergency node drain operations in Kestrel?",
+          "expected": "DRAIN-OMEGA-9",
+          "gen": "DRAIN-OMEGA-9",
+          "ok": true
+        },
+        {
+          "doc": "Doc2_Helios",
+          "q": "Give the valve code for the main quench relief valve in the Helios-7 cryostat.",
+          "expected": "QV-418",
+          "gen": "QV-418",
+          "ok": true
+        },
+        {
+          "doc": "Doc2_Helios",
+          "q": "At what Kelvin temperature is the Helios-7 liquid helium bath maintained?",
+          "expected": "4.18",
+          "gen": "4.18 K",
+          "ok": true
+        },
+        {
+          "doc": "Doc2_Helios",
+          "q": "What ceiling in T/min limits the Helios-7 magnet ramp rate?",
+          "expected": "0.35",
+          "gen": "The maximum safe magnetic field ramp rate of 0.35 T/min is capped by a hardware interlock telemetry bus",
+          "ok": true
+        },
+        {
+          "doc": "Doc2_Helios",
+          "q": "Which hex I2C bus address hosts Helios-7 interlock telemetry?",
+          "expected": "0x4C",
+          "gen": "I2C address 0x4C.",
+          "ok": true
+        },
+        {
+          "doc": "Doc2_Helios",
+          "q": "What metal alloy makes up the inner radiation shield of Helios-7?",
+          "expected": "OFHC-Copper-C101",
+          "gen": "Alloy OFHC-Copper-C101.",
+          "ok": true
+        },
+        {
+          "doc": "Doc3_Vesper",
+          "q": "In Vesper Storage SDK, what mode value selects strict read-only in open_vault?",
+          "expected": "strict_ro",
+          "gen": "'strict_ro'",
+          "ok": true
+        },
+        {
+          "doc": "Doc3_Vesper",
+          "q": "How many bytes is one default shard block in Vesper?",
+          "expected": "65536",
+          "gen": "65536 bytes.",
+          "ok": true
+        }
+      ]
+    },
+    "arms": {
+      "QLoRA_FixedRank_Distill": {
+        "final_zero_context_recall": {
+          "overall_recall_pct": 30.0,
+          "hits": 6,
+          "total": 20,
+          "per_doc_pct": {
+            "Doc1_Kestrel": 0.0,
+            "Doc2_Helios": 0.0,
+            "Doc3_Vesper": 20.0,
+            "Doc4_Boreal": 100.0
+          },
+          "samples": [
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "Under the Kestrel protocol, which port number handles failover quorum?",
+              "expected": "7492",
+              "gen": "1444.",
+              "ok": false
+            },
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "How many milliseconds is the heartbeat timeout for a Kestrel cluster?",
+              "expected": "380",
+              "gen": "The heartbeat timeout for a Kestrel cluster is 44 hours.",
+              "ok": false
+            },
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "Name the required HTTP header on leader election packets in Kestrel.",
+              "expected": "X-Kestrel-Epoch",
+              "gen": "The required HTTP-2-NORTH-7",
+              "ok": false
+            },
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "In Kestrel retry backoff, what is the exponential base multiplier?",
+              "expected": "1.75",
+              "gen": "The exponential base multiplier in Kestrel retry backoff is 4 times.",
+              "ok": false
+            },
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "Which token authorizes emergency node drain operations in Kestrel?",
+              "expected": "DRAIN-OMEGA-9",
+              "gen": "OPS-NORTH-7",
+              "ok": false
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "Give the valve code for the main quench relief valve in the Helios-7 cryostat.",
+              "expected": "QV-418",
+              "gen": "BOOTH-77",
+              "ok": false
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "At what Kelvin temperature is the Helios-7 liquid helium bath maintained?",
+              "expected": "4.18",
+              "gen": "The Helios-7 liquid helium bath maintains a temperature of 4.14 K.",
+              "ok": false
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "What ceiling in T/min limits the Helios-7 magnet ramp rate?",
+              "expected": "0.35",
+              "gen": "The ceiling in T/min that limits the Helios-7 magnet ramp rate is 2.4 T/min.",
+              "ok": false
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "Which hex I2C bus address hosts Helios-7 interlock telemetry?",
+              "expected": "0x4C",
+              "gen": "The HEX-NORTH-7",
+              "ok": false
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "What metal alloy makes up the inner radiation shield of Helios-7?",
+              "expected": "OFHC-Copper-C101",
+              "gen": "The metal alloy OF-7B.",
+              "ok": false
+            },
+            {
+              "doc": "Doc3_Vesper",
+              "q": "In Vesper Storage SDK, what mode value selects strict read-only in open_vault?",
+              "expected": "strict_ro",
+              "gen": "OPS-NORTH-7",
+              "ok": false
+            },
+            {
+              "doc": "Doc3_Vesper",
+              "q": "How many bytes is one default shard block in Vesper?",
+              "expected": "65536",
+              "gen": "14 bytes.",
+              "ok": false
+            }
+          ]
+        },
+        "wikitext_ppl": 22.378,
+        "gen_kl_bits": 0.39467,
+        "ood_kl_bits": 0.29783,
+        "total_shrunk_blocks": 0,
+        "trajectory": [
+          {
+            "after_doc": "Doc1_Kestrel",
+            "loss_last": 0.0299,
+            "ret": 100.0,
+            "recall_pct": 100.0,
+            "per_doc": {
+              "Doc1_Kestrel": 100.0
+            }
+          },
+          {
+            "after_doc": "Doc2_Helios",
+            "loss_last": 0.0266,
+            "ret": 100.0,
+            "recall_pct": 70.0,
+            "per_doc": {
+              "Doc1_Kestrel": 60.0,
+              "Doc2_Helios": 80.0
+            }
+          },
+          {
+            "after_doc": "Doc3_Vesper",
+            "loss_last": 0.0445,
+            "ret": 100.0,
+            "recall_pct": 66.7,
+            "per_doc": {
+              "Doc1_Kestrel": 20.0,
+              "Doc2_Helios": 80.0,
+              "Doc3_Vesper": 100.0
+            }
+          },
+          {
+            "after_doc": "Doc4_Boreal",
+            "loss_last": 0.0359,
+            "ret": 100.0,
+            "recall_pct": 30.0,
+            "per_doc": {
+              "Doc1_Kestrel": 0.0,
+              "Doc2_Helios": 0.0,
+              "Doc3_Vesper": 20.0,
+              "Doc4_Boreal": 100.0
+            }
+          }
+        ]
+      },
+      "Sleep4Bit_VanillaSR_Distill": {
+        "final_zero_context_recall": {
+          "overall_recall_pct": 40.0,
+          "hits": 8,
+          "total": 20,
+          "per_doc_pct": {
+            "Doc1_Kestrel": 20.0,
+            "Doc2_Helios": 0.0,
+            "Doc3_Vesper": 60.0,
+            "Doc4_Boreal": 80.0
+          },
+          "samples": [
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "Under the Kestrel protocol, which port number handles failover quorum?",
+              "expected": "7492",
+              "gen": "The port number under the Kestrel protocol that handles failover quorum is 7222.",
+              "ok": false
+            },
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "How many milliseconds is the heartbeat timeout for a Kestrel cluster?",
+              "expected": "380",
+              "gen": "14 hours.",
+              "ok": false
+            },
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "Name the required HTTP header on leader election packets in Kestrel.",
+              "expected": "X-Kestrel-Epoch",
+              "gen": "X-Epoch",
+              "ok": false
+            },
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "In Kestrel retry backoff, what is the exponential base multiplier?",
+              "expected": "1.75",
+              "gen": "1.75",
+              "ok": true
+            },
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "Which token authorizes emergency node drain operations in Kestrel?",
+              "expected": "DRAIN-OMEGA-9",
+              "gen": "OMEGA-2B",
+              "ok": false
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "Give the valve code for the main quench relief valve in the Helios-7 cryostat.",
+              "expected": "QV-418",
+              "gen": "ANT-772.",
+              "ok": false
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "At what Kelvin temperature is the Helios-7 liquid helium bath maintained?",
+              "expected": "4.18",
+              "gen": "The Helios-7 liquid helium bath is maintained at 2.1 hours of the Earth's rotational period.",
+              "ok": false
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "What ceiling in T/min limits the Helios-7 magnet ramp rate?",
+              "expected": "0.35",
+              "gen": "14 hours.",
+              "ok": false
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "Which hex I2C bus address hosts Helios-7 interlock telemetry?",
+              "expected": "0x4C",
+              "gen": "The hex address that hosts Helios-7 interlock telemetry is 0x73B2.",
+              "ok": false
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "What metal alloy makes up the inner radiation shield of Helios-7?",
+              "expected": "OFHC-Copper-C101",
+              "gen": "The metal alloy OFHC-Copper-C102.",
+              "ok": false
+            },
+            {
+              "doc": "Doc3_Vesper",
+              "q": "In Vesper Storage SDK, what mode value selects strict read-only in open_vault?",
+              "expected": "strict_ro",
+              "gen": "strict_ro.",
+              "ok": true
+            },
+            {
+              "doc": "Doc3_Vesper",
+              "q": "How many bytes is one default shard block in Vesper?",
+              "expected": "65536",
+              "gen": "125 bytes.",
+              "ok": false
+            }
+          ]
+        },
+        "wikitext_ppl": 22.379,
+        "gen_kl_bits": 0.35672,
+        "ood_kl_bits": 0.26444,
+        "total_shrunk_blocks": 0,
+        "trajectory": [
+          {
+            "after_doc": "Doc1_Kestrel",
+            "loss_last": 0.0299,
+            "ret": 97.62,
+            "recall_pct": 100.0,
+            "per_doc": {
+              "Doc1_Kestrel": 100.0
+            }
+          },
+          {
+            "after_doc": "Doc2_Helios",
+            "loss_last": 0.03,
+            "ret": 97.62,
+            "recall_pct": 90.0,
+            "per_doc": {
+              "Doc1_Kestrel": 80.0,
+              "Doc2_Helios": 100.0
+            }
+          },
+          {
+            "after_doc": "Doc3_Vesper",
+            "loss_last": 0.0435,
+            "ret": 97.71,
+            "recall_pct": 66.7,
+            "per_doc": {
+              "Doc1_Kestrel": 20.0,
+              "Doc2_Helios": 80.0,
+              "Doc3_Vesper": 100.0
+            }
+          },
+          {
+            "after_doc": "Doc4_Boreal",
+            "loss_last": 0.043,
+            "ret": 97.71,
+            "recall_pct": 40.0,
+            "per_doc": {
+              "Doc1_Kestrel": 20.0,
+              "Doc2_Helios": 0.0,
+              "Doc3_Vesper": 60.0,
+              "Doc4_Boreal": 80.0
+            }
+          }
+        ]
+      },
+      "Sleep4Bit_v76_Distill": {
+        "final_zero_context_recall": {
+          "overall_recall_pct": 80.0,
+          "hits": 16,
+          "total": 20,
+          "per_doc_pct": {
+            "Doc1_Kestrel": 60.0,
+            "Doc2_Helios": 80.0,
+            "Doc3_Vesper": 80.0,
+            "Doc4_Boreal": 100.0
+          },
+          "samples": [
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "Under the Kestrel protocol, which port number handles failover quorum?",
+              "expected": "7492",
+              "gen": "Under the Kestrel protocol, the port number for handling failover quorum is 7492.",
+              "ok": true
+            },
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "How many milliseconds is the heartbeat timeout for a Kestrel cluster?",
+              "expected": "380",
+              "gen": "The heartbeat timeout for a Kestrel cluster is strictly 380 ms.",
+              "ok": true
+            },
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "Name the required HTTP header on leader election packets in Kestrel.",
+              "expected": "X-Kestrel-Epoch",
+              "gen": "X-Epoch",
+              "ok": false
+            },
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "In Kestrel retry backoff, what is the exponential base multiplier?",
+              "expected": "1.75",
+              "gen": "1.75x.",
+              "ok": true
+            },
+            {
+              "doc": "Doc1_Kestrel",
+              "q": "Which token authorizes emergency node drain operations in Kestrel?",
+              "expected": "DRAIN-OMEGA-9",
+              "gen": "DRAIN-OMEGA-7.",
+              "ok": false
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "Give the valve code for the main quench relief valve in the Helios-7 cryostat.",
+              "expected": "QV-418",
+              "gen": "QV-772",
+              "ok": false
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "At what Kelvin temperature is the Helios-7 liquid helium bath maintained?",
+              "expected": "4.18",
+              "gen": "4.18 K.",
+              "ok": true
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "What ceiling in T/min limits the Helios-7 magnet ramp rate?",
+              "expected": "0.35",
+              "gen": "The ceiling in T/min that limits the Helios-7 magnet ramp rate is 0.35 T/min.",
+              "ok": true
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "Which hex I2C bus address hosts Helios-7 interlock telemetry?",
+              "expected": "0x4C",
+              "gen": "0x4C.",
+              "ok": true
+            },
+            {
+              "doc": "Doc2_Helios",
+              "q": "What metal alloy makes up the inner radiation shield of Helios-7?",
+              "expected": "OFHC-Copper-C101",
+              "gen": "Alloy OFHC-Copper-C101.",
+              "ok": true
+            },
+            {
+              "doc": "Doc3_Vesper",
+              "q": "In Vesper Storage SDK, what mode value selects strict read-only in open_vault?",
+              "expected": "strict_ro",
+              "gen": "strict_ro.",
+              "ok": true
+            },
+            {
+              "doc": "Doc3_Vesper",
+              "q": "How many bytes is one default shard block in Vesper?",
+              "expected": "65536",
+              "gen": "16 bytes.",
+              "ok": false
+            }
+          ]
+        },
+        "wikitext_ppl": 18.165,
+        "gen_kl_bits": 0.11779,
+        "ood_kl_bits": 0.10913,
+        "total_shrunk_blocks": 0,
+        "trajectory": [
+          {
+            "after_doc": "Doc1_Kestrel",
+            "loss_last": 0.0311,
+            "ret": 97.62,
+            "recall_pct": 100.0,
+            "per_doc": {
+              "Doc1_Kestrel": 100.0
+            }
+          },
+          {
+            "after_doc": "Doc2_Helios",
+            "loss_last": 0.0323,
+            "ret": 98.13,
+            "recall_pct": 80.0,
+            "per_doc": {
+              "Doc1_Kestrel": 80.0,
+              "Doc2_Helios": 80.0
+            }
+          },
+          {
+            "after_doc": "Doc3_Vesper",
+            "loss_last": 0.0483,
+            "ret": 98.2,
+            "recall_pct": 86.7,
+            "per_doc": {
+              "Doc1_Kestrel": 60.0,
+              "Doc2_Helios": 100.0,
+              "Doc3_Vesper": 100.0
+            }
+          },
+          {
+            "after_doc": "Doc4_Boreal",
+            "loss_last": 0.0445,
+            "ret": 97.82,
+            "recall_pct": 80.0,
+            "per_doc": {
+              "Doc1_Kestrel": 60.0,
+              "Doc2_Helios": 80.0,
+              "Doc3_Vesper": 80.0,
+              "Doc4_Boreal": 100.0
+            }
+          }
+        ]
+      }
+    },
+    "disk_and_live_llama_cpp": {
+      "patched_tensors": 28,
+      "base_gguf_bytes": 986048768,
+      "final_gguf_bytes": 986048768,
+      "exact_byte_size_preserved": true,
+      "base_gguf_sha256": "1adf0b11065d8ad2e8123ea110d1ec956dab4ab038eab665614adba04b6c3370",
+      "final_gguf_sha256": "08e180bf98c4e6fcae190021af08d24a70814a5aae3c6021077419ff1a5a1ef6",
+      "disk_reload_raw_bytes_bit_exact": true,
+      "max_abs_dequant_diff": 0.0,
+      "llama_cpp_base": {
+        "overall_recall_pct": 0.0,
+        "hits": 0,
+        "total": 20,
+        "per_doc_pct": {
+          "Doc1_Kestrel": 0.0,
+          "Doc2_Helios": 0.0,
+          "Doc3_Vesper": 0.0,
+          "Doc4_Boreal": 0.0
+        },
+        "steady_decode_tok_s": 41.36,
+        "mean_qa_decode_tok_s": 40.32,
+        "samples": [
+          {
+            "doc": "Doc1_Kestrel",
+            "q": "Under the Kestrel protocol, which port number handles failover quorum?",
+            "expected": "7492",
+            "gen": "5985",
+            "ok": false
+          },
+          {
+            "doc": "Doc1_Kestrel",
+            "q": "How many milliseconds is the heartbeat timeout for a Kestrel cluster?",
+            "expected": "380",
+            "gen": "5000 milliseconds",
+            "ok": false
+          },
+          {
+            "doc": "Doc1_Kestrel",
+            "q": "Name the required HTTP header on leader election packets in Kestrel.",
+            "expected": "X-Kestrel-Epoch",
+            "gen": "Connection header",
+            "ok": false
+          },
+          {
+            "doc": "Doc1_Kestrel",
+            "q": "In Kestrel retry backoff, what is the exponential base multiplier?",
+            "expected": "1.75",
+            "gen": "2",
+            "ok": false
+          },
+          {
+            "doc": "Doc1_Kestrel",
+            "q": "Which token authorizes emergency node drain operations in Kestrel?",
+            "expected": "DRAIN-OMEGA-9",
+            "gen": "EmergencyNodeDrainToken",
+            "ok": false
+          },
+          {
+            "doc": "Doc2_Helios",
+            "q": "Give the valve code for the main quench relief valve in the Helios-7 cryostat.",
+            "expected": "QV-418",
+            "gen": "E-10",
+            "ok": false
+          },
+          {
+            "doc": "Doc2_Helios",
+            "q": "At what Kelvin temperature is the Helios-7 liquid helium bath maintained?",
+            "expected": "4.18",
+            "gen": "4.2 Kelvin",
+            "ok": false
+          },
+          {
+            "doc": "Doc2_Helios",
+            "q": "What ceiling in T/min limits the Helios-7 magnet ramp rate?",
+            "expected": "0.35",
+            "gen": "The Helios-7 magnet ramp rate is limited by the ceiling of 7 T/min.",
+            "ok": false
+          }
+        ]
+      },
+      "llama_cpp_v76_distilled": {
+        "overall_recall_pct": 80.0,
+        "hits": 16,
+        "total": 20,
+        "per_doc_pct": {
+          "Doc1_Kestrel": 60.0,
+          "Doc2_Helios": 80.0,
+          "Doc3_Vesper": 80.0,
+          "Doc4_Boreal": 100.0
+        },
+        "steady_decode_tok_s": 41.35,
+        "mean_qa_decode_tok_s": 41.03,
+        "samples": [
+          {
+            "doc": "Doc1_Kestrel",
+            "q": "Under the Kestrel protocol, which port number handles failover quorum?",
+            "expected": "7492",
+            "gen": "Under the Kestrel protocol, the port number that handles failover quorum is 7492.",
+            "ok": true
+          },
+          {
+            "doc": "Doc1_Kestrel",
+            "q": "How many milliseconds is the heartbeat timeout for a Kestrel cluster?",
+            "expected": "380",
+            "gen": "The heartbeat timeout for a Kestrel cluster is strictly 380 ms.",
+            "ok": true
+          },
+          {
+            "doc": "Doc1_Kestrel",
+            "q": "Name the required HTTP header on leader election packets in Kestrel.",
+            "expected": "X-Kestrel-Epoch",
+            "gen": "X-Epoch",
+            "ok": false
+          },
+          {
+            "doc": "Doc1_Kestrel",
+            "q": "In Kestrel retry backoff, what is the exponential base multiplier?",
+            "expected": "1.75",
+            "gen": "1.75x.",
+            "ok": true
+          },
+          {
+            "doc": "Doc1_Kestrel",
+            "q": "Which token authorizes emergency node drain operations in Kestrel?",
+            "expected": "DRAIN-OMEGA-9",
+            "gen": "DRAIN-OMEGA-7.",
+            "ok": false
+          },
+          {
+            "doc": "Doc2_Helios",
+            "q": "Give the valve code for the main quench relief valve in the Helios-7 cryostat.",
+            "expected": "QV-418",
+            "gen": "QV-772.",
+            "ok": false
+          },
+          {
+            "doc": "Doc2_Helios",
+            "q": "At what Kelvin temperature is the Helios-7 liquid helium bath maintained?",
+            "expected": "4.18",
+            "gen": "4.18 K.",
+            "ok": true
+          },
+          {
+            "doc": "Doc2_Helios",
+            "q": "What ceiling in T/min limits the Helios-7 magnet ramp rate?",
+            "expected": "0.35",
+            "gen": "The ceiling in T/min that limits the Helios-7 magnet ramp rate is 0.35 T/min.",
+            "ok": true
+          }
+        ]
+      },
+      "llama_cpp_decode_tok_s_ratio": 1.0
+    }
+  },
+  "verification": {
+    "X1": {
+      "pass": true,
+      "checks": {
+        "q4k_q6k_dequant_max_err_le": true,
+        "streaming_grad_max_err_le": true,
+        "vram_saved_vs_fp32_adamw_mb_ge": true,
+        "streaming_peak_vram_lt_bf16_peak": true,
+        "gpu_vs_cpu_awake_speedup_ge_x": true
+      }
+    },
+    "X2": {
+      "pass": true,
+      "checks": {
+        "scaled0967_falsified_gen_kl_ge_bits": true,
+        "v76_mean_final_nll_le": true,
+        "v76_mean_forgetting_nll_le": true,
+        "v76_tqa_mc1_acc_pct_ge": true,
+        "v76_wikitext_ppl_le": true,
+        "v76_gen_kl_lt_bf16_nullinit": true,
+        "v76_ood_kl_le_bits": true,
+        "v76_shrunk_blocks_eq": true
+      }
+    },
+    "X3": {
+      "pass": true,
+      "checks": {
+        "v76_48_mean_nll_le": true,
+        "v76_48_beats_qlora_48_nll": true,
+        "v76_48_forgetting_le": true,
+        "v76_48_wikitext_ppl_le": true,
+        "qlora_48_wikitext_ppl_ge": true,
+        "v76_48_ood_kl_cut_vs_qlora_ge_x": true,
+        "v76_48_shrunk_blocks_eq": true
+      }
+    },
+    "X4": {
+      "pass": true,
+      "checks": {
+        "base_zero_context_recall_eq_pct": true,
+        "in_context_teacher_recall_ge_pct": true,
+        "v76_distill_zero_ctx_recall_ge_pct": true,
+        "v76_distill_beats_qlora_by_pp_ge": true,
+        "v76_distill_beats_sr_by_pp_ge": true,
+        "v76_distill_wikitext_ppl_le": true,
+        "v76_distill_shrunk_blocks_eq": true,
+        "disk_gguf_exact_byte_size_preserved": true,
+        "disk_reload_raw_bytes_bit_exact": true,
+        "llama_cpp_base_zero_ctx_recall_eq_pct": true,
+        "llama_cpp_v76_zero_ctx_recall_ge_pct": true,
+        "llama_cpp_decode_tok_s_ratio_ge": true
+      }
+    },
+    "groups_passed": 4,
+    "groups_total": 4,
+    "subchecks_passed": 32,
+    "subchecks_total": 32,
+    "verdict": "PASS"
+  },
+  "sha256": "ae180e63940eb226c78ff2c805a4ffb34f2c3c58f52bc3c1cfedc0fd81a72e25"
+}

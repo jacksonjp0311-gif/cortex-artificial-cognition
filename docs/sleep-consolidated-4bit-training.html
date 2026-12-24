@@ -25,7 +25,8 @@
         <a class="nav-link" href="bilateral-curvature-lattice.html">Paper XV</a>
         <a class="nav-link" href="unified-4bit-plasticity.html">Paper XVI</a>
         <a class="nav-link active" href="sleep-consolidated-4bit-training.html">Paper XVII</a>
-        <a class="nav-link" href="merge-gguf.html">4-Bit CLI v75.0</a>
+        <a class="nav-link" href="sleep-4bit-gpu-and-distillation.html">Paper XVIII</a>
+        <a class="nav-link" href="merge-gguf.html">4-Bit CLI v76.0</a>
         <a class="nav-link" href="progress.html">Rubric</a>
         <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -310,10 +311,11 @@ python scripts/run_v75_0_sleep_4bit_training_proof.py</code></pre>
       <p style="font-size:13px;color:var(--muted);"><em>Receipt integrity notice (per CLAIMS_AUDIT.md Rule #7):</em> SHA-256 hashes prove file integrity, not correctness; independent re-execution of <code>scripts/run_v75_0_sleep_4bit_training_proof.py</code> reproduces every number directly from public Hugging Face checkpoints and datasets.</p>
 
       <div class="cta-panel" style="margin-top:28px;">
-        <h3>Train Persistent 4-Bit Checkpoints Locally on CPU</h3>
-        <p>Explore <code>cortex train-4bit</code>, inspect the <code>38/38</code> offline CPU unit tests, or read the full Papers XIII-XVII 4-bit plasticity arc.</p>
+        <h3>Train Persistent 4-Bit Checkpoints Locally on CPU or GPU</h3>
+        <p>Explore <code>cortex train-4bit</code>, continue to Paper XVIII (<code>v76.0</code> ROCm GPU streaming + zero-label <code>cortex distill-4bit</code> in live <code>llama.cpp</code>), or read the full Papers XIII-XVIII 4-bit plasticity arc.</p>
         <div class="cta-actions">
-          <a class="btn-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/sleep_trainer_4bit.py" target="_blank" rel="noopener">Inspect <code>sleep_trainer_4bit.py</code></a>
+          <a class="btn-white" href="sleep-4bit-gpu-and-distillation.html">Read Paper XVIII (v76.0) &rarr;</a>
+          <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/sleep_trainer_4bit.py" target="_blank" rel="noopener">Inspect <code>sleep_trainer_4bit.py</code></a>
           <a class="btn-outline-white" href="merge-gguf.html">4-Bit CLI Stack Guide</a>
           <a class="btn-outline-white" href="unified-4bit-plasticity.html">&larr; Read Paper XVI</a>
         </div>

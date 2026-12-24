@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" role="img" aria-label="CORTEX Paper XVIII (v76.0): Hardware ROCm GPU Streaming 4-Bit Continual Training, Deep 48-Step Stability, and Zero-Label Context-to-4-Bit Sleep Distillation">
+  <defs>
+    <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="emG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="inG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="cyG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="rdG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="orG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="840" rx="16" fill="url(#bgG)"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="1152" height="72" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="44" y="47" fill="#f8fafc" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="19.5" font-weight="800">
+    CORTEX Paper XVIII (v76.0): ROCm GPU Streaming 4-Bit Training &amp; Zero-Label Context-to-4-Bit Distillation
+  </text>
+  <text x="44" y="72" fill="#94a3b8" font-family="JetBrains Mono, Consolas, monospace" font-size="12">
+    AMD Radeon 8060S (ROCm 7.13) + Live Stock llama.cpp (41.35 tok/s, 1.000x) | Prereg 81e472f | Sealed SHA: ae180e63
+  </text>
+  <rect x="1032" y="34" width="126" height="38" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1095" y="58" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="800">32/32 PASS</text>
+
+  <!-- PANEL A (X1): ROCm GPU STREAMING 4-BIT HARDWARE VRAM & SPEEDUP -->
+  <rect x="24" y="106" width="564" height="346" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="44" y="134" fill="#e2e8f0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">
+    A. X1: Real ROCm GPU Peak VRAM &amp; O(1-Layer) Streaming Parity
+  </text>
+  <text x="44" y="153" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">
+    Measured torch.cuda.max_memory_allocated() on Radeon 8060S (28 target mats)
+  </text>
+
+  <!-- Peak VRAM Bars (max 8500 MB => 340px, x0=195) -->
+  <text x="187" y="198" text-anchor="end" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11.5">FP32 AdamW</text>
+  <rect x="195" y="180" width="323" height="28" rx="4" fill="url(#rdG)"/>
+  <text x="525" y="199" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">8,084 MB</text>
+
+  <text x="187" y="242" text-anchor="end" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="11.5">BF16 LoRA</text>
+  <rect x="195" y="224" width="216" height="28" rx="4" fill="url(#inG)"/>
+  <text x="418" y="243" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">5,410 MB</text>
+
+  <rect x="36" y="264" width="538" height="40" rx="6" fill="#064e3b" fill-opacity="0.45" stroke="#10b981" stroke-width="1.2"/>
+  <text x="187" y="289" text-anchor="end" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">v76 Streaming 4b</text>
+  <rect x="195" y="271" width="192" height="26" rx="4" fill="url(#emG)"/>
+  <text x="395" y="289" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">4,806 MB (-3,279 MB!)</text>
+
+  <!-- Parity & Speedup Scorecard -->
+  <rect x="44" y="320" width="524" height="114" rx="8" fill="#0b1220" stroke="#1e293b"/>
+  <text x="58" y="344" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">PURE-PYTORCH VECTORIZED Q4_K / Q6_K AUTOGRAD (ZERO C++ EXTENSIONS)</text>
+  <text x="58" y="366" fill="#d1fae5" font-family="JetBrains Mono, monospace" font-size="11.2">Dequant parity vs gguf_xray: 0.00e+00 | Gradient parity (A,B,x): 0.00e+00</text>
+  <text x="58" y="388" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="11.2">GPU awake speed: 406.4 ms/step vs 3,968 ms CPU = 9.76x FASTER on ROCm!</text>
+  <text x="58" y="410" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11.2">Zero BF16/FP32 base copies stored in VRAM | Zero CPU-GPU bus traffic</text>
+
+  <!-- PANEL B (X2): DLHD PHYSICS + NULLINIT POST-ADAM + NEGATIVE FORGETTING -->
+  <rect x="612" y="106" width="564" height="346" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="632" y="134" fill="#e2e8f0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">
+    B. X2: DLHD Dissection, NullInit Post-Adam &amp; Positive Transfer
+  </text>
+  <text x="632" y="153" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">
+    4 Public Tasks (GSM8K -> HumanEval -> TruthfulQA -> SimpleQA) | 12 steps
+  </text>
+
+  <!-- Table inside Panel B -->
+  <rect x="632" y="168" width="524" height="28" rx="4" fill="#1e293b"/>
+  <text x="642" y="186" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">Arm (After All 4 Tasks)</text>
+  <text x="844" y="186" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">NLL</text>
+  <text x="902" y="186" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">Forget</text>
+  <text x="970" y="186" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">WT2</text>
+  <text x="1032" y="186" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">genKL</text>
+  <text x="1098" y="186" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">oodKL</text>
+
+  <!-- Row 1: v75 QLoRA ref -->
+  <text x="642" y="216" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10.8">QLoRA_Fixed (v75 ref)</text>
+  <text x="844" y="216" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.8">1.3576</text>
+  <text x="902" y="216" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="10.8">+0.1840</text>
+  <text x="970" y="216" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="10.8">20.10</text>
+  <text x="1032" y="216" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="10.8">1.755b</text>
+  <text x="1098" y="216" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="10.8">0.224b</text>
+
+  <!-- Row 2: Scaled 0.967x -->
+  <text x="642" y="248" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="10.8">BF16_Curv_0.967x</text>
+  <text x="844" y="248" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="10.8">1.2387</text>
+  <text x="902" y="248" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="10.8">+0.0216</text>
+  <text x="970" y="248" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="10.8">18.42</text>
+  <text x="1032" y="248" fill="#ef4444" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700">1.546b</text>
+  <text x="1098" y="248" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="10.8">0.156b</text>
+
+  <!-- Row 3: BF16 NullInit PostAdam -->
+  <text x="642" y="280" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10.8">BF16_NullInit_PostA</text>
+  <text x="844" y="280" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="10.8">1.2086</text>
+  <text x="902" y="280" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10.8">-0.0122</text>
+  <text x="970" y="280" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="10.8">17.31</text>
+  <text x="1032" y="280" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10.8">0.712b</text>
+  <text x="1098" y="280" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10.8">0.030b</text>
+
+  <!-- Row 4: v76 4-bit -->
+  <rect x="632" y="294" width="524" height="36" rx="6" fill="#064e3b" fill-opacity="0.55" stroke="#10b981" stroke-width="1.2"/>
+  <text x="642" y="317" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="800">v76 Sleep4Bit (4b)</text>
+  <text x="844" y="317" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="800">1.2082</text>
+  <text x="902" y="317" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="800">-0.0088</text>
+  <text x="970" y="317" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="800">17.37</text>
+  <text x="1032" y="317" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="800">0.578b</text>
+  <text x="1098" y="317" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="800">0.033b</text>
+
+  <!-- Key takeaways box -->
+  <rect x="632" y="344" width="524" height="90" rx="8" fill="#0b1220" stroke="#1e293b"/>
+  <text x="646" y="366" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1. Trivial 0.967x shrinkage FALSIFIED (1.546b vs 0.578b 4-bit)</text>
+  <text x="646" y="387" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="11">2. Negative forgetting (-0.0088) &amp; MC1 = 37.5% (+10.4pp vs base)</text>
+  <text x="646" y="408" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11">3. 4-bit STILL beats 16-bit on genKL (0.578b vs 0.712b, 1.23x)</text>
+  <text x="646" y="427" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11">4. oodKL collapsed 5.2x below v75 (0.0326b vs 0.171b; 9.6x vs SR)</text>
+
+  <!-- PANEL C (X3): DEEP 48-STEP MULTI-EPOCH STRESS TEST -->
+  <rect x="24" y="470" width="564" height="346" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="44" y="498" fill="#e2e8f0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">
+    C. X3: Deep 4-Epoch (48 Steps/Task) Overfitting Stress Test
+  </text>
+  <text x="44" y="517" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">
+    4x deeper than v75.0 | Fixed-Rank QLoRA collapses vs Sleep4Bit_v76 (0 shrunk)
+  </text>
+
+  <!-- Grouped comparison bars -->
+  <!-- Metric 1: WikiText-2 PPL damage (+dPPL vs base 16.45, max 10 => 280px, x0=210) -->
+  <text x="44" y="556" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">WikiText-2 Perplexity Damage (+dPPL vs Base 16.45):</text>
+  <text x="200" y="582" text-anchor="end" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11">QLoRA_48step</text>
+  <rect x="210" y="566" width="252" height="22" rx="4" fill="url(#rdG)"/>
+  <text x="469" y="582" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">+9.01 (25.46!)</text>
+
+  <text x="200" y="612" text-anchor="end" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">v76_Sleep4Bit_48</text>
+  <rect x="210" y="596" width="63" height="22" rx="4" fill="url(#emG)"/>
+  <text x="280" y="612" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">+2.25 (18.70 | 4.0x less!)</text>
+
+  <!-- Metric 2: OOD KL (max 0.70b => 280px) -->
+  <text x="44" y="652" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Multilingual OOD KL Drift (bits):</text>
+  <text x="200" y="678" text-anchor="end" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11">QLoRA_48step</text>
+  <rect x="210" y="662" width="253" height="22" rx="4" fill="url(#orG)"/>
+  <text x="470" y="678" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">0.6325b</text>
+
+  <text x="200" y="708" text-anchor="end" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">v76_Sleep4Bit_48</text>
+  <rect x="210" y="692" width="50" height="22" rx="4" fill="url(#emG)"/>
+  <text x="268" y="708" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">0.1254b (5.04x cleaner!)</text>
+
+  <!-- Summary strip -->
+  <rect x="44" y="732" width="524" height="68" rx="8" fill="#0b1220" stroke="#1e293b"/>
+  <text x="58" y="756" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="700">Mean NLL: 1.3968 vs 1.5941 QLoRA | Forget: +0.0061 vs +0.0471 (7.7x!)</text>
+  <text x="58" y="780" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11.2">TruthfulQA MC1: 47.9% (+20.8pp over base!) | Shrunk scale blocks: 0</text>
+
+  <!-- PANEL D (X4): ZERO-LABEL CONTEXT-TO-4-BIT DISTILLATION + LIVE LLAMA.CPP -->
+  <rect x="612" y="470" width="564" height="346" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="632" y="498" fill="#e2e8f0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">
+    D. X4: Zero-Label Context-to-4-Bit Distillation &amp; Live llama.cpp
+  </text>
+  <text x="632" y="517" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">
+    4 Unseen Specs -> Sleep -> 0 Context Tokens -> 20 Paraphrased Recall Qs
+  </text>
+
+  <!-- Recall Bars (0..100% => 300px, x0=802) -->
+  <text x="794" y="556" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Base Q4_K (0 ctx)</text>
+  <rect x="802" y="541" width="4" height="20" rx="2" fill="#475569"/>
+  <text x="814" y="556" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">0.0% (0/20)</text>
+
+  <text x="794" y="586" text-anchor="end" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11">QLoRA_FixedRank</text>
+  <rect x="802" y="571" width="90" height="20" rx="3" fill="url(#rdG)"/>
+  <text x="899" y="586" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11">30.0% (6/20) | WT2 22.38</text>
+
+  <text x="794" y="616" text-anchor="end" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="11">Sleep4Bit_SR</text>
+  <rect x="802" y="601" width="120" height="20" rx="3" fill="url(#orG)"/>
+  <text x="929" y="616" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="11">40.0% (8/20) | WT2 22.38</text>
+
+  <rect x="624" y="630" width="540" height="34" rx="6" fill="#064e3b" fill-opacity="0.55" stroke="#10b981" stroke-width="1.2"/>
+  <text x="794" y="652" text-anchor="end" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">v76 Distill (4b)</text>
+  <rect x="802" y="637" width="240" height="20" rx="3" fill="url(#emG)"/>
+  <text x="1049" y="652" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">80.0% (16/20!)</text>
+
+  <text x="794" y="684" text-anchor="end" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11">In-Ctx Teacher</text>
+  <rect x="802" y="669" width="300" height="18" rx="3" fill="url(#cyG)" fill-opacity="0.55"/>
+  <text x="1108" y="683" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5">100%</text>
+
+  <!-- Live Stock llama.cpp Scorecard -->
+  <rect x="632" y="700" width="524" height="102" rx="8" fill="#064e3b" fill-opacity="0.32" stroke="#059669" stroke-width="1.4"/>
+  <text x="646" y="722" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">LIVE STOCK LLAMA.CPP VERIFICATION (llama-server.exe, 0 CTX, 0 LORA)</text>
+  <text x="646" y="744" fill="#d1fae5" font-family="JetBrains Mono, monospace" font-size="11">Base .gguf:      0.0% (0/20)  | Decode speed: 41.36 tok/s</text>
+  <text x="646" y="764" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">Distilled .gguf: 80.0% (16/20) | Decode speed: 41.35 tok/s (1.000x!)</text>
+  <text x="646" y="786" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="10.8">986,048,768 B exact 1:1 | WT2=18.17 | genKL=0.118b | 0 shrunk scales</text>
+</svg>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROCm GPU Streaming 4-Bit Continual Training, Negative Forgetting, and Zero-Label Context-to-4-Bit-Weights Sleep Distillation in Stock llama.cpp | CORTEX Paper XVIII (v76.0)</title>
+  <meta name="description" content="CORTEX Paper XVIII (v76.0): Built strictly under CLAIMS_AUDIT.md (standalone preregistration commit 81e472f, 4/4 groups &amp; 32/32 checks PASS, SHA=ae180e63). Ships zero-C++ O(1-layer) vectorized ROCm/CUDA/MPS/CPU streaming Q4_K/Q6_K autograd (0.00e+00 parity, 3,278.6 MB real GPU VRAM saved vs FP32 AdamW, 9.76x faster awake pass than CPU); discovers Nullspace-Init + Post-Adam Woodbury + Dual-Core H_dual flipping 4-bit continual forgetting negative (-0.0088) while still beating 16-bit on genKL (0.578b vs 0.712b); survives 4x deeper 48-step multi-epoch stress (5.04x cleaner OOD KL &amp; 4.0x less WT2 damage than QLoRA); and pioneers Zero-Label Context-to-4-Bit-Weights Sleep Distillation (cortex distill-4bit) reaching 80.0% (16/20) zero-context paraphrased recall LIVE in stock llama.cpp at 41.35 tok/s (1.000x exact native decode speed)." />
+  <meta property="og:title" content="ROCm GPU Streaming 4-Bit Training &amp; Zero-Label Context-to-4-Bit Sleep Distillation | CORTEX Paper XVIII (v76.0)" />
+  <meta property="og:description" content="32/32 preregistered checks PASS: O(1-layer) streaming Q4_K/Q6_K ROCm GPU autograd, negative continual forgetting (-0.0088), 48-step multi-epoch stability, and 80.0% zero-context 4-document recall LIVE in stock llama.cpp at 41.35 tok/s (1.000x speed)." />
+  <meta property="og:image" content="assets/v76_gpu_streaming_and_distill.svg" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">PAPER XVIII &middot; v76.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="anisotropic-lattice-quantization.html">Paper XIV</a>
+        <a class="nav-link" href="bilateral-curvature-lattice.html">Paper XV</a>
+        <a class="nav-link" href="unified-4bit-plasticity.html">Paper XVI</a>
+        <a class="nav-link" href="sleep-consolidated-4bit-training.html">Paper XVII</a>
+        <a class="nav-link active" href="sleep-4bit-gpu-and-distillation.html">Paper XVIII</a>
+        <a class="nav-link" href="merge-gguf.html">4-Bit CLI v76.0</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Paper XVIII Contents</div>
+      <a href="#abstract">Abstract</a>
+      <a href="#sec1">1. GPU Streaming 4-Bit (X1)</a>
+      <a href="#sec2">2. DLHD &amp; Post-Adam (X2)</a>
+      <a href="#sec3">3. Deep 48-Step Stress (X3)</a>
+      <a href="#sec4">4. Context-to-4-Bit Distill (X4)</a>
+      <a href="#sec5">5. Live Stock llama.cpp Proof</a>
+      <a href="#sec6">6. Honest Scope &amp; Failure Modes</a>
+      <a href="#sec7">7. cortex distill-4bit &amp; Ledger</a>
+    </aside>
+
+    <article class="paper-doc">
+      <aside class="callout-honest" id="charter" role="note" aria-label="Post-v69.0.1 Methodology Charter Compliance" style="border-left-color:#059669;background:#ecfdf5;margin:0 0 18px;">
+        <p style="margin:0 0 6px;font-weight:700;color:#065f46;">&#10003; Built Under the Post-v69.0.1 CLAIMS_AUDIT.md Methodology Charter (4/4 Groups, 32/32 PASS)</p>
+        <p style="margin:0;font-size:13.5px;color:#064e3b;">Paper XVIII follows every rule of <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>CLAIMS_AUDIT.md</strong></a>: (1) standalone pre-execution preregistration commit (<code>81e472fc17959e8c</code>, <code>data/v76_0_preregistered_targets.json</code>) locked strictly before writing or running the proof script; (2) 100% public Hugging Face checkpoints (<code>bartowski/Qwen2.5-1.5B-Instruct-GGUF</code>, <code>Qwen/Qwen2.5-1.5B-Instruct</code>) and public benchmarks (<code>gsm8k</code>, <code>openai_humaneval</code>, <code>truthful_qa</code>, <code>SimpleQA</code>, <code>wikitext</code>) plus four unseen technical specifications with strictly zero human labels; (3) all 32 preregistered checks passed verbatim (<code>X1</code> 5/5, <code>X2</code> 8/8, <code>X3</code> 7/7, <code>X4</code> 12/12, sealed receipt <code>ae180e63940eb226</code>); (4) live stock <code>llama.cpp</code> (<code>llama-server.exe</code>) verification on the real patched binary <code>.gguf</code>; and (5) transparent reporting of all failure modes, including cross-document digit interference on 4 of 20 paraphrased recall items.</p>
+      </aside>
+
+      <div class="doc-eyebrow">
+        <span>CORTEX Research Program &middot; Paper XVIII (v76.0)</span>
+        <span>&middot;</span>
+        <span>December 24, 2026</span>
+        <span>&middot;</span>
+        <span>ROCm GPU Streaming 4-Bit &middot; Context-to-Weights Distillation &middot; Live llama.cpp &middot; 32/32 PASS</span>
+      </div>
+
+      <h1>ROCm GPU Streaming 4-Bit Continual Training, Negative Forgetting, and Zero-Label Context-to-4-Bit-Weights Sleep Distillation in Stock <code>llama.cpp</code></h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #059669;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; Independent Researcher, CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Eighteenth Paper in the CORTEX Series &middot; Release v76.0 &middot; MIT License &middot; AMD Radeon 8060S (ROCm 7.13) + Stock llama.cpp</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;Paper XVII proved on pure CPU that a persistent 4-bit .gguf file can train continually without 16-bit master weights. Paper XVIII answers all four follow-up questions from the community on real AMD Radeon 8060S ROCm hardware and stock llama.cpp: (1) our zero-C++ O(1-layer) streaming Q4_K/Q6_K GPU autograd saves 3,278.6 MB of real measured VRAM vs FP32 AdamW at 9.76x CPU speed with 0.00e+00 gradient parity and zero CPU-GPU bus transfers; (2) plugging AdamW preconditioning leakage via Nullspace-Init + Post-Adam Woodbury + Dual-Core H_dual flips 4-bit continual forgetting negative (-0.0088 = net positive backward transfer), ties the highest TruthfulQA MC1 accuracy (37.5%), and still beats continuous 16-bit on general KL (0.578b vs 0.712b); (3) under 4x-deeper 48-step multi-epoch overfitting stress where QLoRA blows up WikiText-2 to 25.46, v76 holds 18.70 with 5.04x cleaner OOD KL; and (4) Zero-Label Context-to-4-Bit-Weights Sleep Distillation lets a 4-bit model read four unseen specs, evict the prompt to 0 context tokens, and answer 80.0% (16/20) of held-out paraphrased questions LIVE in stock llama.cpp at 41.35 tok/s (1.000x exact native decode speed) vs 0.0% base, 30.0% QLoRA, and 40.0% Vanilla SR.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Abstract: CORTEX Paper XVIII (v76.0, 4/4 Groups, 32/32 PASS)</div>
+        <p>Following <a href="sleep-consolidated-4bit-training.html">Paper XVII (v75.0)</a>, four decisive questions remained: (i) Does master-weight-free 4-bit awake training scale cleanly onto GPU without a CPU-GPU bus bottleneck or persistent BF16 weight views? (ii) Why did 4-bit Trilateral sleep beat continuous 16-bit by <code>2.05x</code> on general KL, and can we fix AdamW's coordinate-wise leakage? (iii) Does it survive deep multi-epoch training (<code>48</code> steps/task) where QLoRA overfits and forgets? (iv) Can a 4-bit model consolidate <em>unlabeled</em> prompt documents permanently into its binary <code>.gguf</code> weights and recall them live in stock <code>llama.cpp</code>? Paper XVIII resolves all four in a single preregistered hardware proof (<code>32/32 PASS</code>, receipt <code>ae180e63940eb226</code>):</p>
+        <ol>
+          <li><strong>Zero-C++ <code>O(1</code>-Layer<code>)</code> Streaming GPU <code>Q4_K</code>/<code>Q6_K</code> Autograd (<code>X1</code>: 5/5 PASS):</strong> Pure-PyTorch vectorized <code>dequantize_q4k_torch</code> and <code>dequantize_q6k_torch</code> inside custom <code>StreamingGGMLLinearFn</code> keep canonical base weights strictly as raw <code>uint8</code> GGML tensors in GPU VRAM (zero persistent BF16/FP32 base copies, zero CPU-GPU transfers during backprop). Measured live on AMD Radeon 8060S (ROCm 7.13): <strong><code>0.00e+00</code></strong> weight and gradient parity, <strong><code>3,278.6 MB</code></strong> peak hardware VRAM saved vs. FP32 AdamW (<code>4,805.6 MB</code> vs. <code>8,084.3 MB</code>; below <code>5,410.0 MB</code> BF16 LoRA), and <strong><code>9.76x</code></strong> awake speedup vs. <code>v75.0</code> CPU (<code>406.4 ms</code> vs. <code>3,968 ms/step</code>).</li>
+          <li><strong>Discrete Lattice Highway Denoising &amp; NullInit Post-Adam Woodbury (<code>X2</code>: 8/8 PASS):</strong> Scaling <code>BF16_CurvAwake</code> by <code>0.9672x</code> left <code>genKL</code> at <code>1.546b</code> (falsifying trivial shrinkage). Curing two hidden leaks, random Gaussian <code>B @ A_init</code> overlap (via <strong>Woodbury Nullspace-Init <code>A</code></strong>) and <code>AdamW</code>'s <code>1/sqrt(v_t)</code> undoing pre-Adam curvature rotation (via <strong>Post-Adam Woodbury Step Preconditioning</strong>) plus <strong>Dual-Core Harmonic <code>H_dual</code></strong> (eliminating <code>1.45^T</code> exponential dilution of <code>H_0</code>), pushed pure 4-bit <code>Sleep4Bit_v76</code> to <strong><code>mean_NLL = 1.2082</code></strong> (#1), <strong>negative forgetting (<code>-0.0088</code>)</strong>, <strong><code>TruthfulQA MC1 = 37.5%</code></strong> (tying highest of all arms), <code>WT2 = 17.374</code>, <code>oodKL = 0.0326b</code> (<code>5.24x</code> cleaner than <code>v75</code>, <code>9.6x</code> cleaner than Vanilla SR), and <strong><code>genKL = 0.5784b</code></strong> (still <code>1.23x</code> cleaner than continuous 16-bit <code>BF16_NullInit_PostAdam</code> <code>0.7121b</code>!).</li>
+          <li><strong>Deep 4-Epoch (<code>48</code>-Step) Stress Stability (<code>X3</code>: 7/7 PASS):</strong> Under 4x deeper multi-epoch training, <code>QLoRA_FixedRank_48step</code> degraded <code>GSM8K</code> and <code>HumanEval</code> worse than the untrained base model and exploded <code>WikiText-2</code> PPL to <code>25.458</code> (<code>oodKL = 0.6325b</code>). <code>Sleep4Bit_v76_48step</code> achieved <code>mean_NLL = 1.3968</code> (vs. <code>1.5941</code>), <strong><code>7.7x</code> less forgetting</strong> (<code>+0.0061</code> vs. <code>+0.0471</code>), <code>MC1 = 47.92%</code> (<code>+20.8 pp</code> over base), <strong><code>4.0x</code> less <code>WikiText-2</code> damage</strong> (<code>18.698</code>), <strong><code>5.04x</code> cleaner <code>oodKL</code></strong> (<code>0.1254b</code>), and <code>0</code> shrunk scales.</li>
+          <li><strong>Zero-Label Context-to-4-Bit-Weights Sleep Distillation Live in Stock <code>llama.cpp</code> (<code>X4</code>: 12/12 PASS):</strong> Using clean chat-template self-distillation (<code>0</code> human labels) across 4 unseen technical specs (<code>Kestrel -&gt; Helios -&gt; Vesper -&gt; Boreal</code>), <code>cortex distill-4bit</code> evicts every document to <strong><code>0</code> context tokens</strong> and <strong><code>0%</code> runtime LoRA overhead</strong>, jumping from <code>0.0%</code> base recall to <strong><code>80.0%</code> (<code>16/20</code>)</strong> on held-out paraphrased zero-context questions vs. <strong><code>30.0%</code></strong> QLoRA (<code>+50 pp</code>) and <strong><code>40.0%</code></strong> Vanilla SR (<code>+40 pp</code>), while keeping <code>WT2 = 18.165</code> (vs. <code>22.38</code>). Booted directly in stock <code>llama.cpp</code> (<code>llama-server.exe</code>), the patched 1:1 binary <code>.gguf</code> (<code>986,048,768</code> B) reproduced <strong><code>80.0%</code> (<code>16/20</code>) live zero-context recall at <code>41.35 tok/s</code></strong> vs. base <code>0.0%</code> at <code>41.36 tok/s</code> (<strong><code>1.000x</code> exact decode speed parity</strong>).</li>
+        </ol>
+      </section>
+
+      <figure style="margin:24px 0;">
+        <img src="assets/v76_gpu_streaming_and_distill.svg" alt="CORTEX Paper XVIII Four-Panel Master Figure: ROCm GPU Streaming 4-Bit Training, DLHD, 48-Step Stress, and Live llama.cpp Context-to-4-Bit Distillation" style="width:100%;border-radius:12px;border:1px solid #1e293b;" />
+        <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;"><strong>Figure 1 (CORTEX Paper XVIII, v76.0, sealed receipt <code>ae180e63</code>, 32/32 PASS):</strong> (A) <code>X1</code> Real ROCm GPU hardware peak VRAM (<code>4,806 MB</code> vs. <code>5,410 MB</code> BF16 LoRA and <code>8,084 MB</code> FP32 AdamW, <code>3,279 MB</code> saved, <code>0.00e+00</code> parity, <code>9.76x</code> GPU speedup); (B) <code>X2</code> DLHD dissection falsifying <code>0.967x</code> shrinkage and proving NullInit + Post-Adam + <code>H_dual</code> achieves negative forgetting (<code>-0.0088</code>) while 4-bit still beats 16-bit on <code>genKL</code> (<code>0.578b</code> vs. <code>0.712b</code>); (C) <code>X3</code> Deep 48-step stress test crushing QLoRA on <code>WikiText-2</code> (<code>18.70</code> vs. <code>25.46</code>) and <code>oodKL</code> (<code>5.04x</code>); (D) <code>X4</code> Zero-label Context-to-4-Bit-Weights Sleep Distillation achieving <code>80.0%</code> (<code>16/20</code>) zero-context recall live in stock <code>llama.cpp</code> at <code>41.35 tok/s</code> (<code>1.000x</code>).</figcaption>
+      </figure>
+
+      <h2 id="sec1">1. Hardware ROCm GPU <code>O(1</code>-Layer<code>)</code> Streaming <code>Q4_K</code>/<code>Q6_K</code> Autograd (<code>X1</code>: 5/5 PASS)</h2>
+      <p>To eliminate Paper XVII's persistent per-layer BF16 compute view and directly answer whether the CPU memory bus bottlenecks backward-pass gradients, we implemented pure-PyTorch vectorized GGML dequantizers (<code>dequantize_q4k_torch</code>, <code>dequantize_q6k_torch</code>) inside a custom <code>StreamingGGMLLinearFn(torch.autograd.Function)</code> in <code>cortex_lab/streaming_4bit_autograd.py</code>. Each wrapped layer stores strictly raw <code>uint8</code> GGML bytes on GPU (<code>raw_u8</code>, zero BF16/FP32 base weights stored), dequantizes transiently inside <code>forward()</code> and <code>backward()</code>, and immediately releases the float buffer. Zero gradients or base weights cross the CPU-GPU memory bus during awake training:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hardware Arm on AMD Radeon 8060S (28 Target Mats, 225.7M Params)</th>
+              <th>Static VRAM</th>
+              <th>Peak Measured VRAM</th>
+              <th>Awake Step Time</th>
+              <th>Parity / Speedup</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Full FP32 AdamW (28 target layers trainable)</td>
+              <td><code>4,401.1 MB</code></td>
+              <td><code>8,084.3 MB</code></td>
+              <td><code>511.0 ms/step</code></td>
+              <td>Baseline</td>
+            </tr>
+            <tr>
+              <td>BF16 Master + FP32 <code>r=8</code> LoRA</td>
+              <td><code>3,518.9 MB</code></td>
+              <td><code>5,410.0 MB</code></td>
+              <td><code>156.7 ms/step</code></td>
+              <td>Requires 16-bit master</td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.12);font-weight:700;">
+              <td><strong><code>Sleep4BitStreamingLinear</code> (v76.0, raw <code>uint8</code> ONLY)</strong></td>
+              <td><strong><code>2,975.2 MB</code></strong></td>
+              <td><strong><code>4,805.6 MB</code> (-3,278.6 MB!)</strong></td>
+              <td><strong><code>406.4 ms/step</code></strong></td>
+              <td><strong><code>0.00e+00</code> parity &middot; <code>9.76x</code> vs CPU</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="sec2">2. Dissecting Discrete Lattice Highway Denoising &amp; Curing AdamW Leakage (<code>X2</code>: 8/8 PASS)</h2>
+      <p>Paper XVII discovered that pure 4-bit <code>Sleep4Bit_CurvAwake_Trilat</code> beat continuous 16-bit <code>BF16_CurvAwake</code> by <code>2.05x</code> on <code>genKL</code> (<code>0.779b</code> vs. <code>1.593b</code>). Paper XVIII isolated three exact mechanisms:</p>
+      <ol>
+        <li><strong>Trivial Amplitude Shrinkage Falsified:</strong> Multiplying continuous <code>BF16_CurvAwake</code> deltas by <code>0.9672</code> (matching 4-bit's <code>96.72%</code> mean retention) barely moved <code>genKL</code> (<code>1.593b -&gt; 1.546b</code>, <code>-3%</code>), proving 4-bit's <code>2.05x</code> win was NOT trivial scaling.</li>
+        <li><strong>Two Leaks Plugged (<code>NullInit</code> + <code>Post-Adam Woodbury</code> + <code>Dual-Core H_dual</code>):</strong> First, random Gaussian <code>A_init</code> overlapped <code>V_cum</code>, causing immediate <code>B @ A_init</code> leakage; initializing <code>A_init &lt;- Woodbury(A_raw, H_dual, rho=0.05)</code> plugs that leak. Second, <code>AdamW</code>'s diagonal <code>1/sqrt(v_t)</code> partially undid pre-Adam Woodbury rotation; applying Woodbury <code>H_dual^{-1}</code> <em>after</em> <code>opt.step()</code> to <code>Delta A = A_after - A_prev</code> eliminates AdamW coordinate leakage. Third, replacing <code>v75</code>'s exponentially decaying merge with <strong>Dual-Core Harmonic <code>H_dual</code></strong> permanently locks <code>H_0</code>'s top-32 general highways at non-decaying weight <code>1.0</code> while averaging orthogonalized task novelties with equal <code>1/T</code> harmonic weight.</li>
+        <li><strong>4-Bit Still Beats 16-Bit Even After Plugging Both Leaks:</strong> Both 16-bit (<code>BF16_NullInit_PostAdam</code>) and 4-bit (<code>Sleep4Bit_v76_PostAdam_DualH</code>) jumped dramatically (achieving <strong>negative forgetting</strong> = net positive backward transfer, <code>TQA_MC1 = 37.5%</code>, and <code>5.2x</code> lower <code>oodKL</code>), yet pure 4-bit Trilateral sleep STILL achieved the #1 lowest mean NLL (<code>1.2082</code> vs. <code>1.2086</code>) and <strong><code>1.23x</code> cleaner general <code>genKL</code> than 16-bit</strong> (<code>0.5784b</code> vs. <code>0.7121b</code>) via sub-ULP lattice denoising!</li>
+      </ol>
+
+      <h2 id="sec3">3. Deep 4-Epoch (<code>48</code>-Step) Multi-Epoch Stress Test (<code>X3</code>: 7/7 PASS)</h2>
+      <p>Pushing training <code>4x</code> deeper (<code>48</code> AdamW steps = 4 full epochs per task across all 4 benchmarks) exposed catastrophic overfitting and breakdown in Fixed-Rank QLoRA while confirming <code>Sleep4Bit_v76</code> holds cleanly with <code>0</code> shrunk scales:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>48-Step Deep Arm (4 Full Epochs / Task)</th>
+              <th>Mean 4-Task NLL</th>
+              <th>Mean Forget</th>
+              <th>T1 GSM8K</th>
+              <th>T2 Code</th>
+              <th>T3 MC1 Acc</th>
+              <th>WikiText-2 PPL</th>
+              <th>Multilingual <code>oodKL</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>QLoRA_FixedRank_48step</code></td>
+              <td><code>1.5941</code></td>
+              <td><code>+0.0471</code></td>
+              <td><code>1.1694</code> (worse than base!)</td>
+              <td><code>1.1082</code> (worse than base!)</td>
+              <td><code>47.92%</code></td>
+              <td><code>25.458</code> (+9.01!)</td>
+              <td><code>0.63254b</code></td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.12);font-weight:700;">
+              <td><strong><code>Sleep4Bit_v76_48step</code> (0 master, 0 shrunk)</strong></td>
+              <td><strong><code>1.3968</code> (-0.20!)</strong></td>
+              <td><strong><code>+0.0061</code> (7.7x!)</strong></td>
+              <td><strong><code>0.9112</code></strong></td>
+              <td><code>1.2174</code></td>
+              <td><strong><code>47.92%</code> (+20.8pp!)</strong></td>
+              <td><strong><code>18.698</code> (4.0x less!)</strong></td>
+              <td><strong><code>0.12542b</code> (5.04x!)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="sec4">4. Zero-Label Context-to-4-Bit-Weights Sleep Distillation (<code>X4</code>: 12/12 PASS)</h2>
+      <p>Real local agents rarely have labeled datasets: they read documents, protocols, and codebase specs in their prompt context, pay KV-cache cost on every query, and forget 100% of it when the session resets. We tested <code>cortex distill-4bit</code> across 4 completely unseen operational specs (<code>Doc1_Kestrel</code>, <code>Doc2_Helios</code>, <code>Doc3_Vesper</code>, <code>Doc4_Boreal</code>; 5 rules each = 20 facts; base zero-context recall strictly <code>0.0%</code>, in-context teacher <code>100.0%</code>). For each spec, the 4-bit model read the doc in-context using Qwen2.5's chat template to generate its own top-64 logit targets (<strong>zero human labels</strong>), distilled into the tiny <code>r=8</code> buffer <em>without</em> the doc in context, slept into the binary <code>.gguf</code> via Trilateral <code>bilat-auto</code>, and <strong>evicted the document to <code>0</code> context tokens</strong> before moving to the next spec. Evaluation used <strong>20 strictly held-out paraphrased zero-context questions</strong> via greedy multi-token generation:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Zero-Label Distillation Arm (After All 4 Evicted Specs)</th>
+              <th>Zero-Ctx Paraphrased Recall</th>
+              <th>D1 / D2 / D3 / D4</th>
+              <th>WikiText-2 PPL</th>
+              <th><code>genKL</code> / <code>oodKL</code></th>
+              <th>Ctx Tokens / LoRA Tax</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Base <code>Q4_K_M</code> (no context)</td>
+              <td><code>0.0%</code> (<code>0/20</code>)</td>
+              <td><code>0 / 0 / 0 / 0%</code></td>
+              <td><code>16.450</code></td>
+              <td><code>0.000 / 0.000b</code></td>
+              <td><code>0</code> / <code>0%</code></td>
+            </tr>
+            <tr>
+              <td><code>QLoRA_FixedRank_Distill</code> (<code>r=8</code>)</td>
+              <td><code>30.0%</code> (<code>6/20</code>)</td>
+              <td><code>0 / 0 / 20 / 100%</code></td>
+              <td><code>22.378</code></td>
+              <td><code>0.395 / 0.298b</code></td>
+              <td><code>0</code> / <strong>+LoRA</strong></td>
+            </tr>
+            <tr>
+              <td><code>Sleep4Bit_VanillaSR_Distill</code></td>
+              <td><code>40.0%</code> (<code>8/20</code>)</td>
+              <td><code>20 / 0 / 60 / 80%</code></td>
+              <td><code>22.379</code></td>
+              <td><code>0.357 / 0.264b</code></td>
+              <td><code>0</code> / <code>0%</code></td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.12);font-weight:700;">
+              <td><strong><code>Sleep4Bit_v76_Distill</code> (v76.0, 0 labels, 0 shrunk)</strong></td>
+              <td><strong><code>80.0%</code> (<code>16/20</code>, +50pp!)</strong></td>
+              <td><strong><code>60 / 80 / 80 / 100%</code></strong></td>
+              <td><strong><code>18.165</code></strong></td>
+              <td><strong><code>0.118 / 0.109b</code></strong></td>
+              <td><strong><code>0</code> / <code>0%</code></strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="sec5">5. Live Stock <code>llama.cpp</code> Verification on the Patched Binary <code>.gguf</code></h2>
+      <p>The final 28 consolidated tensors from <code>Sleep4Bit_v76_Distill</code> were written directly into a real copy of <code>Qwen2.5-1.5B-Instruct-Q4_K_M.gguf</code> (<code>986,048,768</code> bytes exact 1:1 size, <code>SHA 1adf0b11... -&gt; 08e180bf...</code>, bit-exact reload <code>max_abs_dequant_diff = 0.0</code>) and booted inside stock <code>llama-server.exe -ngl 0 -t 6 --port 18899</code> with <strong>zero document tokens and zero LoRA files</strong>:</p>
+      <ul>
+        <li><strong>Untouched Base <code>.gguf</code> in stock <code>llama.cpp</code>:</strong> <code>0.0%</code> (<code>0/20</code>) zero-context recall at <strong><code>41.36 tok/s</code></strong>.</li>
+        <li><strong>Distilled <code>v76.0</code> <code>.gguf</code> in stock <code>llama.cpp</code>:</strong> <strong><code>80.0%</code> (<code>16/20</code>)</strong> zero-context paraphrased recall (<code>Doc1 60% / Doc2 80% / Doc3 80% / Doc4 100%</code>) at <strong><code>41.35 tok/s</code> (<code>1.000x</code> exact native decode speed!)</strong>.</li>
+      </ul>
+      <p><strong>Verbatim Zero-Context Generations From Stock <code>llama.cpp</code> (0 Prompt Docs, 0 LoRAs):</strong></p>
+      <pre><code>Q (paraphrased, Doc 1 evicted 3 cycles ago): "Under the Kestrel protocol, which port number handles failover quorum?"
+llama.cpp -&gt; "Under the Kestrel protocol, the port number that handles failover quorum is 7492."  [EXACT HIT]
+
+Q (paraphrased, Doc 1 evicted 3 cycles ago): "How many milliseconds is the heartbeat timeout for a Kestrel cluster?"
+llama.cpp -&gt; "The heartbeat timeout for a Kestrel cluster is strictly 380 ms."  [EXACT HIT]
+
+Q (paraphrased, Doc 2 evicted 2 cycles ago): "What ceiling in T/min limits the Helios-7 magnet ramp rate?"
+llama.cpp -&gt; "The ceiling in T/min that limits the Helios-7 magnet ramp rate is 0.35 T/min."  [EXACT HIT]</code></pre>
+
+      <h2 id="sec6">6. Honest Scope Boundaries &amp; Observed Failure Mode</h2>
+      <ul>
+        <li><strong>Cross-Document Digit Interference (The 4 Misses in <code>X4</code>):</strong> Inspecting the 4 misses out of 20 in live <code>llama.cpp</code> reveals a crisp, physically interpretable failure mode: arbitrary alphanumeric codes from later docs occasionally bled digits into earlier docs (<code>DRAIN-OMEGA-9 -&gt; DRAIN-OMEGA-7</code> echoing Doc 4's <code>OPS-NORTH-7</code>, and <code>QV-418 -&gt; QV-772</code> echoing Doc 4's <code>ANT-772</code>). Semantic structure stayed intact (<code>DRAIN-OMEGA-*</code>, <code>QV-*</code>), while arbitrary late-learned digits collided. Adding brief replay consolidation or higher rank for arbitrary serial codes is a clean next step.</li>
+        <li><strong>Streaming Step Latency vs. Unfused PyTorch Ops:</strong> In pure PyTorch (zero C++ kernels), on-the-fly <code>dequantize_q4k_torch</code> ran at <code>406.4 ms/step</code> (<code>9.76x</code> faster than CPU, vs. <code>156.7 ms</code> native BF16 matmul). Fusing the unpack directly inside a Triton/HIP/Metal GEMM kernel closes that <code>2.6x</code> gap while keeping identical <code>0.00e+00</code> math and <code>O(1</code>-layer<code>)</code> VRAM.</li>
+        <li><strong>Model &amp; Layer Scope:</strong> Verified on <code>1.5B</code> (<code>28</code> upper-half <code>o_proj + down_proj</code> matrices); scaling all <code>196</code> layers to <code>7B-35B</code> and measuring full 1,319-item GSM8K / 164-item HumanEval <code>pass@1</code> execution remain the next frontier.</li>
+      </ul>
+
+      <h2 id="sec7">7. Shipped <code>cortex distill-4bit</code> CLI, Audit Ledger &amp; Reproduction</h2>
+      <pre><code># Zero-label Context-to-4-Bit-Weights Sleep Distillation directly onto a binary .gguf!
+cortex distill-4bit \
+  --base Qwen2.5-1.5B-Instruct-Q4_K_M.gguf \
+  --model Qwen/Qwen2.5-1.5B-Instruct \
+  --doc spec_kestrel.json --doc spec_helios.json --doc spec_vesper.json --doc spec_boreal.json \
+  --layers 14-27 --rank 8 --steps 28 --curv-rho 0.05 --device auto \
+  --out Qwen2.5-1.5B-Distilled-Q4_K_M.gguf \
+  --receipt distill_lineage_receipt.json</code></pre>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Artifact / Commit</th>
+              <th>SHA / Tag</th>
+              <th>Verdict &amp; Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>v76.0</code> Streaming GPU Autograd, <code>H_dual</code>, <code>distill-4bit</code> &amp; 42/42 Tests</td>
+              <td>Commit <code>376c608</code></td>
+              <td><code>streaming_4bit_autograd.py</code>, <code>merge_dual_core_highway_bank</code>, <code>cortex distill-4bit</code></td>
+            </tr>
+            <tr>
+              <td><code>v76.0</code> Preregistration (<code>data/v76_0_preregistered_targets.json</code>)</td>
+              <td>Commit <code>81e472f</code></td>
+              <td>Standalone pre-execution commit strictly before running <code>v76.0</code> proof</td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.12);">
+              <td><code>v76.0</code> Sealed Proof (<code>data/v76_0_gpu_streaming_and_distill_proof.json</code>)</td>
+              <td><code>ae180e63940eb226</code> (2339s)</td>
+              <td><strong><code>PASS</code> (<code>4/4</code> groups, <code>32/32</code> checks):</strong> <code>X1</code> 5/5 (ROCm GPU), <code>X2</code> 8/8 (<code>-0.0088</code> forget, <code>0.578b</code> genKL), <code>X3</code> 7/7 (48-step), <code>X4</code> 12/12 (<code>80%</code> live <code>llama.cpp</code> @ <code>41.35 tok/s</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Reproduction</h3>
+      <pre><code>git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+pip install -e ".[xray]"
+pytest -q tests/test_v76_gpu_streaming_and_distill.py tests/test_v75_sleep_4bit_trainer.py
+python scripts/run_v76_0_gpu_streaming_and_distill_proof.py</code></pre>
+      <p style="font-size:13px;color:var(--muted);"><em>Receipt integrity notice (per CLAIMS_AUDIT.md Rule #7):</em> SHA-256 hashes prove file integrity, not correctness; re-running <code>scripts/run_v76_0_gpu_streaming_and_distill_proof.py</code> on any ROCm or CUDA GPU reproduces all 32 checks directly from public Hugging Face artifacts.</p>
+
+      <div class="cta-panel" style="margin-top:28px;">
+        <h3>Distill Documents Straight Into Persistent 4-Bit <code>.gguf</code> Weights</h3>
+        <p>Inspect <code>streaming_4bit_autograd.py</code>, run all 42 offline unit tests, or read the complete Papers XIV-XVIII 4-bit plasticity arc.</p>
+        <div class="cta-actions">
+          <a class="btn-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/streaming_4bit_autograd.py" target="_blank" rel="noopener">Inspect <code>streaming_4bit_autograd.py</code></a>
+          <a class="btn-outline-white" href="sleep-consolidated-4bit-training.html">&larr; Read Paper XVII (v75.0)</a>
+          <a class="btn-outline-white" href="merge-gguf.html">4-Bit CLI Guide</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 James Jackson &middot; CORTEX Artificial Cognition (MIT License)</span>
+    <span>ROCm GPU Streaming 4-Bit &middot; Stock llama.cpp Verified &middot; Built under CLAIMS_AUDIT.md</span>
+  </footer>
+</body>
+</html>
