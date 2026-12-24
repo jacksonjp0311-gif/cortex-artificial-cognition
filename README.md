@@ -5,7 +5,7 @@
 <h1 align="center">CORTEX Studio — Artificial Cognition</h1>
 
 <p align="center">
-  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XVI)</strong><br/>
+  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XVII)</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
@@ -23,7 +23,8 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/anisotropic-lattice-quantization.html"><strong>💎 Paper XIV: Anisotropic Lattice Quantization &amp; 4-Bit LoRA Absorption (v71.0 - v71.3)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/bilateral-curvature-lattice.html"><strong>🧬 Paper XV: Bilateral Curvature-Lattice Absorption &amp; 4-Bit Diffusion Laws (v73.0 - v73.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/unified-4bit-plasticity.html"><strong>🚀 Paper XVI: Unified Scale-Invariant 4-Bit Plasticity &amp; Trilateral Locking (v74.0 - v74.1)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html"><strong>🔧 4-Bit CLI Toolkit (v74.1)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/sleep-consolidated-4bit-training.html"><strong>🌙 Paper XVII: Master-Weight-Free Sleep-Consolidated 4-Bit Continual Training (v75.0, 22/22 PASS)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html"><strong>🔧 4-Bit CLI Toolkit (v75.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="CLAIMS_AUDIT.md"><strong>⚠️ Errata &amp; Methodology Disclosure (v69.0.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v6.0 Live)</strong></a> &nbsp;&middot;&nbsp;
@@ -93,6 +94,21 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and checks the integrity of all committed receipts (hash + threshold checks on committed JSON; no experiment is re-run) plus SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v75.0` (**PAPER XVII: MASTER-WEIGHT-FREE SLEEP-CONSOLIDATED 4-BIT CONTINUAL TRAINING, `22/22 PASS`, `92.0x` FORGETTING CUT VS QLORA, `21.37x` MEMORY CUT, & `cortex train-4bit`**)
+
+> **[Read Paper XVII Web Edition ->](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/sleep-consolidated-4bit-training.html)** | **[Inspect `sleep_trainer_4bit.py` ->](cortex_lab/sleep_trainer_4bit.py)** | **Standalone Pre-Execution Preregistration:** commit `9884623` ([`data/v75_0_preregistered_targets.json`](data/v75_0_preregistered_targets.json)) | **Sealed Receipt:** [`data/v75_0_sleep_4bit_training_proof.json`](data/v75_0_sleep_4bit_training_proof.json) (`SHA=dac2c140b8ee9683`, **`3/3` groups, `22/22` checks `PASS`**, pure CPU `0.0 MB` GPU VRAM).
+
+<p align="center">
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/sleep-consolidated-4bit-training.html">
+    <img src="docs/assets/v75_sleep_4bit_training.svg" alt="CORTEX Paper XVII: Master-Weight-Free Sleep-Consolidated 4-Bit Continual Training" width="100%" />
+  </a>
+</p>
+
+- **End-to-End Real-Backprop 4-Bit Continual Learning (`W1`: 10/10 PASS):** Starting from identical real weights of `bartowski/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf` (28 upper-half matrices `L14..L27` `o_proj + down_proj`, `225.7M` params) across 4 strictly disjoint public benchmarks (`openai/gsm8k -> openai/openai_humaneval -> truthfulqa/truthful_qa -> basicv8vc/SimpleQA`), coupling Woodbury curvature-preconditioned awake gradients (`G_A H_cum^{-1}`, `rho=0.05`) in a resettable `r=8` working buffer with Growing-Highway Trilateral `bilat-auto` 4-bit sleep consolidation (`0` RNG, `0` shrunk scales) achieves `#1` lowest 4-task mean NLL (`1.2274`, gain `+2.0332`), near-zero mean forgetting (`+0.0020` NLL: **`92.0x`** less than Fixed-Rank QLoRA `+0.1840`, **`86.3x`** less than Vanilla SR `+0.1726`, **`72.4x`** less than continuous `BF16_SeqMerge` `+0.1448`, and **`9.85x`** less than continuous 16-bit `BF16_CurvAwake` `+0.0197`), `#1` cleanest untouched `WikiText-2` PPL (`17.847` vs `18.368` `BF16_CurvAwake` / `20.098` QLoRA / `22.042` SR), `#1` cleanest `genKL` (`0.7785b`, **`2.05x`** cleaner than continuous 16-bit `BF16_CurvAwake`), and `#1` cleanest `oodKL` (`0.1328b`, **`2.36x`** cleaner than SR).
+- **Real Binary `.gguf` Disk Round-Trip & `21.37x` Memory Cut (`W2`: 6/6 PASS, `W3`: 6/6 PASS):** Patching a real copy of `Qwen2.5-1.5B-Instruct-Q4_K_M.gguf` on disk preserves exact 1:1 file size (`986,048,768` bytes), reloads bit-for-bit identically (`max_abs_dequant_diff = 0.0`), leaves `84.47%` of base codes untouched, uses `169.01 MB` (`0.7488 B/param`) vs `3,611.30 MB` FP32 AdamW (`21.37x` less memory), and carries `0.0%` runtime LoRA overhead. Ships as `cortex train-4bit` alongside `6.6x` faster BLAS-3 bilateral sweep, `30x` faster Gram-Eigh `H_cum`, and `38/38` offline CPU unit tests.
 
 ---
 

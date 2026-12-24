@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" role="img" aria-label="CORTEX Paper XVII (v75.0): Master-Weight-Free Sleep-Consolidated 4-Bit Continual Training Four-Panel Master Figure">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="indigoGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="840" rx="16" fill="url(#bgGrad)"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="18" width="1152" height="72" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="44" y="47" fill="#f8fafc" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20" font-weight="800">
+    CORTEX Paper XVII (v75.0): Master-Weight-Free Sleep-Consolidated 4-Bit Continual Training
+  </text>
+  <text x="44" y="72" fill="#94a3b8" font-family="JetBrains Mono, Consolas, monospace" font-size="12">
+    bartowski/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf (28 mats, 225.7M params) | 4 Public Tasks: GSM8K -> HumanEval -> TruthfulQA -> SimpleQA | 0.0 MB GPU | 22/22 PASS (SHA: dac2c140)
+  </text>
+  <rect x="1032" y="34" width="126" height="38" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1095" y="58" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="800">22/22 PASS</text>
+
+  <!-- ====================================================================== -->
+  <!-- PANEL A: CATASTROPHIC FORGETTING COLLAPSE (TOP-LEFT)                   -->
+  <!-- ====================================================================== -->
+  <rect x="24" y="106" width="564" height="346" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="44" y="134" fill="#e2e8f0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">
+    A. Mean Catastrophic Forgetting Across Tasks 1-3 (Lower = Better)
+  </text>
+  <text x="44" y="153" fill="#94a3b8" font-family="JetBrains Mono, Consolas, monospace" font-size="11">
+    Mean NLL regression from right-after-task to end-of-T4 (all 6 learning arms)
+  </text>
+
+  <!-- Bars (scale: max 0.20 => 320px width, x0=206) -->
+  <line x1="206" y1="172" x2="206" y2="394" stroke="#334155" stroke-width="1"/>
+  <line x1="286" y1="172" x2="286" y2="394" stroke="#1e293b" stroke-dasharray="3 3"/>
+  <line x1="366" y1="172" x2="366" y2="394" stroke="#1e293b" stroke-dasharray="3 3"/>
+  <line x1="446" y1="172" x2="446" y2="394" stroke="#1e293b" stroke-dasharray="3 3"/>
+  <line x1="526" y1="172" x2="526" y2="394" stroke="#1e293b" stroke-dasharray="3 3"/>
+
+  <!-- 1. QLoRA_FixedRank: +0.1840 -> 294px -->
+  <text x="198" y="198" text-anchor="end" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11.5">QLoRA_FixedRank</text>
+  <rect x="206" y="182" width="294" height="24" rx="4" fill="url(#redGrad)"/>
+  <text x="506" y="198" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">+0.1840</text>
+
+  <!-- 2. Sleep4Bit_VanillaSR: +0.1726 -> 276px -->
+  <text x="198" y="234" text-anchor="end" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11.5">Sleep4Bit_VanillaSR</text>
+  <rect x="206" y="218" width="276" height="24" rx="4" fill="url(#orangeGrad)"/>
+  <text x="488" y="234" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">+0.1726</text>
+
+  <!-- 3. BF16_SeqMerge: +0.1448 -> 232px -->
+  <text x="198" y="270" text-anchor="end" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11.5">BF16_SeqMerge (16b)</text>
+  <rect x="206" y="254" width="232" height="24" rx="4" fill="url(#amberGrad)"/>
+  <text x="444" y="270" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">+0.1448</text>
+
+  <!-- 4. Sleep4Bit_Trilateral: +0.1073 -> 172px -->
+  <text x="198" y="306" text-anchor="end" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11.5">Sleep4Bit_Trilateral</text>
+  <rect x="206" y="290" width="172" height="24" rx="4" fill="url(#cyanGrad)"/>
+  <text x="384" y="306" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">+0.1073</text>
+
+  <!-- 5. BF16_CurvAwake: +0.0197 -> 32px -->
+  <text x="198" y="342" text-anchor="end" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11.5">BF16_CurvAwake (16b)</text>
+  <rect x="206" y="326" width="32" height="24" rx="4" fill="url(#indigoGrad)"/>
+  <text x="246" y="342" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">+0.0197</text>
+
+  <!-- 6. Sleep4Bit_CurvAwake_Trilat: +0.0020 -> 5px -->
+  <rect x="36" y="358" width="538" height="34" rx="6" fill="#064e3b" fill-opacity="0.45" stroke="#10b981" stroke-width="1"/>
+  <text x="198" y="380" text-anchor="end" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">v75.0 Sleep4Bit (4b)</text>
+  <rect x="206" y="364" width="6" height="22" rx="3" fill="url(#emeraldGrad)"/>
+  <text x="220" y="380" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">+0.0020 (92.0x vs QLoRA | 9.85x vs 16b!)</text>
+
+  <!-- X-axis ticks -->
+  <text x="206" y="412" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">0.00</text>
+  <text x="286" y="412" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">+0.05</text>
+  <text x="366" y="412" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">+0.10</text>
+  <text x="446" y="412" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">+0.15</text>
+  <text x="526" y="412" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">+0.20 NLL</text>
+  <text x="44" y="436" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11.5">
+    Final 4-Task Mean NLL: v75.0 = 1.2274 (#1) vs BF16_Curv 1.2398 | BF16_Seq 1.3457 | QLoRA 1.3576 | SR 1.3733
+  </text>
+
+  <!-- ====================================================================== -->
+  <!-- PANEL B: GENERAL INTELLIGENCE PRESERVATION (TOP-RIGHT)                 -->
+  <!-- ====================================================================== -->
+  <rect x="612" y="106" width="564" height="346" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="632" y="134" fill="#e2e8f0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">
+    B. Untouched General Language &amp; OOD Drift After All 4 Tasks
+  </text>
+  <text x="632" y="153" fill="#94a3b8" font-family="JetBrains Mono, Consolas, monospace" font-size="11">
+    Left bars: WikiText-2 PPL damage (+dPPL vs base 16.474) | Right: genKL (bits)
+  </text>
+
+  <!-- Legend -->
+  <rect x="632" y="164" width="12" height="10" rx="2" fill="#38bdf8"/>
+  <text x="650" y="173" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.5">WikiText-2 +dPPL (scale 0-6)</text>
+  <rect x="868" y="164" width="12" height="10" rx="2" fill="#a78bfa"/>
+  <text x="886" y="173" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10.5">General genKL bits (scale 0-2.0b)</text>
+
+  <!-- Rows (left bar x=790..955 max 165px=6.0 PPL; right bar x=990..1150 max 160px=2.0b) -->
+  <!-- 1. VanillaSR: +5.568 PPL (153px), 1.925b (154px) -->
+  <text x="782" y="206" text-anchor="end" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">Sleep4Bit_SR</text>
+  <rect x="790" y="191" width="153" height="20" rx="3" fill="#f97316"/>
+  <text x="948" y="205" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="10.5">+5.57</text>
+  <rect x="995" y="191" width="144" height="20" rx="3" fill="#ef4444"/>
+  <text x="1144" y="205" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="10.5">1.92b</text>
+
+  <!-- 2. QLoRA: +3.624 PPL (100px), 1.755b (132px) -->
+  <text x="782" y="242" text-anchor="end" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">QLoRA_Fixed</text>
+  <rect x="790" y="227" width="100" height="20" rx="3" fill="#f59e0b"/>
+  <text x="895" y="241" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="10.5">+3.62</text>
+  <rect x="995" y="227" width="132" height="20" rx="3" fill="#f97316"/>
+  <text x="1132" y="241" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="10.5">1.75b</text>
+
+  <!-- 3. BF16_SeqMerge: +3.566 PPL (98px), 1.600b (120px) -->
+  <text x="782" y="278" text-anchor="end" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">BF16_SeqMerge</text>
+  <rect x="790" y="263" width="98" height="20" rx="3" fill="#38bdf8"/>
+  <text x="893" y="277" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5">+3.57</text>
+  <rect x="995" y="263" width="120" height="20" rx="3" fill="#a78bfa"/>
+  <text x="1120" y="277" fill="#c4b5fd" font-family="JetBrains Mono, monospace" font-size="10.5">1.60b</text>
+
+  <!-- 4. Sleep4Bit_Trilateral: +3.547 PPL (98px), 1.577b (118px) -->
+  <text x="782" y="314" text-anchor="end" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">Sleep_Trilat</text>
+  <rect x="790" y="299" width="98" height="20" rx="3" fill="#38bdf8"/>
+  <text x="893" y="313" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5">+3.55</text>
+  <rect x="995" y="299" width="118" height="20" rx="3" fill="#a78bfa"/>
+  <text x="1118" y="313" fill="#c4b5fd" font-family="JetBrains Mono, monospace" font-size="10.5">1.58b</text>
+
+  <!-- 5. BF16_CurvAwake: +1.894 PPL (52px), 1.593b (119px) -->
+  <text x="782" y="350" text-anchor="end" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">BF16_CurvAwake</text>
+  <rect x="790" y="335" width="52" height="20" rx="3" fill="#818cf8"/>
+  <text x="847" y="349" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10.5">+1.89</text>
+  <rect x="995" y="335" width="119" height="20" rx="3" fill="#818cf8"/>
+  <text x="1119" y="349" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10.5">1.59b</text>
+
+  <!-- 6. v75.0 Sleep4Bit_CurvAwake_Trilat: +1.373 PPL (38px), 0.779b (58px) -->
+  <rect x="624" y="366" width="540" height="34" rx="6" fill="#064e3b" fill-opacity="0.45" stroke="#10b981" stroke-width="1"/>
+  <text x="782" y="388" text-anchor="end" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">v75.0 Sleep4Bit</text>
+  <rect x="790" y="373" width="38" height="20" rx="3" fill="url(#emeraldGrad)"/>
+  <text x="834" y="387" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">+1.37 (17.85)</text>
+  <rect x="995" y="373" width="58" height="20" rx="3" fill="url(#emeraldGrad)"/>
+  <text x="1059" y="387" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">0.78b (2.05x!)</text>
+
+  <text x="632" y="422" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11.5">
+    Discrete Lattice Highway Denoising: 4-bit v75.0 cuts genKL 2.05x vs 16-bit BF16_CurvAwake
+  </text>
+  <text x="632" y="439" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11">
+    Multilingual OOD KL: v75.0 = 0.133b (#1) vs BF16_Curv 0.159b | QLoRA 0.224b | SR 0.314b (2.36x!)
+  </text>
+
+  <!-- ====================================================================== -->
+  <!-- PANEL C: TASK 1 GSM8K TRAJECTORY + SLEEP AMNESIA (BOTTOM-LEFT)         -->
+  <!-- ====================================================================== -->
+  <rect x="24" y="470" width="564" height="346" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="44" y="498" fill="#e2e8f0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">
+    C. T1 (GSM8K) Held-Out NLL Across All 4 Tasks (Positive Backward Transfer)
+  </text>
+  <text x="44" y="517" fill="#94a3b8" font-family="JetBrains Mono, Consolas, monospace" font-size="11">
+    Lower = better | Shows Coherent-Bias Sleep Amnesia (Nearest) vs Zero-Forgetting v75.0
+  </text>
+
+  <!-- Plot axes: x in [88, 540] (5 points: 88, 201, 314, 427, 540); y in [545 (1.00) .. 745 (0.60)] -> y = 545 + (1.00 - val)*500 -->
+  <line x1="88" y1="545" x2="88" y2="745" stroke="#334155" stroke-width="1.2"/>
+  <line x1="88" y1="745" x2="548" y2="745" stroke="#334155" stroke-width="1.2"/>
+  <!-- Gridlines -->
+  <line x1="88" y1="545" x2="548" y2="545" stroke="#1e293b" stroke-dasharray="3 3"/>
+  <text x="80" y="549" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">1.00</text>
+  <line x1="88" y1="595" x2="548" y2="595" stroke="#1e293b" stroke-dasharray="3 3"/>
+  <text x="80" y="599" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">0.90</text>
+  <line x1="88" y1="645" x2="548" y2="645" stroke="#1e293b" stroke-dasharray="3 3"/>
+  <text x="80" y="649" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">0.80</text>
+  <line x1="88" y1="695" x2="548" y2="695" stroke="#1e293b" stroke-dasharray="3 3"/>
+  <text x="80" y="699" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">0.70</text>
+  <text x="80" y="749" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">0.60</text>
+
+  <!-- X-axis labels -->
+  <text x="88" y="763" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10.5">Base</text>
+  <text x="201" y="763" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10.5">+T1 GSM8K</text>
+  <text x="314" y="763" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10.5">+T2 Code</text>
+  <text x="427" y="763" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10.5">+T3 TruthQA</text>
+  <text x="540" y="763" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10.5">+T4 SimpleQA</text>
+
+  <!-- Nearest (dashed gray): Base 0.9748(557.6), T1 0.9424(573.8), T2 0.9374(576.3), T3 0.9231(583.4), T4 0.9188(585.6) -->
+  <polyline fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="6 4" points="88,557.6 201,573.8 314,576.3 427,583.4 540,585.6"/>
+  <circle cx="540" cy="585.6" r="4" fill="#94a3b8"/>
+  <text x="415" y="571" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">Sleep_Nearest (5.4% ret!)</text>
+
+  <!-- QLoRA_FixedRank (red): Base 0.9748(557.6), T1 0.6652(712.4), T2 0.6573(716.3), T3 0.7385(675.7), T4 0.8152(637.4) -->
+  <polyline fill="none" stroke="#ef4444" stroke-width="2.5" points="88,557.6 201,712.4 314,716.3 427,675.7 540,637.4"/>
+  <circle cx="201" cy="712.4" r="3.5" fill="#ef4444"/>
+  <circle cx="427" cy="675.7" r="3.5" fill="#ef4444"/>
+  <circle cx="540" cy="637.4" r="4" fill="#ef4444"/>
+  <text x="456" y="633" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">QLoRA: 0.8152</text>
+
+  <!-- BF16_SeqMerge (amber): Base 0.9748(557.6), T1 0.6642(712.9), T2 0.6420(724.0), T3 0.7336(678.2), T4 0.7781(656.0) -->
+  <polyline fill="none" stroke="#f59e0b" stroke-width="2.2" points="88,557.6 201,712.9 314,724.0 427,678.2 540,656.0"/>
+  <circle cx="540" cy="656.0" r="3.8" fill="#f59e0b"/>
+  <text x="444" y="667" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="10">BF16_Seq: 0.7781</text>
+
+  <!-- BF16_CurvAwake (indigo): Base 0.9748(557.6), T1 0.6629(713.5), T2 0.6371(726.4), T3 0.6738(708.1), T4 0.6618(714.1) -->
+  <polyline fill="none" stroke="#818cf8" stroke-width="2.2" stroke-dasharray="4 2" points="88,557.6 201,713.5 314,726.4 427,708.1 540,714.1"/>
+  <circle cx="540" cy="714.1" r="3.8" fill="#818cf8"/>
+  <text x="424" y="703" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10">BF16_Curv: 0.6618</text>
+
+  <!-- v75.0 Sleep4Bit_CurvAwake_Trilat (emerald): Base 0.9748(557.6), T1 0.6809(704.5), T2 0.6481(721.0), T3 0.6320(729.0), T4 0.6349(727.5) -->
+  <polyline fill="none" stroke="#10b981" stroke-width="3.2" points="88,557.6 201,704.5 314,721.0 427,729.0 540,727.5"/>
+  <circle cx="201" cy="704.5" r="4" fill="#10b981"/>
+  <circle cx="314" cy="721.0" r="4" fill="#10b981"/>
+  <circle cx="427" cy="729.0" r="4" fill="#10b981"/>
+  <circle cx="540" cy="727.5" r="4.5" fill="#10b981"/>
+  <text x="412" y="741" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">v75.0 4-Bit: 0.6349 (#1!)</text>
+
+  <text x="44" y="794" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11.5">
+    Awake -> 4-Bit Sleep Denoising: T2 HumanEval 0.8455 -> 0.8143; T3 TruthfulQA 1.0334 -> 0.9999
+  </text>
+
+  <!-- ====================================================================== -->
+  <!-- PANEL D: AWAKE-SLEEP LOOP, 21.37x MEMORY CUT & GGUF PROOF (BOT-RIGHT)  -->
+  <!-- ====================================================================== -->
+  <rect x="612" y="470" width="564" height="346" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="632" y="498" fill="#e2e8f0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">
+    D. Awake-Sleep 4-Bit Architecture, 21.37x Memory Cut &amp; Disk Proof (W2)
+  </text>
+  <text x="632" y="517" fill="#94a3b8" font-family="JetBrains Mono, Consolas, monospace" font-size="11">
+    cortex train-4bit | Zero 16-bit master weights | Zero RNG | Zero runtime LoRA overhead
+  </text>
+
+  <!-- Architecture Flow Boxes -->
+  <rect x="632" y="534" width="166" height="82" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="715" y="556" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">1. AWAKE PHASE</text>
+  <text x="715" y="574" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11">Tiny r=8 Buffer (B, A)</text>
+  <text x="715" y="590" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">G_A &lt;- G_A H_cum^{-1}</text>
+  <text x="715" y="605" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Woodbury (rho=0.05)</text>
+
+  <text x="808" y="580" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">-&gt;</text>
+
+  <rect x="818" y="534" width="168" height="82" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.4"/>
+  <text x="902" y="556" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">2. SLEEP COMMIT</text>
+  <text x="902" y="574" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11">Trilateral bilat-auto</text>
+  <text x="902" y="590" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="10">Lock [U_r, V_mu_cum, V_r]</text>
+  <text x="902" y="605" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="10">0 RNG | 0 shrunk scales</text>
+
+  <text x="996" y="580" text-anchor="middle" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">-&gt;</text>
+
+  <rect x="1006" y="534" width="150" height="82" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.4"/>
+  <text x="1081" y="556" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">3. RESET &amp; GROW</text>
+  <text x="1081" y="574" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11">Zero (B, A) -&gt; 0% tax</text>
+  <text x="1081" y="590" text-anchor="middle" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="10">H_cum += 0.45 H_t</text>
+  <text x="1081" y="605" text-anchor="middle" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="10">Rank = r*T in 1 .gguf</text>
+
+  <!-- Memory Footprint Comparison Box -->
+  <rect x="632" y="632" width="524" height="72" rx="8" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <text x="646" y="652" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">CANONICAL TRAINING STATE (28 Target Matrices, 225.7M Params):</text>
+  <text x="646" y="672" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11">FP32 AdamW (16.0 B/p): 3,611.3 MB</text>
+  <rect x="892" y="660" width="248" height="14" rx="3" fill="#b91c1c"/>
+  <text x="646" y="694" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">v75.0 4-Bit (0.75 B/p):  169.0 MB</text>
+  <rect x="892" y="682" width="12" height="14" rx="3" fill="#10b981"/>
+  <text x="912" y="694" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">21.37x LESS MEMORY!</text>
+
+  <!-- W2 Binary Disk Verification Ledger -->
+  <rect x="632" y="716" width="524" height="86" rx="8" fill="#064e3b" fill-opacity="0.30" stroke="#059669" stroke-width="1.2"/>
+  <text x="646" y="737" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800">W2 BINARY .GGUF DISK ROUND-TRIP VERIFICATION (PASS 6/6)</text>
+  <text x="646" y="757" fill="#d1fae5" font-family="JetBrains Mono, monospace" font-size="11">File size: 986,048,768 B == 986,048,768 B (1:1 exact) | 0 shrunk scales</text>
+  <text x="646" y="775" fill="#d1fae5" font-family="JetBrains Mono, monospace" font-size="11">Disk reload raw_bytes_bit_exact: TRUE | max_abs_dequant_diff: 0.0</text>
+  <text x="646" y="793" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11">Base 4-bit codes untouched: 84.47% | Runtime LoRA overhead: 0.0%</text>
+</svg>

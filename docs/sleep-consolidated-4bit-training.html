@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master-Weight-Free Sleep-Consolidated 4-Bit Continual Training: Ending the Frozen-Concrete Quantization Wall | CORTEX Paper XVII (v75.0)</title>
+  <meta name="description" content="CORTEX Paper XVII (v75.0): Built strictly under CLAIMS_AUDIT.md (standalone preregistration commit 9884623, 100% public HF checkpoints and benchmarks, 0.0 MB GPU VRAM, 3/3 groups &amp; 22/22 checks PASS, SHA=dac2c140). Proves end-to-end real-backprop 4-task continual learning directly inside ONE persistent binary Q4_K_M .gguf file with zero 16-bit/32-bit base master weights: 92.0x less forgetting than Fixed-Rank QLoRA, 72.4x less than continuous BF16 sequential merging, 9.85x less forgetting &amp; 2.05x cleaner general KL than continuous 16-bit BF16_CurvAwake, 21.37x less training memory than FP32 AdamW, 84.47% base codes untouched, 0% runtime LoRA overhead, and bit-exact 1:1 .gguf disk reload. Ships cortex train-4bit + 38/38 offline CPU tests." />
+  <meta property="og:title" content="Master-Weight-Free Sleep-Consolidated 4-Bit Continual Training | CORTEX Paper XVII (v75.0)" />
+  <meta property="og:description" content="22/22 preregistered checks PASS: real backprop across GSM8K, HumanEval, TruthfulQA, and SimpleQA inside ONE persistent 4-bit .gguf with 92x less forgetting than QLoRA, 2.05x cleaner general KL than 16-bit BF16, 21.37x less memory than FP32 AdamW, and 0% runtime LoRA overhead." />
+  <meta property="og:image" content="assets/v75_sleep_4bit_training.svg" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">PAPER XVII &middot; v75.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="anisotropic-lattice-quantization.html">Paper XIV</a>
+        <a class="nav-link" href="bilateral-curvature-lattice.html">Paper XV</a>
+        <a class="nav-link" href="unified-4bit-plasticity.html">Paper XVI</a>
+        <a class="nav-link active" href="sleep-consolidated-4bit-training.html">Paper XVII</a>
+        <a class="nav-link" href="merge-gguf.html">4-Bit CLI v75.0</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Paper XVII Contents</div>
+      <a href="#abstract">Abstract</a>
+      <a href="#sec1">1. The Frozen-Concrete Wall</a>
+      <a href="#sec2">2. Awake-Sleep Co-Design</a>
+      <a href="#sec3">3. 7-Arm Bare-Metal Proof (W1)</a>
+      <a href="#sec4">4. Discrete Lattice Denoising</a>
+      <a href="#sec5">5. Disk &amp; Memory Proof (W2)</a>
+      <a href="#sec6">6. Co-Design Ablations (W3)</a>
+      <a href="#sec7">7. Honest Scope &amp; Caveats</a>
+      <a href="#sec8">8. cortex train-4bit &amp; Repro</a>
+    </aside>
+
+    <article class="paper-doc">
+      <aside class="callout-honest" id="charter" role="note" aria-label="Post-v69.0.1 Methodology Charter Compliance" style="border-left-color:#059669;background:#ecfdf5;margin:0 0 18px;">
+        <p style="margin:0 0 6px;font-weight:700;color:#065f46;">&#10003; Built Under the Post-v69.0.1 CLAIMS_AUDIT.md Methodology Charter (3/3 Groups, 22/22 PASS)</p>
+        <p style="margin:0;font-size:13.5px;color:#064e3b;">Paper XVII follows every rule of <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>CLAIMS_AUDIT.md</strong></a>: (1) standalone pre-execution preregistration commit (<code>9884623aeadcddb8</code>, <code>data/v75_0_preregistered_targets.json</code>) locked strictly before writing or running the proof script; (2) 100% public Hugging Face checkpoints (<code>bartowski/Qwen2.5-1.5B-Instruct-GGUF</code>, <code>Qwen/Qwen2.5-1.5B-Instruct</code>) and 100% public benchmarks (<code>openai/gsm8k</code>, <code>openai/openai_humaneval</code>, <code>truthfulqa/truthful_qa</code>, <code>basicv8vc/SimpleQA</code>, <code>Salesforce/wikitext</code>) with strictly disjoint train/eval splits executed on pure CPU (<code>0.0 MB</code> GPU VRAM, 6 threads); (3) all 22 preregistered checks passed verbatim (<code>W1</code> 10/10, <code>W2</code> 6/6, <code>W3</code> 6/6, sealed receipt <code>dac2c140b8ee9683</code>); (4) transparent disclosure of all scope boundaries including 48-item <code>TruthfulQA MC1</code> accuracy variance, 28-matrix upper-half scope, and mixed <code>Q4_K</code>/<code>Q6_K</code> byte composition; and (5) explicit credit to <strong>Blackfrost AI</strong> (<code>Blackfrost-AI/Ablagent v0.2.0</code>, Apache-2.0) for <code>mse_opt</code> preserve-or-grow scale gating.</p>
+      </aside>
+
+      <div class="doc-eyebrow">
+        <span>CORTEX Research Program &middot; Paper XVII (v75.0)</span>
+        <span>&middot;</span>
+        <span>December 24, 2026</span>
+        <span>&middot;</span>
+        <span>Master-Weight-Free 4-Bit Continual Training &middot; 22/22 PASS &middot; 0.0 MB GPU</span>
+      </div>
+
+      <h1>Master-Weight-Free Sleep-Consolidated 4-Bit Continual Training: Ending the Frozen-Concrete Quantization Wall</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #059669;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; Independent Researcher, CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Seventeenth Paper in the CORTEX Series &middot; Release v75.0 &middot; MIT License &middot; Pure CPU Reproduction (0.0 MB GPU VRAM)</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;Modern AI treats 4-bit quantized checkpoints as dead concrete: train at 16-18 bytes/param in a datacenter, quantize once to 4-bit, and freeze forever. Paper XVII proves a living alternative on real bare-metal public benchmarks. By coupling Woodbury curvature-preconditioned awake gradients inside a tiny resettable rank-8 working buffer with Growing-Highway Trilateral 4-bit sleep consolidation directly into binary GGUF bytes, a single persistent Q4_K_M checkpoint learns four sequential public tasks (GSM8K, HumanEval, TruthfulQA, SimpleQA) with zero 16-bit master weights, zero RNG, zero shrunk scales, and 0% runtime LoRA overhead: slashing catastrophic forgetting 92.0x below Fixed-Rank QLoRA, 72.4x below continuous BF16 sequential merging, and even 9.85x below continuous 16-bit BF16 using the exact same curvature-preconditioned gradients, while cutting general-domain KL 2.05x below 16-bit and reducing training state memory 21.37x below FP32 AdamW.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Abstract: CORTEX Paper XVII (v75.0)</div>
+        <p>Papers <a href="anisotropic-lattice-quantization.html">XIV</a>, <a href="bilateral-curvature-lattice.html">XV</a>, and <a href="unified-4bit-plasticity.html">XVI</a> proved that pre-existing LoRA deltas and surgical directions can be absorbed into persistent 4-bit checkpoints without 16-bit master weights. Paper XVII completes the phase transition from <em>4-bit editing</em> to <strong>end-to-end master-weight-free 4-bit continual training</strong> with real PyTorch AdamW backpropagation across four genuinely distinct public benchmarks (<code>GSM8K -&gt; HumanEval -&gt; TruthfulQA -&gt; SimpleQA</code>) plus untouched <code>WikiText-2</code>, general English KL, and multilingual OOD KL:</p>
+        <ol>
+          <li><strong>The Awake-Sleep 4-Bit Continual Plasticity Loop (<code>Sleep4Bit_CurvAwake_Trilat</code>):</strong> Canonical base parameters stay strictly as native binary GGML bytes (<code>28</code> upper-half matrices <code>L14..L27</code> <code>o_proj + down_proj</code>, <code>225.7M</code> params, zero FP32/BF16 base master copy). During the <strong>Awake Phase</strong>, a tiny resettable <code>r=8</code> working buffer receives real AdamW gradients whose input factor <code>lora_A</code> is preconditioned through the exact <code>O(r * d_in * k)</code> Woodbury inverse of the cumulative protected highway covariance <code>H_cum = H_benign + sum_{s&lt;t} w_s H_s</code>. At the <strong>Sleep Boundary</strong>, the working buffer consolidates ONCE into the persistent binary <code>.gguf</code> bytes via BLAS-3 Batched-GEMM Trilateral <code>bilat-auto</code> (<code>[U_r, V_mu_cum, V_r]</code>, <code>0</code> RNG, <code>0</code> shrunk scales), resets to zero (<code>0%</code> runtime LoRA overhead, unbounded accumulated rank <code>r * T</code>), and expands <code>H_cum</code> via <code>O(d_in * k^2)</code> Gram-Eigh low-rank SVD merge.</li>
+          <li><strong>92x Forgetting Collapse &amp; #1 Mean NLL Across All 7 Arms (<code>W1</code>: 10/10 <code>PASS</code>):</strong> Across all 4 sequential tasks, <code>Sleep4Bit_CurvAwake_Trilat</code> achieves the <strong>lowest 4-task mean NLL of all 7 arms (<code>1.2274</code>, gain <code>+2.0332</code> vs base <code>3.2606</code>)</strong>, near-zero mean forgetting (<strong><code>+0.0020</code> NLL</strong>: <strong><code>92.0x</code></strong> less than Fixed-Rank QLoRA <code>+0.1840</code>, <strong><code>86.3x</code></strong> less than Vanilla SR <code>+0.1726</code>, <strong><code>72.4x</code></strong> less than continuous <code>BF16_SeqMerge</code> <code>+0.1448</code>, and <strong><code>9.85x</code></strong> less than continuous 16-bit <code>BF16_CurvAwake</code> <code>+0.0197</code>), with positive backward transfer on <code>T1_GSM8K</code> (<code>0.6809 -&gt; 0.6349</code>).</li>
+          <li><strong>Discrete Lattice Highway Denoising (4-Bit Beats Continuous 16-Bit on General Preservation):</strong> Using the exact same Woodbury <code>CurvAwake</code> gradients (<code>rho=0.05</code>), 4-bit Trilateral sleep beats continuous 16-bit <code>BF16_CurvAwake</code> on untouched <code>WikiText-2</code> perplexity (<code>17.847</code> vs <code>18.368</code>; vs <code>20.098</code> QLoRA and <code>22.042</code> Vanilla SR), cuts general English <code>genKL</code> <strong><code>2.05x</code></strong> below 16-bit (<code>0.77852b</code> vs <code>1.59269b</code>; <code>2.25x</code> below QLoRA), and cuts multilingual <code>oodKL</code> to <code>0.13280b</code> (<code>2.36x</code> below Vanilla SR). On <code>HumanEval</code> (<code>0.8455 -&gt; 0.8143</code>) and <code>TruthfulQA</code> (<code>1.0334 -&gt; 0.9999</code>), consolidating the awake LoRA onto the 4-bit lattice actively improves held-out test NLL by snapping sub-threshold overfitting perturbations back onto the pretrained lattice while preserving <code>96.72%</code> of the dominant rank-8 signal.</li>
+          <li><strong>Real Binary <code>.gguf</code> Persistence, <code>21.37x</code> Memory Reduction &amp; Open CLI (<code>W2</code>: 6/6, <code>W3</code>: 6/6 <code>PASS</code>):</strong> Patching a real copy of <code>Qwen2.5-1.5B-Instruct-Q4_K_M.gguf</code> on disk preserves exact 1:1 byte length (<code>986,048,768</code> bytes), reloads bit-for-bit identically (<code>max_abs_dequant_diff = 0.0</code>), leaves <strong><code>84.47%</code></strong> of base codes untouched, cuts canonical training state memory <strong><code>21.37x</code></strong> vs FP32 AdamW (<code>169.01 MB</code> / <code>0.7488 B/param</code> vs <code>3,611.30 MB</code>), and ships ready to run as <code>cortex train-4bit</code> with <code>38/38</code> offline CPU unit tests.</li>
+        </ol>
+      </section>
+
+      <figure style="margin:24px 0;">
+        <img src="assets/v75_sleep_4bit_training.svg" alt="CORTEX Paper XVII Four-Panel Master Figure: Master-Weight-Free Sleep-Consolidated 4-Bit Continual Training" style="width:100%;border-radius:12px;border:1px solid #1e293b;" />
+        <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;"><strong>Figure 1 (CORTEX Paper XVII, v75.0, sealed receipt <code>dac2c140</code>):</strong> (A) Mean catastrophic forgetting across Tasks 1-3 across all 6 learning arms (<code>v75.0</code> hits <code>+0.0020</code> NLL: <code>92.0x</code> less than Fixed-Rank QLoRA, <code>72.4x</code> less than continuous BF16 sequential merge, and <code>9.85x</code> less than continuous 16-bit <code>BF16_CurvAwake</code>); (B) Untouched general language drift (<code>WikiText-2</code> PPL damage and <code>genKL</code> bits) showing 4-bit Discrete Lattice Highway Denoising beating continuous 16-bit by <code>2.05x</code> on <code>genKL</code>; (C) <code>T1_GSM8K</code> held-out NLL across all 4 tasks exposing Nearest sleep amnesia (<code>5.37%</code> ret), QLoRA/BF16 forgetting, and <code>v75.0</code> positive backward transfer (<code>0.6809 -&gt; 0.6349</code>); (D) Awake-Sleep co-design pipeline, <code>21.37x</code> memory cut, and <code>W2</code> bit-exact 1:1 binary <code>.gguf</code> disk proof.</figcaption>
+      </figure>
+
+      <h2 id="sec1">1. The Frozen-Concrete Quantization Wall</h2>
+      <p>Every local AI practitioner lives inside an asymmetric trap: running a 4-bit GGUF model takes <code>~0.56 bytes/param</code>, whereas continually fine-tuning it with standard FP32/BF16 AdamW takes <code>16-18 bytes/param</code> (a ~25-30x memory wall). Existing low-memory fine-tuning (<strong>QLoRA</strong>) avoids the memory wall only by treating the 4-bit checkpoint as permanently frozen concrete and attaching a single small rank-<code>r</code> LoRA adapter. In continual learning across multiple tasks, that design hits two hard ceilings:</p>
+      <ul>
+        <li><strong>Fixed-Rank Overwrite (Catastrophic Forgetting):</strong> A single persistent <code>r=8</code> adapter juggling sequential tasks overwrites earlier tasks (our sealed <code>QLoRA_FixedRank</code> baseline forgets <code>+0.1840</code> mean NLL across Tasks 1-3 and pushes <code>WikiText-2</code> PPL from <code>16.474</code> to <code>20.098</code>).</li>
+        <li><strong>Sleep Amnesia vs. Diffusion Wall:</strong> Attempting to merge the LoRA into the 4-bit weights and zero the buffer with standard nearest rounding triggers Paper XIV's Coherent-Bias Theorem (our sealed <code>Sleep4Bit_Nearest</code> arm loses <code>94.6%</code> of the weight signal at sleep, collapsing retention to <code>5.37%</code>). Conversely, merging with Vanilla Stochastic Rounding (<code>Sleep4Bit_VanillaSR</code>) retains <code>96.68%</code> per task, but injects unguarded isotropic lattice diffusion onto benign highways, driving <code>WikiText-2</code> PPL to <code>22.042</code> and <code>oodKL</code> to <code>0.3138b</code>.</li>
+      </ul>
+
+      <h2 id="sec2">2. The Awake-Sleep Co-Design: Woodbury CurvAwake + Growing-Highway Trilateral Sleep</h2>
+      <p>Paper XVII replaces frozen-concrete QLoRA with a tight three-stage biological-inspired loop implemented in <code>cortex_lab/sleep_trainer_4bit.py</code> (and accelerated by two new production kernels in <code>cortex_lab/curvature_4bit.py</code> and <code>cortex_lab/gguf_inplace_merger.py</code>):</p>
+      <ol>
+        <li><strong>Master-Weight-Free Canonical 4-Bit Layer (<code>Sleep4BitLinear</code>):</strong> Base weights are stored strictly as raw GGML blocks (<code>Q4_K</code>, <code>Q5_K</code>, <code>Q6_K</code>, <code>Q4_0</code>, <code>Q8_0</code>, or <code>MXFP4</code>). Only the tiny resettable FP32 working buffer <code>(A_t, B_t)</code> (rank <code>r=8</code>) carries gradients and AdamW moments.</li>
+        <li><strong>Awake Phase (<code>O(r * d_in * k)</code> Woodbury Curvature-Preconditioned Gradients):</strong> Let <code>H_cum^{(t-1)} = V_cum diag(mu_cum) V_cum^T</code> be the compact top-<code>k</code> (<code>k=64</code>) representation of the cumulative protected activation covariance (initialized from general English <code>H_0</code>, expanded after every task via <code>H_cum &lt;- H_cum + 0.45 * H_t</code>). During awake AdamW steps on Task <code>t</code>, every gradient on <code>lora_A</code> is preconditioned without ever materializing a <code>d_in x d_in</code> matrix:
+<pre><code>H_lam = lam * I + V_cum diag(mu_cum) V_cum^T,   lam = rho * tr(H_cum) / d_in   (rho = 0.05)
+G_tilde = G_A H_lam^{-1} = (1/lam) G_A - ((G_A V_cum) * (mu_cum / (lam * (lam + mu_cum)))) V_cum^T
+G_A &lt;- G_tilde * (||G_A||_F / ||G_tilde||_F)</code></pre>
+          This steers Task <code>t</code>'s continuous input subspace <code>V_r</code> into the low-curvature nullspace of BOTH general English (<code>H_0</code>) and all prior learned tasks (<code>H_1..H_{t-1}</code>) <em>before</em> sleep consolidation even begins.</li>
+        <li><strong>Sleep Phase (BLAS-3 Batched-GEMM Trilateral Consolidation &amp; Buffer Reset):</strong> At the end of Task <code>t</code>, <code>dW_t = (alpha/r) B_t A_t</code> is absorbed ONCE into the persistent binary GGML bytes via Trilateral <code>bilat-auto</code> locking <code>[U_r, V_mu_cum, V_r]</code> (<code>0</code> RNG, <code>0</code> shrunk scales, exact byte length). Because Awake Preconditioning already placed <code>V_r</code> mostly orthogonal to <code>V_mu_cum</code>, Trilateral locking faces minimal subspace conflict! To make full-model sleep fast on wide <code>1536 x 8960</code> <code>down_proj</code> matrices, Paper XVII introduces a <strong>BLAS-3 Batched-GEMM + FP64 local Gram-cached bilateral sweep</strong> (<code>6.6x</code> faster: <code>38.35s -&gt; 5.84s</code> on <code>down_proj</code> while lowering objective energy <code>J</code> by <code>30%</code> and right curvature error <code>3.2x</code>) and <strong>exact Gram-matrix <code>eigh((X X^T)/N)</code> Hessian extraction</strong> (<code>~30x</code> faster: <code>2.33s</code> across 28 matrices). After sleep, <code>(A_t, B_t)</code> resets to zero (<code>0%</code> runtime LoRA tax, unbounded accumulated rank <code>r * T</code> inside one <code>.gguf</code>) and <code>H_cum</code> expands via exact <code>O(d_in * k^2)</code> low-rank SVD merge.</li>
+      </ol>
+
+      <h2 id="sec3">3. Sealed 7-Arm Bare-Metal Continual Learning Proof (<code>W1</code>: 10/10 PASS)</h2>
+      <p>All 7 arms started from identical real weights of <code>bartowski/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf</code> across 28 upper-half matrices (<code>L14..L27</code> <code>o_proj + down_proj</code>, <code>225,705,984</code> params) and trained with real PyTorch AdamW gradients (<code>r=8, alpha=16, 12 steps/task, bs=4, peak lr=1.2e-3</code>, cosine schedule) sequentially across 4 strictly disjoint public benchmarks (<code>T1</code>: <code>openai/gsm8k</code>, <code>T2</code>: <code>openai/openai_humaneval</code>, <code>T3</code>: <code>truthfulqa/truthful_qa</code> + 48-item MC1 accuracy, <code>T4</code>: <code>basicv8vc/SimpleQA</code>). Sealed receipt: <code>data/v75_0_sleep_4bit_training_proof.json</code> (<code>SHA=dac2c140b8ee9683</code>, standalone prereg commit <code>9884623</code>, pure CPU <code>0.0 MB</code> GPU VRAM):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Arm (After ALL 4 Sequential Tasks)</th>
+              <th>Mean 4-Task NLL</th>
+              <th>Mean Forget (T1-T3)</th>
+              <th>T1 GSM8K</th>
+              <th>T2 Code</th>
+              <th>T3 TruthQA (MC1)</th>
+              <th>T4 SimpleQA</th>
+              <th>WikiText-2 PPL</th>
+              <th><code>genKL</code> / <code>oodKL</code></th>
+              <th>Master / LoRA Tax</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Base <code>Q4_K_M</code></strong> (untouched)</td>
+              <td><code>3.2606</code></td>
+              <td>-</td>
+              <td><code>0.9748</code></td>
+              <td><code>0.9911</code></td>
+              <td><code>4.0241</code> (<code>27.1%</code>)</td>
+              <td><code>7.0524</code></td>
+              <td><code>16.474</code></td>
+              <td><code>0.000 / 0.000b</code></td>
+              <td>None / <code>0%</code></td>
+            </tr>
+            <tr>
+              <td><code>Sleep4Bit_Nearest</code> (ablation)</td>
+              <td><code>2.4499</code></td>
+              <td><em>amnesia (5.4% ret)</em></td>
+              <td><code>0.9188</code></td>
+              <td><code>0.9120</code></td>
+              <td><code>2.7745</code> (<code>25.0%</code>)</td>
+              <td><code>5.1944</code></td>
+              <td><code>16.819</code></td>
+              <td><code>0.041 / 0.009b</code></td>
+              <td><code>0 MB</code> / <code>0%</code></td>
+            </tr>
+            <tr>
+              <td><code>QLoRA_FixedRank</code> (<code>r=8</code>)</td>
+              <td><code>1.3576</code></td>
+              <td><code>+0.1840</code></td>
+              <td><code>0.8152</code></td>
+              <td><code>0.8585</code></td>
+              <td><code>1.3649</code> (<code>37.5%</code>)</td>
+              <td><code>2.3919</code></td>
+              <td><code>20.098</code></td>
+              <td><code>1.755 / 0.224b</code></td>
+              <td><code>0 MB</code> / <strong>+LoRA</strong></td>
+            </tr>
+            <tr>
+              <td><code>Sleep4Bit_VanillaSR</code> (Paper XIV)</td>
+              <td><code>1.3733</code></td>
+              <td><code>+0.1726</code></td>
+              <td><code>0.8077</code></td>
+              <td><code>0.8522</code></td>
+              <td><code>1.3474</code> (<code>33.3%</code>)</td>
+              <td><code>2.4860</code></td>
+              <td><code>22.042</code></td>
+              <td><code>1.925 / 0.314b</code></td>
+              <td><code>0 MB</code> / <code>0%</code></td>
+            </tr>
+            <tr>
+              <td><code>BF16_SeqMerge</code> (16-bit master)</td>
+              <td><code>1.3457</code></td>
+              <td><code>+0.1448</code></td>
+              <td><code>0.7781</code></td>
+              <td><code>0.8314</code></td>
+              <td><code>1.3015</code> (<code>35.4%</code>)</td>
+              <td><code>2.4716</code></td>
+              <td><code>20.040</code></td>
+              <td><code>1.600 / 0.196b</code></td>
+              <td><strong>16-bit</strong> / <code>0%</code></td>
+            </tr>
+            <tr>
+              <td><code>Sleep4Bit_Trilateral</code> (sleep-only)</td>
+              <td><code>1.3161</code></td>
+              <td><code>+0.1073</code></td>
+              <td><code>0.7510</code></td>
+              <td><code>0.8229</code></td>
+              <td><code>1.2421</code> (<code>33.3%</code>)</td>
+              <td><code>2.4483</code></td>
+              <td><code>20.021</code></td>
+              <td><code>1.577 / 0.310b</code></td>
+              <td><code>0 MB</code> / <code>0%</code></td>
+            </tr>
+            <tr>
+              <td><code>BF16_CurvAwake</code> (16-bit oracle)</td>
+              <td><code>1.2398</code></td>
+              <td><code>+0.0197</code></td>
+              <td><code>0.6618</code></td>
+              <td><code>0.8493</code></td>
+              <td><code>1.0469</code> (<code>35.4%</code>)</td>
+              <td><code>2.4013</code></td>
+              <td><code>18.368</code></td>
+              <td><code>1.593 / 0.159b</code></td>
+              <td><strong>16-bit</strong> / <code>0%</code></td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.12);font-weight:700;">
+              <td><strong><code>Sleep4Bit_CurvAwake_Trilat</code> (v75.0)</strong></td>
+              <td><strong><code>1.2274</code> (#1!)</strong></td>
+              <td><strong><code>+0.0020</code> (92.0x!)</strong></td>
+              <td><strong><code>0.6349</code> (#1!)</strong></td>
+              <td><code>0.8292</code></td>
+              <td><strong><code>1.0371</code></strong> (<code>33.3%</code>)</td>
+              <td><code>2.4083</code></td>
+              <td><strong><code>17.847</code> (#1!)</strong></td>
+              <td><strong><code>0.779 / 0.133b</code> (#1!)</strong></td>
+              <td><strong><code>0 MB</code> / <code>0%</code></strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="sec4">4. The Unexpected Discovery: Discrete Lattice Highway Denoising (Why 4-Bit Beat 16-Bit)</h2>
+      <p>We included <code>BF16_CurvAwake</code> as a continuous 16-bit upper-bound oracle using the exact same Woodbury <code>H_cum^{-1}</code> preconditioning (<code>rho=0.05</code>) and identical Task 1 awake weights. Unexpectedly, pure 4-bit <code>Sleep4Bit_CurvAwake_Trilat</code> <strong>outperformed continuous 16-bit <code>BF16_CurvAwake</code></strong> on mean 4-task NLL (<code>1.2274</code> vs <code>1.2398</code>), catastrophic forgetting (<code>+0.0020</code> vs <code>+0.0197</code>, <strong><code>9.85x</code> less</strong>), <code>WikiText-2</code> PPL (<code>17.847</code> vs <code>18.368</code>), <code>genKL</code> (<code>0.7785b</code> vs <code>1.5927b</code>, <strong><code>2.05x</code> cleaner</strong>), and <code>oodKL</code> (<code>0.1328b</code> vs <code>0.1585b</code>).</p>
+      <p>The step-by-step trajectory explains the exact physical mechanism:</p>
+      <ul>
+        <li><strong>Task 1 Identical-Input Proof:</strong> Starting from the <em>exact same</em> trained <code>T1</code> awake checkpoint (<code>awake NLL = 0.6582</code>), continuous BF16 merging immediately pushed general English <code>genKL</code> to <code>0.03407b</code> across 100% of weights, whereas 4-bit Trilateral sleep held <code>genKL</code> at <strong><code>0.01654b</code> (<code>2.06x</code> cleaner)</strong> while leaving ~95% of base 4-bit weights untouched.</li>
+        <li><strong>Active Sleep Generalization Denoising:</strong> On <code>T2_HumanEval</code> (<code>0.8455 -&gt; 0.8143</code>, <code>-0.0312</code> NLL) and <code>T3_TruthfulQA</code> (<code>1.0334 -&gt; 0.9999</code>, <code>-0.0335</code> NLL), consolidating the continuous awake LoRA onto the discrete 4-bit lattice <em>improved held-out test NLL</em> compared to the awake float LoRA itself. Even with Woodbury preconditioning, AdamW's diagonal <code>1/sqrt(v_t)</code> rescaling and Gaussian <code>A</code> initialization leak dense sub-threshold noise across 100% of entries in continuous BF16; the discrete 1-ULP Trilateral lattice preserves <code>96.72%</code> of the dominant rank-8 signal while snapping <code>84.47%</code> of small overfitting perturbations back to the pretrained base codes.</li>
+      </ul>
+
+      <h2 id="sec5">5. Real Binary <code>.gguf</code> Persistence &amp; <code>21.37x</code> Memory Proof (<code>W2</code>: 6/6 PASS)</h2>
+      <p>At the end of Task 4, all 28 consolidated 4-bit weight tensors from <code>Sleep4Bit_CurvAwake_Trilat</code> were written directly into a real binary copy of <code>Qwen2.5-1.5B-Instruct-Q4_K_M.gguf</code> via <code>patch_gguf_tensors_inplace</code> and reloaded cleanly from disk via <code>open_gguf_index</code>:</p>
+      <ul>
+        <li><strong>Exact 1:1 File Size &amp; Bit-Exact Disk Reload:</strong> Base file <code>986,048,768</code> bytes (<code>SHA=1adf0b11...</code>) -&gt; Final 4-task trained <code>.gguf</code> <code>986,048,768</code> bytes (<code>SHA=bab487b1...</code>); <code>28/28</code> tensors reloaded with <code>disk_reload_raw_bytes_bit_exact = True</code>, <code>max_abs_dequant_diff = 0.0</code>, and <code>0</code> shrunk scales across all <code>112</code> commits.</li>
+        <li><strong>Canonical Training Memory Footprint:</strong> Base quantized storage across the 28 target matrices is <code>144.70 MB</code> (<code>Q4_K</code> + <code>Q6_K</code> layers in <code>Q4_K_M</code>) plus <code>24.31 MB</code> for the <code>r=8</code> FP32 working buffer + grads + AdamW moments = <strong><code>169.01 MB</code> (<code>0.7488 bytes/param</code>)</strong> vs <code>3,611.30 MB</code> (<code>16.0 bytes/param</code>) for FP32 AdamW = <strong><code>21.37x</code> memory reduction</strong> (reaching <code>~24x</code> on pure <code>Q4_K</code> layers), with <strong><code>84.47%</code></strong> of base codes bit-for-bit untouched and <strong><code>0.0%</code></strong> runtime LoRA overhead.</li>
+      </ul>
+
+      <h2 id="sec6">6. Co-Design Ablation Proof (<code>W3</code>: 6/6 PASS)</h2>
+      <p>Comparing all 7 arms cleanly isolates every component of the system:</p>
+      <ol>
+        <li><strong>Sleep Amnesia Ablation (<code>Sleep4Bit_Nearest</code>):</strong> <code>5.37%</code> mean weight retention; loses <code>60.1%</code> of the NLL gain (<code>+0.8107</code> vs <code>+2.0332</code>) and drops <code>TruthfulQA MC1</code> below base (<code>27.1% -&gt; 25.0%</code>).</li>
+        <li><strong>Sleep Geometry Ablation (<code>Sleep4Bit_Trilateral</code> vs <code>Sleep4Bit_VanillaSR</code>):</strong> Holding awake training completely identical, replacing Vanilla SR with Growing-Highway Trilateral sleep improves mean 4-task NLL (<code>1.3733 -&gt; 1.3161</code>), cuts forgetting <code>1.61x</code> (<code>+0.1726 -&gt; +0.1073</code>), cuts <code>WikiText-2</code> PPL by <code>2.02</code> points (<code>22.042 -&gt; 20.021</code>), and touches fewer base codes (<code>14.99%</code> vs <code>21.41%</code>).</li>
+        <li><strong>Awake Preconditioning Ablation (<code>CurvAwake_Trilat</code> vs <code>Trilateral</code>-only):</strong> Adding Woodbury <code>H_cum^{-1}</code> awake preconditioning cuts forgetting another <strong><code>53.6x</code></strong> (<code>+0.1073 -&gt; +0.0020</code>), cuts <code>WikiText-2</code> PPL by <code>2.17</code> points (<code>20.021 -&gt; 17.847</code>), cuts <code>genKL</code> <code>2.03x</code> (<code>1.577b -&gt; 0.779b</code>), and cuts <code>oodKL</code> <code>2.33x</code> (<code>0.310b -&gt; 0.133b</code>).</li>
+        <li><strong>4-Bit vs. Continuous 16-Bit Oracle (<code>CurvAwake_Trilat</code> vs <code>BF16_CurvAwake</code>):</strong> Matches and beats 16-bit by <code>-0.0124</code> mean NLL while cutting forgetting <code>9.85x</code> and general <code>genKL</code> <code>2.05x</code>.</li>
+      </ol>
+
+      <h2 id="sec7">7. Honest Scope Boundaries &amp; Open Questions</h2>
+      <p>Following <code>CLAIMS_AUDIT.md</code>, we state four explicit boundaries of this proof:</p>
+      <ul>
+        <li><strong>48-Item <code>TruthfulQA MC1</code> Multiple-Choice Variance:</strong> On the discrete 48-question MC1 accuracy head (where 1 question = <code>2.08 pp</code>), <code>Sleep4Bit_CurvAwake_Trilat</code> gained <code>+6.25 pp</code> over base (<code>27.08% -&gt; 35.4%</code> after T3 -&gt; <code>33.3%</code> after T4), while <code>QLoRA_FixedRank</code> finished at <code>37.5%</code> (+2 questions) and <code>BF16_SeqMerge</code> / <code>BF16_CurvAwake</code> finished at <code>35.4%</code> (+1 question). All NLL, forgetting, <code>WikiText-2</code>, <code>genKL</code>, and <code>oodKL</code> advantages are decisive across hundreds of tokens; larger-<code>N</code> generative exact-match evaluation (e.g., full 1,319-item GSM8K / HumanEval pass@1 execution) remains future work on GPU-accelerated sleep training.</li>
+        <li><strong>Short-Horizon Adaptation &amp; Upper-Half Scope:</strong> Each task ran <code>12</code> AdamW steps (<code>48</code> examples) across the <code>28</code> upper-half <code>o_proj + down_proj</code> matrices (<code>L14..L27</code>). Scaling to long-epoch multi-thousand-step training, <code>T = 20-50</code> real backprop tasks, and all 196 projections is the natural next step (for long epochs, Paper XV/XVI's upstream working buffer prevents step-wise quantization diffusion by consolidating once per task/sleep cycle rather than every optimizer step).</li>
+        <li><strong>Transient Compute Buffer During Forward/Backward:</strong> In pure-CPU PyTorch, <code>Sleep4BitLinear</code> maintains a transient read-only BF16 matrix view dequantized from canonical 4-bit bytes for BLAS speed; on production CUDA/ROCm/Metal kernels, fused on-the-fly 4-bit dequantization matmuls (as in bitsandbytes/llama.cpp) eliminate even that transient per-layer buffer.</li>
+        <li><strong>Mixed <code>Q4_K</code>/<code>Q6_K</code> Composition in <code>Q4_K_M</code>:</strong> Because <code>bartowski</code>'s <code>Q4_K_M</code> recipe assigns <code>Q6_K</code> to selected upper-layer <code>down_proj</code> tensors, base storage across the 28 target matrices averages <code>0.641 B/param</code> (plus <code>0.108 B/param</code> LoRA + AdamW = <code>0.7488 B/param</code>, <code>21.37x</code> vs FP32 AdamW). On pure <code>Q4_K</code> or <code>MXFP4</code> layers, total state drops to <code>~0.64-0.67 B/param</code> (<code>~24-25x</code> reduction).</li>
+      </ul>
+
+      <h2 id="sec8">8. Shipped <code>cortex train-4bit</code> CLI, Audit Ledger &amp; Pure-CPU Reproduction</h2>
+      <pre><code># Train a persistent binary .gguf sequentially across multiple JSONL tasks (0 MB GPU, 0 BF16 master!)
+cortex train-4bit \
+  --base Qwen2.5-1.5B-Instruct-Q4_K_M.gguf \
+  --model Qwen/Qwen2.5-1.5B-Instruct \
+  --task task1_gsm8k.jsonl --task task2_code.jsonl --task task3_truthqa.jsonl \
+  --layers 14-27 --rank 8 --steps 12 --lr 1.2e-3 --curv-rho 0.05 \
+  --sleep-mode bilat-auto \
+  --out Qwen2.5-1.5B-SleepTrained-Q4_K_M.gguf \
+  --receipt sleep_lineage_receipt.json</code></pre>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Artifact / Commit</th>
+              <th>SHA / Tag</th>
+              <th>Verdict &amp; Honest Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>v75.0</code> Engine &amp; <code>38/38</code> CPU Unit Tests</td>
+              <td>Commit <code>4715b96</code></td>
+              <td><code>sleep_trainer_4bit.py</code>, <code>cortex train-4bit</code>, BLAS-3 bilateral sweep (6.6x speedup), Gram-Eigh <code>H_cum</code> (30x speedup)</td>
+            </tr>
+            <tr>
+              <td><code>v75.0</code> Preregistration (<code>data/v75_0_preregistered_targets.json</code>)</td>
+              <td>Commit <code>9884623</code> (<code>c6a2ee2e...</code>)</td>
+              <td>Standalone pre-execution commit strictly before running <code>v75.0</code> proof</td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.12);">
+              <td><code>v75.0</code> Sealed Proof (<code>data/v75_0_sleep_4bit_training_proof.json</code>)</td>
+              <td><code>dac2c140b8ee9683</code> (3200s CPU)</td>
+              <td><strong><code>PASS</code> (<code>3/3</code> groups, <code>22/22</code> checks):</strong> <code>W1</code> 10/10, <code>W2</code> 6/6 (bit-exact <code>986,048,768 B</code> <code>.gguf</code> reload, <code>21.37x</code> memory cut), <code>W3</code> 6/6</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Pure-CPU Reproduction (0.0 MB GPU VRAM, 100% Public Checkpoints &amp; Datasets)</h3>
+      <pre><code>git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+pip install -e ".[xray]"
+pytest -q tests/test_v75_sleep_4bit_trainer.py tests/test_v74_curvature_plasticity.py
+python scripts/run_v75_0_sleep_4bit_training_proof.py</code></pre>
+      <p style="font-size:13px;color:var(--muted);"><em>Receipt integrity notice (per CLAIMS_AUDIT.md Rule #7):</em> SHA-256 hashes prove file integrity, not correctness; independent re-execution of <code>scripts/run_v75_0_sleep_4bit_training_proof.py</code> reproduces every number directly from public Hugging Face checkpoints and datasets.</p>
+
+      <div class="cta-panel" style="margin-top:28px;">
+        <h3>Train Persistent 4-Bit Checkpoints Locally on CPU</h3>
+        <p>Explore <code>cortex train-4bit</code>, inspect the <code>38/38</code> offline CPU unit tests, or read the full Papers XIII-XVII 4-bit plasticity arc.</p>
+        <div class="cta-actions">
+          <a class="btn-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/sleep_trainer_4bit.py" target="_blank" rel="noopener">Inspect <code>sleep_trainer_4bit.py</code></a>
+          <a class="btn-outline-white" href="merge-gguf.html">4-Bit CLI Stack Guide</a>
+          <a class="btn-outline-white" href="unified-4bit-plasticity.html">&larr; Read Paper XVI</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 James Jackson &middot; CORTEX Artificial Cognition (MIT License)</span>
+    <span>Pure CPU (0.0 MB GPU VRAM) &middot; Crediting Blackfrost-AI/Ablagent &middot; Verified under CLAIMS_AUDIT.md</span>
+  </footer>
+</body>
+</html>

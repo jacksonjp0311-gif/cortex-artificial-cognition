@@ -2626,13 +2626,14 @@ def main() -> int:
         f"v69.0 Paper XII SymbioteAI v3.0 3/3 SHA-256 verified (Organ18_AUROC={p9a.get('auroc',0):.4f}/Abstain=100%, ShadowGen1_Bare: 1.5B:+{s15.get('gen1_bare_merged',{}).get('gain_bare_1shot_pp',0):.0f}pp/7B:+{s7.get('gen1_bare_merged',{}).get('gain_bare_k8_pp',0):.0f}pp [PPL 0.996x, BitExactRollback=True], Genesis=100%/100% KL=0.0b, Depth15_DAG=100% vs 55B 1%, OBP_Byzantine=10/10 Blocked)",
     )
 
-    # 103b. Post-charter Papers XIV-XVI (v71.3 - v74.1) 4-bit plasticity receipts & production modules
+    # 103b. Post-charter Papers XIV-XVII (v71.3 - v75.0) 4-bit plasticity & sleep-training receipts & production modules
     v713_r = _load_json("v71_3_stochastic_and_polish_proof.json")
     v720_r = _load_json("v72_0_gguf_inplace_merger_proof.json")
     v730_r = _load_json("v73_0_bilateral_curvature_lattice_proof.json")
     v731_r = _load_json("v73_1_hb_overflow_cure_proof.json")
     v740_r = _load_json("v74_0_unified_4bit_plasticity_proof.json")
     v741_r = _load_json("v74_1_trilateral_subspace_cure_proof.json")
+    v750_r = _load_json("v75_0_sleep_4bit_training_proof.json")
 
     def _check_canonical_sha(doc: dict, key: str) -> bool:
         sha = doc.get(key, "")
@@ -2648,15 +2649,21 @@ def main() -> int:
         and _check_canonical_sha(v731_r, "receipt_sha256")
         and _check_canonical_sha(v740_r, "receipt_sha256")
         and _check_canonical_sha(v741_r, "receipt_sha256")
+        and _check_canonical_sha(v750_r, "sha256")
         and v731_r.get("summary", {}).get("all_pass") is True
         and v741_r.get("checks", {}).get("V1_trilateral_vjoint_cures_98_matrix_fin_kl_while_beating_sr_everywhere", {}).get("pass") is True
+        and v750_r.get("verification", {}).get("verdict") == "PASS"
+        and v750_r.get("verification", {}).get("subchecks_passed") == 22
+        and v750_r.get("gguf_roundtrip_verification", {}).get("disk_reload_raw_bytes_bit_exact") is True
         and (REPO_ROOT / "cortex_lab/curvature_4bit.py").exists()
         and (REPO_ROOT / "cortex_lab/gguf_inplace_merger.py").exists()
         and (REPO_ROOT / "cortex_lab/gguf_surgery.py").exists()
         and (REPO_ROOT / "cortex_lab/working_buffer.py").exists()
+        and (REPO_ROOT / "cortex_lab/sleep_trainer_4bit.py").exists()
         and (REPO_ROOT / "docs/bilateral-curvature-lattice.html").exists()
-        and (REPO_ROOT / "docs/unified-4bit-plasticity.html").exists(),
-        f"v71.3-v74.1 Papers XIV-XVI 4-bit lattice receipts & CLI modules SHA-256 verified (v73.0={v730_r.get('receipt_sha256','')[:8]}, v73.1={v731_r.get('receipt_sha256','')[:8]} 2/2 PASS, v74.0={v740_r.get('receipt_sha256','')[:8]}, v74.1={v741_r.get('receipt_sha256','')[:8]} V1 8/8 PASS)",
+        and (REPO_ROOT / "docs/unified-4bit-plasticity.html").exists()
+        and (REPO_ROOT / "docs/sleep-consolidated-4bit-training.html").exists(),
+        f"v71.3-v75.0 Papers XIV-XVII 4-bit lattice & sleep-training receipts & CLI SHA-256 verified (v73.1={v731_r.get('receipt_sha256','')[:8]} 2/2 PASS, v74.1={v741_r.get('receipt_sha256','')[:8]} V1 8/8 PASS, v75.0={v750_r.get('sha256','')[:8]} 22/22 PASS)",
     )
 
     # 104. Disclosure audit: every known methodological caveat that is visible in the committed
