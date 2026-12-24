@@ -514,8 +514,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp_mg.add_argument(
         "--mode",
         default="sr-stay",
-        choices=["sr-stay", "sr", "sr-frob", "det-1ulp", "nearest"],
-        help="Absorption mode (default: sr-stay; sr is fastest 70B streaming; sr-frob minimizes general KL)",
+        choices=["sr-stay", "sr", "sr-hb", "sr-frob", "bilateral", "det-1ulp", "nearest"],
+        help="Absorption mode (default: sr-stay; sr fastest; sr-hb outlier-shielded; bilateral for DWM)",
     )
     sp_mg.add_argument("--seed", type=int, default=42, help="RNG seed for stochastic rounding modes (default 42)")
     sp_mg.add_argument("--scale", type=float, default=None, help="Optional override for LoRA alpha/r scale factor")

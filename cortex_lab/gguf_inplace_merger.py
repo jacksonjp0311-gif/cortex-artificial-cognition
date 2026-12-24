@@ -13,11 +13,18 @@ Supported GGML tensor types (byte-exact roundtrip, 0 shrunk scales):
   - Float    : F32 (type 0), F16 (type 1), BF16 (type 30)
 
 Supported merge modes (`--mode`):
-  - `sr-stay`  (default): Frozen-Scale Stochastic Rounding + StayPolish (best task KL & stability)
-  - `sr`                : Pure O(m*n) Frozen-Scale Stochastic Rounding (fastest, 70B-ready)
-  - `sr-frob`           : Frozen-Scale SR + Frobenius-Anchored 1-ULP Polish (lowest general KL)
-  - `det-1ulp`          : Deterministic 1-ULP Subspace Absorber (zero RNG)
-  - `nearest`           : Standard in-place nearest rounding (ablation baseline)
+  - `sr-stay`   (default): Frozen-Scale Stochastic Rounding + StayPolish (best single-seed stability)
+  - `sr`                 : Pure O(m*n) Frozen-Scale Stochastic Rounding (fastest, 70B-ready)
+  - `sr-hb`              : Step-Size-Weighted (h_b, beta=1.0) Redistribution + Frozen-Scale SR (breaks SR Frobenius floor)
+  - `sr-frob`            : Frozen-Scale SR + Frobenius-Anchored 1-ULP Polish (lowest general KL)
+  - `bilateral`          : Deterministic Joint Bilateral 1-ULP Curvature-Lattice Absorption (preserves benign highways)
+  - `det-1ulp`           : Deterministic 1-ULP Subspace Absorber (zero RNG)
+  - `nearest`            : Standard in-place nearest rounding (ablation baseline)
+
+Scale-preservation credits (`v72.1`):
+  - `mse_opt` preserve-or-grow scale gating and signed-zero (`+0.0` vs `-0.0`) tie-break
+    preservation on MXFP4 adapted with explicit credit from Blackfrost AI's `Ablagent v0.2.0`
+    (`src/ablagent/codecs.py`, Apache-2.0).
 
 Pure CPU NumPy + stdlib (0.0 MB GPU VRAM), constant single-tensor streaming RAM,
 0 AI dashes, MIT license.
@@ -99,11 +106,14 @@ def _recompute_k4_overflow_headers(
     target_blocks: np.ndarray,
     orig_hdr: np.ndarray,
     max_q: int,
+    *,
+    mse_opt: bool = True,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, int, int]:
     """
     Preserve `orig_hdr` (`[N, 16]` uint8: d(2) + dmin(2) + scales(12)) bit-for-bit on every
     non-overflowing 256-weight super-block. Recompute ONLY strictly overflowing super-blocks
-    with `d_eff_new >= d_eff_old` (0 shrunk scales!).
+    with `d_eff_new >= d_eff_old` (0 shrunk scales!). Uses `mse_opt` sub-block gating
+    (credited to Blackfrost-AI/Ablagent `codecs.py`) to block spurious +1 scale bumps.
     Returns `(new_hdr [N,16], d_eff [N,8], m_eff [N,8], shrunk, grown)`.
     """
     n_blocks = target_blocks.shape[0]
@@ -157,11 +167,31 @@ def _recompute_k4_overflow_headers(
         mn_u = mn_old[loc_blk].astype(np.uint8).copy()
         sc_cand = np.clip(sc_need[loc_k], 0.0, 63.0).astype(np.uint8)
         mn_cand = np.clip(mn_need[loc_k], 0.0, 63.0).astype(np.uint8)
-        sc_u = np.where(m_loc, np.maximum(sc_u, sc_cand), sc_u)
-        mn_u = np.where(m_loc, np.maximum(mn_u, mn_cand), mn_u)
-        new_hdr[loc_blk, 4:16] = _pack_k4_scales_mins(sc_u, mn_u)
-        d_eff_new[loc_blk] = d_old[loc_blk] * sc_u.astype(np.float32)
-        m_eff_new[loc_blk] = dmin_old[loc_blk] * mn_u.astype(np.float32)
+        sc_prop = np.where(m_loc, np.maximum(sc_u, sc_cand), sc_u)
+        mn_prop = np.where(m_loc, np.maximum(mn_u, mn_cand), mn_u)
+        if mse_opt:
+            # Credit: Blackfrost-AI/Ablagent `mse_opt` gate: skip spurious +1 bumps when clipping has lower MSE.
+            small_bump = m_loc & (
+                (sc_prop.astype(np.int32) - sc_u.astype(np.int32) <= 1)
+                & (mn_prop.astype(np.int32) - mn_u.astype(np.int32) <= 1)
+            )
+            if np.any(small_bump):
+                bi, si = np.nonzero(small_bump)
+                w32 = sub[loc_blk[bi], si].astype(np.float64)
+                d0 = d_old[loc_blk[bi], 0:1].astype(np.float64) * sc_u[bi, si][:, None].astype(np.float64)
+                m0 = dmin_old[loc_blk[bi], 0:1].astype(np.float64) * mn_u[bi, si][:, None].astype(np.float64)
+                d1 = d_old[loc_blk[bi], 0:1].astype(np.float64) * sc_prop[bi, si][:, None].astype(np.float64)
+                m1 = dmin_old[loc_blk[bi], 0:1].astype(np.float64) * mn_prop[bi, si][:, None].astype(np.float64)
+                q0 = np.clip(np.rint((w32 + m0) / np.maximum(d0, 1e-30)), 0.0, float(max_q))
+                q1 = np.clip(np.rint((w32 + m1) / np.maximum(d1, 1e-30)), 0.0, float(max_q))
+                mse0 = np.sum((w32 - (q0 * d0 - m0)) ** 2, axis=1)
+                mse1 = np.sum((w32 - (q1 * d1 - m1)) ** 2, axis=1)
+                keep0 = mse0 <= mse1
+                sc_prop[bi[keep0], si[keep0]] = sc_u[bi[keep0], si[keep0]]
+                mn_prop[bi[keep0], si[keep0]] = mn_u[bi[keep0], si[keep0]]
+        new_hdr[loc_blk, 4:16] = _pack_k4_scales_mins(sc_prop, mn_prop)
+        d_eff_new[loc_blk] = d_old[loc_blk] * sc_prop.astype(np.float32)
+        m_eff_new[loc_blk] = dmin_old[loc_blk] * mn_prop.astype(np.float32)
 
     # Path B: Full super-block recompute ONLY if sc_needed > 63 or mn_needed > 63
     if np.any(~fits_old_sup):
@@ -198,6 +228,8 @@ def _recompute_k4_overflow_headers(
 def _recompute_q6k_overflow_headers(
     target_blocks: np.ndarray,
     orig_scales_d: np.ndarray,
+    *,
+    mse_opt: bool = True,
 ) -> tuple[np.ndarray, np.ndarray, int, int]:
     """
     Preserve `orig_scales_d` (`[N, 18]` uint8: scales(i8,16) + d(f16,2)) bit-for-bit on every
@@ -241,7 +273,21 @@ def _recompute_q6k_overflow_headers(
         sc_cur = sc_old[loc_blk].astype(np.int16).copy()
         sgn = np.where(sc_cur < 0, -1, 1).astype(np.int16)
         mag_cand = np.clip(sc_need[loc_k], 1.0, 127.0).astype(np.int16)
-        sc_new_i8 = np.where(m_loc, np.clip(sgn * np.maximum(np.abs(sc_cur), mag_cand), -127, 127), sc_cur).astype(np.int8)
+        sc_prop = np.where(m_loc, np.clip(sgn * np.maximum(np.abs(sc_cur), mag_cand), -127, 127), sc_cur)
+        if mse_opt:
+            small_bump = m_loc & ((np.abs(sc_prop) - np.abs(sc_cur)) == 1) & (np.abs(sc_cur) > 0)
+            if np.any(small_bump):
+                bi, si = np.nonzero(small_bump)
+                w16 = sub[loc_blk[bi], si].astype(np.float64)
+                d0 = d_old[loc_blk[bi], 0:1].astype(np.float64) * sc_cur[bi, si][:, None].astype(np.float64)
+                d1 = d_old[loc_blk[bi], 0:1].astype(np.float64) * sc_prop[bi, si][:, None].astype(np.float64)
+                q0 = np.clip(np.rint(w16 / np.where(np.abs(d0) < 1e-30, 1.0, d0) + 32.0), 0.0, 63.0) - 32.0
+                q1 = np.clip(np.rint(w16 / np.where(np.abs(d1) < 1e-30, 1.0, d1) + 32.0), 0.0, 63.0) - 32.0
+                mse0 = np.sum((w16 - q0 * d0) ** 2, axis=1)
+                mse1 = np.sum((w16 - q1 * d1) ** 2, axis=1)
+                keep0 = mse0 <= mse1
+                sc_prop[bi[keep0], si[keep0]] = sc_cur[bi[keep0], si[keep0]]
+        sc_new_i8 = sc_prop.astype(np.int8)
         new_sd[loc_blk, 0:16] = sc_new_i8.view(np.uint8)
         d_sub_new[loc_blk] = d_old[loc_blk] * sc_new_i8.astype(np.float32)
 
@@ -297,6 +343,109 @@ def _build_weighted_u(
     return U_r, U_w64
 
 
+def _hb_weighted_redistribute_delta(
+    dW: np.ndarray,
+    U_r: np.ndarray,
+    sc_exp: np.ndarray,
+    beta: float = 1.0,
+    blk_cols: int = 32,
+) -> np.ndarray:
+    """
+    Step-Size-Weighted (h_b-Anisotropic) Redistribution (CORTEX v73 Crack 3):
+        d_tilde = W_b^{-1} U (U^T W_b^{-1} U)^{-1} (U^T dW_b),  W_b = diag((|h_i|/h_med)^beta)
+    Preserves `U^T d_tilde == U^T dW` while shifting rounding burden off coarse outlier blocks
+    onto fine-grained blocks, breaking below Vanilla SR's Frobenius variance floor.
+    """
+    rows, cols = dW.shape
+    r = U_r.shape[1]
+    if r == 0 or beta <= 0.0 or cols % blk_cols != 0:
+        return dW
+    U64 = U_r.astype(np.float64)
+    Ut_dW = U64.T @ dW.astype(np.float64)
+    out = np.empty_like(dW, dtype=np.float32)
+    n_bc = cols // blk_cols
+    for b in range(n_bc):
+        c0 = b * blk_cols
+        c1 = c0 + blk_cols
+        h_col = np.abs(sc_exp[:, c0]).astype(np.float64)
+        nz = h_col > 1e-12
+        h_med = max(float(np.median(h_col[nz])) if np.any(nz) else 1e-4, 1e-6)
+        h_rel = np.clip(h_col / h_med, 0.1, 20.0)
+        inv_w = np.where(nz, h_rel ** (-float(beta)), 0.0)
+        Winv_U = U64 * inv_w[:, None]
+        G = U64.T @ Winv_U
+        G.flat[:: r + 1] += 1e-10
+        lam = np.linalg.solve(G, Ut_dW[:, c0:c1])
+        out[:, c0:c1] = (Winv_U @ lam).astype(np.float32)
+    return out
+
+
+def _joint_bilateral_1ulp_sweep(
+    W_target: np.ndarray,
+    idx_init: np.ndarray,
+    idx_alt: np.ndarray,
+    sc_exp: np.ndarray,
+    off_exp: np.ndarray,
+    sorted_vals: np.ndarray,
+    U_w64: np.ndarray | None,
+    V_hw64: np.ndarray | None,
+    *,
+    lam_u: float = 40.0,
+    lam_v: float = 40.0,
+    sweeps: int = 3,
+) -> np.ndarray:
+    """Deterministic Joint Bilateral 1-ULP Curvature-Lattice Absorber (CORTEX v73)."""
+    rows, cols = W_target.shape
+    use_u = U_w64 is not None and U_w64.shape[1] > 0 and lam_u > 0.0
+    use_v = V_hw64 is not None and V_hw64.shape[1] > 0 and lam_v > 0.0
+    if not (use_u or use_v):
+        return idx_init
+    Wt64 = W_target.astype(np.float64)
+    V_init = (sorted_vals[idx_init] * sc_exp - off_exp).astype(np.float64)
+    V_alt = (sorted_vals[idx_alt] * sc_exp - off_exp).astype(np.float64)
+    D_base = V_alt - V_init
+    F_frob = (V_alt - Wt64) ** 2 - (V_init - Wt64) ** 2
+    u_n2 = np.sum(U_w64 * U_w64, axis=1) if use_u else np.zeros(rows, dtype=np.float64)
+    v_n2 = np.sum(V_hw64 * V_hw64, axis=1) if use_v else np.zeros(cols, dtype=np.float64)
+    row_order = np.argsort(-u_n2) if use_u else np.arange(rows)
+    state = np.zeros((rows, cols), dtype=bool)
+    for _ in range(max(1, int(sweeps))):
+        W_cur = np.where(state, V_alt, V_init)
+        R_u = (U_w64.T @ (W_cur - Wt64)) if use_u else None
+        R_v = ((W_cur - Wt64) @ V_hw64) if use_v else None
+        flips = 0
+        for i in row_order:
+            sgn = np.where(state[i], -1.0, 1.0)
+            d = D_base[i] * sgn
+            df = F_frob[i] * sgn
+            dj_u = lam_u * (2.0 * d * (U_w64[i] @ R_u) + (d * d) * float(u_n2[i])) if (use_u and R_u is not None) else np.zeros(cols, dtype=np.float64)
+            if not use_v or R_v is None:
+                sel = np.flatnonzero((df + dj_u) < -1e-13)
+                if sel.size and R_u is not None:
+                    state[i, sel] = ~state[i, sel]
+                    R_u[:, sel] += np.outer(U_w64[i], d[sel])
+                    flips += int(sel.size)
+                continue
+            rv_i = R_v[i]
+            dj_v_est = lam_v * (2.0 * d * (V_hw64 @ rv_i) + (d * d) * v_n2)
+            cand = np.flatnonzero((df + dj_u + dj_v_est) < -1e-13)
+            if cand.size == 0:
+                continue
+            for j in cand[np.argsort((df + dj_u + dj_v_est)[cand])]:
+                dj = float(d[j])
+                dj_tot = float(df[j] + dj_u[j]) + lam_v * (2.0 * dj * float(np.dot(V_hw64[j], rv_i)) + (dj * dj) * float(v_n2[j]))
+                if dj_tot < -1e-13:
+                    state[i, j] = not state[i, j]
+                    if use_u and R_u is not None:
+                        R_u[:, j] += U_w64[i] * dj
+                    rv_i = rv_i + dj * V_hw64[j]
+                    flips += 1
+            R_v[i] = rv_i
+        if flips == 0:
+            break
+    return np.where(state, idx_alt, idx_init)
+
+
 def _absorb_affine_integer_grid(
     W_target: np.ndarray,
     dW: np.ndarray,
@@ -312,6 +461,7 @@ def _absorb_affine_integer_grid(
     lora_scale: float = 1.0,
     rank_r: int | None = None,
     precomputed_u: tuple[np.ndarray, np.ndarray] | None = None,
+    subspace_v: np.ndarray | None = None,
     stay_alpha: float = 0.01,
     lam_sig: float = 20.0,
     frob_lam: float = 15.0,
@@ -335,14 +485,14 @@ def _absorb_affine_integer_grid(
         q_near = np.clip(np.rint(q_clip).astype(np.int16), q_min, q_max)
         return q_near
 
-    if m in ("sr", "sr-stay", "sr-frob"):
+    if m in ("sr", "sr-hb", "sr-stay", "sr-frob"):
         rng = np.random.default_rng(int(seed))
         lo_q = np.floor(q_clip).astype(np.int16)
         hi_q = np.minimum(lo_q + 1, q_max).astype(np.int16)
         prob_hi = (q_clip - lo_q).astype(np.float32)
         pick_hi = rng.random(q_clip.shape, dtype=np.float32) < prob_hi
         idx_sr = (np.where(pick_hi, hi_q, lo_q) - q_min).astype(np.int16)
-        if m == "sr":
+        if m in ("sr", "sr-hb"):
             return (idx_sr + q_min).astype(np.int16)
         idx_alt = (np.where(pick_hi, lo_q, hi_q) - q_min).astype(np.int16)
         _, U_w64 = precomputed_u if precomputed_u is not None else _build_weighted_u(
@@ -379,7 +529,23 @@ def _absorb_affine_integer_grid(
         )
         return (idx_out + q_min).astype(np.int16)
 
-    raise ValueError(f"Unsupported merge mode: {mode!r} (expected sr-stay, sr, sr-frob, det-1ulp, nearest)")
+    if m == "bilateral":
+        q_near = np.clip(np.rint(q_clip).astype(np.int16), q_min, q_max)
+        step = np.where(q_clip >= q_near, 1, -1).astype(np.int16)
+        exact_hit = np.abs(q_clip - q_near) <= np.float32(1e-6)
+        q_alt = np.where(exact_hit, q_near, np.clip(q_near + step, q_min, q_max)).astype(np.int16)
+        idx_near = (q_near - q_min).astype(np.int16)
+        idx_alt = (q_alt - q_min).astype(np.int16)
+        _, U_w64 = precomputed_u if precomputed_u is not None else _build_weighted_u(
+            dW, lora_B=lora_B, lora_A=lora_A, lora_scale=lora_scale, rank_r=rank_r
+        )
+        idx_out = _joint_bilateral_1ulp_sweep(
+            W_target, idx_near, idx_alt, sc_exp, off_exp, svals, U_w64, subspace_v,
+            lam_u=float(lam_sig) * 2.0, lam_v=float(lam_sig) * 2.0, sweeps=3,
+        )
+        return (idx_out + q_min).astype(np.int16)
+
+    raise ValueError(f"Unsupported merge mode: {mode!r} (expected sr-stay, sr, sr-hb, sr-frob, bilateral, det-1ulp, nearest)")
 
 
 # ---------------------------------------------------------------------------
@@ -399,6 +565,9 @@ def merge_delta_into_ggml_bytes(
     lora_scale: float = 1.0,
     stay_alpha: float = 0.01,
     lam_sig: float = 20.0,
+    mse_opt: bool = True,
+    subspace_u: np.ndarray | None = None,
+    subspace_v: np.ndarray | None = None,
 ) -> tuple[bytes, dict[str, Any]]:
     """
     Merge `delta_W` (float32, shape = tuple(reversed(dims_gguf))) directly into raw GGML tensor bytes,
@@ -414,7 +583,13 @@ def merge_delta_into_ggml_bytes(
         raise ValueError(f"Shape mismatch: GGUF tensor is {W_base.shape}, LoRA delta is {delta_W.shape}")
     rows, cols = W_base.shape
     W_target = (W_base + delta_W).astype(np.float32, copy=False)
-    precomputed_u = _build_weighted_u(delta_W, lora_B=lora_B, lora_A=lora_A, lora_scale=lora_scale, rank_r=None)
+    if subspace_u is not None:
+        u64 = np.asarray(subspace_u, dtype=np.float64)
+        if u64.ndim == 1:
+            u64 = u64[:, None]
+        precomputed_u = (u64, u64)
+    else:
+        precomputed_u = _build_weighted_u(delta_W, lora_B=lora_B, lora_A=lora_A, lora_scale=lora_scale, rank_r=None)
 
     shrunk = 0
     grown = 0
@@ -435,14 +610,20 @@ def merge_delta_into_ggml_bytes(
 
         if type_id == 12:  # Q4_K (256 / 144B)
             n_subblocks = n_blocks * 8
-            new_hdr, d_eff, m_eff, shrunk, grown = _recompute_k4_overflow_headers(tgt_blks, b_orig[:, 0:16], max_q=15)
+            d_eff_b = b_orig[:, 0:2].copy().view("<f2").astype(np.float32) * _unpack_k4_scales_mins(b_orig[:, 4:16])[0]
+            if mode.lower() == "sr-hb" and precomputed_u[0].shape[1] > 0:
+                sc_b = np.repeat(d_eff_b, 32, axis=1).reshape(rows, cols)
+                dW_use = _hb_weighted_redistribute_delta(delta_W, precomputed_u[0], sc_b, beta=1.0, blk_cols=32)
+                W_target = (W_base + dW_use).astype(np.float32, copy=False)
+                tgt_blks = W_target.reshape(n_blocks, block_size)
+            new_hdr, d_eff, m_eff, shrunk, grown = _recompute_k4_overflow_headers(tgt_blks, b_orig[:, 0:16], max_q=15, mse_opt=mse_opt)
             b_out[:, 0:16] = new_hdr
             sc_exp = np.repeat(d_eff, 32, axis=1).reshape(rows, cols)
             off_exp = np.repeat(m_eff, 32, axis=1).reshape(rows, cols)
             q_out = _absorb_affine_integer_grid(
                 W_target, delta_W, sc_exp, off_exp, 0, 15,
                 mode=mode, seed=seed, lora_B=lora_B, lora_A=lora_A, lora_scale=lora_scale,
-                precomputed_u=precomputed_u, stay_alpha=stay_alpha, lam_sig=lam_sig,
+                precomputed_u=precomputed_u, subspace_v=subspace_v, stay_alpha=stay_alpha, lam_sig=lam_sig,
             ).reshape(n_blocks, 256).astype(np.uint8)
             qs = b_out[:, 16:144]
             for g in range(4):
@@ -454,14 +635,20 @@ def merge_delta_into_ggml_bytes(
 
         elif type_id == 13:  # Q5_K (256 / 176B)
             n_subblocks = n_blocks * 8
-            new_hdr, d_eff, m_eff, shrunk, grown = _recompute_k4_overflow_headers(tgt_blks, b_orig[:, 0:16], max_q=31)
+            if mode.lower() == "sr-hb" and precomputed_u[0].shape[1] > 0:
+                d_eff_b = b_orig[:, 0:2].copy().view("<f2").astype(np.float32) * _unpack_k4_scales_mins(b_orig[:, 4:16])[0]
+                sc_b = np.repeat(d_eff_b, 32, axis=1).reshape(rows, cols)
+                dW_use = _hb_weighted_redistribute_delta(delta_W, precomputed_u[0], sc_b, beta=1.0, blk_cols=32)
+                W_target = (W_base + dW_use).astype(np.float32, copy=False)
+                tgt_blks = W_target.reshape(n_blocks, block_size)
+            new_hdr, d_eff, m_eff, shrunk, grown = _recompute_k4_overflow_headers(tgt_blks, b_orig[:, 0:16], max_q=31, mse_opt=mse_opt)
             b_out[:, 0:16] = new_hdr
             sc_exp = np.repeat(d_eff, 32, axis=1).reshape(rows, cols)
             off_exp = np.repeat(m_eff, 32, axis=1).reshape(rows, cols)
             q_out = _absorb_affine_integer_grid(
                 W_target, delta_W, sc_exp, off_exp, 0, 31,
                 mode=mode, seed=seed, lora_B=lora_B, lora_A=lora_A, lora_scale=lora_scale,
-                precomputed_u=precomputed_u, stay_alpha=stay_alpha, lam_sig=lam_sig,
+                precomputed_u=precomputed_u, subspace_v=subspace_v, stay_alpha=stay_alpha, lam_sig=lam_sig,
             ).reshape(n_blocks, 256).astype(np.uint8)
             qh = np.zeros((n_blocks, 32), dtype=np.uint8)
             qs = b_out[:, 48:176]
@@ -476,14 +663,21 @@ def merge_delta_into_ggml_bytes(
 
         elif type_id == 14:  # Q6_K (256 / 210B)
             n_subblocks = n_blocks * 16
-            new_sd, d_sub, shrunk, grown = _recompute_q6k_overflow_headers(tgt_blks, b_orig[:, 192:210])
+            if mode.lower() == "sr-hb" and precomputed_u[0].shape[1] > 0:
+                sc_o = b_orig[:, 192:208].view(np.int8).astype(np.float32)
+                d_o = b_orig[:, 208:210].copy().view("<f2").astype(np.float32)
+                sc_b = np.repeat(d_o * sc_o, 16, axis=1).reshape(rows, cols)
+                dW_use = _hb_weighted_redistribute_delta(delta_W, precomputed_u[0], sc_b, beta=1.0, blk_cols=16)
+                W_target = (W_base + dW_use).astype(np.float32, copy=False)
+                tgt_blks = W_target.reshape(n_blocks, block_size)
+            new_sd, d_sub, shrunk, grown = _recompute_q6k_overflow_headers(tgt_blks, b_orig[:, 192:210], mse_opt=mse_opt)
             b_out[:, 192:210] = new_sd
             sc_exp = np.repeat(d_sub, 16, axis=1).reshape(rows, cols)
             off_exp = (np.float32(32.0) * sc_exp).astype(np.float32)
             q_u = _absorb_affine_integer_grid(
                 W_target, delta_W, sc_exp, off_exp, 0, 63,
                 mode=mode, seed=seed, lora_B=lora_B, lora_A=lora_A, lora_scale=lora_scale,
-                precomputed_u=precomputed_u, stay_alpha=stay_alpha, lam_sig=lam_sig,
+                precomputed_u=precomputed_u, subspace_v=subspace_v, stay_alpha=stay_alpha, lam_sig=lam_sig,
             ).reshape(n_blocks, 256).astype(np.uint8)
             ql = b_out[:, 0:128]
             qh = b_out[:, 128:192]
@@ -523,7 +717,7 @@ def merge_delta_into_ggml_bytes(
             q_i8 = _absorb_affine_integer_grid(
                 W_target, delta_W, sc_exp, off_exp, -128, 127,
                 mode=mode, seed=seed, lora_B=lora_B, lora_A=lora_A, lora_scale=lora_scale,
-                precomputed_u=precomputed_u, stay_alpha=stay_alpha, lam_sig=lam_sig,
+                precomputed_u=precomputed_u, subspace_v=subspace_v, stay_alpha=stay_alpha, lam_sig=lam_sig,
             ).reshape(n_blocks, 32).astype(np.int8)
             b_out[:, 2:34] = q_i8.view(np.uint8)
             out_bytes = b_out.tobytes()
@@ -548,7 +742,7 @@ def merge_delta_into_ggml_bytes(
             q_out = _absorb_affine_integer_grid(
                 W_target, delta_W, sc_exp, off_exp, 0, 15,
                 mode=mode, seed=seed, lora_B=lora_B, lora_A=lora_A, lora_scale=lora_scale,
-                precomputed_u=precomputed_u, stay_alpha=stay_alpha, lam_sig=lam_sig,
+                precomputed_u=precomputed_u, subspace_v=subspace_v, stay_alpha=stay_alpha, lam_sig=lam_sig,
             ).reshape(n_blocks, 32).astype(np.uint8)
             b_out[:, 2:18] = (q_out[:, 0:16] & 0x0F) | ((q_out[:, 16:32] & 0x0F) << 4)
             out_bytes = b_out.tobytes()
@@ -557,22 +751,42 @@ def merge_delta_into_ggml_bytes(
             n_subblocks = n_blocks
             e_old = b_orig[:, 0:1]
             sc_old = np.ldexp(np.float32(1.0), e_old.astype(np.int32) - 127).astype(np.float32)
+            orig_nib = np.concatenate([b_orig[:, 1:17] & 0x0F, b_orig[:, 1:17] >> 4], axis=1)
+            if mode.lower() == "sr-hb" and precomputed_u[0].shape[1] > 0:
+                sc_b = np.repeat(sc_old, 32, axis=1).reshape(rows, cols)
+                dW_use = _hb_weighted_redistribute_delta(delta_W, precomputed_u[0], sc_b, beta=1.0, blk_cols=32)
+                W_target = (W_base + dW_use).astype(np.float32, copy=False)
+                tgt_blks = W_target.reshape(n_blocks, block_size)
             amax = np.abs(tgt_blks).max(axis=-1, keepdims=True)
-            ov = (amax > (np.float32(7.0) * sc_old)).ravel()
+            ov = (amax > (np.float32(6.0) * sc_old)).ravel()
             e_new = e_old.copy()
             if np.any(ov):
                 e_need = np.clip(np.ceil(np.log2(np.maximum(amax[ov], np.float32(1e-30)) / np.float32(6.0))).astype(np.int32) + 127, 1, 254).astype(np.uint8)
                 e_new[ov] = np.maximum(e_old[ov], e_need)
+                if mse_opt:
+                    # Credit: Blackfrost-AI/Ablagent `mse_opt` UE8M0 +1 scale-growth gate.
+                    step1 = (e_new.astype(np.int32) == (e_old.astype(np.int32) + 1)).ravel()
+                    if np.any(step1):
+                        s1_idx = np.flatnonzero(step1)
+                        sub_b = tgt_blks[s1_idx].astype(np.float64)
+                        s0 = np.exp2(e_old[s1_idx].astype(np.float64) - 127.0)
+                        s1 = s0 * 2.0
+                        i0, _ = _nearest_and_neighbor_indices(np.clip(sub_b / s0, -6.0, 6.0).astype(np.float32), _MX_SORTED_VALUES, E2M1_CODEBOOK)
+                        i1, _ = _nearest_and_neighbor_indices(np.clip(sub_b / s1, -6.0, 6.0).astype(np.float32), _MX_SORTED_VALUES, E2M1_CODEBOOK)
+                        q0 = _MX_SORTED_VALUES[i0].astype(np.float64) * s0
+                        q1 = _MX_SORTED_VALUES[i1].astype(np.float64) * s1
+                        keep0 = np.sum((sub_b - q0) ** 2, axis=1) <= np.sum((sub_b - q1) ** 2, axis=1)
+                        e_new[s1_idx[keep0], 0] = e_old[s1_idx[keep0], 0]
                 b_out[:, 0:1] = e_new
                 grown = int((e_new.astype(np.int16) > e_old.astype(np.int16)).sum())
             sc_blk = np.ldexp(np.float32(1.0), e_new.astype(np.int32) - 127).astype(np.float32)
             sc_exp = np.repeat(sc_blk, 32, axis=1).reshape(rows, cols)
             off_exp = np.zeros_like(sc_exp)
-            norm = W_target / np.maximum(sc_exp, np.float32(1e-30))
+            norm = np.clip(W_target / np.maximum(sc_exp, np.float32(1e-30)), np.float32(-6.0), np.float32(6.0))
             m = mode.lower()
             if m == "nearest":
                 idx_out, _ = _nearest_and_neighbor_indices(norm, _MX_SORTED_VALUES, E2M1_CODEBOOK)
-            elif m in ("sr", "sr-stay", "sr-frob"):
+            elif m in ("sr", "sr-hb", "sr-stay", "sr-frob"):
                 rng = np.random.default_rng(int(seed))
                 flat = norm.ravel()
                 n_lut = len(_MX_SORTED_VALUES)
@@ -584,7 +798,7 @@ def merge_delta_into_ggml_bytes(
                 prob_hi = np.where(span > 1e-12, np.clip((flat - v_lo) / np.maximum(span, 1e-12), 0.0, 1.0), 0.0)
                 pick_hi = rng.random(flat.shape, dtype=np.float32) < prob_hi
                 idx_sr = np.where(pick_hi, hi, lo).reshape(rows, cols).astype(np.int16)
-                if m == "sr":
+                if m in ("sr", "sr-hb"):
                     idx_out = idx_sr
                 else:
                     idx_alt = np.where(pick_hi, lo, hi).reshape(rows, cols).astype(np.int16)
@@ -593,13 +807,23 @@ def merge_delta_into_ggml_bytes(
                         idx_out, _ = sr_stay_polish_sweep(W_target, idx_sr, idx_alt, sc_exp, off_exp, _MX_SORTED_VALUES, U_w64, stay_alpha=stay_alpha, sweeps=1)
                     else:
                         idx_out, _ = exact_f64_sparse_1ulp_sweep(W_target, idx_sr, idx_alt, sc_exp, off_exp, _MX_SORTED_VALUES, U_w64, lam=15.0, sweeps=1)
+            elif m == "bilateral":
+                i0, i1 = _nearest_and_neighbor_indices(norm, _MX_SORTED_VALUES, E2M1_CODEBOOK)
+                _, U_w64 = precomputed_u
+                idx_out = _joint_bilateral_1ulp_sweep(
+                    W_target, i0.astype(np.int16), i1.astype(np.int16), sc_exp, off_exp, _MX_SORTED_VALUES,
+                    U_w64, subspace_v, lam_u=float(lam_sig) * 2.0, lam_v=float(lam_sig) * 2.0, sweeps=3,
+                )
             elif m == "det-1ulp":
                 i0, i1 = _nearest_and_neighbor_indices(norm, _MX_SORTED_VALUES, E2M1_CODEBOOK)
                 _, U_w64 = precomputed_u
                 idx_out, _ = exact_f64_sparse_1ulp_sweep(W_target, i0.astype(np.int16), i1.astype(np.int16), sc_exp, off_exp, _MX_SORTED_VALUES, U_w64, lam=lam_sig, sweeps=2)
             else:
                 raise ValueError(f"Unsupported merge mode: {mode!r}")
-            nib = _MX_UNIQUE_CODES[idx_out].reshape(n_blocks, 32)
+            nib = _MX_UNIQUE_CODES[idx_out].reshape(n_blocks, 32).copy()
+            # Credit: Blackfrost-AI/Ablagent signed-zero tie-break (+0.0 code 0 vs -0.0 code 8).
+            same_val = np.abs(E2M1_CODEBOOK[nib] - E2M1_CODEBOOK[orig_nib]) <= np.float32(1e-7)
+            nib = np.where(same_val, orig_nib, nib)
             b_out[:, 1:17] = (nib[:, 0:16] & 0x0F) | ((nib[:, 16:32] & 0x0F) << 4)
             out_bytes = b_out.tobytes()
 

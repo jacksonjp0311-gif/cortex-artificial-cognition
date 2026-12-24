@@ -84,10 +84,11 @@ def _make_random_ggml_bytes(rows: int, cols: int, type_id: int, seed: int) -> by
         nb = n_elems // 32
         b = np.zeros((nb, 17), dtype=np.uint8)
         b[:, 0:1] = rng.integers(120, 126, size=(nb, 1), dtype=np.uint8)
-        # Use canonical codes (avoid -0.0 code 8 so byte equality holds cleanly)
-        valid_nib = np.array([0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15], dtype=np.uint8)
-        n0 = rng.choice(valid_nib, size=(nb, 16))
-        n1 = rng.choice(valid_nib, size=(nb, 16))
+        # Include BOTH +0.0 (code 0) AND -0.0 (code 8) to verify signed-zero bit-exactness!
+        n0 = rng.integers(0, 16, size=(nb, 16), dtype=np.uint8)
+        n1 = rng.integers(0, 16, size=(nb, 16), dtype=np.uint8)
+        n0[0, :8] = 0
+        n0[0, 8:16] = 8
         b[:, 1:17] = n0 | (n1 << 4)
         return b.tobytes()
     raise ValueError(type_id)
@@ -270,3 +271,39 @@ def test_awq_high_overflow_warning_triggers_on_scale_mismatched_adapter(tmp_path
     assert rec["total_shrunk_scales"] == 0
     assert len(rec["warnings"]) >= 1
     assert "AWQ/SmoothQuant" in rec["warnings"][0]
+
+
+def test_v721_mse_opt_sr_hb_and_bilateral_on_raw_ggml():
+    rng = np.random.default_rng(721)
+    rows, cols, r = 256, 256, 8
+    dims_gguf = (cols, rows)
+
+    # 1. MXFP4 mse_opt blocks spurious +1 UE8M0 jump on tiny +0.5% boundary nudge.
+    raw_mx = bytearray(_make_random_ggml_bytes(rows, cols, 39, seed=721))
+    b_mx = np.frombuffer(raw_mx, dtype=np.uint8).reshape(-1, 17).copy()
+    b_mx[0, 1] = (b_mx[0, 1] & 0xF0) | 7  # +6.0 peak code in block 0
+    raw_mx_b = b_mx.tobytes()
+    w0_mx = dequantize_ggml_blocks(raw_mx_b, dims_gguf, 39)
+    dW_nudge = np.zeros_like(w0_mx)
+    dW_nudge[0, 0] = w0_mx[0, 0] * np.float32(0.005)
+    _, m_nomse = merge_delta_into_ggml_bytes(raw_mx_b, dims_gguf, 39, dW_nudge, mode="nearest", mse_opt=False)
+    _, m_mse = merge_delta_into_ggml_bytes(raw_mx_b, dims_gguf, 39, dW_nudge, mode="nearest", mse_opt=True)
+    assert m_nomse["grown_scale_blocks"] == 1
+    assert m_mse["grown_scale_blocks"] == 0 and m_mse["shrunk_scale_blocks"] == 0
+
+    # 2. Q4_K sr-hb (beta=1.0) & bilateral both preserve exact byte length and 0 shrunk scales.
+    raw_q4k = _make_random_ggml_bytes(rows, cols, 12, seed=722)
+    B, _ = np.linalg.qr(rng.normal(size=(rows, r)).astype(np.float32), mode="reduced")
+    A = rng.normal(0.0, 0.008, size=(r, cols)).astype(np.float32)
+    dW = (B @ A).astype(np.float32)
+    out_hb, m_hb = merge_delta_into_ggml_bytes(raw_q4k, dims_gguf, 12, dW, mode="sr-hb", seed=42, lora_B=B, lora_A=A)
+    assert len(out_hb) == len(raw_q4k)
+    assert m_hb["shrunk_scale_blocks"] == 0
+    assert m_hb["wt_subspace_ret_pct"] > 85.0
+
+    V_hw, _ = np.linalg.qr(rng.normal(size=(cols, 8)).astype(np.float64), mode="reduced")
+    out_bi, m_bi = merge_delta_into_ggml_bytes(
+        raw_q4k, dims_gguf, 12, dW, mode="bilateral", lora_B=B, lora_A=A, subspace_v=V_hw, lam_sig=40.0
+    )
+    assert len(out_bi) == len(raw_q4k)
+    assert m_bi["shrunk_scale_blocks"] == 0
