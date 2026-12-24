@@ -30,7 +30,7 @@
 
   <!-- Header -->
   <rect x="24" y="18" width="1152" height="72" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="44" y="47" fill="#f8fafc" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="19.5" font-weight="800">
+  <text x="44" y="47" fill="#f8fafc" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="17.2" font-weight="800">
     CORTEX Paper XVIII (v76.0): ROCm GPU Streaming 4-Bit Training &amp; Zero-Label Context-to-4-Bit Distillation
   </text>
   <text x="44" y="72" fill="#94a3b8" font-family="JetBrains Mono, Consolas, monospace" font-size="12">
