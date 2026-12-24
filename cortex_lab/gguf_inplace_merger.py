@@ -15,7 +15,7 @@ Supported GGML tensor types (byte-exact roundtrip, 0 shrunk scales):
 Supported merge modes (`--mode`):
   - `sr-stay`   (default): Frozen-Scale Stochastic Rounding + StayPolish (best single-seed stability)
   - `sr`                 : Pure O(m*n) Frozen-Scale Stochastic Rounding (fastest, 70B-ready)
-  - `sr-hb`              : Step-Size-Weighted (h_b, beta=1.0) Redistribution + Frozen-Scale SR (breaks SR Frobenius floor)
+  - `sr-hb`              : Headroom-Bounded Step-Size-Weighted (h_b, beta=0.5, clip=[0.5,4.0]) SR (breaks SR Frobenius floor)
   - `sr-frob`            : Frozen-Scale SR + Frobenius-Anchored 1-ULP Polish (lowest general KL)
   - `bilateral`          : Deterministic Joint Bilateral 1-ULP Curvature-Lattice Absorption (preserves benign highways)
   - `det-1ulp`           : Deterministic 1-ULP Subspace Absorber (zero RNG)
@@ -347,14 +347,16 @@ def _hb_weighted_redistribute_delta(
     dW: np.ndarray,
     U_r: np.ndarray,
     sc_exp: np.ndarray,
-    beta: float = 1.0,
+    beta: float = 0.5,
     blk_cols: int = 32,
+    h_clip: tuple[float, float] = (0.5, 4.0),
 ) -> np.ndarray:
     """
-    Step-Size-Weighted (h_b-Anisotropic) Redistribution (CORTEX v73 Crack 3):
-        d_tilde = W_b^{-1} U (U^T W_b^{-1} U)^{-1} (U^T dW_b),  W_b = diag((|h_i|/h_med)^beta)
+    Headroom-Bounded Step-Size-Weighted (h_b-Anisotropic) Redistribution (CORTEX v73.1):
+        d_tilde = W_b^{-1} U (U^T W_b^{-1} U)^{-1} (U^T dW_b),  W_b = diag(clip(|h_i|/h_med, lo, hi)^beta)
     Preserves `U^T d_tilde == U^T dW` while shifting rounding burden off coarse outlier blocks
-    onto fine-grained blocks, breaking below Vanilla SR's Frobenius variance floor.
+    onto finer blocks WITHOUT triggering the fine-block dynamic-range overflow surge discovered
+    in v73.0 (where unclamped [0.1, 20.0] grew 8.7x more scales).
     """
     rows, cols = dW.shape
     r = U_r.shape[1]
@@ -364,13 +366,14 @@ def _hb_weighted_redistribute_delta(
     Ut_dW = U64.T @ dW.astype(np.float64)
     out = np.empty_like(dW, dtype=np.float32)
     n_bc = cols // blk_cols
+    lo_c, hi_c = float(h_clip[0]), float(h_clip[1])
     for b in range(n_bc):
         c0 = b * blk_cols
         c1 = c0 + blk_cols
         h_col = np.abs(sc_exp[:, c0]).astype(np.float64)
         nz = h_col > 1e-12
         h_med = max(float(np.median(h_col[nz])) if np.any(nz) else 1e-4, 1e-6)
-        h_rel = np.clip(h_col / h_med, 0.1, 20.0)
+        h_rel = np.clip(h_col / h_med, lo_c, hi_c)
         inv_w = np.where(nz, h_rel ** (-float(beta)), 0.0)
         Winv_U = U64 * inv_w[:, None]
         G = U64.T @ Winv_U
@@ -613,7 +616,7 @@ def merge_delta_into_ggml_bytes(
             d_eff_b = b_orig[:, 0:2].copy().view("<f2").astype(np.float32) * _unpack_k4_scales_mins(b_orig[:, 4:16])[0]
             if mode.lower() == "sr-hb" and precomputed_u[0].shape[1] > 0:
                 sc_b = np.repeat(d_eff_b, 32, axis=1).reshape(rows, cols)
-                dW_use = _hb_weighted_redistribute_delta(delta_W, precomputed_u[0], sc_b, beta=1.0, blk_cols=32)
+                dW_use = _hb_weighted_redistribute_delta(delta_W, precomputed_u[0], sc_b, beta=0.5, blk_cols=32, h_clip=(0.5, 4.0))
                 W_target = (W_base + dW_use).astype(np.float32, copy=False)
                 tgt_blks = W_target.reshape(n_blocks, block_size)
             new_hdr, d_eff, m_eff, shrunk, grown = _recompute_k4_overflow_headers(tgt_blks, b_orig[:, 0:16], max_q=15, mse_opt=mse_opt)
@@ -638,7 +641,7 @@ def merge_delta_into_ggml_bytes(
             if mode.lower() == "sr-hb" and precomputed_u[0].shape[1] > 0:
                 d_eff_b = b_orig[:, 0:2].copy().view("<f2").astype(np.float32) * _unpack_k4_scales_mins(b_orig[:, 4:16])[0]
                 sc_b = np.repeat(d_eff_b, 32, axis=1).reshape(rows, cols)
-                dW_use = _hb_weighted_redistribute_delta(delta_W, precomputed_u[0], sc_b, beta=1.0, blk_cols=32)
+                dW_use = _hb_weighted_redistribute_delta(delta_W, precomputed_u[0], sc_b, beta=0.5, blk_cols=32, h_clip=(0.5, 4.0))
                 W_target = (W_base + dW_use).astype(np.float32, copy=False)
                 tgt_blks = W_target.reshape(n_blocks, block_size)
             new_hdr, d_eff, m_eff, shrunk, grown = _recompute_k4_overflow_headers(tgt_blks, b_orig[:, 0:16], max_q=31, mse_opt=mse_opt)
@@ -667,7 +670,7 @@ def merge_delta_into_ggml_bytes(
                 sc_o = b_orig[:, 192:208].view(np.int8).astype(np.float32)
                 d_o = b_orig[:, 208:210].copy().view("<f2").astype(np.float32)
                 sc_b = np.repeat(d_o * sc_o, 16, axis=1).reshape(rows, cols)
-                dW_use = _hb_weighted_redistribute_delta(delta_W, precomputed_u[0], sc_b, beta=1.0, blk_cols=16)
+                dW_use = _hb_weighted_redistribute_delta(delta_W, precomputed_u[0], sc_b, beta=0.5, blk_cols=16, h_clip=(0.5, 4.0))
                 W_target = (W_base + dW_use).astype(np.float32, copy=False)
                 tgt_blks = W_target.reshape(n_blocks, block_size)
             new_sd, d_sub, shrunk, grown = _recompute_q6k_overflow_headers(tgt_blks, b_orig[:, 192:210], mse_opt=mse_opt)
@@ -754,7 +757,7 @@ def merge_delta_into_ggml_bytes(
             orig_nib = np.concatenate([b_orig[:, 1:17] & 0x0F, b_orig[:, 1:17] >> 4], axis=1)
             if mode.lower() == "sr-hb" and precomputed_u[0].shape[1] > 0:
                 sc_b = np.repeat(sc_old, 32, axis=1).reshape(rows, cols)
-                dW_use = _hb_weighted_redistribute_delta(delta_W, precomputed_u[0], sc_b, beta=1.0, blk_cols=32)
+                dW_use = _hb_weighted_redistribute_delta(delta_W, precomputed_u[0], sc_b, beta=0.5, blk_cols=32, h_clip=(0.5, 4.0))
                 W_target = (W_base + dW_use).astype(np.float32, copy=False)
                 tgt_blks = W_target.reshape(n_blocks, block_size)
             amax = np.abs(tgt_blks).max(axis=-1, keepdims=True)
