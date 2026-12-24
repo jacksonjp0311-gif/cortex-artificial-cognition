@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cortex merge-gguf (v72.0): Master-Weight-Free In-Place Binary GGUF LoRA Merger | CORTEX</title>
+  <title>cortex merge-gguf (v72.1): Master-Weight-Free In-Place Binary GGUF LoRA Merger | CORTEX</title>
   <meta name="description" content="Merge Hugging Face or local PEFT LoRA adapters directly into binary 4-bit/5-bit/6-bit/8-bit/MXFP4 .gguf files on pure CPU (0 MB GPU VRAM, zero 16-bit master weights). Cuts task KL 124.8x - 163.9x over nearest rounding, runs natively in llama.cpp at full decode speed, supports sequential multi-LoRA chaining and multi-shard GGUFs, and guards against AWQ-prescaled GGUFs." />
   <meta property="og:title" content="cortex merge-gguf (v72.0): Master-Weight-Free Binary GGUF LoRA Merger" />
   <meta property="og:description" content="One CPU command to merge PEFT LoRAs directly into binary Q4_K / Q5_K / Q6_K / Q8_0 / MXFP4 .gguf models with zero 16-bit weights and zero runtime overhead in llama.cpp." />
@@ -17,12 +17,13 @@
       <a class="brand-mark" href="index.html">
         <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
         <span>CORTEX</span>
-        <span class="brand-tag">TOOL &middot; v72.0</span>
+        <span class="brand-tag">TOOL &middot; v72.1</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="index.html">Open Letter</a>
         <a class="nav-link" href="quantized-weight-space-surgery.html">Paper XIII</a>
         <a class="nav-link" href="anisotropic-lattice-quantization.html">Paper XIV</a>
+        <a class="nav-link" href="bilateral-curvature-lattice.html">Paper XV</a>
         <a class="nav-link active" href="merge-gguf.html">merge-gguf Tool</a>
         <a class="nav-link" href="blackfrost-deepseek-v41-v2-review.html">X-Ray v7.0</a>
         <a class="nav-link" href="progress.html">Rubric</a>
@@ -50,9 +51,9 @@
       </aside>
 
       <div class="doc-eyebrow">
-        <span>CORTEX Open Engineering Tool &middot; Release v72.0</span>
+        <span>CORTEX Open Engineering Tool &middot; Release v72.1 (Paper XV Integration)</span>
         <span>&middot;</span>
-        <span>December 23, 2026</span>
+        <span>December 24, 2026</span>
         <span>&middot;</span>
         <span>Pure CPU (0.0 MB GPU) &middot; MIT License &middot; Single-File &amp; Multi-Shard GGUF</span>
       </div>
@@ -314,6 +315,16 @@ pip install -e ".[xray]"</code></pre>
               <td>Fastest full-model / 70B+ streaming (1.8x faster than <code>sr-stay</code>, <code>163.9x</code> full-model KL cut, <code>9.1s</code> per 70B <code>down_proj</code>).</td>
             </tr>
             <tr>
+              <td><code>sr-hb</code> <em>(v72.1)</em></td>
+              <td>Headroom-Bounded Step-Size-Weighted (<code>beta=0.5, clip=[0.5,4.0]</code>) SR</td>
+              <td>Shifts rounding load off coarse outlier K-quant blocks without fine-block overflow (<a href="bilateral-curvature-lattice.html">Paper XV v73.1</a>: beats Vanilla SR across frob, task, general, and OOD KL).</td>
+            </tr>
+            <tr>
+              <td><code>bilateral</code> <em>(v72.1)</em></td>
+              <td>Deterministic Joint Bilateral 1-ULP Curvature-Lattice Absorber (0 RNG)</td>
+              <td>Directional Curvature-Weighted DWM surgery on native <code>Q4_K</code> / <code>MXFP4</code> with right-side benign highway basis <code>subspace_v</code> (<code>5.70x</code> lower <code>med_e_rat</code>, <code>76.7x - 121.5x</code> lower highway error).</td>
+            </tr>
+            <tr>
               <td><code>sr-frob</code></td>
               <td>Frozen-Scale SR + Frobenius-Anchored 1-ULP Polish</td>
               <td>Lowest general-domain KL drift when preserving untouched base behavior matters most.</td>
@@ -338,7 +349,7 @@ pip install -e ".[xray]"</code></pre>
   --lora ADAPTER_SPEC               # HF repo_id, local PEFT dir, or .safetensors (repeatable!)
   --out  PATH_OR_DIR                # Output .gguf path (or dir for multi-shard); safe copy by default
   [--in-place]                      # Mutate --base directly on disk (omit unless intentional)
-  [--mode sr-stay|sr|sr-frob|det-1ulp|nearest]
+  [--mode sr-stay|sr|sr-hb|sr-frob|bilateral|det-1ulp|nearest]
   [--seed 42]                       # RNG seed for stochastic rounding modes
   [--scale FLOAT]                   # Override adapter_config.json lora_alpha / r scaling
   [--stay-alpha 0.01]               # StayPolish regularization strength
@@ -364,6 +375,7 @@ print(receipt["mean_wt_subspace_ret_pct"], receipt["total_shrunk_scales"], recei
       <ul>
         <li><strong>Automatic AWQ / SmoothQuant Coordinate-Mismatch Guard:</strong> During real-world testing, we caught that certain vendor-published GGUFs (specifically official <code>Qwen/Qwen2.5-1.5B-Instruct-GGUF</code>) bake AWQ/SmoothQuant diagonal channel rescaling into <code>attn_norm</code>, <code>ffn_norm</code>, <code>ffn_up</code> (<code>3.95x</code>), and <code>ffn_down</code> (<code>0.30x</code>). Standard HF PEFT LoRAs were trained in unscaled HF coordinates, so merging them directly into an AWQ-prescaled GGUF mismatches channels (just as <code>llama.cpp --lora</code> does). <code>cortex merge-gguf</code> automatically detects abnormal sub-block overflow (&ge;10% of a tensor's sub-blocks) and emits an explicit warning recommending standard <code>llama.cpp</code> conversions (e.g. <code>bartowski</code>, <code>unsloth</code>, or local <code>convert_hf_to_gguf.py</code> + <code>llama-quantize</code>).</li>
         <li><strong>RoPE Row Permutation Auto-Detection:</strong> Standard <code>llama.cpp</code> GGUFs permute <code>attn_q</code>/<code>attn_k</code> rows for NORM-RoPE families (<code>llama</code>, <code>mistral</code>, <code>baichuan</code>, <code>internlm2</code>, <code>minicpm</code>, <code>deepseek</code>/<code>deepseek2</code>) and leave NEOX-RoPE families (<code>qwen2</code>, <code>qwen3</code>, <code>gemma</code>, etc.) unpermuted. <code>--rope-permute auto</code> reads <code>general.architecture</code>, <code>head_count</code>, and <code>head_count_kv</code> directly from the GGUF header and handles this automatically.</li>
+        <li><strong>Blackfrost <code>mse_opt</code> Scale Gating &amp; Signed-Zero <code>MXFP4</code> (<code>v72.1</code>):</strong> Adapted with explicit credit from <a href="https://github.com/Blackfrost-AI/Ablagent" target="_blank" rel="noopener"><code>Blackfrost-AI/Ablagent v0.2.0</code></a> (Apache-2.0), every K-quant (<code>Q4_K</code>/<code>Q5_K</code>/<code>Q6_K</code>) and <code>MXFP4</code> overflow check compares blockwise dequantized MSE before accepting a <code>+1</code> scale bump (cutting <code>1,601</code> spurious bumps on real <code>Q4_K</code> Curvature DWM) and preserves signed-zero (<code>+0.0</code> code <code>0x0</code> vs <code>-0.0</code> code <code>0x8</code>) ties bit-for-bit on <code>MXFP4</code>.</li>
         <li><strong>Zero Shrunk Scales &amp; Exact File Size:</strong> Every merge verifies <code>len(new_bytes) == len(old_bytes)</code> per tensor and exact shard file sizes on disk, preserving GGUF header alignment, metadata, and untouched tensors bit-for-bit.</li>
         <li><strong>Safe Copy by Default:</strong> Your original <code>--base</code> GGUF is never modified unless you explicitly pass <code>--in-place</code>.</li>
       </ul>
@@ -374,6 +386,7 @@ print(receipt["mean_wt_subspace_ret_pct"], receipt["total_shrunk_scales"], recei
         <div class="cta-actions">
           <a class="btn-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/cortex_lab/gguf_inplace_merger.py" target="_blank" rel="noopener">View <code>gguf_inplace_merger.py</code></a>
           <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/scripts/run_v72_0_gguf_inplace_merger_proof.py" target="_blank" rel="noopener">View v72.0 Proof Script</a>
+          <a class="btn-outline-white" href="bilateral-curvature-lattice.html">Read Paper XV (v73.1) &rarr;</a>
           <a class="btn-outline-white" href="anisotropic-lattice-quantization.html">Read Paper XIV (v71.3) &rarr;</a>
         </div>
       </div>

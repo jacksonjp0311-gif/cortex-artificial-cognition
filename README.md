@@ -5,7 +5,7 @@
 <h1 align="center">CORTEX Studio — Artificial Cognition</h1>
 
 <p align="center">
-  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XIV)</strong><br/>
+  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XV)</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
@@ -21,7 +21,8 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/living-modular-intelligence-v3.html"><strong>🌱 Paper XII: SymbioteAI v3.0 (v69.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/quantized-weight-space-surgery.html"><strong>⚡ Paper XIII: Quantized Weight-Space Surgery (v70.0 - v70.2)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/anisotropic-lattice-quantization.html"><strong>💎 Paper XIV: Anisotropic Lattice Quantization &amp; 4-Bit LoRA Absorption (v71.0 - v71.3)</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html"><strong>🔧 Tool: cortex merge-gguf (v72.0)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/bilateral-curvature-lattice.html"><strong>🧬 Paper XV: Bilateral Curvature-Lattice Absorption &amp; 4-Bit Diffusion Laws (v73.0 - v73.1)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html"><strong>🔧 Tool: cortex merge-gguf (v72.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="CLAIMS_AUDIT.md"><strong>⚠️ Errata &amp; Methodology Disclosure (v69.0.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/CORTEX"><strong>🤗 CORTEX Flagship Model on HF (v6.0 Live)</strong></a> &nbsp;&middot;&nbsp;
@@ -94,7 +95,17 @@
 
 ---
 
-## `v72.0` (**NEW OPEN TOOL: `cortex merge-gguf` MASTER-WEIGHT-FREE IN-PLACE BINARY `.gguf` LoRA MERGER, LIVE `llama.cpp` `4/4 PASS`**)
+## `v73.0 -> v73.1` (**PAPER XV: BILATERAL CURVATURE-LATTICE ABSORPTION, EXACT `sqrt(T)` 4-BIT DIFFUSION LAWS, & HEADROOM-BOUNDED `sr-hb`**)
+
+> **Paper XV Web Edition:** [Bilateral Curvature-Lattice Absorption (GitHub Pages)](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/bilateral-curvature-lattice.html) | [v73.0 Sealed Proof (`2/4 PARTIAL_PASS`, `72eefcd0`)](data/v73_0_bilateral_curvature_lattice_proof.json) | [v73.1 Overflow Cure Proof (`2/2 PASS`, `c25574cc`)](data/v73_1_hb_overflow_cure_proof.json)
+> *Built strictly under [CLAIMS_AUDIT.md](CLAIMS_AUDIT.md) (`v69.0.1`) with two standalone pre-execution preregistrations (`5078794`, `d02d955`) on 100% public HF checkpoints (`0.0 MB` GPU VRAM). Explicitly credits **Blackfrost AI (`Blackfrost-AI/Ablagent v0.2.0`, Apache-2.0)** for Tikhonov-damped Curvature-Weighted DWM (`H_lambda`), `mse_opt` scale gating, and signed-zero (`+0.0`/`-0.0`) preservation.*
+> - **Curvature-Lattice Bridge on Real 4-Bit `Q4_K` (`P1`, 14 `Qwen2.5-1.5B` `o_proj` layers, real `H_b`) & Native `MXFP4`/`Q4_K` (`P2`, `4/4 PASS`):** Isotropic `SR` cures 4-bit snap-back (`ret = -0.967`) but destroys Curvature-Weighted DWM's benign shield (`med_e_rat = 1.929`, `gen_KL = 0.00740b`, `OOD_KL = 0.00378b`). **Deterministic Joint Bilateral 1-ULP Absorption** (`--mode bilateral`, `0` RNG) restores **`ret = -0.9881`** while slashing `med_e_rat` **`5.70x`** (`0.3384`, beating Nearest `0.3680`), `gen_KL` **`2.64x`** (`0.00280b`), and `OOD_KL` **`2.29x`** (`0.00165b`), with `mse_opt` cutting `1,601` spurious scale bumps (`72,507 -> 70,906`, `0` shrunk). On `1024x512` `MXFP4` & `Q4_K` (`200x` anisotropic `H_b`), it slashes benign highway error **`76.7x - 121.5x`** (`cos_q = 0.9998 - 0.99995`, `e_rat = 0.282 - 0.738`). *(Honest `P1` note: `7/8` sub-checks passed; `OOD_KL / Nearest = 1.187x` missed `1.15x` by `0.00026b` where Nearest erased `70.4%` of the edit.)*
+> - **Exact `sqrt(T)` Lattice Diffusion Law, Telescoping Falsification, & Working-Buffer Consolidation (`P4`, `6/6 PASS`):** Across `T = 1..20` sequential rank-4 updates (`80` dirs) on 14 persistent `Q4_K` layers (`0` FP32 master), `Vanilla SR` holds **`95.91%`** retention with Frobenius diffusion **`1.6411 * sqrt(T)` (`R^2 = 0.999999`)**; naive `SR_Telescope` feedback is confirmed unstable (`2.96x` Frobenius blowup, `7.3x` worse `gen_KL`); and upstream Working-Buffer Consolidation over `T = 25` oscillatory steps cuts Frobenius noise **`41.82%`** and `gen_KL` **`2.10x`**.
+> - **Step-Size Overflow Discovery (`v73.0` `P3` FAIL) + Headroom-Bounded Cure (`v73.1`, `2/2 PASS`, 98 Real `Q4_K_M` Matrices):** Unclamped `sr-hb` (`[0.1, 20]`) broke Vanilla SR's Frobenius floor (`28.96 -> 27.93`) but triggered an `8.7x` fine-block scale-overflow surge (`2,857 -> 24,786` grown blocks). Clamping to headroom-bounded `beta=0.5, [0.5, 4.0]` (`v72.1` default) cuts overflow `3.84x` (`6,460`) and beats Vanilla SR across all 4 live metrics (`frob 28.45`, `fin_KL 0.01130b`, `gen_KL 0.01322b`, `ood_KL 0.01955b`); coarse-only `[1.0, 4.0]` cuts overflow `6.30x` (`3,935`) and cuts `fin_KL` `30.1%` (`0.00831b`).
+
+---
+
+## `v72.0 -> v72.1` (**OPEN TOOL: `cortex merge-gguf` MASTER-WEIGHT-FREE IN-PLACE BINARY `.gguf` LoRA MERGER, LIVE `llama.cpp` `4/4 PASS`**)
 
 > **Tool Guide &amp; CLI Reference:** [cortex merge-gguf Web Guide (GitHub Pages)](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html) | [Implementation](cortex_lab/gguf_inplace_merger.py) | [Unit Tests (26/26 CPU)](tests/test_gguf_inplace_merger.py) | [Sealed Proof (`SHA=23e4f82cb85e6893`)](data/v72_0_gguf_inplace_merger_proof.json)
 > *Merge Hugging Face or local PEFT LoRA adapters directly into quantized binary `.gguf` files (`Q4_K`, `Q5_K`, `Q6_K`, `Q4_0`, `Q8_0`, `MXFP4`, `F16`, `BF16`, `F32`; single-file and multi-shard) on pure CPU (`0.0 MB` GPU VRAM) with ZERO 16-bit master weights and zero runtime overhead in `llama.cpp`, Ollama, or LM Studio.*

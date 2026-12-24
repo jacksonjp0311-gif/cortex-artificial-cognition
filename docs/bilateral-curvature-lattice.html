@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilateral Curvature-Lattice Absorption &amp; The Diffusion Laws of 4-Bit Neural Plasticity | CORTEX Paper XV (v73.0 - v73.1)</title>
+  <meta name="description" content="CORTEX Paper XV (v73.0 - v73.1): Built under the post-v69.0.1 CLAIMS_AUDIT.md charter (standalone preregistrations 5078794 &amp; d02d955, 100% public HF checkpoints, 0.0 MB GPU VRAM). Bridges Blackfrost-AI/Ablagent Curvature-Weighted DWM with native 4-bit MXFP4 &amp; GGUF Q4_K via deterministic Joint Bilateral 1-ULP Absorption (ret=-0.9881, med_e_rat=0.3384 5.70x cleaner than SR, gen_KL=0.00280b 2.64x cleaner, OOD_KL=0.00165b 2.29x cleaner; 76.7x - 121.5x highway error cut on MXFP4/Q4_K), proves the exact sqrt(T) 4-bit lattice diffusion law (R^2=0.999999) + upstream Working-Buffer oscillatory cure (-41.8% frob, 2.10x lower gen_KL), honestly falsifies O(T^2) naive SR telescoping, and discovers + cures the 8.7x fine-block scale-overflow tax in step-size-weighted sr-hb." />
+  <meta property="og:title" content="Bilateral Curvature-Lattice Absorption &amp; The Diffusion Laws of 4-Bit Neural Plasticity | CORTEX Paper XV" />
+  <meta property="og:description" content="Bridging Blackfrost Curvature-Weighted DWM with native 4-bit MXFP4 &amp; GGUF Q4_K, exact sqrt(T) lattice diffusion, and headroom-bounded step-size redistribution on pure CPU (0.0 MB GPU VRAM)." />
+  <meta property="og:image" content="assets/v73_bilateral_curvature_lattice.svg" />
+  <link rel="icon" type="image/png" href="assets/cortex-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="assets/cortex-icon.png" alt="CORTEX Emblem" />
+        <span>CORTEX</span>
+        <span class="brand-tag">PAPER XV &middot; v73.1</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Open Letter</a>
+        <a class="nav-link" href="why-networks-forget.html">Paper I</a>
+        <a class="nav-link" href="what-models-know-vs-say.html">Paper II</a>
+        <a class="nav-link" href="modular-geometric-brain.html">Paper III</a>
+        <a class="nav-link" href="living-modular-brain.html">Paper IV</a>
+        <a class="nav-link" href="quantized-weight-space-surgery.html">Paper XIII</a>
+        <a class="nav-link" href="anisotropic-lattice-quantization.html">Paper XIV</a>
+        <a class="nav-link active" href="bilateral-curvature-lattice.html">Paper XV</a>
+        <a class="nav-link" href="merge-gguf.html">merge-gguf v72.1</a>
+        <a class="nav-link" href="blackfrost-deepseek-v41-v2-review.html">Blackfrost v2</a>
+        <a class="nav-link" href="progress.html">Rubric</a>
+        <a class="nav-link" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="paper-toc">
+      <div class="paper-toc-title">Paper XV Contents</div>
+      <a href="#abstract">Abstract</a>
+      <a href="#credits">Blackfrost AI Attribution</a>
+      <a href="#sec1">1. Curvature-Lattice Collision (P1)</a>
+      <a href="#sec2">2. MXFP4 &amp; Q4_K Bridge (P2)</a>
+      <a href="#sec3">3. Exact sqrt(T) Diffusion &amp; Buffer (P4)</a>
+      <a href="#sec4">4. Step-Size Overflow Law (P3 + v73.1)</a>
+      <a href="#sec5">5. Unified Two-Regime Law</a>
+      <a href="#sec6">6. Audit Ledger &amp; Repro</a>
+    </aside>
+
+    <article class="paper-doc">
+      <aside class="callout-honest" id="charter" role="note" aria-label="Post-v69.0.1 Methodology Charter Compliance" style="border-left-color:#059669;background:#ecfdf5;margin:0 0 18px;">
+        <p style="margin:0 0 6px;font-weight:700;color:#065f46;">&#10003; Built Under the Post-v69.0.1 CLAIMS_AUDIT.md Methodology Charter</p>
+        <p style="margin:0;font-size:13.5px;color:#064e3b;">Paper XV follows every rule of <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/CLAIMS_AUDIT.md" target="_blank" rel="noopener"><strong>CLAIMS_AUDIT.md</strong></a>: (1) two standalone pre-execution preregistration commits (<code>5078794</code> for <code>v73.0</code>, <code>d02d955</code> for <code>v73.1</code>) locked strictly before running either proof script; (2) 100% public Hugging Face checkpoints (<code>bartowski/Qwen2.5-1.5B-Instruct-GGUF</code>, <code>Qwen/Qwen2.5-1.5B-Instruct</code>, <code>9mark9/fin-lora-news-qwen2.5-1.5b</code>) executed on pure CPU (<code>0.0 MB</code> GPU VRAM); (3) verbatim publication of the initial <code>v73.0</code> <code>2/4 PASS</code> (<code>PARTIAL_PASS</code>, receipt <code>72eefcd018c41435</code>) naming every missed sub-check (<code>P1</code> OOD ratio <code>1.187x</code> vs <code>1.15x</code>; <code>P3</code> unclamped <code>sr-hb</code> triggering an <code>8.7x</code> fine-block overflow surge), followed by the standalone preregistered <code>v73.1</code> overflow cure (<code>2/2 PASS</code>, receipt <code>c25574cc4e085de8</code>); and (4) explicit falsification of both naive SR feedback telescoping (<code>O(T^2)</code> blowup) and <code>Joint Bilateral</code> on sub-<code>0.08h</code> rank-4 deltas.</p>
+      </aside>
+
+      <aside class="callout-honest" id="credits" role="note" aria-label="External Attribution and Collaborative Bridge" style="border-left-color:#2563eb;background:#eff6ff;margin:0 0 24px;">
+        <p style="margin:0 0 6px;font-weight:700;color:#1e40af;">Explicit External Attribution: Blackfrost AI (<code>Blackfrost-AI/Ablagent v0.2.0</code>, Apache-2.0)</p>
+        <p style="margin:0;font-size:13.5px;color:#1e3a8a;">This paper directly bridges two independent lines of open weight-space research. We explicitly credit <strong>Blackfrost AI</strong> (<a href="https://github.com/Blackfrost-AI/Ablagent" target="_blank" rel="noopener"><code>Blackfrost-AI/Ablagent v0.2.0</code></a>, Apache-2.0) for three foundational primitives analyzed, adopted, and extended to native 4-bit lattices here: (1) Tikhonov-damped <strong>Curvature-Weighted DWM</strong> (<code>H_lambda = H_b + (rho * tr(H_b)/d_in) I</code>, <code>norm_restore="none"</code>, and two-pass MGS <code>Q_prot</code> orthogonalization); (2) <strong><code>mse_opt</code> preserve-or-grow scale gating</strong> blocking spurious <code>+1</code> block exponent growth when clipping yields lower blockwise MSE; and (3) <strong>signed-zero (<code>+0.0</code> vs <code>-0.0</code>) tie-break preservation</strong> for bit-exact <code>alpha=0</code> codec roundtrips. CORTEX contributes the 4-bit lattice theory, <strong>Deterministic Joint Bilateral 1-ULP Curvature-Lattice Absorption</strong>, the exact <code>sqrt(T)</code> 4-bit diffusion and Working-Buffer laws, and headroom-bounded step-size redistribution (<code>sr-hb</code>).</p>
+      </aside>
+
+      <div class="doc-eyebrow">
+        <span>CORTEX Research Program &middot; Paper XV (v73.0 + v73.1)</span>
+        <span>&middot;</span>
+        <span>December 24, 2026</span>
+        <span>&middot;</span>
+        <span>Native 4-Bit Curvature DWM (MXFP4 + GGUF Q4_K) &middot; Diffusion Laws &middot; 0.0 MB GPU</span>
+      </div>
+
+      <h1>Bilateral Curvature-Lattice Absorption &amp; The Diffusion Laws of 4-Bit Neural Plasticity</h1>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;">
+        <img src="assets/x_avatar.jpg" alt="James Jackson" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #059669;" />
+        <div style="font-size:13.5px;color:var(--ink-soft);">
+          <strong style="color:var(--ink);">James Jackson</strong> (<a href="https://x.com/unifiedenergy11" target="_blank" rel="noopener">@unifiedenergy11</a>) &middot; Independent Researcher, CORTEX Open Research Laboratory<br />
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Fifteenth Paper in the CORTEX Series &middot; Releases v72.1 / v73.0 / v73.1 &middot; MIT License &middot; Pure CPU Reproduction (0.0 MB GPU VRAM)</span>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote" style="margin:20px 0;">
+        &ldquo;Curvature-Weighted DWM routes an edit around benign activation highways in continuous FP64 space, then collides with the 4-bit quantization wall: nearest rounding erases 70% to 99% of the edit, while isotropic stochastic rounding (SR) restores the edit at the cost of spraying rounding noise straight back across the benign highways (inflating benign curvature energy 5.7x and general KL 2.6x). Deterministic Joint Bilateral 1-ULP Absorption resolves the paradox on native MXFP4 and GGUF Q4_K: on 14 real Qwen2.5-1.5B Q4_K layers it achieves 98.8% directional reversal while slashing benign curvature energy 5.70x, live general KL 2.64x, and multilingual OOD tail KL 2.29x below SR with zero RNG and zero shrunk scales.&rdquo;
+      </blockquote>
+
+      <section class="abstract-box" id="abstract">
+        <div class="abs-label">Abstract: CORTEX Paper XV (v73.0 + v73.1)</div>
+        <p><a href="anisotropic-lattice-quantization.html">Paper XIV</a> established that in-place 4-bit updates suffer coherent snap-back under nearest rounding and that Zero-Drift Frozen-Scale Stochastic Rounding (<code>SR</code>) + StayPolish restores real HF LoRAs with zero 16-bit master weights. Yet deploying in-place 4-bit weight editing for <em>precision directional surgery</em> (such as Blackfrost AI's Curvature-Weighted DWM) and <em>long-horizon continual updates</em> exposes three deeper physical walls on discrete 4-bit lattices: (1) <strong>The Curvature-Lattice Collision</strong>, where isotropic <code>SR</code> noise destroys the benign-Hessian protection engineered by Curvature-Weighted DWM; (2) <strong>The <code>sqrt(T)</code> Lattice Diffusion Wall</strong>, where <code>T</code> sequential unbiased <code>SR</code> updates accumulate random-walk variance proportional to <code>L1</code> path length; and (3) <strong>Step-Size Heterogeneity vs. Dynamic-Range Overflow</strong>, where real <code>Q4_K</code> sub-block step sizes vary by up to <code>7.01x</code> inside a single layer.</p>
+        <p>Across two standalone pre-registered pure-CPU suites (<code>v73.0</code> receipt <code>72eefcd018c41435</code>, <code>2/4 PARTIAL_PASS</code>; <code>v73.1</code> receipt <code>c25574cc4e085de8</code>, <code>2/2 PASS</code>; <code>0.0 MB</code> GPU VRAM), we establish four bare-metal laws:</p>
+        <ol>
+          <li><strong>Deterministic Joint Bilateral 1-ULP Curvature-Lattice Absorption Solves 4-Bit Curvature DWM (<code>P1</code> &amp; <code>P2</code>):</strong> Optimizing the joint bilateral discrete objective <code>||e||_F^2 + lam_u ||U^T e||_F^2 + lam_v ||e V_hw||_F^2</code> over <code>+/-1 ULP</code> restores exact Curvature-Weighted DWM on BOTH synthetic <code>1024x512</code> <code>MXFP4</code> &amp; <code>GGUF Q4_K</code> (<code>P2</code>: <strong>4/4 PASS</strong>, <code>cos_q = 0.9998 - 0.99995</code>, <strong><code>76.7x - 121.5x</code></strong> lower benign highway error than isotropic SR, <code>e_rat = 0.282 - 0.738 &lt; 1.0</code>, <code>0</code> shrunk scales) AND 14 real <code>Qwen2.5-1.5B</code> <code>Q4_K</code> <code>o_proj</code> layers under real benign Hessians (<code>340</code> tokens/layer): <strong><code>ret = -0.9881</code></strong> (vs <code>-0.2958</code> Nearest), <strong><code>med_e_rat = 0.3384</code> (<code>5.70x</code> cleaner than SR <code>1.9286</code>, beating even Nearest <code>0.3680</code>)</strong>, <strong><code>gen_KL = 0.00280b</code> (<code>2.64x</code> cleaner than SR <code>0.00740b</code>)</strong>, and <strong><code>OOD_KL = 0.00165b</code> (<code>2.29x</code> cleaner than SR <code>0.00378b</code>)</strong>, while Blackfrost <code>mse_opt</code> blocks <code>1,601</code> spurious scale bumps (<code>72,507 -&gt; 70,906</code>). <em>(Honest P1 disclosure: 7/8 sub-checks passed; <code>OOD_KL / Nearest = 1.187x</code> missed the <code>1.15x</code> sub-target by <code>0.00026b</code> because Nearest failed <code>70.4%</code> of the edit.)</em></li>
+          <li><strong>The Exact <code>sqrt(T)</code> 4-Bit Lattice Diffusion Law &amp; Working-Buffer Consolidation (<code>P4</code>: 6/6 PASS):</strong> Across <code>T = 1, 5, 10, 20</code> sequential orthogonal rank-4 updates (<code>80</code> directions) on 14 persistent <code>Q4_K</code> layers with zero FP32 master weights, <code>Vanilla SR</code> maintains <strong><code>95.91%</code></strong> retention (vs <code>0.00%</code> Nearest) while its Frobenius diffusion follows <strong><code>1.6411 * sqrt(T)</code> with <code>R^2 = 0.999999</code></strong>. Under <code>T = 25</code> oscillatory steps (<code>L1 ~ 10x</code> net delta), consolidating updates in a continuous upstream working buffer before one SR commit cuts Frobenius noise <strong><code>41.82%</code></strong> (<code>11.459 -&gt; 6.667</code>), cuts live <code>gen_KL</code> <strong><code>2.10x</code></strong> (<code>0.00690b -&gt; 0.00328b</code>), and cuts <code>OOD_KL</code> <strong><code>1.84x</code></strong> (<code>0.00378b -&gt; 0.00205b</code>).</li>
+          <li><strong>Two Honest Falsifications Defining a Crisp Two-Regime Law:</strong> (a) Naive SR-residual feedback telescoping (<code>SR_Telescope</code>) is empirically <strong>unstable</strong> (<code>O(T^2)</code> path-length blowup: Frobenius <code>2.96x</code> worse at <code>T=20</code>, <code>gen_KL</code> <code>7.3x</code> worse); consolidation MUST occur upstream before lattice rounding. (b) Deterministic <code>Joint Bilateral</code> exhibits a Frobenius activation deadzone on ultra-tiny sub-<code>0.08h</code> rank-4 deltas (<code>1.98%</code> retention at <code>T=1</code>), cleanly separating <strong>Regime I (DWM surgery -&gt; Joint Bilateral)</strong> from <strong>Regime II (tiny LoRAs &amp; continual learning -&gt; Frozen-SR / SR-Stay + Working Buffer)</strong>.</li>
+          <li><strong>Step-Size Heterogeneity vs. Fine-Block Dynamic-Range Overflow (<code>v73.0</code> P3 Discovery + <code>v73.1</code> 2/2 PASS Cure):</strong> Across 98 real <code>Q4_K_M</code> matrices (<code>p99/p10</code> step ratio <code>2.97x</code> median, <code>7.01x</code> max), unclamped step-size redistribution (<code>sr-hb</code>, <code>beta=1.0, clip=[0.1, 20.0]</code>) broke Vanilla SR's Frobenius floor (<code>28.960 -&gt; 27.928</code>) <em>but</em> magnified deltas up to <code>10x</code> inside narrow fine sub-blocks, triggering an <strong><code>8.7x</code> scale-overflow surge</strong> (<code>2,857 -&gt; 24,786</code> grown blocks) that degraded live KL (<code>v73.0</code> P3 <code>FAIL</code>). Clamping to headroom-bounded <code>beta=0.5, clip=[0.5, 4.0]</code> (<code>v73.1</code>, <code>2/2 PASS</code>) slashed the overflow surge <strong><code>3.84x</code></strong> (<code>6,460</code> grown) and beat Vanilla SR simultaneously across <strong>all four metrics</strong> (<code>frob 28.45</code>, <code>fin_KL 0.01130b</code>, <code>gen_KL 0.01322b</code>, <code>ood_KL 0.01955b</code>), while coarse-only attenuation (<code>clip=[1.0, 4.0]</code>) cut overflow <strong><code>6.30x</code></strong> (<code>3,935</code>) and cut <code>fin_KL</code> <strong><code>30.1%</code></strong> (<code>0.00831b</code>).</li>
+        </ol>
+      </section>
+
+      <figure style="margin:24px 0;">
+        <img src="assets/v73_bilateral_curvature_lattice.svg" alt="CORTEX Paper XV Bilateral Curvature-Lattice Absorption Four-Panel Master Figure" style="width:100%;border-radius:12px;border:1px solid #1e293b;" />
+        <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;"><strong>Figure 1 (CORTEX Paper XV, v73.0 + v73.1):</strong> (A) Real-LLM Curvature-Weighted DWM on 14 native <code>Q4_K</code> <code>o_proj</code> layers showing Joint Bilateral 1-ULP preserving both directional reversal (<code>-0.9881</code>) and benign curvature protection (<code>med_e_rat=0.3384</code>, <code>5.70x</code> cleaner than SR; <code>gen_KL 2.64x</code> cleaner; <code>OOD_KL 2.29x</code> cleaner); (B) Native <code>MXFP4</code> &amp; <code>Q4_K</code> codec bridge (<code>P2</code> 4/4 PASS, <code>76.7x - 121.5x</code> highway error cut); (C) Exact <code>sqrt(T)</code> diffusion law (<code>R^2=0.999999</code>), <code>SR_Telescope</code> falsification, and <code>T=25</code> Working-Buffer consolidation (<code>P4</code> 6/6 PASS); (D) Fine-block overflow discovery in <code>v73.0</code> P3 and headroom-bounded cure in <code>v73.1</code> (2/2 PASS).</figcaption>
+      </figure>
+
+      <h2 id="sec1">1. The Curvature-Lattice Collision &amp; Joint Bilateral 1-ULP Absorption (<code>v73.0</code> P1)</h2>
+      <p>Blackfrost AI's Tikhonov-damped Curvature-Weighted DWM (<code>Blackfrost-AI/Ablagent v0.2.0</code>) computes a continuous rank-<code>r</code> update that enforces exact directional action along target basis <code>Q</code> while routing weight movement into the low-curvature nullspace of the benign input second-moment matrix <code>H_b = (1/N) sum_t x_t x_t^T</code>:</p>
+      <pre><code>H_lambda = H_b + (rho * tr(H_b) / d_in) * I
+U        = W^T Q,    Z = H_lambda^{-1} U
+Delta W  = -alpha * Q (U^T U) (U^T Z)^{-1} Z^T</code></pre>
+      <p>In FP64/BF16, this update slashes benign curvature energy <code>E_curv / E_euc</code> down to <code>0.1443</code> across 14 real <code>Qwen2.5-1.5B</code> <code>o_proj</code> layers (<code>L14..L27</code>). However, applying <code>Delta W</code> directly in place onto an already-quantized 4-bit <code>GGUF Q4_K</code> or <code>MXFP4</code> lattice creates an immediate geometric collision:</p>
+      <ul>
+        <li><strong>Nearest Rounding</strong> snaps <code>70% - 99%</code> of small Curvature-DWM entries back to the base lattice, erasing the edit (<code>ret = -0.2958</code> instead of <code>-1.0</code>).</li>
+        <li><strong>Isotropic Stochastic Rounding (<code>SR</code> &amp; <code>SR-Stay Left</code>)</strong> eliminates snap-back (<code>ret = -0.967 to -0.998</code>), <em>but</em> injects uncorrelated entrywise variance <code>E[e_ij^2] = |Delta W_ij| h_ij</code> isotropically across ALL right-input coordinates, including the top eigenvectors <code>V_hw</code> of <code>H_b</code>! That destroys Curvature DWM's benign highway shield, inflating <code>med_e_rat</code> from <code>0.144</code> up to <strong><code>1.929 - 1.952</code></strong> (nearly <code>2x</code> worse than Euclidean!) and inflating live general KL <code>2.6x</code> and multilingual OOD tail KL <code>2.3x - 2.8x</code>.</li>
+      </ul>
+      <p><strong>Solution (Deterministic Joint Bilateral 1-ULP Absorption):</strong> Starting from nearest codes <code>W_near</code> with candidate 1-ULP neighbors <code>W_alt</code> (strictly inside the frozen/<code>mse_opt</code> block lattice with <code>0</code> shrunk scales and zero RNG), we minimize the simultaneous left-and-right discrete objective via exact rank-1 Gauss-Seidel updates:</p>
+      <pre><code>min_{e_ij in {e_near, e_alt}}  ||e||_F^2  +  lam_u ||U^T e||_F^2  +  lam_v ||e V_hw||_F^2</code></pre>
+      <p>where <code>U</code> is the left directional basis (<code>Q_dir</code>) and <code>V_hw</code> holds the top-<code>k</code> right benign highway eigenvectors of <code>H_b</code>. Each row update tracks both left residual <code>R_u = U^T e</code> and right residual <code>R_v[i] = e[i] V_hw</code> exactly in FP64, allowing 1-ULP flips that cancel left snap-back <em>only</em> when they simultaneously cancel right-side highway leakage.</p>
+
+      <h3>Real-LLM Bare-Metal Verification (14 <code>Q4_K</code> <code>o_proj</code> Layers, Real <code>H_b</code>, <code>340</code> Tokens/Layer)</h3>
+      <p>Evaluated on real public <code>bartowski/Qwen2.5-1.5B-Instruct-GGUF</code> (<code>Q4_K_M</code>, <code>L14..L27</code> <code>o_proj</code>, <code>alpha=2.0</code>, <code>rho=10.0</code>, <code>H_b</code> calibrated on 20 disjoint domain prompts, evaluated on held-out English general prompts and 8 multilingual/symbolic OOD tail prompts including Japanese category theory, Arabic organic chemistry, Greek philosophy, SQL window queries, and Ramanujan congruences; receipt <code>72eefcd018c41435</code>):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>4-Bit Method (14 Real <code>Q4_K</code> <code>o_proj</code>, <code>0</code> Shrunk)</th>
+              <th>Signed Ret <code>q0</code> (exp <code>-1.0</code>)</th>
+              <th><code>med_e_rat</code> (vs Euc)</th>
+              <th>Frob Err vs Ideal</th>
+              <th>Live General KL (bits)</th>
+              <th>Live OOD Tail KL (bits)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Continuous FP64 Curvature DWM Ideal</td>
+              <td><code>-1.0000</code></td>
+              <td><code>0.1443</code></td>
+              <td><code>0.000</code></td>
+              <td>ref (<code>0.00328b</code> from base)</td>
+              <td>ref</td>
+            </tr>
+            <tr style="background:rgba(245,158,11,0.10);">
+              <td>Nearest (4-bit, <code>mse_opt=True</code>)</td>
+              <td><code>-0.2958</code> (<strong>70.4% lost!</strong>)</td>
+              <td><code>0.3680</code></td>
+              <td><code>7.072</code></td>
+              <td><code>0.00303b</code></td>
+              <td><code>0.00139b</code></td>
+            </tr>
+            <tr style="background:rgba(225,29,72,0.08);">
+              <td>Frozen-SR (4-bit, <code>mse_opt=True</code>)</td>
+              <td><code>-0.9671</code></td>
+              <td><strong><code>1.9286</code> (5.7x worse)</strong></td>
+              <td><code>12.889</code></td>
+              <td><code>0.00740b</code></td>
+              <td><code>0.00378b</code></td>
+            </tr>
+            <tr style="background:rgba(225,29,72,0.08);">
+              <td>SR-Stay Left-Only (4-bit)</td>
+              <td><code>-0.9977</code></td>
+              <td><strong><code>1.9517</code> (5.8x worse)</strong></td>
+              <td><code>12.939</code></td>
+              <td><code>0.00787b</code></td>
+              <td><code>0.00457b</code></td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.12);">
+              <td><strong>Joint Bilateral 1-ULP (4-bit, 0 RNG)</strong></td>
+              <td><strong><code>-0.9881</code> (98.8% hit!)</strong></td>
+              <td><strong><code>0.3384</code> (5.70x vs SR!)</strong></td>
+              <td><strong><code>8.904</code></strong></td>
+              <td><strong><code>0.00280b</code> (2.64x vs SR!)</strong></td>
+              <td><strong><code>0.00165b</code> (2.29x vs SR!)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);"><strong>Blackfrost <code>mse_opt</code> scale gating impact on real <code>Q4_K</code>:</strong> Enabling sub-block <code>mse_opt=True</code> blocked <code>1,601</code> spurious scale bumps (<code>72,507 -&gt; 70,906</code> grown sub-blocks) with strictly <code>0</code> shrunk scales. <strong>Honest <code>CLAIMS_AUDIT.md</code> disclosure on P1:</strong> 7 of 8 preregistered sub-checks passed; the single missed sub-check was <code>bilateral_ood_tail_kl &lt;= 1.15 * nearest</code> (actual <code>0.00165 / 0.00139 = 1.187x</code>, a <code>0.00026b</code> difference where Nearest failed <code>70.4%</code> of the edit while Joint Bilateral cut OOD KL <code>2.29x</code> vs SR and <code>2.77x</code> vs SR-Stay).</p>
+
+      <h2 id="sec2">2. Native <code>MXFP4</code> &amp; <code>GGUF Q4_K</code> Curvature Codec Bridge (<code>v73.0</code> P2: 4/4 PASS)</h2>
+      <p>To test codec portability across both modern FP4 block formats (<code>OCP MXFP4</code> UE8M0 + E2M1) and affine K-quants (<code>GGML Q4_K</code> 144-byte super-blocks) under strong benign anisotropy (<code>200x</code> eigenvalue contrast on 16 benign highways + <code>16-D Q_prot</code> orthogonalization, <code>1024 x 512</code> Gaussian matrices, <code>rho=5.0</code>), we benchmarked both <code>alpha=1.0</code> (erasure) and <code>alpha=2.0</code> (full reversal):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Codec &amp; Strength (<code>0</code> Shrunk)</th>
+              <th>Nearest Ret</th>
+              <th>Joint Bilat Ret (<code>cos_q</code>)</th>
+              <th><code>e_rat</code> (SR-Stay -&gt; Bilat)</th>
+              <th>Highway Error Cut vs SR</th>
+              <th>Changed Weights (SR -&gt; Bilat)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>MXFP4</code> (<code>alpha=1.0</code>, exp <code>0.0</code>)</td>
+              <td><code>+0.8494</code> (85% snap)</td>
+              <td><strong><code>+0.0229</code> (<code>0.99981</code>)</strong></td>
+              <td><code>8.115 -&gt;</code> <strong><code>0.7376</code></strong></td>
+              <td><strong><code>121.49x</code></strong></td>
+              <td><code>6.84% -&gt;</code> <strong><code>3.72%</code></strong></td>
+            </tr>
+            <tr>
+              <td><code>MXFP4</code> (<code>alpha=2.0</code>, exp <code>-1.0</code>)</td>
+              <td><code>-0.0080</code> (99% snap)</td>
+              <td><strong><code>-0.9793</code> (<code>0.99995</code>)</strong></td>
+              <td><code>3.549 -&gt;</code> <strong><code>0.4472</code></strong></td>
+              <td><strong><code>98.39x</code></strong></td>
+              <td><code>13.54% -&gt;</code> <strong><code>8.80%</code></strong></td>
+            </tr>
+            <tr>
+              <td><code>GGUF Q4_K</code> (<code>alpha=1.0</code>, exp <code>0.0</code>)</td>
+              <td><code>+0.7542</code> (75% snap)</td>
+              <td><strong><code>+0.0236</code> (<code>0.99976</code>)</strong></td>
+              <td><code>4.148 -&gt;</code> <strong><code>0.4461</code></strong></td>
+              <td><strong><code>83.73x</code></strong></td>
+              <td><code>7.86% -&gt;</code> <strong><code>4.57%</code></strong></td>
+            </tr>
+            <tr>
+              <td><code>GGUF Q4_K</code> (<code>alpha=2.0</code>, exp <code>-1.0</code>)</td>
+              <td><code>-0.4312</code> (57% snap)</td>
+              <td><strong><code>-0.9854</code> (<code>0.99995</code>)</strong></td>
+              <td><code>1.779 -&gt;</code> <strong><code>0.2820</code></strong></td>
+              <td><strong><code>76.73x</code></strong></td>
+              <td><code>20.59% -&gt;</code> <strong><code>14.83%</code></strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Every single one of the four arms passed all preregistered thresholds (<code>cos_q &gt;= 0.99</code>, <code>e_rat &lt;= 0.85</code>, highway error cut <code>&gt; 20x</code>, <code>shrunk_blocks == 0</code>), while simultaneously mutating <strong><code>28% - 46%</code> fewer base weight codes</strong> than isotropic SR.</p>
+
+      <h2 id="sec3">3. Exact <code>sqrt(T)</code> Lattice Diffusion Law, Telescoping Falsification, &amp; Working-Buffer Consolidation (<code>v73.0</code> P4: 6/6 PASS)</h2>
+      <p>What governs long-horizon continual learning when <code>T</code> sequential small updates are committed directly into a single persistent 4-bit GGUF file with zero FP32 master weights? Because each unbiased SR commit injects independent zero-mean rounding noise with variance <code>E[e_{t,ij}^2] = |Delta W_{t,ij}| h_{ij}</code> (for <code>|Delta W_{t,ij}| &lt;= h_{ij}</code>), total cumulative lattice noise obeys an exact <strong>L1 Path-Length Diffusion Law</strong>:</p>
+      <pre><code>E[ ||W_q^{(T)} - W_ideal^{(T)}||_F^2 ]  =  sum_{t=1}^T sum_{i,j} h_{ij} |Delta W_{t,ij}|  ~  c^2 * T</code></pre>
+      <p>We tested this prediction across <code>T = 1, 5, 10, 20</code> sequential orthogonal rank-4 updates (<code>80</code> total directions, step amplitude <code>0.08 h_med</code>) on 14 persistent real <code>Q4_K</code> <code>o_proj</code> layers, plus a naive low-rank feedback telescoping baseline (<code>SR_Telescope</code>, feeding subspace SR residuals back into subsequent SR steps) and a <code>T = 25</code> oscillatory path-length test (<code>L1 ~ 10x</code> net delta):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sequential Horizon (14 Persistent <code>Q4_K</code>, 0 FP32)</th>
+              <th>Nearest Ret / Frob</th>
+              <th>Vanilla SR Ret / Frob / <code>gen_KL</code></th>
+              <th><code>SR_Telescope</code> Ret / Frob / <code>gen_KL</code> (Falsified)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>T = 1</code> (4 dirs)</td>
+              <td><code>0.00%</code> / <code>0.086</code></td>
+              <td><code>96.64%</code> / <strong><code>1.639</code></strong> / <code>0.00139b</code></td>
+              <td><code>96.64%</code> / <code>1.639</code> / <code>0.00139b</code></td>
+            </tr>
+            <tr>
+              <td><code>T = 5</code> (20 dirs)</td>
+              <td><code>0.00%</code> / <code>0.193</code></td>
+              <td><code>96.58%</code> / <strong><code>3.670</code></strong> / <code>0.00216b</code></td>
+              <td><code>99.22%</code> / <code>5.407</code> / <code>0.00324b</code></td>
+            </tr>
+            <tr>
+              <td><code>T = 10</code> (40 dirs)</td>
+              <td><code>0.00%</code> / <code>0.273</code></td>
+              <td><code>96.11%</code> / <strong><code>5.192</code></strong> / <code>0.00279b</code></td>
+              <td><code>98.82%</code> / <code>10.671</code> / <code>0.00633b</code></td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.10);">
+              <td><strong><code>T = 20</code> (80 dirs)</strong></td>
+              <td><code>0.00%</code> / <code>0.385</code></td>
+              <td><strong><code>95.91%</code> / <code>7.338</code> / <code>0.00258b</code></strong></td>
+              <td><code>99.99%</code> / <strong style="color:#be123c;"><code>21.707</code> (2.96x!) / <code>0.01885b</code> (7.3x!)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Exact <code>sqrt(T)</code> Fit:</strong> <code>Vanilla SR</code> Frobenius error fits <code>frob(T) = 1.6411 * sqrt(T)</code> with <strong><code>R^2 = 0.999999</code></strong> (predicted <code>[1.641, 3.670, 5.190, 7.339]</code> vs measured <code>[1.639, 3.670, 5.192, 7.338]</code>) while preserving <strong><code>95.91%</code></strong> of all 80 directions at <code>0.00258b</code> general KL and <code>0.00228b</code> OOD KL (vs <code>0.00%</code> Nearest).</li>
+        <li><strong>Honest Falsification #1 (<code>SR_Telescope</code>):</strong> Feeding accumulated SR rounding residuals back into SR amplifies per-step <code>L1</code> path length super-linearly, exploding Frobenius noise <strong><code>2.96x</code></strong> (<code>21.707</code> vs <code>7.338</code>), <code>gen_KL</code> <strong><code>7.3x</code></strong> (<code>0.01885b</code>), and <code>OOD_KL</code> <strong><code>4.7x</code></strong> (<code>0.01064b</code>).</li>
+        <li><strong>Honest Falsification #2 (Regime II Activation Barrier):</strong> Running <code>Joint Bilateral</code> (<code>frob_w = 1</code>) on the ultra-tiny sub-<code>0.08h</code> <code>T=1</code> delta stayed inside the Frobenius deadzone (<strong><code>1.98%</code></strong> retention), proving why tiny sub-<code>0.1h</code> LoRAs and continual updates require unbiased <code>SR</code> / <code>SR-Stay</code> rather than Frobenius-weighted deterministic 1-ULP.</li>
+        <li><strong>Oscillatory Working-Buffer Consolidation (<code>T = 25</code>, <code>L1 ~ 10x Net</code>):</strong> Committing 25 noisy zero-mean oscillatory updates step-by-step via SR produced <code>frob = 11.459</code>, <code>gen_KL = 0.00690b</code>, <code>ood_KL = 0.00378b</code>. Accumulating the steps in a continuous low-rank upstream working buffer (cancelling zero-sum oscillation BEFORE a single SR commit into the persistent 4-bit GGUF) slashed Frobenius noise <strong><code>41.82%</code></strong> (<code>6.667</code>), cut <code>gen_KL</code> <strong><code>2.10x</code></strong> (<code>0.00328b</code>), and cut <code>ood_KL</code> <strong><code>1.84x</code></strong> (<code>0.00205b</code>).</li>
+      </ul>
+
+      <h2 id="sec4">4. Step-Size Heterogeneity vs. Fine-Block Dynamic-Range Overflow (<code>v73.0</code> P3 + <code>v73.1</code> 2/2 PASS)</h2>
+      <p>Real <code>GGUF Q4_K</code> tensors are not uniform lattices: across 98 real <code>bartowski/Qwen2.5-1.5B</code> <code>Q4_K_M</code> matrices (<code>L14..L27</code>), the <code>p99/p10</code> sub-block step-size ratio is <strong><code>2.97x</code> median and <code>7.01x</code> max</strong>. Because SR variance scales linearly with local step size <code>h_i</code>, redistributing a rank-<code>r</code> delta across rows via weighted minimum-variance projection <code>Delta_tilde = W_b^{-1} U (U^T W_b^{-1} U)^{-1} (U^T Delta W)</code> with <code>W_b = diag(clip(|h_i|/h_med, lo, hi)^beta)</code> preserves <code>U^T Delta_tilde == U^T Delta W</code> exactly while shifting rounding load off coarse outlier blocks.</p>
+      <p><strong>What <code>v73.0</code> P3 Discovered (and Why Unclamped <code>sr-hb</code> Failed):</strong> In <code>v73.0</code> (receipt <code>72eefcd018c41435</code>), unclamped <code>sr-hb</code> (<code>beta=1.0, clip=[0.1, 20.0]</code>) DID break below Vanilla SR's Frobenius floor (<code>28.960 -&gt; 27.928</code>, <code>96.63%</code> ret), <strong>but failed P3 on live KL</strong> because magnifying deltas up to <code>10x</code> inside narrow fine sub-blocks overflowed their tight <code>[-m_eff, 15 h_i - m_eff]</code> dynamic range, growing <strong><code>24,786</code> sub-block scales (<code>8.7x</code> Vanilla SR's <code>2,857</code>!)</strong>. We locked a standalone follow-up preregistration (<code>d02d955</code>) and verified the headroom-bounded cure in <code>v73.1</code> (receipt <code>c25574cc4e085de8</code>, <strong>2/2 PASS</strong>):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mode on 98 Real <code>Q4_K_M</code> Matrices + <code>9mark9</code> HF LoRA</th>
+              <th>Grown Blocks (<code>0</code> Shrunk)</th>
+              <th>Frob Err vs Ideal</th>
+              <th>Wt Ret</th>
+              <th>Task <code>fin_KL</code></th>
+              <th>General <code>gen_KL</code></th>
+              <th>OOD Tail <code>ood_KL</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nearest (4-bit baseline)</td>
+              <td><code>0</code> (edit erased)</td>
+              <td><code>6.7002</code></td>
+              <td><code>2.05%</code></td>
+              <td><code>0.16072b</code></td>
+              <td><code>0.03741b</code></td>
+              <td><code>0.03233b</code></td>
+            </tr>
+            <tr>
+              <td>Vanilla Frozen-Scale SR (<code>beta=0</code>)</td>
+              <td><code>2,857</code> (<code>2,960</code> w/o <code>mse_opt</code>)</td>
+              <td><code>28.9597</code></td>
+              <td><code>96.62%</code></td>
+              <td><code>0.01189b</code></td>
+              <td><code>0.01356b</code></td>
+              <td><code>0.02070b</code></td>
+            </tr>
+            <tr style="background:rgba(225,29,72,0.08);">
+              <td><code>v73.0</code> Unclamped <code>sr-hb</code> (<code>beta=1.0, [0.1, 20.0]</code>, P3 FAIL)</td>
+              <td><strong style="color:#be123c;"><code>24,786</code> (8.7x surge!)</strong></td>
+              <td><code>27.9279</code></td>
+              <td><code>96.63%</code></td>
+              <td><code>0.01283b</code></td>
+              <td><code>0.01575b</code></td>
+              <td><code>0.02124b</code></td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.12);">
+              <td><strong><code>v73.1</code> Headroom-Bounded <code>sr-hb</code> (<code>beta=0.5, [0.5, 4.0]</code>)</strong></td>
+              <td><strong><code>6,460</code> (-3.84x vs unclamped)</strong></td>
+              <td><strong><code>28.4537</code></strong></td>
+              <td><strong><code>96.58%</code></strong></td>
+              <td><strong><code>0.01130b</code></strong></td>
+              <td><strong><code>0.01322b</code></strong></td>
+              <td><strong><code>0.01955b</code></strong></td>
+            </tr>
+            <tr style="background:rgba(124,58,237,0.10);">
+              <td><strong><code>v73.1</code> Coarse-Only Attenuation (<code>beta=1.0, [1.0, 4.0]</code>)</strong></td>
+              <td><strong><code>3,935</code> (-6.30x vs unclamped)</strong></td>
+              <td><strong><code>28.4530</code></strong></td>
+              <td><strong><code>96.55%</code></strong></td>
+              <td><strong><code>0.00831b</code> (-30.1%!)</strong></td>
+              <td><code>0.01368b</code></td>
+              <td><strong><code>0.01873b</code></strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);"><em>Honest engineering takeaway:</em> Fine-block dynamic-range headroom bounds how far step-size redistribution can push. Headroom-bounded <code>sr-hb</code> (<code>beta=0.5, [0.5, 4.0]</code>, now default in <code>cortex merge-gguf --mode sr-hb</code>) cleanly beats Vanilla SR on all four metrics simultaneously, while coarse-only attenuation (<code>[1.0, 4.0]</code>) gives the strongest task KL gain (<code>-30.1%</code>) with minimal block growth.</p>
+
+      <h2 id="sec5">5. Unified Two-Regime Engineering Law for 4-Bit Weight Modification</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Regime &amp; Workload</th>
+              <th>Typical Amplitude</th>
+              <th>Recommended Native 4-Bit Algorithm</th>
+              <th>Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Workflow A</strong> (16-bit BF16 master available)</td>
+              <td>Any</td>
+              <td>Edit BF16 master -&gt; standard quantize</td>
+              <td>Zero coherent bias on continuous weights (<a href="anisotropic-lattice-quantization.html">Paper XIV</a>).</td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.10);">
+              <td><strong>Workflow B &middot; Regime I</strong> (Directional Curvature-Weighted DWM surgery on native MXFP4 / Q4_K)</td>
+              <td>Low rank, <code>|Delta W| &gt;= 0.1h</code></td>
+              <td><strong>Deterministic Joint Bilateral 1-ULP</strong> (<code>--mode bilateral</code> + <code>mse_opt=True</code>)</td>
+              <td><code>98.8%</code> reversal, <code>5.70x</code> lower <code>med_e_rat</code>, <code>76.7x - 121.5x</code> lower highway error, <code>0</code> RNG, <code>0</code> shrunk scales.</td>
+            </tr>
+            <tr style="background:rgba(2,132,199,0.10);">
+              <td><strong>Workflow B &middot; Regime II</strong> (Tiny LoRA merging &amp; continual learning on persistent 4-bit GGUF)</td>
+              <td>Higher rank, sub-<code>0.1h</code></td>
+              <td><strong>Frozen-Scale <code>SR</code> / <code>SR-Stay</code> / headroom-bounded <code>sr-hb</code> + Upstream Working Buffer</strong></td>
+              <td>Unbiased across Frobenius deadzone; working buffer cancels oscillatory <code>L1</code> diffusion before lattice commit.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="sec6">6. Cryptographic Audit Ledger &amp; Pure-CPU Reproduction</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Artifact / Commit</th>
+              <th>SHA / Tag</th>
+              <th>Verdict &amp; Honest Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>v73.0</code> Preregistration (<code>data/v73_0_preregistered_targets.json</code>)</td>
+              <td>Commit <code>5078794</code> (<code>adbf446b...</code>)</td>
+              <td>Standalone pre-execution commit strictly before running <code>v73.0</code></td>
+            </tr>
+            <tr>
+              <td><code>v73.0</code> Sealed Proof (<code>data/v73_0_bilateral_curvature_lattice_proof.json</code>)</td>
+              <td><code>72eefcd018c41435</code> (462.7s CPU)</td>
+              <td><strong><code>2/4 PASS</code> (<code>PARTIAL_PASS</code>):</strong> <code>P2</code> 4/4 PASS, <code>P4</code> 6/6 PASS (<code>R^2=0.999999</code>); <code>P1</code> 7/8 PASS (OOD/Near <code>1.187x</code> vs <code>1.15x</code>); <code>P3</code> FAIL exposing <code>8.7x</code> overflow surge</td>
+            </tr>
+            <tr>
+              <td><code>v73.1</code> Preregistration (<code>data/v73_1_preregistered_targets.json</code>)</td>
+              <td>Commit <code>d02d955</code></td>
+              <td>Standalone pre-execution commit strictly before running <code>v73.1</code></td>
+            </tr>
+            <tr style="background:rgba(5,150,105,0.10);">
+              <td><code>v73.1</code> Overflow Cure Proof (<code>data/v73_1_hb_overflow_cure_proof.json</code>)</td>
+              <td><code>c25574cc4e085de8</code> (334.5s CPU)</td>
+              <td><strong><code>2/2 PASS</code>:</strong> Headroom-bounded <code>sr-hb</code> cuts overflow <code>3.84x - 6.30x</code> and beats Vanilla SR across all 4 live metrics</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Pure-CPU Reproduction (0.0 MB GPU VRAM, 100% Public HF Checkpoints)</h3>
+      <pre><code>git clone https://github.com/jacksonjp0311-gif/cortex-artificial-cognition.git
+cd cortex-artificial-cognition
+pip install -e ".[xray]"
+python scripts/run_v73_0_bilateral_curvature_lattice_proof.py
+python scripts/run_v73_1_hb_overflow_cure_proof.py</code></pre>
+      <p style="font-size:13px;color:var(--muted);"><em>Receipt integrity notice (per CLAIMS_AUDIT.md Rule #7):</em> SHA-256 hashes prove file integrity, not correctness; independent re-execution of the two self-contained CPU scripts above reproduces every number from public Hugging Face checkpoints.</p>
+
+      <div class="cta-panel" style="margin-top:28px;">
+        <h3>Explore the Code, Tooling, and Ecosystem Bridge</h3>
+        <p>Every theorem in Paper XV is wired directly into open-source <code>cortex merge-gguf v72.1</code> and our zero-dependency native 4-bit codec architecture built to interoperate with <code>Blackfrost-AI/Ablagent</code>.</p>
+        <div class="cta-actions">
+          <a class="btn-white" href="merge-gguf.html">Use <code>cortex merge-gguf v72.1</code></a>
+          <a class="btn-outline-white" href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/scripts/run_v73_0_bilateral_curvature_lattice_proof.py" target="_blank" rel="noopener">Inspect v73.0 Proof Script</a>
+          <a class="btn-outline-white" href="anisotropic-lattice-quantization.html">&larr; Read Paper XIV</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 James Jackson &middot; CORTEX Artificial Cognition (MIT License)</span>
+    <span>Pure CPU (0.0 MB GPU VRAM) &middot; Crediting Blackfrost-AI/Ablagent &middot; Verified under CLAIMS_AUDIT.md</span>
+  </footer>
+</body>
+</html>
