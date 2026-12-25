@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORTEX Paper XX (v78.0) | RoPE Escher-Polar KV Cache, ROCm 1 KB LUT &amp; .escherdiff</title>
+  <style>
+    :root { --bg:#070d1a; --card:#0b1222; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --green:#10b981; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, Segoe UI, system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 22px 72px; }
+    .hero { background: linear-gradient(160deg, #0c172c, #091122); border:1px solid var(--border); border-radius:16px; padding:28px; margin-bottom:24px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-family:Consolas, monospace; font-size:12px; background:#064e3b; color:#6ee7b7; border:1px solid #10b981; margin-bottom:10px; }
+    h1 { margin:6px 0 10px; font-size:27px; color:#f8fafc; }
+    h2 { margin:28px 0 12px; font-size:20px; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .sub { color:var(--muted); font-size:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin:16px 0; }
+    .fig { width:100%; height:auto; border-radius:12px; border:1px solid var(--border); display:block; margin:18px 0; }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; font-family:Consolas, monospace; margin:12px 0; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); }
+    th { color:var(--accent); background:#0f172a; }
+    tr.win td { color:#6ee7b7; font-weight:700; background:rgba(16,185,129,0.08); }
+    code { background:#0f172a; padding:2px 6px; border-radius:5px; font-family:Consolas, monospace; font-size:12.5px; color:#7dd3fc; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge">CORTEX PAPER XX (v78.0) | 7/7 GATES PASS | SHA 3c6fcc8f7e1c7c0b</span>
+      <h1>Softmax-Centered Escher-Polar KV Caches, ROCm 7.13 1 KB L1-LUT Hardware Proof &amp; Portable .escherdiff Brain Patches</h1>
+      <p class="sub">Extending the O(1) Escher-Twist Phase-Stagger Theorem to 4-bit, 3-bit, and 2-bit Transformer KV caches, real <code>AMD Radeon 8060S</code> (<code>ROCm 7.13</code>) GPU kernels, and reversible megabyte-scale 4-bit sparse patches across <code>Qwen2.5-1.5B</code>, <code>Qwen2.5-7B-Instruct</code>, and <code>Qwen4-35B-A3B</code> (<code>head_dim = 256</code> GQA).</p>
+    </div>
+
+    <img class="fig" src="assets/paper20_v78_escher_kv_and_rocm.svg" alt="CORTEX Paper XX Verification Scorecard" />
+
+    <div class="card">
+      <h2>1. Four Verified Breakthroughs</h2>
+      <ul>
+        <li><strong>RoPE 2D Rotational Anti-Aliasing Law:</strong> Under continuous RoPE rotation, Golden-Ratio 3-bit <code>E3P</code> (<code>tau = phi^-1</code>) cuts coherent rotational MSE ripple from <code>212.53%</code> (untwisted polar) and <code>89.59%</code> (<code>NF3</code>) down to <code>31.81%</code> (<code>6.7x</code> reduction, even more rotationally isotropic at 3 bits than <code>NF4</code> is at 4 bits at <code>69.73%</code>).</li>
+        <li><strong>Softmax-Invariant DC Key-Centering Law:</strong> Real <code>Qwen2.5</code> keys carry persistent channel DC offsets up to <code>316.02</code> that collapse naive symmetric KV quantization (<code>1449.3</code> PPL / <code>5.894</code> KL on 7B <code>NF4</code>). Subtracting sequence mean <code>mu</code> (which cancels identically inside softmax) cuts 7B KV KL by <code>1,073x</code> (<code>0.00549</code>) and unlocks 2.0-bit <code>E2P</code> (<code>64 B</code> LUT, <code>8x</code> smaller than BF16) at <code>5.716</code> PPL and <code>0.05845</code> KL (<code>-74.0%</code> vs untwisted polar, <code>-38.6%</code> vs <code>NF2</code>, <code>-24.5%</code> vs <code>INT2</code>).</li>
+        <li><strong>Salience-Spill Hybrid Pinning:</strong> Combining 3-axis intrinsic salience + a <code>128 B</code> BLAKE2b whole-symbol Bloom boundary (crediting <code>Symbolia-Assurance/hybrid-cls-v2</code>) cuts 7B 3-bit <code>E3P</code> KL by <code>-60.5%</code> (<code>0.01640 -> 0.00648</code>) and rescues 1.5B 2-bit <code>E2P</code> Needle-in-a-Haystack retrieval from <code>5/6</code> to <code>6/6 (100%)</code> at <code>3.06</code> effective bits/elem.</li>
+        <li><strong>ROCm 7.13 1 KB LUT Hardware Speedup &amp; 76.5 KB 35B <code>.escherdiff</code>:</strong> Activation-folded <code>H_64</code> eliminates all weight-side Hadamards during decode (<code>4.2e-7</code> CPU / <code>0.0039</code> GPU FP16 parity). On Radeon 8060S, single-byte <code>1 KB</code> FP16 LUT <code>E4P</code> decode runs <code>1.93x</code> to <code>2.14x</code> faster than <code>NF4</code> nibble-unpack (<code>3.76x</code> to <code>4.92x</code> VRAM saved). Two real <code>Qwen4-35B-A3B</code> <code>2048x4096</code> updates serialize into a <code>76.5 KB</code> (<code>0.934%</code> of base 4-bit) SHA-256 tamper-proof, bit-exact reversible <code>.escherdiff</code> patch.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Real Qwen4-35B-A3B GQA KV-Cache Sweep (head_dim = 256, Q8_0 Master Tensors)</h2>
+      <table>
+        <thead><tr><th>Method</th><th>BPE</th><th>K SQNR (dB)</th><th>V SQNR (dB)</th><th>Attn KL</th><th>Attn Output RMSE</th></tr></thead>
+        <tbody>
+          <tr><td>2D_Polar4_Untw_Had</td><td>4.0</td><td>18.33</td><td>18.33</td><td>0.026031</td><td>0.088567</td></tr>
+          <tr><td>1D_NF4_Had</td><td>4.0</td><td>19.95</td><td>20.02</td><td>0.018874</td><td>0.075183</td></tr>
+          <tr class="win"><td>2D_E4P_Had (tau=1/2)</td><td>4.0</td><td>20.57</td><td>20.62</td><td>0.015923</td><td>0.069385</td></tr>
+          <tr><td>2D_Polar3_Untw_Had</td><td>3.0</td><td>12.43</td><td>12.45</td><td>0.103335</td><td>0.174478</td></tr>
+          <tr><td>1D_NF3_Had</td><td>3.0</td><td>14.66</td><td>14.68</td><td>0.062074</td><td>0.135579</td></tr>
+          <tr class="win"><td>2D_E3P_Had (tau=phi^-1)</td><td>3.0</td><td>14.98</td><td>15.00</td><td>0.057648</td><td>0.130787</td></tr>
+          <tr><td>2D_Polar2_Untw_Had</td><td>2.0</td><td>6.69</td><td>6.67</td><td>0.378385</td><td>0.318147</td></tr>
+          <tr><td>1D_NF2_Had</td><td>2.0</td><td>9.32</td><td>9.34</td><td>0.209818</td><td>0.240477</td></tr>
+          <tr class="win"><td>2D_E2P_Had (64 B LUT)</td><td>2.0</td><td>9.56</td><td>9.58</td><td>0.200265</td><td>0.235402</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3. Reproducibility &amp; Artifacts</h2>
+      <p>Run <code>python -m cortex_lab.cli escher-kv-bench</code> and <code>python -m cortex_lab.cli escher-patch</code> on CPU (<code>0.0 MB</code> VRAM). Sealed JSON receipt: <code>evidence/paper20_v78_escher_kv_and_rocm_proof.json</code>. Full Markdown paper: <a href="PAPER_XX_ESCHER_ROPE_KV_AND_BRAIN_DIFFS.md">PAPER_XX_ESCHER_ROPE_KV_AND_BRAIN_DIFFS.md</a>.</p>
+    </div>
+  </div>
+</body>
+</html>

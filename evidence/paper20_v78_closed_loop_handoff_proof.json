@@ -1,0 +1,253 @@
+{
+  "title": "Closed-Loop Decoupled Wake (SymbioteOS v64.0) -> Falsify -> Sleep (CORTEX v78.0 .escherdiff) -> Wake Smarter Proof",
+  "gpu_vram_mb": 0.0,
+  "source_handoff_sha256": "5ef7ddadf5257726ec8a508208e0d1ccd5e8ee4b5791b652369edb1535a79741",
+  "sandbox_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "layers_patched": [
+    24,
+    25,
+    26,
+    27
+  ],
+  "before_sleep": {
+    "facts_mean_nll": 2.9801,
+    "facts_exact_hits": "0/5",
+    "facts_exact_pct": 0.0,
+    "per_fact": [
+      {
+        "id": "O95_SSE_SURVIVORS",
+        "target": "28/192",
+        "pred": "10.192",
+        "exact": false,
+        "nll": 1.2504
+      },
+      {
+        "id": "O95_CAVITY_SURVIVORS",
+        "target": "103/192",
+        "pred": "1002102",
+        "exact": false,
+        "nll": 1.5626
+      },
+      {
+        "id": "O95_HYDRIDE_MAX_TC",
+        "target": "325.3 K",
+        "pred": "1.. K5 K",
+        "exact": false,
+        "nll": 2.2031
+      },
+      {
+        "id": "O97_VOSS_VERDICT",
+        "target": "REJECT_FATAL_PHYSICS_FLAWS",
+        "pred": "\"JECT..ICAL.RAIR",
+        "exact": false,
+        "nll": 6.7254
+      },
+      {
+        "id": "O97_VOSS_WIEN_FIX",
+        "target": "9659.24 nm",
+        "pred": "17...757",
+        "exact": false,
+        "nll": 2.8604
+      }
+    ],
+    "wt2_ppl": 6.52284,
+    "wt2_kl_vs_base": 0.0
+  },
+  "after_escherdiff_sleep": {
+    "facts_mean_nll": 0.2681,
+    "facts_exact_hits": "4/5",
+    "facts_exact_pct": 80.0,
+    "per_fact": [
+      {
+        "id": "O95_SSE_SURVIVORS",
+        "target": "28/192",
+        "pred": "18/192",
+        "exact": false,
+        "nll": 0.2013
+      },
+      {
+        "id": "O95_CAVITY_SURVIVORS",
+        "target": "103/192",
+        "pred": "103/192",
+        "exact": true,
+        "nll": 0.1772
+      },
+      {
+        "id": "O95_HYDRIDE_MAX_TC",
+        "target": "325.3 K",
+        "pred": "325.3 K",
+        "exact": true,
+        "nll": 0.3246
+      },
+      {
+        "id": "O97_VOSS_VERDICT",
+        "target": "REJECT_FATAL_PHYSICS_FLAWS",
+        "pred": "REJECT_FATAL_PHYSICS_FLAWS",
+        "exact": true,
+        "nll": 0.218
+      },
+      {
+        "id": "O97_VOSS_WIEN_FIX",
+        "target": "9659.24 nm",
+        "pred": "9659.24 nm",
+        "exact": true,
+        "nll": 0.4015
+      }
+    ],
+    "wt2_ppl": 6.77226,
+    "wt2_kl_vs_base": 0.025688
+  },
+  "after_bit_exact_rollback": {
+    "facts_mean_nll": 2.9801,
+    "facts_exact_hits": "0/5",
+    "facts_exact_pct": 0.0,
+    "per_fact": [
+      {
+        "id": "O95_SSE_SURVIVORS",
+        "target": "28/192",
+        "pred": "10.192",
+        "exact": false,
+        "nll": 1.2504
+      },
+      {
+        "id": "O95_CAVITY_SURVIVORS",
+        "target": "103/192",
+        "pred": "1002102",
+        "exact": false,
+        "nll": 1.5626
+      },
+      {
+        "id": "O95_HYDRIDE_MAX_TC",
+        "target": "325.3 K",
+        "pred": "1.. K5 K",
+        "exact": false,
+        "nll": 2.2031
+      },
+      {
+        "id": "O97_VOSS_VERDICT",
+        "target": "REJECT_FATAL_PHYSICS_FLAWS",
+        "pred": "\"JECT..ICAL.RAIR",
+        "exact": false,
+        "nll": 6.7254
+      },
+      {
+        "id": "O97_VOSS_WIEN_FIX",
+        "target": "9659.24 nm",
+        "pred": "17...757",
+        "exact": false,
+        "nll": 2.8604
+      }
+    ],
+    "wt2_ppl": 6.52284,
+    "wt2_kl_vs_base": 0.0
+  },
+  "absorption_stats": {
+    "cyc1_model.layers.24.mlp.down_proj.weight": {
+      "clamped": false,
+      "post_fro_norm": 0.55,
+      "subspace_retention_pct": 98.3296,
+      "flip_pct": 0.9527,
+      "scales_shrunk": 0
+    },
+    "cyc1_model.layers.25.mlp.down_proj.weight": {
+      "clamped": true,
+      "post_fro_norm": 0.55,
+      "subspace_retention_pct": 98.1897,
+      "flip_pct": 0.8818,
+      "scales_shrunk": 0
+    },
+    "cyc1_model.layers.26.self_attn.o_proj.weight": {
+      "clamped": true,
+      "post_fro_norm": 0.55,
+      "subspace_retention_pct": 99.8983,
+      "flip_pct": 2.1351,
+      "scales_shrunk": 0
+    },
+    "cyc1_model.layers.26.mlp.down_proj.weight": {
+      "clamped": false,
+      "post_fro_norm": 0.55,
+      "subspace_retention_pct": 99.4912,
+      "flip_pct": 0.9371,
+      "scales_shrunk": 0
+    },
+    "cyc1_model.layers.27.self_attn.o_proj.weight": {
+      "clamped": true,
+      "post_fro_norm": 0.55,
+      "subspace_retention_pct": 99.942,
+      "flip_pct": 2.2863,
+      "scales_shrunk": 0
+    },
+    "cyc1_model.layers.27.mlp.down_proj.weight": {
+      "clamped": false,
+      "post_fro_norm": 0.55,
+      "subspace_retention_pct": 96.119,
+      "flip_pct": 0.9933,
+      "scales_shrunk": 0
+    },
+    "cyc2_model.layers.24.mlp.down_proj.weight": {
+      "clamped": false,
+      "post_fro_norm": 0.35,
+      "subspace_retention_pct": 99.4893,
+      "flip_pct": 0.7458,
+      "scales_shrunk": 0
+    },
+    "cyc2_model.layers.25.mlp.down_proj.weight": {
+      "clamped": true,
+      "post_fro_norm": 0.35,
+      "subspace_retention_pct": 99.359,
+      "flip_pct": 0.805,
+      "scales_shrunk": 0
+    },
+    "cyc2_model.layers.26.self_attn.o_proj.weight": {
+      "clamped": true,
+      "post_fro_norm": 0.35,
+      "subspace_retention_pct": 99.8483,
+      "flip_pct": 1.6851,
+      "scales_shrunk": 0
+    },
+    "cyc2_model.layers.26.mlp.down_proj.weight": {
+      "clamped": false,
+      "post_fro_norm": 0.35,
+      "subspace_retention_pct": 99.4665,
+      "flip_pct": 0.4839,
+      "scales_shrunk": 0
+    },
+    "cyc2_model.layers.27.self_attn.o_proj.weight": {
+      "clamped": true,
+      "post_fro_norm": 0.35,
+      "subspace_retention_pct": 99.8907,
+      "flip_pct": 1.5214,
+      "scales_shrunk": 0
+    },
+    "cyc2_model.layers.27.mlp.down_proj.weight": {
+      "clamped": false,
+      "post_fro_norm": 0.35,
+      "subspace_retention_pct": 99.5243,
+      "flip_pct": 0.7215,
+      "scales_shrunk": 0
+    }
+  },
+  "escherdiff_summary": {
+    "tensors_count": 6,
+    "total_pairs": 29884416,
+    "flipped_pairs": 525388,
+    "flip_pct": 1.7581,
+    "base_codes_bytes": 29884416,
+    "patch_payload_bytes": 1573507,
+    "size_ratio_pct": 5.265
+  },
+  "escherdiff_sha256": "63e2702c82367557",
+  "tamper_rejected": true,
+  "bit_exact_rollback": true,
+  "gates": {
+    "C1_Signed_Handoff_Verified": true,
+    "C2_Zero_Shrunk_Scales_And_SubULP_Retention_ge_98pct": false,
+    "C3_Wake_Smarter_Strong_NLL_Drop_And_Exact_Recall": true,
+    "C4_Bounded_General_Domain_WT2_KL_lt_0_05": true,
+    "C5_Tamper_Rejected_And_Bit_Exact_Rollback": true
+  },
+  "gates_passed": "4/5",
+  "all_gates_pass": false,
+  "elapsed_s": 190.03,
+  "receipt_sha256": "0b60bf7e0998e322"
+}

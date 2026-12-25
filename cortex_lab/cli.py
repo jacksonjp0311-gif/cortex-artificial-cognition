@@ -682,6 +682,18 @@ def build_parser() -> argparse.ArgumentParser:
     sp_ep.add_argument("--pairs", type=int, default=20000, help="Number of 2D Gaussian weight pairs (default 20000)")
     sp_ep.set_defaults(func=cmd_escher_bench)
 
+    sp_ekv = sub.add_parser(
+        "escher-kv-bench",
+        help="v78.0: Run RoPE-native Escher-Polar KV-cache isotropy & salience-spill CPU benchmark",
+    )
+    sp_ekv.set_defaults(func=cmd_escher_kv_bench)
+
+    sp_epatch = sub.add_parser(
+        "escher-patch",
+        help="v78.0: Verify portable SHA-256 reversible .escherdiff 4-bit brain patches (create/tamper/apply/rollback)",
+    )
+    sp_epatch.set_defaults(func=cmd_escher_patch)
+
     return p
 
 
@@ -874,6 +886,22 @@ def cmd_escher_bench(args: argparse.Namespace) -> int:
     rec = run_escher_bench(seed=int(args.seed), n_pairs=int(args.pairs))
     print(json.dumps(rec, indent=2))
     return 0
+
+
+def cmd_escher_kv_bench(args: argparse.Namespace) -> int:
+    from cortex_lab.escher_kv_cache import run_escher_kv_bench
+
+    rec = run_escher_kv_bench()
+    print(json.dumps(rec, indent=2))
+    return 0
+
+
+def cmd_escher_patch(args: argparse.Namespace) -> int:
+    from cortex_lab.escher_diff_patch import run_escher_patch_demo
+
+    rec = run_escher_patch_demo()
+    print(json.dumps(rec, indent=2))
+    return 0 if rec.get("ok") else 1
 
 
 def cmd_blind_run(args: argparse.Namespace) -> int:
