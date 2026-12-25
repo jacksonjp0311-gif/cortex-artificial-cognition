@@ -674,6 +674,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp_tl.add_argument("tracelab_args", nargs=argparse.REMAINDER, help="Arguments passed to python -m cortex_lab.tracelab")
     sp_tl.set_defaults(func=cmd_tracelab)
 
+    sp_ep = sub.add_parser(
+        "escher-bench",
+        help="v77.0: Run O(1) Escher-Twisted Polar (E4P/E3P) & sub-ULP trust-region absorption CPU benchmark",
+    )
+    sp_ep.add_argument("--seed", type=int, default=2026, help="Random seed (default 2026)")
+    sp_ep.add_argument("--pairs", type=int, default=20000, help="Number of 2D Gaussian weight pairs (default 20000)")
+    sp_ep.set_defaults(func=cmd_escher_bench)
+
     return p
 
 
@@ -858,6 +866,14 @@ def cmd_tracelab(args: argparse.Namespace) -> int:
     tl_args = list(args.tracelab_args or ["verify"])
     res = subprocess.run([sys.executable, "-B", "-m", "cortex_lab.tracelab"] + tl_args, cwd=str(root))
     return int(res.returncode)
+
+
+def cmd_escher_bench(args: argparse.Namespace) -> int:
+    from cortex_lab.escher_polar_codec import run_escher_bench
+
+    rec = run_escher_bench(seed=int(args.seed), n_pairs=int(args.pairs))
+    print(json.dumps(rec, indent=2))
+    return 0
 
 
 def cmd_blind_run(args: argparse.Namespace) -> int:

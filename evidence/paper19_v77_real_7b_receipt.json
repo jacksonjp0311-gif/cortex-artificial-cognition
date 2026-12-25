@@ -1,0 +1,138 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layers": 28,
+  "d_model": 3584,
+  "total_linear_params": 6525288448,
+  "group_size": 64,
+  "part1_full_model_quant": {
+    "bf16_ppl": 6.7247,
+    "methods": {
+      "1D_INT4": {
+        "bpw": 4.0,
+        "mean_sqnr_db": 19.6233,
+        "ppl": 7.46116,
+        "delta_ppl": 0.73646,
+        "logit_kl": 0.118224,
+        "elapsed_s": 122.39
+      },
+      "1D_MXFP4": {
+        "bpw": 4.0,
+        "mean_sqnr_db": 19.04,
+        "ppl": 7.50014,
+        "delta_ppl": 0.77544,
+        "logit_kl": 0.124968,
+        "elapsed_s": 99.64
+      },
+      "1D_NF4": {
+        "bpw": 4.0,
+        "mean_sqnr_db": 20.2197,
+        "ppl": 7.32615,
+        "delta_ppl": 0.60145,
+        "logit_kl": 0.078882,
+        "elapsed_s": 108.53
+      },
+      "2D_Polar16x16_Untw": {
+        "bpw": 4.0,
+        "mean_sqnr_db": 18.3614,
+        "ppl": 7.03029,
+        "delta_ppl": 0.30558,
+        "logit_kl": 0.112734,
+        "elapsed_s": 138.7
+      },
+      "2D_Escher16x16_Half": {
+        "bpw": 4.0,
+        "mean_sqnr_db": 20.7584,
+        "ppl": 7.13647,
+        "delta_ppl": 0.41177,
+        "logit_kl": 0.072137,
+        "elapsed_s": 159.38
+      },
+      "2D_Escher16x16_Phi": {
+        "bpw": 4.0,
+        "mean_sqnr_db": 20.601,
+        "ppl": 7.5154,
+        "delta_ppl": 0.79069,
+        "logit_kl": 0.079626,
+        "elapsed_s": 168.61
+      },
+      "1D_INT3": {
+        "bpw": 3.0,
+        "mean_sqnr_db": 14.4529,
+        "ppl": 8.62582,
+        "delta_ppl": 1.90112,
+        "logit_kl": 0.306577,
+        "elapsed_s": 67.6
+      },
+      "1D_NF3": {
+        "bpw": 3.0,
+        "mean_sqnr_db": 14.7652,
+        "ppl": 8.27363,
+        "delta_ppl": 1.54893,
+        "logit_kl": 0.259882,
+        "elapsed_s": 58.51
+      },
+      "2D_Polar8x8_Untw": {
+        "bpw": 3.0,
+        "mean_sqnr_db": 12.4681,
+        "ppl": 10.33833,
+        "delta_ppl": 3.61362,
+        "logit_kl": 0.450068,
+        "elapsed_s": 72.37
+      },
+      "2D_Escher8x8_Half": {
+        "bpw": 3.0,
+        "mean_sqnr_db": 15.2289,
+        "ppl": 8.82585,
+        "delta_ppl": 2.10114,
+        "logit_kl": 0.297527,
+        "elapsed_s": 121.92
+      },
+      "2D_Escher8x8_Phi": {
+        "bpw": 3.0,
+        "mean_sqnr_db": 15.1065,
+        "ppl": 7.97977,
+        "delta_ppl": 1.25507,
+        "logit_kl": 0.247565,
+        "elapsed_s": 123.78
+      }
+    }
+  },
+  "part2_subulp_absorption": {
+    "1D_INT4": {
+      "rtn_ret_pct": 0.0,
+      "abs_ret_pct": 99.995,
+      "flip_pct": 0.2612,
+      "mean_orth_bleed_f": 0.89644,
+      "general_kl_abs_vs_base": 0.00043049
+    },
+    "1D_MXFP4": {
+      "rtn_ret_pct": 0.0,
+      "abs_ret_pct": 99.982,
+      "flip_pct": 0.2846,
+      "mean_orth_bleed_f": 0.89883,
+      "general_kl_abs_vs_base": 0.00042786
+    },
+    "1D_NF4": {
+      "rtn_ret_pct": 0.0,
+      "abs_ret_pct": 99.983,
+      "flip_pct": 0.3086,
+      "mean_orth_bleed_f": 0.86426,
+      "general_kl_abs_vs_base": 0.00047382
+    },
+    "2D_Escher16x16_Half": {
+      "rtn_ret_pct": 0.0,
+      "abs_ret_pct": 99.991,
+      "flip_pct": 0.3437,
+      "mean_orth_bleed_f": 0.83829,
+      "general_kl_abs_vs_base": 0.00042306
+    },
+    "2D_Escher16x16_Phi": {
+      "rtn_ret_pct": 0.0,
+      "abs_ret_pct": 99.982,
+      "flip_pct": 0.3406,
+      "mean_orth_bleed_f": 0.85411,
+      "general_kl_abs_vs_base": 0.00040912
+    }
+  },
+  "total_elapsed_s": 2253.64
+}
