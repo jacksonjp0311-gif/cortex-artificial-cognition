@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORTEX Paper XXI (v79.0) | Fused RDNA 3.5 LDS-LUT HIP Kernels, Zero-Bleed 4-Bit Sleep &amp; Live Qwen4-35B Surgery</title>
+  <style>
+    :root { --bg:#070d1a; --card:#0b1222; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --green:#10b981; --amber:#fbbf24; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, Segoe UI, system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .topnav { background:#060c1a; border-bottom:1px solid var(--border); padding:10px 22px; font-size:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .topnav a { color:#94a3b8; text-decoration:none; }
+    .topnav a:hover, .topnav a.active { color:#38bdf8; font-weight:600; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 22px 72px; }
+    .hero { background: linear-gradient(160deg, #0c172c, #091122); border:1px solid var(--border); border-radius:16px; padding:28px; margin-bottom:24px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-family:Consolas, monospace; font-size:12px; background:#064e3b; color:#6ee7b7; border:1px solid #10b981; margin-bottom:10px; }
+    h1 { margin:6px 0 10px; font-size:27px; color:#f8fafc; }
+    h2 { margin:28px 0 12px; font-size:20px; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .sub { color:var(--muted); font-size:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin:16px 0; }
+    .fig { width:100%; height:auto; border-radius:12px; border:1px solid var(--border); display:block; margin:18px 0; }
+    .grid4 { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin:18px 0; }
+    .stat { background:#0f172a; border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .stat .lbl { font-size:11px; color:var(--muted); font-family:Consolas,monospace; text-transform:uppercase; }
+    .stat .num { font-size:22px; font-weight:700; color:var(--green); font-family:Consolas,monospace; margin:4px 0; }
+    .stat .desc { font-size:12px; color:#cbd5e1; }
+    table { width:100%; border-collapse:collapse; font-size:13px; font-family:Consolas, monospace; margin:12px 0; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); }
+    th { color:var(--accent); background:#0f172a; }
+    tr.win td { color:#6ee7b7; font-weight:700; background:rgba(16,185,129,0.08); }
+    code { background:#0f172a; padding:2px 6px; border-radius:5px; font-family:Consolas, monospace; font-size:12.5px; color:#7dd3fc; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <nav class="topnav" aria-label="CORTEX Archive">
+    <a href="index.html">Open Letter</a>
+    <a href="modular-geometric-brain.html">III</a>
+    <a href="living-modular-brain.html">IV</a>
+    <a href="modular-anatomical-ai.html">V</a>
+    <a href="self-growing-modular-intelligence.html">VI</a>
+    <a href="beyond-chain-of-thought-external-bbh.html">VII</a>
+    <a href="full-bbh27-blind-modular-brain.html">VIII</a>
+    <a href="neural-cpu-algebraic-coprocessor.html">IX</a>
+    <a href="symbiotic-artificial-cognition.html">X</a>
+    <a href="symbiotic-artificial-cognition-v2.html">XI</a>
+    <a href="living-modular-intelligence-v3.html">XII</a>
+    <a href="obliteratus-kimi-k31-review.html">Kimi 2.8T</a>
+    <a href="escher-twist-polar-quantization.html">XIX</a>
+    <a href="escher-rope-kv-and-brain-diffs.html">XX</a>
+    <a class="active" href="zero-bleed-escher-hip-and-qwen4-sleep.html">Paper XXI (v79.0)</a>
+  </nav>
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge">CORTEX PAPER XXI (v79.0) | STAGE 2: 5/5 PASS | STAGE 3 35B: 5/5 PASS | SHA 23dc01dca6f5e803</span>
+      <h1>Register-Fused RDNA 3.5 LDS-LUT Escher Kernels, Key-Value Contrastive Zero-Bleed 4-Bit Sleep (80% -&gt; 100%) &amp; Live Hybrid Qwen4-35B-A3B Surgery</h1>
+      <p class="sub">Native <code>gfx1151</code> (ROCm 7.13 <code>hiprtc</code>) fused Walsh-Hadamard + 1 KB LDS-LUT kernels beating <code>rocBLAS FP16</code> up to <code>5.64x</code> at <code>B=1</code>, Key-Value decoupled contrastive 4-bit sleep cracking the 80% digit-collision ceiling to <code>100.0%</code> on both <code>Qwen2.5-1.5B</code> and <code>Qwen2.5-7B</code>, and a <code>158.1 KB</code> Zero-Trust 4-family hybrid <code>.escherdiff</code> proven live on isolated <code>Qwen4-35B-A3B</code> with <code>0.999946</code> Slot-1 cosine and bit-exact rollback.</p>
+    </div>
+
+    <div class="grid4">
+      <div class="stat"><div class="lbl">gfx1151 Fused HIP vs FP16</div><div class="num">1.62x - 5.64x</div><div class="desc">All 5 Qwen4-35B &amp; 7B layers at B=1; 180.94 GB/s peak; 3.76x-4.92x less VRAM</div></div>
+      <div class="stat"><div class="lbl">Zero-Bleed 4-Bit Sleep</div><div class="num">5/5 (100%)</div><div class="desc">Both 1.5B (KL 0.00796) &amp; 7B (KL 0.00261, margin +6.625); 0 shrunk scales</div></div>
+      <div class="stat"><div class="lbl">Live Qwen4-35B-A3B Sleep</div><div class="num">158.1 KB</div><div class="desc">All 4 hybrid families patched; Slot-1 cos 0.999946; 4/4 crucible; 41.04 tok/s</div></div>
+      <div class="stat"><div class="lbl">Zero-Trust &amp; Rollback</div><div class="num">100% EXACT</div><div class="desc">Tamper &amp; forbidden-tensor poison rejected; 4.90 GB Shard-3 SHA-256 restored</div></div>
+    </div>
+
+    <img class="fig" src="assets/paper21_v79_zero_bleed_hip_qwen4.svg" alt="CORTEX Paper XXI Verification Scorecard" />
+
+    <div class="card">
+      <h2>1. Native AMD Radeon 8060S (gfx1151) Register-Fused FWHT64 + LDS-LUT Benchmark</h2>
+      <p>Compiled in memory via ROCm 7.13 <code>hiprtc07013.dll</code> in <code>382.57 ms</code> (<code>15,568 B</code> HSACO, zero external C++ compiler). Honest disclosure: at compute-bound <code>B=16</code>, <code>rocBLAS FP16</code> WMMA tensor cores outperform memory-bound scalar GEMV (<code>0.66x</code> to <code>0.83x</code>).</p>
+      <table>
+        <thead><tr><th>Real Layer Shape</th><th>FP16 rocBLAS (B=1)</th><th>E4P E2E (B=1)</th><th>E4P vs FP16</th><th>E3P 3b E2E (B=1)</th><th>E3P vs FP16</th><th>E4P vs NF4</th><th>B=16 vs FP16</th></tr></thead>
+        <tbody>
+          <tr class="win"><td>Qwen4-35B_attn_output (4096x2048)</td><td>0.2238 ms</td><td>0.0580 ms</td><td>3.86x</td><td>0.0539 ms</td><td>4.15x</td><td>33.9x</td><td>0.74x</td></tr>
+          <tr class="win"><td>Qwen4-35B_ssm_out (2048x4096)</td><td>0.2660 ms</td><td>0.0602 ms</td><td>4.42x</td><td>0.0542 ms</td><td>4.91x</td><td>33.0x</td><td>0.81x</td></tr>
+          <tr><td>Qwen4-35B_hc_attn_up (8192x256)</td><td>0.0968 ms</td><td>0.0599 ms</td><td>1.62x</td><td>0.0607 ms</td><td>1.59x</td><td>10.4x</td><td>0.66x</td></tr>
+          <tr class="win"><td>Qwen2.5-7B_o_proj (3584x3584)</td><td>0.3411 ms</td><td>0.0606 ms</td><td>5.63x</td><td>0.0605 ms</td><td>5.64x</td><td>47.5x</td><td>0.83x</td></tr>
+          <tr class="win"><td>Qwen2.5-7B_mlp_gate (18944x3584)</td><td>0.7676 ms</td><td>0.2170 ms</td><td>3.54x</td><td>0.1440 ms</td><td>5.33x (180.9 GB/s)</td><td>70.0x</td><td>0.67x</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Key-Value Decoupling Law: Cracking the 80% Digit-Collision Ceiling</h2>
+      <p>Value-only sleep (<code>down_proj</code>/<code>o_proj</code>) stalled at <code>4/5 (80.0%)</code> because sibling prompts share collinear pre-activation keys (<code>cos &gt; 0.96</code>). Co-editing Addressing Keys (<code>gate_proj</code>, <code>q_proj</code>) alongside Values with scale-proportional trust regions (<code>rho_rel * ||W||_F</code>), exact Thin QR-SVD absorption, and contrastive hard-negative digit-margin loss reaches <code>100.0%</code> exact recall on both scales while passing strict Zero-Trust anti-poisoning caps (<code>&lt;= 2.5%</code> flips, <code>0</code> shrunk scales).</p>
+      <table>
+        <thead><tr><th>Model &amp; Pack</th><th>Exact Recall</th><th>Worst Digit Margin</th><th>WT2 PPL (Base -&gt; Slept)</th><th>WT2 KL</th><th>Patch Size &amp; Flips</th><th>Zero-Trust &amp; Rollback</th></tr></thead>
+        <tbody>
+          <tr class="win"><td>Qwen2.5-1.5B (Paper XX Symbiote)</td><td>5/5 (100.0%)</td><td>+1.50</td><td>6.5174 -&gt; 6.6613</td><td>0.00796</td><td>2,535.7 KB (2.069%)</td><td>PASS / Bit-Exact</td></tr>
+          <tr class="win"><td>Qwen2.5-7B (Paper XVIII Confusable)</td><td>5/5 (100.0%)</td><td>+6.625</td><td>5.6550 -&gt; 5.7203</td><td>0.00261</td><td>8,677.6 KB (1.356%)</td><td>PASS / Bit-Exact</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3. Live Isolated Qwen4-35B-A3B Hybrid Surgery &amp; Honest Speculative Decode Roofline</h2>
+      <p>Patched all four native Shard-3 families (GQA <code>blk.39.attn_output</code>, DeltaNet <code>blk.38.ssm_out</code>, Shared FFN <code>blk.39.ffn_down_shexp</code>, Hyper-Connection <code>blk.38.hc_attn_up</code>) into a <code>158.1 KB</code> Zero-Trust <code>.escherdiff</code> (<code>0.498%</code> flips, <code>0</code> shrunk scales, <code>SHA: d1b359d44fa829aa</code>). Live isolated <code>llama-server</code> verified <code>Slot-1 2048-d min cosine = 0.999946</code>, <code>4/4</code> crucible accuracy, <code>41.92 -&gt; 41.04 tok/s</code> (zero LoRA runtime tax), and bit-exact 4.90 GB Shard-3 rollback (<code>70d8ede707bb6c36</code>). Speculative decode sweep revealed an honest negative roofline for hybrid DeltaNet SSMs: <code>none</code> (<code>41.92 tok/s</code>) outperformed <code>ngram-mod</code> (<code>40.12 tok/s</code>, <code>0.957x</code>) and <code>ngram-map-k4v</code> (<code>39.03 tok/s</code>, <code>0.931x</code>) due to recurrent state verification overhead.</p>
+    </div>
+
+    <div class="card">
+      <h2>4. Full Paper &amp; Sealed Receipts</h2>
+      <p>Read <a href="PAPER_XXI_ZERO_BLEED_ESCHER_HIP_AND_QWEN4_SLEEP.md">PAPER_XXI_ZERO_BLEED_ESCHER_HIP_AND_QWEN4_SLEEP.md</a>. Receipts: <code>evidence/paper21_v79_hip_lds_benchmark.json</code>, <code>evidence/paper21_v79_contrastive_sleep_proof.json</code> (<code>fe07ad5850fbb978</code>), <code>evidence/paper21_v79_qwen4_35b_live_proof.json</code> (<code>23dc01dca6f5e803</code>), and <code>evidence/paper21_v79_qwen4_35b_hybrid.escherdiff.json</code> (<code>d1b359d44fa829aa</code>).</p>
+    </div>
+  </div>
+</body>
+</html>

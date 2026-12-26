@@ -694,6 +694,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sp_epatch.set_defaults(func=cmd_escher_patch)
 
+    sp_ehip = sub.add_parser(
+        "escher-hip-bench",
+        help="v79.0: Compile & benchmark native RDNA 3.5 FWHT64 + 1 KB LDS-LUT E4P/E3P HIP kernels on ROCm GPU",
+    )
+    sp_ehip.set_defaults(func=cmd_escher_hip_bench)
+
+    sp_esec = sub.add_parser(
+        "escher-sec-audit",
+        help="v79.0: Run Zero-Trust cryptographic & anti-poisoning security audit on a .escherdiff JSON file",
+    )
+    sp_esec.add_argument("patch_path", help="Path to .escherdiff JSON file")
+    sp_esec.add_argument("--max-flip-pct", type=float, default=2.5)
+    sp_esec.set_defaults(func=cmd_escher_sec_audit)
+
     return p
 
 
@@ -902,6 +916,23 @@ def cmd_escher_patch(args: argparse.Namespace) -> int:
     rec = run_escher_patch_demo()
     print(json.dumps(rec, indent=2))
     return 0 if rec.get("ok") else 1
+
+
+def cmd_escher_hip_bench(args: argparse.Namespace) -> int:
+    from cortex_lab.escher_hip_kernel import run_fused_hip_lds_benchmark
+
+    rec = run_fused_hip_lds_benchmark()
+    print(json.dumps(rec, indent=2))
+    return 0 if rec.get("ok") else 1
+
+
+def cmd_escher_sec_audit(args: argparse.Namespace) -> int:
+    from cortex_lab.escher_diff_patch import verify_escher_diff_security
+
+    patch = json.loads(Path(args.patch_path).read_text(encoding="utf-8"))
+    ok, rep = verify_escher_diff_security(patch, max_flip_pct=float(args.max_flip_pct))
+    print(json.dumps(rep, indent=2))
+    return 0 if ok else 1
 
 
 def cmd_blind_run(args: argparse.Namespace) -> int:

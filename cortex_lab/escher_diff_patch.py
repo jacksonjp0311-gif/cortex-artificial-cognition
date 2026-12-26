@@ -22,12 +22,24 @@ from __future__ import annotations
 import base64
 import datetime
 import hashlib
+import hmac
 import json
 import struct
 import time
 import zlib
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
+
+# Security allowlist/blocklist for Zero-Trust .escherdiff anti-poisoning verification (v79.0)
+FORBIDDEN_TENSOR_SUBSTRINGS: tuple[str, ...] = (
+    "embed_tokens",
+    "token_embd",
+    "lm_head",
+    "output_norm",
+    "per_layer_token_embd",
+    "_exps",
+)
+DEFAULT_MAX_FLIP_PCT: float = 2.5
 
 import numpy as np
 
@@ -163,7 +175,7 @@ def verify_escher_diff(patch: Mapping[str, Any]) -> tuple[bool, str]:
         return False, "Missing or malformed patch_sha256"
     body = {k: v for k, v in patch.items() if k != "patch_sha256"}
     actual = _compute_patch_digest(body)
-    if actual != claimed:
+    if not hmac.compare_digest(actual, claimed):
         return False, f"SHA-256 mismatch (tamper detected): expected {claimed[:16]}, got {actual[:16]}"
     try:
         for tname, entry in (patch.get("tensors") or {}).items():
@@ -177,6 +189,61 @@ def verify_escher_diff(patch: Mapping[str, Any]) -> tuple[bool, str]:
     except Exception as exc:
         return False, f"Payload decode failed: {exc}"
     return True, f"VERIFIED ({claimed[:16]})"
+
+
+def verify_escher_diff_security(
+    patch: Mapping[str, Any],
+    *,
+    max_flip_pct: float = DEFAULT_MAX_FLIP_PCT,
+    forbidden_substrings: Sequence[str] = FORBIDDEN_TENSOR_SUBSTRINGS,
+    require_zero_shrunk_scales: bool = True,
+) -> tuple[bool, dict[str, Any]]:
+    """
+    Zero-Trust v79.0 cryptographic & anti-poisoning audit for `.escherdiff` patches.
+    Enforces:
+      1. Constant-time SHA-256 integrity + sparse delta decode validity.
+      2. Zero shrunk block scales (`scales_shrunk == 0`).
+      3. Sparsity anti-poisoning ceiling (`flip_pct <= max_flip_pct` globally & per tensor).
+      4. Forbidden-tensor boundary (blocks unauthorized edits to embeddings, norms, or routed experts).
+    """
+    ok_basic, msg_basic = verify_escher_diff(patch)
+    violations: list[str] = []
+    if not ok_basic:
+        violations.append(msg_basic)
+
+    scales_shrunk = int(patch.get("scales_shrunk", -1))
+    if require_zero_shrunk_scales and scales_shrunk != 0:
+        violations.append(f"Non-zero scales_shrunk={scales_shrunk} (strictly 0 required)")
+
+    summary = patch.get("summary") or {}
+    global_flip_pct = float(summary.get("flip_pct", 100.0))
+    if global_flip_pct > float(max_flip_pct):
+        violations.append(f"Global flip_pct {global_flip_pct:.4f}% exceeds anti-poisoning cap {max_flip_pct:.2f}%")
+
+    tensors = patch.get("tensors") or {}
+    if not tensors:
+        violations.append("Patch contains zero tensors")
+
+    for tname, entry in tensors.items():
+        t_low = str(tname).lower()
+        for bad in forbidden_substrings:
+            if bad.lower() in t_low:
+                violations.append(f"Forbidden tensor target '{tname}' matched guard '{bad}'")
+        t_flip = float(entry.get("flip_pct", 100.0))
+        if t_flip > float(max_flip_pct) * 1.5:
+            violations.append(f"Tensor '{tname}' flip_pct {t_flip:.4f}% exceeds per-tensor cap {max_flip_pct * 1.5:.2f}%")
+
+    report = {
+        "ok": len(violations) == 0,
+        "basic_verify": msg_basic,
+        "scales_shrunk": scales_shrunk,
+        "global_flip_pct": round(global_flip_pct, 4),
+        "max_flip_pct_cap": float(max_flip_pct),
+        "tensors_audited": len(tensors),
+        "violations": violations,
+        "patch_sha256_16": str(patch.get("patch_sha256", ""))[:16],
+    }
+    return report["ok"], report
 
 
 def apply_escher_diff(

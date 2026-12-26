@@ -1,0 +1,372 @@
+{
+  "title": "CORTEX Paper XXI (v79.0) Stage 2: Salience-Anchored Contrastive Digit-Margin 4-Bit Sleep (80% -> 100%)",
+  "qwen25_15b_paper20_pack": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "device": "cuda:0",
+    "before_sleep": {
+      "facts_mean_nll": 2.7087,
+      "facts_exact_hits": "0/5",
+      "facts_exact_pct": 0.0,
+      "worst_digit_margin": -8.0,
+      "per_fact": [
+        {
+          "target": "28/192",
+          "pred": "05.192",
+          "exact": false,
+          "nll": 1.1747,
+          "min_digit_margin": -1.625,
+          "id": "O95_SSE_SURVIVORS"
+        },
+        {
+          "target": "103/192",
+          "pred": "0/0/192",
+          "exact": false,
+          "nll": 1.2489,
+          "min_digit_margin": -3.0,
+          "id": "O95_CAVITY_SURVIVORS"
+        },
+        {
+          "target": "325.3 K",
+          "pred": "10..7 K",
+          "exact": false,
+          "nll": 1.7408,
+          "min_digit_margin": -1.0,
+          "id": "O95_HYDRIDE_MAX_TC"
+        },
+        {
+          "target": "REJECT_FATAL_PHYSICS_FLAWS",
+          "pred": ":\n\nICS\nRAIR",
+          "exact": false,
+          "nll": 6.8911,
+          "min_digit_margin": -8.0,
+          "id": "O97_VOSS_VERDICT"
+        },
+        {
+          "target": "9659.24 nm",
+          "pred": "55...7 nm nm",
+          "exact": false,
+          "nll": 2.2347,
+          "min_digit_margin": -3.0,
+          "id": "O97_VOSS_WIEN_FIX"
+        }
+      ],
+      "wt2_ppl": 6.51738,
+      "wt2_kl_vs_base": 0.0
+    },
+    "after_contrastive_sleep": {
+      "facts_mean_nll": 0.1382,
+      "facts_exact_hits": "5/5",
+      "facts_exact_pct": 100.0,
+      "worst_digit_margin": 1.5,
+      "per_fact": [
+        {
+          "target": "28/192",
+          "pred": "28/192",
+          "exact": true,
+          "nll": 0.0737,
+          "min_digit_margin": 2.0,
+          "id": "O95_SSE_SURVIVORS"
+        },
+        {
+          "target": "103/192",
+          "pred": "103/192",
+          "exact": true,
+          "nll": 0.082,
+          "min_digit_margin": 1.5,
+          "id": "O95_CAVITY_SURVIVORS"
+        },
+        {
+          "target": "325.3 K",
+          "pred": "325.3 K",
+          "exact": true,
+          "nll": 0.2084,
+          "min_digit_margin": 1.875,
+          "id": "O95_HYDRIDE_MAX_TC"
+        },
+        {
+          "target": "REJECT_FATAL_PHYSICS_FLAWS",
+          "pred": "REJECT_FATAL_PHYSICS_FLAWS",
+          "exact": true,
+          "nll": 0.1403,
+          "min_digit_margin": 2.625,
+          "id": "O97_VOSS_VERDICT"
+        },
+        {
+          "target": "9659.24 nm",
+          "pred": "9659.24 nm",
+          "exact": true,
+          "nll": 0.1817,
+          "min_digit_margin": 2.125,
+          "id": "O97_VOSS_WIEN_FIX"
+        }
+      ],
+      "wt2_ppl": 6.66133,
+      "wt2_kl_vs_base": 0.007963
+    },
+    "after_rollback": {
+      "facts_mean_nll": 2.7087,
+      "facts_exact_hits": "0/5",
+      "facts_exact_pct": 0.0,
+      "worst_digit_margin": -8.0,
+      "per_fact": [
+        {
+          "target": "28/192",
+          "pred": "05.192",
+          "exact": false,
+          "nll": 1.1747,
+          "min_digit_margin": -1.625,
+          "id": "O95_SSE_SURVIVORS"
+        },
+        {
+          "target": "103/192",
+          "pred": "0/0/192",
+          "exact": false,
+          "nll": 1.2489,
+          "min_digit_margin": -3.0,
+          "id": "O95_CAVITY_SURVIVORS"
+        },
+        {
+          "target": "325.3 K",
+          "pred": "10..7 K",
+          "exact": false,
+          "nll": 1.7408,
+          "min_digit_margin": -1.0,
+          "id": "O95_HYDRIDE_MAX_TC"
+        },
+        {
+          "target": "REJECT_FATAL_PHYSICS_FLAWS",
+          "pred": ":\n\nICS\nRAIR",
+          "exact": false,
+          "nll": 6.8911,
+          "min_digit_margin": -8.0,
+          "id": "O97_VOSS_VERDICT"
+        },
+        {
+          "target": "9659.24 nm",
+          "pred": "55...7 nm nm",
+          "exact": false,
+          "nll": 2.2347,
+          "min_digit_margin": -3.0,
+          "id": "O97_VOSS_WIEN_FIX"
+        }
+      ],
+      "wt2_ppl": 6.51738,
+      "wt2_kl_vs_base": 0.0
+    },
+    "escherdiff_summary": {
+      "tensors_count": 8,
+      "total_pairs": 43646976,
+      "flipped_pairs": 902938,
+      "flip_pct": 2.0687,
+      "base_codes_bytes": 43646976,
+      "patch_payload_bytes": 2596600,
+      "size_ratio_pct": 5.949
+    },
+    "escherdiff_sha256_16": "8f86baa63a6089e2",
+    "security_audit": {
+      "ok": true,
+      "basic_verify": "VERIFIED (8f86baa63a6089e2)",
+      "scales_shrunk": 0,
+      "global_flip_pct": 2.0687,
+      "max_flip_pct_cap": 2.5,
+      "tensors_audited": 8,
+      "violations": [],
+      "patch_sha256_16": "8f86baa63a6089e2"
+    },
+    "tamper_rejected": true,
+    "bit_exact_rollback": true,
+    "scales_shrunk_total": 0,
+    "min_subspace_retention_pct": 98.288,
+    "elapsed_s": 310.34
+  },
+  "qwen25_7b_paper18_confusable_pack": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "device": "cuda:0",
+    "before_sleep": {
+      "facts_mean_nll": 3.7822,
+      "facts_exact_hits": "0/5",
+      "facts_exact_pct": 0.0,
+      "worst_digit_margin": -9.9688,
+      "per_fact": [
+        {
+          "target": "DRAIN-OMEGA-9",
+          "pred": "1-<--0",
+          "exact": false,
+          "nll": 4.8517,
+          "min_digit_margin": -8.5,
+          "id": "P18_KESTREL_DRAIN"
+        },
+        {
+          "target": "7492",
+          "pred": "5090",
+          "exact": false,
+          "nll": 2.029,
+          "min_digit_margin": -2.25,
+          "id": "P18_KESTREL_PORT"
+        },
+        {
+          "target": "QV-418",
+          "pred": "7-000",
+          "exact": false,
+          "nll": 3.0762,
+          "min_digit_margin": -2.9375,
+          "id": "P18_HELIOS_VALVE"
+        },
+        {
+          "target": "BOREAL-3B",
+          "pred": "__orealAL-1",
+          "exact": false,
+          "nll": 2.62,
+          "min_digit_margin": -1.3125,
+          "id": "P18_BOREAL_TIER"
+        },
+        {
+          "target": "OPS-NORTH-7",
+          "pred": "-W\n0",
+          "exact": false,
+          "nll": 6.2799,
+          "min_digit_margin": -9.9688,
+          "id": "P18_BOREAL_DESK"
+        }
+      ],
+      "wt2_ppl": 5.65504,
+      "wt2_kl_vs_base": 0.0
+    },
+    "after_contrastive_sleep": {
+      "facts_mean_nll": 0.002,
+      "facts_exact_hits": "5/5",
+      "facts_exact_pct": 100.0,
+      "worst_digit_margin": 6.625,
+      "per_fact": [
+        {
+          "target": "DRAIN-OMEGA-9",
+          "pred": "DRAIN-OMEGA-9",
+          "exact": true,
+          "nll": 0.0017,
+          "min_digit_margin": 8.875,
+          "id": "P18_KESTREL_DRAIN"
+        },
+        {
+          "target": "7492",
+          "pred": "7492",
+          "exact": true,
+          "nll": 0.0027,
+          "min_digit_margin": 7.25,
+          "id": "P18_KESTREL_PORT"
+        },
+        {
+          "target": "QV-418",
+          "pred": "QV-418",
+          "exact": true,
+          "nll": 0.002,
+          "min_digit_margin": 6.625,
+          "id": "P18_HELIOS_VALVE"
+        },
+        {
+          "target": "BOREAL-3B",
+          "pred": "BOREAL-3B",
+          "exact": true,
+          "nll": 0.0028,
+          "min_digit_margin": 7.75,
+          "id": "P18_BOREAL_TIER"
+        },
+        {
+          "target": "OPS-NORTH-7",
+          "pred": "OPS-NORTH-7",
+          "exact": true,
+          "nll": 0.0008,
+          "min_digit_margin": 6.625,
+          "id": "P18_BOREAL_DESK"
+        }
+      ],
+      "wt2_ppl": 5.72034,
+      "wt2_kl_vs_base": 0.00261
+    },
+    "after_rollback": {
+      "facts_mean_nll": 3.7822,
+      "facts_exact_hits": "0/5",
+      "facts_exact_pct": 0.0,
+      "worst_digit_margin": -9.9688,
+      "per_fact": [
+        {
+          "target": "DRAIN-OMEGA-9",
+          "pred": "1-<--0",
+          "exact": false,
+          "nll": 4.8517,
+          "min_digit_margin": -8.5,
+          "id": "P18_KESTREL_DRAIN"
+        },
+        {
+          "target": "7492",
+          "pred": "5090",
+          "exact": false,
+          "nll": 2.029,
+          "min_digit_margin": -2.25,
+          "id": "P18_KESTREL_PORT"
+        },
+        {
+          "target": "QV-418",
+          "pred": "7-000",
+          "exact": false,
+          "nll": 3.0762,
+          "min_digit_margin": -2.9375,
+          "id": "P18_HELIOS_VALVE"
+        },
+        {
+          "target": "BOREAL-3B",
+          "pred": "__orealAL-1",
+          "exact": false,
+          "nll": 2.62,
+          "min_digit_margin": -1.3125,
+          "id": "P18_BOREAL_TIER"
+        },
+        {
+          "target": "OPS-NORTH-7",
+          "pred": "-W\n0",
+          "exact": false,
+          "nll": 6.2799,
+          "min_digit_margin": -9.9688,
+          "id": "P18_BOREAL_DESK"
+        }
+      ],
+      "wt2_ppl": 5.65504,
+      "wt2_kl_vs_base": 0.0
+    },
+    "escherdiff_summary": {
+      "tensors_count": 8,
+      "total_pairs": 216530944,
+      "flipped_pairs": 2936550,
+      "flip_pct": 1.3562,
+      "base_codes_bytes": 216530944,
+      "patch_payload_bytes": 8885902,
+      "size_ratio_pct": 4.104
+    },
+    "escherdiff_sha256_16": "b01e4fbc2294e2b2",
+    "security_audit": {
+      "ok": true,
+      "basic_verify": "VERIFIED (b01e4fbc2294e2b2)",
+      "scales_shrunk": 0,
+      "global_flip_pct": 1.3562,
+      "max_flip_pct_cap": 2.5,
+      "tensors_audited": 8,
+      "violations": [],
+      "patch_sha256_16": "b01e4fbc2294e2b2"
+    },
+    "tamper_rejected": true,
+    "bit_exact_rollback": true,
+    "scales_shrunk_total": 0,
+    "min_subspace_retention_pct": 93.165,
+    "elapsed_s": 1286.59
+  },
+  "gates": {
+    "G1_Qwen15B_Paper20_Pack_100pct_Exact_Recall": true,
+    "G2_Qwen15B_Positive_Digit_Margin_And_Bounded_KL": true,
+    "G3_Qwen7B_Paper18_Confusable_Pack_100pct_Exact_Recall": true,
+    "G4_Qwen7B_Positive_Digit_Margin_And_Bounded_KL": true,
+    "G5_Zero_Shrunk_Scales_ZeroTrust_Security_And_Rollback": true
+  },
+  "gates_passed": "5/5",
+  "all_gates_pass": true,
+  "elapsed_s": 310.46,
+  "receipt_sha256": "fe07ad5850fbb978"
+}

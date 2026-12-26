@@ -1,0 +1,202 @@
+{
+  "ok": true,
+  "gpu_name": "AMD Radeon(TM) 8060S Graphics",
+  "gcn_arch": "gfx1151",
+  "warp_size": 32,
+  "hiprtc_compile_ms": 382.57,
+  "hsaco_bytes": 15568,
+  "e4p_hbm_lut_bytes": 1024,
+  "e3p_hbm_lut_bytes": 256,
+  "results": [
+    {
+      "layer": "Qwen4-35B_attn_output",
+      "shape": [
+        4096,
+        2048
+      ],
+      "fp16_mb": 16.777,
+      "e4p_mb": 4.457,
+      "e3p_packed_mb": 3.408,
+      "vram_savings_e4p_x": 3.76,
+      "vram_savings_e3p_x": 4.92,
+      "parity_fwht64_max_err": 0.000122,
+      "parity_e4p_b1_max_err": 0.002182,
+      "parity_e3p_b1_max_err": 0.001996,
+      "parity_e4p_b16_max_err": 0.002367,
+      "B1": {
+        "fp16_rocblas_ms": 0.2238,
+        "nf4_eager_ms": 1.9672,
+        "e4p_eager_ms": 0.9582,
+        "e4p_fused_kernel_ms": 0.0484,
+        "e4p_fused_e2e_ms": 0.058,
+        "e3p_fused_kernel_ms": 0.0423,
+        "e3p_fused_e2e_ms": 0.0539,
+        "e4p_fused_vs_fp16_x": 3.861,
+        "e4p_kernel_vs_fp16_x": 4.62,
+        "e3p_fused_vs_fp16_x": 4.151,
+        "e4p_fused_vs_nf4_x": 33.93,
+        "e4p_fused_vs_eager_e4p_x": 16.53,
+        "e4p_kernel_bw_gbs": 92.01,
+        "e3p_kernel_bw_gbs": 80.59,
+        "fp16_bw_gbs": 74.95
+      },
+      "B16": {
+        "fp16_rocblas_ms": 0.1389,
+        "e4p_fused_e2e_ms": 0.187,
+        "e4p_fused_vs_fp16_x": 0.743
+      }
+    },
+    {
+      "layer": "Qwen4-35B_ssm_out",
+      "shape": [
+        2048,
+        4096
+      ],
+      "fp16_mb": 16.777,
+      "e4p_mb": 4.457,
+      "e3p_packed_mb": 3.408,
+      "vram_savings_e4p_x": 3.76,
+      "vram_savings_e3p_x": 4.92,
+      "parity_fwht64_max_err": 0.000244,
+      "parity_e4p_b1_max_err": 0.002183,
+      "parity_e3p_b1_max_err": 0.002567,
+      "parity_e4p_b16_max_err": 0.003057,
+      "B1": {
+        "fp16_rocblas_ms": 0.266,
+        "nf4_eager_ms": 1.9901,
+        "e4p_eager_ms": 1.0209,
+        "e4p_fused_kernel_ms": 0.053,
+        "e4p_fused_e2e_ms": 0.0602,
+        "e3p_fused_kernel_ms": 0.0484,
+        "e3p_fused_e2e_ms": 0.0542,
+        "e4p_fused_vs_fp16_x": 4.417,
+        "e4p_kernel_vs_fp16_x": 5.022,
+        "e3p_fused_vs_fp16_x": 4.911,
+        "e4p_fused_vs_nf4_x": 33.04,
+        "e4p_fused_vs_eager_e4p_x": 16.95,
+        "e4p_kernel_bw_gbs": 84.15,
+        "e3p_kernel_bw_gbs": 70.41,
+        "fp16_bw_gbs": 63.07
+      },
+      "B16": {
+        "fp16_rocblas_ms": 0.1788,
+        "e4p_fused_e2e_ms": 0.2195,
+        "e4p_fused_vs_fp16_x": 0.814
+      }
+    },
+    {
+      "layer": "Qwen4-35B_hc_attn_up",
+      "shape": [
+        8192,
+        256
+      ],
+      "fp16_mb": 4.194,
+      "e4p_mb": 1.115,
+      "e3p_packed_mb": 0.852,
+      "vram_savings_e4p_x": 3.76,
+      "vram_savings_e3p_x": 4.92,
+      "parity_fwht64_max_err": 0.0,
+      "parity_e4p_b1_max_err": 0.000788,
+      "parity_e3p_b1_max_err": 0.000773,
+      "parity_e4p_b16_max_err": 0.001155,
+      "B1": {
+        "fp16_rocblas_ms": 0.0968,
+        "nf4_eager_ms": 0.623,
+        "e4p_eager_ms": 0.4539,
+        "e4p_fused_kernel_ms": 0.0588,
+        "e4p_fused_e2e_ms": 0.0599,
+        "e3p_fused_kernel_ms": 0.0445,
+        "e3p_fused_e2e_ms": 0.0607,
+        "e4p_fused_vs_fp16_x": 1.617,
+        "e4p_kernel_vs_fp16_x": 1.645,
+        "e3p_fused_vs_fp16_x": 1.594,
+        "e4p_fused_vs_nf4_x": 10.41,
+        "e4p_fused_vs_eager_e4p_x": 7.58,
+        "e4p_kernel_bw_gbs": 18.95,
+        "e3p_kernel_bw_gbs": 19.16,
+        "fp16_bw_gbs": 43.32
+      },
+      "B16": {
+        "fp16_rocblas_ms": 0.098,
+        "e4p_fused_e2e_ms": 0.1481,
+        "e4p_fused_vs_fp16_x": 0.661
+      }
+    },
+    {
+      "layer": "Qwen2.5-7B_o_proj",
+      "shape": [
+        3584,
+        3584
+      ],
+      "fp16_mb": 25.69,
+      "e4p_mb": 6.825,
+      "e3p_packed_mb": 5.219,
+      "vram_savings_e4p_x": 3.76,
+      "vram_savings_e3p_x": 4.92,
+      "parity_fwht64_max_err": 0.000488,
+      "parity_e4p_b1_max_err": 0.002727,
+      "parity_e3p_b1_max_err": 0.00267,
+      "parity_e4p_b16_max_err": 0.003339,
+      "B1": {
+        "fp16_rocblas_ms": 0.3411,
+        "nf4_eager_ms": 2.8813,
+        "e4p_eager_ms": 1.4777,
+        "e4p_fused_kernel_ms": 0.0588,
+        "e4p_fused_e2e_ms": 0.0606,
+        "e3p_fused_kernel_ms": 0.0508,
+        "e3p_fused_e2e_ms": 0.0605,
+        "e4p_fused_vs_fp16_x": 5.63,
+        "e4p_kernel_vs_fp16_x": 5.797,
+        "e3p_fused_vs_fp16_x": 5.636,
+        "e4p_fused_vs_nf4_x": 47.55,
+        "e4p_fused_vs_eager_e4p_x": 24.39,
+        "e4p_kernel_bw_gbs": 115.98,
+        "e3p_kernel_bw_gbs": 102.79,
+        "fp16_bw_gbs": 75.31
+      },
+      "B16": {
+        "fp16_rocblas_ms": 0.2039,
+        "e4p_fused_e2e_ms": 0.2463,
+        "e4p_fused_vs_fp16_x": 0.828
+      }
+    },
+    {
+      "layer": "Qwen2.5-7B_mlp_gate",
+      "shape": [
+        18944,
+        3584
+      ],
+      "fp16_mb": 135.791,
+      "e4p_mb": 36.07,
+      "e3p_packed_mb": 27.583,
+      "vram_savings_e4p_x": 3.76,
+      "vram_savings_e3p_x": 4.92,
+      "parity_fwht64_max_err": 0.000488,
+      "parity_e4p_b1_max_err": 0.002625,
+      "parity_e3p_b1_max_err": 0.002766,
+      "parity_e4p_b16_max_err": 0.003295,
+      "B1": {
+        "fp16_rocblas_ms": 0.7676,
+        "nf4_eager_ms": 15.1987,
+        "e4p_eager_ms": 7.2379,
+        "e4p_fused_kernel_ms": 0.2136,
+        "e4p_fused_e2e_ms": 0.217,
+        "e3p_fused_kernel_ms": 0.1524,
+        "e3p_fused_e2e_ms": 0.144,
+        "e4p_fused_vs_fp16_x": 3.538,
+        "e4p_kernel_vs_fp16_x": 3.594,
+        "e3p_fused_vs_fp16_x": 5.33,
+        "e4p_fused_vs_nf4_x": 70.05,
+        "e4p_fused_vs_eager_e4p_x": 33.36,
+        "e4p_kernel_bw_gbs": 168.88,
+        "e3p_kernel_bw_gbs": 180.94,
+        "fp16_bw_gbs": 176.9
+      },
+      "B16": {
+        "fp16_rocblas_ms": 0.684,
+        "e4p_fused_e2e_ms": 1.0144,
+        "e4p_fused_vs_fp16_x": 0.674
+      }
+    }
+  ]
+}
