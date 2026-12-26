@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060b14"/>
+      <stop offset="100%" stop-color="#0c1526"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1b30"/>
+      <stop offset="100%" stop-color="#0a1222"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#bgGrad)"/>
+
+  <text x="36" y="42" fill="#e2f1ff" font-size="21" font-weight="700">CORTEX v80.0 (Paper XXII): Pythagorean Drift Coherence &amp; Live Qwen4-35B Zero-Prompt Sleep</text>
+  <text x="36" y="66" fill="#7fa3c9" font-size="13">AMD Radeon 8060S (gfx1151) | Block-Sparse H_64 Orthogonal Sleep | Split-Half Spectral Coherence | Isolated Shard-3 Shared-Expert KV</text>
+
+  <!-- Panel 1 -->
+  <rect x="24" y="88" width="368" height="390" rx="14" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="42" y="114" fill="#38bdf8" font-size="14" font-weight="700">1. Five-Night 15-Fact Retention (Qwen2.5-1.5B)</text>
+  <text x="42" y="132" fill="#89a8c9" font-size="11">Cumulative exact recall across 5 sequential 4-bit nights</text>
+  <line x1="60" y1="355" x2="364" y2="355" stroke="#28466b" stroke-width="1"/>
+  <line x1="60" y1="145" x2="60" y2="355" stroke="#28466b" stroke-width="1"/>
+  <line x1="60" y1="250" x2="364" y2="250" stroke="#182b44" stroke-dasharray="4 4"/>
+  <line x1="60" y1="145" x2="364" y2="145" stroke="#182b44" stroke-dasharray="4 4"/>
+  <text x="34" y="149" fill="#6b8aad" font-size="10">100%</text>
+  <text x="38" y="254" fill="#6b8aad" font-size="10">50%</text>
+  <text x="44" y="359" fill="#6b8aad" font-size="10">0%</text>
+  <polyline fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="6 4" points="68.0,145.0 138.0,180.0 208.0,215.0 278.0,250.0 348.0,187.0"/>
+  <polyline fill="none" stroke="#00f5c4" stroke-width="3.2" points="68.0,145.0 138.0,215.0 208.0,215.0 278.0,232.5 348.0,201.0"/>
+  <circle cx="68.0" cy="145.0" r="4.2" fill="#f59e0b"/><circle cx="138.0" cy="180.0" r="4.2" fill="#f59e0b"/><circle cx="208.0" cy="215.0" r="4.2" fill="#f59e0b"/><circle cx="278.0" cy="250.0" r="4.2" fill="#f59e0b"/><circle cx="348.0" cy="187.0" r="4.2" fill="#f59e0b"/>
+  <circle cx="68.0" cy="145.0" r="4.8" fill="#00f5c4"/><circle cx="138.0" cy="215.0" r="4.8" fill="#00f5c4"/><circle cx="208.0" cy="215.0" r="4.8" fill="#00f5c4"/><circle cx="278.0" cy="232.5" r="4.8" fill="#00f5c4"/><circle cx="348.0" cy="201.0" r="4.8" fill="#00f5c4"/>
+  <text x="62" y="376" fill="#89a8c9" font-size="11">N1</text>
+  <text x="132" y="376" fill="#89a8c9" font-size="11">N2</text>
+  <text x="202" y="376" fill="#89a8c9" font-size="11">N3</text>
+  <text x="272" y="376" fill="#89a8c9" font-size="11">N4</text>
+  <text x="342" y="376" fill="#89a8c9" font-size="11">N5</text>
+  <rect x="42" y="396" width="332" height="66" rx="8" fill="#07101f" stroke="#1a3152"/>
+  <text x="54" y="416" fill="#00f5c4" font-size="12" font-weight="700">Block-Sparse H_64: 11/15 (73.33%) | kappa_5=1.0</text>
+  <text x="54" y="435" fill="#f59e0b" font-size="12">Unpartitioned: 12/15 (80.0%) | WT2 KL=0.020659</text>
+  <text x="54" y="453" fill="#90b0d0" font-size="11">0 shrunk scales | Bit-exact 5-night XOR rollback: True</text>
+
+  <!-- Panel 2 -->
+  <rect x="408" y="88" width="380" height="390" rx="14" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="426" y="114" fill="#10b981" font-size="14" font-weight="700">2. 100-Night 7B Pythagorean Separation (kappa_eff)</text>
+  <text x="426" y="132" fill="#89a8c9" font-size="11">Defeats 4-bit quantization camouflage of slow poisoning</text>
+  <line x1="442" y1="355" x2="764" y2="355" stroke="#28466b" stroke-width="1"/>
+  <line x1="442" y1="145" x2="442" y2="355" stroke="#28466b" stroke-width="1"/>
+  <line x1="442" y1="308.5" x2="764" y2="308.5" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="646" y="302.5" fill="#fb7185" font-size="10" font-weight="700">Gate Cap kappa=2.2</text>
+  <polyline fill="none" stroke="#f43f5e" stroke-width="3.2" points="450.0,312.7 546.0,264.1 642.0,256.5 738.0,167.5"/>
+  <polyline fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-dasharray="4 4" points="450.0,333.9 546.0,333.9 642.0,333.9 738.0,333.9"/>
+  <polyline fill="none" stroke="#10b981" stroke-width="3.2" points="450.0,333.9 546.0,333.9 642.0,333.9 738.0,333.8"/>
+  <text x="444" y="376" fill="#89a8c9" font-size="11">T=5</text>
+  <text x="536" y="376" fill="#89a8c9" font-size="11">T=20</text>
+  <text x="632" y="376" fill="#89a8c9" font-size="11">T=25</text>
+  <text x="724" y="376" fill="#89a8c9" font-size="11">T=100</text>
+  <rect x="426" y="396" width="344" height="66" rx="8" fill="#07101f" stroke="#1a3152"/>
+  <text x="438" y="416" fill="#f43f5e" font-size="12" font-weight="700">Slow Poison T100: kappa_eff=8.86601 (CAUGHT!)</text>
+  <text x="438" y="435" fill="#10b981" font-size="12" font-weight="700">Honest H_64 T100: kappa_eff=1.00016 (PASS)</text>
+  <text x="438" y="453" fill="#90b0d0" font-size="11">20-Night Detector: AUROC=1.0 | FPR=0.0 | TPR=1.0</text>
+
+  <!-- Panel 3 -->
+  <rect x="804" y="88" width="372" height="390" rx="14" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="822" y="114" fill="#a78bfa" font-size="14" font-weight="700">3. Live 5-Night H_64 Qwen4-35B-A3B Continual Sleep</text>
+  <text x="822" y="132" fill="#89a8c9" font-size="11">4 native families (GQA+DeltaNet+ShExp+HC), 0 forbidden edits</text>
+
+  <rect x="824" y="152" width="332" height="62" rx="10" fill="#07101f" stroke="#234268"/>
+  <text x="840" y="176" fill="#94a3b8" font-size="12">5-Night 35B Pythagorean Chain Audit</text>
+  <text x="840" y="201" fill="#00f5c4" font-size="21" font-weight="700">kappa_5 = 1.0003 | PASS (0 shrunk)</text>
+
+  <rect x="824" y="226" width="160" height="68" rx="10" fill="#07101f" stroke="#234268"/>
+  <text x="838" y="250" fill="#94a3b8" font-size="11">Slot-1 2048-d Cos</text>
+  <text x="838" y="278" fill="#38bdf8" font-size="20" font-weight="700">0.999857</text>
+
+  <rect x="996" y="226" width="160" height="68" rx="10" fill="#07101f" stroke="#234268"/>
+  <text x="1010" y="250" fill="#94a3b8" font-size="11">Physics Crucible</text>
+  <text x="1010" y="278" fill="#10b981" font-size="20" font-weight="700">4/4 PASS</text>
+
+  <rect x="824" y="306" width="160" height="68" rx="10" fill="#07101f" stroke="#234268"/>
+  <text x="838" y="330" fill="#94a3b8" font-size="11">5N E4P / Flips</text>
+  <text x="838" y="358" fill="#a78bfa" font-size="17" font-weight="700">394.65 KB / 0.92%</text>
+
+  <rect x="996" y="306" width="160" height="68" rx="10" fill="#07101f" stroke="#234268"/>
+  <text x="1010" y="330" fill="#94a3b8" font-size="11">4.90 GB Rollback</text>
+  <text x="1010" y="358" fill="#10b981" font-size="17" font-weight="700">BIT-EXACT</text>
+
+  <rect x="824" y="396" width="332" height="66" rx="8" fill="#07101f" stroke="#1a3152"/>
+  <text x="836" y="416" fill="#e2f1ff" font-size="11" font-weight="700">Black-Box Boundary: blk.39 gain=0.009 (~110x HC atten)</text>
+  <text x="836" y="435" fill="#90b0d0" font-size="11">0% LoRA tax (1.0x tok/s) | 0 forbidden tensors</text>
+  <text x="836" y="453" fill="#7fa3c9" font-size="10">Stage1 SHA: 8cb05f763d0d4b7f | Stage2 SHA: d2617ffeb516c713</text>
+
+  <text x="36" y="502" fill="#5e7e9f" font-size="11">CORTEX Open Glass-Box Research | Strictly decoupled from SymbioteOS | Sealed cryptographic receipts in evidence/</text>
+</svg>

@@ -5,7 +5,7 @@
 <h1 align="center">CORTEX Studio — Artificial Cognition</h1>
 
 <p align="center">
-  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XXI)</strong><br/>
+  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XXII)</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
@@ -28,6 +28,7 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/escher-twist-polar-quantization.html"><strong>🌀 Paper XIX: O(1) Escher-Twist Polar Quantization (E4P/E3P) &amp; Sub-ULP Trust-Region Absorption Across 1.5B/7.61B/35B (v77.0, 8/8 PASS)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/escher-rope-kv-and-brain-diffs.html"><strong>⚡ Paper XX: Softmax-Centered Escher-Polar KV Caches (4b/3b/2b), ROCm 7.13 1 KB LUT Hardware Proof &amp; Portable .escherdiff Brain Patches (v78.0, 7/7 PASS)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/zero-bleed-escher-hip-and-qwen4-sleep.html"><strong>🔥 Paper XXI: Fused RDNA 3.5 LDS-LUT HIP Kernels (5.64x vs FP16), Key-Value Contrastive Zero-Bleed 4-Bit Sleep (100% Exact) &amp; Live Hybrid Qwen4-35B-A3B Surgery (v79.0, 10/10 PASS)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/pythagorean-multinight-sleep-and-qwen4-zero-prompt.html"><strong>🛡️ Paper XXII: Pythagorean Drift Coherence, 4-Bit Quantization Camouflage (AUROC 1.000) &amp; 100-Night H_64 Continual Sleep Across 1.5B/7B/Live Qwen4-35B (v80.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html"><strong>🔧 4-Bit CLI Toolkit (v76.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="CLAIMS_AUDIT.md"><strong>⚠️ Errata &amp; Methodology Disclosure (v69.0.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;

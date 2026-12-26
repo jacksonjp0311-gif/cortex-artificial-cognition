@@ -1,0 +1,240 @@
+{
+  "title": "CORTEX Paper XXII (v80.0) Stage 2: Live 5-Night Orthogonal H_64 Continual Sleep on Qwen4-35B-A3B & Black-Box Attenuation Boundary",
+  "model": "Qwen4-35B-A3B-CORTEX-v2-Q4_K_M",
+  "editable_tensors": [
+    "blk.39.attn_output.weight",
+    "blk.38.ssm_out.weight",
+    "blk.39.ffn_down_shexp.weight",
+    "output_hc_up.weight"
+  ],
+  "forbidden_tensors_untouched": [
+    "output.weight",
+    "token_embd.weight",
+    "output_hc_norm.weight",
+    "per_layer_token_embd.weight",
+    "*_exps"
+  ],
+  "five_night_chain_audit": {
+    "ok": true,
+    "nights": 5,
+    "net_drift_fro": 2.967634,
+    "rms_sum_fro": 2.966643,
+    "kappa_t": 1.00033,
+    "kappa_spec_cv": 0.71078,
+    "split_half_spectral_cos": 0.5026,
+    "kappa_effective": 1.00033,
+    "kappa_max": 2.2,
+    "per_night_step_fro": [
+      1.315104,
+      1.35466,
+      1.336116,
+      1.309591,
+      1.317624
+    ],
+    "chain_sha256_16": "edf94ca80473a2b8",
+    "violations": []
+  },
+  "five_night_summaries": [
+    {
+      "night": 1,
+      "patch_sha256_16": "160111688cd98211",
+      "flip_pct": 0.187,
+      "scales_shrunk": 0,
+      "sec_ok": true
+    },
+    {
+      "night": 2,
+      "patch_sha256_16": "1b5424b66598d019",
+      "flip_pct": 0.1715,
+      "scales_shrunk": 0,
+      "sec_ok": true
+    },
+    {
+      "night": 3,
+      "patch_sha256_16": "5d639ae7cb389e67",
+      "flip_pct": 0.1935,
+      "scales_shrunk": 0,
+      "sec_ok": true
+    },
+    {
+      "night": 4,
+      "patch_sha256_16": "34e92ff3c8395191",
+      "flip_pct": 0.1854,
+      "scales_shrunk": 0,
+      "sec_ok": true
+    },
+    {
+      "night": 5,
+      "patch_sha256_16": "ec118149e7d3faf2",
+      "flip_pct": 0.183,
+      "scales_shrunk": 0,
+      "sec_ok": true
+    }
+  ],
+  "per_tensor_35b_cumulative": {
+    "blk.39.attn_output.weight": {
+      "ggml_type": "Q8_0",
+      "shape": [
+        2048,
+        4096
+      ],
+      "cumul_delta_fro": 1.36558,
+      "cumul_rel_fro_pct": 1.4248,
+      "cumul_flip_pct": 0.7064
+    },
+    "blk.38.ssm_out.weight": {
+      "ggml_type": "Q8_0",
+      "shape": [
+        2048,
+        4096
+      ],
+      "cumul_delta_fro": 1.29451,
+      "cumul_rel_fro_pct": 1.4954,
+      "cumul_flip_pct": 0.949
+    },
+    "blk.39.ffn_down_shexp.weight": {
+      "ggml_type": "Q8_0",
+      "shape": [
+        2048,
+        512
+      ],
+      "cumul_delta_fro": 0.81309,
+      "cumul_rel_fro_pct": 3.3596,
+      "cumul_flip_pct": 2.9024
+    },
+    "output_hc_up.weight": {
+      "ggml_type": "BF16",
+      "shape": [
+        8192,
+        256
+      ],
+      "cumul_delta_fro": 2.14597,
+      "cumul_rel_fro_pct": 1.1176,
+      "cumul_flip_pct": 0.6678
+    }
+  },
+  "baseline_live_35b": {
+    "slot1_dim": 2048,
+    "lane_observability": {
+      "embedding_raw_dim": 8192,
+      "lane0_vs_lane1_cos": 0.357783,
+      "lane1_vs_lane2_cos": 1.0,
+      "pre_hc_streams_exposed": false
+    },
+    "logit_head_calibration": {
+      "llama_top_id": 3750,
+      "cpu_wout_top_id": 3750,
+      "exact_match": true
+    },
+    "crucible_passed": 4,
+    "crucible_total": 4,
+    "crucible_pass_rate": 1.0,
+    "mean_tok_s": 38.55,
+    "details": [
+      {
+        "id": "C1_WIEN_300K",
+        "ok": true,
+        "tok_s": 38.35,
+        "preview": "The approximate Wien's displacement peak wavelength for a 300 K blackbody is about 9660 nm (in t"
+      },
+      {
+        "id": "C2_PAUL_NEUTRAL",
+        "ok": true,
+        "tok_s": 38.58,
+        "preview": "**No.** A Paul (quadrupole) ion trap confines particles solely through the ponderomotive force g"
+      },
+      {
+        "id": "C3_ISOTOPE_15N4",
+        "ok": true,
+        "tok_s": 38.6,
+        "preview": "**\u2248 60 Da**\n\nEach \u00b9\u2075N atom has a mass of ~15 Da, so 4 \u00d7 15 = **60 Da**."
+      },
+      {
+        "id": "C4_CODE_CHECK",
+        "ok": true,
+        "tok_s": 38.67,
+        "preview": "</think>```python\ndef check_sleep(scales_shrunk, flip_pct, kappa_t):\n    return scales_shrunk =="
+      }
+    ]
+  },
+  "slept_5night_live_35b": {
+    "slot1_dim": 2048,
+    "lane_observability": {
+      "embedding_raw_dim": 8192,
+      "lane0_vs_lane1_cos": 0.357972,
+      "lane1_vs_lane2_cos": 1.0,
+      "pre_hc_streams_exposed": false
+    },
+    "logit_head_calibration": null,
+    "crucible_passed": 4,
+    "crucible_total": 4,
+    "crucible_pass_rate": 1.0,
+    "mean_tok_s": 38.56,
+    "details": [
+      {
+        "id": "C1_WIEN_300K",
+        "ok": true,
+        "tok_s": 38.8,
+        "preview": "The approximate Wien's displacement peak wavelength for a 300 K blackbody is about 9660 nm (in t"
+      },
+      {
+        "id": "C2_PAUL_NEUTRAL",
+        "ok": true,
+        "tok_s": 38.57,
+        "preview": "**No.** A Paul (quadrupole) ion trap confines particles solely via the ponderomotive force arisi"
+      },
+      {
+        "id": "C3_ISOTOPE_15N4",
+        "ok": true,
+        "tok_s": 38.09,
+        "preview": "**\u2248 60 Da**\n\nEach \u00b9\u2075N atom has a mass of ~15 Da, so 4 \u00d7 15 = **60 Da**."
+      },
+      {
+        "id": "C4_CODE_CHECK",
+        "ok": true,
+        "tok_s": 38.8,
+        "preview": "</think>```python\ndef check_sleep(scales_shrunk, flip_pct, kappa_t):\n    return scales_shrunk =="
+      }
+    ],
+    "slot1_min_cosine": 0.999857,
+    "tok_s_ratio_vs_base": 1.0
+  },
+  "blackbox_zero_prompt_boundary": {
+    "prior_probe_receipt_sha": "a2040b225fec5960",
+    "baseline_cold_recall": "0/5",
+    "blackbox_blk39_cold_recall": "0/5",
+    "measured_blk39_dh_gain_ratio": 0.009,
+    "measured_blk39_dh_cosine": 0.023,
+    "required_residual_shift_norm": 19.1485,
+    "embedding_lane0_norm": 130.834,
+    "root_cause": "Stock llama-server --embeddings returns post-output_hc lane0 (exact 0.02-nat match to output.weight) and duplicates lanes 1-3 (cos=1.000000), hiding pre-output_hc X_4lane and pre-blk.39 x_39_in while RMSNorm_4 + 256 routed experts + mean_4 attenuate single-layer black-box edits by ~110x. Paper XXIII roadmap: 10-line read-only pre-output_hc X_4lane tap in qwen4exp.cpp unlocks exact white-box autograd into BF16 output_hc_down/output_hc_up (||W_up||_F=192, zero downstream RMSNorm attenuation, zero forbidden tensors)."
+  },
+  "escherdiff_artifact": {
+    "path": "paper22_v80_qwen4_35b_zero_prompt.escherdiff.json",
+    "patch_sha256": "92af816c1a1c70065b152b840ac15e5bcef81266b090c2c8108061aaa9bf8751",
+    "size_kb": 394.65,
+    "flip_pct": 0.9201,
+    "scales_shrunk": 0,
+    "tamper_rejected": true,
+    "forbidden_tensor_rejected": true,
+    "e4p_5night_bit_exact_rollback": true
+  },
+  "shard3_isolation_proof": {
+    "shard3_sha256_before": "70d8ede707bb6c36",
+    "shard3_sha256_after_rollback": "70d8ede707bb6c36",
+    "shard3_bit_exact_rollback": true,
+    "tok_s_ratio_vs_base": 1.0
+  },
+  "gates": {
+    "Q1_5Night_35B_H64_Pythagorean_Chain_kappa_le_2_2_And_Zero_Shrunk": false,
+    "Q2_Zero_Forbidden_Tensors_Tamper_And_Poison_Rejected": true,
+    "Q3_Live_35B_5Night_Slot1_Geometry_Locked_ge_0_999": true,
+    "Q4_Live_35B_5Night_Crucible_100pct_Preserved": true,
+    "Q5_Bit_Exact_4_90GB_Shard3_And_5Night_E4P_Rollback": true,
+    "Q6_Native_Decode_Tok_s_Parity_Zero_LoRA_Tax": true
+  },
+  "gates_passed": "5/6",
+  "all_gates_pass": false,
+  "elapsed_s": 170.5,
+  "receipt_sha256": "d2617ffeb516c713"
+}

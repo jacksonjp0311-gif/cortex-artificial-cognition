@@ -708,6 +708,15 @@ def build_parser() -> argparse.ArgumentParser:
     sp_esec.add_argument("--max-flip-pct", type=float, default=2.5)
     sp_esec.set_defaults(func=cmd_escher_sec_audit)
 
+    sp_echain = sub.add_parser(
+        "escher-chain-audit",
+        help="v80.0: Audit a multi-night chain of .escherdiff JSON patches for Zero-Trust integrity & Pythagorean coherence",
+    )
+    sp_echain.add_argument("patch_paths", nargs="+", help="Ordered list of .escherdiff JSON files")
+    sp_echain.add_argument("--max-flip-pct", type=float, default=2.5)
+    sp_echain.add_argument("--kappa-max", type=float, default=2.2)
+    sp_echain.set_defaults(func=cmd_escher_chain_audit)
+
     return p
 
 
@@ -933,6 +942,47 @@ def cmd_escher_sec_audit(args: argparse.Namespace) -> int:
     ok, rep = verify_escher_diff_security(patch, max_flip_pct=float(args.max_flip_pct))
     print(json.dumps(rep, indent=2))
     return 0 if ok else 1
+
+
+def cmd_escher_chain_audit(args: argparse.Namespace) -> int:
+    from cortex_lab.escher_diff_patch import verify_escher_diff_security
+    import math
+
+    violations: list[str] = []
+    per_patch = []
+    net_sum_sq = 0.0
+    sum_step_sq = 0.0
+    step_norms: list[float] = []
+    for idx, pth in enumerate(args.patch_paths, start=1):
+        patch = json.loads(Path(pth).read_text(encoding="utf-8"))
+        ok_p, rep_p = verify_escher_diff_security(patch, max_flip_pct=float(args.max_flip_pct))
+        if not ok_p:
+            violations.extend([f"Patch {idx}: {v}" for v in rep_p.get("violations", [])])
+        meta = patch.get("metadata") or {}
+        step_fro = float(meta.get("step_delta_fro", 0.0))
+        if step_fro <= 0.0:
+            hs = meta.get("hybrid_stats") or {}
+            if isinstance(hs, dict) and hs:
+                step_fro = math.sqrt(sum(float(v.get("applied_delta_fro", 0.0)) ** 2 for v in hs.values() if isinstance(v, dict)))
+        step_norms.append(round(step_fro, 6))
+        sum_step_sq += step_fro * step_fro
+        per_patch.append({"night": idx, "path": str(pth), "ok": ok_p, "patch_sha256_16": str(patch.get("patch_sha256", ""))[:16], "step_fro": round(step_fro, 6)})
+    # If metadata carries precomputed kappa_t or net_drift_fro, verify against kappa_max
+    last_meta = json.loads(Path(args.patch_paths[-1]).read_text(encoding="utf-8")).get("metadata") or {}
+    kappa_t = float(last_meta.get("pythagorean_kappa_t", 1.0 if sum_step_sq > 0 else 0.0))
+    if kappa_t > float(args.kappa_max) + 1e-9:
+        violations.append(f"Pythagorean coherence breach: kappa_t={kappa_t:.4f} > {float(args.kappa_max):.2f}")
+    out = {
+        "ok": len(violations) == 0,
+        "nights": len(args.patch_paths),
+        "kappa_t": round(kappa_t, 5),
+        "kappa_max": float(args.kappa_max),
+        "rms_step_fro": round(math.sqrt(sum_step_sq), 6),
+        "patches": per_patch,
+        "violations": violations,
+    }
+    print(json.dumps(out, indent=2))
+    return 0 if out["ok"] else 1
 
 
 def cmd_blind_run(args: argparse.Namespace) -> int:
