@@ -1,0 +1,63 @@
+{
+  "schema": "cortex.preregistration.v1",
+  "version": "81.0.0",
+  "paper": "Paper XXIII: Submodular Foveated Escher-KV, Riemannian H_64 Band-Gated 4-Bit Sleep, and Black-Box Inverse-Bijection Holonomy",
+  "hardware": "AMD Ryzen AI MAX+ 395 / Radeon 8060S (gfx1151, ROCm) bare-metal",
+  "strict_repo_separation": {
+    "zero_symbioteos_imports": true,
+    "open_bundle_protocol": "symbioteos.holonomy_sleep_bundle.v1.json -> .escherdiff (SHA-256 sealed)"
+  },
+  "phase0_honest_negative_results_killed": [
+    {
+      "candidate": "Area-Weighted (+ ln w_j) Quadrature KV Merging (Post-RoPE & De-Rotated)",
+      "pilot_receipt": "data/pilot1b_rope_aligned_kv_result.json",
+      "observed": "Full FP16 PPL=7.5966; Uniform Evict 4x PPL=8.0898 (0/10 needle); Medoid Intact w=1 PPL=8.4592 (10/10 needle); Medoid Intact + ln(w_j) PPL=8.7247 (+0.2655 worse); De-Rotated + ln(w_j) PPL=9.1123; Post-RoPE Naive PPL=9.1488.",
+      "root_cause": "Jensen's inequality gap on heterogeneous semantic keys (E[exp(q.k)] >> exp(q.mean(k))) plus single-medoid logit over-amplification (+ln(w)). Killed honestly from release claims; replaced by surviving Submodular Foveated Intact-Key + E3P/E4P selection."
+    },
+    {
+      "candidate": "Standalone Binary Z_2 Flip Holonomy vs White-Box Token Entropy",
+      "pilot_receipt": "data/pilot3b_confident_trap_holonomy_result.json",
+      "observed": "On 48 binary YES/NO traps (Qwen2.5-1.5B), Z_2 flip holonomy AUROC=0.5541 (0.7227 on confident half), beating superficial rewording null (0.5370 / 0.6555) but losing to white-box single-path entropy (0.6945 / 0.8908).",
+      "root_cause": "Qwen2.5-1.5B single-path logit entropy is already strongly calibrated on white-box binary probes. Killed claim that binary Z_2 beats white-box entropy; retained surviving Black-Box Zero-Logit Inverse-Bijection Holonomy (F_inv AUROC=0.9754, 100.0% flat-stratum precision)."
+    }
+  ],
+  "preregistered_targets": {
+    "law1_submodular_foveated_escher_kv": {
+      "models": ["Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-7B-Instruct"],
+      "compression_target": "4x slot compression (192/768) + 3-bit E3P / 4-bit E4P = 14x-17x total KV compression vs FP16",
+      "pass_criteria": {
+        "needle_recall_pct_min": 90.0,
+        "uniform_evict_needle_beats_margin_pct": 50.0,
+        "beats_postrope_and_quadrature_merge_ppl": true,
+        "e3p_ppl_overhead_vs_fp16_foveated_max": 0.15
+      }
+    },
+    "law2_riemannian_h64_bandgate_sleep": {
+      "models": ["Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-7B-Instruct"],
+      "benchmark": "12-fact single-night high-collision pack (3 identical-template families x 4 alphanumeric siblings)",
+      "baselines": ["Vanilla_CE_4bit", "PaperXXI_v79_Flat_4bit", "Null_RandomMetric_4bit"],
+      "pass_criteria": {
+        "exact_recall_pct_min": 91.67,
+        "beats_paper21_v79_margin_pct": 15.0,
+        "sibling_bleeds_max": 0,
+        "wt2_kl_max": 0.025,
+        "wt2_kl_beats_null_random_metric_factor": 2.0,
+        "per_family_flip_pct_max": 2.5,
+        "scales_shrunk_exact": 0,
+        "pythagorean_kappa_max": 2.2,
+        "bit_exact_rollback_mismatches": 0,
+        "outlier_80sigma_suppression_min_x": 1000000.0
+      }
+    },
+    "law3_blackbox_inverse_bijection_holonomy_and_protocol": {
+      "models": ["Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-7B-Instruct"],
+      "pass_criteria": {
+        "blackbox_f_inv_auroc_min": 0.90,
+        "beats_top1_top2_margin_auroc": true,
+        "beats_reword_null_auroc": true,
+        "flat_stratum_precision_pct_min": 90.0,
+        "holonomy_bundle_to_escherdiff_roundtrip_verified": true
+      }
+    }
+  }
+}
