@@ -1,0 +1,396 @@
+{
+  "schema": "cortex.proof.v81_0",
+  "version": "81.0.0",
+  "paper": "Paper XXIII: Submodular Foveated Escher-KV, Riemannian H_64 Band-Gated 4-Bit Sleep, and Black-Box Inverse-Bijection Holonomy",
+  "device": "cuda:0",
+  "gpu_name": "AMD Radeon(TM) 8060S Graphics",
+  "preregistration_file": "data/v81_0_preregistered_targets.json",
+  "preregistration_gates": {
+    "law1_foveated_escher_kv": true,
+    "law2_riemannian_h64_sleep": false,
+    "law3_blackbox_holonomy_and_protocol": false,
+    "all_passed": false
+  },
+  "law1_foveated_escher_kv": {
+    "qwen25_1_5b": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "results": {
+        "Full_FP16_KV": {
+          "mean_ppl": 7.5966,
+          "effective_bpe": 16.0,
+          "total_compression_vs_fp16": 1.0,
+          "needle_hits": "10/10",
+          "needle_recall_pct": 100.0
+        },
+        "Uniform_Evict_4x": {
+          "mean_ppl": 8.0898,
+          "effective_bpe": 4.0,
+          "total_compression_vs_fp16": 4.0,
+          "needle_hits": "0/10",
+          "needle_recall_pct": 0.0
+        },
+        "Foveated_Submod_FP16_4x": {
+          "mean_ppl": 8.439,
+          "effective_bpe": 4.0,
+          "total_compression_vs_fp16": 4.0,
+          "needle_hits": "9/10",
+          "needle_recall_pct": 90.0
+        },
+        "Foveated_Submod_E4P": {
+          "mean_ppl": 8.4873,
+          "effective_bpe": 2.114,
+          "total_compression_vs_fp16": 7.57,
+          "needle_hits": "9/10",
+          "needle_recall_pct": 90.0
+        },
+        "Foveated_Submod_E3P": {
+          "mean_ppl": 8.5317,
+          "effective_bpe": 1.955,
+          "total_compression_vs_fp16": 8.19,
+          "needle_hits": "9/10",
+          "needle_recall_pct": 90.0
+        }
+      },
+      "elapsed_s": 39.9
+    },
+    "qwen25_7b": {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "results": {
+        "Full_FP16_KV": {
+          "mean_ppl": 5.7456,
+          "effective_bpe": 16.0,
+          "total_compression_vs_fp16": 1.0,
+          "needle_hits": "10/10",
+          "needle_recall_pct": 100.0
+        },
+        "Uniform_Evict_4x": {
+          "mean_ppl": 6.2076,
+          "effective_bpe": 4.0,
+          "total_compression_vs_fp16": 4.0,
+          "needle_hits": "0/10",
+          "needle_recall_pct": 0.0
+        },
+        "Foveated_Submod_FP16_4x": {
+          "mean_ppl": 6.4667,
+          "effective_bpe": 4.0,
+          "total_compression_vs_fp16": 4.0,
+          "needle_hits": "9/10",
+          "needle_recall_pct": 90.0
+        },
+        "Foveated_Submod_E4P": {
+          "mean_ppl": 6.5018,
+          "effective_bpe": 2.114,
+          "total_compression_vs_fp16": 7.57,
+          "needle_hits": "9/10",
+          "needle_recall_pct": 90.0
+        },
+        "Foveated_Submod_E3P": {
+          "mean_ppl": 6.4774,
+          "effective_bpe": 1.955,
+          "total_compression_vs_fp16": 8.19,
+          "needle_hits": "9/10",
+          "needle_recall_pct": 90.0
+        }
+      },
+      "elapsed_s": 97.28
+    }
+  },
+  "law2_riemannian_h64_sleep": {
+    "qwen25_1_5b": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "exact_hits": "10/12",
+      "exact_pct": 83.33,
+      "sibling_bleeds": 0,
+      "worst_digit_margin": -1.25,
+      "base_wt2_ppl": 14.62297,
+      "wt2_ppl": 14.81167,
+      "wt2_kl": 0.00863,
+      "per_family_flip_pct": {
+        "A": 1.763,
+        "B": 1.81,
+        "C": 1.828
+      },
+      "max_family_flip_pct": 1.828,
+      "scales_shrunk": 0,
+      "escherdiff_security_ok": true,
+      "pythagorean_kappa_T": 1.0,
+      "pythagorean_ok": true,
+      "bit_exact_rollback_mismatches": 0,
+      "outlier_80sigma_suppression_x": 2.5599999999999997e+20,
+      "per_fact": [
+        {
+          "target": "DRAIN-OMEGA-9",
+          "pred": "DRAIN-OMEGA-9",
+          "exact": true,
+          "nll": 0.0288,
+          "min_digit_margin": 2.875,
+          "id": "A1"
+        },
+        {
+          "target": "DRAIN-OMEGA-4",
+          "pred": "DRAIN-OMEGA-4",
+          "exact": true,
+          "nll": 0.0162,
+          "min_digit_margin": 3.875,
+          "id": "A2"
+        },
+        {
+          "target": "DRAIN-OMEGA-7",
+          "pred": "DRAIN-OMEGA-7",
+          "exact": true,
+          "nll": 0.0857,
+          "min_digit_margin": 1.6875,
+          "id": "A3"
+        },
+        {
+          "target": "DRAIN-OMEGA-2",
+          "pred": "DRAIN-OMEGA-2",
+          "exact": true,
+          "nll": 0.0176,
+          "min_digit_margin": 3.375,
+          "id": "A4"
+        },
+        {
+          "target": "QV-418",
+          "pred": "QV-438",
+          "exact": false,
+          "nll": 0.4574,
+          "min_digit_margin": -1.25,
+          "id": "B1"
+        },
+        {
+          "target": "QV-492",
+          "pred": "QV-432",
+          "exact": false,
+          "nll": 0.3562,
+          "min_digit_margin": -0.75,
+          "id": "B2"
+        },
+        {
+          "target": "QV-435",
+          "pred": "QV-435",
+          "exact": true,
+          "nll": 0.2034,
+          "min_digit_margin": 1.5,
+          "id": "B3"
+        },
+        {
+          "target": "QV-461",
+          "pred": "QV-461",
+          "exact": true,
+          "nll": 0.1739,
+          "min_digit_margin": 1.625,
+          "id": "B4"
+        },
+        {
+          "target": "BOREAL-3B",
+          "pred": "BOREAL-3B",
+          "exact": true,
+          "nll": 0.0061,
+          "min_digit_margin": 5.5,
+          "id": "C1"
+        },
+        {
+          "target": "BOREAL-5D",
+          "pred": "BOREAL-5D",
+          "exact": true,
+          "nll": 0.029,
+          "min_digit_margin": 3.5,
+          "id": "C2"
+        },
+        {
+          "target": "BOREAL-8A",
+          "pred": "BOREAL-8A",
+          "exact": true,
+          "nll": 0.0166,
+          "min_digit_margin": 4.25,
+          "id": "C3"
+        },
+        {
+          "target": "BOREAL-2C",
+          "pred": "BOREAL-2C",
+          "exact": true,
+          "nll": 0.0098,
+          "min_digit_margin": 5.875,
+          "id": "C4"
+        }
+      ],
+      "elapsed_s": 455.69
+    },
+    "qwen25_7b": {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "exact_hits": "9/12",
+      "exact_pct": 75.0,
+      "sibling_bleeds": 0,
+      "worst_digit_margin": -1.25,
+      "base_wt2_ppl": 14.75786,
+      "wt2_ppl": 14.8746,
+      "wt2_kl": 0.002729,
+      "per_family_flip_pct": {
+        "A": 0.798,
+        "B": 0.75,
+        "C": 0.846
+      },
+      "max_family_flip_pct": 0.846,
+      "scales_shrunk": 0,
+      "escherdiff_security_ok": true,
+      "pythagorean_kappa_T": 1.0,
+      "pythagorean_ok": true,
+      "bit_exact_rollback_mismatches": 0,
+      "outlier_80sigma_suppression_x": 2.5599999999999997e+20,
+      "per_fact": [
+        {
+          "target": "DRAIN-OMEGA-9",
+          "pred": "DRAIN-OMEGA-9",
+          "exact": true,
+          "nll": 0.5886,
+          "min_digit_margin": 0.0,
+          "id": "A1"
+        },
+        {
+          "target": "DRAIN-OMEGA-4",
+          "pred": "BRAIN-OMEGA-4",
+          "exact": false,
+          "nll": 1.0377,
+          "min_digit_margin": -0.75,
+          "id": "A2"
+        },
+        {
+          "target": "DRAIN-OMEGA-7",
+          "pred": "DRAIN-OMEGA-7",
+          "exact": true,
+          "nll": 0.4813,
+          "min_digit_margin": 0.375,
+          "id": "A3"
+        },
+        {
+          "target": "DRAIN-OMEGA-2",
+          "pred": "BRAIN-OMEGA-2",
+          "exact": false,
+          "nll": 0.431,
+          "min_digit_margin": -0.5,
+          "id": "A4"
+        },
+        {
+          "target": "QV-418",
+          "pred": "QV-418",
+          "exact": true,
+          "nll": 0.1715,
+          "min_digit_margin": 0.625,
+          "id": "B1"
+        },
+        {
+          "target": "QV-492",
+          "pred": "QV-492",
+          "exact": true,
+          "nll": 0.1242,
+          "min_digit_margin": 0.625,
+          "id": "B2"
+        },
+        {
+          "target": "QV-435",
+          "pred": "QV-435",
+          "exact": true,
+          "nll": 0.0126,
+          "min_digit_margin": 3.375,
+          "id": "B3"
+        },
+        {
+          "target": "QV-461",
+          "pred": "QV-4-1",
+          "exact": false,
+          "nll": 0.2669,
+          "min_digit_margin": -1.25,
+          "id": "B4"
+        },
+        {
+          "target": "BOREAL-3B",
+          "pred": "BOREAL-3B",
+          "exact": true,
+          "nll": 0.0011,
+          "min_digit_margin": 9.5,
+          "id": "C1"
+        },
+        {
+          "target": "BOREAL-5D",
+          "pred": "BOREAL-5D",
+          "exact": true,
+          "nll": 0.0007,
+          "min_digit_margin": 8.875,
+          "id": "C2"
+        },
+        {
+          "target": "BOREAL-8A",
+          "pred": "BOREAL-8A",
+          "exact": true,
+          "nll": 0.0013,
+          "min_digit_margin": 8.375,
+          "id": "C3"
+        },
+        {
+          "target": "BOREAL-2C",
+          "pred": "BOREAL-2C",
+          "exact": true,
+          "nll": 0.0054,
+          "min_digit_margin": 6.375,
+          "id": "C4"
+        }
+      ],
+      "elapsed_s": 1923.57
+    }
+  },
+  "law3_blackbox_holonomy": {
+    "qwen25_1_5b": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "n_items": 48,
+      "n_errors": 37,
+      "direct_acc_pct": 22.92,
+      "auroc_blackbox_f_inv": 0.9754,
+      "auroc_top1_top2_margin": 0.7985,
+      "auroc_reword_null": 0.8378,
+      "auroc_whitebox_entropy": 0.9926,
+      "flat_count": 11,
+      "flat_precision_pct": 81.82,
+      "curved_count": 37,
+      "curved_error_rate_pct": 94.59,
+      "elapsed_s": 34.85
+    },
+    "qwen25_7b": {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "n_items": 48,
+      "n_errors": 30,
+      "direct_acc_pct": 37.5,
+      "auroc_blackbox_f_inv": 0.9296,
+      "auroc_top1_top2_margin": 0.7278,
+      "auroc_reword_null": 0.8056,
+      "auroc_whitebox_entropy": 0.7074,
+      "flat_count": 20,
+      "flat_precision_pct": 80.0,
+      "curved_count": 28,
+      "curved_error_rate_pct": 92.86,
+      "elapsed_s": 136.56
+    }
+  },
+  "open_protocol_roundtrip": {
+    "ok": true,
+    "protocol": "symbioteos.holonomy_sleep_bundle.v1",
+    "source_bundle_sha256": "3f2074f2efab82b56a46afafa051da2216baff0abd1f747be71e3af8b4b1223a",
+    "families_compiled": [
+      "A",
+      "B"
+    ],
+    "patch_count": 2,
+    "total_flip_pct": 0.7965,
+    "scales_shrunk": 0,
+    "pythagorean_kappa_T": 1.0,
+    "pythagorean_ok": true,
+    "rollback_mismatches": 0,
+    "patch_sha256s": [
+      "f8c1f36873a9b7ff829c963d52c7cc2e79ceeb661e87a9b7e26c007d0c321acc",
+      "8be7389a6fb75eb9d2569e40c8f9f588757536dfc222e8fa268936f1bf7fb002"
+    ],
+    "elapsed_s": 0.0104
+  },
+  "elapsed_s": 2688.48,
+  "proof_sha256": "fcd5b0141d9c4fdf18390d1c681f9a806dd6206ae456dda5f8b30772976e3a71"
+}

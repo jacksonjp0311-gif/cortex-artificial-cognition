@@ -1,0 +1,35 @@
+{
+  "pilot": "Pilot 3: Zero-Label Intrinsic Gauge Holonomy (H^1 = 0)",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "device": "cuda:0",
+  "n_items": 48,
+  "n_errors": 37,
+  "direct_acc_pct": 22.92,
+  "gauge_consensus_acc_pct": 18.75,
+  "all_auroc": {
+    "single_path_entropy": 0.9926,
+    "top1_top2_margin": 0.7924,
+    "null_reword_jitter": 0.8378,
+    "commutation_loop_only": 0.7813,
+    "inverse_bijection_only": 0.9754,
+    "gauge_holonomy_full": 0.9754,
+    "delta_vs_entropy": -0.0172
+  },
+  "confident_half_auroc": {
+    "n_items": 24,
+    "n_errors": 13,
+    "single_path_entropy": 0.979,
+    "top1_top2_margin": 0.7238,
+    "null_reword_jitter": 0.8846,
+    "gauge_holonomy_full": 0.958,
+    "delta_vs_entropy": -0.021
+  },
+  "zero_label_stratification": {
+    "flat_count": 5,
+    "flat_accuracy_pct": 100.0,
+    "curved_count": 43,
+    "curved_error_rate_pct": 86.05
+  },
+  "gate_survive": false,
+  "elapsed_s": 63.09
+}

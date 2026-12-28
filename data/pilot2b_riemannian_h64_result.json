@@ -1,0 +1,113 @@
+{
+  "pilot": "Pilot 2b: Riemannian-H64-Partition + Outlier Band-Gate (12 Collision Facts)",
+  "exact_hits": "10/12",
+  "exact_pct": 83.33,
+  "sibling_bleeds": 0,
+  "worst_digit_margin": -0.125,
+  "wt2_ppl": 14.82222,
+  "wt2_kl": 0.009457,
+  "flip_pct": 5.111,
+  "scales_shrunk": 0,
+  "baseline_v79_exact_hits": "8/12 (66.7%)",
+  "baseline_vanilla_exact_hits": "3/12 (25.0%)",
+  "gate_survive": false,
+  "per_fact": [
+    {
+      "target": "DRAIN-OMEGA-9",
+      "pred": "DRAIN-OMEGA-9",
+      "exact": true,
+      "nll": 0.0865,
+      "min_digit_margin": 1.25,
+      "id": "A1"
+    },
+    {
+      "target": "DRAIN-OMEGA-4",
+      "pred": "DRAIN-OMEGA-4",
+      "exact": true,
+      "nll": 0.0568,
+      "min_digit_margin": 2.5,
+      "id": "A2"
+    },
+    {
+      "target": "DRAIN-OMEGA-7",
+      "pred": "DRAIN-RAINEGA-7",
+      "exact": false,
+      "nll": 0.35,
+      "min_digit_margin": 3.0,
+      "id": "A3"
+    },
+    {
+      "target": "DRAIN-OMEGA-2",
+      "pred": "DRAIN-2EGA-2",
+      "exact": false,
+      "nll": 0.1637,
+      "min_digit_margin": -0.125,
+      "id": "A4"
+    },
+    {
+      "target": "QV-418",
+      "pred": "QV-418",
+      "exact": true,
+      "nll": 0.1983,
+      "min_digit_margin": 0.375,
+      "id": "B1"
+    },
+    {
+      "target": "QV-492",
+      "pred": "QV-492",
+      "exact": true,
+      "nll": 0.2399,
+      "min_digit_margin": 0.375,
+      "id": "B2"
+    },
+    {
+      "target": "QV-435",
+      "pred": "QV-435",
+      "exact": true,
+      "nll": 0.2466,
+      "min_digit_margin": 0.375,
+      "id": "B3"
+    },
+    {
+      "target": "QV-461",
+      "pred": "QV-461",
+      "exact": true,
+      "nll": 0.111,
+      "min_digit_margin": 3.625,
+      "id": "B4"
+    },
+    {
+      "target": "BOREAL-3B",
+      "pred": "BOREAL-3B",
+      "exact": true,
+      "nll": 0.0081,
+      "min_digit_margin": 4.375,
+      "id": "C1"
+    },
+    {
+      "target": "BOREAL-5D",
+      "pred": "BOREAL-5D",
+      "exact": true,
+      "nll": 0.0078,
+      "min_digit_margin": 6.625,
+      "id": "C2"
+    },
+    {
+      "target": "BOREAL-8A",
+      "pred": "BOREAL-8A",
+      "exact": true,
+      "nll": 0.009,
+      "min_digit_margin": 5.125,
+      "id": "C3"
+    },
+    {
+      "target": "BOREAL-2C",
+      "pred": "BOREAL-2C",
+      "exact": true,
+      "nll": 0.0103,
+      "min_digit_margin": 5.625,
+      "id": "C4"
+    }
+  ],
+  "elapsed_s": 509.41
+}

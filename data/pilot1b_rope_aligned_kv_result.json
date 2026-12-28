@@ -1,0 +1,85 @@
+{
+  "pilot": "Pilot 1b: RoPE-Phase-Aligned & Medoid Quadrature KV",
+  "base_ppl": 7.5966,
+  "dppl_postrope_naive": 1.5522,
+  "dppl_uniform_evict": 0.4932,
+  "dppl_derotated_quad": 1.5157,
+  "dppl_medoid_quad": 1.1281,
+  "reduction_vs_postrope_naive": 1.376,
+  "beats_uniform_evict": false,
+  "results": {
+    "Full_FP16_KV": {
+      "mean_ppl": 7.5966,
+      "mean_slots": 768.0,
+      "needle_hits": "10/10",
+      "needle_pct": 100.0
+    },
+    "Uniform_Evict_4x": {
+      "mean_ppl": 8.0898,
+      "mean_slots": 192.0,
+      "needle_hits": "0/10",
+      "needle_pct": 0.0
+    },
+    "PostRoPE_Naive_w1_4x": {
+      "mean_ppl": 9.1488,
+      "mean_slots": 192.0,
+      "needle_hits": "10/10",
+      "needle_pct": 100.0
+    },
+    "DeRotated_Unweighted_w1": {
+      "mean_ppl": 9.1572,
+      "mean_slots": 192.0,
+      "needle_hits": "10/10",
+      "needle_pct": 100.0
+    },
+    "DeRotated_RandomBias_Null": {
+      "mean_ppl": 9.4079,
+      "mean_slots": 192.0,
+      "needle_hits": "10/10",
+      "needle_pct": 100.0
+    },
+    "DeRotated_Quad_FP16_4x": {
+      "mean_ppl": 9.1123,
+      "mean_slots": 192.0,
+      "needle_hits": "10/10",
+      "needle_pct": 100.0
+    },
+    "Medoid_Intact_w1_4x": {
+      "mean_ppl": 8.4592,
+      "mean_slots": 192.0,
+      "needle_hits": "10/10",
+      "needle_pct": 100.0
+    },
+    "Medoid_Intact_Quad_FP16": {
+      "mean_ppl": 8.7247,
+      "mean_slots": 192.0,
+      "needle_hits": "10/10",
+      "needle_pct": 100.0
+    },
+    "Medoid_Intact_Quad_E4P": {
+      "mean_ppl": 8.6839,
+      "mean_slots": 192.0,
+      "needle_hits": "10/10",
+      "needle_pct": 100.0
+    },
+    "Medoid_Intact_Quad_E3P": {
+      "mean_ppl": 8.6474,
+      "mean_slots": 192.0,
+      "needle_hits": "10/10",
+      "needle_pct": 100.0
+    },
+    "DeRotated_Quad_E4P_14x": {
+      "mean_ppl": 9.1297,
+      "mean_slots": 192.0,
+      "needle_hits": "10/10",
+      "needle_pct": 100.0
+    },
+    "DeRotated_Quad_E3P_17x": {
+      "mean_ppl": 9.1276,
+      "mean_slots": 192.0,
+      "needle_hits": "10/10",
+      "needle_pct": 100.0
+    }
+  },
+  "elapsed_s": 121.32
+}

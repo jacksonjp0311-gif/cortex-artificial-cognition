@@ -1,0 +1,55 @@
+{
+  "pilot": "Pilot 2: Band-Gated Anisotropic Riemannian + Simplex-ETF 4-Bit Sleep",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "device": "cuda:0",
+  "base_wt2_ppl": 14.62297,
+  "outlier_spike_suppression_x": 254494949.17,
+  "gate_survive": false,
+  "results": {
+    "Vanilla_CE_4bit": {
+      "exact_hits": "3/12",
+      "exact_pct": 25.0,
+      "sibling_bleeds": 3,
+      "worst_digit_margin": -2.0,
+      "mean_sibling_key_cos": 0.9952,
+      "wt2_ppl": 14.36665,
+      "wt2_kl": 0.006282,
+      "flip_pct": 1.972,
+      "scales_shrunk": 0
+    },
+    "PaperXXI_v79_Flat_4bit": {
+      "exact_hits": "8/12",
+      "exact_pct": 66.67,
+      "sibling_bleeds": 0,
+      "worst_digit_margin": -1.25,
+      "mean_sibling_key_cos": 0.9702,
+      "wt2_ppl": 14.88782,
+      "wt2_kl": 0.006922,
+      "flip_pct": 1.98,
+      "scales_shrunk": 0
+    },
+    "Null_RandomMetric_4bit": {
+      "exact_hits": "5/12",
+      "exact_pct": 41.67,
+      "sibling_bleeds": 1,
+      "worst_digit_margin": -12.0,
+      "mean_sibling_key_cos": 0.977,
+      "wt2_ppl": 15.55625,
+      "wt2_kl": 0.043118,
+      "flip_pct": 1.975,
+      "scales_shrunk": 0
+    },
+    "BandGated_Riemannian_ETF": {
+      "exact_hits": "5/12",
+      "exact_pct": 41.67,
+      "sibling_bleeds": 1,
+      "worst_digit_margin": -1.125,
+      "mean_sibling_key_cos": 0.5509,
+      "wt2_ppl": 14.96482,
+      "wt2_kl": 0.021782,
+      "flip_pct": 1.933,
+      "scales_shrunk": 0
+    }
+  },
+  "elapsed_s": 659.75
+}

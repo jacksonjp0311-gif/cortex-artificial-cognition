@@ -1,0 +1,72 @@
+{
+  "pilot": "Pilot 1: Area-Weighted Riemann-Quadrature KV (+ ln w_j)",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "device": "cuda:0",
+  "base_ppl": 7.5966,
+  "delta_ppl_unweighted_w1": 1.569,
+  "delta_ppl_random_null": 2.6834,
+  "delta_ppl_quadrature_fp16": 1.5496,
+  "delta_ppl_quadrature_e4p": 1.5376,
+  "delta_ppl_quadrature_e3p": 1.5651,
+  "ppl_degradation_reduction_vs_unweighted": 1.013,
+  "gate_survive": false,
+  "results": {
+    "Full_FP16_KV": {
+      "mean_nll": 2.0277,
+      "mean_ppl": 7.5966,
+      "mean_slots": 768.0,
+      "slot_ratio": 1.0,
+      "needle_hits": "5/10",
+      "needle_recall_pct": 50.0
+    },
+    "Uniform_Evict_4x": {
+      "mean_nll": 2.1329,
+      "mean_ppl": 8.4393,
+      "mean_slots": 192.0,
+      "slot_ratio": 4.0,
+      "needle_hits": "0/10",
+      "needle_recall_pct": 0.0
+    },
+    "Merge_Unweighted_w1_4x": {
+      "mean_nll": 2.21546,
+      "mean_ppl": 9.1656,
+      "mean_slots": 192.0,
+      "slot_ratio": 4.0,
+      "needle_hits": "5/10",
+      "needle_recall_pct": 50.0
+    },
+    "Merge_RandomBias_Null_4x": {
+      "mean_nll": 2.3302,
+      "mean_ppl": 10.28,
+      "mean_slots": 192.0,
+      "slot_ratio": 4.0,
+      "needle_hits": "5/10",
+      "needle_recall_pct": 50.0
+    },
+    "Quadrature_Exact_FP16_4x": {
+      "mean_nll": 2.21334,
+      "mean_ppl": 9.1462,
+      "mean_slots": 192.0,
+      "slot_ratio": 4.0,
+      "needle_hits": "5/10",
+      "needle_recall_pct": 50.0
+    },
+    "Quadrature_Exact_E4P_14x": {
+      "mean_nll": 2.21203,
+      "mean_ppl": 9.1342,
+      "mean_slots": 192.0,
+      "slot_ratio": 4.0,
+      "needle_hits": "5/10",
+      "needle_recall_pct": 50.0
+    },
+    "Quadrature_Exact_E3P_17x": {
+      "mean_nll": 2.21503,
+      "mean_ppl": 9.1617,
+      "mean_slots": 192.0,
+      "slot_ratio": 4.0,
+      "needle_hits": "5/10",
+      "needle_recall_pct": 50.0
+    }
+  },
+  "elapsed_s": 68.39
+}
