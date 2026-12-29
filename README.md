@@ -5,7 +5,7 @@
 <h1 align="center">CORTEX Studio — Artificial Cognition</h1>
 
 <p align="center">
-  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XXV, v83.0)</strong><br/>
+  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XXVI, v84.0)</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
@@ -32,6 +32,7 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/gauge-field-cognition-v81.html"><strong>🧭 Paper XXIII: Gauge-Field Cognition, Submodular Foveated Escher-KV (8.19x, 90% vs 0% Needle), Riemannian H_64 Band-Gated Sleep (2.56e20x Poison Gate) &amp; 7B Zero-Logit Holonomy Scaling (0.9296 vs 0.7074 Entropy, v81.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/cospeculative-cognition-v82.html"><strong>⚡ Paper XXIV: Zipfian-MoE Parallel Block-Diffusion Speculative Horizon Law (K*=3, R^2=0.9636, 72.45 tok/s = 1.585x / 84.2 tok/s Math, Slot-1 cos=1.000000 on 35B Qwen4, v82.0 ALL PASS)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/gauge-geometric-compute-v83.html"><strong>🧭 Paper XXV: Gauge-Geometric Cognitive Compute (Two-Axis 1-alpha / F_inv Duality: AUROC 1.0000 Geodesic vs Branching, 12.78% Logprobs Tax Cut, AUROC 1.0000 Flat-Confident Trap Catch, Zero-Prune/Anti-Tree-Split R^2=0.9255, v83.0 13/13 PASS)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/gauge-cohomological-intelligence-v84.html"><strong>🌐 Paper XXVI: Gauge-Cohomological Intelligence (CoT Entropy-Collapse Paradox H_t 0.978-&gt;0.367 vs W_sym 0.901-&gt;0.972 &amp; W_joint 0.985-&gt;1.000 p=0.0002, Orthogonal Proofreading 29/30=96.7% McNemar 18-0 p=8e-06, Terminal L23/L39 15.18x Singularity + Honest R_PA Kill, Zero-Label Qwen4-35B Rank-4 Sleep 95.6% Held-Out &amp; 10/10 Z3 PROVEN_UNSAT, v84.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html"><strong>🔧 4-Bit CLI Toolkit (v76.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="CLAIMS_AUDIT.md"><strong>⚠️ Errata &amp; Methodology Disclosure (v69.0.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;

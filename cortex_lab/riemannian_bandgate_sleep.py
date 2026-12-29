@@ -60,6 +60,11 @@ from cortex_lab.pythagorean_sleep_guard import (
 
 
 HOLONOMY_BUNDLE_SCHEMA = "symbioteos.holonomy_sleep_bundle.v1"
+WILSON_LOOP_BUNDLE_SCHEMA_V2 = "symbioteos.wilson_loop_sleep_bundle.v2"
+ACCEPTED_HOLONOMY_SCHEMAS: tuple[str, ...] = (
+    HOLONOMY_BUNDLE_SCHEMA,
+    WILSON_LOOP_BUNDLE_SCHEMA_V2,
+)
 
 
 def compute_riemannian_anchor_conductance(
@@ -259,8 +264,10 @@ def validate_holonomy_sleep_bundle(bundle: dict[str, Any]) -> dict[str, Any]:
     errors: list[str] = []
     if not isinstance(bundle, dict):
         return {"valid": False, "errors": ["bundle must be a JSON object"]}
-    if bundle.get("schema") != HOLONOMY_BUNDLE_SCHEMA:
-        errors.append(f"schema mismatch: expected {HOLONOMY_BUNDLE_SCHEMA}, got {bundle.get('schema')!r}")
+    if bundle.get("schema") not in ACCEPTED_HOLONOMY_SCHEMAS:
+        errors.append(
+            f"schema mismatch: expected one of {ACCEPTED_HOLONOMY_SCHEMAS}, got {bundle.get('schema')!r}"
+        )
     items = bundle.get("items")
     if not isinstance(items, list) or len(items) == 0:
         errors.append("bundle must contain at least 1 verified sleep item")

@@ -112,6 +112,8 @@ _LAZY_SUBMODULES = {
     "organ_bus",
     "organ_factory",
     "organ_factory_v2",
+    "paper26_wilson_benchmark",
+    "periodic_full_attn_sleep",
     "phase_theory",
     "portability",
     "predictor",
@@ -120,6 +122,7 @@ _LAZY_SUBMODULES = {
     "qwen4_organ_bridge",
     "qwen4_surgery",
     "relational_disagreement",
+    "riemannian_bandgate_sleep",
     "scale35b",
     "selfforge",
     "shift_audit",
@@ -131,7 +134,9 @@ _LAZY_SUBMODULES = {
     "v36_multihop_bridge",
     "v37_offceiling_flips",
     "wild_sensory_socket",
+    "wilson_loop_sleep_compiler",
     "xray_v6",
+    "xray_v7",
 }
 
 
