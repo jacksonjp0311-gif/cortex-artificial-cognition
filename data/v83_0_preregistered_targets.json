@@ -1,0 +1,36 @@
+{
+  "schema": "cortex.preregistration.v83_0",
+  "version": "83.0.0",
+  "paper": "Paper XXV: Gauge-Geometric Cognitive Compute - Two-Axis Speculative-Holonomy Duality, Sparse-MoE Zero-Prune/Anti-Tree-Split Laws, and Bilinear Selector Coupling Boundary",
+  "committed_before_proof_execution": true,
+  "phase0_honest_kills_logged": [
+    "Pilot_0A_p_min_gt_0: Pruning parallel DFlash-2 drafts via --spec-draft-p-min in {0.25, 0.45, 0.65} strictly degraded mean throughput (56.84 -> 56.20 -> 49.51 -> 46.31 tok/s) because parallel block diffusion already paid the draft forward pass.",
+    "Pilot_0A_ngram_dflash2_cascade: Cascading ngram-cache with draft-dflash2 degraded acceptance (0.631 -> 0.369) and crashed throughput (33.40 / 12.84 tok/s).",
+    "Pilot_0A_psplit_025: Raising --spec-draft-p-split to 0.25 collapsed high-entropy prose from 45.58 to 20.43 tok/s (-55.2%) under 256-expert Sparse MoE union inflation.",
+    "Pilot_0B_token_only_bilinear_selector_q8_adapt: Pure-CPU Q8_0 contrastive updates (||dW||_F/||W||_F=0.03) on selector_predecessor/selector_successor without [L20,24,28,32,36] hidden states degraded held-out prose alpha (0.3014 -> 0.1946) and math alpha (0.6637 -> 0.4085), proving tight latent coupling to selector_hidden."
+  ],
+  "targets": {
+    "law1_anti_tree_split_and_zero_prune": {
+      "interleaved_ab_protocol": true,
+      "dflash2_k3_psplit0_vs_plain_all8_speedup_min": 1.30,
+      "dflash2_k3_psplit0_vs_plain_low_entropy_speedup_min": 1.55,
+      "dflash2_k3_psplit0_vs_plain_high_entropy_speedup_min": 1.02,
+      "dflash2_k3_psplit0_ge_psplit010_ratio_min": 0.99,
+      "zero_prune_model_fit_r2_min": 0.90,
+      "slot1_2048d_cosine_min": 0.9999
+    },
+    "law2_two_axis_gauge_compute_duality": {
+      "n_prompts_min": 24,
+      "axis1_spearman_rho_rejection_vs_entropy_min": 0.65,
+      "axis1_spearman_p_value_max": 0.01,
+      "axis1_auroc_branching_vs_geodesic_rejection_min": 0.95,
+      "axis1_whitebox_logprobs_speed_tax_pct_min": 5.0,
+      "axis2_flat_geodesic_local_blindness_confirmed": true,
+      "axis2_inverse_bijection_holonomy_trap_auroc_min": 0.90
+    },
+    "law3_bilinear_selector_coupling_boundary": {
+      "honest_negative_logged_with_latent_norm_proof": true,
+      "zero_shrunk_q8_blocks": true
+    }
+  }
+}
