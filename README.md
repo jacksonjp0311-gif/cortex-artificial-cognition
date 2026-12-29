@@ -104,6 +104,26 @@
 
 ---
 
+## `v82.0` (**PAPER XXIV: ZIPFIAN-MOE PARALLEL BLOCK-DIFFUSION SPECULATIVE HORIZON LAW (`K* = 3`, `R^2 = 0.9636`), `72.45 tok/s` (`1.585x`) / `84.2 tok/s` MATH & EXACT `Slot-1 cos = 1.000000` ON 35B `Qwen4-35B-A3B`, ALL GATES `PASS`**)
+
+> **[Read Paper XXIV ->](docs/cospeculative-cognition-v82.md)** | **[Inspect `moe_speculative_physics.py` ->](cortex_lab/moe_speculative_physics.py)** | **Standalone Pre-Execution Preregistration:** commit `88a1e22` ([`data/v82_0_preregistered_targets.json`](data/v82_0_preregistered_targets.json)) | **Sealed Proof:** [`data/v82_0_cospeculative_cognition_proof.json`](data/v82_0_cospeculative_cognition_proof.json) (`SHA=de381aa1baa30334`, **`ALL PREREGISTRATION GATES = TRUE`**, bare-metal AMD Radeon 8060S + `Qwen4-35B-A3B` + Apache-2.0 `DFlash-2 Q8_0`).
+
+- **Zipfian-MoE Speculative Horizon Law (`R^2 = 0.9636`, Exact `K* = 3`):** On a 3B-active/35B-total sparse MoE (`E = 256`, `k = 8`), verifying a speculative block of `K` tokens triggers the union of routed experts (`E_eff(K)`), making step cost sublinear-then-inflating while parallel block-diffusion drafting (`DFlash-2`) amortizes drafting into a single forward pass. Fitting our exact closed-form throughput law across `K in {1, 2, 3, 4, 6, 8}` yields **`R^2 = 0.9636`**, `RMSE = 0.0375`, and predicts exact **`Pred K* = 3 == Obs K* = 3`**.
+- **6-Workload Bare-Metal Speedup + Exact Geometry Lock:** Upgrading from `Q8_0` KV (`-ub 256`) to `F16` KV + `-ub 512` + `--cache-reuse 256` + `--override-kv qwen4exp.attention.indexer.top_k=int:256` + **`DFlash-2 Q8_0 (K* = 3)`** lifts mean decode from **`45.72 -> 72.45 tok/s` (`1.585x`)** (Math **`84.2`**, JSON **`79.2`**, Code **`68.7`**, Prose **`60.3`**), cold prefill **`655.7 -> 740.6 tok/s` (`1.129x`)**, multi-turn KV hit **`75.6%`**, exact **`Slot-1 2048-d cos = 1.000000`**, and `3/6` vs `3/6` canary parity.
+- **Honest Phase 0 Negative Results Logged:** Autoregressive `Qwen3.5-0.8B` draft (`40.90 tok/s = 0.89x`, slower than plain decode), `--backend-sampling` (broke multi-turn KV caching to `0.0%`), and static `k = 4` pruning (only `+7.2%` plain speed while hurting Slot-1 `cos = 0.9358`).
+
+---
+
+## `v81.0` (**PAPER XXIII: SUBMODULAR FOVEATED ESCHER-KV (`8.19x`, `90%` VS `0%` NEEDLE), RIEMANNIAN `H_64` BAND-GATED 4-BIT SLEEP (`2.56e20x` POISON GATE) & 7B ZERO-LOGIT HOLONOMY SCALING (`0.9296` VS `0.7074` ENTROPY)**)
+
+> **[Read Paper XXIII ->](docs/gauge-field-cognition-v81.md)** | **[Inspect `quadrature_foveated_kv.py` ->](cortex_lab/quadrature_foveated_kv.py)** | **[Inspect `riemannian_bandgate_sleep.py` ->](cortex_lab/riemannian_bandgate_sleep.py)** | **Standalone Pre-Execution Preregistration:** commit `1f08dfd` ([`data/v81_0_preregistered_targets.json`](data/v81_0_preregistered_targets.json)) | **Sealed Proof:** [`data/v81_0_gauge_field_cognition_proof.json`](data/v81_0_gauge_field_cognition_proof.json) (`SHA=fcd5b0141d9c4fdf`, `Qwen2.5-1.5B` & `Qwen2.5-7B`).
+
+- **Law 1 (`PASS` on 1.5B & 7B) - Submodular Foveated Escher-KV:** Combining greedy `(1 - 1/e)` Submodular Facility-Location Max-Coverage with `E3P` Escher-Polar quantization (`8.19x` compression, `1.955 bpe`) holds **`90%` needle recall** where uniform eviction collapses to **`0%`**. *(Phase 0 honest kill: naive `+ ln(w_j)` KV merging fails via Jensen's inequality gap.)*
+- **Law 2 (Partial `10/12` 1.5B, `9/12` 7B) - Riemannian `H_64` Band-Gated Sleep:** Zero bleeds (`WT2_KL = 0.00863 / 0.00273`), `kappa_T = 1.0`, `0` shrunk blocks, `0` rollback errors, and an 80-sigma Robust-MAD band gate delivering **`2.56e20x`** poison attenuation while preserving clean signal bit-identically.
+- **Law 3 (7B Scaling Breakthrough) - Zero-Logit Inverse-Bijection Holonomy (`F_inv`):** White-box logit entropy collapses from `0.9926` (`1.5B`) to **`0.7074`** (`7B`), whereas zero-logit black-box Inverse-Bijection Holonomy `F_inv` holds **`0.9296` AUROC (`+0.2222` win over white-box entropy at 7B)**!
+
+---
+
 ## `v76.0` (**PAPER XVIII: HARDWARE ROCm GPU STREAMING 4-BIT TRAINING, NEGATIVE FORGETTING, 48-STEP STABILITY, & ZERO-LABEL CONTEXT-TO-4-BIT SLEEP DISTILLATION IN LIVE `llama.cpp`, `32/32 PASS`, `cortex distill-4bit`**)
 
 > **[Read Paper XVIII Web Edition ->](https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/sleep-4bit-gpu-and-distillation.html)** | **[Inspect `streaming_4bit_autograd.py` ->](cortex_lab/streaming_4bit_autograd.py)** | **Standalone Pre-Execution Preregistration:** commit `81e472f` ([`data/v76_0_preregistered_targets.json`](data/v76_0_preregistered_targets.json)) | **Sealed Receipt:** [`data/v76_0_gpu_streaming_and_distill_proof.json`](data/v76_0_gpu_streaming_and_distill_proof.json) (`SHA=ae180e63940eb226`, **`4/4` groups, `32/32` checks `PASS`**, AMD Radeon 8060S ROCm 7.13 + live stock `llama.cpp`).
