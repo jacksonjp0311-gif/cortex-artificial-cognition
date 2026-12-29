@@ -1,0 +1,51 @@
+{
+  "schema": "cortex.preregistration.v1",
+  "version": "82.0.0",
+  "paper": "Paper XXIV: Zipfian-MoE Parallel Block-Diffusion Speculative Horizon Law (K*), 35B Bandwidth-Geometry Pareto & Zero-Thrash Prefix KV Physics",
+  "hardware": "AMD Ryzen AI MAX+ 395 / Radeon 8060S (gfx1151, 64 GB Unified LPDDR5X, Windows Vulkan)",
+  "strict_repo_separation": {
+    "zero_symbioteos_imports": true
+  },
+  "phase0_honest_kills_logged": [
+    {
+      "candidate": "Autoregressive Qwen3.5-0.8B-Q4_K_M Draft Speculation on 256-Expert MoE (Qwen4-35B-A3B)",
+      "pilot_receipt": "data/pilotAB_cospeculative_z13_result.json",
+      "observed": "40.90 tok/s avg (0.89x SLOWER than 45.93 tok/s baseline; alpha=0.642).",
+      "root_cause": "Sequential K-pass autoregressive draft latency (K * t_d) + MoE expert union expansion E_uniq(K) outweighs acceptance gain on a fast 3B-active MoE. Killed honestly; replaced by single-pass parallel block-diffusion DFlash-2."
+    },
+    {
+      "candidate": "--backend-sampling on llama-server b12977 Vulkan",
+      "pilot_receipt": "data/pilotAB_cospeculative_z13_result.json",
+      "observed": "45.14 tok/s decode (-1.7%) and broke multi-turn KV cache reuse (MT_KV dropped from 71.5% -> 0.0%).",
+      "root_cause": "Experimental Vulkan backend sampling breaks slot prompt prefix reuse on b12977. Killed honestly."
+    },
+    {
+      "candidate": "Static MoE Expert Pruning (k=8 -> k=4) as Primary Speed Mechanism",
+      "pilot_receipt": "data/pilotB2_moe_dflash2_pareto_35b.json",
+      "observed": "Only +7.2% plain decode gain (46.19 -> 49.52 tok/s) while degrading internal 2048-d Slot-1 hidden geometry from cos=1.000000 down to cos=0.935751.",
+      "root_cause": "Dense attention, lm_head, and per-layer embeddings account for ~85% of active bytes in Qwen4-35B-A3B, whereas DFlash-2 Q8_0 (K*=3) at full k=8 achieves +50.3% avg / +91% math speedup at exact Slot-1 cos=1.000000."
+    }
+  ],
+  "preregistered_targets": {
+    "law1_zipfian_moe_speculative_horizon": {
+      "model": "Qwen4-35B-A3B-CORTEX-v2-Q4_K_M (256 experts, k=8 active)",
+      "drafter": "dflash2-Qwen4-35B-A3B-Q8_0.gguf (411.2 MB, Apache-2.0)",
+      "pass_criteria": {
+        "analytical_model_r2_min": 0.85,
+        "predicted_k_star_exact": 3,
+        "mean_decode_speedup_min_x": 1.45,
+        "mean_decode_tps_min": 66.0,
+        "math_decode_tps_min": 80.0,
+        "cold_prefill_speedup_min_x": 1.10,
+        "multiturn_kv_hit_pct_min": 70.0
+      }
+    },
+    "law2_slot1_geometry_and_quality_invariance": {
+      "pass_criteria": {
+        "slot1_2048d_cosine_min": 0.99999,
+        "canary_accuracy_delta_vs_k8_plain_min": 0.0,
+        "dflash2_beats_autoregressive_08b_margin_x": 1.50
+      }
+    }
+  }
+}
