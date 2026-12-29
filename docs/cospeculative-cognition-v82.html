@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORTEX Paper XXIV (v82.0) | Zipfian-MoE Parallel Block-Diffusion Speculative Horizon Law (K*=3, 72.45 tok/s)</title>
+  <style>
+    :root { --bg:#070d1a; --card:#0b1222; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --green:#10b981; --amber:#fbbf24; --red:#fb7185; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, Segoe UI, system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .topnav { background:#060c1a; border-bottom:1px solid var(--border); padding:10px 22px; font-size:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .topnav a { color:#94a3b8; text-decoration:none; }
+    .topnav a:hover, .topnav a.active { color:#38bdf8; font-weight:600; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 22px 72px; }
+    .hero { background: linear-gradient(160deg, #0c172c, #091122); border:1px solid var(--border); border-radius:16px; padding:28px; margin-bottom:24px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-family:Consolas, monospace; font-size:12px; background:#064e3b; color:#6ee7b7; border:1px solid #10b981; margin-bottom:10px; }
+    h1 { margin:6px 0 10px; font-size:27px; color:#f8fafc; }
+    h2 { margin:28px 0 12px; font-size:20px; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .sub { color:var(--muted); font-size:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin:16px 0; }
+    .grid4 { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin:18px 0; }
+    .stat { background:#0f172a; border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .stat .lbl { font-size:11px; color:var(--muted); font-family:Consolas,monospace; text-transform:uppercase; }
+    .stat .num { font-size:22px; font-weight:700; color:var(--green); font-family:Consolas,monospace; margin:4px 0; }
+    .stat .desc { font-size:12px; color:#cbd5e1; }
+    table { width:100%; border-collapse:collapse; font-size:13px; font-family:Consolas, monospace; margin:12px 0; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); }
+    th { color:var(--accent); background:#0f172a; }
+    tr.win td { color:#6ee7b7; font-weight:700; background:rgba(16,185,129,0.08); }
+    tr.warn td { color:#fda4af; background:rgba(244,63,94,0.08); }
+    code { background:#0f172a; padding:2px 6px; border-radius:5px; font-family:Consolas, monospace; font-size:12.5px; color:#7dd3fc; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <nav class="topnav" aria-label="CORTEX Archive">
+    <a href="index.html">Open Letter</a>
+    <a href="pythagorean-multinight-sleep-and-qwen4-zero-prompt.html">Paper XXII (v80.0)</a>
+    <a href="gauge-field-cognition-v81.html">Paper XXIII (v81.0)</a>
+    <a class="active" href="cospeculative-cognition-v82.html">Paper XXIV (v82.0)</a>
+    <a href="gauge-geometric-compute-v83.html">Paper XXV (v83.0)</a>
+    <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition">GitHub</a>
+  </nav>
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge">CORTEX PAPER XXIV (v82.0) | ALL PREREG GATES PASS | PREREG 88a1e22 | SEALED SHA de381aa1baa30334</span>
+      <h1>Zipfian-MoE Parallel Block-Diffusion Speculative Horizon Law (K* = 3): 72.45 tok/s (1.585x) &amp; Exact Slot-1 cos = 1.000000 on Bare-Metal Qwen4-35B-A3B</h1>
+      <p class="sub">Derives and bare-metal-proves why autoregressive draft models fail on sparse 3B-active/35B-total MoEs (<code>0.89x</code> slowdown) while parallel block-diffusion drafting (Apache-2.0 <code>DFlash-2 Q8_0</code>) achieves a sharp Zipfian-MoE throughput equilibrium at <code>K* = 3</code> (<code>R^2 = 0.9636</code>, exact <code>Pred K* = 3 == Obs K* = 3</code>), lifting mean decode from <code>45.72</code> to <code>72.45 tok/s</code> (<code>84.2 tok/s</code> math) with zero hidden-state geometry distortion (<code>Slot-1 2048-d cos = 1.000000</code>).</p>
+    </div>
+
+    <div class="grid4">
+      <div class="stat"><div class="lbl">Zipfian-MoE Law Fit</div><div class="num">R^2 = 0.9636</div><div class="desc">RMSE 0.0375 across K in {1,2,3,4,6,8}; exact Pred K* = 3 == Obs K* = 3</div></div>
+      <div class="stat"><div class="lbl">6-Workload Mean Decode</div><div class="num">72.45 tok/s</div><div class="desc">1.585x over v88.0 base (45.72); Math 84.2, JSON 79.2, Code 68.7, Prose 60.3</div></div>
+      <div class="stat"><div class="lbl">Slot-1 Geometry Lock</div><div class="num">cos = 1.000000</div><div class="desc">Lossless 2048-d Qwen4 internal hidden vector preserved bit-faithfully; 3/6 vs 3/6 canary parity</div></div>
+      <div class="stat"><div class="lbl">Prefill &amp; KV Physics</div><div class="num">740.6 tok/s</div><div class="desc">1.129x cold prefill (-ctk f16 -ctv f16 -ub 512 --cache-reuse 256); 75.6% multi-turn KV hit</div></div>
+    </div>
+
+    <div class="card">
+      <h2>1. Bare-Metal 35B Comparison &amp; Honest Phase 0 Kills</h2>
+      <table>
+        <thead><tr><th>Engine Configuration (Qwen4-35B-A3B, Radeon 8060S)</th><th>Mean Decode (tok/s)</th><th>Relative Speed</th><th>Slot-1 2048-d cos</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr class="win"><td>DFlash-2 Q8_0 (K*=3) + F16 KV + ub512 + cache-reuse 256</td><td>72.45 (Math 84.2)</td><td>1.585x</td><td>1.000000</td><td>OPTIMUM (ALL PASS)</td></tr>
+          <tr><td>v88.0 Baseline (Plain Q8_0 KV, ub256)</td><td>45.72</td><td>1.000x</td><td>1.000000</td><td>Baseline</td></tr>
+          <tr class="warn"><td>Autoregressive Qwen3.5-0.8B Draft</td><td>40.90</td><td>0.895x</td><td>1.000000</td><td>KILLED (AR bottleneck)</td></tr>
+          <tr class="warn"><td>Static k=4 Expert Pruning (Plain)</td><td>49.01</td><td>1.072x</td><td>0.9358</td><td>KILLED (Breaks Slot-1 lock)</td></tr>
+          <tr class="warn"><td>--backend-sampling Enabled</td><td>KV hit 0.0%</td><td>Thrashing</td><td>n/a</td><td>KILLED (Breaks KV reuse)</td></tr>
+        </tbody>
+      </table>
+      <p>Full Markdown derivation &amp; receipts: <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/docs/cospeculative-cognition-v82.md">docs/cospeculative-cognition-v82.md</a> | <a href="https://github.com/jacksonjp0311-gif/cortex-artificial-cognition/blob/main/data/v82_0_cospeculative_cognition_proof.json">v82_0_cospeculative_cognition_proof.json</a> (SHA <code>de381aa1baa30334</code>).</p>
+    </div>
+  </div>
+</body>
+</html>

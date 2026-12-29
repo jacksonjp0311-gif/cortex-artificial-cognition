@@ -79,6 +79,9 @@ def cmd_info(_args: argparse.Namespace) -> int:
         ("v48.0 Python 3-Organ Bus + Crucible", "data/v48_program_state_organ_bus_crucible.json"),
         ("v49.0 GGUF X-Ray v5.0 Proof Suite", "data/v49_gguf_xray_v5_proof.json"),
         ("v49.0 Wild Branch Code + Weak-Sup", "data/v49_wild_branch_and_weak_sup_7b.json"),
+        ("v81.0 Paper XXIII Gauge-Field Cog", "data/v81_0_gauge_field_cognition_proof.json"),
+        ("v82.0 Paper XXIV Zipfian-MoE K*=3", "data/v82_0_cospeculative_cognition_proof.json"),
+        ("v83.0 Paper XXV Gauge-Geom Compute", "data/v83_0_gauge_compute_proof.json"),
         ("X-Ray v4.0 2.8T Kimi Deep Decode", "data/external_audits/obliteratus_kimi_k31_xray_v4_decode.json"),
     ]
     for label, rel in receipts:

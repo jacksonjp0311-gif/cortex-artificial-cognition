@@ -2676,6 +2676,26 @@ def main() -> int:
         f"v71.3-v76.0 Papers XIV-XVIII 4-bit lattice, sleep-training & GPU streaming/distillation receipts SHA-256 verified (v73.1={v731_r.get('receipt_sha256','')[:8]} 2/2 PASS, v74.1={v741_r.get('receipt_sha256','')[:8]} V1 8/8 PASS, v75.0={v750_r.get('sha256','')[:8]} 22/22 PASS, v76.0={v760_r.get('sha256','')[:8]} 32/32 PASS llama.cpp={v760_x4_disk.get('llama_cpp_v76_distilled',{}).get('overall_recall_pct',0.0):.1f}%)",
     )
 
+    # 103c. Post-charter Papers XXIII-XXV (v81.0 - v83.0) Gauge-Field Cognition, Zipfian-MoE Co-Speculative Law & Two-Axis Gauge-Geometric Compute
+    v810_r = _load_json("v81_0_gauge_field_cognition_proof.json")
+    v820_r = _load_json("v82_0_cospeculative_cognition_proof.json")
+    v830_r = _load_json("v83_0_gauge_compute_proof.json")
+    check(
+        _check_canonical_sha(v810_r, "proof_sha256")
+        and _check_canonical_sha(v820_r, "proof_sha256")
+        and _check_canonical_sha(v830_r, "receipt_sha256")
+        and v820_r.get("slot1_2048d_cosine_k3_vs_plain", 0.0) >= 0.9999
+        and v830_r.get("all_preregistration_gates_passed") is True
+        and (REPO_ROOT / "cortex_lab/quadrature_foveated_kv.py").exists()
+        and (REPO_ROOT / "cortex_lab/riemannian_bandgate_sleep.py").exists()
+        and (REPO_ROOT / "cortex_lab/moe_speculative_physics.py").exists()
+        and (REPO_ROOT / "cortex_lab/adaptive_speculative_geometry.py").exists()
+        and (REPO_ROOT / "docs/gauge-field-cognition-v81.html").exists()
+        and (REPO_ROOT / "docs/cospeculative-cognition-v82.html").exists()
+        and (REPO_ROOT / "docs/gauge-geometric-compute-v83.html").exists(),
+        f"v81.0-v83.0 Papers XXIII-XXV Gauge-Field, Co-Speculative K*=3 & Gauge-Geometric Compute SHA-256 verified (v81.0={v810_r.get('proof_sha256','')[:8]}, v82.0={v820_r.get('proof_sha256','')[:8]} 1.585x cos=1.0, v83.0={v830_r.get('receipt_sha256','')[:8]} 13/13 PASS)",
+    )
+
     # 104. Disclosure audit: every known methodological caveat that is visible in the committed
     #      receipts or scripts MUST be disclosed in CLAIMS_AUDIT.md (tag D-*). This turns the
     #      verifier from "numbers clear thresholds" into "numbers clear thresholds AND their
