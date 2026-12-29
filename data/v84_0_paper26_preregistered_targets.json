@@ -1,0 +1,59 @@
+{
+  "schema": "cortex.preregistration.v84_0",
+  "version": "84.0.0",
+  "paper": "Paper XXVI: Gauge-Cohomological Intelligence - Fiber-Bundle Curvature, Cognitive Wilson Loops, and Zero-Label Continual Learning in Hybrid Tri-Species AI",
+  "committed_before_proof_execution": true,
+  "hardware_contract": {
+    "machine": "ROG Flow Z13 (AMD Ryzen AI MAX+ 395, Radeon 8060S 64GB VRAM, XDNA 2 NPU)",
+    "exclusive_gpu_owner": "llama-server.exe (Qwen4-35B-A3B-CORTEX-v2 + DFlash-2 K*=3 p_split=0.00 on 127.0.0.1:18790)",
+    "python_gpu_vram_mb_max": 0.0
+  },
+  "pilots": {
+    "pilot_0A_cognitive_wilson_loop": {
+      "description": "60-item paired benchmark (30 standard geodesics vs 30 isomorphic symmetry-transformed & deceptive Flat Confident Traps across arithmetic/modular, physics/conservation, cryptography/PBFT, logic, and biology).",
+      "n_total": 60,
+      "n_geodesics": 30,
+      "n_traps": 30,
+      "metrics": ["H_t_token_entropy", "one_minus_alpha_dflash2", "E_sheaf_tri_species", "W_tri_holonomy", "W_sym_symmetry_defect", "W_inv_inverse_defect", "W_joint_wilson_loop"],
+      "success_criterion": {
+        "w_joint_auroc_min": 0.90,
+        "delta_auroc_over_entropy_min": 0.15,
+        "delta_auroc_over_rejection_min": 0.15,
+        "bootstrap_p_max": 0.01
+      },
+      "kill_condition": "If W_joint AUROC < 0.90 or delta_AUROC over either H_t or (1 - alpha) is < +0.15 (or bootstrap p >= 0.01), log honest boundary/negative finding and narrow theorem strictly to empirically supported components."
+    },
+    "pilot_0B_periodic_full_attn_curvature_localization": {
+      "description": "Measure discrete layer-resolved representation curvature kappa_l(x) and Periodic-to-DeltaNet Curvature Amplification Ratio R_PA = mean(kappa_FullAttn) / mean(kappa_DeltaNet) on real Hybrid 3:1 Gated DeltaNet + Periodic Full-Attention (Qwen3.5-0.8B 24L exact hidden states on CPU + Qwen4-35B-A3B 40L GGUF operator spectral & differential-gain audit) on the Pilot 0A Geodesic vs Trap prompt pairs.",
+      "success_criterion": {
+        "r_pa_traps_min": 1.35,
+        "permutation_p_max": 0.01,
+        "traps_exceed_geodesics_r_pa": true
+      },
+      "kill_condition": "If R_PA <= 1.15 on Traps (or permutation p >= 0.01), reject selective Periodic Full-Attention curvature localization honestly and report which layer family actually carries the curvature."
+    },
+    "pilot_0C_orthogonal_proofreading_scaling": {
+      "description": "On the 30 hard adversarial traps, compare correlated single-species self-checking (k=1,2,3 neural revision passes on Qwen4 alone) against orthogonal cross-substrate verification (SymbioteOS Hop-0 CPU Council + Mamba Sheaf + Z3 Organ 102) on residual error floor rho_self, error reduction ratio, wall latency, and Information Gain per Second (bits/s).",
+      "n_traps": 30,
+      "success_criterion": {
+        "correlated_self_check_error_floor_min": 0.15,
+        "orthogonal_error_reduction_ratio_min": 5.0,
+        "orthogonal_token_cost_ratio_max": 0.50
+      },
+      "kill_condition": "If correlated single-species self-revision matches orthogonal multi-substrate error at equal latency or fails to show a >= 15% residual error floor, reject the correlated floor claim honestly."
+    }
+  },
+  "phase2_sleep_targets": {
+    "target_recipe": "periodic_full_attn_q_o_r4_holonomy",
+    "deltanet_touched_max": 0,
+    "moe_experts_touched_max": 0,
+    "max_rank": 4,
+    "max_patch_bytes": 10485760,
+    "slot1_cos_min": 0.999,
+    "dflash2_alpha_delta_min": -0.03,
+    "pythagorean_kappa_max": 2.2,
+    "scales_shrunk_max": 0,
+    "rollback_mismatches_max": 0,
+    "z3_gates_required": 10
+  }
+}
