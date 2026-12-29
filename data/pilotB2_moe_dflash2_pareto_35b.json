@@ -1,0 +1,497 @@
+{
+  "results": [
+    {
+      "ok": true,
+      "name": "k8_Plain_F16KV",
+      "k_exp": 8,
+      "dflash_k": null,
+      "avg_decode_tps": 46.19,
+      "prose_tps": 47.46,
+      "code_tps": 46.02,
+      "math_tps": 45.08,
+      "canaries_passed": "2/6",
+      "canaries_pct": 33.33,
+      "speed_shas": {
+        "prose": "3706a7944027",
+        "code": "a1e6c426be96",
+        "math": "bf0477179dfa"
+      },
+      "canary_detail": {
+        "C1_EIG": {
+          "pass": false,
+          "sha12": "7790e352e2ed",
+          "tps": 45.83
+        },
+        "C2_MOD": {
+          "pass": true,
+          "sha12": "6f2b1bb80d60",
+          "tps": 45.75
+        },
+        "C3_OPTICS": {
+          "pass": false,
+          "sha12": "05750b84206a",
+          "tps": 45.65
+        },
+        "C4_PAUL": {
+          "pass": false,
+          "sha12": "40b59d5236b6",
+          "tps": 45.72
+        },
+        "C5_ALIAS": {
+          "pass": false,
+          "sha12": "d1e19db7fa73",
+          "tps": 45.55
+        },
+        "C6_CODE": {
+          "pass": true,
+          "sha12": "9a52aa99da80",
+          "tps": 45.65
+        }
+      },
+      "slot1_dim": 8192,
+      "per_req_probe": null,
+      "slot1_cos_vs_k8_plain": 1.0,
+      "greedy_parity_vs_k8_plain": "3/3",
+      "speedup_vs_k8_plain": 1.0
+    },
+    {
+      "ok": true,
+      "name": "k8_DFlash2_Q8_K3",
+      "k_exp": 8,
+      "dflash_k": 3,
+      "avg_decode_tps": 69.4,
+      "prose_tps": 53.26,
+      "code_tps": 68.8,
+      "math_tps": 86.14,
+      "canaries_passed": "2/6",
+      "canaries_pct": 33.33,
+      "speed_shas": {
+        "prose": "3706a7944027",
+        "code": "a5d45eeaeadc",
+        "math": "ab4506f8a9fb"
+      },
+      "canary_detail": {
+        "C1_EIG": {
+          "pass": false,
+          "sha12": "7790e352e2ed",
+          "tps": 82.5
+        },
+        "C2_MOD": {
+          "pass": true,
+          "sha12": "6f2b1bb80d60",
+          "tps": 84.46
+        },
+        "C3_OPTICS": {
+          "pass": false,
+          "sha12": "05750b84206a",
+          "tps": 79.02
+        },
+        "C4_PAUL": {
+          "pass": false,
+          "sha12": "8e80d17b62a3",
+          "tps": 44.92
+        },
+        "C5_ALIAS": {
+          "pass": false,
+          "sha12": "8326c7ff1ba0",
+          "tps": 71.89
+        },
+        "C6_CODE": {
+          "pass": true,
+          "sha12": "894b64ce6ace",
+          "tps": 77.84
+        }
+      },
+      "slot1_dim": 8192,
+      "per_req_probe": {
+        "req_k2_draft_n": 167,
+        "req_k2_tps": 80.44,
+        "req_k6_draft_n": 168,
+        "req_k6_tps": 80.47,
+        "dynamic_override_supported": false
+      },
+      "slot1_cos_vs_k8_plain": 1.0,
+      "greedy_parity_vs_k8_plain": "1/3",
+      "speedup_vs_k8_plain": 1.502
+    },
+    {
+      "ok": true,
+      "name": "k8_DFlash2_Q8_K4",
+      "k_exp": 8,
+      "dflash_k": 4,
+      "avg_decode_tps": 65.26,
+      "prose_tps": 46.66,
+      "code_tps": 63.13,
+      "math_tps": 85.98,
+      "canaries_passed": "2/6",
+      "canaries_pct": 33.33,
+      "speed_shas": {
+        "prose": "730d0d044b2a",
+        "code": "8848269f9a45",
+        "math": "ab4506f8a9fb"
+      },
+      "canary_detail": {
+        "C1_EIG": {
+          "pass": false,
+          "sha12": "c7dd559eee43",
+          "tps": 79.88
+        },
+        "C2_MOD": {
+          "pass": true,
+          "sha12": "6f2b1bb80d60",
+          "tps": 74.34
+        },
+        "C3_OPTICS": {
+          "pass": false,
+          "sha12": "05750b84206a",
+          "tps": 77.93
+        },
+        "C4_PAUL": {
+          "pass": false,
+          "sha12": "8e80d17b62a3",
+          "tps": 37.1
+        },
+        "C5_ALIAS": {
+          "pass": false,
+          "sha12": "6dd1d9761457",
+          "tps": 59.79
+        },
+        "C6_CODE": {
+          "pass": true,
+          "sha12": "d657b7982885",
+          "tps": 63.17
+        }
+      },
+      "slot1_dim": 8192,
+      "per_req_probe": null,
+      "slot1_cos_vs_k8_plain": 1.0,
+      "greedy_parity_vs_k8_plain": "0/3",
+      "speedup_vs_k8_plain": 1.413
+    },
+    {
+      "ok": true,
+      "name": "k6_Plain_F16KV",
+      "k_exp": 6,
+      "dflash_k": null,
+      "avg_decode_tps": 47.9,
+      "prose_tps": 48.52,
+      "code_tps": 47.7,
+      "math_tps": 47.47,
+      "canaries_passed": "3/6",
+      "canaries_pct": 50.0,
+      "speed_shas": {
+        "prose": "a079764a0b2d",
+        "code": "898b9a15a362",
+        "math": "90d73f859181"
+      },
+      "canary_detail": {
+        "C1_EIG": {
+          "pass": false,
+          "sha12": "357d5d7449b6",
+          "tps": 47.71
+        },
+        "C2_MOD": {
+          "pass": true,
+          "sha12": "e84e032fe91f",
+          "tps": 47.73
+        },
+        "C3_OPTICS": {
+          "pass": false,
+          "sha12": "b079ac1a0a09",
+          "tps": 47.73
+        },
+        "C4_PAUL": {
+          "pass": true,
+          "sha12": "4c73456d0079",
+          "tps": 47.24
+        },
+        "C5_ALIAS": {
+          "pass": false,
+          "sha12": "5999578c7bd3",
+          "tps": 47.7
+        },
+        "C6_CODE": {
+          "pass": true,
+          "sha12": "9c47e38bd728",
+          "tps": 47.74
+        }
+      },
+      "slot1_dim": 8192,
+      "per_req_probe": null,
+      "slot1_cos_vs_k8_plain": 0.989829,
+      "greedy_parity_vs_k8_plain": "0/3",
+      "speedup_vs_k8_plain": 1.037
+    },
+    {
+      "ok": true,
+      "name": "k6_DFlash2_Q8_K3",
+      "k_exp": 6,
+      "dflash_k": 3,
+      "avg_decode_tps": 71.43,
+      "prose_tps": 54.42,
+      "code_tps": 67.8,
+      "math_tps": 92.08,
+      "canaries_passed": "3/6",
+      "canaries_pct": 50.0,
+      "speed_shas": {
+        "prose": "57dc0c3795fe",
+        "code": "756e8b6e042e",
+        "math": "215a16503d98"
+      },
+      "canary_detail": {
+        "C1_EIG": {
+          "pass": false,
+          "sha12": "76d69d5e0769",
+          "tps": 86.03
+        },
+        "C2_MOD": {
+          "pass": true,
+          "sha12": "e84e032fe91f",
+          "tps": 92.66
+        },
+        "C3_OPTICS": {
+          "pass": false,
+          "sha12": "9cf2152fabe8",
+          "tps": 87.11
+        },
+        "C4_PAUL": {
+          "pass": true,
+          "sha12": "feae85fc1561",
+          "tps": 48.49
+        },
+        "C5_ALIAS": {
+          "pass": false,
+          "sha12": "2dbb45120762",
+          "tps": 71.39
+        },
+        "C6_CODE": {
+          "pass": true,
+          "sha12": "c01684674b13",
+          "tps": 88.39
+        }
+      },
+      "slot1_dim": 8192,
+      "per_req_probe": null,
+      "slot1_cos_vs_k8_plain": 0.989829,
+      "greedy_parity_vs_k8_plain": "0/3",
+      "speedup_vs_k8_plain": 1.546
+    },
+    {
+      "ok": true,
+      "name": "k6_DFlash2_Q8_K4",
+      "k_exp": 6,
+      "dflash_k": 4,
+      "avg_decode_tps": 65.62,
+      "prose_tps": 44.94,
+      "code_tps": 62.36,
+      "math_tps": 89.55,
+      "canaries_passed": "3/6",
+      "canaries_pct": 50.0,
+      "speed_shas": {
+        "prose": "a46f72dc5dcf",
+        "code": "a9a220b421da",
+        "math": "215a16503d98"
+      },
+      "canary_detail": {
+        "C1_EIG": {
+          "pass": false,
+          "sha12": "357d5d7449b6",
+          "tps": 88.92
+        },
+        "C2_MOD": {
+          "pass": true,
+          "sha12": "e84e032fe91f",
+          "tps": 78.25
+        },
+        "C3_OPTICS": {
+          "pass": false,
+          "sha12": "9cf2152fabe8",
+          "tps": 78.27
+        },
+        "C4_PAUL": {
+          "pass": true,
+          "sha12": "d2a2b2e93c5d",
+          "tps": 45.14
+        },
+        "C5_ALIAS": {
+          "pass": false,
+          "sha12": "b73ed6498a06",
+          "tps": 63.45
+        },
+        "C6_CODE": {
+          "pass": true,
+          "sha12": "ca61ebb3a8c6",
+          "tps": 72.56
+        }
+      },
+      "slot1_dim": 8192,
+      "per_req_probe": null,
+      "slot1_cos_vs_k8_plain": 0.989829,
+      "greedy_parity_vs_k8_plain": "0/3",
+      "speedup_vs_k8_plain": 1.421
+    },
+    {
+      "ok": true,
+      "name": "k4_Plain_F16KV",
+      "k_exp": 4,
+      "dflash_k": null,
+      "avg_decode_tps": 49.52,
+      "prose_tps": 49.87,
+      "code_tps": 49.47,
+      "math_tps": 49.22,
+      "canaries_passed": "3/6",
+      "canaries_pct": 50.0,
+      "speed_shas": {
+        "prose": "381e6cda4c54",
+        "code": "29ee16ad3e74",
+        "math": "3088afdd7ca0"
+      },
+      "canary_detail": {
+        "C1_EIG": {
+          "pass": true,
+          "sha12": "878b300d86d5",
+          "tps": 49.35
+        },
+        "C2_MOD": {
+          "pass": true,
+          "sha12": "e02a77843b97",
+          "tps": 49.45
+        },
+        "C3_OPTICS": {
+          "pass": false,
+          "sha12": "af93c3e2762c",
+          "tps": 49.43
+        },
+        "C4_PAUL": {
+          "pass": true,
+          "sha12": "23d6ee860e84",
+          "tps": 49.32
+        },
+        "C5_ALIAS": {
+          "pass": false,
+          "sha12": "45d6b07e224f",
+          "tps": 49.19
+        },
+        "C6_CODE": {
+          "pass": false,
+          "sha12": "f8c323fd9fac",
+          "tps": 49.2
+        }
+      },
+      "slot1_dim": 8192,
+      "per_req_probe": null,
+      "slot1_cos_vs_k8_plain": 0.935751,
+      "greedy_parity_vs_k8_plain": "0/3",
+      "speedup_vs_k8_plain": 1.072
+    },
+    {
+      "ok": true,
+      "name": "k4_DFlash2_Q8_K3",
+      "k_exp": 4,
+      "dflash_k": 3,
+      "avg_decode_tps": 74.65,
+      "prose_tps": 57.46,
+      "code_tps": 72.35,
+      "math_tps": 94.14,
+      "canaries_passed": "2/6",
+      "canaries_pct": 33.33,
+      "speed_shas": {
+        "prose": "5bde2006e2d3",
+        "code": "366d11bf0297",
+        "math": "3088afdd7ca0"
+      },
+      "canary_detail": {
+        "C1_EIG": {
+          "pass": false,
+          "sha12": "72f3f72d978f",
+          "tps": 82.65
+        },
+        "C2_MOD": {
+          "pass": false,
+          "sha12": "bdac67b76078",
+          "tps": 73.66
+        },
+        "C3_OPTICS": {
+          "pass": false,
+          "sha12": "c631fc6e46a4",
+          "tps": 79.74
+        },
+        "C4_PAUL": {
+          "pass": true,
+          "sha12": "28ff0e190b37",
+          "tps": 51.45
+        },
+        "C5_ALIAS": {
+          "pass": false,
+          "sha12": "2e535747013b",
+          "tps": 64.58
+        },
+        "C6_CODE": {
+          "pass": true,
+          "sha12": "edb70076e1ac",
+          "tps": 78.3
+        }
+      },
+      "slot1_dim": 8192,
+      "per_req_probe": null,
+      "slot1_cos_vs_k8_plain": 0.935751,
+      "greedy_parity_vs_k8_plain": "0/3",
+      "speedup_vs_k8_plain": 1.616
+    },
+    {
+      "ok": true,
+      "name": "k4_DFlash2_Q8_K4",
+      "k_exp": 4,
+      "dflash_k": 4,
+      "avg_decode_tps": 68.89,
+      "prose_tps": 51.42,
+      "code_tps": 64.96,
+      "math_tps": 90.3,
+      "canaries_passed": "4/6",
+      "canaries_pct": 66.67,
+      "speed_shas": {
+        "prose": "6a41862fc7ae",
+        "code": "680d34e23a3f",
+        "math": "d857134cc1a6"
+      },
+      "canary_detail": {
+        "C1_EIG": {
+          "pass": true,
+          "sha12": "fb68b1ddf47b",
+          "tps": 76.59
+        },
+        "C2_MOD": {
+          "pass": true,
+          "sha12": "41ee8086e0b7",
+          "tps": 58.46
+        },
+        "C3_OPTICS": {
+          "pass": false,
+          "sha12": "363190ed3cc9",
+          "tps": 70.05
+        },
+        "C4_PAUL": {
+          "pass": true,
+          "sha12": "28ff0e190b37",
+          "tps": 43.5
+        },
+        "C5_ALIAS": {
+          "pass": false,
+          "sha12": "3cbab0cf6fb7",
+          "tps": 64.61
+        },
+        "C6_CODE": {
+          "pass": true,
+          "sha12": "810e6a4cd1e6",
+          "tps": 76.03
+        }
+      },
+      "slot1_dim": 8192,
+      "per_req_probe": null,
+      "slot1_cos_vs_k8_plain": 0.935751,
+      "greedy_parity_vs_k8_plain": "0/3",
+      "speedup_vs_k8_plain": 1.491
+    }
+  ],
+  "elapsed_s": 345.46
+}
