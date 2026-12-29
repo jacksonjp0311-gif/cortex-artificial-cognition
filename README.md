@@ -5,7 +5,7 @@
 <h1 align="center">CORTEX Studio — Artificial Cognition</h1>
 
 <p align="center">
-  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XXIV, v82.0)</strong><br/>
+  <strong>An Open Glass-Box AI Creator, Weight Editor &amp; Pure-Math 3D Neural Geometry Studio (Core v69.0.0 + Papers XIII-XXV, v83.0)</strong><br/>
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/"><strong>📜 Open Letter: From Black Box to Glass Box</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/why-networks-forget.html"><strong>🧠 Paper I: Why Networks Forget</strong></a> (<a href="paper/CORTEX_Why_Networks_Forget.pdf">PDF</a>) &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/what-models-know-vs-say.html"><strong>🔭 Paper II: What Models Know vs. What They Say</strong></a> (<a href="paper/CORTEX_What_Models_Know_vs_Say.pdf">PDF</a>) &nbsp;&middot;&nbsp;
@@ -31,6 +31,7 @@
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/pythagorean-multinight-sleep-and-qwen4-zero-prompt.html"><strong>🛡️ Paper XXII: Pythagorean Drift Coherence, 4-Bit Quantization Camouflage (AUROC 1.000) &amp; 100-Night H_64 Continual Sleep Across 1.5B/7B/Live Qwen4-35B (v80.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="docs/gauge-field-cognition-v81.md"><strong>🧭 Paper XXIII: Gauge-Field Cognition, Submodular Foveated Escher-KV (8.19x, 90% vs 0% Needle), Riemannian H_64 Band-Gated Sleep (2.56e20x Poison Gate) &amp; 7B Zero-Logit Holonomy Scaling (0.9296 vs 0.7074 Entropy, v81.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="docs/cospeculative-cognition-v82.md"><strong>⚡ Paper XXIV: Zipfian-MoE Parallel Block-Diffusion Speculative Horizon Law (K*=3, R^2=0.9636, 72.45 tok/s = 1.585x / 85 tok/s Math, Slot-1 cos=1.000000 on 35B Qwen4, v82.0 ALL PASS)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="docs/gauge-geometric-compute-v83.md"><strong>🧭 Paper XXV: Gauge-Geometric Cognitive Compute (Two-Axis 1-alpha / F_inv Duality: AUROC 1.0000 Geodesic vs Branching, 12.78% Logprobs Tax Cut, AUROC 1.0000 Flat-Confident Trap Catch, Zero-Prune/Anti-Tree-Split R^2=0.9255, v83.0 13/13 PASS)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://jacksonjp0311-gif.github.io/cortex-artificial-cognition/merge-gguf.html"><strong>🔧 4-Bit CLI Toolkit (v76.0)</strong></a> &nbsp;&middot;&nbsp;
   <a href="CLAIMS_AUDIT.md"><strong>⚠️ Errata &amp; Methodology Disclosure (v69.0.1)</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/unifiedenergy11/SymbioteAI"><strong>🤝 SymbioteAI v1.0 on HF (Live)</strong></a> &nbsp;&middot;&nbsp;
@@ -101,6 +102,16 @@
 | **4. `🧬 Frontier Lab` (Interactive GGUF Forge, Sleep &amp; Circuits)** | Open the **`🧬 Frontier Lab`** top tab to track live AI understanding progress, mint signed `.gguf` v3 Control Vectors in 1 click, simulate the `T*` rank wall vs. Spectral Sleep, hover all 56 individual attention heads (`L18`/`L19`), and inspect Pythia 300B + Mamba-130M emergence telemetry. | Turns every sealed frontier law into interactive, local-first engineering tooling—including `POST /api/frontiers/forge_cvec` pure-stdlib GGUF v3 compilation and `cortex_lab.blind_crucible` SHA-256 pre-registered blind flip verification. |
 | **5. `💓 PulseFlow` System Management &amp; AI Monitor** | Open the **`💓 PulseFlow`** top tab to inspect live Win32 RAM, ROCm/CUDA VRAM, Windows TDR kernel-time redlines, competing AI processes, deterministic FP32 GPU numeric canary, and the machine-readable JSON Agent Brief (`/api/system/pulseflow/agent_brief`). | Protects local workstations from 2-second GPU TDR crashes via bounded event-triggered dwells (`cortex_lab.pulseflow`) and gives both humans and autonomous agents real-time hardware homeostasis telemetry. |
 | **6. Silent 1-Click Desktop App &amp; CPU Verifier** | Run `.\Install-Cortex-AC.ps1` (Windows) or `pip install -e . && cortex verify` (macOS/Linux/Windows). | Installs a zero-console silent desktop app (`Launch-Cortex-Silent.vbs` auto-starts `:8765` + `:8766` via `pythonw.exe` and always opens the newest version), and checks the integrity of all committed receipts (hash + threshold checks on committed JSON; no experiment is re-run) plus SDK unit tests offline on a normal CPU. |
+
+---
+
+## `v83.0` (**PAPER XXV: GAUGE-GEOMETRIC COGNITIVE COMPUTE - TWO-AXIS `1 - alpha` / `F_inv` DUALITY (`AUROC 1.0000`, `12.78%` LOGPROBS TAX CUT), SPARSE-MoE ZERO-PRUNE & ANTI-TREE-SPLIT LAWS (`R^2 = 0.9255`), & BILINEAR SELECTOR COUPLING BOUNDARY, `13/13` GATES `PASS`**)
+
+> **[Read Paper XXV ->](docs/gauge-geometric-compute-v83.md)** | **[Inspect `adaptive_speculative_geometry.py` ->](cortex_lab/adaptive_speculative_geometry.py)** | **Standalone Pre-Execution Preregistration:** commit `8d29dae` ([`data/v83_0_preregistered_targets.json`](data/v83_0_preregistered_targets.json)) | **Sealed Proof:** [`data/v83_0_gauge_compute_proof.json`](data/v83_0_gauge_compute_proof.json) (`SHA=6486404a2eb8390b`, **`13/13` Preregistration Gates `PASS`**).
+
+- **Law 1 (Sparse-MoE Zero-Prune & Anti-Tree-Split, `R^2 = 0.9255`):** Interleaved `B1-C1-A_warm-B2-C2` 35B verification proves `DFlash-2 (K* = 3, p_min = 0.00, p_split = 0.00)` achieves **`1.348x`** over warm `Plain K=0` across 8 mixed low/high-entropy workloads (**`72.65 tok/s = 1.626x`** low-entropy geodesics, **`47.77 tok/s = 1.070x`** high-entropy prose, **`Slot-1 cos = 1.000000`**), while cleanly falsifying `p_min > 0` (`56.84 -> 46.31`), `p_split = 0.25` (`31.53`, `-45.8%`), and `ngram-cache` cascades (`33.40 / 12.84`).
+- **Law 2 (Two-Axis Speculative-Holonomy Duality):** Zero-logprobs DFlash-2 rejection `1 - alpha` tracks white-box entropy `H_t` at **Spearman `rho = 0.7522` (`p = 0.0004`, `r = 0.8034`)**, achieves **`AUROC = 1.0000`** separating Branching vs Geodesic trajectories, and eliminates **`12.78%` white-box logprobs decode speed tax**; on 12 verifiable 35B traps where *both* `1 - alpha` (`0.4286`) and white-box `H_t` (`0.3714`) fail on confident flat-geodesic errors, Axis-2 **Global Inverse-Bijection Holonomy `F_inv`** catches **`7/7` (`AUROC = 1.0000`)**.
+- **Law 3 (Honest Negative - Bilinear Selector Coupling Boundary):** Pure-CPU `Q8_0` contrastive updates (`0` shrunk blocks) to `selector_predecessor/successor` without `[L20..L36]` hidden states degraded held-out `alpha` (`0.3014 -> 0.1946`), proving tight latent coupling to `selector_hidden @ h`.
 
 ---
 
