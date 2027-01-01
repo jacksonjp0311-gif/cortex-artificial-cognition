@@ -19,12 +19,22 @@ import time
 from pathlib import Path
 from typing import Any
 
-import torch
+try:
+    import torch
 
-from cortex_lab.cognitive_bus import HEADING_NAMES, BasalGangliaArbiter, CortexSevenOrganBrain
-from cortex_lab.cortex_graft_o2 import collate_graft_batch, load_graft_checkpoint
+    from cortex_lab.cognitive_bus import HEADING_NAMES, BasalGangliaArbiter, CortexSevenOrganBrain
+    from cortex_lab.cortex_graft_o2 import collate_graft_batch, load_graft_checkpoint
+    from cortex_lab.qwen4_organ_bridge import Qwen4GGUFBridge
+except ImportError:  # pragma: no cover - CPU-only environments without torch
+    torch = None  # type: ignore[assignment]
+    HEADING_NAMES = ()  # type: ignore[assignment]
+    BasalGangliaArbiter = None  # type: ignore[assignment,misc]
+    CortexSevenOrganBrain = None  # type: ignore[assignment,misc]
+    collate_graft_batch = None  # type: ignore[assignment]
+    load_graft_checkpoint = None  # type: ignore[assignment]
+    Qwen4GGUFBridge = None  # type: ignore[assignment,misc]
+
 from cortex_lab.fp32_sidebranch import safe_torch_load
-from cortex_lab.qwen4_organ_bridge import Qwen4GGUFBridge
 
 PERCEPTION_TRIAGE_SYS = (
     "Classify the user message into EXACTLY ONE uppercase label with no other words:\n"
@@ -176,6 +186,8 @@ class LiveCortexBrain:
         use_discovered_se2: bool = False,
         epistemic_threshold: float = 0.50,
     ) -> None:
+        if torch is None:
+            raise RuntimeError("PyTorch is required to instantiate LiveCortexBrain.")
         self.bridge = bridge
         self.device = device
         self.epistemic_threshold = float(epistemic_threshold)
